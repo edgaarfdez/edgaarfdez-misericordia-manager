@@ -1,3 +1,4 @@
+import {setTide} from './landro'
 import {frame} from './bounds.mjs'
 import mapData from './city.json'
 const fit=frame(mapData.edge)
@@ -237,6 +238,7 @@ export function world(canvas, onSelect, marker) {
     for (const obj of crowns) obj.visible = !next;
   }
 
+  let tideTimer=0
   function frame(t) {
     raf = 0;
     if (document.hidden) return;
@@ -349,6 +351,10 @@ export function world(canvas, onSelect, marker) {
     groups.detail.visible = groups.detail.visible && level >= 1;
     scene.fog.near=range+f.radius*.84
     scene.fog.far=range+f.radius*2.7
+    setTide(t,night)
+    if(!menu&&!reduce&&!inside&&Math.abs(now.z-357)<200&&now.x>-224&&now.x<188&&!tideTimer){
+      tideTimer=setTimeout(()=>{tideTimer=0;wake()},level>1?65:120)
+    }
     if(city.update(f.x,f.z,v,level,f.radius))
       renderer.shadowMap.needsUpdate = true;
     const extent=v>60?94:v>29?55:32

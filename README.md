@@ -1,5 +1,11 @@
 # Misericordia Manager
 
+## 0.14.0 · Operación Puente de la Misericordia
+
+[Abrir el HTML](Misericordia-0.14.0.html) · [Puente](Puente-0.14.0.jpg) · [Comparativa](Comparativa-0.14.0.jpg) · [Atlas](Atlas-0.14.0.html) · [Notas](LEEME-0140.md) · [Pruebas](Pruebas-0.14.0.txt)
+
+Ejecutar `python empaquetar0140.py` para recuperar el ZIP y el Blender. La versión anterior se conserva en la rama consolidacion-oeste-norte-0130.
+
 ## 0.13.0 · Oeste y norte
 [Jugar sin conexión](Misericordia-0.13.0.html) · [Atlas](Atlas-0.13.0.html) · [Comparativa](Comparativa-0.13.0.jpg) · Ejecutar `python empaquetar0130.py` para recuperar el ZIP y el Blender.
 

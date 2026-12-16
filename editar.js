@@ -1,3 +1,7 @@
+import {casa14,paseo14} from './marina14'
+import {gate} from './urban'
+import gis from './ribeira14.json'
+import floors from './terreo14.json'
 import terrain from './terreno12.json'
 import {export12} from './tramos'
 import {exportSeven} from './siete';import {H} from './urban';import data from './city.json'
@@ -18,6 +22,16 @@ window.exportar=async()=>{
  }
  exportSeven(scene,batch,H,data)
  patrimonio7(scene)
+ const monument=gate(batch());monument.name='Porta_Carlos_V';scene.add(monument)
+ for(const id of Object.keys(gis.build)){
+  const b=batch();casa14(b,id,true);const m=b.mesh();m.name='Marina_'+id;scene.add(m)
+ }
+ const bank=batch();paseo14(bank,true);const quay=bank.mesh();quay.name='Marina_Orillas';scene.add(quay)
+ for(const [k,h,c] of [['Auga',-4.4,0x366866],['Terra',-.16,0xa9a38b],['Calzadas',.04,0x55585a],['Sendas',.045,0xcac0b2]]){
+  const q=batch()
+  for(const tri of floors[k])q.tri(...tri.map(([x,z])=>[x,h,z]),c)
+  const m=q.mesh();m.name='Marina_'+k;scene.add(m)
+ }
  const buffer=await new GLTFExporter().parseAsync(scene,{binary:true,onlyVisible:false})
  window.bytes=new Uint8Array(buffer)
  return bytes.length
@@ -25,7 +39,8 @@ window.exportar=async()=>{
 import {patios} from './urban'
 import {temple} from './patrimonio'
 import roofs from './cubiertas.json'
-function patrimonio7(scene){
+function patrimonio7(scene)
+{
  const row=data.buildings.find(r=>r[0]==='151229065')
  for(let part of ['estructura','cubierta'])scene.add(temple(batch,row,H,part))
  for(let court of data.courts.filter(r=>['r3394133','r2623080','r2625132'].includes(r[0]))){

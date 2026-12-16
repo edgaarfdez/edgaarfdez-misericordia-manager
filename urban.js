@@ -1,3 +1,6 @@
+import {casa14,paseo14,coronacion} from './marina14'
+import {radial} from './landro'
+import {estuary,ponte,masonry} from './landro'
 import {manzana,paseo12,copas,furniture,treeSites} from './tramos'
 import {parcela,paseo} from './siete'
 import {barrio,replaced} from './barrio'
@@ -186,7 +189,7 @@ function base() {
     b.quad([x+dx,H(z)+.023,z+dz],[u+dx,H(v)+.023,v+dz],[u-dx,H(v)+.023,v-dz],[x-dx,H(z)+.023,z-dz],0xb8a991)
   }
   for (let [id, type, w, p] of data.roads) {
-    if (id === "104365462") continue;
+    if (["104365462","561891597","561891598"].includes(id)) continue;
     for (let i = 1; i < p.length; i++) {
       let [x, z] = p[i - 1],
         [u, v] = p[i],
@@ -219,92 +222,12 @@ function base() {
   paseo(b,H,data)
   let surface = b.mesh();
   surface.castShadow = false;
-  return surface;
-}
-function bridge() {
-  let b = batch(),
-    curve = new T.CatmullRomCurve3(
-      data.bridge.map(([x, z]) => new T.Vector3(x, 0, z)),
-    );
-  function pt(f, y, r) {
-    let p = curve.getPointAt(f),
-      t = curve.getTangentAt(f);
-    return [p.x + t.z * r, y, p.z - t.x * r];
-  }
-  for (let i = 0; i < 108; i++) {
-    let a = i / 108,
-      c = (i + 1) / 108,
-      y = (j) =>
-        -4.55 + 3.75 * Math.sqrt(Math.max(0, 1 - ((j - 6) / 5.5) ** 2)),
-      l = y(i % 12),
-      h = y((i % 12) + 1);
-    const strip = (r, s, u, v, k) =>
-      b.quad(pt(a, u, r), pt(c, u, r), pt(c, v, s), pt(a, v, s), k);
-    strip(-4, 4, 0.06, 0.06, 0x646469);
-    strip(-0.06, 0.06, 0.08, 0.08, 0xfff8d7);
-    b.quad(
-      pt(a, l, -5.7),
-      pt(c, h, -5.7),
-      pt(c, h, 5.7),
-      pt(a, l, 5.7),
-      0x726655,
-    );
-    for (let s of [-1, 1]) {
-      let r = s * 5.7;
-      b.quad(
-        pt(a, l, r),
-        pt(c, h, r),
-        pt(c, 0.18, r),
-        pt(a, 0.18, r),
-        i % 2 ? stone : 0xa38d72,
-      );
-      strip(s * 4, r, 0.18, 0.18, 0xd6c6ae);
-      strip(r+s*.058,r+s*.058,-.44,-.26,0xb19978)
-      strip(r+s*.086,r+s*.086,-.24,-.15,0xdac6a0)
-      strip(r+s*.038,r+s*.038,-.135,.19,0xbeb195)
-      strip(r,r+s*.08,.185,.185,0xe1d1b3)
-      strip(s*4,s*4.22,.192,.192,0xa69b8a)
-      for(let f of [a,(a+c)/2]){
-        b.quad(pt(f,.186,s*4.22),pt(f,.186,r),pt(f+.00017,.186,r),pt(f+.00017,.186,s*4.22),0x897f73)
-      }
-      // Arch ring follows the intrados rather than a straight deck
-      const edge=r+s*.04
-      b.quad(pt(a,l,edge),pt(c,h,edge),pt(c,h+.38,edge),pt(a,l+.38,edge),i%2?0xc2aa87:0xb8a17e)
-      for(let j=1;j<=6;j++){
-        const [u,,v]=pt(a+(c-a)*j/7,0,r)
-        b.block(u,.18,v,.036,.84,.036,iron)
-      }
-      strip(s*4,s*4,.055,.18,0xb19d83)
-      strip(r, r, 0.94, 1.08, iron);
-      strip(r, r, 0.49, 0.56, iron);
-      let [x, , z] = pt(a, 0, r);
-      b.block(x, 0.18, z, 0.09, 0.91, 0.09, iron);
-      if (i % 12 === 0) {
-        b.block(x, -4.6, z, 2.1, 4.8, 2.2, stone);
-        for(let l=0;l<3;l++)b.block(x,-4.58+l*.35,z,2.13,.345,2.24,0x696257+l*0x090805)
-        b.block(x,-.64,z,2.22,.19,2.33,0xbfaa8d)
-        b.block(x,.18,z,.34,.41,.34,iron)
-        b.block(x,.56,z,.26,.42,.26,iron)
-        if(i>0){
-          const tip=pt(a,-1.15,r+2.35*s)
-          for(let f of [-1,1]){
-            const t=a+f*.007
-            b.quad(pt(t,-4.6,r),pt(t,-1.15,r),tip,pt(a,-4.6,r+2.35*s),0x97836a)
-            b.tri(pt(t,-1.15,r),tip,pt(a,-.52,r),0xb6a084)
-          }
-        }
-        b.block(x, 0.22, z, 0.14, 4.2, 0.14, iron);
-        b.block(x - 0.05, 4.4, z, 0.48, 0.68, 0.48, 0xffe6a7);
-        b.block(x, 5.08, z, 0.63, 0.13, 0.63, iron);
-      }
-    }
-  }
-  return b.mesh();
+  return radial(estuary(surface));
 }
 export function fits(w, h) {
   return w <= 3.9 && h <= 3.2 + Math.sqrt(4 - (w * w) / 4);
 }
-function gate(b) {
+export function gate(b) {
   const { block: B } = b;
   for (let s of [-1, 1]) {
     B(s * 3.42, 0, 0, 2.84, 10.6, 4.55, stone);
@@ -403,6 +326,7 @@ function gate(b) {
   B(0,6.05,2.66,3.44,.22,1.06,0xcbbb9e)
   for(let j=-8;j<=8;j++)B(j*.19,6.2,3.12,.044,.86,.04,iron)
   B(0,7.03,3.12,3.17,.06,.065,iron)
+  coronacion(b)
   let m = b.mesh();
   m.position.set(-70.68, 0, 519.36);
   m.rotation.y = -0.052;
@@ -412,7 +336,7 @@ function district(rows, fine) {
   let b = batch(),
     B = b.block;
   for (let [id, p, x, z, h, f, t, name] of rows) {
-    if(manzana(b,id,fine)||parcela(b,id,H,fine))continue
+    if(casa14(b,id,fine)||manzana(b,id,fine)||parcela(b,id,H,fine))continue
     let church = id === "151229065" || id === "151228821",
       wall =
         t === 1
@@ -504,7 +428,7 @@ function district(rows, fine) {
   return b.mesh();
 }
 export function urban(scene) {
-  const coast=new Map()
+  let zoomBridge,wharf;const coast=new Map()
   const zona=barrio(scene,batch);
   const tiles = new Map(),
     fixed = [],
@@ -547,7 +471,7 @@ export function urban(scene) {
     for(const [key,m] of coast)m.visible=near&&key===detail
     zona.visible=Math.hypot(x,z)<205+radius;
     if (!fixed.length) {
-      const deck=dress(bridge(),5.8),portal=dress(gate(batch()),5.2)
+      const deck=ponte(batch,false),portal=masonry(gate(batch()))
       deck.name="Ponte_Misericordia";portal.name="Porta_Carlos_V"
       fixed.push(base(),deck,portal);
       for(const [id,tris] of Object.entries(pitches)){
@@ -565,6 +489,14 @@ export function urban(scene) {
       scene.add(...fixed);
     }
 
+    const atPort=Math.hypot(x+30,z-380)<radius+224
+    if(!wharf&&atPort){const q=batch();paseo14(q,true);wharf=radial(q.mesh());wharf.name="Ribeira";wharf.castShadow=false;scene.add(wharf)}
+    if(wharf)wharf.visible=atPort
+    const visible=Math.hypot(x+64,Math.max(0,Math.abs(z-400)-91))<radius+22
+    const high=visible&&v<125&&level>0
+    if(high&&!zoomBridge){zoomBridge=ponte(batch,true);scene.add(zoomBridge)}
+    if(zoomBridge)zoomBridge.visible=high
+    fixed[1].visible=visible&&!high
     let changed = false;
     for (let [key, t] of tiles) {
       let dist = Math.hypot(t.x - x, t.z - z),
@@ -599,7 +531,7 @@ export function urban(scene) {
     active,
     select(ray) {
       let hit = ray.intersectObjects(
-        [...active.values(), ...fixed.filter((o) => o.visible)],
+        [...active.values(), ...(zoomBridge?.visible?[zoomBridge]:[]), ...fixed.filter((o) => o.visible)],
         false,
       )[0];
       if (!hit) return -1;

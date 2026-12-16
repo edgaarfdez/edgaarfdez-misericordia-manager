@@ -1,0 +1,110 @@
+MISERICORDIA MANAGER 0.14.0 · OPERACIÓN PUENTE · 16/12/2026
+Base 4573b50f18f409bb5ed3b8631e30137cc902d994. Compilado con npm run build y dependencias de la 0.13.0.
+Chromium 131.0.6778.0, WebGL 2, SwiftShader, ajustes medios. 19 vistas de 1060 × 680 y dos móviles de 390 × 844 por versión. Instrumentación idéntica en ambas versiones. Secuencia de 12 posiciones del itinerario por versión mediante control del tiempo en auditoría.
+Escritorio, suma de triángulos 2.505.032 → 2.246.732 (−10,31 %), llamadas 245 → 264.
+Móvil emulado, suma de triángulos 319.356 → 218.286 (−31,65 %), llamadas 11 → 13.
+Máximos de geometrías y texturas registrados en escritorio 92 y 16 → 94 y 18. El recorte espacial reduce sobre todo las vistas ortográficas. Cerca de los arcos aumenta el coste. No son FPS, tiempos de GPU ni consumo de memoria en bytes. Las capturas son estáticas, con movimiento reducido y sin medición física.
+Pruebas previas validar12.py, validar13.py y atlas_test.py superadas con las capturas históricas. Sin benchmark.py en la base. Se emplea audit/puente.py para la comparativa. Los controles de geometría son parciales, sin certificación de colisiones para tronos reales. El ensayo usa el volumen de 1,20 × 1,35 × 2,40 m que ya incorpora el juego.
+Atlas 64, 752 asignaciones, 8 edificios propios, eje continuo 180.787 m
+LOD 0 999 muestras interiores de eje, calzada nominal 8,30 m, distancia mínima eje a vértices a altura de ensayo 5.25 m
+LOD 1 999 muestras interiores de eje, calzada nominal 8,30 m, distancia mínima eje a vértices a altura de ensayo 5.25 m
+42 capturas válidas. Paso del volumen de ensayo por 12 posiciones por versión.
+Objetos, mallas únicas y caras únicas 3922 316 667106
+Ponte 23 objetos, 18206 caras, 9 bóvedas, sin caras degeneradas
+1400 64 fichas OK
+390 64 fichas OK
+Chromium táctil emulado, 390 × 844. Inicio, puente, gesto, Carlos V y regreso a capilla sin errores JS.
+1280 OK []
+390 OK []
+
+> vertical@0.14.0 test
+> node --test test.mjs vertical.test.mjs
+
+✔ inicio 5000 EUR, 600, 20 EUR (1.262662ms)
+✔ cuota única de 12000 y año de 52 semanas (6.610423ms)
+✔ cuota dentro del rango y cambio posterior al cobro para año siguiente (4.056309ms)
+✔ presupuesto no mueve efectivo (0.564357ms)
+✔ gasto real y rechazo sin mutar (0.441012ms)
+✔ campaña cambia saldo y cofrades, sin límite artificial de acciones (0.59252ms)
+✔ Jueves Santo 2027 y 2028 se calculan correctamente (0.209174ms)
+✔ guardado separado, recuperación exacta (1.423038ms)
+✔ rechazo estado dañado (0.468176ms)
+✔ una sola modificación anual de cuota (4.678082ms)
+✔ compra y mantenimiento del inventario (0.835608ms)
+✔ 52 semanas, cuotas exactas, cero duplicados, gastos y conservación (21.509105ms)
+✔ centimos y cuotas tras campaña (0.932409ms)
+✔ cada acto solo una vez, recompensa al cierre de su semana (1.363582ms)
+✔ deuda y recuperación sin destitución (0.469009ms)
+✔ límite del almacén y protección (2.087826ms)
+✔ 12 temporadas, conciliación y 36 actos (757.04583ms)
+✔ reserva, escritura concurrente e independencia del legado (2.498918ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 986.238135
+VIVEIRO / GALICIA
+Misericordia
+MANAGER
+Continuar
+Nueva partida
+Partidas guardadas
+Tutorial
+Logros y récords
+Enciclopedia cofrade
+Configuración
+Información y créditos
+Volver a la app oficial
+Reconstrucción parcial · © OpenStreetMap · ODbL · DGC · IGN
+16.998 €
+CAJA
+602
+COFRADES
+71 %
+SATISFACCIÓN
+29 ene 2027
+SEMANA 5 / 52
+1
+NIVEL
+Economía
+Irmandade
+Calendario
+Patrimonio
+Mercado
+Avanzar semana
+OK
+Reapertura OK
+HUD 844 390 OK
+HUD 667 375 OK
+HUD 390 844 OK
+HUD 1280 720 OK
+Cancelación OK
+Controles OK
+Exportación JSON OK
+benchmark.py ausente, medición independiente en audit/capilla.py
+Recuperación en contexto limpio OK
+vista,llamadas 0130,triángulos 0130,geometrías 0130,texturas 0130,llamadas 0140,triángulos 0140,geometrías 0140,texturas 0140
+General,8,98359,66,16,9,35328,67,17
+Oeste,21,121684,77,16,22,139044,79,18
+Este,34,162667,78,16,35,176397,80,18
+Lateral,9,98722,80,16,10,112452,82,18
+Reverso,19,117631,83,16,20,133881,85,18
+Calzada,24,132680,85,16,25,148930,87,18
+Bovedas,21,117797,85,16,22,131527,87,18
+Ria,31,174814,84,16,32,165009,86,18
+Noche,7,97889,85,16,8,111619,87,18
+Cortejo,4,102579,77,16,5,42203,79,18
+Porta,23,242394,92,16,24,249408,94,18
+D3,11,126337,74,16,12,109399,76,18
+D5,6,193156,84,16,7,146492,86,18
+E5,6,221265,86,16,7,167770,88,18
+C4,5,97075,75,16,6,87376,77,18
+C5,2,70806,77,16,3,62626,79,18
+E3,9,121413,74,16,10,118146,76,18
+D4,3,114397,74,16,4,67882,76,18
+E4,2,93367,77,16,3,41243,79,18
+movilPonte,2,93367,80,16,3,27274,82,18
+movilPorta,9,225989,88,16,10,191012,90,18

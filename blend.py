@@ -9,6 +9,29 @@ for obj in bpy.context.scene.objects:
 town=[o for o in bpy.context.scene.objects if o.name.startswith('Tramo_')]
 assert len(town)==23 and all(len(o.data.polygons) for o in town)
 assert 'Ledesma_Misericordia' in bpy.data.objects
+import sys
+sys.path.insert(0,os.getcwd())
+from ponte14 import addbridge
+import json
+assert addbridge(1)==json.load(open('ponte1.json'))
+c=bpy.data.collections.new('Marina · accesos y orillas')
+bpy.context.scene.collection.children.link(c)
+for o in list(bpy.data.objects):
+ if o.name.startswith('Marina_') or o.name=='Porta_Carlos_V':
+  for col in list(o.users_collection):col.objects.unlink(o)
+  c.objects.link(o)
+water=bpy.data.objects['Marina_Auga']
+m=bpy.data.materials.new('Landro · agua');m.use_nodes=True
+bs=m.node_tree.nodes.get('Principled BSDF')
+bs.inputs['Base Color'].default_value=(.027,.158,.17,1)
+bs.inputs['Roughness'].default_value=.21
+bs.inputs['IOR'].default_value=1.333
+nodes=m.node_tree.nodes;links=m.node_tree.links
+noise=nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=2.4
+tc=nodes.new('ShaderNodeTexCoord');links.new(tc.outputs['Object'],noise.inputs['Vector'])
+bump=nodes.new('ShaderNodeBump');bump.inputs['Distance'].default_value=.06
+links.new(noise.outputs['Fac'],bump.inputs['Height']);links.new(bump.outputs['Normal'],bs.inputs['Normal'])
+water.data.materials.clear();water.data.materials.append(m)
 bpy.ops.object.select_all(action='DESELECT')
 bpy.ops.file.pack_all()
-bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('Misericordia-0130.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('Misericordia-0140.blend'),compress=True)
