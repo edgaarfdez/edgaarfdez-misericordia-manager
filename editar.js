@@ -1,3 +1,5 @@
+import terrain from './terreno12.json'
+import {export12} from './tramos'
 import {exportSeven} from './siete';import {H} from './urban';import data from './city.json'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
 import {Scene} from 'three'
@@ -8,6 +10,12 @@ window.exportar=async()=>{
  const scene=new Scene()
  build(scene)
  barrio(scene,batch)
+ export12(scene,batch,data)
+ for(const [key,y,color] of [['ground',-.16,0x999e76],['roads',.04,0x696b6c],['water',-4.4,0x35727d]]){
+  const b=batch()
+  for(const tri of terrain[key])b.tri(...tri.map(([x,z])=>[x,y,z]),color)
+  const m=b.mesh();m.name='Superficie_'+key;scene.add(m)
+ }
  exportSeven(scene,batch,H,data)
  patrimonio7(scene)
  const buffer=await new GLTFExporter().parseAsync(scene,{binary:true,onlyVisible:false})

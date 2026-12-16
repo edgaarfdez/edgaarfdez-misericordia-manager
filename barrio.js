@@ -48,6 +48,8 @@ export function barrio(scene,batch){
  })
  for(let {name,p,h,f,facades,wall,roof,faces,sign} of houses){
   const b=batch(),r=batch(),points=p.map(local)
+  const bloque=name==='residencial'
+  if(bloque)wall=0xdedbd2
   if(name==='naveAzul'||name==='naveSur'){
    const [a,b1,c,d]=points, count=name==='naveAzul'?1:2
    const pt=(A,B,t,v)=>[A[0]+(B[0]-A[0])*t,h+v,A[1]+(B[1]-A[1])*t]
@@ -138,13 +140,26 @@ export function barrio(scene,batch){
     W(.15,base-.17,.13,o?0xd4bf8d:0xc9bbab)
     for(let j=0;j<count;j++){
      let u=(j+.5)*w
-     if(!o&&j%4===0)entry(u,w*.76,3.04,iron)
+     if(bloque&&i===3){
+      B(u,.14,.12,w-.12,2.78,.24,iron)
+      B(u,.47,.26,w-.29,2.25,.04,0x43505c)
+      B(u,2.9,.37,w,.44,.78,j<3?0x3e5b79:0x716359)
+      B(u-w/2,.01,.28,.22,3.8,.34,stone)
+      if(j%4!==0&&w>2)glass()
+     }else if(!o&&j%4===0)entry(u,w*.76,3.04,iron)
      else if(w>2)pane(u,base-1.09,w*.54,.64,k)
      let bay=mir&&j%3!==2
      if(bay)B(u,base+.14,.35,w+.015,h-base-.3,.78,k)
      for(let q=0;q<f-(o?2:1);q++){
       let y=base+q*dy
-      if(bay){
+      if(bloque&&i===3){
+       B(u,y,.32,w,dy,.7,j%3===0?0xb76849:0xbdb6a9)
+       B(u,y,.64,w,.15,.24,stone)
+       pane(u,y+.66,w*.84,1.58,cream,.7,3,2)
+      }else if(bloque&&i===0){
+       if(j%2===0)pane(u,y+.8,.92,1.36,cream,.1,2,1)
+       else glass()
+      }else if(bay){
        for(let j2=-1;j2<=1;j2++)pane(u+j2*w/3,y+.16,w/3-.105,dy-.27,k,.79,1,3)
       }else if(o&&j%3!==1){
        B(u,y,.08,w*.86,dy,.56,0xaa7947)

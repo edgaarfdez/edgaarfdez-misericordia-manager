@@ -1,3 +1,4 @@
+import {manzana,paseo12,furniture,treeSites} from './tramos'
 import {parcela,paseo} from './siete'
 import {barrio,replaced} from './barrio'
 import plazaBands from "./lousas.json";
@@ -36,6 +37,8 @@ export const places = [
   ["B1 · Travesía Ecce Homo", 51, -38, 64, -.42, .78],
   ["C2 · Colexio", 33, 75, 76, -1.23, .79],
   ["D7 · Escalinata", 67,615,46,-2.83,.87],["C7 · Benito Galcerán",192,634,100,-2.62,.92],["E7 · Alfolies",38,644,59,-2.47,1.01],
+  ["A1 · Cecilio Bedia",148,-77,83,.38,1.02],["A2 · Montemar",171,-23,76,-2.81,.8],["A3 · Antonio Tarrío",224,77,92,.42,.94],
+  ["B2 · Misericordia",89,23,85,.28,.98],["B3 · Paseo Marítimo",135,120,88,.43,.86],["C3 · Martín Ledesma",47,163,91,.62,.9],
 ];
 const colors = new Map(),
   stone = 0xaf9575,
@@ -99,6 +102,7 @@ function base() {
   let b = batch();
   b.flat(data.edge,()=>-4.8,0x275662)
   for(const [id,type,x,z] of data.items){
+    if(furniture.has(id))continue
     const y=H(z),B=b.block
     if(type==='bench'){
       for(const dx of [-.65,.65]) B(x+dx,y-.16,z,.1,.59,.4,iron)
@@ -143,6 +147,7 @@ function base() {
   }
   patios(b,data.courts)
   for (let [x, z] of data.trees) {
+    if(treeSites.has(x+','+z))continue
     let y = H(z);
     b.block(x, y - 0.2, z, 0.24, 3.8, 0.24, 0x765741);
     const seed=x*.53+z*.91,scale=1+.14*Math.sin(seed)
@@ -407,7 +412,7 @@ function district(rows, fine) {
   let b = batch(),
     B = b.block;
   for (let [id, p, x, z, h, f, t, name] of rows) {
-    if(parcela(b,id,H,fine))continue
+    if(manzana(b,id,fine)||parcela(b,id,H,fine))continue
     let church = id === "151229065" || id === "151228821",
       wall =
         t === 1
@@ -499,6 +504,7 @@ function district(rows, fine) {
   return b.mesh();
 }
 export function urban(scene) {
+  const coast=new Map()
   const zona=barrio(scene,batch);
   const tiles = new Map(),
     fixed = [],
@@ -530,6 +536,14 @@ export function urban(scene) {
     tiles.get(key).rows.push(row);
   }
   function update(x, z, v, level, radius=v*1.6) {
+    const near=Math.hypot(x-138,z-35)<262+radius
+    const detail=v<120&&level>0
+    if(near&&!coast.has(detail)){
+      const b=batch();paseo12(b,data,detail)
+      const mesh=b.mesh();mesh.castShadow=false
+      coast.set(detail,mesh);scene.add(mesh)
+    }
+    for(const [key,m] of coast)m.visible=near&&key===detail
     zona.visible=Math.hypot(x,z)<205+radius;
     if (!fixed.length) {
       const deck=dress(bridge(),5.8),portal=dress(gate(batch()),5.2)
@@ -566,7 +580,7 @@ export function urban(scene) {
         continue;
       }
       if (old?.userData.fine === fine) continue;
-      let m = district(t.rows, fine); if(fine&&t.z>550&&t.x> -72&&t.x<270)dress(m);
+      let m = district(t.rows, fine); if(fine&&((t.z>550&&t.x> -72&&t.x<270)||(t.x>70&&t.x<275&&t.z<120)))dress(m);
       m.userData.fine = fine;
       if (old) {
         scene.remove(old);

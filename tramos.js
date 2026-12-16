@@ -1,0 +1,216 @@
+import * as T from 'three'
+import lots from './tramos.json'
+import strip from './paseo12.json'
+import {dress} from './canteria'
+const chalk=0xf6f2e7,slate=0x505664,metal=0x343e45,concrete=0xb6b0a7,red=0x973432
+const glass=[0x426073,0x829398,0x384551,0x5d727e,0x657785]
+export function manzana(b,id,fine){
+ if(!lots[id])return false
+ for(const {p,s,r,h,c,i,t} of lots[id]){
+  const hall=i===15,school=i===16,tall=h>=5
+  const top=hall?8.2:school?h*3.42+.44:3.01*h+.34
+  const light=hall||school,roof=light?0xd4d3cb:slate
+  for(const [j,face] of r.entries()){
+   const tri=T.ShapeUtils.triangulateShape(face.map(([x,z])=>new T.Vector2(x,z)),[])
+   for(const f of tri)b.tri(...f.map(k=>[face[k][0],top+face[k][2],face[k][1]]),roof+(j%3)*0x050505)
+  }
+  p.forEach(([x,z],j)=>{
+   const [u,v]=p[(j+1)%p.length],L=Math.hypot(u-x,v-z),a=Math.atan2(v-z,u-x)
+   if(L<.01)return
+   const C=Math.cos(a),S=Math.sin(a)
+   const pos=(l,y,d)=>[x+C*l+S*d,y,z+S*l-C*d]
+   const box=(l,y,d,w,H,D,col)=>b.block(...pos(l,y,d),w,H,D,col,a)
+   const panel=(l,y,d,w,H,col)=>b.quad(pos(l-w/2,y,d),pos(l+w/2,y,d),pos(l+w/2,y+H,d),pos(l-w/2,y+H,d),col)
+   const front=s[j]===2,corner=t==='curva'&&x>112&&x<114&&z> -31&&L>5&&L<7
+   panel(L/2,-.55,0,L,top+.55,corner?red:c)
+   if(!s[j]||L<1.32)return
+   const base=tall?3.4:3.06,black=i===10||i===25
+   const frame=black?0x303638:i===11?0x674139:chalk
+   const n=Math.max(1,Math.round(L/(hall?4.1:school?3.22:tall?2.89:3.36))),w=L/n
+   if(fine){
+    box(L/2,top-.15,.09,L,.145,.32,roof)
+    box(L/2,top-.32,.055,L,.17,.22,chalk)
+    if(L>5)box(.1,0,.12,.086,top-.18,.09,0x727975)
+   }
+   if(hall){
+    panel(L/2,0,.02,L,1.08,concrete)
+    for(let k=0;k<n;k++){
+     const l=(k+.5)*w
+     box(l-w/2+.1,0,.07,.19,top,.24,0xbec5c8)
+     if(j===0||j===1||j===6){
+      panel(l,4.7,.06,w-.23,2.25,glass[k%5])
+      if(fine)for(const d of [-.25,0,.25])panel(l+d*w,4.7,.09,.08,2.25,chalk)
+     }
+    }
+    if(j===0||j===6){
+     panel(L/2,0,.1,3.8,4,metal)
+     box(L/2,4,.65,5.6,.18,1.5,concrete)
+     for(const m of [-1,1])box(L/2+m*2.52,0,1.2,.15,4,.15,metal)
+    }
+    return
+   }
+   if(tall){
+    panel(L/2,0,.018,L,base,i===23?0xa35d49:i===2?0xc88931:i===25?0x777e61:concrete)
+    box(L/2,base-.17,.13,L,.18,.46,corner?red:chalk)
+   }
+   if(corner){
+    for(let f=1;f<h;f++){
+     const y=base+(f-1)*3
+     panel(L/2,y,.03,L,2.66,metal)
+     for(let k=0;k<12;k++){
+      const q=m=>pos(L*m/12,y,1.04*Math.sin(Math.PI*m/12)+.15)
+      const A=q(k),B=q(k+1),up=(P,H)=>[P[0],P[1]+H,P[2]]
+      b.quad(A,B,up(B,1.08),up(A,1.08),red)
+      b.quad(A,B,pos(L*(k+1)/12,y,0),pos(L*k/12,y,0),concrete)
+      if(fine)b.quad(up(A,1.08),up(B,1.08),up(B,1.14),up(A,1.14),metal)
+     }
+    }
+    panel(L/2,.22,.07,L-.45,2.65,glass[2])
+    return
+   }
+   for(let f=0;f<h;f++){
+    const y=school?f*3.42:tall&&f?base+(f-1)*3:f*3
+    for(let k=0;k<n;k++){
+     const l=(k+.5)*w,ground=!f&&front,entry=ground&&k===Math.floor(n/2)
+     const bay=front&&f>0&&((i===23||i===24||i===27)&&k%3!==1||i===10||i===13||i===8&&k===0||i===0&&k%3===0)
+     const shop=ground&&tall&&!entry
+     const band=school&&L>6,wide=bay||band||shop
+     const W=Math.min(w-.17,wide?w*.91:entry?1.46:i===2?1.84:1.39)
+     const Y=y+(entry||shop?.03:bay?.38:band?1.12:.9),H=entry||shop?2.6:bay?2.16:band?1.29:1.48
+     const D=bay&&fine?.45:.077
+     if(bay&&fine)box(l,y+.03,.2,w-.05,2.88,.43,black?metal:i===0?0xc7bfaa:chalk)
+     if(i===25&&front&&f>0&&k%2===0)box(l-w/2+.08,y,.14,.29,3,.32,0x384436)
+     if(i===28&&front&&k===0)panel(l,y,.035,w,3,chalk)
+     panel(l,Y,D,W,H,entry?0x4c4039:glass[(i+j+f*7+k)%5])
+     if(!fine)continue
+     const shutter=!ground&&!band&&!bay&&(i+j+f*7+k*3)%9===0
+     if(shutter)panel(l,Y+.4,D+.009,W,H-.4,0xe6e1d4)
+     for(let m of [-.5,0,.5])panel(l+m*W,Y,D+.019,.075,H,frame)
+     if(wide)for(let m of [-.25,.25])panel(l+m*W,Y,D+.018,.046,H,frame)
+     panel(l,Y+H*.75,D+.02,W,.064,frame)
+     box(l,Y-.078,D,W+.11,.084,.19,frame)
+     if(entry){
+      panel(l,Y+.38,D+.028,W*.72,1.9,glass[2])
+      box(l+W*.43,Y+.82,D+.062,.04,.48,.06,0xc3b794)
+     }
+     if(front&&f>0&&(i===11||i===4&&k%4===0||i===0&&k%3===1)){
+      box(l,y,.37,w-.12,.135,.8,i===4?red:concrete)
+      box(l,y+1,.75,w-.1,.07,.06,metal)
+      for(let m=0;m<9;m++)panel(l+(m/8-.5)*(w-.15),y+.12,.75,.034,.91,metal)
+     }
+    }
+   }
+  })
+ }
+ return true
+}
+export const treeSites=new Set(strip.trees.map(([x,z])=>x+','+z))
+export const furniture=new Set(strip.items)
+function segments(paths,fn){
+ for(const path of paths)for(let j=1;j<path.length;j++){
+  const [x,z]=path[j-1],[u,v]=path[j],L=Math.hypot(u-x,v-z)
+  if(L<.01)continue
+  const a=Math.atan2(v-z,u-x),C=Math.cos(a),S=Math.sin(a)
+  fn(L,a,(l,y,r=0)=>[x+C*l-S*r,y,z+S*l+C*r])
+ }
+}
+export function paseo12(b,data,fine=true){
+ const B=b.block
+ for(const tri of strip.yards)b.tri(...tri.map(([x,z])=>[x,.017,z]),0xb3a99b)
+ for(const tri of strip.quay)b.tri(...tri.map(([x,z])=>[x,.026,z]),0xc7bca9)
+ for(const [x,z] of strip.trees){
+  const seed=Math.sin(x*.88+z*.074),R=1.81+seed*.29
+  B(x,-.16,z,.22,3.8,.22,0x645040)
+  for(const d of [-1,1])B(x+d*.25,1.98,z,.48,.16,.17,0x745642)
+  for(let j=0;j<(fine?4:1);j++){
+   const geo=new T.IcosahedronGeometry(R*(j?.62:.87),0),P=geo.attributes.position
+   for(let i=0;i<P.count;i+=3)b.tri(...[0,1,2].map(k=>[x+P.getX(i+k)+(j?Math.sin(j*2.1+seed)*R*.59:0),3.7+P.getY(i+k)*1.13+(j?seed*.36:.63),z+P.getZ(i+k)+(j?Math.cos(j*2.1+seed)*R*.58:0)]),[0x475f3d,0x697f4b,0x516f45,0x809455][(j+i)%4])
+   geo.dispose()
+  }
+  if(fine)for(let k=0;k<10;k++){
+   const pt=a=>[x+R*Math.cos(a),.089,z+R*.68*Math.sin(a)]
+   b.tri([x,.089,z],pt(.2*Math.PI*k),pt(.2*Math.PI*(k+1)),0x817e61)
+  }
+ }
+ for(const tri of strip.paving)b.tri(...tri.map(([x,z])=>[x,.078,z]),0xcbbfac)
+ segments(strip.curb,(L,a,p)=>B(...p(L/2,.034),L+.014,.085,.2,0xded7c7,a))
+ segments(strip.axis,(L,a,p)=>{
+  for(let l=1.5;l<L-1;l+=5)B(...p(l,.043),2,.008,.102,0xf7f4df,a)
+ })
+ for(const [x,z,a] of [[192.79,89.52,-.4],[95.68,134.56,-.56],[26.98,184,-.77]]){
+  for(let i=-3;i<=3;i++)B(x-i*.68*Math.sin(a),.059,z+i*.68*Math.cos(a),3.7,.014,.37,chalk,a)
+ }
+ segments(strip.walk,(L,a,p)=>{
+  const n=Math.ceil(L/2.5)
+  for(const m of [-1,1])B(...p(L/2,.08,1.58*m),L,.023,.24,0xb09075,a)
+  if(fine)for(let k=0;k<n;k++)B(...p(k*L/n,.079),.031,.01,2.94,0x918675,a)
+ })
+ // Rock revetment follows the original shoreline. Positive offsets face water.
+ segments(strip.bank,(L,a,p)=>{
+  B(...p(L/2,-.27,-.23),L+.04,.39,.62,0xafa998,a)
+  const n=Math.ceil(L/(fine?1.34:3.1))
+  for(let k=0;k<n;k++){
+   let l=k*L/n,r=(k+1)*L/n
+   const pt=(s,j)=>p(s,-.11-j*1.12+.14*Math.sin(s*3+j),j*.56+.2*Math.cos(s*5+j))
+   for(let j=0;j<4;j++){
+    const A=pt(l,j),C=pt(r,j+1),D=pt(l,j+1),E=pt(r,j)
+    b.tri(A,C,D,[0x777570,0x918c84,0x635f59][(j+k)%3])
+    b.tri(A,E,C,[0x989289,0x686966,0x757576][(2*j+k)%3])
+   }
+  }
+ })
+ // Fence along the schoolyard edge visible from the avenue.
+ segments([[[82.43,135.33],[108.11,121.92],[146.2,104.65],[162.82,96.57]],[[165,95.7],[193,84.3]]],(L,a,p)=>{
+  const count=Math.ceil(L/2.5)
+  B(...p(L/2,-.12),L,.55,.26,0x935746,a)
+  for(let i=0;i<count;i++)B(...p(i*L/count,.43),.064,1.62,.064,metal,a)
+  for(let j=0;j<6;j++)B(...p(L/2,.49+.3*j),L,.024,.024,metal,a)
+ })
+ for(const [id,type,x,z] of data.items){
+  if(!furniture.has(id))continue
+  let nearest=Infinity,a=0
+  segments(strip.walk,(L,t,p)=>{
+   const [u,,v]=p(0,0),l=Math.max(0,Math.min(L,(x-u)*Math.cos(t)+(z-v)*Math.sin(t)))
+   const [X,,Z]=p(l,0),d=Math.hypot(x-X,z-Z)
+   if(d<nearest){nearest=d;a=t+Math.PI}
+  })
+  const box=(l,y,d,w,h,r,c)=>B(x+l*Math.cos(a)-d*Math.sin(a),y,z+l*Math.sin(a)+d*Math.cos(a),w,h,r,c,a)
+  if(type==='bench'&&!fine){box(0,.44,0,1.85,.13,.48,0x96643e);continue}
+  if(type==='bench'){
+   for(let m of [-.65,.65])box(m,-.16,0,.085,.64,.45,metal)
+   for(let j=0;j<4;j++)box(0,.46,j*.128-.19,1.85,.064,.115,0x96643e)
+   for(let j=0;j<3;j++)box(0,.56+j*.135,-.21,1.85,.112,.064,0x855634)
+  }else if(type==='street_lamp'){
+   box(0,-.18,0,.135,4.55,.135,metal)
+   box(0,-.16,0,.27,.68,.27,metal)
+   box(0,4.28,0,.42,.33,.42,0xffedc4)
+   box(0,4.61,0,.56,.07,.56,metal)
+  }else box(0,-.15,0,.49,1.2,.49,concrete)
+ }
+ for(const [id,type,p] of strip.zones){
+  if(p.length!==4)continue
+  if(type==='parking'){
+   if(id==='204245898')for(let m of [0,2])segments([[p[m],p[m+1]]],(L,a,P)=>{
+    for(let n=1;n<L-1;n+=2.54)B(...P(n,.082,-2.36),.07,.01,4.4,chalk,a)
+   })
+   continue
+  }
+  b.flat(p,()=>.031,id==='1030529868'?0xae8c7c:0x9c938b)
+  segments([[...p,p[0]]],(L,a,P)=>B(...P(L/2,.033),L,.013,.105,chalk,a))
+  if(id==='413171949'){
+   const [x,z]=p.reduce(([a,b],[u,v])=>[a+u/4,b+v/4],[0,0])
+   const ring=Array.from({length:33},(_,j)=>[x+3.1*Math.cos(j*Math.PI/16),z+3.1*Math.sin(j*Math.PI/16)])
+   segments([ring],(L,a,P)=>B(...P(L/2,.034),L,.012,.09,chalk,a))
+  }
+  const mid=(j,k)=>p[j].map((x,i)=>(x+p[k][i])/2)
+  const [u,v]=id==='187918554'?[mid(0,3),mid(1,2)]:[mid(0,1),mid(2,3)]
+  segments([[u,v]],(L,a,P)=>B(...P(L/2,.033),L,.013,.095,chalk,a))
+ }
+}
+export function export12(scene,batch,data){
+ for(const id in lots){
+  const b=batch();manzana(b,id,true)
+  const m=dress(b.mesh());m.name='Tramo_'+id;scene.add(m)
+ }
+ const b=batch();paseo12(b,data);const m=b.mesh();m.name='Ledesma_Misericordia';scene.add(m)
+}

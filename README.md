@@ -2,6 +2,9 @@
 
 Videojuego de gestión y exploración de Viveiro, basado en la Cofradía de la Misericordia. Repositorio independiente de la web y de la aplicación oficial.
 
+## 0.12.0 · Viveiro por tramos
+Abrir Misericordia.html y seleccionar Capas → Explorar Viveiro. Para recuperar el Blender, ejecutar `python3 recomponer0120.py`. [Notas y pruebas](LEEME-0120.md) · [Atlas](Atlas-0.12.0.html) · [Comparativa](Comparativa-0.12.0.jpg)
+
 ## 0.11.1 · Capilla
 Abrir Misericordia.html con WebGL 2. Ejecutar `python3 recomponer.py` para recuperar el archivo de Blender. [Cambios y pruebas](LEEME-0111.md) · [Ocho vistas](Comparativa-0.11.1.jpg)
 

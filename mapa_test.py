@@ -9,7 +9,7 @@ with sync_playwright() as pw:
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.goto(Path('Misericordia.html').resolve().as_uri())
   p.evaluate("""()=>{window.clickid=k=>document.querySelector('[data-id="'+k+'"]').click();clickid('new');clickid('skip')}""")
-  for i in [16,17,18,0]:
+  for i in [16,17,18,19,20,21,22,23,24,12,13,14,0]:
    p.evaluate("""i=>{clickid('layers');let n=document.querySelector('#town');n.value=i;if(n.value!=i)throw Error('Missing');n.onchange()}""",i)
    p.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))')
    if (w,i) in [(390,13),(1280,12)]:p.screenshot(path=f'/tmp/ui{w}.jpg')
