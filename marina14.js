@@ -1,3 +1,4 @@
+import ground from './viarioP0.json'
 import * as T from 'three'
 import gis from './ribeira14.json'
 const white=0xf2eee3,blue=0x304550,metal=0x33403e,stone=0xaf9e87
@@ -83,27 +84,20 @@ export function casa14(b,id,fine){
 }
 export function paseo14(b,fine){
  const B=b.block
- for(const tri of gis.infill)b.tri(...tri.map(([x,z])=>[x,.04,z]),0x696b6c)
- for(const tri of gis.slab)b.tri(...tri.map(([x,z])=>[x,.08,z]),0xc7bdae)
- for(const path of gis.banks)for(let i=1;i<path.length;i++){
+ for(const path of ground.banks)for(let i=1;i<path.length;i++){
   const [x,z]=path[i-1],[u,v]=path[i],L=Math.hypot(u-x,v-z),a=Math.atan2(v-z,u-x)
-  if(Math.abs((x+u)/2+62)<6&&Math.abs((z+v)/2-326)<3||Math.abs((x+u)/2+64)<5&&Math.abs((z+v)/2-483)<4)continue
   const beam=(y,h,d,c)=>B((x+u)/2,y,(z+v)/2,L,h,d,c,a)
   beam(-4.49,1.16,.41,0x676758);beam(-3.33,3.21,.36,0x928977)
   beam(-.12,.32,.56,0xc6bda8)
   const n=Math.ceil(L/2.5)
   if(fine)for(let k=0;k<n;k++)B(x+(u-x)*k/n,.2,z+(v-z)*k/n,.03,.008,.53,0x72695d,a)
  }
- for(const [x,z,ang] of gis.lines)B(x,.026,z,4.68,.012,.09,white,ang)
  for(const [i,[x,z,a]] of gis.cars.entries()){
   const body=[0x495e70,0xc2c5c6,0xe8e5e0,0x943935,0x41444b,0x637981][i%6]
   B(x,.12,z,4.16,.71,1.77,body,a);B(x,.83,z,2.72,.55,1.58,blue,a)
   B(x,1.38,z,2.51,.1,1.6,body,a)
   if(fine)for(let d of [-1,1])for(let t of [-1,1])
    B(x+Math.cos(a)*d*1.35-Math.sin(a)*t*.82,-.06,z+Math.sin(a)*d*1.35+Math.cos(a)*t*.82,.51,.51,.21,0x272d2e,a)
- }
- for(const [x,z,a,W] of [[-58.4,302.56,.092,8.2],[-70.3,511.25,.04,5.1]]){
-  for(let i=-3;i<=3;i++)B(x+.62*i*Math.cos(a),.058,z+.62*i*Math.sin(a),.34,.011,W,a>.06?white:0xece7db,a+(a>.06?Math.PI/2:0))
  }
 }
 export function coronacion(b){

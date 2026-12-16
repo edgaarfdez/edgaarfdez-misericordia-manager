@@ -1,10 +1,11 @@
 {
   "name": "vertical",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "description": "",
   "main": "index.js",
   "scripts": {
     "test": "node --test test.mjs vertical.test.mjs",
+    "test:viario": "python audit/viarioP0.py && node audit/paso14.mjs",
     "build": "node build.mjs"
   },
   "keywords": [],

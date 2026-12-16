@@ -1,3 +1,4 @@
+import {viario} from './viarioP0'
 import {casa14,paseo14} from './marina14'
 import {gate} from './urban'
 import gis from './ribeira14.json'
@@ -15,7 +16,10 @@ window.exportar=async()=>{
  build(scene)
  barrio(scene,batch)
  export12(scene,batch,data)
- for(const [key,y,color] of [['ground',-.16,0x999e76],['roads',.04,0x696b6c],['water',-4.4,0x35727d]]){
+ for(const name of ['Calzadas','Sendas']){
+  const q=batch();viario(q,name);const m=q.mesh();m.name='Marina_'+name;scene.add(m)
+ }
+ for(const [key,y,color] of [['ground',-.16,0x999e76],['water',-4.4,0x35727d]]){
   const b=batch()
   for(const tri of terrain[key])b.tri(...tri.map(([x,z])=>[x,y,z]),color)
   const m=b.mesh();m.name='Superficie_'+key;scene.add(m)
@@ -26,8 +30,13 @@ window.exportar=async()=>{
  for(const id of Object.keys(gis.build)){
   const b=batch();casa14(b,id,true);const m=b.mesh();m.name='Marina_'+id;scene.add(m)
  }
+ const light=batch()
+ light.block(-53.46,-.17,300.72,.105,2.7,.105,0x35444a)
+ light.block(-53.46,2.48,300.72,.34,.74,.32,0x35444a)
+ light.block(-53.46,3,300.89,.14,.14,.04,0xc45b41)
+ const signal=light.mesh();signal.name='Semaforo_1227767482';scene.add(signal)
  const bank=batch();paseo14(bank,true);const quay=bank.mesh();quay.name='Marina_Orillas';scene.add(quay)
- for(const [k,h,c] of [['Auga',-4.4,0x366866],['Terra',-.16,0xa9a38b],['Calzadas',.04,0x55585a],['Sendas',.045,0xcac0b2]]){
+ for(const [k,h,c] of [['Auga',-4.4,0x366866],['Terra',-.16,0xa9a38b]]){
   const q=batch()
   for(const tri of floors[k])q.tri(...tri.map(([x,z])=>[x,h,z]),c)
   const m=q.mesh();m.name='Marina_'+k;scene.add(m)

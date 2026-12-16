@@ -60,42 +60,6 @@ export function district({ box, put, ball, col, street, mats, layer }) {
     metalness: 0.14,
   });
   layer("streets");
-  let y = 0.006;
-  for (let [id, [kind, pts]] of Object.entries(sector.road)) {
-    let w =
-      kind === "primary"
-        ? 4.15
-        : kind === "primary_link"
-          ? 3.45
-          : kind === "service"
-            ? 1.9
-            : 2.55;
-    street(pts, w + 1.4, y - 0.06, "walk");
-    street(pts, w, y, "road");
-    y += 0.001;
-    for (let i = 1; i < pts.length; i++) {
-      let [x, z] = pts[i - 1],
-        [u, v] = pts[i],
-        d = Math.hypot(u - x, v - z),
-        rot = -Math.atan2(v - z, u - x);
-      if (d > 12 && kind === "primary")
-        for (let j = 3; j < d - 2; j += 5)
-          box(
-            x + ((u - x) * j) / d,
-            0.04,
-            z + ((v - z) * j) / d,
-            2.1,
-            0.012,
-            0.09,
-            0xdedbc8,
-            0,
-            rot,
-          );
-    }
-  }
-  for (let i = 0; i <= 9; i++)
-    box(31.67, 0.094, -13 - i * 2.52, 4.75, 0.012, 0.08, 0xfffcde);
-  box(31.65, -0.027, -24.3, 5.3, 0.102, 25.9, "road");
   for (let i of [1, 3, 4, 7, 8]) {
     let z = -11.8 - i * 2.52;
     const paint=[0x405767,0x9d372b,0x617577,0xcacdd0][i%4]

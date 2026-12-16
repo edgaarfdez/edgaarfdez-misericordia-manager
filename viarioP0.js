@@ -1,0 +1,57 @@
+import mesh from './viarioP0.json'
+// Posiciones milimétricas compartidas. Las dos salidas usan la misma rasante.
+// Transición de la sección de tablero (ponte14.py) a la calle del municipio.
+function point(x,z,h){
+ x/=1000;z/=1000
+ const apron=Math.max(0,1-Math.max(0,309-z,z-491)/10)
+ const y=h===198?.078+.120*apron-.026*Math.min(1,Math.max(0,(z-540)/5)):h===61?.04+.021*apron:h/1000
+ return [x,Math.max(0,z-540)*.08+y,z]
+}
+export function viario(b,part){
+ for(const [name,c,h,v] of mesh.surfaces){
+  if(part && part!==(h===61?'Calzadas':'Sendas'))continue
+  for(let i=0;i<v.length;i+=6)
+   b.tri(point(v[i],v[i+1],h),point(v[i+2],v[i+3],h),point(v[i+4],v[i+5],h),c)
+ }
+ if(part==='Calzadas')return
+ const w=mesh.walls
+ for(let i=0;i<w.length;i+=6){
+  const [x,z,u,v,lo,hi]=w.slice(i,i+6)
+  b.quad(point(x,z,hi),point(x,z,lo),point(u,v,lo),point(u,v,hi),0xa79f8f)
+ }
+}
+
+// Cada caja contiene los tres vértices completos de sus triángulos, incluso en los
+// límites entre celdas. Se envían en un solo lote las cajas que tocan el frustum.
+import * as T from 'three'
+export function sectorizar(m){
+ const g=m.geometry,p=g.attributes.position,map=new Map(),v=new T.Vector3()
+ for(let i=0;i<p.count;i+=3){
+  const key=Math.floor(p.getX(i)/52)+1024*Math.floor(p.getZ(i)/52)
+  if(!map.has(key))map.set(key,{bounds:new T.Box3(),idx:[],active:true})
+  const group=map.get(key)
+  for(let j=i;j<i+3;j++){
+   group.bounds.expandByPoint(v.fromBufferAttribute(p,j))
+   group.idx.push(j)
+  }
+ }
+ const index=new T.BufferAttribute(Uint32Array.from({length:p.count},(_,i)=>i),1).setUsage(T.DynamicDrawUsage)
+ g.setIndex(index)
+ const frustum=new T.Frustum(),matrix=new T.Matrix4()
+ m.onBeforeRender=(renderer,scene,camera)=>{
+  matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(m.matrixWorld)
+  frustum.setFromProjectionMatrix(matrix)
+  let changed=false
+  for(const s of map.values()){
+   const active=frustum.intersectsBox(s.bounds)
+   if(s.active!==active)changed=true
+   s.active=active
+  }
+  if(!changed)return
+  let n=0
+  for(const s of map.values())if(s.active){index.array.set(s.idx,n);n+=s.idx.length}
+  g.setDrawRange(0,n)
+  index.needsUpdate=true
+ }
+ return m
+}

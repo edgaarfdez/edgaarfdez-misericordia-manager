@@ -1,8 +1,10 @@
+import {compactar} from './compactar.mjs'
 import { build } from "esbuild";
 import fs from "node:fs";
 let result = await build({
   entryPoints: ["start.js"],
   bundle: true,
+  plugins:[compactar],
   write: false,
   minify: true,
   legalComments: "inline",

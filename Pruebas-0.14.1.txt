@@ -1,0 +1,173 @@
+Misericordia Manager 0.14.1 · P0 · 17/12/2026
+Base 23f9f0b6d4a907ccbc7c71c61674057837269ca1. Compilación con npm run build.
+Perímetro y atlas sin cambios. No se recibió la captura del parte. El encuadre del usuario queda pendiente.
+18 de las 64 celdas tuvieron solapes potenciales entre rectángulos de calzada y senda de la base. Ver audit/solapes0141.csv.
+La comprobación nueva cubre la partición horizontal generada y los cantos. No certifica ausencia de todo cruce entre objetos tridimensionales de la ciudad.
+Inspección de vistas de control, ambas aproximaciones al puente y movimiento en D4. No se aprecia parpadeo del viario en la secuencia. Superficies animadas de agua excluidas de la prueba de píxeles.
+El barrido utiliza el volumen del ensayo del juego. No mide las dimensiones reales de los tronos.
+SHA-256 Blender recompuesto y reabierto en Blender 4.3.2
+12671b204e2aa6a7035e38b77c9f719f9f98e50afc1a9b08a9ddf3972b1c7952
+
+
+npm test
+
+> vertical@0.14.1 test
+> node --test test.mjs vertical.test.mjs
+
+✔ inicio 5000 EUR, 600, 20 EUR (2.32037ms)
+✔ cuota única de 12000 y año de 52 semanas (3.607606ms)
+✔ cuota dentro del rango y cambio posterior al cobro para año siguiente (2.698017ms)
+✔ presupuesto no mueve efectivo (0.190559ms)
+✔ gasto real y rechazo sin mutar (0.267105ms)
+✔ campaña cambia saldo y cofrades, sin límite artificial de acciones (0.30372ms)
+✔ Jueves Santo 2027 y 2028 se calculan correctamente (0.13725ms)
+✔ guardado separado, recuperación exacta (0.964074ms)
+✔ rechazo estado dañado (0.208954ms)
+✔ una sola modificación anual de cuota (1.691832ms)
+✔ compra y mantenimiento del inventario (0.427595ms)
+✔ 52 semanas, cuotas exactas, cero duplicados, gastos y conservación (12.006483ms)
+✔ centimos y cuotas tras campaña (0.643945ms)
+✔ cada acto solo una vez, recompensa al cierre de su semana (1.065427ms)
+✔ deuda y recuperación sin destitución (0.369083ms)
+✔ límite del almacén y protección (1.271447ms)
+✔ 12 temporadas, conciliación y 36 actos (613.02469ms)
+✔ reserva, escritura concurrente e independencia del legado (1.257342ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 731.417128
+
+npm run test:viario
+
+> vertical@0.14.1 test:viario
+> python audit/viarioP0.py && node audit/paso14.mjs
+
+Caras 27547 cantos 9976 solapes de área positiva 0 m² 0.0
+Ambos estribos continuos, 83 perfiles por extremo, muros fuera del tablero
+Eje principal entre el nudo y el puente continuo. Normales, materiales y cambio de rasante OK
+Ida 22 segmentos, 234.71 m
+Vuelta 15 segmentos, 233.38 m
+terreno y mobiliario 109818 triángulos, 0 contactos
+puerta 4084 triángulos, 0 contactos
+orillas 5390 triángulos, 0 contactos
+puente 0 11367 triángulos, 0 contactos
+edificios 0 3381 triángulos, 0 contactos
+puente 1 29875 triángulos, 0 contactos
+edificios 1 6305 triángulos, 0 contactos
+
+Movimiento y capturas nuevas
+D4 · 8 posiciones repetidas de ida y vuelta sin diferencias de píxeles en la ventana central de 67 × 70.
+42 capturas con contenido y dimensiones correctas.
+
+Mapa
+1280 OK []
+390 OK []
+
+Táctil
+Chromium táctil emulado, 390 × 844. Inicio, puente, gesto, Carlos V y regreso a capilla sin errores JS.
+
+Navegación, HUD y guardado
+VIVEIRO / GALICIA
+Misericordia
+MANAGER
+Continuar
+Nueva partida
+Partidas guardadas
+Tutorial
+Logros y récords
+Enciclopedia cofrade
+Configuración
+Información y créditos
+Volver a la app oficial
+Reconstrucción parcial · © OpenStreetMap · ODbL · DGC · IGN
+16.998 €
+CAJA
+602
+COFRADES
+71 %
+SATISFACCIÓN
+29 ene 2027
+SEMANA 5 / 52
+1
+NIVEL
+Economía
+Irmandade
+Calendario
+Patrimonio
+Mercado
+Avanzar semana
+OK
+Reapertura OK
+HUD 844 390 OK
+HUD 667 375 OK
+HUD 390 844 OK
+HUD 1280 720 OK
+Cancelación OK
+Controles OK
+Exportación JSON OK
+benchmark.py ausente, medición independiente en audit/capilla.py
+Recuperación en contexto limpio OK
+
+Blender
+Objetos, mallas únicas y caras únicas 3919 313 705817
+Ponte 23 objetos, 18206 caras, 9 bóvedas, sin caras degeneradas
+Blender 4.3.2
+
+Control histórico 0.14.0 (capturas pre14 y post14)
+Atlas 64, 752 asignaciones, 8 edificios propios, eje continuo 180.787 m
+LOD 0 999 muestras interiores de eje, calzada nominal 8,30 m, distancia mínima eje a vértices a altura de ensayo 5.25 m
+LOD 1 999 muestras interiores de eje, calzada nominal 8,30 m, distancia mínima eje a vértices a altura de ensayo 5.25 m
+42 capturas válidas. Paso del volumen de ensayo por 12 posiciones por versión.
+
+Chromium SwiftShader, sin GPU ni móvil físicos. Calidad media, 1060 × 680 y 390 × 844.
+Total de triángulos enviados en 18 vistas de escritorio, 3 836 297 → 2 955 613. En 3 vistas estrechas, 411 100 → 330 038.
+El recorte espacial reduce trabajo visible aunque aumenta la geometría residente. Los segundos incluyen esperas y captura, no son FPS.
+Vista [llamadas, triángulos, geometrías, texturas] segundos errores
+0.14.0
+capilla [70, 256893, 89, 16] 3.51 []
+cenital [74, 270260, 89, 16] 1.25 []
+nudo [53, 243359, 89, 16] 1.12 []
+ramal [20, 154767, 89, 16] 0.92 []
+tramo [23, 166068, 91, 16] 0.89 []
+colegio [12, 109399, 90, 17] 0.92 []
+oeste [3, 42464, 89, 17] 0.58 []
+desdePuente [90, 374755, 91, 17] 0.95 []
+este [7, 164409, 99, 17] 0.84 []
+puerta [7, 164490, 99, 17] 0.63 []
+muelle [7, 145862, 105, 17] 0.53 []
+calle [79, 314609, 94, 17] 1.22 []
+retorno [28, 261280, 116, 18] 1.32 []
+B1 [65, 330881, 99, 18] 1.45 []
+A3 [15, 140193, 102, 18] 0.63 []
+D7 [11, 195196, 115, 18] 1.17 []
+zoom [26, 194881, 96, 18] 0.99 []
+zoom2 [84, 306531, 101, 18] 1.35 []
+movilCapilla [35, 204247, 101, 18] 1.02 []
+movilPuente [5, 43153, 99, 18] 0.48 []
+movilEste [6, 163700, 111, 18] 0.8 []
+0.14.1
+capilla [67, 185722, 86, 14] 5.8 []
+cenital [71, 199943, 86, 14] 2.34 []
+nudo [49, 168650, 86, 14] 2.07 []
+ramal [16, 80986, 86, 14] 1.91 []
+tramo [19, 93459, 88, 14] 1.16 []
+colegio [8, 66164, 87, 15] 1.35 []
+oeste [3, 39039, 86, 15] 0.76 []
+desdePuente [87, 311174, 88, 15] 1.48 []
+este [7, 163178, 96, 15] 1.57 []
+puerta [7, 163673, 96, 15] 1.1 []
+muelle [7, 141499, 102, 15] 0.9 []
+calle [76, 246523, 91, 15] 2.04 []
+retorno [28, 243093, 113, 16] 2.7 []
+B1 [62, 260158, 96, 16] 2.19 []
+A3 [12, 66282, 99, 16] 0.88 []
+D7 [11, 165360, 112, 16] 1.64 []
+zoom [22, 119473, 93, 16] 0.96 []
+zoom2 [81, 241237, 98, 16] 2.04 []
+movilCapilla [31, 129442, 98, 16] 1.68 []
+movilPuente [4, 38691, 96, 16] 0.57 []
+movilEste [6, 161905, 108, 16] 1.31 []

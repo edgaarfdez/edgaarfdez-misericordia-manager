@@ -182,8 +182,6 @@ function segments(paths,fn){
 export function paseo12(b,data,fine=true,foliage=false){
  const B=b.block
  calle(b,fine,segments,strip)
- for(const tri of strip.yards)b.tri(...tri.map(([x,z])=>[x,.017,z]),0xb3a99b)
- for(const tri of strip.quay)b.tri(...tri.map(([x,z])=>[x,.026,z]),0xc7bca9)
  for(const [x,z,r] of [...strip.trees,...grove]){
   const seed=Math.sin(x*.88+z*.074),R=r||(x>174&&z<66&&z>0?3.16:2.08)+seed*.32
   B(x,-.16,z,.22,3.8,.22,0x645040)
@@ -198,19 +196,6 @@ export function paseo12(b,data,fine=true,foliage=false){
    b.tri([x,.089,z],pt(.2*Math.PI*k),pt(.2*Math.PI*(k+1)),0x817e61)
   }
  }
- for(const tri of strip.paving)b.tri(...tri.map(([x,z])=>[x,.078,z]),0xcbbfac)
- segments(strip.curb,(L,a,p)=>B(...p(L/2,.034),L+.014,.085,.2,0xded7c7,a))
- segments(strip.axis,(L,a,p)=>{
-  for(let l=1.5;l<L-1;l+=5)B(...p(l,.043),2,.008,.102,0xf7f4df,a)
- })
- for(const [x,z,a] of [[192.79,89.52,-.4],[95.68,134.56,-.56],[26.98,184,-.77]]){
-  for(let i=-3;i<=3;i++)B(x-i*.68*Math.sin(a),.059,z+i*.68*Math.cos(a),3.7,.014,.37,chalk,a)
- }
- segments(strip.walk,(L,a,p)=>{
-  const n=Math.ceil(L/2.5)
-  for(const m of [-1,1])B(...p(L/2,.08,1.58*m),L,.023,.24,0xb09075,a)
-  if(fine)for(let k=0;k<n;k++)B(...p(k*L/n,.079),.031,.01,2.94,0x918675,a)
- })
  // Rock revetment follows the original shoreline. Positive offsets face water.
  segments(strip.bank,(L,a,p)=>{
   B(...p(L/2,-.27,-.23),L+.04,.39,.62,0xafa998,a)
@@ -255,12 +240,7 @@ export function paseo12(b,data,fine=true,foliage=false){
  }
  for(const [id,type,p] of strip.zones){
   if(p.length!==4)continue
-  if(type==='parking'){
-   if(id==='204245898')for(let m of [0,2])segments([[p[m],p[m+1]]],(L,a,P)=>{
-    for(let n=1;n<L-1;n+=2.54)B(...P(n,.082,-2.36),.07,.01,4.4,chalk,a)
-   })
-   continue
-  }
+  if(type==='parking')continue
   b.flat(p,()=>.079,id==='1030529868'?0xb27b6c:0x998e88)
   segments([[...p,p[0]]],(L,a,P)=>B(...P(L/2,.081),L,.013,.105,chalk,a))
   if(id==='413171949'){

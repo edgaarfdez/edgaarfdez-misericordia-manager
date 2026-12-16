@@ -1,3 +1,4 @@
+import {viario,sectorizar} from './viarioP0'
 import {casa14,paseo14,coronacion} from './marina14'
 import {radial} from './landro'
 import {estuary,ponte,masonry} from './landro'
@@ -104,7 +105,10 @@ export function batch() {
 function base() {
   let b = batch();
   b.flat(data.edge,()=>-4.8,0x275662)
-  for(const [id,type,x,z] of data.items){
+  for(const [id,type,roadX,roadZ] of data.items){
+    // El nodo OSM indica el cruce. Situar el soporte fuera del eje y del paso de peatones.
+    const lateral=id==='1227767482'&&type==='traffic_signals'
+    const x=lateral?-53.46:roadX,z=lateral?300.72:roadZ
     if(furniture.has(id))continue
     const y=H(z),B=b.block
     if(type==='bench'){
@@ -120,7 +124,6 @@ function base() {
       else B(x,y+3,z+.17,.14,.14,.04,0xc45b41)
     }
   }
-  for(const [id,type,p] of data.zones)b.flat(p,z=>H(z)-.085,type==='plaza'?0xcdbb9e:type==='parking'?0x999994:type==='pitch'?0x639774:0x729459)
   for (let p of data.land) b.flat(p, (z) => -0.16, 0x999e76);
   // Terrain east of the break in grade is clipped in the generator
   b.flat(data.hill, (z) => H(z) - 0.12, 0xb7ac94);
@@ -188,41 +191,11 @@ function base() {
     const a=Math.atan2(v-z,u-x),dx=Math.sin(a)*.033,dz=-Math.cos(a)*.033
     b.quad([x+dx,H(z)+.023,z+dz],[u+dx,H(v)+.023,v+dz],[u-dx,H(v)+.023,v-dz],[x-dx,H(z)+.023,z-dz],0xb8a991)
   }
-  for (let [id, type, w, p] of data.roads) {
-    if (["104365462","561891597","561891598"].includes(id)) continue;
-    for (let i = 1; i < p.length; i++) {
-      let [x, z] = p[i - 1],
-        [u, v] = p[i],
-        d = Math.hypot(u - x, v - z);
-      if (!d || (Math.max(z, v) < 175 && Math.abs(x) < 53 && z > -48)) continue;
-      let a = (v - z) / d,
-        c = (x - u) / d;
-      for (let r of [w / 2 + 0.68, w / 2]) {
-        const edge = (x, z, s) => [
-          x + a * r * s,
-          H(z) + (r > w / 2 ? -0.065 : 0.04),
-          z + c * r * s,
-        ];
-        b.quad(
-          edge(x, z, -1),
-          edge(x, z, 1),
-          edge(u, v, 1),
-          edge(u, v, -1),
-          r > w / 2
-            ? 0xc2b59d
-            : w > 4
-              ? 0x696b6c
-              : type === "steps"
-                ? stone
-                : 0xc9bea5,
-        );
-      }
-    }
-  }
+  viario(b)
   paseo(b,H,data)
   let surface = b.mesh();
   surface.castShadow = false;
-  return radial(estuary(surface));
+  return sectorizar(estuary(surface));
 }
 export function fits(w, h) {
   return w <= 3.9 && h <= 3.2 + Math.sqrt(4 - (w * w) / 4);

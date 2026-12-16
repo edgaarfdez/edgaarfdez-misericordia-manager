@@ -1,9 +1,9 @@
 import * as T from 'three'
-import roads from './viario.json'
+
 export function jardin(group,batch,local,rand,materialize){
- const b=batch(),g=batch(),slate=0x5c6066,walk=0xc6bfb1,grass=0x819251,paint=0xedece2,iron=0x343936
+ const b=batch(),slate=0x5c6066,walk=0xc6bfb1,grass=0x819251,paint=0xedece2,iron=0x343936
  const path=a=>Array.from({length:a.length/2},(_,i)=>local(a.slice(i*2,i*2+2)))
- function plane(y,k,...a){g.flat(path(a),()=>y,k)}
+
  function line(a,y,t,w,k){
   let p=path(a)
   for(let i=1;i<p.length;i++){
@@ -11,51 +11,11 @@ export function jardin(group,batch,local,rand,materialize){
    b.block((x+u)/2,y,(z+v)/2,Math.hypot(u-x,v-z)+.03,t,w,k,Math.atan2(v-z,u-x))
   }
  }
- for(let j=0;j<2;j++)for(let tri of roads[j])g.flat(tri.map(local),()=>j?.066:.052,j?slate:walk)
- plane(.046,0xb6aea1,429,359,753,372,818,799,657,831,513,737,425,665)
- plane(.058,0xb6b0a7,517,530,645,536,653,726,523,736)
- plane(.055,0x939d63,430,366,525,371,514,726,429,669)
- plane(.059,0xbbada0,431,550,474,549,469,662,428,660)
- plane(.061,0x8c975e,365,474,421,476,415,617,355,615)
- plane(.05,0xc3b9a7,321,469,367,470,356,618,322,574)
- plane(.056,0x9a9e60,160,452,295,486,289,593,236,648,55,797,0,785,-20,421)
- plane(.062,walk,284,490,292,497,286,599,277,608,276,585)
- plane(.051,0xada99d,109,170,269,253,262,449,124,413,104,385)
- plane(.049,0xaeaaa1,330,174,438,192,424,473,316,470)
- plane(.072,slate,84,375,130,393,175,411,264,438,282,455,267,481,246,474,158,465,86,451)
- plane(.074,slate,265,448,307,463,286,374,267,369)
- plane(.078,walk,237,480,250,460,266,466,257,481)
- plane(.072,walk,288,581,292,606,271,632,264,615)
- plane(.073,walk,305,589,322,625,288,627)
- plane(.075,grass,306,600,316,622,292,623)
- plane(.059,0xb7af9f,517,372,752,372,755,585,655,622,519,538)
- plane(.077,0xb9a997,366,478,392,478,386,609,364,609)
- plane(.078,0x829759,368,491,393,490,391,579,364,579)
- plane(.078,0xb8a894,156,482,187,492,149,552,65,608,60,596,135,542)
- plane(.079,0xb8a894,164,534,186,537,174,580,207,595,197,603,155,587)
- plane(.081,walk,326,470,367,480,365,493,329,488)
  for(let [u,v] of [[152,464],[185,474],[55,628],[89,625],[388,644]]){
   for(let j=0;j<4;j++)line([u,v+j*.4,u+5,v+j*.4],.49,.08,.096,0xa4784d)
   for(let j=0;j<3;j++)line([u,v,u+5,v],.64+j*.14,.11,.08,0x92613b)
   for(let j of [1,4])line([u+j,v,u+j,v+1.4],0,.49,.09,iron)
  }
- plane(.067,0x929857,171,599,260,632,209,683,152,634)
- plane(.069,walk,184,610,255,635,219,677,165,634)
- plane(.073,0x819656,239,650,257,634,263,638,237,672,217,676)
- 
- 
- plane(.074,slate,187,775,258,709,278,665,320,631,370,658,422,697,400,716,347,710,313,732,282,798,243,825)
- plane(.081,walk,247,743,282,676,294,669,314,673,311,686,275,755,262,762,249,755)
- plane(.086,grass,251,743,286,679,294,673,310,676,307,686,272,752,262,758,252,753)
- for(let [u,v,a] of [[307,469,.035],[317,220,.05],[167,802,.74],[237,801,-.52],[266,445,.34],[110,382,.06]]){
-  let [x,z]=local([u,v])
-  for(let j=-3;j<=3;j++)b.block(x+.78*j*Math.cos(a+.37),.091,z+.78*j*Math.sin(a+.37),.41,.016,5.62,paint,a+.37)
- }
- for(let j=0;j<6;j++){
-  line([280+j*2,657+j*4,316-j*.38,659+j*4],.092,.014,.3,paint)
-  line([367+j*6,681+j*4,359+j*5.8,697+j*3],.09,.014,.29,paint)
- }
- for(let j=0;j<11;j++)line([434+j*19,722+j*12.7,443+j*19,728+j*12.7],.092,.016,.115,paint)
  for(let a of [[-8,426,35,442,61,450,165,470,187,478],[10,443,25,576,77,640,130,658],[434,359,520,364,510,705],[352,586,351,618,417,619,425,475],[517,734,526,528,695,532],[439,373,430,665],[195,609,178,631,210,664,233,678,267,638]]){
   line(a,0,.81,.26,0xdbd3bc);line(a,.81,.1,.34,0xab9d80)
   for(let y of [1,1.71])line(a,y,.05,.05,iron)
@@ -115,5 +75,5 @@ export function jardin(group,batch,local,rand,materialize){
  let shade=new T.InstancedMesh(new T.PlaneGeometry(2,2).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:new T.CanvasTexture(sh),transparent:true,depthWrite:false}),shadows.length)
  shadows.forEach(([x,z,r],i)=>{o.position.set(x,.12,z);o.rotation.set(0,0,0);o.scale.setScalar(r);o.updateMatrix();shade.setMatrixAt(i,o.matrix)})
  group.add(shade)
- materialize(g,'Suelos',2);materialize(b,'Cierres y viario',0)
+ materialize(b,'Cierres y viario',0)
 }

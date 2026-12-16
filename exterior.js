@@ -30,14 +30,6 @@ export function calle(b,fine,segments,strip){
   box(-.18,1.44,0,2.04,.08,1.39,body)
   box(-.18,.92,0,.1,.54,1.61,body)
  }
- // Junta longitudinal y losas alternas en la banda del paseo ya cartografiada.
- segments(strip.walk,(L,a,p)=>{
-  const n=Math.ceil(L/2.5)
-  for(let i=0;i<n;i++){
-   const l=(i+.5)*L/n
-   for(const s of [-1,1]){const pt=(u,v)=>p(l+u*(L/n-.024)*.5,.092,s*.734+v*.7235);b.quad(pt(-1,-1),pt(1,-1),pt(1,1),pt(-1,1),[0xd5caba,0xcac0b1,0xcfc6b6][(i+1+s)%3])}
-  }
- })
  segments(strip.bank,(L,a,p)=>{
   B(...p(L/2,.116,-.23),L,.105,.69,granite,a)
   if(fine)for(let i=0;i<L;i+=1.65)B(...p(i,.221,-.23),.022,.006,.67,0x746e63,a)
