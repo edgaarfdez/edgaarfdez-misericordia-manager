@@ -84,7 +84,14 @@ export function manzana(b,id,fine){
       if(fine)b.quad(up(A,1.08),up(B,1.08),up(B,1.16),up(A,1.16),chalk)
      }
     }
-    panel(L/2,.22,.07,L-.45,2.65,glass[2])
+    // Chaflán de 2736716PJ1323N. Zócalo comercial retranqueado entre los pilares.
+    panel(L/2,.15,.07,L-.45,2.62,glass[2])
+    if(fine){
+     for(let k=0;k<=4;k++)box(.22+(L-.44)*k/4,.08,.105,.094,2.67,.17,metal)
+     box(L/2,2.72,.24,L-.07,.52,.56,red)
+     box(L/2,3.24,.29,L,.082,.66,chalk)
+     box(L/2,2.18,.16,L-.4,.07,.07,metal)
+    }
     return
    }
    for(let f=0;f<h;f++){
@@ -102,6 +109,18 @@ export function manzana(b,id,fine){
      if(i===28&&front&&k===0)panel(l,y,.035,w,3,chalk)
      panel(l,Y,D,W,H,entry?0x4c4039:glass[(i+j+f*7+k)%5])
      if(!fine)continue
+     // Galerías y persianas. La apertura concreta es una estimación estable.
+     if(front&&f>0&&tall&&!bay&&W>.8){
+      const trim=i===25?0x344c44:i===4?0x883430:i===2?0x624938:0xe5dccb
+      for(const m of [-1,1])box(l+m*(W*.5+.043),Y-.04,.068,.084,H+.11,.17,trim)
+      box(l,Y+H,.077,W+.17,.145,.2,trim)
+      const lowered=(i*17+k*13+f*7+j)%8
+      if(lowered<4&&(i+j+f*7+k*3)%9!==0){
+       const drop=.18+.23*lowered
+       panel(l,Y+H-drop,D+.041,W,drop,0xd7d3c8)
+       panel(l,Y+H-drop,D+.044,W,.038,0x948e84)
+      }
+     }
      if(bay){
       box(l,y,.304,w-.04,.155,.65,black?metal:chalk)
       for(const m of [-1,1]){
@@ -109,6 +128,18 @@ export function manzana(b,id,fine){
        b.quad(pos(q,Y,.115),pos(q,Y,.52),pos(q,Y+H,.52),pos(q,Y+H,.115),glass[(i+f)%5])
       }
       if(i===13||i===8||i===10)for(let j=1;j<=3;j++)panel(l,Y+H*j/5,D+.023,W,.044,frame)
+     }
+     if(shop&&W>1.3){
+      // Alternar cristal y cierres con lamas en los bajos, sin rotular negocios.
+      if((j+k+i)%4===1){
+       panel(l,.14,.123,W-.09,2.43,0x888987)
+       for(let r=1;r<13;r++)panel(l,.14+.18*r,.132,W-.09,.019,0x626569)
+      }else{
+       panel(l,.17,.117,W-.12,1.67,0x40525b)
+       panel(l,.17,.124,W-.11,.28,0x656462)
+       for(let m of [-1,0,1])box(l+m*(W-.15)/2,.14,.139,.058,2.4,.069,metal)
+       box(l,1.84,.147,W-.08,.09,.09,metal)
+      }
      }
      if(shop||entry){
       for(const m of [-1,1])box(l+m*(W/2+.015),.08,.136,.11,H,.31,black?metal:0xbdb6a9)

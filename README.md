@@ -1,6 +1,8 @@
 # Misericordia Manager
 
 ## 0.13.0 · Oeste y norte
+[Jugar sin conexión](Misericordia-0.13.0.html) · [Atlas](Atlas-0.13.0.html) · [Comparativa](Comparativa-0.13.0.jpg) · Ejecutar `python empaquetar0130.py` para recuperar el ZIP y el Blender.
+
 Véanse [la entrega](LEEME-0130.md), [las pruebas](Pruebas-0.13.0.txt) y [el orden territorial](RUTA.md).
 
 

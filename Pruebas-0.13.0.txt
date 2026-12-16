@@ -1,30 +1,29 @@
-Misericordia Manager 0.13.0 · 16/12/2026
-Compilación npm run build correcta con las dependencias de 0.12.0.
-Chromium 131.0.6778.0 SwiftShader, calidad media. 14 vistas de escritorio 1060 × 680 y 2 móviles emuladas 390 × 844 por versión. En escritorio se pasa de 365 a 379 llamadas y de 2661693 a 2834143 triángulos (+6,48 %). Móvil mantiene 17 y 18 llamadas. No se midieron FPS físicos. Los segundos de los registros incluyen captura.
-Blender 4.3.2 reabierto con 280 mallas únicas no vacías y 614516 caras. No implica certificación de mallas estancas.
-Se comprobó la asignación del atlas y las 24 vistas históricas de validar12.py. Sin cambios en los identificadores de las 64 celdas.
+Misericordia Manager 0.13.0 · Consolidación del oeste y norte · 16/12/2026
+Base c9615e95cedde74b0fce66ef8210f51017e7740e. Compilación npm run build correcta con las dependencias de la base. Node y Playwright Python con Chromium 131.0.6778.0 y SwiftShader. Calidad media. Ambas versiones se han compilado y capturado con audit/pulido.py a 1060 × 680 y 390 × 844.
+14 vistas de escritorio, suma de 365 a 379 llamadas y de 2661693 a 2945667 triángulos (+10,67 %). Dos móviles emuladas, de 273525 a 285531 triángulos (+4,39 %), 35 llamadas en ambas. Sin medición de FPS físicos. Los tiempos incluyen la captura.
+Pruebas de mapa, partida, guardado, restauración, controles, atlas, capilla y regresión geométrica. validar12.py superó 24 capturas históricas. Las cámaras a pie de calle son de auditoría. Sin validación exhaustiva de rasantes, traseras, medianeras ni cruces entre todas las mallas. No hay benchmark.py en la base.
 
 > vertical@0.13.0 test
 > node --test test.mjs vertical.test.mjs
 
-✔ inicio 5000 EUR, 600, 20 EUR (1.199618ms)
-✔ cuota única de 12000 y año de 52 semanas (5.088403ms)
-✔ cuota dentro del rango y cambio posterior al cobro para año siguiente (3.76406ms)
-✔ presupuesto no mueve efectivo (0.245282ms)
-✔ gasto real y rechazo sin mutar (0.423084ms)
-✔ campaña cambia saldo y cofrades, sin límite artificial de acciones (0.486341ms)
-✔ Jueves Santo 2027 y 2028 se calculan correctamente (0.192515ms)
-✔ guardado separado, recuperación exacta (1.511791ms)
-✔ rechazo estado dañado (0.576451ms)
-✔ una sola modificación anual de cuota (2.958547ms)
-✔ compra y mantenimiento del inventario (0.525044ms)
-✔ 52 semanas, cuotas exactas, cero duplicados, gastos y conservación (17.751591ms)
-✔ centimos y cuotas tras campaña (1.076842ms)
-✔ cada acto solo una vez, recompensa al cierre de su semana (1.538037ms)
-✔ deuda y recuperación sin destitución (0.637303ms)
-✔ límite del almacén y protección (2.481504ms)
-✔ 12 temporadas, conciliación y 36 actos (1035.51267ms)
-✔ reserva, escritura concurrente e independencia del legado (1.533693ms)
+✔ inicio 5000 EUR, 600, 20 EUR (3.498653ms)
+✔ cuota única de 12000 y año de 52 semanas (8.327766ms)
+✔ cuota dentro del rango y cambio posterior al cobro para año siguiente (4.88458ms)
+✔ presupuesto no mueve efectivo (0.331867ms)
+✔ gasto real y rechazo sin mutar (0.698532ms)
+✔ campaña cambia saldo y cofrades, sin límite artificial de acciones (0.701626ms)
+✔ Jueves Santo 2027 y 2028 se calculan correctamente (0.331505ms)
+✔ guardado separado, recuperación exacta (1.662732ms)
+✔ rechazo estado dañado (0.549673ms)
+✔ una sola modificación anual de cuota (4.952208ms)
+✔ compra y mantenimiento del inventario (0.590778ms)
+✔ 52 semanas, cuotas exactas, cero duplicados, gastos y conservación (29.080364ms)
+✔ centimos y cuotas tras campaña (1.052609ms)
+✔ cada acto solo una vez, recompensa al cierre de su semana (1.408779ms)
+✔ deuda y recuperación sin destitución (0.635461ms)
+✔ límite del almacén y protección (2.032741ms)
+✔ 12 temporadas, conciliación y 36 actos (1085.578375ms)
+✔ reserva, escritura concurrente e independencia del legado (3.14851ms)
 ℹ tests 18
 ℹ suites 0
 ℹ pass 18
@@ -32,10 +31,7 @@ Se comprobó la asignación del atlas y las 24 vistas históricas de validar12.p
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1262.944192
-1400 64 fichas OK
-390 64 fichas OK
-64
+ℹ duration_ms 1348.194547
 1280 OK []
 390 OK []
 VIVEIRO / GALICIA
@@ -78,20 +74,43 @@ Controles OK
 Exportación JSON OK
 benchmark.py ausente, medición independiente en audit/capilla.py
 Recuperación en contexto limpio OK
+1400 64 fichas OK
+390 64 fichas OK
+Copas 7 vehículos 11
+Longitud exterior en metros 0.00045802567904490595
+walk 314.77 m
+Longitud exterior en metros 0.0
+bank 326.08 m
+64 celdas, 752 asignaciones, 33 edificios, 85 cuerpos en 23 modelos, 11 vehículos, 32 capturas OK
+Objetos, mallas únicas y caras únicas 3886 280 631056
+Caras de área < 1e-9 en 23 edificios y paseo 0
 vista,llamadas antes,triángulos antes,llamadas después,triángulos después
-B1,65,314955,66,327439
-B1p,30,221135,31,232439
-A1,23,226727,24,246561
-A1p,26,217242,27,233126
-A2,23,212561,24,232311
-A2p,12,158532,13,176016
-A3,10,130831,11,137865
-A3p,9,95908,10,103318
-B2,44,249787,45,266131
-B2p,22,180038,23,193322
-B3,16,139371,17,146605
-B3p,11,96812,12,104682
-C3,18,145115,19,151569
-C3p,56,272679,57,282759
-movilA2,17,141466,17,146700
-movilB3,18,132059,18,136543
+B1,65,314955,66,335063
+B1p,30,221135,31,240063
+A1,23,226727,24,263101
+A1p,26,217242,27,248946
+A2,23,212561,24,248851
+A2p,12,158532,13,192556
+A3,10,130831,11,139097
+A3p,9,95908,10,104550
+B2,44,249787,45,281951
+B2p,22,180038,23,200946
+B3,16,139371,17,147837
+B3p,11,96812,12,105914
+C3,18,145115,19,152801
+C3p,56,272679,57,283991
+movilA2,17,141466,17,147844
+movilB3,18,132059,18,137687
+Transiciones de sector
+1280 16 4.618
+1280 17 1.204
+1280 18 1.583
+1280 0 1.928
+1280 OK []
+390 16 1.479
+390 17 0.186
+390 18 0.191
+390 0 0.511
+390 OK []
+Capilla
+{"Fachada": [57, 277253, 2.851], "Lateral": [55, 219955, 0.948], "Aerea": [59, 253870, 1.028], "Entrada": [68, 318897, 1.108], "Regreso": [63, 291448, 1.645], "Retablo": [55, 316369, 0.973], "Ecce": [65, 348695, 1.098], "Izquierda": [50, 254955, 0.872], "960entrada": [28, 109052], "960retablo": [24, 98252], "960cupula": [24, 95752], "390entrada": [28, 109052], "390retablo": [21, 93364], "390cupula": [23, 95476]}

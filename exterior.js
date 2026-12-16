@@ -14,9 +14,15 @@ export function calle(b,fine,segments,strip){
    b.quad(A,C,D,E,0x40525c)
    b.quad(at(-1.67,.92,s*.82),at(1.37,.92,s*.82),at(.83,1.44,s*.68),at(-1.19,1.44,s*.68),0x293d49)
    for(const t of [-1,1]){
-    box(1.31*t,.09,s*.83,.59,.56,.18,0x28292b)
+    // Perfil circular y llanta sobre el mismo lote de geometría del paseo.
+    const wheel=(r,k,d)=>at(1.31*t+r*Math.cos(k*Math.PI/6),.39+r*Math.sin(k*Math.PI/6),s*d)
+    for(let k=0;k<12;k++){
+     b.quad(wheel(.3,k,.74),wheel(.3,k,.92),wheel(.3,k+1,.92),wheel(.3,k+1,.74),0x212324)
+     b.tri(wheel(0,k,.92),wheel(.3,k,.92),wheel(.3,k+1,.92),0x28292b)
+     if(fine)b.tri(wheel(0,k,.924),wheel(.166,k,.924),wheel(.166,k+1,.924),granite)
+    }
     if(fine){
-     box(1.31*t,.21,s*.93,.31,.31,.025,granite)
+
      box(s*2.07,.68,t*.58,.034,.14,.4,s>0?ivory:0xbb3226)
     }
    }
