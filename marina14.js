@@ -102,8 +102,12 @@ export function paseo14(b,fine){
   if(fine)for(let d of [-1,1])for(let t of [-1,1])
    B(x+Math.cos(a)*d*1.35-Math.sin(a)*t*.82,-.06,z+Math.sin(a)*d*1.35+Math.cos(a)*t*.82,.51,.51,.21,0x272d2e,a)
  }
- for(const [x,z,a,W] of [[-58.4,302.56,.092,8.2],[-70.3,511.25,.04,5.1]]){
-  for(let i=-3;i<=3;i++)B(x+.62*i*Math.cos(a),.058,z+.62*i*Math.sin(a),.34,.011,W,a>.06?white:0xece7db,a+(a>.06?Math.PI/2:0))
+ // El paso atraviesa ambos carriles. El asfalto cubre las sendas OSM coincidentes.
+ const x=-58.37,z=302.62,a=.091
+ B(x,.046,z,8.28,.006,3.98,0x696b6c,a)
+ for(let i=-3;i<=3;i++){
+  B(x+1.11*i*Math.cos(a),.058,z+1.11*i*Math.sin(a),.54,.011,3.75,white,a)
+  B(-70.3+.62*i*Math.cos(.04),.058,511.25+.62*i*Math.sin(.04),.34,.011,5.1,0xece7db,.04)
  }
 }
 export function coronacion(b){

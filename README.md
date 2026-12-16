@@ -1,5 +1,11 @@
 # Misericordia Manager
 
+## 0.14.1 · Acceso de la Misericordia
+
+[Juego](Misericordia-0.14.1.html) · [Corrección](LEEME-0141.md) · [Comparativa](Comparativa-0.14.1.jpg) · [Pruebas](Pruebas-0.14.1.txt)
+
+Para recuperar la distribución 0.14.0 íntegra usar la rama operacion-puente-0140.
+
 ## 0.14.0 · Operación Puente de la Misericordia
 
 [Abrir el HTML](Misericordia-0.14.0.html) · [Puente](Puente-0.14.0.jpg) · [Comparativa](Comparativa-0.14.0.jpg) · [Atlas](Atlas-0.14.0.html) · [Notas](LEEME-0140.md) · [Pruebas](Pruebas-0.14.0.txt)

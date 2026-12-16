@@ -1,0 +1,101 @@
+Misericordia Manager 0.14.1 · D4 · 16/12/2026
+Base 23f9f0b6d4a907ccbc7c71c61674057837269ca1. Compilado con npm run build.
+Barrido de las caras del escenario contra el volumen de ensayo del juego.
+En 0.14.0 se detectaron 48 contactos de prueba con un mismo poste en el eje. En 0.14.1 se sitúa en la acera, a 0,54 m del borde de la calzada más próxima. Posición estimada. No equivale a certificar las dimensiones de los tronos reales.
+Ida 22 segmentos, 234.71 m
+Vuelta 15 segmentos, 233.38 m
+terreno y mobiliario 70035 triángulos, 0 contactos
+puerta 4084 triángulos, 0 contactos
+orillas 6867 triángulos, 0 contactos
+puente 0 11367 triángulos, 0 contactos
+edificios 0 3381 triángulos, 0 contactos
+puente 1 29875 triángulos, 0 contactos
+edificios 1 6305 triángulos, 0 contactos
+
+> vertical@0.14.1 test
+> node --test test.mjs vertical.test.mjs
+
+✔ inicio 5000 EUR, 600, 20 EUR (1.726923ms)
+✔ cuota única de 12000 y año de 52 semanas (6.37977ms)
+✔ cuota dentro del rango y cambio posterior al cobro para año siguiente (4.710673ms)
+✔ presupuesto no mueve efectivo (0.251661ms)
+✔ gasto real y rechazo sin mutar (0.463414ms)
+✔ campaña cambia saldo y cofrades, sin límite artificial de acciones (0.441385ms)
+✔ Jueves Santo 2027 y 2028 se calculan correctamente (0.319441ms)
+✔ guardado separado, recuperación exacta (1.059891ms)
+✔ rechazo estado dañado (0.4209ms)
+✔ una sola modificación anual de cuota (2.913941ms)
+✔ compra y mantenimiento del inventario (0.420267ms)
+✔ 52 semanas, cuotas exactas, cero duplicados, gastos y conservación (35.212978ms)
+✔ centimos y cuotas tras campaña (1.530065ms)
+✔ cada acto solo una vez, recompensa al cierre de su semana (1.917547ms)
+✔ deuda y recuperación sin destitución (0.969751ms)
+✔ límite del almacén y protección (2.321768ms)
+✔ 12 temporadas, conciliación y 36 actos (1737.250475ms)
+✔ reserva, escritura concurrente e independencia del legado (3.553991ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2116.464563
+1280 OK []
+390 OK []
+Chromium táctil emulado, 390 × 844. Inicio, puente, gesto, Carlos V y regreso a capilla sin errores JS.
+VIVEIRO / GALICIA
+Misericordia
+MANAGER
+Continuar
+Nueva partida
+Partidas guardadas
+Tutorial
+Logros y récords
+Enciclopedia cofrade
+Configuración
+Información y créditos
+Volver a la app oficial
+Reconstrucción parcial · © OpenStreetMap · ODbL · DGC · IGN
+16.998 €
+CAJA
+602
+COFRADES
+71 %
+SATISFACCIÓN
+29 ene 2027
+SEMANA 5 / 52
+1
+NIVEL
+Economía
+Irmandade
+Calendario
+Patrimonio
+Mercado
+Avanzar semana
+OK
+Reapertura OK
+HUD 844 390 OK
+HUD 667 375 OK
+HUD 390 844 OK
+HUD 1280 720 OK
+Cancelación OK
+Controles OK
+Exportación JSON OK
+benchmark.py ausente, medición independiente en audit/capilla.py
+Recuperación en contexto limpio OK
+Objetos, mallas únicas y caras únicas 3923 317 667146
+Ponte 23 objetos, 18206 caras, 9 bóvedas, sin caras degeneradas
+Blender 4.3.2
+
+Chromium 131 SwiftShader. Vistas de auditoría. Llamadas, triángulos, geometrías, texturas, segundos con captura y errores. El cambio añade 10 triángulos por vista y conserva las llamadas. Sin mediciones de FPS físicos.
+Antes
+Acceso [17, 132166, 74, 18] 3.68 []
+Cruce [3, 39649, 74, 18] 0.57 []
+Vuelta [90, 374755, 105, 18] 1.28 []
+movil [3, 39813, 105, 18] 0.7 []
+Después
+Acceso [17, 132176, 74, 18] 9.47 []
+Cruce [3, 39659, 74, 18] 1.7 []
+Vuelta [90, 374765, 105, 18] 4.77 []
+movil [3, 39823, 105, 18] 1.21 []

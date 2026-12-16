@@ -104,7 +104,10 @@ export function batch() {
 function base() {
   let b = batch();
   b.flat(data.edge,()=>-4.8,0x275662)
-  for(const [id,type,x,z] of data.items){
+  for(const [id,type,roadX,roadZ] of data.items){
+    // El nodo OSM indica el cruce. Situar el soporte fuera del eje y del paso de peatones.
+    const lateral=id==='1227767482'&&type==='traffic_signals'
+    const x=lateral?-53.46:roadX,z=lateral?300.72:roadZ
     if(furniture.has(id))continue
     const y=H(z),B=b.block
     if(type==='bench'){
