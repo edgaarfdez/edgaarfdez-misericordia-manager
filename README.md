@@ -2,6 +2,9 @@
 
 Videojuego de gestión y exploración de Viveiro, basado en la Cofradía de la Misericordia. Repositorio independiente de la web y de la aplicación oficial.
 
+## 0.11.0 · Capilla
+Abrir Misericordia.html y elegir Interior o Capas. Véase LEEME-0110.md para el recorrido, el modelo Blender y las limitaciones. La comparativa está en Comparativa-0.11.0.jpg.
+
 ## Versión inicial: 0.10.0
 
 - Abrir `Misericordia.html` en un navegador compatible con WebGL 2.

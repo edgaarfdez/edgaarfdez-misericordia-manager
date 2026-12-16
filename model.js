@@ -1,3 +1,4 @@
+import {capilla} from './capilla'
 import {trasera} from './claustro'
 import {patio} from "./patio";
 import {enclosure} from "./recinto";
@@ -409,6 +410,11 @@ export function build(scene) {
         0.41 + j * 0.065,
         trim,
       );
+    for(let k=0;k<3;k++)arc(x,3.025,10.05+.035*k,1.425-k*.058,.033,k===1?0x796a58:0xc2af95,.495,pi-.99)
+    for(let s of [-1,1]){
+      col(x+s*1.04,3.88,9.96,.084,.37,trim,.038)
+      ball(x+s*1.04,4.1,9.96,.085,trim)
+    }
     arc(x, 3.875, 9.89, 0.175, 0.038, 0x8c715c, 0, 2 * pi);
     for (let dx of [-0.54, -0.13, 0.13, 0.54])
       for (let y of [0.44, 1.01, 1.39, 1.93, 2.29, 2.84])
@@ -585,8 +591,8 @@ export function build(scene) {
   );
   for(let k=0;k<12;k++){
     const a=k*pi/6
-    put(new T.SphereGeometry(3.74,9,10,a+.024,pi/6-.048,.31,1.16).scale(1,.71,1),k%2?0x4e4438:0x413939,0,4.9,-6.36)
-    put(new T.SphereGeometry(3.71,3,10,a-.022,.044,.29,1.19).scale(1,.71,1),0x92ad9d,0,4.9,-6.36)
+    put(new T.SphereGeometry(3.65,14,12,a+.024,pi/6-.048,.31,1.16).scale(1,.71,1),k%2?0x624536:0x453533,0,4.9,-6.36)
+    put(new T.SphereGeometry(3.63,3,12,a-.022,.044,.29,1.19).scale(1,.71,1),0x92ad9d,0,4.9,-6.36)
   }
   for(let [r,h] of [[1.12,7.38],[.81,7.44],[.36,7.5]])put(new T.TorusGeometry(r,.052,6,36),gold,0,h,-6.36,0,0,pi/2)
   layer = "inside";
@@ -650,223 +656,8 @@ export function build(scene) {
       4.64 - i * 0.48,
       "walk",
     );
-  layer = "grille";
-  for (let i = -20; i <= 20; i++) {
-    let x = i * 0.18;
-    if (Math.abs(x) < 0.87) continue;
-    box(x, 1.65, -4.15, 0.036, 2.63, 0.036, iron);
-    col(x, 3, -4.15, 0.055, 0.23, gold, 0);
-  }
-  for (let s of [-1, 1])
-    for (let y of [0.57, 2.8])
-      box(s * 2.35, y, -4.15, 2.94, 0.054, 0.072, iron);
-  arc(0, 2.8, -4.15, 1.03, 0.052, iron);
-  for(const s of [-1,1]){
-    for(let j=5;j<=20;j++){
-      for(let y of [.57,2.8])ball(s*j*.18,y,-4.114,.035,0x514539)
-    }
-    box(s*.9,1.66,-4.15,.075,2.67,.08,iron)
-  }
-  // Double leaves and curled crest of the chancel screen
-  for(let i=-4;i<=4;i++){
-    let x=i*.18
-    box(x,1.65,-4.15,.032,2.63,.032,iron)
-    for(let y of [1.47,2.65])col(x,y,-4.15,.055,.134,iron,.032,6)
-  }
-  for(let y of [.57,2.8])box(0,y,-4.15,1.8,.062,.07,iron)
-  for(let j=-10;j<=10;j++){
-    const x=j*.36
-    for(let y of [1.48,2.61])col(x,y,-4.15,.049,.12,iron,.031,6)
-    if(Math.abs(j)>3)arc(x,2.87,-4.15,.146,.015,iron)
-  }
-  for(let f of [-1,1])for(let j=0;j<3;j++)
-    arc(f*(.16+j*.242),3.49-.094*j,-4.15,.115,.021,gold,0,pi*1.76)
-  layer = "inside";
-  box(0, 1.14, -6.42, 2.94, 0.93, 1, white);
-  box(0, 1.67, -6.42, 3.22, 0.16, 1.22, white);
-  box(0, 3.21, -8.84, 6.05, 4.91, 0.37, 0x594030);
-  for (let x of [-2.84, -1.13, 1.13, 2.84]) {
-    col(x, 3.25, -8.49, 0.18, 4.1, gold, 0.14);
-    for(let j=-4;j<=4;j++){
-      let a=j*.33
-      col(x+.148*Math.sin(a),3.29,-8.49+.148*Math.cos(a),.024,3.56,0xbe8d3c,.017,6)
-    }
-    for(let h of [1.71,1.82,4.88,4.96])col(x,h,-8.49,.222,.055,0xeac472,.214,16)
-    for (let y of [1.25, 1.53, 5.06, 5.25])
-      box(x, y, -8.48, 0.47, 0.16, 0.44, gold);
-  }
-  for (let x of [-1.98, 0, 1.98]) {
-    let w = x ? 0.62 : 0.87;
-    box(x, 3.2, -8.61, w * 2, 2.64, 0.13, 0x30414a);
-    arc(x, 4.47, -8.47, w, 0.073, gold);
-    box(x, 1.9, -8.39, w * 2, 0.21, 0.65, gold);
-  }
-  for (let y of [5.47, 1.05]) box(0, y, -8.46, 6.28, 0.18, 0.63, gold);
-  for (let i = 0; i < 19; i++) {
-    let a = (pi * i) / 18;
-    box(
-      0.99 * Math.cos(a),
-      4.37 + 0.99 * Math.sin(a),
-      -8.38,
-      0.26,
-      0.033,
-      0.05,
-      gold,
-      a,
-    );
-  }
-  for (let j = 0; j < 11; j++) {
-    let x = (j - 5) * 0.51;
-    ball(x, 5.75, -8.52, 0.092, gold);
-  }
-  for (let x of [-2.84, -1.13, 1.13, 2.84])
-    for (let i = 0; i < 10; i++)
-      col(x, 1.75 + i * 0.32, -8.49, 0.192, 0.042, 0x956537);
-  layer = "grille";
-  for (let s of [-1, 1])
-    for (let j = 0; j < 5; j++)
-      arc(s * (1.12 + j * 0.55), 2.52, -4.13, 0.185, 0.021, gold, 0, 2 * pi);
-
-  layer = "inside";
-  for (let x of [-2.8, -2.36, 2.36, 2.8]) {
-    col(x, 1.54, -6.9, 0.07, 1.65, gold);
-    col(x, 2.58, -6.9, 0.067, 0.5, white);
-    ball(x, 2.89, -6.9, 0.064, 0xffbf55);
-  }
-  for (let x of [-2.84, -1.13, 1.13, 2.84]) {
-    for (let j = 0; j < 9; j++)
-      col(
-        x + 0.175 * Math.cos(j * 0.698),
-        3.29,
-        -8.49 + 0.175 * Math.sin(j * 0.698),
-        0.019,
-        3.4,
-        0xe5b465,
-      );
-    lathe(
-      x,
-      4.88,
-      -8.49,
-      [
-        [0.17, 0],
-        [0.22, 0.04],
-        [0.18, 0.1],
-        [0.28, 0.25],
-        [0.24, 0.32],
-        [0.27, 0.39],
-      ],
-      gold,
-    );
-  }
-  for (let x of [-2.8, -2.36, 2.36, 2.8]) {
-    lathe(
-      x,
-      0.75,
-      -6.9,
-      [
-        [0.225, 0],
-        [0.23, 0.04],
-        [0.166, 0.12],
-        [0.08, 0.22],
-        [0.06, 0.5],
-        [0.13, 0.55],
-        [0.08, 0.68],
-        [0.06, 1.36],
-        [0.16, 1.43],
-        [0.176, 1.5],
-      ],
-      gold,
-    );
-    put(
-      new T.SphereGeometry(0.052, 8, 6).scale(1, 2.37, 1),
-      "glow",
-      x,
-      2.94,
-      -6.9,
-    );
-  }
-  layer = "grille";
-  for (let i = -16; i <= 16; i++) {
-    let x = i * 0.215;
-    if (Math.abs(x) < 0.95) continue;
-    for (let y of [0.82, 2.34, 2.88]) ball(x, y, -4.15, 0.048, 0x977044);
-  }
-  arc(0, 2.78, -4.16, 0.83, 0.038, iron);
-  for (let i = 0; i < 11; i++) {
-    let a = (pi * i) / 10;
-    arc(
-      0.72 * Math.cos(a),
-      2.79 + 0.72 * Math.sin(a),
-      -4.14,
-      0.093,
-      0.017,
-      gold,
-      0,
-      pi * 2,
-    );
-  }
-  layer = "inside";
-  for (let x of [-1.98, 0, 1.98]) {
-    let w = x ? 0.62 : 0.87;
-    for (let sign of [-1, 1]) {
-      box(x + sign * w, 3.33, -8.51, 0.053, 2.4, 0.16, gold);
-      for (let y of [1.32, 1.62, 4.92])
-        arc(x + sign * 0.28, y, -8.49, 0.114, 0.037, gold, 0, pi * 2);
-    }
-    for (let i = 0; i < 13; i++) {
-      let a = (i * pi) / 12;
-      ball(
-        x + (w + 0.01) * Math.cos(a),
-        4.47 + (w + 0.01) * Math.sin(a),
-        -8.36,
-        0.049,
-        gold,
-      );
-    }
-  }
-  for (let j = 0; j < 3; j++)
-    box(
-      0,
-      5.32 + j * 0.12,
-      -8.47,
-      6.17 + j * 0.18,
-      0.12,
-      0.52 + j * 0.104,
-      j === 1 ? 0x9a7747 : gold,
-    );
-  for (let sign of [-1, 1]) {
-    for (let i = 0; i < 7; i++) {
-      let x = sign * (2.08 + i * 0.122),
-        y = 0.88 + Math.sin(i * 1.3) * 0.07;
-      col(x, y, -6.11, 0.058, 0.47, 0x972939);
-      ball(x, y + 0.27, -6.11, 0.043, 0xe29d53);
-    }
-    for (let j = 0; j < 17; j++) {
-      let a = j * 2.39,
-        r = 0.1 + 0.29 * (j / 17);
-      ball(
-        sign * 2.52 + Math.sin(a) * r,
-        1.35 + Math.cos(a) * r,
-        -7.4 + rand() * 0.21,
-        0.108,
-        j % 4 ? 0x95252b : 0x385642,
-      );
-    }
-  }
-  for (let j = 0; j < 17; j++) {
-    const x = (j - 8) * 0.16;
-    box(x, 1.49, -5.886, 0.151, 0.22, 0.077, j % 2 ? 0xdaced0 : 0xe5ddd4);
-    arc(x, 1.414, -5.84, 0.074, 0.013, 0xc3ac78, pi, pi);
-  }
-  for (let x of [-2.84, -1.13, 1.13, 2.84]) {
-    for (let sign of [-1, 1])
-      arc(x + sign * 0.136, 5.057, -8.163, 0.09, 0.024, gold, 0, pi * 2);
-    for (let i = 0; i < 6; i++)
-      ball(x - 0.18 + i * 0.072, 5.24, -8.17, 0.04, 0xd7b676);
-  }
-  for (let z of [-3.6, 2.65])
-    for (let x of [-3.72, 3.72]) box(x, 1.18, z, 0.62, 0.22, 0.71, trim);
-  for (let { layer, c, items } of batches.values()) {
+  capilla({box,col,lathe,put,arc,band,mats,layer:k=>layer=k})
+  for(const {layer,c,items} of batches.values()){
     if (!groups[layer]) {
       groups[layer] = new T.Group();
       groups[layer].name = layer;
@@ -924,7 +715,21 @@ export function build(scene) {
       shadow(groups.inside, x, z, 3.8, 1.42, 0.308);
   shadow(groups.inside, 0, -6.42, 4.76, 1.87, 0.69);
 
+  for(let s of [-1,1]){
+    shadow(groups.inside,3.72*s,2.5,1.4,22,.31)
+    shadow(groups.inside,2.8*s,-6.72,2.5,3.7,.686)
+    shadow(groups.inside,2.78*s,-6.84,1.46,1.52,1.525)
+  }
   groups.ceiling.visible = false;
+  groups.EcceHomo.position.set(2.77,1.52,-6.84)
+  groups.EcceHomo.rotation.y=-.83
+  groups.Clemencia.position.set(0,1.48,-6.85)
+  groups.Clemencia.visible=false
+  groups.nave.visible=false
   batch(groups);
+  for(const mesh of groups.ceiling.children){
+    mesh.material=mesh.material.clone()
+    mesh.material.side=T.DoubleSide
+  }
   return groups;
 }

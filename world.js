@@ -120,7 +120,7 @@ export function world(canvas, onSelect, marker) {
     sun.color.set(night ? 0xb7d2ff : 0xffe6c5);
     sun.intensity = night ? 0.52 : 2.33;
     glow.intensity = night && !inside ? 59 : 0;
-    altarLight.intensity = inside ? (night ? 38 : 14) : 0;
+    altarLight.intensity = inside ? (night ? 43 : 32) : 0;
     scene.background.set(night ? 0x162439 : 0xd6e0df);
     scene.fog.color.copy(scene.background);
     for (let g of Object.values(groups))
@@ -191,7 +191,16 @@ export function world(canvas, onSelect, marker) {
     renderer.shadowMap.needsUpdate = true;
     resize();
   }
+  const eye=new T.PerspectiveCamera(64,1,.045,34),fill=new T.PointLight(0xffefd9,0,14)
+  fill.position.set(0,3.8,6)
+  scene.add(fill)
+  let walk=false,study=false
   function view(i) {
+    study=false
+    walk=i
+    groups.EcceHomo.visible=i
+    groups.nave.visible=groups.ceiling.visible=i
+    groups.Clemencia.visible=false
     stop();
     inside = i;
     groups.shell.visible = !i;
@@ -203,8 +212,9 @@ export function world(canvas, onSelect, marker) {
       a: i ? -0.27 : -0.6,
       v: i ? 29 : 25,
       elev: i ? 0.92 : 0.52,
-      y: i ? 2.45 : 3.15,
+      y: i ? 1.95 : 3.15,
     });
+    if(i)Object.assign(goal,{a:0,v:24,z:6.7,elev:.07})
     illuminate(night);
     renderer.shadowMap.needsUpdate = true;
     wake();
@@ -375,7 +385,25 @@ export function world(canvas, onSelect, marker) {
       else probeStart = null;
     }
     consecutive = dirty;
-    renderer.render(scene, camera);
+    fill.intensity=walk?(night?9:31):0
+    if(walk){
+      groups.ArcoEntrada.visible=groups.ArcoAltar.visible=true
+      eye.aspect=aspect
+      eye.fov=Math.min(94,goal.v*2.7*Math.max(1,Math.min(1.38,1/aspect)))
+      eye.updateProjectionMatrix()
+      eye.position.set(goal.x,goal.y,goal.z)
+      eye.rotation.set(goal.elev,goal.a,0,'YXZ')
+      const hidden=[]
+      for(const o of scene.children)if(o.visible&&!o.isLight&&!(study?o===groups.Clemencia:
+        [groups.base,groups.nave,groups.inside,groups.ceiling,groups.grille,groups.ribs,groups.ArcoEntrada,groups.ArcoAltar,groups.EcceHomo].includes(o))){
+        o.visible=false;hidden.push(o)
+      }
+      const bg=scene.background
+      if(study)scene.background=new T.Color(0x211c20)
+      renderer.render(scene,eye)
+      scene.background=bg
+      for(const o of hidden)o.visible=true
+    }else renderer.render(scene, camera);
     let dtMs = t - prev;
     prev = t;
     if (!diag.hidden) {
@@ -409,7 +437,7 @@ export function world(canvas, onSelect, marker) {
             new Blob(
               [
                 JSON.stringify({
-                  version: "0.10.0",
+                  version: "0.11.0",
                   gpuName,
                   mean,
                   mode,
@@ -448,6 +476,7 @@ export function world(canvas, onSelect, marker) {
         gpuName.slice(0, 55),
       ].join("\n");
     }
+    if(walk){marker.style.visibility="visible";marker.style.left="50%";marker.style.top="35%";return}
     let p = new T.Vector3(
       inside ? -3.2 : -3.35,
       inside ? 1.3 : 1.55,
@@ -471,12 +500,19 @@ export function world(canvas, onSelect, marker) {
     return [Math.hypot(x, y), Math.atan2(y, x)];
   }
   function zoom(f) {
+    if(walk){goal.v=T.MathUtils.clamp(goal.v*f,10,31);wake();return}
     const ratio=canvas.clientWidth/height,scale=(height<500?1.11:1)*Math.max(1,1.03/ratio)
     const max=fit(goal.x,goal.z,goal.y,goal.a,Math.max(.22,goal.elev),730*scale,ratio).v/scale
     goal.v=Math.min(max,Math.max(6,Math.min(goal.v,max)*f));
     wake();
   }
   function pan(dx, dy) {
+    if(walk){
+      if(study){groups.Clemencia.rotation.y+=dx*.008;wake();return}
+      goal.a+=dx*.005
+      if(!study&&goal.z>=-3.72)goal.z=T.MathUtils.clamp(goal.z-dy*.018,-3.72,8.52)
+      wake();return
+    }
     let a = goal.a,
       k = goal.v / height;
     dy /= Math.sin(goal.elev);
@@ -529,6 +565,7 @@ export function world(canvas, onSelect, marker) {
   canvas.onpointerup = (e) => {
     pointers.delete(e.pointerId);
     if (start && e.button === 0) {
+      if(walk){start=null;onSelect();return}
       ray.setFromCamera(
         { x: (e.clientX / width) * 2 - 1, y: 1 - (2 * e.clientY) / height },
         camera,
@@ -595,10 +632,10 @@ export function world(canvas, onSelect, marker) {
       moving();
     switch (e.key.toLowerCase()) {
       case "q":
-        goal.a += 0.27;
+        if(study)groups.Clemencia.rotation.y+=.27;else goal.a += 0.27;
         break;
       case "e":
-        goal.a -= 0.27;
+        if(study)groups.Clemencia.rotation.y-=.27;else goal.a -= 0.27;
         break;
       case "+":
         zoom(0.85);
@@ -671,6 +708,15 @@ export function world(canvas, onSelect, marker) {
       return night;
     },
     pose(id) {
+      const visits={entrada:[0,8.5,1.94,0,.06,24],regreso:[0,-3.84,2.38,Math.PI,.04,26],retablo:[0,-4.52,2.52,0,.16,27],ecce:[1,-4.55,2.53,-.665,.023,21],clemencia:[0,-4.56,2.48,0,0,22],cupula:[0,-5.3,2.2,0,1.34,31]}
+      if(visits[id]){
+        view(true)
+        const [x,z,y,a,elev,v]=visits[id]
+        study=id==='clemencia'
+        groups.Clemencia.visible=study
+        Object.assign(goal,{x,z,y,a,elev,v})
+        return
+      }
       let poses = {
         panorama: [-1, 6, 2.1, -0.69, 0.75, 39],
         front: [0, 9.3, 6.3, 0, 0.038, 16.3],
@@ -684,6 +730,8 @@ export function world(canvas, onSelect, marker) {
       const [x, z, y, a, elev, v] = poses[id];
       if (!within(x, z)) return;
       view(["interior", "altar"].includes(id));
+      walk=false
+      groups.nave.visible=groups.ceiling.visible=false
       if (id === "altar") {
         groups.ribs.visible = groups.grille.visible = false;
       }

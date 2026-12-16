@@ -647,7 +647,7 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.10.0");
+      h("Misericordia Manager · 0.11.0");
       p(
         "Relieve / Relevo · MDT05 © Instituto Geográfico Nacional (IGN) · CC BY 4.0",
       );
@@ -734,8 +734,8 @@ function open(id) {
     case "place":
       p(
         t(
-          "Sede de la Cofradía. El interior es una interpretación provisional sin las imágenes titulares.",
-          "Sede da Confraría. O interior é unha interpretación provisional sen as imaxes titulares.",
+          "Sede de la Cofradía. El interior es una interpretación provisional con estudios de las tallas.",
+          "Sede da Confraría. O interior é unha interpretación provisional con estudos das tallas.",
         ),
       );
       if (step === 1)
@@ -751,7 +751,7 @@ function open(id) {
       action(
         game.inside
           ? t("Ver exterior", "Ver exterior")
-          : t("Retirar el tejado", "Retirar o tellado"),
+          : t("Entrar en la capilla", "Entrar na capela"),
         toggle,
         "roof",
         step !== 1,
@@ -887,7 +887,7 @@ function open(id) {
           ["side", "Lateral"],
           ["rear", t("Posterior", "Posterior")],
           ["above", "Aérea"],
-          ["interior", "Interior"],
+          ["entrada","Interior · Entrada"],["retablo","Retablo"],["cupula","Cúpula"],["ecce","Ecce-Homo"],["clemencia",t("Clemencia · estudio aislado","Clemencia · estudo illado")],["regreso",t("Desde el altar","Desde o altar")],["interior", "Interior · Planta"],
           ["altar", "Altar"],
         ],
       );

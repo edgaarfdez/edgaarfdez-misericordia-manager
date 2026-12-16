@@ -65,7 +65,8 @@ with page.expect_download() as download:
 assert json.loads(download.value.path().read_text())==s
 print('Exportación JSON OK')
 click('close');click('continue')
-exec(open('benchmark.py').read())
+if Path('benchmark.py').exists(): exec(Path('benchmark.py').read_text())
+else: print('benchmark.py ausente, medición independiente en audit/capilla.py')
 other=b.new_context(viewport={'width':844,'height':390})
 testpage=other.new_page()
 testpage.set_default_timeout(180000)
