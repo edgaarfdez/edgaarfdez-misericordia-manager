@@ -1,0 +1,333 @@
+[
+  {
+    "id": "way/186001860",
+    "name": "Capela",
+    "source": "© OpenStreetMap contributors · ODbL 1.0",
+    "footprintXZ": [
+      [
+        4.35,
+        -9.56
+      ],
+      [
+        4.35,
+        9.58
+      ],
+      [
+        -4.34,
+        9.56
+      ],
+      [
+        -4.35,
+        -9.58
+      ],
+      [
+        4.35,
+        -9.56
+      ]
+    ],
+    "lonlat": [
+      -7.601901153834251,
+      43.664667589560004
+    ],
+    "boundsXZ": [
+      -4.35,
+      -9.58,
+      4.35,
+      9.58
+    ],
+    "estimatedWallM": 7,
+    "model": "recursos/Capela.glb",
+    "materials": "materials.js",
+    "reference": "FUENTES.md",
+    "status": "aproximación, validar alzados, huecos y cotas",
+    "lod": "grupos en world.js"
+  },
+  {
+    "id": "way/186001861",
+    "name": "Pazo",
+    "source": "© OpenStreetMap contributors · ODbL 1.0",
+    "footprintXZ": [
+      [
+        4.35,
+        9.58
+      ],
+      [
+        4.35,
+        -9.56
+      ],
+      [
+        -4.35,
+        -9.58
+      ],
+      [
+        -4.31,
+        -15.53
+      ],
+      [
+        1.12,
+        -15.69
+      ],
+      [
+        0.45,
+        -28.47
+      ],
+      [
+        23.53,
+        -28.76
+      ],
+      [
+        24.46,
+        -23.79
+      ],
+      [
+        28.39,
+        -24.14
+      ],
+      [
+        28.79,
+        -17.39
+      ],
+      [
+        24.82,
+        -17.5
+      ],
+      [
+        24.89,
+        -13.9
+      ],
+      [
+        23.57,
+        -13.68
+      ],
+      [
+        23.83,
+        -8.43
+      ],
+      [
+        10.1,
+        -7.86
+      ],
+      [
+        10.47,
+        9.21
+      ],
+      [
+        4.35,
+        9.58
+      ]
+    ],
+    "lonlat": [
+      -7.602020883189239,
+      43.66481620481709
+    ],
+    "boundsXZ": [
+      -4.35,
+      -28.76,
+      28.79,
+      9.58
+    ],
+    "estimatedWallM": null,
+    "model": "recursos/Contorna.glb",
+    "materials": "materials.js",
+    "reference": "FUENTES.md",
+    "status": "aproximación, validar alzados, huecos y cotas",
+    "lod": "grupos en world.js"
+  },
+  {
+    "id": "way/204520316",
+    "name": "Casa",
+    "source": "© OpenStreetMap contributors · ODbL 1.0",
+    "footprintXZ": [
+      [
+        -25.17,
+        -0.45
+      ],
+      [
+        -20.23,
+        1.64
+      ],
+      [
+        -19.8,
+        0.88
+      ],
+      [
+        -16.75,
+        1.91
+      ],
+      [
+        -16.97,
+        2.66
+      ],
+      [
+        -14.38,
+        3.65
+      ],
+      [
+        -10.59,
+        -6.02
+      ],
+      [
+        -13.76,
+        -7.36
+      ],
+      [
+        -12.83,
+        -9.57
+      ],
+      [
+        -16.41,
+        -11.18
+      ],
+      [
+        -17.37,
+        -8.89
+      ],
+      [
+        -20.25,
+        -10.21
+      ],
+      [
+        -20.98,
+        -8.44
+      ],
+      [
+        -22.07,
+        -8.95
+      ],
+      [
+        -25.17,
+        -0.45
+      ]
+    ],
+    "lonlat": [
+      -7.602027621259419,
+      43.66453316250784
+    ],
+    "boundsXZ": [
+      -25.17,
+      -11.18,
+      -10.59,
+      3.65
+    ],
+    "estimatedWallM": null,
+    "model": "recursos/Contorna.glb",
+    "materials": "materials.js",
+    "reference": "FUENTES.md",
+    "status": "aproximación, validar alzados, huecos y cotas",
+    "lod": "grupos en world.js"
+  },
+  {
+    "id": "way/204520321",
+    "name": "Vecino O",
+    "source": "© OpenStreetMap contributors · ODbL 1.0",
+    "footprintXZ": [
+      [
+        23.63,
+        16.6
+      ],
+      [
+        26.88,
+        26.34
+      ],
+      [
+        12.59,
+        31.29
+      ],
+      [
+        11.28,
+        27.42
+      ],
+      [
+        11.02,
+        26.76
+      ],
+      [
+        13.12,
+        20.05
+      ],
+      [
+        23.63,
+        16.6
+      ]
+    ],
+    "lonlat": [
+      -7.601538500184106,
+      43.664741062192334
+    ],
+    "boundsXZ": [
+      11.02,
+      16.6,
+      26.88,
+      31.29
+    ],
+    "estimatedWallM": 6.5,
+    "model": "recursos/Contorna.glb",
+    "materials": "materials.js",
+    "reference": "FUENTES.md",
+    "status": "aproximación, validar alzados, huecos y cotas",
+    "lod": "grupos en world.js"
+  },
+  {
+    "id": "way/204520324",
+    "name": "Vecino N",
+    "source": "© OpenStreetMap contributors · ODbL 1.0",
+    "footprintXZ": [
+      [
+        26.88,
+        26.34
+      ],
+      [
+        36.21,
+        22.79
+      ],
+      [
+        33.86,
+        16.15
+      ],
+      [
+        39.03,
+        14.14
+      ],
+      [
+        37.72,
+        10.17
+      ],
+      [
+        32.44,
+        11.91
+      ],
+      [
+        32.69,
+        12.38
+      ],
+      [
+        23.15,
+        15.44
+      ],
+      [
+        23.63,
+        16.6
+      ],
+      [
+        26.88,
+        26.34
+      ]
+    ],
+    "lonlat": [
+      -7.6015484056277,
+      43.66486218600898
+    ],
+    "boundsXZ": [
+      23.15,
+      10.17,
+      39.03,
+      26.34
+    ],
+    "estimatedWallM": 5.7,
+    "model": "recursos/Contorna.glb",
+    "materials": "materials.js",
+    "reference": "FUENTES.md",
+    "status": "aproximación, validar alzados, huecos y cotas",
+    "lod": "grupos en world.js"
+  }
+]

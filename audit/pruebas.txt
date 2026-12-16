@@ -1,0 +1,30 @@
+
+> vertical@0.10.0 test
+> node --test test.mjs vertical.test.mjs
+
+✔ inicio 5000 EUR, 600, 20 EUR (1.476988ms)
+✔ cuota única de 12000 y año de 52 semanas (3.841866ms)
+✔ cuota dentro del rango y cambio posterior al cobro para año siguiente (3.761145ms)
+✔ presupuesto no mueve efectivo (0.272601ms)
+✔ gasto real y rechazo sin mutar (0.394341ms)
+✔ campaña cambia saldo y cofrades, sin límite artificial de acciones (0.508791ms)
+✔ Jueves Santo 2027 y 2028 se calculan correctamente (0.219634ms)
+✔ guardado separado, recuperación exacta (1.01064ms)
+✔ rechazo estado dañado (0.260354ms)
+✔ una sola modificación anual de cuota (2.493817ms)
+✔ compra y mantenimiento del inventario (0.419939ms)
+✔ 52 semanas, cuotas exactas, cero duplicados, gastos y conservación (23.180456ms)
+✔ centimos y cuotas tras campaña (0.782113ms)
+✔ cada acto solo una vez, recompensa al cierre de su semana (1.649533ms)
+✔ deuda y recuperación sin destitución (0.500398ms)
+✔ límite del almacén y protección (2.238571ms)
+✔ 12 temporadas, conciliación y 36 actos (811.396479ms)
+✔ reserva, escritura concurrente e independencia del legado (1.656823ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1043.672591

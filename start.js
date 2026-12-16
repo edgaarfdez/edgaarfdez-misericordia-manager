@@ -1,0 +1,1145 @@
+import { places } from "./urban";
+let landmark = 0;
+import {
+  createElement,
+  Church,
+  Landmark,
+  Users,
+  Heart,
+  CalendarDays,
+  Award,
+  ShoppingBag,
+  ScrollText,
+  Coins,
+  Menu,
+  Play,
+  Plus,
+  Save,
+  BookOpen,
+  Settings,
+  Info,
+  ArrowLeft,
+  ArrowRight,
+  X,
+  LocateFixed,
+  RotateCw,
+  Layers,
+  GraduationCap,
+  Trophy,
+  House,
+  DoorOpen,
+} from "lucide";
+import { balance, CATALOG, CATEGORIES } from "./engine.mjs";
+import { fresh, events, play, verify } from "./simulation.mjs";
+import { commit, recover } from "./store";
+import { audio, ring, volumes, adjust } from "./sound";
+import { world } from "./world";
+const $ = (q) => document.querySelector(q),
+  panel = $("aside"),
+  pin = $("#pin"),
+  menu = $("#menu");
+let prefs = {
+  gl: false,
+  q: "auto",
+  reduce: matchMedia("(prefers-reduced-motion: reduce)").matches,
+  markers: "auto",
+  vol: [...volumes],
+};
+let state,
+  blocked = false,
+  active = "",
+  home = true,
+  step = -1,
+  timer,
+  game,
+  category = "cultos";
+try {
+  Object.assign(
+    prefs,
+    JSON.parse(localStorage.getItem("mm.v02.settings") || "{}"),
+  );
+  state = recover();
+} catch {
+  blocked = true;
+}
+prefs.vol.forEach((v, i) => adjust(i, v));
+function settings() {
+  try {
+    localStorage.setItem("mm.v02.settings", JSON.stringify(prefs));
+  } catch {
+    notify(
+      t(
+        "No se pudieron guardar los ajustes",
+        "Non se puideron gardar os axustes",
+      ),
+    );
+  }
+}
+const t = (es, gl) => (prefs.gl ? gl : es),
+  loc = () => t("es-ES", "gl-ES");
+const value = (n) =>
+  new Intl.NumberFormat(loc(), {
+    style: "currency",
+    currency: "EUR",
+    minimumFractionDigits: n % 100 ? 2 : 0,
+  })
+    .format(n / 100)
+    .replace(/^(\d)(\d{3})(?=\D|$)/, "$1.$2");
+const date = (d) =>
+  new Date(d).toLocaleDateString(loc(), {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
+const stamp = (s) =>
+  date(Date.UTC(s.year, 0, 1 + (s.week - 1) * 7)) + " " + s.year;
+const txt = (s) => s.split(" / ")[Number(prefs.gl)] || s;
+function el(p, tag, str, cls) {
+  let a = document.createElement(tag);
+  if (str != null) a.textContent = str;
+  if (cls) a.className = cls;
+  p.append(a);
+  return a;
+}
+function ico(p, icon) {
+  if (icon) {
+    let svg = createElement(icon);
+    svg.setAttribute("aria-hidden", "true");
+    p.append(svg);
+  }
+}
+function button(p, title, icon, fn, id, cls, compact = false) {
+  let b = el(p, "button", null, cls);
+  b.dataset.id = id;
+  b.title = title;
+  b.setAttribute("aria-label", title);
+  ico(b, icon);
+  if (!compact) el(b, "span", title);
+  b.onclick = () => {
+    try {
+      audio();
+    } catch {}
+    fn();
+  };
+  return b;
+}
+function notify(text) {
+  clearTimeout(timer);
+  $("#status").textContent = text;
+  timer = setTimeout(() => ($("#status").textContent = ""), 3200);
+}
+const h = (str) => el(panel, "h3", str),
+  p = (str) => el(panel, "p", str);
+function row(a, b) {
+  let r = el(panel, "div", null, "row");
+  el(r, "span", a);
+  el(r, "b", b);
+}
+const action = (title, fn, id, primary = false, icon) =>
+  button(panel, title, icon, fn, id, primary ? "cta" : "");
+function field(title, v, type = "number", options = []) {
+  let label = el(panel, "label", title),
+    i = el(label, type === "select" ? "select" : "input");
+  if (type === "select")
+    for (let [k, name] of options) el(i, "option", name).value = k;
+  else {
+    i.type = type;
+    i.step = ".01";
+    i.min = 0;
+  }
+  i.value = v;
+  return i;
+}
+function title(id) {
+  return {
+    continue: "Continuar",
+    new: t("Nueva partida", "Nova partida"),
+    saves: "Partidas guardadas",
+    tutorial: "Tutorial",
+    records: t("Logros y récords", "Logros e récords"),
+    book: "Enciclopedia cofrade",
+    prefs: t("Configuración", "Configuración"),
+    info: t("Información y créditos", "Información e créditos"),
+    back: t("Volver a la app oficial", "Volver á app oficial"),
+    money: "Economía",
+    people: t("Hermandad", "Irmandade"),
+    assets: "Patrimonio",
+    agenda: "Calendario",
+    shop: "Mercado",
+    place: t("Capilla de la Misericordia", "Capela da Misericordia"),
+    layers: "Capas",
+    site: places[landmark][0],
+    intro: t("Bienvenido, presidente", "Benvido, presidente"),
+    guide: t("Primeros pasos", "Primeiros pasos"),
+    reset: t("Nueva carrera", "Nova carreira"),
+    next: "Avanzar semana",
+  }[id];
+}
+const dept = {
+  money: Landmark,
+  people: Users,
+  agenda: CalendarDays,
+  assets: ScrollText,
+  shop: ShoppingBag,
+};
+const names = () =>
+  Object.fromEntries(
+    [...CATEGORIES, "opening", "cuotas", "compra-bien", "atrasos"].map(
+      (k, i) => [
+        k,
+        txt(
+          [
+            "Cultos",
+            "Bandas",
+            "Instalaciones / Instalacións",
+            "Conservación",
+            "Seguros",
+            "Procesiones / Procesións",
+            "Acción social",
+            "Comunicación",
+            "Grupo Joven / Grupo Novo",
+            "Administración",
+            "Imprevistos",
+            "Apertura",
+            "Cuotas / Cotas",
+            "Compra",
+            "Atrasos",
+          ][i],
+        ),
+      ],
+    ),
+  );
+const asset = (a) =>
+  ({
+    "trono-ecce": t("Trono del Ecce-Homo", "Trono do Ecce-Homo"),
+    "trono-clemencia": t("Trono de la Clemencia", "Trono da Clemencia"),
+    "cruz-guia": "Cruz de guía",
+  })[a.id] || txt(a.name);
+function mark() {
+  pin.replaceChildren();
+  pin.hidden =
+    (game.inside && prefs.markers === "auto") ||
+    prefs.markers === "off" ||
+    active === "place" ||
+    (prefs.markers === "auto" && !!active);
+  ico(pin, prefs.markers === "assets" ? ScrollText : Church);
+  el(
+    pin,
+    "span",
+    prefs.markers === "assets"
+      ? title("assets")
+      : game.inside
+        ? "Altar"
+        : t("Capilla", "Capela"),
+  );
+  pin.onclick = () => open(prefs.markers === "assets" ? "assets" : "place");
+}
+function enter(m) {
+  home = m;
+  active = "";
+  step = -1;
+  panel.hidden = true;
+  menu.hidden = !m;
+  $("#play").hidden = m;
+  document.body.classList.toggle("home", m);
+  game.menu(m);
+  draw();
+}
+function offset() {
+  game.panel(
+    !home && active && innerWidth > 680
+      ? (panel.offsetWidth + 14) / (innerWidth * 2)
+      : 0,
+  );
+}
+addEventListener("resize", offset);
+function draw() {
+  offset();
+  document.documentElement.lang = t("es", "gl");
+  $("#label").textContent = t(
+    "Reconstrucción parcial",
+    "Reconstrución parcial",
+  );
+  if (home) {
+    menu.replaceChildren();
+    let brand = el(menu, "div", null, "brand");
+    ico(brand, Church);
+    el(brand, "span", "Viveiro   /   Galicia");
+    let logo = el(menu, "h1", "Misericordia");
+    el(logo, "span", "Manager");
+    const options = {
+      continue: Play,
+      new: Plus,
+      saves: Save,
+      tutorial: GraduationCap,
+      records: Trophy,
+      book: BookOpen,
+      prefs: Settings,
+      info: Info,
+      back: ArrowLeft,
+    };
+    for (let [k, icon] of Object.entries(options)) {
+      const b = button(
+        menu,
+        title(k),
+        icon,
+        () => {
+          if (k === "continue") enter(false);
+          else if (k === "new") state ? open("reset") : start();
+          else if (k === "back")
+            location.assign(
+              "https://misericordia-viveiro-app-edgar.spunky-clove-1511.chatgpt.site/",
+            );
+          else open(k);
+        },
+        k,
+        k === (state ? "continue" : "new") ? "cta" : "",
+      );
+      b.disabled = (k === "continue" && !state) || (k === "new" && blocked);
+    }
+    if (blocked)
+      el(
+        menu,
+        "p",
+        t(
+          "Guardado inaccesible. No se ha sobrescrito.",
+          "Gardado inaccesible. Non se sobrescribiu.",
+        ),
+      );
+  } else {
+    let head = $("header"),
+      nav = $("nav"),
+      cam = $("#camera");
+    for (let a of [head, nav, cam]) a.replaceChildren();
+    button(head, "Menú", Menu, () => enter(true), "home", "", true);
+    for (let [icon, v, label] of [
+      [Coins, value(balance(state)), t("Caja", "Caixa")],
+      [Users, state.members, "Cofrades"],
+      [Heart, state.satisfaction + " %", "Satisfacción"],
+      [CalendarDays, stamp(state), "Semana " + state.week + " / 52"],
+      [Award, state.level, "Nivel"],
+    ]) {
+      let r = el(head, "div");
+      ico(r, icon);
+      el(r, "span", v);
+      el(r, "small", label);
+    }
+    for (let [k, i] of Object.entries(dept))
+      button(
+        nav,
+        title(k),
+        i,
+        () => (active === k ? close() : open(k)),
+        k,
+        k === active ? "active" : "",
+      );
+    button(
+      nav,
+      title("next"),
+      ArrowRight,
+      () => command({ type: "advance" }),
+      "next",
+      "cta",
+    );
+    button(
+      cam,
+      t("Centrar", "Centrar"),
+      LocateFixed,
+      () => game.view(game.inside),
+      "focus",
+      "",
+      true,
+    );
+    button(cam, "Girar", RotateCw, () => game.rotate(), "rotate", "", true);
+    button(
+      cam,
+      title("layers"),
+      Layers,
+      () => open("layers"),
+      "layers",
+      "",
+      true,
+    );
+    button(
+      cam,
+      game.inside ? "Exterior" : "Interior",
+      game.inside ? House : DoorOpen,
+      toggle,
+      "inside",
+      "",
+      true,
+    );
+    mark();
+  }
+}
+function toggle() {
+  game.view(!game.inside);
+  close();
+  if (game.inside) ring();
+}
+function start() {
+  let s = fresh();
+  try {
+    commit(s, state, true);
+  } catch {
+    return saveError();
+  }
+  state = s;
+  enter(false);
+  ring();
+  open("intro");
+}
+function saveError() {
+  notify(
+    t(
+      "No se guardó. Comprueba el espacio o si hay otra pestaña abierta.",
+      "Non se gardou. Comproba o espazo ou se hai outra lapela aberta.",
+    ),
+  );
+}
+function command(c) {
+  let next;
+  try {
+    next = play(state, c);
+  } catch (e) {
+    return notify(
+      e.message === "capacity"
+        ? t("Almacén completo", "Almacén cheo")
+        : e.message === "debt"
+          ? t("Hay pagos pendientes", "Hai pagamentos pendentes")
+          : t(
+              "Revisa el importe y el saldo disponible.",
+              "Revisa o importe e o saldo dispoñible.",
+            ),
+    );
+  }
+  try {
+    commit(next, state);
+  } catch {
+    return saveError();
+  }
+  let prev = state;
+  state = next;
+  let delta = balance(state) - balance(prev);
+  let message =
+    t("Guardado", "Gardado") + " · " + (delta > 0 ? "+" : "") + value(delta);
+  if (c.type === "advance") {
+    message = stamp(state) + " · " + (delta > 0 ? "+" : "") + value(delta);
+    if (prev.week === 4)
+      message =
+        t("Cuotas cobradas", "Cotas cobradas") +
+        " · " +
+        value(prev.members * prev.fee);
+    if (state.events.length > prev.events.length) {
+      let ok = state.events.at(-1).ready;
+      message =
+        txt(events(prev.year).find((e) => e.week === prev.week).name) +
+        " · " +
+        (ok ? "+5" : "−4") +
+        " " +
+        t("de satisfacción", "de satisfacción");
+      if (ok) ring();
+    }
+    if (prev.week === 52)
+      message = t("Nuevo año", "Novo ano") + " · " + state.year;
+    if (state.arrears)
+      message =
+        t("Pagos pendientes", "Pagamentos pendentes") +
+        " · " +
+        value(state.arrears);
+  }
+  notify(message);
+  let y = panel.scrollTop;
+  if (active) open(active);
+  else draw();
+  panel.scrollTop = y;
+}
+function close() {
+  active = "";
+  panel.hidden = true;
+  step = -1;
+  draw();
+}
+function open(id) {
+  active = id;
+  draw();
+  panel.hidden = false;
+  offset();
+  panel.replaceChildren();
+  panel.scrollTop = 0;
+  let top = el(panel, "h2", title(id));
+  button(top, t("Cerrar", "Pechar"), X, close, "close", "", true);
+  const go = (k, label = title(k)) =>
+    action(label, () => open(k), "go-" + k, false, dept[k]);
+  const s = state;
+  switch (id) {
+    case "reset":
+      p(
+        t(
+          "La carrera actual pasará a una copia de reserva. Solo tendrás una partida activa.",
+          "A carreira actual pasará a unha copia de reserva. Só terás unha partida activa.",
+        ),
+      );
+      action(
+        t("Confirmar nueva partida", "Confirmar nova partida"),
+        start,
+        "confirm",
+        true,
+      );
+      action("Cancelar", close, "cancel");
+      break;
+    case "intro":
+      h("Viveiro · 2027");
+      p(
+        t(
+          "La junta te confía la presidencia. Tenemos 600 cofrades y 5.000 € para preparar el año. Nuestra primera cita son las Tres Gracias.",
+          "A xunta confíache a presidencia. Temos 600 cofrades e 5.000 € para preparar o ano. A nosa primeira cita son as Tres Grazas.",
+        ),
+      );
+      action(
+        t("Iniciar tutorial", "Iniciar titorial"),
+        () => {
+          step = 0;
+          open("guide");
+        },
+        "guide",
+        true,
+      );
+      action(
+        t("Explorar por mi cuenta", "Explorar pola miña conta"),
+        close,
+        "skip",
+      );
+      break;
+    case "guide":
+    case "tutorial":
+      p(
+        t(
+          "Arrastra para recorrer el entorno. Usa la rueda o pellizca para acercarte. Gira con dos dedos, Q y E o el botón de rotación. Pulsa la capilla para entrar.",
+          "Arrastra para percorrer a contorna. Usa a roda ou belisca para achegarte. Xira con dous dedos, Q e E ou o botón de rotación. Preme a capela para entrar.",
+        ),
+      );
+      p(
+        t(
+          "Cada semana cuesta 90 €. En la 4 se cobran las cuotas al avanzar. En la 6 se pagan 960 € del seguro. Prepara los actos antes de pasar su semana.",
+          "Cada semana custa 90 €. Na 4 cóbranse as cotas ao avanzar. Na 6 páganse 960 € do seguro. Prepara os actos antes de pasar a súa semana.",
+        ),
+      );
+      if (!home)
+        action(
+          t("1 · Visitar el interior", "1 · Visitar o interior"),
+          () => {
+            game.view(true);
+            ring();
+            step = 1;
+            open("place");
+          },
+          "tour",
+          true,
+        );
+      break;
+    case "saves":
+      if (s) {
+        row(stamp(s), "S" + s.week);
+        row("Cofrades", s.members);
+        row(t("Saldo", "Saldo"), value(balance(s)));
+        action("Continuar", () => enter(false), "resume", true);
+      } else
+        p(
+          t(
+            "Todavía no hay una carrera activa.",
+            "Aínda non hai unha carreira activa.",
+          ),
+        );
+      if (!s && !blocked) {
+        const file = field(
+          t(
+            "Recuperar copia JSON de esta versión",
+            "Recuperar copia JSON desta versión",
+          ),
+          "",
+          "file",
+        );
+        file.accept = ".json";
+        file.onchange = async () => {
+          if (!file.files[0]) return;
+          try {
+            if (file.files[0].size > 8000000) throw Error();
+            const copy = verify(JSON.parse(await file.files[0].text()));
+            if (
+              state ||
+              copy.inventory.some((a) => !/^([a-z0-9-]+)$/.test(a.id)) ||
+              copy.members < 1
+            )
+              throw Error();
+            commit(copy, null, true);
+            state = copy;
+            open("saves");
+          } catch {
+            notify(
+              t(
+                "No se pudo recuperar esa copia",
+                "Non se puido recuperar esa copia",
+              ),
+            );
+          }
+        };
+      }
+      if (s)
+        action(
+          t("Descargar copia de seguridad", "Descargar copia de seguridade"),
+          () => {
+            const a = document.createElement("a"),
+              url = URL.createObjectURL(
+                new Blob([JSON.stringify(s)], { type: "application/json" }),
+              );
+            a.href = url;
+            a.download = "Misericordia-" + s.year + "-S" + s.week + ".json";
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+          },
+          "export",
+        );
+      p(
+        t(
+          "Autoguardado local en este navegador. Conserva el archivo en la misma ruta.",
+          "Autogardado local neste navegador. Conserva o ficheiro na mesma ruta.",
+        ),
+      );
+      break;
+    case "records":
+      if (!s) {
+        p(
+          t(
+            "Inicia una partida para registrar tus récords.",
+            "Inicia unha partida para rexistrar os teus récords.",
+          ),
+        );
+        break;
+      }
+      row("Cofrades · máx.", s.peak);
+      row("Nivel " + s.level, s.xp + " XP");
+      for (let [label, ok] of [
+        [t("Primera campaña", "Primeira campaña"), s.peak > 600],
+        [
+          t("Un acto preparado", "Un acto preparado"),
+          s.events.some((e) => e.ready),
+        ],
+        [t("Primer aniversario", "Primeiro aniversario"), s.year > 2027],
+      ])
+        row(label, ok ? "✓" : "—");
+      for (let r of s.history.slice(-10).reverse()) row(r.year, value(r.total));
+      break;
+    case "book":
+      h(title("place"));
+      p(
+        t(
+          "Junto al pazo, la fachada tiene dos portadas, una ventana y una espadaña con dos campanas. Una reja separa la nave del altar.",
+          "Xunto ao pazo, a fachada ten dúas portadas, unha xanela e unha espadana con dúas campás. Unha reixa separa a nave do altar.",
+        ),
+      );
+      h("Ecce-Homo · Clemencia");
+      p(
+        t(
+          "El Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia son los titulares de la Cofradía. Sus esculturas no están modeladas en esta versión.",
+          "O Santísimo Ecce-Homo da Misericordia e Nosa Señora da Clemencia son os titulares da Confraría. As súas esculturas non están modeladas nesta versión.",
+        ),
+      );
+      break;
+    case "info":
+      h("Misericordia Manager · 0.10.0");
+      p(
+        "Relieve / Relevo · MDT05 © Instituto Geográfico Nacional (IGN) · CC BY 4.0",
+      );
+      p(
+        t(
+          "Versión local de desarrollo. Economía y calendario simulados. Planta de referencia de OpenStreetMap. Alturas, entorno e interior aproximados.",
+          "Versión local de desenvolvemento. Economía e calendario simulados. Planta de referencia de OpenStreetMap. Alturas, contorna e interior aproximados.",
+        ),
+      );
+      p("Three.js · MIT / Lucide · ISC / Web Audio");
+      for (let [name, url] of [
+        [
+          "© OpenStreetMap · ODbL 1.0",
+          "https://www.openstreetmap.org/copyright",
+        ],
+        [
+          "Campaners · Viveiro",
+          "https://campaners.com/php/campanar.php?numer=13713",
+        ],
+        [
+          "Wikimedia Commons · Fachada",
+          "https://commons.wikimedia.org/wiki/File:Capilla_de_la_Misericordia_@_Viveiro.jpg",
+        ],
+      ]) {
+        let a = el(panel, "a", name + " ↗", "row");
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener";
+      }
+      break;
+    case "prefs": {
+      let lang = field("Idioma", prefs.gl ? "gl" : "es", "select", [
+        ["es", "Castellano"],
+        ["gl", "Galego"],
+      ]);
+      lang.onchange = () => {
+        prefs.gl = lang.value === "gl";
+        settings();
+        open(id);
+      };
+      let q = field(
+        t("Calidad gráfica", "Calidade gráfica"),
+        prefs.q,
+        "select",
+        [
+          ["auto", "Auto"],
+          ["high", "Alta"],
+          ["medium", "Media"],
+          ["low", t("Baja", "Baixa")],
+          ["ultra", "Ultra"],
+        ],
+      );
+      q.onchange = () => {
+        prefs.q = q.value;
+        game.quality(q.value);
+        settings();
+      };
+      action(
+        (prefs.reduce ? "✓ " : "") +
+          t("Reducir movimiento", "Reducir movemento"),
+        () => {
+          prefs.reduce = !prefs.reduce;
+          game.reduce(prefs.reduce);
+          settings();
+          open(id);
+        },
+        "reduce",
+      );
+      h(t("Sonido", "Son"));
+      [
+        "Música",
+        t("Ambiente y campanas", "Ambiente e campás"),
+        t("Interfaz", "Interface"),
+      ].forEach((a, i) => {
+        let slider = field(a, volumes[i] * 100, "range");
+        slider.oninput = () => {
+          adjust(i, slider.value / 100);
+          prefs.vol[i] = volumes[i];
+          settings();
+        };
+      });
+      break;
+    }
+    case "place":
+      p(
+        t(
+          "Sede de la Cofradía. El interior es una interpretación provisional sin las imágenes titulares.",
+          "Sede da Confraría. O interior é unha interpretación provisional sen as imaxes titulares.",
+        ),
+      );
+      if (step === 1)
+        action(
+          t("2 · Revisar la cuota", "2 · Revisar a cota"),
+          () => {
+            step = 2;
+            open("people");
+          },
+          "tour2",
+          true,
+        );
+      action(
+        game.inside
+          ? t("Ver exterior", "Ver exterior")
+          : t("Retirar el tejado", "Retirar o tellado"),
+        toggle,
+        "roof",
+        step !== 1,
+        DoorOpen,
+      );
+      go("assets");
+      go("agenda");
+      break;
+    case "site":
+      p(
+        [
+          null,
+          t(
+            "Puente sobre el Landro. Nueve arcos visibles.",
+            "Ponte sobre o Landro. Nove arcos visibles.",
+          ),
+          t(
+            "Acceso al recinto amurallado. Gálibo pendiente de medición.",
+            "Acceso ao recinto amurallado. Gálibo pendente de medición.",
+          ),
+          t(
+            "Plaza del Concello y cruce de itinerarios.",
+            "Praza do Concello e cruzamento de itinerarios.",
+          ),
+          t(
+            "Iglesia románica. Salida de recorridos de Semana Santa.",
+            "Igrexa románica. Saída de percorridos de Semana Santa.",
+          ),
+          t(
+            "Iglesia gótica. Salida de la Orden Tercera y del Prendimiento.",
+            "Igrexa gótica. Saída da Orde Terceira e do Prendemento.",
+          ),
+          t("Puerta conservada de la muralla.", "Porta conservada da muralla."),
+          t("Puerta conservada de la muralla.", "Porta conservada da muralla."),
+          "Teatro Nicomedes Pastor Díaz",
+          "Convento da Concepción · OSM 2531121",
+          "Convento de San Francisco · OSM 3394133",
+        ][landmark],
+      );
+      p(
+        t(
+          "Modelo provisional · Cartografía © OpenStreetMap · ODbL",
+          "Modelo provisional · Cartografía © OpenStreetMap · ODbL",
+        ),
+      );
+      action(
+        t("Centrar cámara", "Centrar cámara"),
+        () => {
+          game.fly(landmark);
+          close();
+        },
+        "focus",
+      );
+      break;
+    case "layers": {
+      const nav = field(
+        t("Explorar Viveiro", "Explorar Viveiro"),
+        "",
+        "select",
+        [
+          ["", t("Elegir lugar", "Escoller lugar")],
+          ...places.map(([name], i) => [i, name]),
+        ],
+      );
+      nav.id = "town";
+      nav.onchange = () => {
+        if (nav.value !== "") {
+          game.fly(+nav.value);
+          close();
+        }
+      };
+      action(
+        game.touring
+          ? t("Cerrar recorrido", "Pechar percorrido")
+          : t("Itinerario 4 · ensayo", "Itinerario 4 · ensaio"),
+        () => {
+          game.touring ? game.view(false) : game.drive();
+          close();
+        },
+        "drive",
+      );
+      action(
+        t("Mostrar / ocultar diagnóstico", "Amosar / agochar diagnóstico"),
+        () => {
+          game.diagnostics();
+          close();
+        },
+        "diagnosis",
+      );
+      action(
+        t("Evaluar y descargar JSON", "Avaliar e descargar JSON"),
+        () => {
+          game.bench();
+          close();
+        },
+        "bench",
+      );
+
+      action(
+        game.testing
+          ? t("Cerrar prueba de paso", "Pechar proba de paso")
+          : t(
+              "Probar paso · volumen de ensayo",
+              "Probar paso · volume de ensaio",
+            ),
+        () => {
+          game.testing ? game.view(false) : game.testRoad();
+          close();
+        },
+        "probe",
+      );
+
+      action(
+        game.night
+          ? t("Luz de día", "Luz de día")
+          : t("Iluminación nocturna", "Iluminación nocturna"),
+        () => {
+          game.illuminate(!game.night);
+          close();
+        },
+        "night",
+        true,
+      );
+      const preset = field(
+        t("Punto de vista", "Punto de vista"),
+        "",
+        "select",
+        [
+          ["", t("Elegir vista", "Escoller vista")],
+          ["standard", "Capela"],
+          ["panorama", "Panorámica"],
+          ["front", "Fachada"],
+          ["side", "Lateral"],
+          ["rear", t("Posterior", "Posterior")],
+          ["above", "Aérea"],
+          ["interior", "Interior"],
+          ["altar", "Altar"],
+        ],
+      );
+      preset.onchange = () => {
+        if (preset.value) {
+          game.pose(preset.value);
+          close();
+        }
+      };
+      let layer = field(
+        t("Marcadores", "Marcadores"),
+        prefs.markers,
+        "select",
+        [
+          ["auto", "Auto"],
+          ["place", t("Instalaciones", "Instalacións")],
+          ["assets", "Patrimonio"],
+          ["off", t("Ocultar", "Agochar")],
+        ],
+      );
+      layer.onchange = () => {
+        prefs.markers = layer.value;
+        settings();
+        mark();
+      };
+      p(
+        t(
+          "Las demás capas requieren otras zonas verificadas.",
+          "As demais capas requiren outras zonas verificadas.",
+        ),
+      );
+      break;
+    }
+    case "money": {
+      let moves = s.ledger.filter((m) => m.year === s.year),
+        sum = (f) => moves.filter(f).reduce((a, m) => a + m.amount, 0);
+      row(
+        "Ingresos",
+        value(sum((m) => m.amount > 0 && m.category !== "opening")),
+      );
+      row("Gastos", value(-sum((m) => m.amount < 0)));
+      row("Atrasos", value(s.arrears));
+      h(t("Presupuesto anual", "Orzamento anual"));
+      let cat = field(
+        t("Partida", "Partida"),
+        category,
+        "select",
+        CATEGORIES.map((k) => [k, names()[k]]),
+      );
+      cat.onchange = () => {
+        category = cat.value;
+        open(id);
+      };
+      let spent = -sum((m) => m.category === category);
+      row(t("Gastado", "Gastado"), value(spent));
+      row(
+        t("Disponible en el plan", "Dispoñible no plan"),
+        value(s.budget[category] - spent),
+      );
+      if (spent > s.budget[category])
+        p(
+          t(
+            "Se ha superado el presupuesto de esta partida.",
+            "Superouse o orzamento desta partida.",
+          ),
+        );
+      let amt = field(
+        t("Límite orientativo (€)", "Límite orientativo (€)"),
+        s.budget[category] / 100,
+      );
+      action(
+        t("Asignar presupuesto", "Asignar orzamento"),
+        () => command({ type: "budget", category, amount: cents(amt) }),
+        "budget",
+      );
+      h(t("Últimos movimientos", "Últimos movementos"));
+      for (let m of s.ledger.slice(-14).reverse())
+        row("S" + m.week + " · " + names()[m.category], value(m.amount));
+      break;
+    }
+    case "people": {
+      row("Cofrades", s.members);
+      row("Satisfacción", s.satisfaction + " %");
+      const paid = s.collections.includes(s.year);
+      row(t("Cuota anual", "Cota anual") + " · " + s.year, value(s.fee));
+      p(
+        paid
+          ? t(
+              "Cuotas cobradas. El cambio se aplicará el próximo año.",
+              "Cotas cobradas. O cambio aplicarase o vindeiro ano.",
+            )
+          : t(
+              "Cobro al cerrar la semana 4. Un cambio por año. Una cuota alta puede causar bajas.",
+              "Cobro ao pechar a semana 4. Un cambio por ano. Unha cota alta pode causar baixas.",
+            ),
+      );
+      if (s.feeChangedYear !== s.year) {
+        let fee = field(
+          t("Cuota de ", "Cota de ") + (s.year + Number(paid)) + " · 15–30 €",
+          s.feeNext / 100,
+        );
+        fee.min = 15;
+        fee.max = 30;
+        action(
+          t("Confirmar cuota", "Confirmar cota"),
+          () => command({ type: "fee", amount: cents(fee) }),
+          "fee",
+          true,
+        );
+      } else row(t("Cuota fijada", "Cota fixada"), value(s.feeNext));
+      if (step === 2)
+        action(
+          t("3 · Preparar el primer acto", "3 · Preparar o primeiro acto"),
+          () => {
+            step = 3;
+            open("agenda");
+          },
+          "tour3",
+          true,
+        );
+      h("Campaña");
+      p(
+        t(
+          "Suma dos cofrades y mejora un punto la satisfacción.",
+          "Suma dous cofrades e mellora un punto a satisfacción.",
+        ),
+      );
+      action(
+        "Campaña · 100 €",
+        () => command({ type: "campaign" }),
+        "campaign",
+      );
+      break;
+    }
+    case "assets":
+      row(
+        t("Capacidad utilizada", "Capacidade utilizada"),
+        s.inventory.length + " / 24",
+      );
+      p(
+        t(
+          "La conservación baja 5 puntos al cierre anual. Cada revisión recupera hasta 10 puntos.",
+          "A conservación baixa 5 puntos ao peche anual. Cada revisión recupera ata 10 puntos.",
+        ),
+      );
+      for (let a of s.inventory) {
+        h(a.protected ? t("Protegido", "Protexido") : t("Almacén", "Almacén"));
+        row(asset(a), a.condition + " %");
+        if (a.id === "trono-ecce")
+          p(
+            t(
+              "Cedro dorado y policromado. Adaptado a varales en 2016.",
+              "Cedro dourado e policromado. Adaptado a varais en 2016.",
+            ),
+          );
+        if (a.id === "trono-clemencia")
+          p(
+            t(
+              "Llegó en 2010 desde una cofradía de la provincia de Córdoba.",
+              "Chegou en 2010 desde unha confraría da provincia de Córdoba.",
+            ),
+          );
+        if (a.condition < 100)
+          action(
+            t("Mantenimiento · 50 €", "Mantemento · 50 €"),
+            () => command({ type: "maintain", id: a.id }),
+            "maintain-" + a.id,
+          );
+      }
+      go("shop");
+      break;
+    case "shop":
+      row(t("Plazas libres", "Prazas libres"), 24 - s.inventory.length);
+      p(
+        t(
+          "Compra al contado. Precios simulados.",
+          "Compra ao contado. Prezos simulados.",
+        ),
+      );
+      for (let item of CATALOG) {
+        row(txt(item.name), value(item.price));
+        action(
+          "Comprar · " + txt(item.name),
+          () => command({ type: "buy", id: item.id }),
+          "buy-" + item.id,
+        ).disabled =
+          s.inventory.length >= 24 || !!s.arrears || balance(s) < item.price;
+      }
+      go("assets");
+      break;
+    case "agenda":
+      h(t("Año simulado", "Ano simulado") + " · " + s.year);
+      if (step === 3)
+        p(
+          t(
+            "Confirma un acto y avanza con el botón inferior. Puedes seguir gestionando sin límite de acciones.",
+            "Confirma un acto e avanza co botón inferior. Podes seguir xestionando sen límite de accións.",
+          ),
+        );
+      p(
+        t(
+          "Preparar un acto aporta 5 puntos de satisfacción al celebrarlo. Sin preparación se pierden 4. Fechas de juego, no oficiales.",
+          "Preparar un acto achega 5 puntos de satisfacción ao celebralo. Sen preparación pérdense 4. Datas do xogo, non oficiais.",
+        ),
+      );
+      row(
+        t("Cuotas", "Cotas"),
+        "S4 · " + (s.week > 4 ? "✓" : value(s.members * s.fee)),
+      );
+      for (let e of events(s.year)) {
+        h("S" + e.week + " · " + date(e.date));
+        row(
+          txt(e.name),
+          s.prepared.includes(e.id)
+            ? "✓"
+            : s.week > e.week
+              ? "−4"
+              : value(e.cost),
+        );
+        if (e.week >= s.week && !s.prepared.includes(e.id))
+          action(
+            "Preparar · " + txt(e.name),
+            () => command({ type: "prepare", id: e.id }),
+            "prepare-" + e.id,
+            true,
+          );
+      }
+      break;
+  }
+}
+function cents(i) {
+  return /^\d+([.]\d{1,2})?$/.test(i.value)
+    ? Math.round(Number(i.value) * 100)
+    : NaN;
+}
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape") close();
+});
+try {
+  game = world(
+    $("canvas"),
+    (i) => {
+      landmark = i || 0;
+      open(i ? "site" : "place");
+    },
+    pin,
+  );
+  game.quality(prefs.q);
+  game.reduce(prefs.reduce);
+  enter(true);
+} catch (e) {
+  console.error(e);
+  menu.textContent =
+    "No se pudo iniciar WebGL 2. Abre el archivo en un navegador con aceleración gráfica.";
+}

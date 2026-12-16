@@ -1,0 +1,14 @@
+# Misericordia Manager 0.10.0
+Abrir Misericordia.html con WebGL 2. Capas → Explorar Viveiro → D7, C7 o E7. Cámara ortográfica habitual. Las vistas a nivel de calle usan una cámara de auditoría en perspectiva, fuera del juego. No se ha modificado el motor de gestión.
+
+## Alcance
+109 principales. D7 10, C7 4, E7 95. De ellos 105 usan 195 nuevos cuerpos. Se conserva San Francisco y se añaden recercados en tres conjuntos con patio. 27 registros compartidos y 5 próximos a la cámara de Cervantes añaden 55 cuerpos. En registro.csv se indica la celda propietaria. La foto corresponde a la parcela dominante, puede representar varios registros y no acredita todas las caras. En 25 principales falta foto. Las formas de fachada se interpretan por perfiles, con huecos distribuidos por longitud, visibilidad y proximidad al viario. Plantas según solape catastral con ajustes para el teatro. Alturas entre pisos, huecos, comercios, pendientes, chimeneas, vegetación, escaleras y reversos son estimaciones. Pueden existir discontinuidades en plantas, medianeras y aceras. Faltan levantamiento LiDAR, verificación actual a pie de calle y tratamiento individual de edificios sin referencia suficiente. No se verificaron Google Earth ni Street View. La malla Blender se edita por registro, sin sincronización inversa, y contiene los sectores modelados, no toda la ciudad ni el terreno completo.
+
+## Fuentes
+Véanse FUENTES.md y LEEME-090.md. © OpenStreetMap contributors ODbL 1.0. Dirección General del Catastro INSPIRE Buildings 27067, archivo del 21/08/2026 y fotos OVC, algunas de 2014, sin redistribuir. PNOA-MA © Instituto Geográfico Nacional de España CC BY 4.0, EPSG:25829, BBOX 613220,4835250,613450,4835600. Las fotos y la ortofoto son referencias de trabajo. No se incluyen como planos en el juego.
+
+## Reproducción
+Desde la raíz, npm ci, npm run build, npm test. Datos ya generados en siete.json. Para recalcular, colocar el ZIP INSPIRE de FUENTES.md en ../cat.zip e instalar shapely, pyproj, numpy, py_straight_skeleton. Ejecutar python fotos.py y python siete.py. Se necesita el mismo extracto para conservar los índices de perfiles. Con Playwright Python y CHROME apuntando a Chromium, python editar.py genera el modelo con Blender 4.3.2. Para capturas crear ../after y ejecutar python audit/vistas.py. entrega.py requiere además ../before y el atlas 0.8.0 original en el directorio superior.
+ 
+## Pruebas
+18 pruebas correctas. audit/tiempos.txt mide segundos desde selección hasta captura con dos cuadros solicitados en Chromium SwiftShader, sin GPU física. Índices 16 D7, 17 C7, 18 E7, 0 capilla. No son FPS ni son pruebas de hardware móvil. audit/escenas.txt contiene llamadas de dibujo, triángulos, sectores activos, escala, tiempo incluyendo captura y errores. Se probaron las 64 celdas del atlas y se reabrió el modelo con 137 mallas Viveiro_ no vacías.

@@ -1,0 +1,19 @@
+{
+  "name": "vertical",
+  "version": "0.10.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test.mjs vertical.test.mjs",
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.25.11",
+    "lucide": "^0.468.0",
+    "three": "^0.180.0"
+  }
+}

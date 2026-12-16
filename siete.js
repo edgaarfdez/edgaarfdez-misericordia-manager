@@ -1,0 +1,134 @@
+import lotes from './siete.json'
+import * as T from 'three'
+import {dress} from './canteria'
+const blanco=0xf9f6ec, granito=0xb9a999, hierro=0x32353a, pizarra=0x505560
+export function parcela(b,id,H,fine){
+ if(!lotes[id])return false
+ for(const {p,h,s,r,c,t,i} of lotes[id]){
+  const torre=t==='torre',villa=t==='palacio', teatro=t==='teatro', arco=t==='canteria'
+  const step=villa?4.2:torre?2.85:teatro?3.65:3.04
+  const base=H(p.reduce((a,v)=>a+v[1],0)/p.length),top=base+h*step+.48
+  let peak=[0,0,-1]
+  for(const [j,face] of r.entries()){
+   for(const v of face)if(v[2]>peak[2])peak=v
+   const tris=T.ShapeUtils.triangulateShape(face.map(([x,z])=>new T.Vector2(x,z)),[])
+   for(const tri of tris)b.tri(...tri.map(k=>[face[k][0],top+face[k][2],face[k][1]]),[0x535966,0x646875,0x555869,0x464d5a][j%4])
+  }
+  if(peak[2]>.85&&h>1&&!villa){
+   let [x,z,l]=peak
+   b.block(x,top+l-.7,z,.64,1.58,.46,granito)
+   b.block(x,top+l+.81,z,.78,.12,.58,pizarra)
+   if(fine)b.block(x,top+l+.93,z,.43,.22,.29,0x915e48)
+  }
+  p.forEach(([x,z],j)=>{
+   const [u,v]=p[(j+1)%p.length],L=Math.hypot(u-x,v-z),a=Math.atan2(v-z,u-x),C=Math.cos(a),S=Math.sin(a)
+   const pos=(l,y,d)=>[x+C*l+S*d,y,z+S*l-C*d]
+   const box=(l,y,d,w,hh,depth,col)=>b.block(...pos(l,y,d),w,hh,depth,col,a)
+   const panel=(l,y,d,w,hh,col)=>b.quad(pos(l-w/2,y,d),pos(l+w/2,y,d),pos(l+w/2,y+hh,d),pos(l-w/2,y+hh,d),col)
+   b.quad([x,H(z)-.65,z],[u,H(v)-.65,v],[u,top,v],[x,top,z],c)
+   if(!s[j]||L<1.18)return
+   const front=s[j]===2,wood=[47,48,53,60,61,72].includes(i)?0x71433a:[52,80,81].includes(i)?0x426658:blanco
+   const n=Math.max(1,Math.round(L/(villa?3.65:torre?3.24:t==='franja'?3.8:2.56))),w=L/n
+   const g=t==='galeria'&&front
+   panel(L/2,base-2,.014,L,2.72,granito)
+   if(fine){
+    box(L/2,top-.24,.095,L,.21,.26,torre?granito:blanco)
+    box(L/2,top-.07,.155,L,.115,.39,pizarra)
+    box(.11,base-.5,.07,.08,top-base+.47,.08,0x676863)
+    if(villa||arco||torre)for(let l of [.19,L-.19])box(l,base-.4,.04,.32,top-base+.2,.13,granito)
+   }
+   for(let f=0;f<h;f++){
+    const y=base+step*f, gal=g&&(f===h-1||([128,129,130,131,133].includes(i)&&f>=2))&&f>0
+    if(gal)box(L/2,y+.05,.33,L-.12,step-.18,.7,wood)
+    if(villa||torre||gal)box(L/2,y,.1,L,.13,gal?1.38:.32,granito)
+    if(torre&&f===0)panel(L/2,y-.8,.03,L,step+.8,0xb6a18b)
+    for(let k=0;k<n;k++){
+     const l=(k+.5)*w,door=!f&&front&&k===0,shop=!f&&front&&(torre||t==='franja'||t==='oficina'||teatro)&&!door
+     const balcony=f>0&&front&&(t==='forja'||(torre&&k%4===1)||(arco&&i!==103&&f===1))
+     const wide=gal||shop||t==='franja',W=Math.min(w-.22,wide?w*(gal?.97:.81):villa?1.53:torre?1.48:1.04)
+     const Y=y+(door||shop?-.53:balcony?.14:gal?.32:.82),height=y+step-.46-Y,D=gal?.702:.09
+     const glass=[0x33404a,0x53636b,0x435969,0x6a7981][(j+f+k+i+4)%4]
+     panel(l,Y,D,W,height,door?0x503b31:glass)
+     if(!fine)continue
+     if(front&&f===0&&k===0&&L>3.1&&h>1){
+      box(l+W*.5+.26,y+1.6,.18,.18,.32,.18,hierro)
+      box(l+W*.5+.26,y+1.66,.25,.13,.2,.11,0xf5ddb1)
+     }
+     if(!gal){
+      panel(l,Y-.1,.055,W+.26,height+.28,villa||arco?0x968675:0xb5aea0)
+      box(l,Y-.09,.12,W+.22,.105,.27,blanco)
+      if(villa||arco||door)box(l,Y+height,.115,W+.35,.2,.26,granito)
+     }
+     const frame=door?0x74503a:wood
+     for(const m of [-.5,.5,0])panel(l+m*W,Y,D+.015,.061,height,frame)
+     panel(l,Y+height*.68,D+.021,W,.053,frame)
+     if(gal||shop)for(let m of [-.25,.25])panel(l+m*W,Y,D+.023,.04,height,frame)
+     if(door){
+      panel(l,Y+height-.51,D+.03,W-.12,.41,glass)
+      panel(l,Y+.62,D+.033,W-.16,.86,0x634839)
+     }
+     if(balcony){
+      let bw=Math.min(W+.52,w-.09)
+      box(l,y,.3,bw,.15,.78,granito)
+      box(l,y+1.01,.66,bw,.06,.055,hierro)
+      for(let m=0;m<=9;m++)panel(l+bw*(m/9-.5),y+.15,.66,.032,.88,hierro)
+      for(let m of [-1,1])box(l+m*bw/2,y+1,.35,.052,.065,.66,hierro)
+     }
+     if(villa){box(l,Y+height+.2,.15,W+.55,.16,.42,blanco);box(l,Y-.32,.11,W+.26,.21,.28,blanco)}
+    }
+   }
+  })
+ }
+ return true
+}
+export function paseo(b,H,data){
+ for(const [id,type,w,p,name] of data.roads){
+  if(!/Escalinata|Alfolies|Cervantes|Fonte de Area|Galcerán|Canosa|Díaz Freijo|Constanza|Calexón|Pedro Farto/.test(name))continue
+  for(let i=1;i<p.length;i++){
+   const [x,z]=p[i-1],[u,v]=p[i],L=Math.hypot(u-x,v-z),a=Math.atan2(v-z,u-x),C=Math.cos(a),S=Math.sin(a)
+   const stairs=type==='steps',N=Math.ceil(L/(stairs?.46:1.45))
+   for(let m=0;m<N;m++){
+    const l=L*(m+.5)/N,X=x+C*l,Z=z+S*l
+    const E=.362*X+.93218*Z,F=.93218*X-.362*Z
+    if((E<553||E>674||F>75||F< -228)&&!(name.includes("Cervantes")&&Z>=579&&Z<646))continue
+    if(!stairs&&w<4){
+     const width=name.includes("Cervantes")?7.3:w+.84
+     const point=(a,d)=>[X+C*a-S*d,H(Z+S*a+C*d)+.064,Z+S*a+C*d]
+     for(let j=0;j<6;j++){
+      const left=(j/6-.5)*width+.008,right=left+width/6-.017
+      for(let k=0;k<2;k++){
+       let lo=(k-1)*L/N/2+.009,hi=lo+L/N/2-.017
+       b.quad(point(lo,left),point(lo,right),point(hi,right),point(hi,left),[0xc6beb1,0xbeb6ac,0xccc6be,0xc3bbaf][(j*7+k+m*3)%4])
+      }
+     }
+    }
+    for(const side of [-1,1]){
+     const d=side*(stairs?1.52:name.includes("Cervantes")?3.7:w/2+.24)
+     if(stairs){
+      if(side===1)b.block(X,H(Z)-.13,Z,L/N+.005,.29+.044*(m%3),3,m%2?0xb7afa4:0xcec4af,a)
+      b.block(X-S*d,H(Z)-.1,Z+C*d,L/N+.03,.61,.23,granito,a)
+      if(m%3===0)b.block(X-S*d,H(Z)+.49,Z+C*d,.06,.54,.06,hierro,a)
+      b.block(X-S*d,H(Z)+1,Z+C*d,L/N+.04,.063,.07,hierro,a)
+     }else{
+      b.block(X-S*d,H(Z)-.12,Z+C*d,L/N-.016,.22,.53,m%2?0xbcb2a3:0xccc1b2,a)
+      if(w>5&&side===1&&m%3===0)b.block(X,H(Z)+.05,Z,1.05,.014,.1,blanco,a)
+     }
+    }
+   }
+  }
+ }
+ // Copas situadas en coordenadas de la ortofoto de control de 550 px.
+ for(const [px,py,R] of [[198,357,4],[218,378,3],[245,346,5],[277,159,4],[257,231,3],[296,239,4],[330,228,3],[231,211,2.6],[307,379,2]]){
+  const e=613220+px*230/550-612721.259,n=4835600-py*230/550-4835578.943,x=.362*e+.93218*n,z=.93218*e-.362*n,y=H(z)
+  b.block(x,y-.3,z,.43,4.6,.43,0x654e3a)
+  for(let j=0;j<5;j++){
+   const geo=new T.IcosahedronGeometry(R*(j?.57:.83),1),P=geo.attributes.position
+   for(let i=0;i<P.count;i+=3)b.tri(...[0,1,2].map(k=>[x+P.getX(i+k)+Math.sin(j*2.7)*R*.5,y+4.4+P.getY(i+k)+(j?0:1.3),z+P.getZ(i+k)+(j?Math.cos(j*2.7)*R*.5:0)]),[0x647b41,0x415b37,0x597745,0x466737,0x728a47][j])
+   geo.dispose()
+  }
+ }
+}
+export function exportSeven(scene,batch,H,data){
+ for(let id in lotes){let b=batch();parcela(b,id,H,true);let m=dress(b.mesh());m.name='Viveiro_'+id;scene.add(m)}
+ let b=batch();paseo(b,H,data);let m=b.mesh();m.name='Escalinata y viario';scene.add(m)
+}

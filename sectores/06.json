@@ -1,0 +1,1 @@
+{"id":6,"name":"Recorridos","frame":"EPSG:25829 vía geo/catalog.py","status":"ensayo","assets":["sectores/grafo.json","sectores/itinerario.json","routes.js"],"lod":[0,1,2,3]}

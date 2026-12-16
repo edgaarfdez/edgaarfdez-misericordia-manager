@@ -1,0 +1,1305 @@
+{
+  "source": "© OpenStreetMap contributors · ODbL 1.0",
+  "nodes": [
+    {
+      "id": 0,
+      "xz": [
+        5.65,
+        17.35
+      ],
+      "lonlat": [
+        -7.601675454344867,
+        43.66465567250341
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 1,
+      "xz": [
+        -7.07,
+        20.1
+      ],
+      "lonlat": [
+        -7.601703449438524,
+        43.6645402892846
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 2,
+      "xz": [
+        -12.55,
+        20.59
+      ],
+      "lonlat": [
+        -7.601723487906451,
+        43.66449294223601
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 3,
+      "xz": [
+        11.08,
+        14.06
+      ],
+      "lonlat": [
+        -7.601687802166347,
+        43.66471212248565
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 4,
+      "xz": [
+        20.77,
+        9.61
+      ],
+      "lonlat": [
+        -7.601693518799655,
+        43.664808027567986
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 5,
+      "xz": [
+        25.75,
+        8.16
+      ],
+      "lonlat": [
+        -7.601686845561406,
+        43.664854470536284
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 6,
+      "xz": [
+        35.71,
+        4.69
+      ],
+      "lonlat": [
+        -7.6016800443493455,
+        43.66494929441779
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 7,
+      "xz": [
+        56.0,
+        -1.95
+      ],
+      "lonlat": [
+        -7.6016612640620975,
+        43.66514100650745
+      ],
+      "nearbyTerrainM": null
+    },
+    {
+      "id": 8,
+      "xz": [
+        -49.75,
+        13.9
+      ],
+      "lonlat": [
+        -7.601974530011541,
+        43.664205589317184
+      ],
+      "nearbyTerrainM": 4
+    },
+    {
+      "id": 9,
+      "xz": [
+        -52.5,
+        11.68
+      ],
+      "lonlat": [
+        -7.602012901152525,
+        43.66419021309693
+      ],
+      "nearbyTerrainM": 4
+    },
+    {
+      "id": 10,
+      "xz": [
+        32.49,
+        -54.0
+      ],
+      "lonlat": [
+        -7.602369063141072,
+        43.6651219911491
+      ],
+      "nearbyTerrainM": 4
+    },
+    {
+      "id": 11,
+      "xz": [
+        35.23,
+        -10.79
+      ],
+      "lonlat": [
+        -7.601860049074658,
+        43.66499792358769
+      ],
+      "nearbyTerrainM": 4
+    },
+    {
+      "id": 12,
+      "xz": [
+        -10.19,
+        36.07
+      ],
+      "lonlat": [
+        -7.60153467994922,
+        43.66445998447171
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 13,
+      "xz": [
+        -9.4,
+        35.39
+      ],
+      "lonlat": [
+        -7.601538788397058,
+        43.66446888182565
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 14,
+      "xz": [
+        -8.48,
+        33.9
+      ],
+      "lonlat": [
+        -7.601551589135126,
+        43.664481616789416
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 15,
+      "xz": [
+        -7.84,
+        32.32
+      ],
+      "lonlat": [
+        -7.601566734698403,
+        43.66449232367564
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 16,
+      "xz": [
+        -7.6,
+        29.65
+      ],
+      "lonlat": [
+        -7.601596269987268,
+        43.66450340208386
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 17,
+      "xz": [
+        -7.92,
+        27.23
+      ],
+      "lonlat": [
+        -7.601625557280119,
+        43.664508962367414
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 18,
+      "xz": [
+        -8.56,
+        25.05
+      ],
+      "lonlat": [
+        -7.60165358737751,
+        43.66451103915681
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 19,
+      "xz": [
+        -9.44,
+        23.57
+      ],
+      "lonlat": [
+        -7.601674703469126,
+        43.664508735372806
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 20,
+      "xz": [
+        -10.18,
+        22.47
+      ],
+      "lonlat": [
+        -7.60169080038089,
+        43.66450630665593
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 21,
+      "xz": [
+        -28.83,
+        16.9
+      ],
+      "lonlat": [
+        -7.601842105413557,
+        43.664369778269474
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 22,
+      "xz": [
+        -5.08,
+        28.84
+      ],
+      "lonlat": [
+        -7.601593768895183,
+        43.66452716263787
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 23,
+      "xz": [
+        -2.33,
+        25.75
+      ],
+      "lonlat": [
+        -7.601616371625253,
+        43.66456059226817
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 24,
+      "xz": [
+        -10.79,
+        49.76
+      ],
+      "lonlat": [
+        -7.601380289538987,
+        43.66440843787089
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 25,
+      "xz": [
+        -9.79,
+        43.73
+      ],
+      "lonlat": [
+        -7.601444847764699,
+        43.66443727542312
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 26,
+      "xz": [
+        -9.6,
+        40.75
+      ],
+      "lonlat": [
+        -7.601478176865979,
+        43.664448991041866
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 27,
+      "xz": [
+        -44.74,
+        186.0
+      ],
+      "lonlat": [
+        -7.59997488533543,
+        43.663662216469504
+      ],
+      "nearbyTerrainM": null
+    },
+    {
+      "id": 28,
+      "xz": [
+        -43.18,
+        175.57
+      ],
+      "lonlat": [
+        -7.600087342927506,
+        43.66371068319489
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 29,
+      "xz": [
+        -38.34,
+        154.31
+      ],
+      "lonlat": [
+        -7.6003087960345574,
+        43.66382331409839
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 30,
+      "xz": [
+        -32.97,
+        132.47
+      ],
+      "lonlat": [
+        -7.600534427684799,
+        43.66394233462958
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 31,
+      "xz": [
+        -42.33,
+        13.65
+      ],
+      "lonlat": [
+        -7.601942650240629,
+        43.664268292240514
+      ],
+      "nearbyTerrainM": 4
+    },
+    {
+      "id": 32,
+      "xz": [
+        -46.04,
+        13.2
+      ],
+      "lonlat": [
+        -7.60196519277987,
+        43.664238895710156
+      ],
+      "nearbyTerrainM": 4
+    },
+    {
+      "id": 33,
+      "xz": [
+        -52.65,
+        15.74
+      ],
+      "lonlat": [
+        -7.601966983272727,
+        43.66417515920612
+      ],
+      "nearbyTerrainM": 4
+    },
+    {
+      "id": 34,
+      "xz": [
+        -54.9,
+        18.69
+      ],
+      "lonlat": [
+        -7.601943646409227,
+        43.66414637361406
+      ],
+      "nearbyTerrainM": 4
+    },
+    {
+      "id": 35,
+      "xz": [
+        -55.0,
+        19.54
+      ],
+      "lonlat": [
+        -7.601934354328117,
+        43.664142650118066
+      ],
+      "nearbyTerrainM": 4
+    },
+    {
+      "id": 36,
+      "xz": [
+        -10.79,
+        62.76
+      ],
+      "lonlat": [
+        -7.601231012479195,
+        43.66436423859884
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 37,
+      "xz": [
+        -6.2,
+        60.05
+      ],
+      "lonlat": [
+        -7.601240633887778,
+        43.664411714459234
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 38,
+      "xz": [
+        2.79,
+        55.48
+      ],
+      "lonlat": [
+        -7.601251006167768,
+        43.6645021923903
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 39,
+      "xz": [
+        10.29,
+        52.19
+      ],
+      "lonlat": [
+        -7.601253658765128,
+        43.66457589782391
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 40,
+      "xz": [
+        56.0,
+        36.99
+      ],
+      "lonlat": [
+        -7.601214116477221,
+        43.66500861314729
+      ],
+      "nearbyTerrainM": null
+    },
+    {
+      "id": 41,
+      "xz": [
+        -11.38,
+        186.0
+      ],
+      "lonlat": [
+        -7.599818640381673,
+        43.663940301770396
+      ],
+      "nearbyTerrainM": null
+    },
+    {
+      "id": 42,
+      "xz": [
+        -12.43,
+        182.9
+      ],
+      "lonlat": [
+        -7.5998591544916145,
+        43.663942089365634
+      ],
+      "nearbyTerrainM": null
+    },
+    {
+      "id": 43,
+      "xz": [
+        -13.49,
+        182.53
+      ],
+      "lonlat": [
+        -7.599868367717989,
+        43.6639345113559
+      ],
+      "nearbyTerrainM": null
+    },
+    {
+      "id": 44,
+      "xz": [
+        -21.17,
+        185.43
+      ],
+      "lonlat": [
+        -7.599871038114797,
+        43.66386063147896
+      ],
+      "nearbyTerrainM": null
+    },
+    {
+      "id": 45,
+      "xz": [
+        -21.46,
+        186.0
+      ],
+      "lonlat": [
+        -7.599865851242137,
+        43.66385627602199
+      ],
+      "nearbyTerrainM": null
+    },
+    {
+      "id": 46,
+      "xz": [
+        -55.0,
+        22.75
+      ],
+      "lonlat": [
+        -7.601897494412912,
+        43.66413173649475
+      ],
+      "nearbyTerrainM": null
+    },
+    {
+      "id": 47,
+      "xz": [
+        -53.59,
+        26.15
+      ],
+      "lonlat": [
+        -7.60185184923665,
+        43.66413193060347
+      ],
+      "nearbyTerrainM": null
+    },
+    {
+      "id": 48,
+      "xz": [
+        -50.85,
+        28.49
+      ],
+      "lonlat": [
+        -7.60181214698686,
+        43.66414681542286
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 49,
+      "xz": [
+        -45.76,
+        30.54
+      ],
+      "lonlat": [
+        -7.601764768809929,
+        43.66418227572698
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 50,
+      "xz": [
+        -22.45,
+        35.83
+      ],
+      "lonlat": [
+        -7.601594854592356,
+        43.66435860157896
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 51,
+      "xz": [
+        -19.21,
+        36.62
+      ],
+      "lonlat": [
+        -7.601570608860396,
+        43.66438292415919
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 52,
+      "xz": [
+        -15.55,
+        37.28
+      ],
+      "lonlat": [
+        -7.6015458888434075,
+        43.6644111898265
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 53,
+      "xz": [
+        -14.1,
+        37.56
+      ],
+      "lonlat": [
+        -7.601535882672098,
+        43.664422324989644
+      ],
+      "nearbyTerrainM": 3
+    },
+    {
+      "id": 54,
+      "xz": [
+        -12.24,
+        37.26
+      ],
+      "lonlat": [
+        -7.601530616357594,
+        43.664438849849574
+      ],
+      "nearbyTerrainM": 3
+    }
+  ],
+  "segments": [
+    {
+      "way": "26143539",
+      "kind": "primary_link",
+      "start": 0,
+      "end": 1,
+      "length": 13.01387336652697,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "26143539",
+      "kind": "primary_link",
+      "start": 1,
+      "end": 2,
+      "length": 5.501863320730533,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "72230576",
+      "kind": "primary",
+      "start": 0,
+      "end": 3,
+      "length": 6.3489369188865,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "72230576",
+      "kind": "primary",
+      "start": 3,
+      "end": 4,
+      "length": 10.662954562409052,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "72230576",
+      "kind": "primary",
+      "start": 4,
+      "end": 5,
+      "length": 5.186800555255619,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "72230576",
+      "kind": "primary",
+      "start": 5,
+      "end": 6,
+      "length": 10.547156014774789,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "72230576",
+      "kind": "primary",
+      "start": 6,
+      "end": 7,
+      "length": 21.348857112267158,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "88312835",
+      "kind": "tertiary_link",
+      "start": 8,
+      "end": 9,
+      "length": 3.534246737283633,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "173195551",
+      "kind": "residential",
+      "start": 10,
+      "end": 11,
+      "length": 43.29678625487116,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "173195551",
+      "kind": "residential",
+      "start": 11,
+      "end": 6,
+      "length": 15.487440072523285,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "232569902",
+      "kind": "primary",
+      "start": 12,
+      "end": 13,
+      "length": 1.04235310715707,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "232569902",
+      "kind": "primary",
+      "start": 13,
+      "end": 14,
+      "length": 1.7511424842085255,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "232569902",
+      "kind": "primary",
+      "start": 14,
+      "end": 15,
+      "length": 1.7046993869888014,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "232569902",
+      "kind": "primary",
+      "start": 15,
+      "end": 16,
+      "length": 2.6807648162418145,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "232569902",
+      "kind": "primary",
+      "start": 16,
+      "end": 17,
+      "length": 2.4410653411983856,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "232569902",
+      "kind": "primary",
+      "start": 17,
+      "end": 18,
+      "length": 2.272003521124032,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "232569902",
+      "kind": "primary",
+      "start": 18,
+      "end": 19,
+      "length": 1.7218594600024706,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "232569902",
+      "kind": "primary",
+      "start": 19,
+      "end": 20,
+      "length": 1.3257450735341254,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "232569902",
+      "kind": "primary",
+      "start": 20,
+      "end": 2,
+      "length": 3.0251115681905025,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "232569902",
+      "kind": "primary",
+      "start": 2,
+      "end": 21,
+      "length": 16.692947612689615,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "336338160",
+      "kind": "primary_link",
+      "start": 15,
+      "end": 22,
+      "length": 4.44162132559722,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "336338160",
+      "kind": "primary_link",
+      "start": 22,
+      "end": 23,
+      "length": 4.136496101775028,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "336338160",
+      "kind": "primary_link",
+      "start": 23,
+      "end": 0,
+      "length": 11.586215948272326,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "347190255",
+      "kind": "primary",
+      "start": 24,
+      "end": 25,
+      "length": 6.112356337780056,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "347190255",
+      "kind": "primary",
+      "start": 25,
+      "end": 26,
+      "length": 2.986050903785798,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "347190255",
+      "kind": "primary",
+      "start": 26,
+      "end": 12,
+      "length": 4.717043565624553,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "395907284",
+      "kind": "primary",
+      "start": 27,
+      "end": 28,
+      "length": 10.546018205939157,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "395907284",
+      "kind": "primary",
+      "start": 28,
+      "end": 29,
+      "length": 21.80397211519038,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "395907284",
+      "kind": "primary",
+      "start": 29,
+      "end": 30,
+      "length": 22.490497993597213,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "395907284",
+      "kind": "primary",
+      "start": 30,
+      "end": 24,
+      "length": 85.63233326261758,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "783473703",
+      "kind": "primary",
+      "start": 21,
+      "end": 31,
+      "length": 13.885694076998815,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "783473703",
+      "kind": "primary",
+      "start": 31,
+      "end": 32,
+      "length": 3.7371914588364357,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "783473703",
+      "kind": "primary",
+      "start": 32,
+      "end": 8,
+      "length": 3.775460236845305,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "783473704",
+      "kind": "primary",
+      "start": 8,
+      "end": 33,
+      "length": 3.4344723029892075,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "783473704",
+      "kind": "primary",
+      "start": 33,
+      "end": 34,
+      "length": 3.7101212918178303,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "783473704",
+      "kind": "primary",
+      "start": 34,
+      "end": 35,
+      "length": 0.8558621384311825,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "841399473",
+      "kind": "service",
+      "start": 36,
+      "end": 37,
+      "length": 5.3303095594908925,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "841399473",
+      "kind": "service",
+      "start": 37,
+      "end": 38,
+      "length": 10.084889687051614,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "841399473",
+      "kind": "service",
+      "start": 38,
+      "end": 39,
+      "length": 8.189877898967724,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "841399473",
+      "kind": "service",
+      "start": 39,
+      "end": 40,
+      "length": 48.17098815677337,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "841399474",
+      "kind": "service",
+      "start": 41,
+      "end": 42,
+      "length": 3.2729955698106226,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "841399474",
+      "kind": "service",
+      "start": 42,
+      "end": 43,
+      "length": 1.1227199116431508,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "841399474",
+      "kind": "service",
+      "start": 43,
+      "end": 44,
+      "length": 8.209287423400404,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "841399474",
+      "kind": "service",
+      "start": 44,
+      "end": 45,
+      "length": 0.6395310782127728,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "869896462",
+      "kind": "primary",
+      "start": 46,
+      "end": 47,
+      "length": 3.6807743750466395,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "869896462",
+      "kind": "primary",
+      "start": 47,
+      "end": 48,
+      "length": 3.603220781467604,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "869896462",
+      "kind": "primary",
+      "start": 48,
+      "end": 49,
+      "length": 5.487312639170474,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "869896462",
+      "kind": "primary",
+      "start": 49,
+      "end": 50,
+      "length": 23.90272369417343,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "869896462",
+      "kind": "primary",
+      "start": 50,
+      "end": 51,
+      "length": 3.3349212884264583,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "869896462",
+      "kind": "primary",
+      "start": 51,
+      "end": 52,
+      "length": 3.719032132154817,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "869896462",
+      "kind": "primary",
+      "start": 52,
+      "end": 53,
+      "length": 1.476787053031006,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "869896462",
+      "kind": "primary",
+      "start": 53,
+      "end": 54,
+      "length": 1.88403821617291,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    },
+    {
+      "way": "869896462",
+      "kind": "primary",
+      "start": 54,
+      "end": 12,
+      "length": 2.3703586226560733,
+      "freeWidth": null,
+      "grade": null,
+      "turnRadius": null,
+      "headroom": null,
+      "difficulty": "sin inspeccionar"
+    }
+  ],
+  "testWay": 336338160,
+  "direction": "reverse"
+}
