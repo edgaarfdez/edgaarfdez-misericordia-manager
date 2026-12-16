@@ -104,7 +104,7 @@ export function world(canvas, onSelect, marker) {
   }
   renderer.outputColorSpace = T.SRGBColorSpace;
   const glow = new T.PointLight(0xffbb60, 0, 15, 2),
-    altarLight = new T.PointLight(0xffc385, 0, 10, 2);
+    altarLight = new T.PointLight(0xffe6c6, 0, 10, 2);
   glow.position.set(-2, 3.8, 12.85);
   altarLight.position.set(0.5, 4.52, -5.7);
   scene.add(glow, altarLight);
@@ -120,7 +120,7 @@ export function world(canvas, onSelect, marker) {
     sun.color.set(night ? 0xb7d2ff : 0xffe6c5);
     sun.intensity = night ? 0.52 : 2.33;
     glow.intensity = night && !inside ? 59 : 0;
-    altarLight.intensity = inside ? (night ? 43 : 32) : 0;
+    altarLight.intensity = inside ? (night ? 32 : 22) : 0;
     scene.background.set(night ? 0x162439 : 0xd6e0df);
     scene.fog.color.copy(scene.background);
     for (let g of Object.values(groups))
@@ -191,7 +191,7 @@ export function world(canvas, onSelect, marker) {
     renderer.shadowMap.needsUpdate = true;
     resize();
   }
-  const eye=new T.PerspectiveCamera(64,1,.045,34),fill=new T.PointLight(0xffefd9,0,14)
+  const eye=new T.PerspectiveCamera(64,1,.045,34),fill=new T.PointLight(0xfff8ec,0,14)
   fill.position.set(0,3.8,6)
   scene.add(fill)
   let walk=false,study=false
@@ -385,7 +385,7 @@ export function world(canvas, onSelect, marker) {
       else probeStart = null;
     }
     consecutive = dirty;
-    fill.intensity=walk?(night?9:31):0
+    fill.intensity=walk?(night?9:24):0
     if(walk){
       groups.ArcoEntrada.visible=groups.ArcoAltar.visible=true
       eye.aspect=aspect
@@ -437,7 +437,7 @@ export function world(canvas, onSelect, marker) {
             new Blob(
               [
                 JSON.stringify({
-                  version: "0.11.0",
+                  version: "0.11.1",
                   gpuName,
                   mean,
                   mode,

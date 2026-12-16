@@ -7,13 +7,13 @@ shots=dict(Fachada=[-3,2,24,0,5,9,57],Lateral=[34,1.8,4,25,2,-1,83],Aerea=[23,37
 with tempfile.TemporaryDirectory(dir='.') as tmp,sync_playwright() as pw:
  d=Path(tmp).resolve()
  for i in Path('.').iterdir():
-  if i.is_file(): (d/i.name).symlink_to(i.resolve())
+  if i.is_file() and not i.name.startswith('.'): (d/i.name).symlink_to(i.resolve())
  (d/'node_modules').symlink_to(Path('node_modules').resolve())
  os.chdir(d)
  for f in ['world.js','start.js','build.mjs','Misericordia.html']:Path(f).unlink()
  Path('start.js').write_text(Path('../start.js').read_text().replace('game = world(', 'game = window.game = world('))
  Path('build.mjs').write_text(Path('../build.mjs').read_text())
- Path('world.js').write_text(Path('../world.js').read_text().replace('  function frame(t) {','''  window.capture=([i,x,y,z,u,h,w,fov])=>{
+ Path('world.js').write_text(Path('../world.js').read_text().replace('renderer.render(scene,eye)','renderer.render(scene,eye);window.perf=[renderer.info.render.calls,renderer.info.render.triangles]').replace('  function frame(t) {','''  window.capture=([i,x,y,z,u,h,w,fov])=>{
  view(i);groups.ceiling.visible=i;
  const C=new T.PerspectiveCamera(fov,width/height,.04,180)
  C.position.set(x,y,z);C.lookAt(u,h,w)
@@ -44,6 +44,13 @@ with tempfile.TemporaryDirectory(dir='.') as tmp,sync_playwright() as pw:
    p.evaluate("key=>{document.querySelector('#play').style.display='none';game.pose(key)}",key)
    p.wait_for_timeout(480)
    p.screenshot(path=out/('juego-'+key+'.jpg'))
+ for w,h in [(960,640),(390,844)]:
+  p.set_viewport_size(dict(width=w,height=h))
+  for key in ['entrada','retablo','cupula']:
+   p.evaluate('k=>game.pose(k)',key)
+   p.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))')
+   stats[str(w)+key]=p.evaluate('window.perf')
+   if w==390:p.screenshot(path=out/('movil-'+key+'.jpg'))
  assert not errors,errors
  (out/'stats.json').write_text(json.dumps(stats))
  os.chdir('..')

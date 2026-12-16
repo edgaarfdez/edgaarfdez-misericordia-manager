@@ -8,4 +8,4 @@ for obj in bpy.context.scene.objects:
   for o in obj.children_recursive:o.hide_set(True);o.hide_render=True
 bpy.ops.object.select_all(action='DESELECT')
 bpy.ops.file.pack_all()
-bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('Misericordia-0110.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('Misericordia-0111.blend'),compress=True)

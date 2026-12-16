@@ -104,7 +104,7 @@ export function build(scene) {
     );
   }
   function arc(x, y, z, r, t, c, start = 0, len = pi) {
-    put(new T.TorusGeometry(r, t, 8, 28, len), c, x, y, z, start);
+    put(new T.TorusGeometry(r, t, r<.2?6:8, r<.2?16:28, len), c, x, y, z, start);
   }
   function roof(x, y, z, w, d, h) {
     let q = Math.atan2(h, w / 2);
@@ -439,6 +439,13 @@ export function build(scene) {
     arc(x, 3.01, 9.84, 1.16, 0.045, 0x735e4b, 0.51, pi - 1.02);
     ball(x, 3.89, 9.72, 0.21, trim);
   }
+  for(let j=0;j<6;j++){
+    const y=4.75+j*.39
+    for(let sign of [-1,1])for(let i=0;i<4;i++){
+      const x=sign*(1.12+i*.86+(j%2)*.34)
+      box(x,y,9.614,.844,.372,.03,[0xb19a81,0xa58c72,0xbda991,0xb7a388][(i+j*j+(sign+1))%4])
+    }
+  }
   box(0, 5.89, 9.62, 1.44, 1.54, 0.22, trim);
   box(0, 5.89, 9.76, 1.13, 1.28, 0.08, dark);
   for (let i = -2; i <= 2; i++) {
@@ -551,7 +558,11 @@ export function build(scene) {
     box(x, 10, 9.1, 0.14, 0.4, 0.15, iron);
   }
   box(0, 10.98, 9.1, 3.42, 0.34, 0.66, "stone");
-  tri(0, 11.12, 9.12, 3.47, 1.12, 0.55, "stone");
+  const top=new T.Shape()
+  top.moveTo(-1.735,0);top.lineTo(0,1.12);top.lineTo(1.735,0)
+  top.lineTo(.18,0);top.lineTo(.18,.37);top.absarc(0,.37,.18,0,pi,false)
+  top.lineTo(-.18,0);top.closePath()
+  put(new T.ExtrudeGeometry(top,{depth:.55,bevelEnabled:false}),'stone',0,11.12,8.845)
   ped(11.12, 9.12, 3.54, 1.12);
   for (let x of [-1.48, 1.48]) {
     col(x, 11.44, 9.14, 0.093, 0.48, trim);
@@ -559,8 +570,8 @@ export function build(scene) {
   }
   box(0, 12.54, 9.12, 0.115, 0.85, 0.13, trim);
   box(0, 12.63, 9.12, 0.59, 0.12, 0.13, trim);
-  box(0, 11.5, 9.436, 0.374, 0.43, 0.075, dark);
-  arc(0, 11.7, 9.46, 0.209, 0.055, trim);
+
+  arc(0, 11.49, 9.46, 0.209, 0.055, trim);
   for (let side of [-1, 1]) {
     parts.drain(side * 4.32, 3.55, 9.43, 6.91);
     for (let i = 0; i < 7; i++)
@@ -581,7 +592,7 @@ export function build(scene) {
   );
   vault.scale(-1, 1, 1);
   vault.computeVertexNormals();
-  put(vault, "stone", 0, 2.99, 2.77, 0, 0, pi / 2);
+  put(vault, 0xbfae98, 0, 2.99, 2.77, 0, 0, pi / 2);
   put(
     new T.SphereGeometry(3.78, 32, 14, 0, pi * 2, 0, pi / 2).scale(1, 0.71, 1),
     "stone",
@@ -634,7 +645,7 @@ export function build(scene) {
   for (let z = 7.6; z > -0.95; z -= 1.31)
     for (let x of [-2, 2]) {
       box(x, 0.8, z, 2.54, 0.1, 0.48, wood);
-      box(x, 1.08, z + 0.23, 2.54, 0.54, 0.11, wood);
+      box(x, 1.344, z + 0.23, 2.54, 0.084, 0.11, wood);
       for (let dx of [-1.18, 1.18])
         box(x + dx, 0.68, z, 0.108, 0.83, 0.54, 0x513325);
     }
@@ -726,6 +737,14 @@ export function build(scene) {
   groups.Clemencia.position.set(0,1.48,-6.85)
   groups.Clemencia.visible=false
   groups.nave.visible=false
+  // Agrupar las sombras de contacto coplanares por material, en coordenadas del grupo.
+  for(const g of [groups.base,groups.inside]){
+    const shadows=g.children.filter(m=>m.material===contactMat)
+    const parts=shadows.map(m=>m.geometry.translate(...m.position.toArray()))
+    const combined=new T.Mesh(mergeGeometries(parts),contactMat)
+    g.remove(...shadows);g.add(combined)
+    for(const part of parts)part.dispose()
+  }
   batch(groups);
   for(const mesh of groups.ceiling.children){
     mesh.material=mesh.material.clone()

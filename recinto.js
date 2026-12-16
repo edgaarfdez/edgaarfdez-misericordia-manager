@@ -16,7 +16,9 @@ export function enclosure({box,ball,col,iron,trim,white}){
    continue
   }
   for(const [y,h,r] of [[.42,1.04,.47],[1.81,1.78,.37],[2.67,.16,.49],[2.83,.16,.4],[2.98,.14,.29]])box(x,y,z,r,h,r,'stone')
-  col(x,3.12,z,.13,.2,trim,.06);ball(x,3.27,z,.096,trim)
+  for(const [y,h,r] of [[2.74,.07,.56],[2.91,.068,.42],[3.02,.08,.23]])box(x,y,z,r,h,r,'stone')
+  col(x,3.14,z,.068,.18,trim,.12);col(x,3.32,z,.12,.19,trim,.023)
+  ball(x,3.2,z,.113,trim)
   if(i===0)continue
   let [u,v]=path[i-1],len=Math.hypot(x-u,z-v),angle=-Math.atan2(z-v,x-u)
   function bar(t,y,w,h,d,m){box(u+(x-u)*t,y,v+(z-v)*t,w,h,d,m,0,angle)}
@@ -29,8 +31,15 @@ export function enclosure({box,ball,col,iron,trim,white}){
    for(const t of [.47,.53])bar(t,1.27,.079,2.47,.085,iron)
   }
   for(const y of [gate?.21:.96,2.38])bar(.5,y,len,.047,.044,iron)
+  for(let k=0;k<16;k++){
+   let t=(k+.5)/16
+   const f=u=>2.46+(gate?.43:.22)*Math.sin(Math.PI*u)
+   let h=f(t+1/32)-f(t-1/32)
+   box(u+(x-u)*t,f(t),v+(z-v)*t,Math.hypot(len/16,h)+.008,.032,.036,iron,Math.atan2(h,len/16),angle)
+  }
   for(let j=1;j<len/.16-1;j++){
    let t=j*.16/len,low=gate?.10:.86,high=2.57+(gate?.29:.1)*Math.sin(t*Math.PI)
+   if(gate)bar(t,.62,.06,.085,.064,iron)
    bar(t,(high+low)/2,.026,high-low,.03,iron)
    col(u+(x-u)*t,high+.05,v+(z-v)*t,.043,.12,iron,0,5)
   }

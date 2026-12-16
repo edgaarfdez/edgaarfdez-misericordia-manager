@@ -4,13 +4,13 @@ export function capilla({box:B,col:C,lathe:L,put:P,arc:A,band:D,mats,layer}){
  mats[G]=new T.MeshStandardMaterial({color:0xe9b968,roughness:.36,metalness:.33})
  mats[S]=mats.stone.clone(); mats[S].color.set(0xdce5f1)
  mats[W]=mats.floor.clone();mats[W].color.set(0x935333);mats[W].roughness=.56
- const oval=(x,y,z,w,h,d,m,a=0)=>P(new T.SphereGeometry(1,14,10).scale(w,h,d),m,x,y,z,a)
- const line=(pts,r,m)=>P(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),pts.length*3,r,6),m,0,0,0)
+ const oval=(x,y,z,w,h,d,m,a=0)=>P(new T.SphereGeometry(1,w<.11?8:14,h<.14?6:10).scale(w,h,d),m,x,y,z,a)
+ const line=(pts,r,m)=>P(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),pts.length>=10?pts.length:pts.length*3,r,6),m,0,0,0)
  const ring=(x,y,z,r,m,t=.018)=>P(new T.TorusGeometry(r,t,6,36),m,x,y,z)
  layer('nave')
  B(0,3.8,9.23,8,7,.2,S)
  for(let s of [-1,1]){
-  B(3.96*s,2.13,2.68,.22,3.68,13.16,S)
+  B(3.96*s,2.13,2.68,.22,3.68,13.16,0xf3efe4)
   for(let [y,w] of [[.5,.4],[.74,.47],[2.78,.44],[2.91,.54],[3.02,.61]])B(s*3.93,y,2.68,w,.115,13.14,S)
   const x=s*1.49
   B(x,1.86,9.08,1.74,3.12,.16,W)
@@ -20,9 +20,40 @@ export function capilla({box:B,col:C,lathe:L,put:P,arc:A,band:D,mats,layer}){
   }
   for(let dx of [-1,1])B(x+dx,1.87,9,.27,3.2,.39,S)
   B(x,3.54,9,2.35,.27,.39,S)
+  // Placas sin texto apócrifo y cruces del vía crucis, según Tres Gracias.
+  B(s*3.82,1.94,-2.14,.075,.79,1.11,0xb8ab96)
+  for(let j=0;j<4;j++){
+   const z=-2.7+j*.98
+   B(s*3.78,2.52,z,.066,.235,.075,I)
+   B(s*3.78,2.54,z,.064,.066,.204,I)
+  }
+  if(s===1){
+   B(3.79,1.43,-.35,.14,2.26,1.48,0x231e19)
+   for(let side of [-1,1]){
+    B(3.68,1.44,-.35+side*.81,.32,2.28,.19,S)
+    for(let j=0;j<3;j++)B(3.69,.71+j*.72,-.35+side*.345,.108,.625,.574,0x382a20)
+   }
+   B(3.66,2.65,-.35,.34,.19,1.87,S)
+  }
   for(let z=7.6;z>-.95;z-=1.31){
    B(s*2,1.37,z+.23,2.6,.07,.155,W)
-   for(let j=-2;j<=2;j++)B(s*2+j*.47,1.085,z+.16,.42,.35,.045,W)
+   for(let j=-3;j<=3;j++){
+    const x=s*2+j*.391
+    B(x,1.045,z+.23,.074,.45,.087,W)
+    if(j<3)P(new T.TorusGeometry(.194,.035,5,12,pi),0x542a1b,x+.1955,1.133,z+.23)
+   }
+  }
+ }
+ // Cenefas geométricas sobre la bóveda de la nave
+ for(let z of [-3.34,2.93]){
+  const xyz=(a,d)=>[3.786*Math.cos(a),2.99+3.786*Math.sin(a),z+d]
+  for(let j=0;j<6;j++){
+   const a=j*pi/6,b=a+pi/6
+   for(let sign of [0,1]){
+    const pts=Array.from({length:10},(_,i)=>xyz(a+(b-a)*i/9,.06+5.73*(sign?1-i/9:i/9)))
+    line(pts,.072,0xf6f0df)
+   }
+   line([xyz(a,.04),xyz(a,5.81)],.078,0xf6f0df)
   }
  }
  layer('inside')
@@ -45,9 +76,28 @@ export function capilla({box:B,col:C,lathe:L,put:P,arc:A,band:D,mats,layer}){
    let a=(i+.5)*pi/17
    P(new T.BoxGeometry(.24,.34,.414),S,s*3.48,3.01+2.17*Math.sin(a),-6.46+2.17*Math.cos(a),0,0,-a)
   }
+  // Frontones sobre los paramentos laterales del presbiterio
+  for(let sign of [-1,1]){
+   P(new T.BoxGeometry(.31,.14,2.23),S,s*3.38,3.54,-6.46+sign*1.03,0,0,sign*.383)
+  }
   for(let z of [-8.59,-4.33]){
    B(s*3.43,1.9,z,.4,2.4,.4,S)
    for(let y of [2.77,2.88,3.02])B(s*3.43,y,z,.58,.087,.57,S)
+  }
+ }
+ // Basamento de madera tallada y campos centrales en relieve
+ for(let side of [-1,1]){
+  const x=side*1.5
+  B(x,1.46,-8.25,1.08,.64,.16,R)
+  for(let dx of [-.49,.49])B(x+dx,1.46,-8.12,.048,.62,.08,G)
+  for(let y of [1.18,1.74])B(x,y,-8.12,1,.045,.08,G)
+  for(let j=0;j<8;j++){
+   const a=j*pi/4
+   oval(x+.19*Math.cos(a),1.46+.158*Math.sin(a),-8.09,.105,.041,.045,G,a)
+  }
+  for(let j=0;j<9;j++){
+   let y=2.04+j*.255
+   for(let k of [-1,1])oval(x+k*.33,y,-8.31,.045,.097,.04,G,k*.5)
   }
  }
  // Retablo policromado
@@ -84,7 +134,8 @@ export function capilla({box:B,col:C,lathe:L,put:P,arc:A,band:D,mats,layer}){
  }
  for(let j=0;j<3;j++)B(0,1+j*.29,-6.42,2.76,.28,.84,W)
  B(0,1.67,-6.42,3.1,.12,1.12,F)
- B(0,1.56,-5.88,3.08,.23,.036,0x542348)
+ B(0,1.48,-5.86,3.08,.42,.036,F)
+ B(0,1.46,-5.82,.38,.53,.04,0x56244d)
  B(0,1.45,-5.85,3.09,.028,.034,G)
  for(let s of [-1,1]){
   B(s*2.83,1.04,-6.74,1.36,.74,1.65,W)
@@ -105,6 +156,13 @@ export function capilla({box:B,col:C,lathe:L,put:P,arc:A,band:D,mats,layer}){
  }
  for(let y of [.46,3.13,3.18])B(0,y,-4.15,7,.048,.086,I)
  for(let x of [-1,0,1])B(x,1.82,-4.15,.07,2.68,.089,I)
+ for(let side of [-1,1]){
+  for(let j=0;j<3;j++){
+   const x=side*(.4+j*1.04)
+   for(let k of [-1,1])A(x+k*.189,3.33,-4.13,.173,.015,I,k>0?0:pi*.34,pi*1.66)
+   oval(x,3.47,-4.15,.064,.092,.064,I)
+  }
+ }
  for(let i=0;i<32;i++){
   let a=i*pi/16
   B(.44*Math.cos(a),3.88+.44*Math.sin(a),-4.14,i%2?.45:.74,.028,.032,G,a)
@@ -130,9 +188,9 @@ export function capilla({box:B,col:C,lathe:L,put:P,arc:A,band:D,mats,layer}){
  L(0,.82,0,[[.275,0],[.23,.29],[.2,.34]],F)
  oval(0,1.32,-.045,.24,.36,.158,skin)
  C(0,1.65,0,.088,.2,skin)
- oval(0,1.815,0,.148,.194,.14,hair)
- oval(0,1.8,.061,.116,.15,.117,skin)
- oval(0,1.69,.103,.097,.083,.073,hair)
+ oval(0,1.815,.037,.148,.194,.14,hair)
+ oval(0,1.8,.093,.116,.15,.117,skin)
+ oval(0,1.69,.135,.097,.083,.073,hair)
  for(let s of [-1,1]){
   for(let i=0;i<4;i++)oval(s*(.126+i*.007),1.76,-.044+i*.035,.031,.155,.044,hair,s*.14)
   line([[s*.18,1.51,0],[s*.266,1.28,.13],[-s*.076,1.32+s*.046,.31]],.066,skin)
