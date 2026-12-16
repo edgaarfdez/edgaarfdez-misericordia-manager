@@ -1,0 +1,97 @@
+Misericordia Manager 0.13.0 · 16/12/2026
+Compilación npm run build correcta con las dependencias de 0.12.0.
+Chromium 131.0.6778.0 SwiftShader, calidad media. 14 vistas de escritorio 1060 × 680 y 2 móviles emuladas 390 × 844 por versión. En escritorio se pasa de 365 a 379 llamadas y de 2661693 a 2834143 triángulos (+6,48 %). Móvil mantiene 17 y 18 llamadas. No se midieron FPS físicos. Los segundos de los registros incluyen captura.
+Blender 4.3.2 reabierto con 280 mallas únicas no vacías y 614516 caras. No implica certificación de mallas estancas.
+Se comprobó la asignación del atlas y las 24 vistas históricas de validar12.py. Sin cambios en los identificadores de las 64 celdas.
+
+> vertical@0.13.0 test
+> node --test test.mjs vertical.test.mjs
+
+✔ inicio 5000 EUR, 600, 20 EUR (1.199618ms)
+✔ cuota única de 12000 y año de 52 semanas (5.088403ms)
+✔ cuota dentro del rango y cambio posterior al cobro para año siguiente (3.76406ms)
+✔ presupuesto no mueve efectivo (0.245282ms)
+✔ gasto real y rechazo sin mutar (0.423084ms)
+✔ campaña cambia saldo y cofrades, sin límite artificial de acciones (0.486341ms)
+✔ Jueves Santo 2027 y 2028 se calculan correctamente (0.192515ms)
+✔ guardado separado, recuperación exacta (1.511791ms)
+✔ rechazo estado dañado (0.576451ms)
+✔ una sola modificación anual de cuota (2.958547ms)
+✔ compra y mantenimiento del inventario (0.525044ms)
+✔ 52 semanas, cuotas exactas, cero duplicados, gastos y conservación (17.751591ms)
+✔ centimos y cuotas tras campaña (1.076842ms)
+✔ cada acto solo una vez, recompensa al cierre de su semana (1.538037ms)
+✔ deuda y recuperación sin destitución (0.637303ms)
+✔ límite del almacén y protección (2.481504ms)
+✔ 12 temporadas, conciliación y 36 actos (1035.51267ms)
+✔ reserva, escritura concurrente e independencia del legado (1.533693ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1262.944192
+1400 64 fichas OK
+390 64 fichas OK
+64
+1280 OK []
+390 OK []
+VIVEIRO / GALICIA
+Misericordia
+MANAGER
+Continuar
+Nueva partida
+Partidas guardadas
+Tutorial
+Logros y récords
+Enciclopedia cofrade
+Configuración
+Información y créditos
+Volver a la app oficial
+Reconstrucción parcial · © OpenStreetMap · ODbL · DGC · IGN
+16.998 €
+CAJA
+602
+COFRADES
+71 %
+SATISFACCIÓN
+29 ene 2027
+SEMANA 5 / 52
+1
+NIVEL
+Economía
+Irmandade
+Calendario
+Patrimonio
+Mercado
+Avanzar semana
+OK
+Reapertura OK
+HUD 844 390 OK
+HUD 667 375 OK
+HUD 390 844 OK
+HUD 1280 720 OK
+Cancelación OK
+Controles OK
+Exportación JSON OK
+benchmark.py ausente, medición independiente en audit/capilla.py
+Recuperación en contexto limpio OK
+vista,llamadas antes,triángulos antes,llamadas después,triángulos después
+B1,65,314955,66,327439
+B1p,30,221135,31,232439
+A1,23,226727,24,246561
+A1p,26,217242,27,233126
+A2,23,212561,24,232311
+A2p,12,158532,13,176016
+A3,10,130831,11,137865
+A3p,9,95908,10,103318
+B2,44,249787,45,266131
+B2p,22,180038,23,193322
+B3,16,139371,17,146605
+B3p,11,96812,12,104682
+C3,18,145115,19,151569
+C3p,56,272679,57,282759
+movilA2,17,141466,17,146700
+movilB3,18,132059,18,136543

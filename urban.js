@@ -1,4 +1,4 @@
-import {manzana,paseo12,furniture,treeSites} from './tramos'
+import {manzana,paseo12,copas,furniture,treeSites} from './tramos'
 import {parcela,paseo} from './siete'
 import {barrio,replaced} from './barrio'
 import plazaBands from "./lousas.json";
@@ -539,8 +539,9 @@ export function urban(scene) {
     const near=Math.hypot(x-138,z-35)<262+radius
     const detail=v<120&&level>0
     if(near&&!coast.has(detail)){
-      const b=batch();paseo12(b,data,detail)
+      const b=batch();paseo12(b,data,detail,detail)
       const mesh=b.mesh();mesh.castShadow=false
+      if(detail)mesh.add(copas())
       coast.set(detail,mesh);scene.add(mesh)
     }
     for(const [key,m] of coast)m.visible=near&&key===detail

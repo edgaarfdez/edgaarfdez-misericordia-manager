@@ -11,4 +11,4 @@ assert len(town)==23 and all(len(o.data.polygons) for o in town)
 assert 'Ledesma_Misericordia' in bpy.data.objects
 bpy.ops.object.select_all(action='DESELECT')
 bpy.ops.file.pack_all()
-bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('Misericordia-0120.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('Misericordia-0130.blend'),compress=True)

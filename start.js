@@ -647,7 +647,7 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.12.0");
+      h("Misericordia Manager · 0.13.0");
       p(
         "Relieve / Relevo · MDT05 © Instituto Geográfico Nacional (IGN) · CC BY 4.0",
       );

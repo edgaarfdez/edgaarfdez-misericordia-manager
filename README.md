@@ -1,5 +1,9 @@
 # Misericordia Manager
 
+## 0.13.0 · Oeste y norte
+Véanse [la entrega](LEEME-0130.md), [las pruebas](Pruebas-0.13.0.txt) y [el orden territorial](RUTA.md).
+
+
 Videojuego de gestión y exploración de Viveiro, basado en la Cofradía de la Misericordia. Repositorio independiente de la web y de la aplicación oficial.
 
 ## 0.12.0 · Viveiro por tramos

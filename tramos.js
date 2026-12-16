@@ -1,3 +1,4 @@
+import {calle,grove} from './exterior'
 import * as T from 'three'
 import lots from './tramos.json'
 import strip from './paseo12.json'
@@ -9,6 +10,18 @@ export function manzana(b,id,fine){
  for(const {p,s,r,h,c,i,t} of lots[id]){
   const hall=i===15,school=i===16,tall=h>=5
   const top=hall?8.2:school?h*3.42+.44:3.01*h+.34
+  // Only register each shared sloping ridge once per body.
+  if(fine&&!hall&&!school){
+   const seen=new Set()
+   for(const face of r)face.forEach(([x,z,y],k)=>{
+    const [u,v,w]=face[(k+1)%face.length],length=Math.hypot(u-x,v-z)
+    const key=[x+','+z,u+','+v].sort().join('|')
+    if(length<.7||Math.max(y,w)<.12||seen.has(key))return
+    seen.add(key)
+    const dx=.085*(v-z)/length,dz=.085*(x-u)/length
+    b.quad([x+dx,top+y+.055,z+dz],[u+dx,top+w+.055,v+dz],[u-dx,top+w+.055,v-dz],[x-dx,top+y+.055,z-dz],0x777b80)
+   })
+  }
   const light=hall||school,roof=light?0xd4d3cb:slate
   for(const [j,face] of r.entries()){
    const tri=T.ShapeUtils.triangulateShape(face.map(([x,z])=>new T.Vector2(x,z)),[])
@@ -31,6 +44,10 @@ export function manzana(b,id,fine){
     box(L/2,top-.15,.09,L,.145,.32,roof)
     box(L/2,top-.32,.055,L,.17,.22,chalk)
     if(L>5)box(.1,0,.12,.086,top-.18,.09,0x727975)
+   }
+   if(!hall&&L>2){
+    box(L/2,-.12,.045,L,.55,.13,school?0x6a4940:0xa69b88)
+    if(school)for(let f=1;f<h;f++)box(L/2,f*3.42-.27,.14,L,.29,.34,0xdedbcf)
    }
    if(hall){
     panel(L/2,0,.02,L,1.08,concrete)
@@ -57,12 +74,14 @@ export function manzana(b,id,fine){
     for(let f=1;f<h;f++){
      const y=base+(f-1)*3
      panel(L/2,y,.03,L,2.66,metal)
+     for(let m=0;m<=6;m++)panel(L*m/6,y+.02,.068,.095,2.69,red)
+     panel(L/2,y+2.55,.088,L,.42,red)
      for(let k=0;k<12;k++){
       const q=m=>pos(L*m/12,y,1.04*Math.sin(Math.PI*m/12)+.15)
       const A=q(k),B=q(k+1),up=(P,H)=>[P[0],P[1]+H,P[2]]
       b.quad(A,B,up(B,1.08),up(A,1.08),red)
       b.quad(A,B,pos(L*(k+1)/12,y,0),pos(L*k/12,y,0),concrete)
-      if(fine)b.quad(up(A,1.08),up(B,1.08),up(B,1.14),up(A,1.14),metal)
+      if(fine)b.quad(up(A,1.08),up(B,1.08),up(B,1.16),up(A,1.16),chalk)
      }
     }
     panel(L/2,.22,.07,L-.45,2.65,glass[2])
@@ -72,17 +91,30 @@ export function manzana(b,id,fine){
     const y=school?f*3.42:tall&&f?base+(f-1)*3:f*3
     for(let k=0;k<n;k++){
      const l=(k+.5)*w,ground=!f&&front,entry=ground&&k===Math.floor(n/2)
-     const bay=front&&f>0&&((i===23||i===24||i===27)&&k%3!==1||i===10||i===13||i===8&&k===0||i===0&&k%3===0)
+     const bay=f>0&&((i===8||i===13)&&L>4||front&&((i===23||i===24||i===27)&&k%3!==1||i===10||i===13||i===8&&k===0||i===0&&k%3===0))
      const shop=ground&&tall&&!entry
      const band=school&&L>6,wide=bay||band||shop
      const W=Math.min(w-.17,wide?w*.91:entry?1.46:i===2?1.84:1.39)
      const Y=y+(entry||shop?.03:bay?.38:band?1.12:.9),H=entry||shop?2.6:bay?2.16:band?1.29:1.48
-     const D=bay&&fine?.45:.077
-     if(bay&&fine)box(l,y+.03,.2,w-.05,2.88,.43,black?metal:i===0?0xc7bfaa:chalk)
+     const D=bay&&fine?.57:.077
+     if(bay&&fine)box(l,y+.03,.267,w-.05,2.88,.55,black?metal:i===0?0xc7bfaa:chalk)
      if(i===25&&front&&f>0&&k%2===0)box(l-w/2+.08,y,.14,.29,3,.32,0x384436)
      if(i===28&&front&&k===0)panel(l,y,.035,w,3,chalk)
      panel(l,Y,D,W,H,entry?0x4c4039:glass[(i+j+f*7+k)%5])
      if(!fine)continue
+     if(bay){
+      box(l,y,.304,w-.04,.155,.65,black?metal:chalk)
+      for(const m of [-1,1]){
+       const q=l+m*(w*.5-.022)
+       b.quad(pos(q,Y,.115),pos(q,Y,.52),pos(q,Y+H,.52),pos(q,Y+H,.115),glass[(i+f)%5])
+      }
+      if(i===13||i===8||i===10)for(let j=1;j<=3;j++)panel(l,Y+H*j/5,D+.023,W,.044,frame)
+     }
+     if(shop||entry){
+      for(const m of [-1,1])box(l+m*(W/2+.015),.08,.136,.11,H,.31,black?metal:0xbdb6a9)
+      box(l,2.68,.22,w-.04,.32,.49,i===25?0x3b5147:i===4?red:i===24?0x817361:0x55585a)
+      if(entry)box(l,.078,.31,W+.18,.063,.63,0x928879)
+     }
      const shutter=!ground&&!band&&!bay&&(i+j+f*7+k*3)%9===0
      if(shutter)panel(l,Y+.4,D+.009,W,H-.4,0xe6e1d4)
      for(let m of [-.5,0,.5])panel(l+m*W,Y,D+.019,.075,H,frame)
@@ -95,6 +127,7 @@ export function manzana(b,id,fine){
      }
      if(front&&f>0&&(i===11||i===4&&k%4===0||i===0&&k%3===1)){
       box(l,y,.37,w-.12,.135,.8,i===4?red:concrete)
+      for(const m of [-1,1])box(l+m*(w/2-.086),y+1,.425,.052,.07,.65,metal)
       box(l,y+1,.75,w-.1,.07,.06,metal)
       for(let m=0;m<9;m++)panel(l+(m/8-.5)*(w-.15),y+.12,.75,.034,.91,metal)
      }
@@ -105,6 +138,7 @@ export function manzana(b,id,fine){
  return true
 }
 export const treeSites=new Set(strip.trees.map(([x,z])=>x+','+z))
+treeSites.add('61.3,-14.22') // B1 ya dispone de copa y tronco en jardin.js
 export const furniture=new Set(strip.items)
 function segments(paths,fn){
  for(const path of paths)for(let j=1;j<path.length;j++){
@@ -114,17 +148,18 @@ function segments(paths,fn){
   fn(L,a,(l,y,r=0)=>[x+C*l-S*r,y,z+S*l+C*r])
  }
 }
-export function paseo12(b,data,fine=true){
+export function paseo12(b,data,fine=true,foliage=false){
  const B=b.block
+ calle(b,fine,segments,strip)
  for(const tri of strip.yards)b.tri(...tri.map(([x,z])=>[x,.017,z]),0xb3a99b)
  for(const tri of strip.quay)b.tri(...tri.map(([x,z])=>[x,.026,z]),0xc7bca9)
- for(const [x,z] of strip.trees){
-  const seed=Math.sin(x*.88+z*.074),R=1.81+seed*.29
+ for(const [x,z,r] of [...strip.trees,...grove]){
+  const seed=Math.sin(x*.88+z*.074),R=r||(x>174&&z<66&&z>0?3.16:2.08)+seed*.32
   B(x,-.16,z,.22,3.8,.22,0x645040)
   for(const d of [-1,1])B(x+d*.25,1.98,z,.48,.16,.17,0x745642)
-  for(let j=0;j<(fine?4:1);j++){
+  for(let j=0;j<(foliage?0:fine?4:1);j++){
    const geo=new T.IcosahedronGeometry(R*(j?.62:.87),0),P=geo.attributes.position
-   for(let i=0;i<P.count;i+=3)b.tri(...[0,1,2].map(k=>[x+P.getX(i+k)+(j?Math.sin(j*2.1+seed)*R*.59:0),3.7+P.getY(i+k)*1.13+(j?seed*.36:.63),z+P.getZ(i+k)+(j?Math.cos(j*2.1+seed)*R*.58:0)]),[0x475f3d,0x697f4b,0x516f45,0x809455][(j+i)%4])
+   for(let i=0;i<P.count;i+=3)b.tri(...[0,1,2].map(k=>[x+P.getX(i+k)+(j?Math.sin(j*2.1+seed)*R*.59:0),2.1+R*.87+P.getY(i+k)*1.06+(j?seed*.36:.63),z+P.getZ(i+k)+(j?Math.cos(j*2.1+seed)*R*.58:0)]),[0x475f3d,0x697f4b,0x516f45,0x809455][(j+i)%4])
    geo.dispose()
   }
   if(fine)for(let k=0;k<10;k++){
@@ -195,16 +230,16 @@ export function paseo12(b,data,fine=true){
    })
    continue
   }
-  b.flat(p,()=>.031,id==='1030529868'?0xae8c7c:0x9c938b)
-  segments([[...p,p[0]]],(L,a,P)=>B(...P(L/2,.033),L,.013,.105,chalk,a))
+  b.flat(p,()=>.079,id==='1030529868'?0xb27b6c:0x998e88)
+  segments([[...p,p[0]]],(L,a,P)=>B(...P(L/2,.081),L,.013,.105,chalk,a))
   if(id==='413171949'){
    const [x,z]=p.reduce(([a,b],[u,v])=>[a+u/4,b+v/4],[0,0])
    const ring=Array.from({length:33},(_,j)=>[x+3.1*Math.cos(j*Math.PI/16),z+3.1*Math.sin(j*Math.PI/16)])
-   segments([ring],(L,a,P)=>B(...P(L/2,.034),L,.012,.09,chalk,a))
+   segments([ring],(L,a,P)=>B(...P(L/2,.081),L,.012,.09,chalk,a))
   }
   const mid=(j,k)=>p[j].map((x,i)=>(x+p[k][i])/2)
   const [u,v]=id==='187918554'?[mid(0,3),mid(1,2)]:[mid(0,1),mid(2,3)]
-  segments([[u,v]],(L,a,P)=>B(...P(L/2,.033),L,.013,.095,chalk,a))
+  segments([[u,v]],(L,a,P)=>B(...P(L/2,.081),L,.013,.095,chalk,a))
  }
 }
 export function export12(scene,batch,data){
@@ -213,4 +248,32 @@ export function export12(scene,batch,data){
   const m=dress(b.mesh());m.name='Tramo_'+id;scene.add(m)
  }
  const b=batch();paseo12(b,data);const m=b.mesh();m.name='Ledesma_Misericordia';scene.add(m)
+}
+
+// Near-camera crowns. One shared cutout material, deterministic clusters.
+export function copas(){
+ const canvas=document.createElement('canvas')
+ canvas.width=canvas.height=128
+ const ctx=canvas.getContext('2d')
+ for(let i=0;i<420;i++){
+  const t=i*2.39996,r=58*Math.sqrt((i+.5)/420)
+  ctx.fillStyle='hsl(72,12%,'+(68+26*Math.sin(i*54))+ '%)'
+  ctx.beginPath();ctx.ellipse(64+r*Math.cos(t),64+r*Math.sin(t),2.6,4.7,t*13,0,Math.PI*2);ctx.fill()
+ }
+ const sites=[...strip.trees,...grove],N=36
+ const mesh=new T.InstancedMesh(new T.PlaneGeometry(),new T.MeshLambertMaterial({map:new T.CanvasTexture(canvas),side:T.DoubleSide,alphaTest:.42}),sites.length*N)
+ const o=new T.Object3D()
+ sites.forEach(([x,z,r],i)=>{
+  const seed=Math.sin(x*.88+z*.074),R=r||(x>174&&z<66&&z>0?3.16:2.08)+seed*.32
+  for(let k=0;k<N;k++){
+   const h=2*k/N-1,a=k*2.4+seed,d=R*Math.sqrt(1-h*h)*(.64+.17*Math.sin(k*17))
+   o.position.set(x+d*Math.cos(a),2.4+R*(.87+h*.84),z+d*Math.sin(a))
+   o.scale.setScalar(R*(1.06+.24*Math.cos(k*11)))
+   o.rotation.set(k*.89,a,k*3.1);o.updateMatrix()
+   mesh.setMatrixAt(i*N+k,o.matrix)
+   mesh.setColorAt(i*N+k,new T.Color().setHSL(.23+.03*seed,.35,.17+h*.075+.038*Math.cos(k*31)))
+  }
+ })
+ mesh.receiveShadow=true
+ return mesh
 }

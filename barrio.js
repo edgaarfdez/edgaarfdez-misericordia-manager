@@ -94,6 +94,13 @@ export function barrio(scene,batch){
    b.quad(Q(0,-.17,0),Q(L,-.17,0),Q(L,h,0),Q(0,h,0),wall)
    W(h-.19,.18,.43,dark);W(h-.36,.16,.22,wall);W(0,.41,.13,stone)
    if(type==='-'||L<1.6)continue
+   if(["patio","esquina","miradores","ocre","residencial","mostaza","instituto"].includes(name)){
+    B(L/2,.06,.10,L,.58,.21,0x908679)
+    if(L>5){
+     B(.16,.06,.2,.115,h-.2,.12,0x656964)
+     B(L/2,h-.25,.18,L,.16,.46,0xaaa79f)
+    }
+   }
    const glass=()=>[0x475159,0x35434d,0x69808a,0x536670,0x283544][Math.floor(rand()*5)]
    function pane(u,y,w,t,k,depth=.12,cols=2,rows=2){
     B(u,y,depth*.5,w+.15,t+.15,depth, k)
@@ -149,6 +156,10 @@ export function barrio(scene,batch){
      }else if(!o&&j%4===0)entry(u,w*.76,3.04,iron)
      else if(w>2)pane(u,base-1.09,w*.54,.64,k)
      let bay=mir&&j%3!==2
+     if(name==="patio"&&w>2){
+      B(u,base-.29,.19,w,.22,.46,stone)
+      if(j%4===0){B(u,3.15,.42,w-.16,.18,.96,iron);B(u,.08,.28,w-.15,.09,.75,stone)}
+     }
      if(bay)B(u,base+.14,.35,w+.015,h-base-.3,.78,k)
      for(let q=0;q<f-(o?2:1);q++){
       let y=base+q*dy
@@ -156,6 +167,7 @@ export function barrio(scene,batch){
        B(u,y,.32,w,dy,.7,j%3===0?0xb76849:0xbdb6a9)
        B(u,y,.64,w,.15,.24,stone)
        pane(u,y+.66,w*.84,1.58,cream,.7,3,2)
+       for(const m of [-1,1])B(u+m*w*.46,y,.75,.084,dy,.16,cream)
       }else if(bloque&&i===0){
        if(j%2===0)pane(u,y+.8,.92,1.36,cream,.1,2,1)
        else glass()
