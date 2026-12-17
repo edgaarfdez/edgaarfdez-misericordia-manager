@@ -29,7 +29,10 @@ function area(points) {
 }
 export function district({ box, put, ball, col, street, mats, layer }) {
   layer("terrain");
-  const turf = area(sector.land);
+  // Recortar únicamente la esquina de césped D3 con el contorno de city.sea.
+  const turf = area(sector.land.flatMap(([x,z]) => x===-55 && z===186
+    ? [[-55,126.91245444],[-39.5,135.17],[-42.04,147.62],[-49.08354956,186]]
+    : [[x,z]]));
   put(turf, "grass", 0, -0.12, 0);
   // Ground relief sampled in the open park, outside the level building pad
   const terrain = new T.PlaneGeometry(21, 27, 18, 22).rotateX(-Math.PI / 2),

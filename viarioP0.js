@@ -1,4 +1,4 @@
-import mesh from './viarioP0.json'
+import mesh from './viario142.json'
 // Posiciones milimétricas compartidas. Las dos salidas usan la misma rasante.
 // Transición de la sección de tablero (ponte14.py) a la calle del municipio.
 function point(x,z,h){

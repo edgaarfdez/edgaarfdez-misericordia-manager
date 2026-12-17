@@ -1,4 +1,4 @@
-import ground from './viarioP0.json'
+import ground from './viario142.json'
 import * as T from 'three'
 import gis from './ribeira14.json'
 const white=0xf2eee3,blue=0x304550,metal=0x33403e,stone=0xaf9e87
