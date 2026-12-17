@@ -33,5 +33,12 @@ bump=nodes.new('ShaderNodeBump');bump.inputs['Distance'].default_value=.06
 links.new(noise.outputs['Fac'],bump.inputs['Height']);links.new(bump.outputs['Normal'],bs.inputs['Normal'])
 water.data.materials.clear();water.data.materials.append(m)
 bpy.ops.object.select_all(action='DESELECT')
+c=bpy.data.collections.new('Astra 0210 · H7 H8')
+bpy.context.scene.collection.children.link(c)
+for o in list(bpy.data.objects):
+ if o.name.startswith('Astra21_'):
+  for col in list(o.users_collection):col.objects.unlink(o)
+  c.objects.link(o)
+assert len(c.objects)==5
 bpy.ops.file.pack_all()
-bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('Misericordia-0200.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('Astra-Viveiro-0210.blend'),compress=True)

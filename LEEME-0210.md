@@ -1,0 +1,15 @@
+# Operación Viveiro · Astra 0.21.0
+
+Abrir Astra-Viveiro-0210.html con WebGL2. H7 · Hortas y H8 · Rúa do Chamorro en el selector de lugares. El atlas existente conserva sus 64 polígonos, 752 registros y el aviso de ajuste provisional. 34 celdas intervenidas (53,125 %), 30 pendientes. Sin aprobación definitiva. Ver registro0210.csv, calles0210.csv y audit/pre21 y post21.
+
+Partimos del ZIP 0.20.0 de Biblioteca y la rama cda8a6b. audit/validar20.py confirmó 134 huellas, 176 cuerpos y los bordes. El patrimonio e5ac548 y la rama 88d8e25 se conservan aparte. Esta compilación cartográfica independiente no incluye las novedades de Claude. Para integrar en su rama importar chamorro.js y chamorro.json, enlazar en centro15.js y urban.js solo las llamadas de H7 y H8 y añadir la colección Astra 0210 desde Blender. Mantener su world.js, start.js, edificios, cubiertas y terreno. En Astra se han inhabilitado las vistas a pie de jugador. Las cámaras de inspección solo se compilan en audit. No se encontró DISENO.md en la raíz de la base. Se mantiene FUENTES.md.
+
+## Referencias y límites
+
+© colaboradores de OpenStreetMap ODbL según FUENTES.md. DGC INSPIRE Buildings https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/27/27067-VIVEIRO/A.ES.SDGC.BU.27067.zip y fotos OVC de 28/11/2018 según fotos21.py. Lectura parcial de JPEG tolerando truncamiento. IGN PNOA-MA CC BY 4.0, https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:25829&BBOX=613280,4834970,613550,4835120&WIDTH=2160&HEIGHT=1200&FORMAT=image/jpeg . Imágenes externas no redistribuidas. Sin acceso directo a Google Maps, Earth, Street View ni LiDAR.
+
+Se mantiene la planta OSM de H8, mayor que la suma de las partes DGC. Tercer nivel parcial según DGC. Interpretados alzados, colores, escalera, cubiertas, traseras, alturas de arbolado, cercas y accesos. Revisar la parte baja 3452234PJ1335S que coincide con terreno verde. No se añadió un edificio de 699 m² sin confirmación. Sin inventar equipamiento urbano, aparcamientos o pasos pintados en la ladera. Rasante heredada del 8 % en Z. Las tres polilíneas en chamorro.json son ejes existentes con conectividad geométrica, sin certificar accesibilidad, servidumbres ni pendientes reales. La senda lateral acaba en el perímetro. Pendientes las mediciones de campo y la optimización de vegetación.
+
+## Reproducción
+
+npm ci y npm run build generan Misericordia.html. npm test y npm run test:viario. Definir CHROME con Chromium. python audit/sector21.py, python audit/check21.py, python atlas21.py y python audit/lamina21.py. Para Blender 4.3.2 ejecutar python editar.py y blender -b Astra-Viveiro-0210.blend --python-exit-code 1 -P audit/blender21.py. Para recalcular los datos usar ../cat.zip, ../ortho y python terreno21.py con las dependencias de 0.20.0. El ZIP de Biblioteca es la distribución completa, con binarios, capturas y fuentes de las entregas previas incluidas en la base. En GitHub se versionan los cambios de código y datos. No usar el antiguo HTML de GitHub sin recompilar.

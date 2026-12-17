@@ -1,4 +1,8 @@
 # Misericordia Manager
+## Operación Viveiro · Astra 0.21.0 · H7 y H8
+
+[Entrega e integración](LEEME-0210.md) · [Pruebas](Astra-Pruebas-0210.txt) · [Registro](registro0210.csv)
+
 ## 0.20.0 · G6, H5 y H6
 
 [Reconstrucción](LEEME-0200.md) · [Pruebas](Pruebas-0.20.0.txt) · [Registro](registro0200.csv)

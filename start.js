@@ -529,7 +529,7 @@ function open(id) {
         action(
           t("1 · Visitar el interior", "1 · Visitar o interior"),
           () => {
-            game.view(true);
+            game.pose("interior");
             ring();
             step = 1;
             open("place");
@@ -647,7 +647,7 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.20.0");
+      h("Misericordia Manager · 0.21.0 Astra");
       p(
         "Relieve / Relevo · MDT05 © Instituto Geográfico Nacional (IGN) · CC BY 4.0",
       );
@@ -887,7 +887,7 @@ function open(id) {
           ["side", "Lateral"],
           ["rear", t("Posterior", "Posterior")],
           ["above", "Aérea"],
-          ["entrada","Interior · Entrada"],["retablo","Retablo"],["cupula","Cúpula"],["ecce","Ecce-Homo"],["clemencia",t("Clemencia · estudio aislado","Clemencia · estudo illado")],["regreso",t("Desde el altar","Desde o altar")],["interior", "Interior · Planta"],
+          ["interior", "Interior · Planta"],
           ["altar", "Altar"],
         ],
       );

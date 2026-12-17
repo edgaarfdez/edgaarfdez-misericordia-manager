@@ -1,0 +1,120 @@
+Astra 0.21.0 | Base
+G6 F6 111.655 m de límite compartido
+G6 G5 101.654 m de límite compartido
+G6 G7 101.654 m de límite compartido
+G6 H6 111.655 m de límite compartido
+H5 H4 101.654 m de límite compartido
+H5 G5 111.655 m de límite compartido
+H5 H6 101.654 m de límite compartido
+H6 H7 101.654 m de límite compartido
+134 huellas, 176 cuerpos. Plantas sin solapes tras recorte H5 contra G5.
+G6 (0, 0, 887, 605)
+H5 (0, 0, 750, 680)
+H6 (179, 0, 1060, 680)
+Chicarro (0, 0, 1060, 680)
+Lugo (0, 0, 1060, 680)
+Lannion (0, 0, 1060, 680)
+Alonso (0, 0, 1060, 680)
+Astra | Pruebas
+
+> vertical@0.21.0 test
+> node --test test.mjs vertical.test.mjs
+
+✔ inicio 5000 EUR, 600, 20 EUR (2.451122ms)
+✔ cuota única de 12000 y año de 52 semanas (7.954463ms)
+✔ cuota dentro del rango y cambio posterior al cobro para año siguiente (7.209695ms)
+✔ presupuesto no mueve efectivo (0.784063ms)
+✔ gasto real y rechazo sin mutar (0.898858ms)
+✔ campaña cambia saldo y cofrades, sin límite artificial de acciones (0.745375ms)
+✔ Jueves Santo 2027 y 2028 se calculan correctamente (0.343959ms)
+✔ guardado separado, recuperación exacta (1.507282ms)
+✔ rechazo estado dañado (0.503111ms)
+✔ una sola modificación anual de cuota (3.976611ms)
+✔ compra y mantenimiento del inventario (1.179606ms)
+✔ 52 semanas, cuotas exactas, cero duplicados, gastos y conservación (22.911204ms)
+✔ centimos y cuotas tras campaña (1.291402ms)
+✔ cada acto solo una vez, recompensa al cierre de su semana (0.930403ms)
+✔ deuda y recuperación sin destitución (0.397766ms)
+✔ límite del almacén y protección (1.580507ms)
+✔ 12 temporadas, conciliación y 36 actos (997.320425ms)
+✔ reserva, escritura concurrente e independencia del legado (3.145499ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1236.10199
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> vertical@0.21.0 test:viario
+> python audit/viarioP0.py && node audit/paso14.mjs
+
+Caras 29321 cantos 9999 solapes de área positiva 15 m² 6.078150007342209e-09
+Ambos estribos continuos, 83 perfiles por extremo, muros fuera del tablero
+Eje principal entre el nudo y el puente continuo. Normales, materiales y cambio de rasante OK
+Solape interno plaza -4.547473508864641e-13 con calzadas 0.0
+D6 · alcorques y semáforos en acera. E6 · pavimento sin solapes internos.
+Ida 22 segmentos, 234.71 m
+Vuelta 15 segmentos, 233.38 m
+terreno y mobiliario 117176 triángulos, 0 contactos
+puerta 4084 triángulos, 0 contactos
+orillas 5390 triángulos, 0 contactos
+puente 0 11367 triángulos, 0 contactos
+edificios 0 3381 triángulos, 0 contactos
+puente 1 29875 triángulos, 0 contactos
+edificios 1 6305 triángulos, 0 contactos
+321495091 251.88 m². Faldones 12
+90000000000 21.3 m². Faldones 4
+G7 H7 111.655
+H6 H7 101.654
+H7 H8 101.654
+G8 H8 111.655
+60 copas libres. Lindes libres de edificios y viales. Tres ejes conectados y cubiertos.
+Seis pares de capturas
+Pendientes A4, A5, A6, A7, A8, B4, B5, B6, B7, B8, C6, C8, D1, D2, D8, E1, E2, E8, F1, F2, F3, F4, G1, G2, G3, G4, H1, H2, H3, H4
+Objetos, mallas únicas y caras únicas 4414 808 1027636
+Ponte 23 objetos, 18206 caras, 9 bóvedas, sin caras degeneradas
+Centro 91 objetos. Caras degeneradas []
+Centro 91 objetos. Caras degeneradas []
+Centro 57 objetos. Caras degeneradas []
+Centro 89 objetos. Caras degeneradas []
+Centro 25 objetos. Caras degeneradas []
+Centro 134 objetos. Caras degeneradas []
+Astra21_321495091_cubierta 36 0
+Astra21_321495091_muros 4562 0
+Astra21_90000000000_cubierta 6 0
+Astra21_90000000000_muros 5118 0
+Astra21_Chamorro 9531 0
+Blender 4.3.2
+Read blend: "/workspace/scratch/5f8952507c20/base/Astra-Viveiro-0210.blend"
+
+Blender quit
+Misericordia-0.20.0.html 1 []
+Astra-Viveiro-0210.html 1 []
+Chromium SwiftShader 1060x680 medium. Mediana de 11 renders con lectura síncrona de píxel tras 3 de calentamiento. No equivale a FPS en GPU. Llamadas, triángulos, geometrías, texturas. Primero 0.20.0, luego Astra 0.21.0.
+H7 179.39999999990687 ms
+H7 [11, 15658, 67, 14] []
+H8 148.09999999997672 ms
+H8 [6, 5682, 70, 14] []
+Casa 73.09999999997672 ms
+Casa [2, 1048, 69, 14] []
+Pedra 54.20000000006985 ms
+Pedra [2, 287, 68, 14] []
+Chamorro 71.59999999997672 ms
+Chamorro [2, 1048, 67, 14] []
+Finca 118.80000000004657 ms
+Finca [2, 993, 67, 14] []
+H7 248.80000000004657 ms
+H7 [11, 23985, 67, 14] []
+H8 194.09999999997672 ms
+H8 [6, 13763, 70, 14] []
+Casa 181.90000000002328 ms
+Casa [2, 14579, 69, 14] []
+Pedra 130.80000000004657 ms
+Pedra [3, 19362, 68, 14] []
+Chamorro 153.39999999990687 ms
+Chamorro [2, 14579, 67, 14] []
+Finca 243.80000000004657 ms
+Finca [2, 14524, 67, 14] []

@@ -1,3 +1,4 @@
+import {casa21,export21} from './chamorro'
 import south from './fg20.json'
 import real from './fg19.json'
 import {valado,prado} from './valado19'
@@ -8,6 +9,7 @@ import stock from './centro15.json'
 const white=0xf9f6ec, stone=0xb3a38b, slate=0x46505a, iron=0x32363c, glass=0x3e5361
 export const signals={'1970232369':[53,524.12],'4512038535':[58,515.74],'7999569865':[70.1,530.38]}
 export function centro(b,id,H,fine){
+ if(casa21(b,id,H,fine))return true
  if(id==='151332265'){valado(b,H,fine);return true}
  if(south[id]){if(id==='r8113888')lannion(b,H);for(const r of south[id])cuerpo(b,id,H,fine,r);return true}
  if(real[id]){
@@ -311,6 +313,7 @@ function cuerpo(b,id,H,fine,part){
 }
 import * as T from 'three'
 export function export15(scene,batch,H){
+ export21(scene,batch,H)
  for(const [id,a] of Object.entries({...stock,...lotes,...fg,...casco,...real,...south})){
   const b=batch();centro(b,id,H,true)
   const m=b.mesh();m.name=(south[id]?"FG20_":real[id]?"FG19_":casco[id]?"FG18_":fg[id]?'FG17_':lotes[id]?'F6_':'Centro15_')+id+'_'+(a.t||a[0].t);scene.add(m)

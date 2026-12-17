@@ -1,3 +1,4 @@
+import {campo21} from './chamorro'
 import {viario,sectorizar} from './viarioP0'
 import {casa14,paseo14,coronacion} from './marina14'
 import {radial} from './landro'
@@ -43,6 +44,7 @@ export const places = [
   ["D7 · Escalinata", 67,615,46,-2.83,.87],["C7 · Benito Galcerán",192,634,100,-2.62,.92],["E7 · Alfolies",38,644,59,-2.47,1.01],
   ["A1 · Cecilio Bedia",148,-77,83,.38,1.02],["A2 · Montemar",171,-23,76,-2.81,.8],["A3 · Antonio Tarrío",224,77,92,.42,.94],
   ["B2 · Misericordia",89,23,85,.28,.98],["B3 · Paseo Marítimo",135,120,88,.43,.86],["C3 · Martín Ledesma",47,163,91,.62,.9],
+  ["H7 · Hortas", -305,764,66,2.77,.91],["H8 · Rúa do Chamorro",-257,851,60,2.74,.81],
 ];
 const colors = new Map(),
   stone = 0xaf9575,
@@ -291,6 +293,7 @@ function district(rows, fine) {
   let b = batch(),
     B = b.block;
   for (let [id, p, x, z, h, f, t, name] of rows) {
+    if(id==='321495091')campo21(b,H,fine)
     if(centro(b,id,H,fine)||casa14(b,id,fine)||manzana(b,id,fine)||parcela(b,id,H,fine))continue
     let church = id === "151229065" || id === "151228821",
       wall =

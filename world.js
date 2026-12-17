@@ -198,7 +198,7 @@ export function world(canvas, onSelect, marker) {
   let walk=false,study=false
   function view(i) {
     study=false
-    walk=i
+    walk=false
     groups.EcceHomo.visible=i
     groups.nave.visible=groups.ceiling.visible=i
     groups.Clemencia.visible=false
@@ -215,7 +215,7 @@ export function world(canvas, onSelect, marker) {
       elev: i ? 0.92 : 0.52,
       y: i ? 1.95 : 3.15,
     });
-    if(i)Object.assign(goal,{a:0,v:24,z:6.7,elev:.07})
+    if(i)Object.assign(goal,{a:-.29,v:29,z:2.45,elev:1.06})
     illuminate(night);
     renderer.shadowMap.needsUpdate = true;
     wake();
@@ -714,15 +714,6 @@ export function world(canvas, onSelect, marker) {
       return night;
     },
     pose(id) {
-      const visits={entrada:[0,8.5,1.94,0,.06,24],regreso:[0,-3.84,2.38,Math.PI,.04,26],retablo:[0,-4.52,2.52,0,.16,27],ecce:[1,-4.55,2.53,-.665,.023,21],clemencia:[0,-4.56,2.48,0,0,22],cupula:[0,-5.3,2.2,0,1.34,31]}
-      if(visits[id]){
-        view(true)
-        const [x,z,y,a,elev,v]=visits[id]
-        study=id==='clemencia'
-        groups.Clemencia.visible=study
-        Object.assign(goal,{x,z,y,a,elev,v})
-        return
-      }
       let poses = {
         panorama: [-1, 6, 2.1, -0.69, 0.75, 39],
         front: [0, 9.3, 6.3, 0, 0.038, 16.3],
