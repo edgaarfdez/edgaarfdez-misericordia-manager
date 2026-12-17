@@ -1,0 +1,57 @@
+[
+ [
+  "carga del modelo",
+  true,
+  "3.8s"
+ ],
+ [
+  "render no vacío (isométrica)",
+  true,
+  "media 40, desv 59"
+ ],
+ [
+  "rotación con ratón",
+  true,
+  "dif 25.4"
+ ],
+ [
+  "zoom con rueda",
+  true,
+  "dif 85.1"
+ ],
+ [
+  "cubierta: mostrar/ocultar",
+  true,
+  "dif 6.3"
+ ],
+ [
+  "muros oeste y pies: mostrar/ocultar",
+  true,
+  "dif 11.7"
+ ],
+ [
+  "vista presbiterio",
+  true,
+  "desv 58"
+ ],
+ [
+  "vista retablo",
+  true,
+  "media 163, desv 58"
+ ],
+ [
+  "vestimenta de la Dolorosa",
+  true,
+  "dif 6.24"
+ ],
+ [
+  "selección de elementos patrimoniales",
+  true,
+  "retablo virgen titular (provisional) · Retablo Virgen titular | retablo virgen titular (provisional) · Retablo Virgen titular | retablo virgen peana querubines alas · Retablo Virgen titular"
+ ],
+ [
+  "sin errores de JavaScript",
+  true,
+  ""
+ ]
+]

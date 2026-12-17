@@ -4,13 +4,48 @@ Primera versión del interior de la Capilla de la Misericordia para Misericordia
 
 Rama: `interiores/01-capilla-misericordia` · Fecha: 17/12/2026 · Herramienta: Blender (bpy 5.3, archivo compatible con 4.3+).
 
+## Versión 2 (17/12/2026, tarde)
+
+La versión 1 se conserva en la rama `interiores/01-capilla-misericordia-v1` como punto de recuperación. El proxy no deja subir etiquetas.
+
+**Visor probado de verdad.** `pruebas_visor/viewer_test.py` abre el visor en Chrome con WebGL y comprueba once puntos: carga, render no vacío, rotación con ratón, zoom con rueda, mostrar y ocultar la cubierta, mostrar y ocultar los muros, vistas del presbiterio y del retablo, cambio de vestimenta de la Dolorosa, selección de elementos patrimoniales y ausencia de errores de JavaScript. Resultado: 11 de 11 (`pruebas_visor/resultado.json` y capturas). three.js va incluido en `visor/lib`, sin depender de ningún CDN. Los materiales metálicos llevan mapa de entorno.
+
+**Retablo mayor rehecho** a partir de la foto frontal. La escala sale de la mesa (1,0 m) y de la gloria (unos 7,6 m), a 158 px/m: retablo de unos 3,7 m de ancho, banco hasta 2,36 m, capiteles hasta 4,54 m y cornisa hasta 5,11 m.
+- Banco: paneles marfil con resaltes de jaspe, cartelas rococó en barrido (escudo a la izquierda y medallón a la derecha) y manifestador con dosel de gallones.
+- Cuerpo: hornacina de medio punto con cielo pintado, intradós, querubines en la clave y las enjutas (provisionales) y festón; cuatro columnas de jaspe liso con tercio inferior dorado, basa ática y capitel corintio de dos órdenes de hojas con volutas; ménsulas talladas para las imágenes de las entrecalles; talla plana de las entrecalles y grandes roleos en C a los lados.
+- Entablamento quebrado, con el tramo central adelantado y más alto, y festones dorados en el friso.
+- Ático rebajado con arco dorado doble, masa de nubes en voluta (95 rizos con luces) y gloria de 36 rayos en lámina.
+- Aletas de silueta apuntada con marco de roleos y remate.
+
+**Segunda revisión arquitectónica:**
+- Reja sobre antepechos de granito con ménsulas de voluta y lápida de 1800 (texto transcrito), balaustres de hierro torneados, lanzas alternas, roleos en S y puerta hasta el suelo con anillos concéntricos y cruz central.
+- Altar mayor con frontal abombado, tarima de dos peldaños de madera oscura y atril de águila (provisional).
+- Mesa del Ecce Homo jaspeada, con velas blancas.
+- Ventana alta en la pared este del presbiterio y credencia de piedra.
+- Puerta de la sacristía desplazada (centro en y = 1,8) con la lápida de 1826 (texto transcrito) al norte y otra lápida al sur, pendiente de transcribir; sillón tallado debajo.
+- Lampadarios eléctricos detrás de los antepechos.
+- Bancos con calados de arco.
+- Granito del interior algo más cálido.
+- Superficies suavizadas por ángulo.
+
+**Imaginería: sin cambios de criterio.** Siguen siendo marcadores provisionales (siluetas grises sin rostro, en `IMG_*`). No se ha esculpido nada ni se han modificado vestimentas.
+
+Cifras de la v2: modelo maestro de unas 208 000 caras; `Interior-Misericordia-juego.glb` de unas 144 000 caras.
+
+### Pendiente tras la v2
+- La talla figurativa del retablo (Coronación, ángeles, querubines y Virgen titular) necesita fotogrametría o escultura digital con fotos de detalle.
+- Faltan fotos frontales de cada calle a la altura del retablo para afinar la hojarasca de los paneles y el banco. Los roleos actuales siguen la disposición de la foto, pero no su dibujo exacto.
+- La lápida izquierda del antepecho y la lápida sur de la sacristía no se leen en las fotos disponibles.
+- No se han revisado las ramas `capilla-0110` y `capilla-0111` del repositorio, que podrían contener reconstrucciones anteriores.
+- La foto frontal del retablo procede del blog «Galicia pueblo a pueblo». Se ha usado solo para medir, no como textura.
+
 ## Contenido
 
 | Archivo | Qué es |
 |---|---|
 | `Interior-Misericordia.blend` | Modelo maestro editable, con las texturas empaquetadas |
-| `Interior-Misericordia.glb` | Exportación completa (unas 62 000 caras) |
-| `Interior-Misericordia-juego.glb` | Versión optimizada para el juego (unas 56 600 caras, texturas a 512 px salvo las pinturas) |
+| `Interior-Misericordia.glb` | Exportación completa (v2: unas 208 000 caras) |
+| `Interior-Misericordia-juego.glb` | Versión optimizada para el juego (v2: unas 144 000 caras, texturas a 512 px salvo las pinturas) |
 | `comparativas/` | Foto real frente a modelo desde cámaras equivalentes (`00_resumen.jpg` las reúne todas) |
 | `renders/` | Vistas de validación, incluida la isométrica sin cubierta ni muros |
 | `texturas/` | Texturas propias (generadas) y recortes de pinturas planas de fotos propias |

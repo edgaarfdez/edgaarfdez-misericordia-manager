@@ -61,7 +61,7 @@ FLAME = MAT("llama", None, (1.0, 0.7, 0.3), emit=(1.0, 0.65, 0.3))
 BULB = MAT("bombilla", None, (1.0, 0.85, 0.6), emit=(1.0, 0.8, 0.55))
 MARBLE_W = MAT("lapida_marmol", None, (0.72, 0.68, 0.6), rough=0.4)
 GLASS = MAT("vidrio_ventana", None, (0.9, 0.95, 1.0), emit=(0.9, 0.95, 1.0))
-PLACE = MAT("PROVISIONAL_silueta_imagen", None, (0.55, 0.53, 0.5), rough=0.8)
+PLACE = MAT("PROVISIONAL_silueta_imagen", None, (0.30, 0.29, 0.27), rough=0.8)
 # Imaginería: marcadores PROVISIONALES (no reproducen tallas ni rostros)
 SKIN = MAT("PROVISIONAL_encarnadura", None, (0.62, 0.44, 0.34), rough=0.35)
 HAIR = MAT("PROVISIONAL_cabello", None, (0.06, 0.035, 0.02), rough=0.6)
@@ -216,7 +216,7 @@ for side, g in ((-1, "INT_Muros_Oeste"), (1, "INT_Muros_Este")):
     if side < 0:  # ventana alta junto al arco (foto entrada→altar)
         cs.append(cutter((-XW - 0.3, 1.45, 4.1), (1.4, 0.9, 1.6)))
     else:         # puerta de la sacristía
-        cs.append(cutter((XW + 0.2, 2.1, 1.1), (0.5, 1.0, 2.25)))
+        cs.append(cutter((XW + 0.2, 1.8, 1.1), (0.5, 1.0, 2.25)))
     cut(w, cs)
     # cornisa de cantería al arranque de la bóveda
     bm = bmesh.new(); B(bm, (side * (XW - 0.06), (Y0 + YA) / 2, ZS - 0.1), (0.14, YA - Y0, 0.2)); B(bm, (side * (XW - 0.03), (Y0 + YA) / 2, ZS - 0.24), (0.08, YA - Y0, 0.08))
@@ -232,10 +232,10 @@ B(bm, (-XW + 0.02, 1.45, 4.94), (0.12, 1.02, 0.08)); B(bm, (-XW + 0.02, 1.45, 3.
 mk("recercado_ventana_nave", bm, STONE, "INT_Muros_Oeste", uv=1.0)
 
 # puerta sacristía: hoja y recercado de granito
-bm = bmesh.new(); B(bm, (XW + 0.32, 2.1, 1.11), (0.06, 0.98, 2.2))
-for z in (0.55, 1.15, 1.75): B(bm, (XW + 0.28, 2.1, z), (0.02, 0.8, 0.04))
+bm = bmesh.new(); B(bm, (XW + 0.32, 1.8, 1.11), (0.06, 0.98, 2.2))
+for z in (0.55, 1.15, 1.75): B(bm, (XW + 0.28, 1.8, z), (0.02, 0.8, 0.04))
 mk("puerta_sacristia_hoja", bm, WOOD, "INT_Muros_Este", uv=1.0)
-bm = bmesh.new(); B(bm, (XW - 0.01, 1.52, 1.17), (0.06, 0.16, 2.34)); B(bm, (XW - 0.01, 2.68, 1.17), (0.06, 0.16, 2.34)); B(bm, (XW - 0.01, 2.1, 2.34), (0.06, 1.32, 0.18))
+bm = bmesh.new(); B(bm, (XW - 0.01, 1.22, 1.17), (0.06, 0.16, 2.34)); B(bm, (XW - 0.01, 2.38, 1.17), (0.06, 0.16, 2.34)); B(bm, (XW - 0.01, 1.8, 2.34), (0.06, 1.32, 0.18))
 mk("puerta_sacristia_recercado", bm, STONE, "INT_Muros_Este", uv=1.0)
 
 # muro de los pies con dos puertas (como la fachada) y ventana sobre el coro
@@ -348,42 +348,11 @@ for s in (-1, 1):
     for y in (4.2, 9.0): B(bm, (s * (XW - 0.08), y, 2.12), (0.16, 0.36, 4.25)); B(bm, (s * (XW - 0.1), y, 4.18), (0.22, 0.44, 0.14))
     mk("arco_formero_" + ("oeste" if s < 0 else "este"), bm, STONE, "INT_Arcos_Canteria", uv=1.0)
 
-# ------------------------------------------------------------------ reja del presbiterio
-bm = bmesh.new(); YR = (YA + YA2) / 2; Z0 = PZ
-xs = [-2.92 + i * 0.13 for i in range(46)]
-for x in xs:
-    if abs(abs(x) - 0.78) < 0.05: continue
-    B(bm, (x, YR, Z0 + 1.18), (0.024, 0.024, 2.36))
-    C(bm, (x, YR, Z0 + 2.48), 0.025, 0.2, seg=4, r2=0.001)
-for z in (0.28, 2.18, 2.38): B(bm, (0, YR, Z0 + z), (5.9, 0.03, 0.06))
-for x in (-2.97, -0.78, 0.78, 2.97):
-    B(bm, (x, YR, Z0 + 1.3), (0.06, 0.06, 2.6)); S(bm, (x, YR, Z0 + 2.66), 0.06, seg=10)
-for x in (-0.39, 0.39):                                # anillos de la puerta (foto)
-    T(bm, (x, YR, Z0 + 0.58), 0.15, 0.012, rx=pi / 2); T(bm, (x, YR, Z0 + 0.58), 0.08, 0.012, rx=pi / 2)
-for s in (-1, 1):                                      # volutas de la crestería
-    T(bm, (s * 0.32, YR, Z0 + 2.62), 0.2, 0.014, arc=pi * 1.2, a0=0 if s > 0 else -0.2 * pi, rx=pi / 2)
-C(bm, (0, YR, Z0 + 2.83), 0.19, 0.03, seg=24, rx=pi / 2)
-mk("reja_presbiterio", bm, IRON, "INT_Reja")
+# --- reja2.py ---
+exec(open('/home/claude/cap/reja2.py').read())
 
-# ------------------------------------------------------------------ bancos (izquierda rojizos, derecha oscuros: fotos)
-def pew(name, L, mat):
-    bm = bmesh.new()
-    B(bm, (0, 0, 0.45), (L, 0.38, 0.04))                         # asiento
-    B(bm, (0, -0.2, 0.93), (L, 0.07, 0.05))                      # pasamanos
-    B(bm, (0, -0.2, 0.52), (L, 0.05, 0.05))
-    n = int(L / 0.11)
-    for i in range(n): B(bm, (-L / 2 + (i + 0.5) * L / n, -0.2, 0.72), (0.035, 0.025, 0.36))
-    for s in (-1, 1):
-        B(bm, (s * (L / 2 - 0.02), -0.05, 0.48), (0.05, 0.08, 0.96), rx=-0.12)
-        B(bm, (s * (L / 2 - 0.02), 0.15, 0.22), (0.05, 0.06, 0.44))
-        B(bm, (s * (L / 2 - 0.02), 0.05, 0.23), (0.04, 0.05, 0.5), rx=0.75)
-        B(bm, (s * (L / 2 - 0.02), 0.05, 0.23), (0.04, 0.05, 0.5), rx=-0.75)
-    return mk(name, bm, mat, "INT_Bancos", uv=0.6)
-pl = pew("banco_izq_00", 3.0, PEW_R); pr = pew("banco_der_00", 3.0, WOOD)
-for i in range(10):
-    y = 2.35 - i * 0.95
-    if i == 0: pl.location = (-2.22, y, 0); pr.location = (2.22, y, 0); continue
-    inst(pl, f"banco_izq_{i:02d}", (-2.22, y, 0)); inst(pr, f"banco_der_{i:02d}", (2.22, y, 0))
+# --- bancos2.py ---
+exec(open('/home/claude/cap/bancos2.py').read())
 
 # ------------------------------------------------------------------ coro alto
 bm = bmesh.new(); B(bm, (0, (Y0 + YCORO) / 2, ZCORO - 0.1), (2 * XW, YCORO - Y0, 0.2))
@@ -406,144 +375,11 @@ B(bm, (XW - 1.0, (YCORO + YG) / 2, ZCORO + 0.04), (0.12, YG - YCORO, 0.08)); B(b
 B(bm, (XW - 0.5, YG - 0.04, ZCORO + 0.5), (1.0, 0.1, 1.0))
 mk("coro_galeria_lateral_este", bm, WOOD, "INT_Coro_Alto", uv=0.8)
 
-# ------------------------------------------------------------------ retablo mayor (frente en y=8.55, apoyado en el testero)
-G = "INT_Retablo_Mayor"; YF = 8.6; ZB = PZ
-bm = bmesh.new(); B(bm, (0, 8.55, ZB + 0.47), (2.6, 0.7, 0.94)); mk("retablo_mesa_altar_frontal", bm, JASPER, G, uv=0.8)
-bm = bmesh.new(); B(bm, (0, 8.53, ZB + 0.955), (2.7, 0.76, 0.03)); B(bm, (0, 8.16, ZB + 0.86), (2.7, 0.02, 0.2)); mk("retablo_mesa_tela_verde", bm, CLOTH_G, G)
-bm = bmesh.new(); B(bm, (0, 9.0, ZB + 1.35), (4.4, 0.4, 0.8)); B(bm, (0, 8.95, ZB + 0.47), (4.4, 0.5, 0.94)); mk("retablo_banco", bm, MRED, G, uv=0.7)
-bm = bmesh.new()
-for z in (ZB + 0.96, ZB + 1.76, ZB + 1.84): B(bm, (0, YF + 0.1, z), (4.55, 0.32, 0.06))
-for x in (-2.2, -1.0, 1.0, 2.2): B(bm, (x, YF + 0.16, ZB + 1.35), (0.12, 0.1, 0.8))
-for x in (-1.55, 1.55):  # marcos rococó de los escudos
-    T(bm, (x, YF + 0.18, ZB + 1.36), 0.3, 0.025, s=(1, 0.78, 1), rx=pi / 2)
-    for a in range(8): S(bm, (x + 0.33 * math.cos(a * pi / 4), YF + 0.17, ZB + 1.36 + 0.26 * math.sin(a * pi / 4)), 0.045, seg=8)
-mk("retablo_banco_dorados", bm, GOLD, G)
-for x, t in ((-1.55, "escudo_izq"), (1.55, "escudo_der")):
-    bm = bmesh.new(); B(bm, (x, YF + 0.19, ZB + 1.36), (0.56, 0.01, 0.44)); o = mk("retablo_escudo_" + ("izq" if x < 0 else "der"), bm, PAINT("escudo_" + t, t), G, recalc=False)
-    me = o.data; bm = bmesh.new(); bm.from_mesh(me); lay = bm.loops.layers.uv.verify()
-    for f in bm.faces:
-        for l in f.loops: l[lay].uv = ((l.vert.co.x - x) / 0.56 + 0.5, (l.vert.co.z - ZB - 1.36) / 0.44 + 0.5)
-    bm.to_mesh(me); bm.free()
-bm = bmesh.new(); B(bm, (0, YF - 0.05, ZB + 1.36), (0.52, 0.42, 0.78)); mk("retablo_sagrario", bm, MRED, G, uv=0.5)
-bm = bmesh.new(); B(bm, (0, YF - 0.27, ZB + 1.36), (0.4, 0.02, 0.55)); ARCH(bm, 0, ZB + 1.7, 0.16, 0.24, YF - 0.3, YF - 0.24, seg=16); T(bm, (0, YF - 0.33, ZB + 1.1), 0.08, 0.02, rx=pi / 2)
-mk("retablo_sagrario_dorados", bm, GOLD, G)
-# cuerpo principal
-ZC = ZB + 1.87
-bm = bmesh.new(); B(bm, (0, 9.1, ZC + 1.45), (4.4, 0.2, 2.9)); mk("retablo_cuerpo_fondo", bm, MRED, G, uv=0.7)
-bm = bmesh.new(); B(bm, (0, 9.0, ZC + 1.25), (1.24, 0.02, 2.5)); mk("retablo_hornacina_central_fondo", bm, NICHE_BG, G)
-bm = bmesh.new()
-for s in (-1, 1):
-    B(bm, (s * 0.7, YF + 0.25, ZC + 1.08), (0.14, 0.18, 2.16))     # pilastras blancas de la calle central
-    B(bm, (s * 1.4, YF + 0.32, ZC + 1.35), (0.7, 0.06, 2.7))       # paños de las calles laterales
-mk("retablo_pilastras", bm, CREAM, G, uv=0.5)
-bm = bmesh.new(); ARCH(bm, 0, ZC + 2.16, 0.62, 0.77, YF + 0.16, YF + 0.34, seg=24)
-for s in (-1, 1):
-    for z in (0.02, 2.14): B(bm, (s * 0.7, YF + 0.16, ZC + z), (0.18, 0.04, 0.05))
-    for z in (0.1, 0.55, 1.0, 1.45, 1.9): S(bm, (s * 0.7, YF + 0.15, ZC + z), 0.035, seg=8)  # rosetas
-mk("retablo_arco_central", bm, GOLD, G)
-# manifestador con la Virgen pequeña y dosel
-bm = bmesh.new(); B(bm, (0, YF + 0.05, ZC + 0.42), (0.6, 0.3, 0.84)); mk("retablo_manifestador", bm, CREAM, G, uv=0.4)
-bm = bmesh.new(); B(bm, (0, YF - 0.11, ZC + 0.45), (0.38, 0.02, 0.55)); mk("retablo_manifestador_fondo", bm, VEL_RED, G)
-bm = bmesh.new(); C(bm, (0, YF - 0.05, ZC + 0.88), 0.34, 0.08, seg=20, r2=0.24); T(bm, (0, YF - 0.05, ZC + 0.84), 0.34, 0.025)
-for s in (-1, 1): C(bm, (s * 0.22, YF - 0.12, ZC + 0.42), 0.03, 0.62)
-mk("retablo_manifestador_dosel", bm, GOLD, G)
-# columnas: jaspe rojo, basa y capitel corintio dorados (cuatro por lado no: dos por lado, fotos)
-colmesh = None
-for s in (-1, 1):
-    for x in (0.98, 1.84):
-        X = s * x
-        bm = bmesh.new(); B(bm, (X, YF + 0.08, ZC + 0.18), (0.32, 0.32, 0.36)); mk(f"retablo_pedestal_{X:+.2f}", bm, MRED, G, uv=0.4)
-        bm = bmesh.new(); LATHE(bm, [(0, 0), (0.105, 0), (0.105, 1.95), (0.09, 2.02), (0.0, 2.02)], (X, YF + 0.08, ZC + 0.44), seg=20)
-        mk(f"retablo_fuste_{X:+.2f}", bm, MRED, G, uv=0.3)
-        bm = bmesh.new()
-        LATHE(bm, [(0.15, 0), (0.15, 0.04), (0.13, 0.06), (0.12, 0.08), (0.11, 0.08)], (X, YF + 0.08, ZC + 0.36), seg=20)
-        LATHE(bm, [(0.1, 0), (0.12, 0.12), (0.16, 0.22), (0.18, 0.26), (0.0, 0.26)], (X, YF + 0.08, ZC + 2.44), seg=16)
-        for a in range(8): S(bm, (X + 0.14 * math.cos(a * pi / 4), YF + 0.08 + 0.14 * math.sin(a * pi / 4), ZC + 2.58), 0.045, s=(1, 1, 1.4), seg=8)
-        B(bm, (X, YF + 0.08, ZC + 2.74), (0.4, 0.4, 0.06))
-        mk(f"retablo_basa_capitel_{X:+.2f}", bm, GOLD, G)
-    # repisas con venera para las imágenes de las calles laterales
-    bm = bmesh.new()
-    for z in (0.5, 1.6): C(bm, (s * 1.41, YF + 0.24, ZC + z), 0.18, 0.08, seg=12, r2=0.12); S(bm, (s * 1.41, YF + 0.3, ZC + z + 0.25), 0.2, s=(1, 0.3, 1.2), seg=12)
-    mk(f"retablo_repisas_{s:+d}", bm, GOLD, G)
-bm = bmesh.new()
-for s in (-1, 1):
-    for z in (0.3, 1.25, 2.35):                       # cartelas de las entrecalles exteriores
-        X = s * 2.12; T(bm, (X, YF + 0.28, ZC + z), 0.09, 0.018, s=(0.8, 1.3, 1), rx=pi / 2)
-        for k in (-1, 1): T(bm, (X + k * 0.05, YF + 0.28, ZC + z - 0.16), 0.05, 0.014, arc=pi * 1.5, rx=pi / 2)
-    for z in [0.3 + 0.2 * i for i in range(12)]:      # hojas de la pilastra blanca
-        S(bm, (s * 0.7, YF + 0.15, ZC + z), 0.03, s=(1, 0.5, 1.6), seg=8)
-    for z in (0.32, 1.42):                            # veneras doradas tras las imágenes laterales
-        S(bm, (s * 1.41, YF + 0.33, ZC + z + 0.5), 0.24, s=(1, 0.12, 1.3), seg=14)
-mk("retablo_talla_dorada", bm, GOLD, G)
-# entablamento
-bm = bmesh.new(); B(bm, (0, YF + 0.1, ZC + 3.0), (4.7, 0.42, 0.32)); mk("retablo_entablamento_friso", bm, MRED, G, uv=0.5)
-bm = bmesh.new()
-for z, d in ((2.82, 0.48), (2.9, 0.44), (3.16, 0.5), (3.22, 0.56)): B(bm, (0, YF + 0.1, ZC + z), (4.8, d, 0.05))
-for x in (-1.6, -0.55, 0.55, 1.6): T(bm, (x, YF - 0.12, ZC + 3.03), 0.18, 0.018, arc=pi, a0=pi, rx=pi / 2)
-for x in (-2.0, 2.0): S(bm, (x, YF - 0.12, ZC + 3.0), 0.08, seg=8)
-mk("retablo_entablamento_dorados", bm, GOLD, G)
-# ático semicircular con la Coronación (relieve) y gloria
-ZA = ZC + 3.25
-bm = bmesh.new()
-def fat(u, v):
-    a = pi * u; r = 2.0 * v
-    return (r * math.cos(a), 9.05, ZA + r * math.sin(a) * 0.92, u, v)
-SURF(bm, fat, 24, 4); mk("retablo_atico_fondo", bm, MRED, G, recalc=False)
-bm = bmesh.new(); ARCH(bm, 0, ZA, 1.95, 2.12, YF + 0.2, YF + 0.42, seg=32, kz=0.92); T(bm, (0, YF + 0.18, ZA), 1.7, 0.03, s=(1, 0.92, 1), arc=pi, rx=pi / 2)
-mk("retablo_atico_arco", bm, GOLD, G)
+# --- retablo2.py ---
+exec(open('/home/claude/cap/retablo2.py').read())
 
-def clouds(name, pts, group, mat=CLOUD):
-    mb = bpy.data.metaballs.new(name); mb.resolution = 0.05; mb.threshold = 0.6
-    o = bpy.data.objects.new(name, mb); SC.collection.objects.link(o)
-    for (x, y, z, r) in pts:
-        e = mb.elements.new(); e.co = (x, y, z); e.radius = r
-    bpy.context.view_layer.objects.active = o
-    for ob in SC.objects: ob.select_set(False)
-    o.select_set(True); bpy.ops.object.convert(target='MESH')
-    o = bpy.context.view_layer.objects.active; o.name = name
-    o.data.materials.clear(); o.data.materials.append(mat); o.parent = GROUPS[group]
-    return o
-import random; R = random.Random(4)
-pts = []
-for i in range(40):
-    a = pi * (0.02 + 0.96 * i / 39); r = 1.45 + R.uniform(-0.25, 0.3)
-    pts.append((r * math.cos(a), YF - 0.08 + R.uniform(-0.12, 0.12), ZA + 0.1 + r * 0.88 * math.sin(a), R.uniform(0.26, 0.4)))
-for i in range(8): pts.append((R.uniform(-0.7, 0.7), YF - 0.1, ZA + R.uniform(0.1, 0.5), R.uniform(0.22, 0.3)))
-clouds("retablo_atico_nubes", pts, G)
-# gloria con rayos dorados
-bm = bmesh.new(); ZG = ZA + 1.95
-for i in range(30):
-    a = 2 * pi * i / 30; L = 0.5 if i % 2 else 0.32
-    C(bm, (0.28 * math.cos(a) + L / 2 * math.cos(a), YF + 0.05, ZG + 0.28 * math.sin(a) + L / 2 * math.sin(a)), 0.02, L, seg=4, r2=0.002, ry=pi / 2 - a)
-S(bm, (0, YF + 0.02, ZG), 0.1, s=(1, 0.3, 1), seg=12)
-mk("retablo_gloria_rayos", bm, GOLD, G)
-clouds("retablo_gloria_nubes", [(0.22 * math.cos(a), YF, ZG + 0.22 * math.sin(a), 0.11) for a in [k * pi / 5 for k in range(10)]], G)
-# aletas rococó azul verdoso con óvalos pintados (pinturas reales, fotos propias)
-for s, tex in ((-1, "oval_izquierdo"), (1, "oval_derecho")):
-    X = s * 2.65
-    bm = bmesh.new(); B(bm, (X, 8.95, ZB + 1.55), (0.85, 0.12, 1.6)); S(bm, (X, 8.95, ZB + 2.35), 0.43, s=(1, 0.14, 1.35), seg=20)
-    B(bm, (X, 8.9, ZB + 0.6), (0.7, 0.25, 0.4))
-    mk(f"retablo_aleta_{'izq' if s < 0 else 'der'}", bm, ROCO, G, uv=0.6)
-    bm = bmesh.new(); T(bm, (X, 8.85, ZB + 2.05), 0.3, 0.035, s=(1, 1.38, 1), rx=pi / 2)
-    for a in range(10): S(bm, (X + 0.36 * math.cos(a * pi / 5), 8.84, ZB + 2.05 + 0.48 * math.sin(a * pi / 5)), 0.05, seg=8)
-    LATHE(bm, [(0.0, 0), (0.06, 0), (0.1, 0.12), (0.05, 0.22), (0.12, 0.34), (0.0, 0.42)], (X, 8.9, ZB + 2.95), seg=12)
-    for z in (1.3, 1.05): T(bm, (X, 8.86, ZB + z), 0.12, 0.025, arc=pi * 1.4, rx=pi / 2)
-    mk(f"retablo_aleta_dorados_{'izq' if s < 0 else 'der'}", bm, GOLD, G)
-    bm = bmesh.new()
-    def fov(u, v, X=X):
-        a = 2 * pi * u; r = v
-        return (X + 0.28 * r * math.cos(a), 8.83, ZB + 2.05 + 0.4 * r * math.sin(a), 0.5 + 0.5 * r * math.cos(a), 0.5 + 0.5 * r * math.sin(a))
-    SURF(bm, fov, 32, 2); mk(f"retablo_ovalo_pintado_{'izq' if s < 0 else 'der'}", bm, PAINT("ovalo_" + tex, tex), G, recalc=False)
-
-# ------------------------------------------------------------------ altar mayor exento (foto general del presbiterio)
-G = "INT_Altar_Mayor"
-bm = bmesh.new(); B(bm, (0, 7.35, PZ + 0.09), (2.5, 1.5, 0.18)); B(bm, (0, 6.45, PZ + 0.045), (2.5, 0.3, 0.09)); mk("tarima_altar", bm, WOOD, G, uv=0.8)
-bm = bmesh.new(); B(bm, (0, 7.35, PZ + 0.18 + 0.45), (1.7, 0.78, 0.9)); mk("altar_mayor_frontal", bm, JASPER, G, uv=0.6)
-bm = bmesh.new(); B(bm, (0, 7.35, PZ + 1.115), (2.0, 0.92, 0.03)); B(bm, (0, 6.885, PZ + 0.92), (2.0, 0.015, 0.4))
-for s in (-1, 1): B(bm, (s * 1.0, 7.35, PZ + 0.92), (0.015, 0.92, 0.4))
-mk("altar_mayor_mantel", bm, LINEN, G)
-bm = bmesh.new(); C(bm, (0, 7.5, PZ + 1.2), 0.05, 0.06, seg=12); B(bm, (0, 7.5, PZ + 1.45), (0.025, 0.025, 0.5)); B(bm, (0, 7.5, PZ + 1.58), (0.22, 0.025, 0.025))
-mk("altar_mayor_cruz", bm, BRASS, G)
+# --- altar2.py ---
+exec(open('/home/claude/cap/altar2.py').read())
 
 # ------------------------------------------------------------------ candeleros (malla compartida)
 def candlestick(name, wax, group):
@@ -568,12 +404,12 @@ for ch in cw.children: pass
 G = "INT_Altar_Ecce_Homo"
 bm = bmesh.new(); B(bm, (XW - 0.42, 6.6, PZ + 0.44), (0.84, 2.3, 0.88))
 for y in (5.8, 6.6, 7.4): B(bm, (XW - 0.85, y, PZ + 0.44), (0.02, 0.6, 0.6))
-mk("ecce_mesa_altar", bm, WOOD, G, uv=0.8)
+mk("ecce_mesa_altar_jaspeada", bm, JASPER, G, uv=0.8)
 bm = bmesh.new(); B(bm, (XW - 0.42, 6.6, PZ + 0.895), (0.9, 2.36, 0.03)); B(bm, (XW - 0.875, 6.6, PZ + 0.78), (0.015, 2.36, 0.22)); mk("ecce_mesa_tela", bm, CLOTH_G, G)
 bm = bmesh.new(); B(bm, (XW - 0.3, 6.6, PZ + 1.0), (0.62, 2.0, 0.18)); B(bm, (XW - 0.3, 6.6, PZ + 1.13), (0.56, 1.9, 0.08)); mk("ecce_peana_marmol", bm, MBLACK, G, uv=0.5)
 bm = bmesh.new(); LATHE(bm, [(0, 0), (0.17, 0), (0.17, 0.07), (0.14, 0.1), (0.125, 1.38), (0.145, 1.41), (0.145, 1.45), (0, 1.45)], (XW - 0.34, 5.95, PZ + 1.17), seg=20)
 mk("ecce_columna_marmol", bm, MBLACK, G, uv=0.4)
-cr = candlestick("candelero_rojo", WAX_R, G); cr.location = (XW - 0.75, 5.75, PZ + 0.91)
+cr = candlestick("candelero_ecce", WAX_W, G); cr.location = (XW - 0.75, 5.75, PZ + 0.91)
 cr.scale = (1.5, 1.5, 1.6)
 for i in range(1, 7):
     o = inst(cr, f"candelero_ecce_{i}", (XW - 0.75, 5.75 + i * 0.28, PZ + 0.91)); o.scale = (1.5, 1.5, 1.6)
@@ -597,7 +433,7 @@ v = [bm.verts.new((-XW + 0.055, -5.9 + dy, 2.4 + dz)) for dy, dz in ((-0.5, -0.9
 f = bm.faces.new(v)
 for l, uv in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))): l[lay].uv = uv
 mk("cuadro_divina_misericordia_lienzo", bm, PAINT("lienzo_divina_misericordia", "divina_misericordia"), "INT_Muros_Oeste", recalc=False)
-for (x, y, z, w, h) in ((XW - 0.02, 0.85, 1.95, 0.02, 0.55), (XW - 0.02, 3.05, 1.95, 0.02, 0.45), (-XW + 0.02, 1.4, 1.9, 0.02, 0.55)):
+for (x, y, z, w, h) in ((-XW + 0.02, 1.4, 1.9, 0.02, 0.55),):
     bm = bmesh.new(); B(bm, (x, y, z), (0.03, w * 0 + h, 0.85)); mk(f"lapida_{y:+.2f}", bm, MARBLE_W, "INT_Muros_Este" if x > 0 else "INT_Muros_Oeste")
 def cross(bm, x, y, z, s=1.0):
     for (a, b) in ((0.05, 0.34), (0.34, 0.05)):
@@ -625,8 +461,8 @@ for side, pts in (("oeste", ((-XW, -4.4, 1), (-XW, 0.0, 1))), ("este", ((XW, -4.
 def robed(bm, x, y, z, h, w=1.0):
     """Silueta vestida provisional: túnica, hombros, brazos y cabeza lisa. h = altura total."""
     s = h / 1.7
-    LATHE(bm, [(0.0, 0), (0.2 * w * s, 0), (0.19 * w * s, 0.25 * s), (0.15 * w * s, 0.8 * s), (0.17 * w * s, 1.2 * s), (0.18 * w * s, 1.38 * s), (0.08 * s, 1.46 * s), (0.0, 1.46 * s)], (x, y, z), seg=14)
-    S(bm, (x, y, z + 1.57 * s), 0.1 * s, s=(0.85, 0.9, 1.1), seg=12)
+    LATHE(bm, [(0.0, 0), (0.3 * w * s, 0), (0.27 * w * s, 0.2 * s), (0.2 * w * s, 0.75 * s), (0.2 * w * s, 1.15 * s), (0.23 * w * s, 1.36 * s), (0.09 * s, 1.46 * s), (0.0, 1.46 * s)], (x, y, z), seg=14, sy=0.7)
+    S(bm, (x, y, z + 1.58 * s), 0.115 * s, s=(0.85, 0.9, 1.1), seg=12)
     for k in (-1, 1):
         capsule(bm, (x + k * 0.16 * s, y, z + 1.34 * s), (x + k * 0.12 * s, y - 0.12 * s, z + 1.05 * s), 0.045 * s)
 
@@ -687,7 +523,7 @@ def dolorosa(group, manto, saya, cx, cy, cz, yaw):
     bm = bmesh.new(); T(bm, (0, 0, 1.22), 0.15, 0.03, s=(1, 0.85, 1)); place(mk(group + "_fajin", bm, GOLD, group))
     return rot
 
-G = "IMG_Dolorosa_Clemencia"; DX, DY, DZ, DYAW = 3.25, 8.2, PZ + 0.86, -0.45
+G = "IMG_Dolorosa_Clemencia"; DX, DY, DZ, DYAW = 3.4, 8.12, PZ + 0.86, -0.45
 bm = bmesh.new(); S(bm, (DX, DY, PZ + 0.43), 0.42, s=(1, 0.85, 1.05), seg=20); B(bm, (DX, DY, PZ + 0.84), (0.7, 0.6, 0.06)); B(bm, (DX, DY, PZ + 0.1), (0.62, 0.52, 0.2))
 mk("dolorosa_peana_jaspeada", bm, JASPER, G, uv=0.5)
 rot = dolorosa("IMG_Dolorosa_vestimenta_roja", VEL_RED, SATIN, DX, DY, DZ, DYAW)
@@ -719,26 +555,32 @@ bm = bmesh.new(); S(bm, (FX + 0.1, FY - 0.12, FZ + 0.78), 0.05, seg=10); C(bm, (
 mk("fraile_PROVISIONAL_Nino", bm, SKIN, G)
 
 G = "IMG_Retablo_Virgen_titular"
-clouds("retablo_virgen_peana_nubes_querubines", [(R.uniform(-0.3, 0.3), YF + 0.1, ZC + 1.05 + R.uniform(-0.12, 0.12), R.uniform(0.12, 0.18)) for _ in range(10)], G, mat=CLOUD)
-bm = bmesh.new(); robed(bm, 0, YF + 0.12, ZC + 1.15, 1.05)
-for s in (-1, 1): capsule(bm, (s * 0.09, YF + 0.06, ZC + 1.95), (s * 0.3, YF - 0.02, ZC + 2.08), 0.028)
+clouds("retablo_virgen_peana_nubes_querubines", [(R.uniform(-0.3, 0.3), YF - 0.05, Z2 + 0.3 + R.uniform(-0.15, 0.2), R.uniform(0.12, 0.17)) for _ in range(12)], G, mat=CLOUD2)
+bsk = bmesh.new(); bgd = bmesh.new()
+for k in range(6): cherub(bsk, bgd, (-0.25 + 0.1 * k, YF - 0.2, Z2 + 0.22 + 0.12 * (k % 2)), 0.6)
+mk("retablo_virgen_peana_querubines_PROVISIONAL", bsk, PLACE, G); mk("retablo_virgen_peana_querubines_alas", bgd, GOLD, G)
+bm = bmesh.new(); robed(bm, 0, YF - 0.02, Z2 + 0.62, 1.08)
+for s in (-1, 1): capsule(bm, (s * 0.09, YF - 0.06, Z2 + 1.45), (s * 0.33, YF - 0.14, Z2 + 1.58), 0.028)
 mk("retablo_virgen_titular_PROVISIONAL", bm, PLACE, G)
-bm = bmesh.new(); robed(bm, 0, YF - 0.05, ZC + 0.22, 0.42)
-mk("retablo_virgen_manifestador_PROVISIONAL", bm, PLACE, G)
+bm = bmesh.new()
+for i in range(24):
+    a = pi * (0.05 + 0.9 * i / 23); L_ = 0.16 if i % 2 else 0.1
+    B(bm, ((0.1 + L_ / 2) * math.cos(a), YF + 0.02, Z2 + 1.78 + (0.1 + L_ / 2) * math.sin(a)), (L_, 0.006, 0.012), ry=-a)
+mk("retablo_virgen_titular_resplandor", bm, GOLD, G)
+bm = bmesh.new(); robed(bm, 0, YF - 0.34, Z1 + 0.32, 0.42); mk("retablo_virgen_manifestador_PROVISIONAL", bm, PLACE, G)
 G = "IMG_Retablo_laterales"
 for s in (-1, 1):
-    for z in (0.58, 1.68):
-        bm = bmesh.new(); robed(bm, s * 1.41, YF + 0.18, ZC + z + 0.04, 0.72)
-        mk(f"retablo_imagen_lateral_PROVISIONAL_{s:+d}_{z}", bm, PLACE, G)
-for k, (x, z) in enumerate(((-0.7, 0.9), (0.7, 0.9), (0.0, 0.55), (-1.3, 0.55), (1.3, 0.55))):
-    bm = bmesh.new(); robed(bm, x, YF - 0.25, ZA + z - 0.3, 0.85, w=1.15)
-    mk(f"atico_coronacion_figura_PROVISIONAL_{k}", bm, PLACE, G)
+    for z0 in (Z2 + 0.22, 3.64):
+        bm = bmesh.new(); robed(bm, s * 1.2, YF - 0.12, z0, 0.78); mk(f"retablo_imagen_lateral_PROVISIONAL_{s:+d}_{z0:.2f}", bm, PLACE, G)
+for k, (x, z, h) in enumerate(((0.0, ZA + 0.28, 0.75), (-0.55, ZA + 0.55, 0.85), (0.55, ZA + 0.55, 0.85), (-1.05, ZA + 0.3, 0.7), (1.05, ZA + 0.3, 0.7))):
+    bm = bmesh.new(); robed(bm, x, YF - 0.32, z, h, w=1.15); mk(f"atico_coronacion_figura_PROVISIONAL_{k}", bm, PLACE, G)
 for s in (-1, 1):
-    bm = bmesh.new(); robed(bm, s * 2.15, YF + 0.1, ZC + 3.27, 0.75, w=0.8)
-    mk(f"atico_angel_PROVISIONAL_{s:+d}", bm, PLACE, G)
+    bm = bmesh.new(); robed(bm, s * 1.85, YF - 0.2, ZA, 0.72, w=0.8); mk(f"atico_angel_extremo_PROVISIONAL_{s:+d}", bm, PLACE, G)
 G = "IMG_Obispo_aleta"
-bm = bmesh.new(); robed(bm, 2.42, 8.72, PZ + 0.8, 0.48); C(bm, (2.42, 8.72, PZ + 1.31), 0.03, 0.08, seg=6, r2=0.005)
+bm = bmesh.new(); robed(bm, 2.72, 8.62, 1.08, 0.5); C(bm, (2.72, 8.62, 1.6), 0.03, 0.08, seg=6, r2=0.005)
 mk("obispo_PROVISIONAL", bm, PLACE, G)
+
+exec(open('/home/claude/cap/extras2.py').read())
 
 # ------------------------------------------------------------------ guardar
 for o in list(SC.objects):
@@ -746,6 +588,9 @@ for o in list(SC.objects):
         for md in list(o.modifiers):
             bpy.context.view_layer.objects.active = o
             bpy.ops.object.modifier_apply(modifier=md.name)
+for o in SC.objects:
+    if o.type == 'MESH':
+        o.data.shade_smooth(); o.data.set_sharp_from_angle(angle=math.radians(38))
 bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("BUILD_OK", sum(1 for o in SC.objects if o.type == 'MESH'), "mallas",

@@ -4,85 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interior de la Capilla de la Misericordia</title>
-<meta name="claude:search" content="Visor 3D interactivo del interior reconstruido de una capilla barroca: nave encalada con bóveda pintada, arco triunfal de granito, reja, retablo mayor dorado y altares laterales. Se puede girar, acercar, quitar la cubierta y las paredes, cambiar vistas y tocar cada elemento para ver su nombre. Maqueta de videojuego de gestión, estilo isométrico.">
+<meta name="claude:search" content="Visor 3D interactivo del interior reconstruido de una capilla barroca: nave encalada con bóveda pintada, arco triunfal y reja sobre antepechos de granito, retablo mayor dorado con ático de nubes y altares laterales. Se gira, se acerca, se quita la cubierta y las paredes y se toca cada elemento para ver su nombre. Maqueta de videojuego de gestión, estilo isométrico.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23a8873f'/%3E%3Cpath d='M7 3h2v3h3v2H9v5H7V8H4V6h3z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ece7df,#14120f);--ink:light-dark(#1c1915,#f1ece4);--pane:light-dark(#fffdf9,#201d18);--line:light-dark(#d6cfc3,#3a352d);--acc:#a8873f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Manrope",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 <style>
 header{padding:18px 20px 10px;max-width:1240px;margin:auto}
 h1{font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0 0 6px;font-weight:800}
-header p{margin:0;max-width:70ch;opacity:.8}
+header p{margin:0;max-width:72ch;opacity:.85}
 #stage{position:relative;height:min(72vh,720px);background:#0f0d0b;margin:0 auto;max-width:1240px}
 #c{width:100%;height:100%;display:block;touch-action:none}
-#load{position:absolute;inset:0;display:grid;place-items:center;color:#eee;font-weight:700}
-#tag{position:absolute;left:12px;bottom:12px;background:#000b;color:#fff;padding:8px 12px;border-radius:8px;font-size:14px;max-width:80%}
-.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;max-width:1240px;margin:auto}
-.bar span{align-self:center;font-weight:700;margin-right:4px}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#eee;font-weight:700;text-align:center;padding:20px}
+#tag{position:absolute;left:12px;bottom:12px;background:#000c;color:#fff;padding:8px 12px;border-radius:8px;font-size:14px;max-width:80%}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px 0;max-width:1240px;margin:auto}
+.bar span{align-self:center;font-weight:700;margin-right:4px;min-width:5.5em}
 button{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--pane);color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-footer{max-width:1240px;margin:auto;padding:8px 20px 28px;font-size:13px;opacity:.75}
+footer{max-width:1240px;margin:auto;padding:16px 20px 28px;font-size:13px;opacity:.8}
 </style>
 <header>
 <h1>Interior de la Capilla de la Misericordia</h1>
-<p>Reconstrucción 3D para Misericordia Manager, hecha a partir de fotografías propias. Arrastra para girar y usa la rueda o los dedos para acercar. Toca un elemento para ver su nombre. Las imágenes en gris son marcadores provisionales, no las tallas.</p>
+<p>Reconstrucción 3D para Misericordia Manager (versión 2), hecha a partir de fotografías reales. Arrastra para girar, usa la rueda o pellizca para acercar y toca un elemento para ver su nombre. Las imágenes religiosas son siluetas grises provisionales, no las tallas.</p>
 </header>
-<div id="stage"><canvas id="c"></canvas><div id="load">Cargando modelo…</div><div id="tag" hidden></div></div>
+<div id="stage"><canvas id="c" aria-label="Vista 3D del interior de la capilla"></canvas><div id="load">Cargando modelo…</div><div id="tag" hidden></div></div>
 <div class="bar"><span>Vista</span>
-<button data-v="iso">Isométrica</button><button data-v="nave">Entrada → altar</button><button data-v="presb">Presbiterio</button><button data-v="ecce">Ecce Homo y Dolorosa</button><button data-v="coro">Hacia el coro</button></div>
+<button data-v="iso">Isométrica</button><button data-v="nave">Entrada → altar</button><button data-v="presb">Presbiterio</button><button data-v="retablo">Retablo</button><button data-v="ecce">Ecce Homo y Dolorosa</button><button data-v="coro">Hacia el coro</button></div>
 <div class="bar"><span>Mostrar</span>
 <button id="tRoof" aria-pressed="false">Cubierta</button><button id="tWalls" aria-pressed="false">Muros oeste y pies</button><button id="tCoro" aria-pressed="true">Coro alto</button><button id="tVest" aria-pressed="false">Dolorosa: vestimenta negra</button></div>
-<footer>Medidas estimadas por perspectiva sobre las fotos, salvo las heredadas del modelo general. Las pinturas planas (cúpula, Divina Misericordia, óvalos y escudos) usan fotografías propias. Rama <code>interiores/01-capilla-misericordia</code>.</footer>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<footer>Medidas estimadas por perspectiva sobre las fotografías, salvo la planta, heredada del modelo general. Las pinturas planas (cúpula, Divina Misericordia, óvalos y cartelas) proceden de fotografías propias; los textos de las lápidas están transcritos de las fotos. Rama <code>interiores/01-capilla-misericordia</code>.</footer>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
 <script type="module">
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
 {
 const cv=document.getElementById("c"),load=document.getElementById("load"),tag=document.getElementById("tag");
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
-R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=THREE.SRGBColorSpace;
+let R;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){load.textContent="Este dispositivo no puede mostrar gráficos 3D (WebGL no disponible).";throw e}
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=0.9;R.outputColorSpace=THREE.SRGBColorSpace;
 const S=new THREE.Scene();S.background=new THREE.Color(0x0f0d0b);
+const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
 const cam=new THREE.PerspectiveCamera(50,1,0.05,200);
-const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;
-S.add(new THREE.HemisphereLight(0xfff4e6,0x3a332a,1.6));
-const sun=new THREE.DirectionalLight(0xfff1dd,1.6);sun.position.set(-8,16,6);S.add(sun);
-for(const [x,y,z,i] of [[0,6.5,-6.6,14],[0,5.5,3,10],[0,5.5,-4,8]]){const p=new THREE.PointLight(0xffd9a8,i,14,1.2);p.position.set(x,y,z);S.add(p)}
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.maxDistance=60;
+S.add(new THREE.HemisphereLight(0xfff4e6,0x3a332a,0.7));
+const sun=new THREE.DirectionalLight(0xfff1dd,1.2);sun.position.set(-8,16,6);S.add(sun);
+for(const [x,y,z,i] of [[0,6.5,-6.6,10],[0,5.5,3,7],[0,5.5,-4,6],[2.5,3,-6.6,4]]){const p=new THREE.PointLight(0xffd9a8,i,14,1.2);p.position.set(x,y,z);S.add(p)}
 const B=(x,y,z)=>new THREE.Vector3(x,z,-y);
-const V={iso:[B(-14,-16,18),B(0,0,1.5)],nave:[B(0.2,-4.7,1.5),B(0,6,3.4)],presb:[B(0,3.9,1.5),B(0,9.2,3)],ecce:[B(0.6,6,1.7),B(3.6,7.3,2.3)],coro:[B(0,-3.2,1.5),B(0,-9.3,4.8)]};
+const V={iso:[B(-14,-16,18),B(0,0,1.5)],nave:[B(0.2,-4.7,1.5),B(0,6,3.4)],presb:[B(0,3.9,1.5),B(0,9.2,3)],retablo:[B(0.1,4.9,2.4),B(0,8.6,4.3)],ecce:[B(0.6,6,1.7),B(3.6,7.3,2.3)],coro:[B(0,-3.2,1.5),B(0,-9.3,4.8)]};
 const groups={},items=[];
+const pressed=id=>document.getElementById(id).getAttribute("aria-pressed")==="true";
+function vis(n,on){groups[n]&&(groups[n].visible=on)}
+function apply(){
+  vis("INT_Cubiertas",pressed("tRoof"));
+  for(const n of["INT_Muros_Oeste","INT_Muros_Sur","muro_presbiterio_oeste","arco_formero_oeste","arco_fajon_coro","vidrio_ventana_presbiterio"])vis(n,pressed("tWalls"));
+  vis("INT_Coro_Alto",pressed("tCoro"));const neg=pressed("tVest");vis("IMG_Dolorosa_vestimenta_negra",neg);vis("IMG_Dolorosa_vestimenta_roja",!neg)}
+function setP(id,on){document.getElementById(id).setAttribute("aria-pressed",on)}
 function go(k){const [p,t]=V[k];cam.position.copy(p);ctl.target.copy(t);ctl.update();
   document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===k));
-  if(k==="iso"){set("tRoof",false);set("tWalls",false);set("tCoro",false)}}
-function vis(name,on){groups[name]&&(groups[name].visible=on)}
-function set(id,on){const b=document.getElementById(id);b.setAttribute("aria-pressed",on);apply()}
-function apply(){const on=id=>document.getElementById(id).getAttribute("aria-pressed")==="true";
-  vis("INT_Cubiertas",on("tRoof"));for(const n of["INT_Muros_Oeste","INT_Muros_Sur"])vis(n,on("tWalls"));
-  for(const n of["muro_presbiterio_oeste","arco_formero_oeste","arco_fajon_coro"])vis(n,on("tWalls"));
-  vis("INT_Coro_Alto",on("tCoro"));const neg=on("tVest");vis("IMG_Dolorosa_vestimenta_negra",neg);vis("IMG_Dolorosa_vestimenta_roja",!neg)}
+  if(k==="iso"){setP("tRoof",false);setP("tWalls",false);setP("tCoro",false)}else{setP("tRoof",true);setP("tWalls",true);setP("tCoro",true)}
+  apply()}
 for(const id of["tRoof","tWalls","tCoro","tVest"])document.getElementById(id).addEventListener("click",e=>{const b=e.currentTarget;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");apply()});
 document.querySelectorAll("[data-v]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v)));
-const label=n=>n.replace(/^(INT_|IMG_)/,"").replace(/_PROVISIONAL/," (provisional)").replace(/_/g," ").replace(/\s\d+$/,"");
+const label=n=>n.replace(/^(INT_|IMG_)/,"").replace(/_PROVISIONAL/," (provisional)").replace(/_/g," ").replace(/\s[+-]?\d+(\.\d+)?$/,"").replace(/\s\d+$/,"");
 new GLTFLoader().load("../Interior-Misericordia-juego.glb",g=>{
   g.scene.traverse(o=>{groups[o.name]=o;if(o.isMesh){items.push(o);o.material.side=THREE.DoubleSide;
-    if(/llama|bombilla|vidrio/.test(o.material.name))o.material.emissiveIntensity=1.5}});
+    if(/llama|bombilla|vidrio/.test(o.material.name))o.material.emissiveIntensity=1.6}});
   S.add(g.scene);load.remove();go("iso");},
   e=>{load.textContent="Cargando modelo… "+(e.loaded/1048576).toFixed(1)+" MB"},
-  ()=>{load.textContent="No se pudo cargar el modelo."});
+  err=>{load.textContent="No se pudo cargar el modelo."});
 const ray=new THREE.Raycaster(),m=new THREE.Vector2();let down=null;
 cv.addEventListener("pointerdown",e=>down=[e.clientX,e.clientY]);
 cv.addEventListener("pointerup",e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;
   const r=cv.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(m,cam);
-  const h=ray.intersectObjects(items.filter(o=>{let p=o;while(p){if(!p.visible)return false;p=p.parent}return true}),false)[0];
-  if(!h){tag.hidden=true;return}let o=h.object,grp="";for(let p=o.parent;p;p=p.parent)if(/^(IMG_|INT_)/.test(p.name)&&!grp)grp=p.name;
-  tag.textContent=label(o.name)+(grp?" · "+label(grp):"");tag.hidden=false});
+  const shown=items.filter(o=>{let p=o;while(p){if(!p.visible)return false;p=p.parent}return true});
+  const h=ray.intersectObjects(shown,false)[0];
+  if(!h){tag.hidden=true;return}let grp="";for(let p=h.object.parent;p;p=p.parent)if(/^(IMG_|INT_)/.test(p.name)){grp=p.name;break}
+  tag.textContent=label(h.object.name)+(grp?" · "+label(grp):"");tag.hidden=false});
 const ro=new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(cv);
 R.setAnimationLoop(()=>{ctl.update();R.render(S,cam)});
 }

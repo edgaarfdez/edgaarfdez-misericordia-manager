@@ -17,7 +17,7 @@ def light(name, kind, loc, energy, color=(1, 0.9, 0.78), size=1.0, rot=(0, 0, 0)
     return o
 
 # iluminación de interior (no se exporta al juego): luz de las ventanas + luz eléctrica cálida
-light("nave_relleno", 'AREA', (0, -3, 7.0), 420, size=5, size_y=10)
+light("nave_relleno", 'AREA', (0, -3, 7.0), 330, size=5, size_y=10)
 light("presbiterio_relleno", 'AREA', (0, 6.6, 7.2), 230, size=4, size_y=3.5)
 light("foco_retablo", 'SPOT', (0, 4.6, 6.4), 520, rot=(math.radians(-62), 0, 0))
 light("foco_ecce", 'SPOT', (1.2, 6.4, 4.8), 220, rot=(math.radians(-40), math.radians(-45), 0))
@@ -43,6 +43,11 @@ V = {  # nombre: (posición, punto al que mira, focal mm, aspecto w/h)
     "06_bajo_coro_noche": ((-0.6, -8.7, 1.6), (0.4, 6.0, 2.6), 15, 0.75),
     "07_puerta_sacristia":((-1.0, 0.6, 1.4), (3.9, 2.0, 2.0), 18, 0.56),
     "08_retablo_frontal": ((0.0, 5.6, 2.5), (0.0, 9.0, 3.9), 22, 0.75),
+    "10_retablo_frontal": ((0.1, 4.6, 1.7), (0.0, 8.6, 4.1), 21, 0.76),
+    "11_reja_presbiterio":((1.3, 0.4, 1.5), (0.4, 8.6, 3.9), 15, 0.75),
+    "12_reja_dolorosa_ecce":((0.4, -0.6, 1.25), (2.4, 7.6, 2.3), 26, 1.33),
+    "13_presbiterio_ne":  ((-1.6, 4.5, 1.3), (1.4, 8.6, 2.8), 12, 0.75),
+    "14_sillon_lapida":   ((2.0, 2.75, 1.25), (3.9, 2.6, 1.55), 22, 0.75),
     "09_isometrica":      ((-14, -16, 18), (0, 0, 1.5), 30, 1.33),
 }
 roofs = [o for o in sc.objects if o.parent and o.parent.name == "INT_Cubiertas"]

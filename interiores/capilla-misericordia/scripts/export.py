@@ -9,7 +9,7 @@ for o in bpy.data.objects:
     if o.type != 'MESH': continue
     n = len(o.data.polygons)
     if n > 1500 and not o.name.startswith(("muro", "suelo", "boveda", "cupula")):
-        md = o.modifiers.new("opt", 'DECIMATE'); md.ratio = 0.45 if "nubes" in o.name else 0.6
+        md = o.modifiers.new("opt", 'DECIMATE'); md.ratio = 0.4 if "nubes" in o.name else 0.5
 bpy.context.scene.render.resolution_percentage = 100
 for img in bpy.data.images:
     if img.size[0] > 512 and img.name not in ("dome_painting.png", "divina_misericordia.png"): img.scale(512, 512)

@@ -76,7 +76,7 @@ def marble(name, base, vein, N=512, seed=3, contrast=1.0):
 
 # --- cantería y pavimento (paleta de materials.js) ---
 gen("stone", (190, 165, 136), 12, 6, 32, (0x99, 0x87, 0x73), 0.94)            # paleta exacta del juego (exterior)
-gen("stone_int", (168, 161, 148), 10, 5, 30, (0x6e, 0x6a, 0x62), 0.8)     # granito interior, más gris (fotos)
+gen("stone_int", (160, 150, 132), 10, 5, 30, (0x6a, 0x64, 0x5a), 0.8)     # granito interior, más gris (fotos)
 gen("floor", (112, 110, 106), 5, 3, 30, (0x44, 0x42, 0x40), 0.7)   # losas de granito gris (fotos)
 # --- enlucido, maderas, mármoles ---
 noise_tex("plaster", (236, 233, 226), 2.5, blur=3)
@@ -125,3 +125,35 @@ im = photo("8604370a"); w, h = im.size   # escudos pintados del banco del retabl
 im.crop((int(.045 * w), int(.565 * h), int(.27 * w), int(.715 * h))).resize((256, 200), Image.LANCZOS).save(OUT + "escudo_izq.png")
 im.crop((int(.75 * w), int(.565 * h), int(.97 * w), int(.715 * h))).resize((256, 200), Image.LANCZOS).save(OUT + "escudo_der.png")
 print("ok")
+
+# --- cielo pintado del fondo de la hornacina central (azul verdoso con nubes claras, foto frontal) ---
+N = 512; yy, xx = np.mgrid[0:N, 0:N] / N
+nr = np.random.default_rng(31)
+cl = np.zeros((N, N))
+for o in range(4):
+    f = 2 ** o; ph = nr.random(4) * 6.28
+    cl += (np.sin(xx * 6 * f + ph[0] + np.sin(yy * 4 * f + ph[1])) * np.sin(yy * 5 * f + ph[2])) / f
+cl = np.clip((cl - 0.2) * 1.4, 0, 1)
+base = np.array((40, 72, 80), np.float32) * (0.75 + 0.35 * yy[..., None]) + np.array((150, 175, 175), np.float32) * cl[..., None] * 0.55
+Image.fromarray(base.clip(0, 255).astype(np.uint8)).save(OUT + "niche_sky.png")
+
+# --- lápidas: texto transcrito de las fotografías (inscripciones de 1800 y 1826) sobre piedra ---
+from PIL import ImageFont
+def lapida(name, lines, size, bg=(196, 182, 156), ink=(52, 44, 36), font="/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"):
+    W, H = size; im = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(im)
+    n = np.random.default_rng(5).normal(0, 7, (H, W, 1))
+    im = Image.fromarray(np.clip(np.asarray(im).astype(np.float32) + n, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+    fs = int(H / (len(lines) + 1.2)); fsz = fs
+    while max(d.textlength(l, font=ImageFont.truetype(font, fsz)) for l in lines) > W * 0.92: fsz -= 1
+    f2 = ImageFont.truetype(font, fsz)
+    for i, l in enumerate(lines):
+        w = d.textlength(l, font=f2)
+        d.text(((W - w) / 2, fs * 0.55 + i * fs * 1.0), l, font=f2, fill=ink)
+    im.filter(ImageFilter.GaussianBlur(0.6)).save(OUT + name + ".png")
+lapida("lapida_1800", ["SE ADORNO Y ALZO ESTE TEMPLO", "EN EL AÑO 1800 POR SV PATRONO", "EL SEÑOR D. GASPAR BERMVDEZ",
+                       "D. CASTRO ROGAD A DIOS POR EL"], (1024, 400), bg=(206, 198, 180))
+lapida("lapida_1826", ["POSTERIORMENTE SE REEDIFICO, PINTO", "Y ADORNO EN EL AÑO 1826 SIENDO SU", "PATRONO EL SR. D. JOSE Mª BERMUDEZ DE",
+                       "CASTRO Y PARDO, GONDAR, ANDRADE POSADA", "ALFEIRAN, SOTO, MARIÑO DE LOBERA,", "DOMINGUEZ, MANSILLA, ANDION Y GOMEZ",
+                       "DUEÑO Y SEÑOR DE LAS CASAS,", "TORRES, FORTALEZAS Y JURISDICCIONES", "DE SAN ANDRES Y SANTA MARIA DE JEVE",
+                       "SAN MARTIN DE BERDUCIDO"], (900, 600))
+print("ok2")
