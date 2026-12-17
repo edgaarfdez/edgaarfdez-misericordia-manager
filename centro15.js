@@ -1,6 +1,7 @@
 import south from './fg20.json'
 import real from './fg19.json'
 import {valado,prado} from './valado19'
+import {muroValado} from './urbano25'
 import casco from './fg18.json'
 import fg from './fg17.json'
 import {lotes,casaPraza,praza16} from './patrimonio16'
@@ -9,6 +10,7 @@ const white=0xf9f6ec, stone=0xb3a38b, slate=0x46505a, iron=0x32363c, glass=0x3e5
 export const signals={'1970232369':[53,524.12],'4512038535':[58,515.74],'7999569865':[70.1,530.38]}
 export function centro(b,id,H,fine){
  if(id==='151332265'){valado(b,H,fine);return true}
+ if(id==='187975700'){muroValado(b,H,fine);return true}   // 0.25.0: muro, no vivienda
  if(south[id]){if(id==='r8113888')lannion(b,H);for(const r of south[id])cuerpo(b,id,H,fine,r);return true}
  if(real[id]){
   for(const row of real[id])cuerpo(b,id,H,fine,row)

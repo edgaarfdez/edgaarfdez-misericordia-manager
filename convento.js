@@ -68,6 +68,8 @@ function structure(b, F) {
   seg(15.6, 42.77, 15.62, 34.85, null, EV + 1.2, render)
   seg(15.62, 34.85, 5.95, 34.94, null, EV + 1.2, render)
 
+  // 0.25.0: pavimento de las crujías (visible al retirar las cubiertas); sin distribución interior.
+  b.flat(OUT.map(([u, v]) => F.xz(u, v)), () => F.P(0, F0 - .06, 0)[1], 0xb8ad99)
   // --- Claustro sur: pandas con arquería baja y galería alta adintelada ---
   const iw = { u0: 6.0, u1: SC.u1 + GAL, v0: SC.v0 - GAL, v1: SC.v1 + GAL }
   seg(iw.u0, iw.v0, iw.u1, iw.v0, F0, EV - .1, render)
@@ -76,6 +78,23 @@ function structure(b, F) {
   // suelo de las pandas
   for (const [u0, u1, v0, v1] of [[iw.u0, iw.u1, iw.v0, SC.v0], [iw.u0, iw.u1, SC.v1, iw.v1], [iw.u0, SC.u0, SC.v0, SC.v1], [SC.u1, iw.u1, SC.v0, SC.v1]])
     Q([u0, F0, v0], [u1, F0, v0], [u1, F0, v1], [u0, F0, v1], paving)
+  // 0.25.0: despiece del enlosado de las pandas (losas de granito de 0,9 m) y cenefa junto al podio.
+  for (const [u0, u1, v0, v1] of [[iw.u0, iw.u1, iw.v0, SC.v0], [iw.u0, iw.u1, SC.v1, iw.v1], [iw.u0, SC.u0, SC.v0, SC.v1], [SC.u1, iw.u1, SC.v0, SC.v1]]) {
+    for (let u = u0 + .9; u < u1 - .05; u += .9) B(u, F0 + .004, (v0 + v1) / 2, .025, .008, v1 - v0, 0x8f897d)
+    for (let v = v0 + .9; v < v1 - .05; v += .9) B((u0 + u1) / 2, F0 + .004, v, u1 - u0, .008, .025, 0x8f897d)
+  }
+  // Techos de las galerías: forjado de madera con vigas sobre la arquería baja (a la altura de la
+  // imposta) y techo de la galería alta bajo el dintel corrido. Aproximado (sin foto del techo).
+  {
+    const yb = F0 + 4.4, yt = F0 + 6.85 + .32
+    for (const [u0, u1, v0, v1, along] of [[iw.u0, iw.u1, iw.v0, SC.v0, 'u'], [iw.u0, iw.u1, SC.v1, iw.v1, 'u'], [iw.u0, SC.u0, SC.v0, SC.v1, 'v'], [SC.u1, iw.u1, SC.v0, SC.v1, 'v']]) {
+      for (const [y, k] of [[yb, 0x7a5a3e], [yt, 0x86664a]]) {
+        Q([u0, y, v0], [u0, y, v1], [u1, y, v1], [u1, y, v0], k)
+        if (along === 'u') for (let u = u0 + .55; u < u1; u += 1.1) B(u, y - .2, (v0 + v1) / 2, .16, .2, v1 - v0, 0x5c412b)
+        else for (let v = v0 + .55; v < v1; v += 1.1) B((u0 + u1) / 2, y - .2, v, u1 - u0, .2, .16, 0x5c412b)
+      }
+    }
+  }
   // puertas a las crujías (recercos de granito, foto Borrazás 2018)
   for (const v of [16, 22, 28]) face(iw.u1, v, 0, 1, -1, 0).box(0, F0, 0, 1.5, 2.6, .08, light)
   for (const u of [12, 20]) face(u, iw.v0, 1, 0, 0, 1).box(0, F0, 0, 1.5, 2.6, .08, light)
@@ -173,6 +192,19 @@ function courts(b, F) {
     }
   }
   for (const [u, v, s] of [[12.6, 16.2, 1], [24.6, 16.0, .9], [24.8, 27.6, 1.05], [12.4, 27.4, .85]]) tree(u, v, s)
+  // 0.25.0: andenes de grava en cruz desde las cuatro pandas hasta el seto central y orla de boj en
+  // los cuatro cuadros (aproximado: la ortofoto solo deja ver el césped, el seto y los árboles).
+  const gravel = 0xbdb29a, box = 0x47663a
+  B(cu, F0 - .015, (SC.v0 + cv - 2.7) / 2, 1.4, .03, cv - 2.7 - SC.v0, gravel)
+  B(cu, F0 - .015, (SC.v1 + cv + 2.7) / 2, 1.4, .03, SC.v1 - cv - 2.7, gravel)
+  B((SC.u0 + cu - 2.7) / 2, F0 - .015, cv, cu - 2.7 - SC.u0, .03, 1.4, gravel)
+  B((SC.u1 + cu + 2.7) / 2, F0 - .015, cv, SC.u1 - cu - 2.7, .03, 1.4, gravel)
+  for (const [fu, fv] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+    const a0 = fu < 0 ? SC.u0 + .9 : cu + .9, a1 = fu < 0 ? cu - .9 : SC.u1 - .9
+    const b0 = fv < 0 ? SC.v0 + .9 : cv + .9, b1 = fv < 0 ? cv - .9 : SC.v1 - .9
+    B((a0 + a1) / 2, F0, b0, a1 - a0, .38, .32, box); B((a0 + a1) / 2, F0, b1, a1 - a0, .38, .32, box)
+    B(a0, F0, (b0 + b1) / 2, .32, .38, b1 - b0, box); B(a1, F0, (b0 + b1) / 2, .32, .38, b1 - b0, box)
+  }
   // Patio norte: enlosado con fuente central y cuatro árboles alineados al norte (PNOA).
   const nn = 4
   for (let i = 0; i < nn; i++) for (let j = 0; j < nn; j++) {

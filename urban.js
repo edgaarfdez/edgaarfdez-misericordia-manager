@@ -8,7 +8,9 @@ import {barrio,replaced} from './barrio'
 import {centro,praza,signals} from './centro15'
 import {dress} from "./canteria";
 import pitches from "./cubiertas.json";
-import {temple,courtyard,convent,gallery} from "./patrimonio";
+import {temple,courtyard,gallery} from "./patrimonio";
+import {conventoConcepcion} from "./concepcionistas";
+import {colegio,pasoInferior,parque} from "./urbano25";
 import {santaMaria,SM_TREES} from "./santamaria";
 import {santaMariaInterior} from "./santamaria_interior";
 import {convento} from "./convento";
@@ -428,7 +430,7 @@ export function urban(scene) {
       deck.name="Ponte_Misericordia";portal.name="Porta_Carlos_V"
       fixed.push(base(),deck,portal);
       for(const [id,tris] of Object.entries(pitches)){
-        if(id==='r3394133')continue   // cubiertas del convento de San Francisco: convento.js
+        if(id==='r3394133'||id==='r2531121')continue   // cubiertas propias: convento.js y concepcionistas.js
         const raft=batch(),h=H(data.courts.find(row=>row[0]===id)[3])+11
         for(const tri of tris)raft.tri(...tri.map(([x,y,z])=>[x,h+y,z]),id==='r2531121'?0x535363:0x505664)
         const m=raft.mesh()
@@ -450,6 +452,13 @@ export function urban(scene) {
           fixed.push(body,roof,yard)
         }
       }
+      // Concepcionistas y Gruta de Lourdes (0.25.0): sustituyen al patio genérico r2531121.
+      for(const part of ['estructura','cubierta','gruta','entorno']){
+        const m=conventoConcepcion(batch,H,part);if(part==='estructura')dress(m);parts.set('r2531121:'+part,m);fixed.push(m)
+      }
+      {const q=batch();colegio(q,H);const m=q.mesh();m.name='Cierre_CEIP_Lois_Tobio';parts.set('colegio:cierre',m);fixed.push(m)}
+      {const q=batch();parque(q);const m=q.mesh();m.name='Parque_infantil_Misericordia';parts.set('parque:juegos',m);fixed.push(m)}
+      {const q=batch();pasoInferior(q);const m=q.mesh();m.name='Paso_inferior_Ponte';parts.set('ponte:paso',m);fixed.push(m)}
       scene.add(...fixed);
     }
 
@@ -528,10 +537,9 @@ export const routePath = itinerary.points;
 
 export function patios(b,courts){
   for (let [id, name, x, z, rings, tris] of courts) {
-    if(id==="r8113888"||id==="r2627706"||id==="r2627707"||id==="r3394133")continue; // r3394133: convento.js
+    if(id==="r8113888"||id==="r2627706"||id==="r2627707"||id==="r3394133"||id==="r2531121")continue; // r3394133: convento.js · r2531121: concepcionistas.js
     const h = H(z) + 11;
     if(!pitches[id])for (let tri of tris) b.flat(tri, () => h, 0x555462);
-    if(id==='r2531121')convent(b,H)
     for (let p of rings)
       if(id==='r3394133' && p===rings[2])courtyard(b,p,H,h)
       else

@@ -1,0 +1,46 @@
+Misericordia Manager 0.25.0 · pruebas automáticas · 17-12-2026
+
+npm test
+# tests 18
+# pass 18
+# fail 0
+
+audit/smoke19.py (smoke.py)
+  OK
+  Reapertura OK
+  HUD 844 390 OK
+  HUD 667 375 OK
+  HUD 390 844 OK
+  HUD 1280 720 OK
+  Cancelación OK
+  Controles OK
+  Exportación JSON OK
+  benchmark.py ausente, medición independiente en audit/capilla.py
+  Recuperación en contexto limpio OK
+
+audit/tejados.py (regresión 0.24.0)
+  sin_boton_interior: True
+  sin_vistas_recorrido: True
+  capilla_quitar: True
+  capilla_mostrar: True
+  capilla_giro_zoom: True
+  capilla_repeticion: True
+  santa_maria_quitar: True
+  santa_maria_giro_zoom: True
+  independencia: True
+  sin_primera_persona: True
+  sin_errores_js: True
+  lista_tejados_en_capas: 3
+
+audit/pruebas25.py
+  OK    coches_sin_solape · {"coches": 56, "solapes": [], "coches_oblicuos_jardin": false}
+  OK    primera_persona_sin_boton
+  OK    objetos_nuevos
+  OK    sin_bloque_generico_concepcionistas
+  OK    paso_inferior_libre
+  OK    tejados_independientes · {"capilla": {"quitado": true, "repuesto": true, "otros_abiertos": []}, "santa-maria": {"quitado": true, "repuesto": true, "otros_abiertos": []}, "claustros-sf": {"quitado": true, "repuesto": true, "otros_abiertos": []}}
+  OK    tejados_registrados · ["capilla", "santa-maria", "claustros-sf"]
+  OK    rendimiento_medido · {"claustros_con_tejado": {"mediana_ms": 16.6}, "claustros_sin_tejado": {"mediana_ms": 16.7}}
+  OK    sin_errores_consola
+
+Capturas sin errores de consola: audit/v25-post/log.json, audit/claustros-0250/log.json.

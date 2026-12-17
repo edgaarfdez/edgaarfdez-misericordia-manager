@@ -1,4 +1,8 @@
 # Misericordia Manager
+## 0.25.0 · Concepcionistas, Gruta de Lourdes y perfeccionamiento urbano
+
+[Juego](Misericordia-0.25.0.html) · [Cambios](LEEME-0250.md) · [Pruebas](Pruebas-0.25.0.txt) · Comparativas: [Concepcionistas](Comparativa-Concepcionistas-0250.jpg), [Gruta](Comparativa-Gruta-Lourdes-0250.jpg), [Parque](Comparativa-Parque-Misericordia-0250.jpg), [Urbano](Comparativa-Urbano-0250.jpg) · [Claustros](Capturas-Claustros-0250.jpg)
+
 ## 0.20.0 · G6, H5 y H6
 
 [Reconstrucción](LEEME-0200.md) · [Pruebas](Pruebas-0.20.0.txt) · [Registro](registro0200.csv)

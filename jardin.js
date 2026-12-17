@@ -25,14 +25,9 @@ export function jardin(group,batch,local,rand,materialize){
    for(let j=0;j<n;j++)b.block(x+(u-x)*j/n,.89,z+(v-z)*j/n,.036,.96,.036,iron)
   }
  }
- for(let j=0;j<=11;j++){
-  let u=99+j*8.6,v=424+j*2.7
-  line([u,v,u-5,v+15],.09,.012,.09,paint)
-  if([1,4,9,11].includes(j))continue
-  let [x,z]=local([u+1.6,v+9]),a=.69,k=[0xe8e8e3,0x954035,0x40525d,0x73777b][j%4]
-  b.block(x,.28,z,4.07,.62,1.73,k,a);b.block(x,.9,z,2.52,.47,1.6,0x35424b,a);b.block(x,1.37,z,2.23,.11,1.56,k,a)
-  for(let d of [-1,1])for(let f of [-1,1])b.block(x+.99*d-.51*f,.09,z+.82*d+.64*f,.57,.53,.19,iron,a)
- }
+ // 0.25.0: se retiran las doce plazas oblicuas pintadas y sus ocho coches. Duplicaban la batería
+ // perpendicular de viarioP0 (marcas de ribeira14.json), invadían el césped y la acera, y los coches
+ // (girados 0,69 rad sobre plazas de 2,62 m) se atravesaban entre sí y con los de district.js.
  for(let [x,z] of path([550,416,536,595,521,705,429,683,286,407,125,410,262,622,221,786,489,760,655,691])){
   b.block(x,.03,z,.11,5.25,.11,iron);b.block(x,5.25,z,.67,.13,.59,0xebe4ce)
  }

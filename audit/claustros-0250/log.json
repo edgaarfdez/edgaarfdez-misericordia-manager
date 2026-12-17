@@ -1,0 +1,35 @@
+{
+ "01_convento_con_tejado": [
+  18,
+  161671
+ ],
+ "02_convento_sin_tejado": [
+  17,
+  161650
+ ],
+ "03_sin_tejado_girado": [
+  17,
+  160087
+ ],
+ "04_sin_tejado_zoom": [
+  14,
+  145781
+ ],
+ "05_tejado_repuesto": [
+  18,
+  161671
+ ],
+ "06_galeria_panda_oeste": [
+  23,
+  133281
+ ],
+ "08_jardin_claustro_sur": [
+  54,
+  224748
+ ],
+ "09_patio_norte": [
+  21,
+  80777
+ ],
+ "errores": []
+}
