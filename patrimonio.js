@@ -86,11 +86,27 @@ export function temple(batch,row,H,part){
   for(let i=0;i<6;i++)B(0,e+3.46+i*.09,0,.24,.1,.24,ash)
   B(0,e+3.87,0,.8,.115,.15,ash)
   door(0,-.36,1.4,3.16,sm?5:3)
+  if(sm){
+   arc(0,3.16,-.475,0,1.37,ash)
+   for(let j=0;j<15;j++)B((j-7)*.38,5.86,-.59,.18,.27,.39,stone)
+   for(let f of [-1,1]){
+    B(f*1.98,-.05,-.56,1.16,.5,.75,ash)
+    B(f*1.98,3.03,-.57,1.1,.24,.68,ash)
+    for(let j=0;j<5;j++)B(f*(1.46+j*.16),.45,-.66+j*.063,.135,2.58,.22,stone)
+   }
+   for(let j=0;j<3;j++)B(0,6.12+j*.11,-.48,6+j*.22,.1,.76+j*.13,ash)
+  }
   for(let i=0;i<(sm?4:9);i++)B(0,-.14-i*.14,-.6-i*.37,sm?7.4:11.9,.18,.41,ash)
   if(sm){
    arc(0,8.6,-.32,0,1.58,iron,false,0,2*pi)
    arc(0,8.6,-.37,1.54,.21,ash,false,0,2*pi)
-   for(let i=0;i<12;i++)arc(Math.cos(i*pi/6),8.6+Math.sin(i*pi/6),-.38,.24,.082,ash,false,0,2*pi)
+   for(let i=0;i<12;i++){
+    const t=i*pi/6,c=Math.cos(t),s=Math.sin(t)
+    arc(1.09*c,8.6+1.09*s,-.38,.21,.095,ash,false,0,2*pi)
+    const p=(r,d)=>[c*r-s*d,8.6+s*r+c*d,-.414]
+    Q(p(.46,-.05),p(.85,-.09),p(.85,.09),p(.46,.05),ash)
+   }
+   arc(0,8.6,-.41,1.39,.13,stone,false,0,2*pi)
    arc(0,8.6,-.39,.38,.16,ash,false,0,2*pi)
    B(0,6.12,-.48,5.9,.18,.56,ash)
   }else{
@@ -102,7 +118,21 @@ export function temple(batch,row,H,part){
    let u=f*(sm?5.78:7.13),v=sm?.85:7.45,y=sm?14.4:16.5
    B(u,-1,v,4.14,y+1,4.25,stone)
    for(let j of [1,8.9,y-.34,y,y+4.16,y+4.42]) B(u,j,v,4.61,.21,4.71,ash)
-   for(let j of [-1,1]){
+   if(sm&&f===-1){
+    for(let k=0;k<4;k++){
+     let t=k*pi/2
+     const pt=(l,Y,d)=>[u+l*Math.cos(t)-d*Math.sin(t),y+Y,v+l*Math.sin(t)+d*Math.cos(t)]
+     B(u+Math.sign(Math.cos(t+pi/4))*1.55,y,v+Math.sign(Math.sin(t+pi/4))*1.55,1.02,4.14,1.02,stone)
+     for(let j=0;j<12;j++){
+      const p=(i,d)=>pt(1.04*Math.cos(i*pi/12),2.6+1.04*Math.sin(i*pi/12),d)
+      Q(p(j,2.06),p(j+1,2.06),p(j+1,1.04),p(j,1.04),ash)
+      for(let d of [1.04,2.06])Q(p(j,d),p(j+1,d),pt(1.04*Math.cos((j+1)*pi/12),4.15,d),pt(1.04*Math.cos(j*pi/12),4.15,d),stone)
+     }
+    }
+    B(u,y+4.05,v,4.4,.15,4.4,ash)
+    B(u,y+2.55,v,2.21,.28,.36,wood)
+    for(let j=0;j<5;j++)B(u,y+1.48+j*.22,v,1.12-.13*j,.23,1.12-.13*j,0x514b39)
+   }else for(let j of [-1,1]){
     B(u+j*1.61,y,v,.66,4.2,3.95,stone)
     B(u,y,v+j*1.62,3.95,4.2,.65,stone)
     B(u,y+.25,v+j*1.97,1.85,2.55,.09,dark)
@@ -119,7 +149,14 @@ export function temple(batch,row,H,part){
     arc(u,y+2,v-2.22,1.12,.11,iron,false,0,2*pi)
     B(u,y+2,v-2.25,.07,.87,.06,iron);B(u+.32,y+2,v-2.25,.69,.07,.06,iron)
    }
-   for(let i=0;i<4;i++){
+   if(sm){
+    for(let j=0;j<8;j++){
+     let p=(i,k)=>[u+2.06*Math.cos(i*pi/4)*Math.cos(k*pi/10),y+4.61+1.96*Math.sin(k*pi/10),v+2.06*Math.sin(i*pi/4)*Math.cos(k*pi/10)]
+     for(let k=0;k<4;k++)Q(p(j,k),p(j+1,k),p(j+1,k+1),p(j,k+1),slate)
+     T(p(j,4),p(j+1,4),[u,y+6.57,v],slate)
+     if(j%2)B(u+2.08*Math.sign(Math.cos(j*pi/4)),y+4.6,v+2.08*Math.sign(Math.sin(j*pi/4)),.23,.8,.23,ash)
+    }
+   }else for(let i=0;i<4;i++){
     let q=j=>[u+2.98*Math.cos(pi/4+j*pi/2),y+4.6,v+2.98*Math.sin(pi/4+j*pi/2)]
     T(q(i),q(i+1),[u,y+6.6,v],slate)
     let [X,Y,Z]=q(i);B(X,Y,Z,.22,.77,.22,ash)
@@ -174,6 +211,25 @@ export function courtyard(b,p,H,h){
  }
 }
 export function convent(b,H){
+ // Tramo occidental del convento frente a la pequeña plaza de Lourdes.
+ const g=frame(b,-116.91,728.46,H(728.46),-1.566)
+ const profile=[[-3,.35],[-2.63,2.4],[-1.85,3.54],[-.83,4.27],[.56,4.55],[1.41,3.94],[2.12,3.19],[2.87,.28]]
+ for(let k=0;k<7;k++){
+  const p=(j,l)=>[profile[j][0],profile[j][1]*l/6-.25,-.61+.54*(l/6)**3+.065*Math.sin(j*19+l*4)]
+  for(let l=0;l<6;l++){
+   const col=[0x685842,0x86745a,0x505432,0x534b39,0x787454][(k*7+l*3)%5]
+   g.T(p(k,l),p(k+1,l),p(k,l+1),col)
+   g.T(p(k+1,l),p(k+1,l+1),p(k,l+1),l%2?col:0x5a543f)
+  }
+ }
+ g.B(0,-.16,-.71,2.22,1.96,.14,0x292620)
+ g.arc(0,1.8,-.79,0,1.11,0x292620)
+ g.arc(0,1.8,-.81,1.11,.22,0x817456)
+ for(let f of [-1,1])g.B(f*1.22,-.16,-.72,.23,1.96,.21,0x817456)
+ for(let j=-7;j<=7;j++)g.B(j*.15,-.1,-.9,.029,1.9+Math.sqrt(1.23-(j*.15)**2),.034,iron)
+ for(let y of [.13,1.28,1.8])g.B(0,y,-.92,2.23,.045,.045,iron)
+ g.arc(0,1.8,-.93,1.08,.054,iron)
+
  const {B,arc,T}=frame(b,-108.59,719.67,H(719.67),.008)
  for(let i=0;i<2;i++){
   let u=2.1+i*3.4

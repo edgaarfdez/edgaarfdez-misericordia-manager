@@ -525,7 +525,7 @@ export function patios(b,courts){
           [r, H(s) - 0.22, s],
           [r, h, s],
           [u, h, v],
-          name ? 0xc7ab83 : 0xe6d6ba,
+          id==="r2531121"?0xb5a490:name ? 0xc7ab83 : 0xe6d6ba,
         );
         b.block((u + r) / 2, h - 0.44, (v + s) / 2, d, 0.35, 0.55, 0xd1bb93, a);
         if(['r3394133','r2623080','r2625132'].includes(id)){
@@ -537,6 +537,7 @@ export function patios(b,courts){
             b.block(X,Y+1.12,Z,.92,.055,.19,0xe1d6c3,a)
           }
         }
+        if(id==="r2531121"&&p===rings[0]&&[1,2,3,4,5,6,7,8,9].includes(i))continue
         for (let j = 1; j < d / 3; j++)
           for (let m = 0; m < 2; m++)
             b.block(

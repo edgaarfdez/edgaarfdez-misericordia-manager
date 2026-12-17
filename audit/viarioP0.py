@@ -1,7 +1,7 @@
 """Contrato geométrico del viario entregado. Ejecutar python audit/viarioP0.py."""
 from pathlib import Path
 import json,numpy as np,shapely as s
-m=json.load(open('viario17.json'))
+m=json.load(open('viario18.json'))
 city=json.load(open('city.json'))
 parts=[];drive=[];paint=[];n=0
 for name,c,h,coords in m['surfaces']:

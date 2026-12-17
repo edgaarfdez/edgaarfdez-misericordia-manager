@@ -1,4 +1,6 @@
 # Prioridades de Viveiro · decisión extraordinaria de Edgar
+n0.18.0 · F7 y G7 trabajadas. La siguiente selección corresponde a Edgar.
+
 n0.17.0 · F5 y G5 trabajadas. La siguiente selección corresponde a Edgar.
 
 El 17/12/2026 Edgar seleccionó F6 para 0.16.0. Intervención pendiente de revisión local. No se asigna la siguiente celda.

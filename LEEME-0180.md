@@ -1,0 +1,10 @@
+# F7 y G7 · 0.18.0
+Base 1fdf5b549382f80a9c8332d55a25f08f07a96d81. F7 comprende 33 huellas y G7 otras 62 por superficie dominante. Cuatro modelos de siete.json conservados, 89 en fg18.json y dos conjuntos de patrimonio en patrimonio.js. El convento incluye una interpretación del exterior de la gruta y la reja. Santa María incorpora campanario abierto, remates, tímpano y tracería. Sin intervención en los interiores. Registro por parcela y calle en registro0180.csv y calles0180.csv.
+
+## Fuentes y alcance
+- © colaboradores de OpenStreetMap, ODbL. Ejes y plantas de la base. DGC INSPIRE 27067 y fotos OVC por parcela. Siete huellas sin foto legible. Alturas estimadas por plantas. Cubiertas, huecos, traseras, colores y elementos ornamentales interpretados. No se verificaron todos los alzados ni se asignaron negocios.
+- IGN PNOA-MA EPSG 25829, encuadre 613260 4835070 613400 4835350. Pavimentos por recorte de las superficies de viario17.json. Se conserva la pendiente del juego. En escaleras se diferencia el pavimento sin reconstruir los peldaños individualmente. Se conserva el mobiliario existente. No hay levantamiento topográfico ni medición física.
+- https://amarinalucense.gal/gl/igrexa-de-santa-maria-do-campo y fotografías enlazadas desde https://es.wikipedia.org/wiki/Iglesia_de_Santa_María_del_Campo_(Vivero) en especial Santa_Maria_11065.jpg y SantaMariachurch.jpg. https://amarinalucense.gal/es/convento-de-las-concepcionistas-y-gruta-de-lourdes para la gruta. Referencias visuales sin redistribución ni uso como textura. No se ha modelado la imaginería de la gruta.
+
+## Recuperación
+Desde GitHub ejecutar python recomponer0180.py y python empaquetar0180.py. El ZIP incluye el Blender reunido. Con npm ci y npm run build se genera Misericordia.html. Con las dependencias de 0.17.0 y ../cat.zip se pueden recalcular los datos con fotos18.py, fg18.py y pavimento18.py. Para Blender 4.3.2 usar python editar.py con CHROME configurado. Las vistas pre18 y post18 usan audit/sector18.py en cada base. Consultar Pruebas-0.18.0.txt.
