@@ -320,8 +320,11 @@ export function build(scene) {
         box(s * 4.5, 4.73, z + j * 0.16, 0.05, 1.48, 0.025, iron);
     }
   }
+  // Cubierta propia de la capilla: capa independiente para el sistema de tejados.
+  layer = "cubierta";
   roof(0, 7, 2.9, 8.96, 12.85, 1.92);
   hip(0, 7, -6.68, 8.98, 7.68, 2.06);
+  layer = "shell";
   for (let s of [-1, 1]) {
     for (let j = 0; j < 3; j++)
       box(4.29 * s, 6.74 + j * 0.107, 0, 0.24 + j * 0.118, 0.11, 19.18, trim);
@@ -750,5 +753,9 @@ export function build(scene) {
     mesh.material=mesh.material.clone()
     mesh.material.side=T.DoubleSide
   }
+  // Materiales propios para las capas que el sistema de tejados retira o secciona,
+  // para no afectar a los edificios vecinos que comparten material.
+  for(const k of ["cubierta","shell","nave","ribs","ArcoEntrada","ArcoAltar","grille"])
+    for(const mesh of groups[k]?.children||[])mesh.material=mesh.material.clone()
   return groups;
 }

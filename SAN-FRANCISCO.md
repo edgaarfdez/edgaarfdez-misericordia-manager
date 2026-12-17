@@ -83,3 +83,44 @@ Las fotos de terceros solo se usaron para medir y no se publican en el repositor
 - La cabecera desde el noreste y el sureste.
 - Una vista elevada o un dron.
 - Para la fase interior: nave hacia el altar, hacia los pies, crucero, ábside y capillas, con alguna referencia de escala.
+
+
+# 0.24.0 · Conjunto conventual y topografía (rama `v0.24.0/tejados-san-francisco`)
+
+- **Convento** (`convento.js`): sustituye al bloque genérico de tres plantas del patio OSM r3394133.
+  - Crujías de dos plantas con cubierta de pizarra en anillo (limatesas y limahoyas) y una crujía central entre los dos patios.
+  - Fachadas encaladas con zócalo, esquinales, cornisa y recercos de granito.
+  - Claustro sur con arquería baja de medio punto sobre pilares y podio, imposta corrida, galería alta adintelada con pies derechos y antepecho, y jardín con seto circular y cuatro árboles.
+  - Patio norte enlosado con fuente central y cuatro árboles.
+- **Iglesia**:
+  - ábside más alto (alero a 17 m sobre el pavimento interior, unos 15 m sobre la plaza este) con ventanales apuntados largos, jambas, alféizar y contrafuertes escalonados que arrancan de la plaza;
+  - dependencia meridional junto al ábside encalada y más baja, con puerta a la plaza;
+  - cuerpo de campanas de cantería;
+  - muro de cantería con albardilla al sur del prado del convento.
+- **Topografía** (sin tocar la rasante global `H(z)`):
+  - atrio enlosado ante la fachada a la cota de la puerta del convento, con seis peldaños hasta la portada;
+  - muro de mampostería y balaustrada hacia la Avenida de Cervantes, y escalinata con balaustres hasta la avenida;
+  - el zócalo y los contrafuertes del ábside siguen el terreno de la plaza este, que ya no lo entierra.
+
+## Respaldo (0.24.0)
+
+| Parte | Estado | Fuente |
+|---|---|---|
+| Planta del convento, dos patios, anillo de cubiertas, crujía central, seto circular, árboles del claustro, fuente y árboles del patio norte | Verificado | PNOA-MA (IGN, WMS, bbox 613270,4835350,613450,4835560) y OSM r3394133 |
+| Fachada occidental del convento encalada, dos plantas, recercos y esquinales de granito, puerta junto a la iglesia | Verificado | Foto de Fernando Patacona en Google Maps (abr. 2026) |
+| Claustro sur: arcos de medio punto sobre pilares con podio; galería alta adintelada | Verificado en forma; número de arcos aproximado | Fotos de Carmellilla NP (ago. 2024) y Santiago Borrazás (oct. 2018) en Google Maps; texto de Páxinas Galegas (claustro del s. XVII de dos cuerpos) |
+| Atrio con seis peldaños, muro de mampostería, balaustrada y escalinata | Verificado en existencia; trazado aproximado | Fotos de Patacona (feb. y abr. 2026) |
+| Ábside alto con zócalo desde la plaza; dependencia encalada al sur | Verificado en forma; altura estimada | Foto de Nemio (jul. 2026) y sombra en PNOA-MA |
+| Torre de cantería | Verificado en material; remate aproximado | Foto de Patacona (feb. 2026) |
+| Desnivel general | Aproximado | EU-DEM 25 m (opentopodata.org, consultado el 17-12-2026): sube unos 3 m de la fachada a la plaza este y baja hacia el noroeste |
+
+- **Aproximado:**
+  - alturas del convento (alero unos 7,4 m sobre la puerta);
+  - ritmo de ventanas de las fachadas norte y este y del patio norte;
+  - acabado de la fachada este;
+  - galerías del patio norte (no se han inventado arquerías).
+- **Pendiente:** fotos de las fachadas norte y este del convento, del patio norte, del alzado sur completo y de la torre.
+
+Las fotos de terceros solo se usaron para observar y medir, y no se publican en el repositorio.
+
+Pruebas: `audit/sanfrancisco.py` (vistas 01 a 13 en `audit/sf-0230` y `audit/sf-0240`).

@@ -44,7 +44,8 @@ export function capilla({box:B,col:C,lathe:L,put:P,arc:A,band:D,mats,layer}){
    }
   }
  }
- // Cenefas geométricas sobre la bóveda de la nave
+ // Cenefas geométricas sobre la bóveda de la nave (capa de la bóveda: se retiran con ella)
+ layer('ceiling')
  for(let z of [-3.34,2.93]){
   const xyz=(a,d)=>[3.786*Math.cos(a),2.99+3.786*Math.sin(a),z+d]
   for(let j=0;j<6;j++){

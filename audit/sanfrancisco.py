@@ -21,11 +21,17 @@ NORTH = (.93218, -.362)  # dirección del norte UTM en el plano X,Z del juego
 cx, cz = g(0, 28)
 VIEWS = [
     ('01_aerea_cenital', [79.4, 0, 643.6, 0, 0, 0, -60], 'sf_pnoa_120m.jpg'),
-    ('02_fachada_oeste', cam(-1.5, -16, 1.6, -.5, 0, 8.5, 62), 'sf_fachada_patacona_2026.jpg'),
+    ('02_fachada_oeste', cam(-1.5, -13.5, 3.5, -.5, 0, 8.5, 62), 'sf_fachada_patacona_2026.jpg'),
     ('03_cabecera_desde_el_este', cam(-4, 80, 1.6, 0, 50, 8, 62), 'sf_abside_nemio_2026.jpg'),
     ('04_avenida_cervantes_oeste', cam(-19, -2, 1.6, -11, 28, 6, 62), None),
     ('05_avenida_cervantes_este', cam(-23, 64, 1.6, -8, 30, 7, 62), None),
     ('06_plaza_oeste_noroeste', cam(9, -15, 1.6, 0, 4, 8, 62), None),
+    # 0.24.0: conjunto conventual y topografía
+    ('09_claustro_sur', cam(19, 29.5, .6, 18.5, 12, 4.0, 72), 'sf_claustro_sur_carmellilla_2024.jpg'),
+    ('10_galeria_claustro', cam(10.6, 29.6, .55, 24, 14.5, 1.0, 70), 'sf_claustro_arqueria_borrazas_2018.jpg'),
+    ('11_fachada_y_convento', cam(3.5, -12.5, 3.4, 1, 0, 6.5, 64), 'sf_fachada_convento_patacona_2026.jpg'),
+    ('12_escalinata_atrio', cam(-19, -15, 1.6, -6, -2, 4.0, 80), 'sf_escalinata_patacona_2026.jpg'),
+    ('13_aerea_convento', [104.5, 0, 631, 0, 0, 0, -48], 'sf_pnoa_convento.jpg'),
 ]
 GAMES = [('07_vista_juego', [79, 645, 2.3, .9, 95]), ('08_vista_juego_cercana', [80, 640, 2.3, .62, 50])]
 
@@ -57,7 +63,7 @@ with sync_playwright() as pw:
     p.goto(Path('diag.html').resolve().as_uri())
     rows = [(n, [cx, cz, 0, .7, 60, shot]) for n, shot, _ in VIEWS] + GAMES
     for name, args in rows:
-        p.set_viewport_size({'width': 960, 'height': 960} if name.startswith('01') else {'width': 1060, 'height': 680})
+        p.set_viewport_size({'width': 960, 'height': 960} if name[:2] in ('01', '13') else {'width': 1060, 'height': 680})
         p.evaluate('a=>fly(a)', args)
         p.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r))))')
         p.wait_for_timeout(400)

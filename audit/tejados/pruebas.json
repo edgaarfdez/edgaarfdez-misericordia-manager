@@ -1,0 +1,91 @@
+{
+ "primera_persona_activa": false,
+ "boton_interior_en_barra": 0,
+ "vistas_recorrido_en_menu": [],
+ "lista_tejados_en_capas": 2,
+ "capilla_opcion": "Quitar tejado",
+ "capilla_quitar_diff": 7.25,
+ "capilla_estado_quitado": true,
+ "capilla_interior_visible": true,
+ "capilla_corte_m": 2.75,
+ "capilla_giro_diff": 35.39,
+ "capilla_zoom_diff": 40.42,
+ "capilla_sigue_quitado_tras_giro_zoom": true,
+ "capilla_opcion_tras_quitar": "Mostrar tejado",
+ "capilla_repuesto_diff_con_original": 0.0,
+ "capilla_interior_oculto_tras_reponer": true,
+ "capilla_tras_6_cambios": false,
+ "santa_maria_opcion": "Quitar tejado",
+ "santa_maria_quitar_diff": 3.95,
+ "santa_maria_interior": {
+  "visible": true,
+  "partes": 5,
+  "techo_visible": false
+ },
+ "santa_maria_giro_diff": 26.1,
+ "santa_maria_zoom_diff": 27.53,
+ "independencia": {
+  "capilla": false,
+  "santa_maria": true
+ },
+ "independencia_ambos": {
+  "capilla": true,
+  "santa_maria": true
+ },
+ "independencia_tras_reponer_sm": {
+  "capilla": true,
+  "santa_maria": false,
+  "sm_interior_visible": false
+ },
+ "boton_entrar_santa_maria": 0,
+ "tras_intentos_inside": false,
+ "tras_intentos_sm": false,
+ "panel_capilla_botones": [
+  "close",
+  "roof-capilla",
+  "go-assets",
+  "go-agenda"
+ ],
+ "rend_sm_con_tejado": {
+  "mediana": 0.5999999998603016,
+  "p90": 2.5,
+  "llamadas": 12,
+  "triangulos": 125760,
+  "geometrias": 98
+ },
+ "rend_sm_sin_tejado": {
+  "mediana": 0.6000000000931323,
+  "p90": 1,
+  "llamadas": 15,
+  "triangulos": 131583,
+  "geometrias": 98
+ },
+ "rend_capilla_con_tejado": {
+  "mediana": 1.1999999999534339,
+  "p90": 4.300000000046566,
+  "llamadas": 47,
+  "triangulos": 163847,
+  "geometrias": 87
+ },
+ "rend_capilla_sin_tejado": {
+  "mediana": 1.1999999999534339,
+  "p90": 1.6999999999534339,
+  "llamadas": 65,
+  "triangulos": 253787,
+  "geometrias": 87
+ },
+ "errores_js": [],
+ "resultado": {
+  "sin_boton_interior": true,
+  "sin_vistas_recorrido": true,
+  "capilla_quitar": true,
+  "capilla_mostrar": true,
+  "capilla_giro_zoom": true,
+  "capilla_repeticion": true,
+  "santa_maria_quitar": true,
+  "santa_maria_giro_zoom": true,
+  "independencia": true,
+  "sin_primera_persona": true,
+  "sin_errores_js": true
+ }
+}

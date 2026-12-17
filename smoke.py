@@ -5,7 +5,9 @@ def shot(name):
 print(page.locator('body').inner_text()[:400])
 click('new');click('skip')
 shot('Exterior')
-click('inside')
+# 0.24.0: sin primera persona; el interior se ve quitando el tejado de la capilla.
+assert page.locator('[data-id="inside"]').count()==0
+page.locator('#pin').click();click('roof-capilla');click('close')
 shot('Interior')
 click('people');page.locator('aside input').fill("21.50");click('fee');click('campaign')
 click('shop');click('buy-robe');click('assets');click('maintain-trono-ecce');click('agenda');click('prepare-tres-gracias')
@@ -47,16 +49,21 @@ print('Cancelación OK')
 page.set_viewport_size({'width':844,'height':390})
 shot('MenuMovil')
 click('continue')
-click('inside')
+# 0.24.0: controles con el tejado de la capilla quitado (sin primera persona).
+page.locator('#pin').click()
+assert page.locator('aside').is_visible()
+click('roof-capilla')
+assert page.locator('[data-id="roof-capilla"]').inner_text().strip() in ('Mostrar tejado','Amosar tellado')
+click('close')
 page.mouse.wheel(0,-120)
 page.keyboard.press('q')
 page.wait_for_timeout(500)
 click('focus')
-click('inside')
 page.locator('#pin').click()
-assert page.locator('aside').is_visible()
-click('roof')
-assert page.locator('[data-id="inside"]').get_attribute('title')=='Exterior'
+click('roof-capilla')
+assert page.locator('[data-id="roof-capilla"]').inner_text().strip() in ('Quitar tejado','Quitar tellado')
+assert page.locator('[data-id="inside"]').count()==0
+click('close')
 print('Controles OK')
 click('home');click('saves')
 import json

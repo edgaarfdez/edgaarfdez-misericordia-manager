@@ -9,6 +9,8 @@ import * as T from "three";
 import { IN as SMI, SM_FIGURES } from "./santamaria_interior";
 import { SM } from "./santamaria";
 import { build } from "./model";
+import { tejados } from "./tejados";
+import { PRIMERA_PERSONA } from "./config";
 export function world(canvas, onSelect, marker) {
   const renderer = new T.WebGLRenderer({
     canvas,
@@ -18,6 +20,7 @@ export function world(canvas, onSelect, marker) {
   });
   const scene = new T.Scene(),
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 180);
+  renderer.localClippingEnabled = true;
   scene.background = new T.Color(0xc3d6d5);
   scene.fog = new T.Fog(0xc3d6d5, 75, 105);
   const sky = new T.HemisphereLight(0xfff8ec, 0xc0c6d9, 1.52),
@@ -98,6 +101,16 @@ export function world(canvas, onSelect, marker) {
   }
   const groups = build(scene);
   const applyProfile = profiles(groups);
+  // --- Tejados desmontables (0.24.0) ---
+  const roofs = tejados();
+  roofs.register({
+    id: "capilla", nombre: "Capilla de la Misericordia", landmark: 0,
+    marco: { X0: 0, Z0: 0, A: 0 }, rect: [-4.75, 4.75, -10.1, 10.05],
+    suelo: 0.3, luz: 7.6, factor: 0.36, minCorte: 2.45, maxCorte: 6.6, poche: 0xe6dfd2,
+    ocultar: () => [groups.cubierta],
+    cortar: () => [groups.base, groups.shell, groups.nave, groups.ribs, groups.ArcoEntrada, groups.ArcoAltar, groups.grille],
+    mostrar: () => [groups.inside, groups.nave, groups.ribs, groups.grille, groups.ArcoEntrada, groups.ArcoAltar, groups.EcceHomo],
+  });
   let consecutive = false,
     raf = 0,
     lost = false;
@@ -228,8 +241,23 @@ export function world(canvas, onSelect, marker) {
     if(smGroup)smGroup.userData.techo.visible=!smPlan
     smUI();wake()
   }
-  function enterSM(id='sm-entrada'){
+  function smInterior(){
     if(!smGroup){smGroup=city.santaInterior();smGroup.visible=false;scene.add(smGroup)}
+    return smGroup
+  }
+  roofs.register({
+    id: "santa-maria", nombre: "Santa María do Campo", landmark: 4,
+    marco: SM, rect: [-14.3, 9.7, -2.3, 28.9],
+    suelo: smH, luz: 15.8, factor: 0.33, minCorte: 3.2, maxCorte: 9.1, poche: null,
+    preparar: smInterior,
+    ocultar: () => [city.part("151228821", "cubierta"), smGroup?.userData.techo],
+    cortar: () => [city.part("151228821", "estructura"), smGroup?.userData.muros, smGroup?.userData.vanos],
+    mostrar: () => [smGroup],
+  });
+  function enterSM(id='sm-entrada'){
+    if(!PRIMERA_PERSONA)return
+    roofs.cerrarTodo()
+    smInterior()
     if(!smWalk){
       if(inside)view(false)
       smSaved={...goal};smWalk=true;walk=true;study=false
@@ -268,7 +296,7 @@ export function world(canvas, onSelect, marker) {
     b.onclick=e=>{e.stopPropagation();fn()};return b}
   let smMode=''
   function smUI(){
-    const mode=smWalk?'in':smNear()?'near':''
+    const mode=!PRIMERA_PERSONA?'':smWalk?'in':smNear()?'near':''
     if(mode===smMode&&!(smWalk))return
     smMode=mode;smBar.replaceChildren()
     smBar.style.display=mode?'flex':'none'
@@ -285,6 +313,10 @@ export function world(canvas, onSelect, marker) {
     return Math.hypot(now.x-x,now.z-z)<Math.max(28,now.v*.45)&&now.v<85
   }
   function view(i) {
+    // Sin primera persona, la vista interior queda desactivada (los interiores se
+    // ven quitando el tejado).
+    if(i&&!PRIMERA_PERSONA)i=false
+    if(i)roofs.cerrarTodo()
     if(smWalk){smWalk=false;smPlan=false;smUI()}
     study=false
     walk=i
@@ -294,6 +326,7 @@ export function world(canvas, onSelect, marker) {
     stop();
     inside = i;
     groups.shell.visible = !i;
+    groups.cubierta.visible = !i;
     groups.inside.visible = i;
     groups.ribs.visible = groups.grille.visible = i;
     Object.assign(goal, {
@@ -429,15 +462,16 @@ export function world(canvas, onSelect, marker) {
       right: (aspect * v) / 2,
     });
     camera.updateProjectionMatrix();
+    const chapelOpen=roofs.activo("capilla")
     for(const [key,depth] of [["ArcoEntrada",2.65],["ArcoAltar",-3.6]]){
       const inFront=(depth-now.z)*c>0 && Math.abs(c)>.53
-      groups[key].visible=inside && !(inFront && v<18 && e<1.17)
+      groups[key].visible=(inside && !(inFront && v<18 && e<1.17))||chapelOpen
     }
     groups.detail.visible = !inside && v < 34 && level > 0;
     groups.house.visible = (!inside || v > 19) && now.elev > 0.1;
     for (const k of ["b204520321", "b204520324"])
       if (groups[k]) groups[k].visible = now.elev > 0.1;
-    groups.detail.visible = groups.detail.visible && level >= 1;
+    groups.detail.visible = groups.detail.visible && level >= 1 && !chapelOpen;
     scene.fog.near=range+f.radius*.84
     scene.fog.far=range+f.radius*2.7
     setTide(t,night)
@@ -446,6 +480,7 @@ export function world(canvas, onSelect, marker) {
     }
     if(city.update(f.x,f.z,v,level,f.radius))
       renderer.shadowMap.needsUpdate = true;
+    if(roofs.update(dt,{a,elev:e})){renderer.shadowMap.needsUpdate=true;wake()}
     const extent=v>60?94:v>29?55:32
     if(sun.shadow.camera.right!==extent){
       Object.assign(sun.shadow.camera,{left:-extent,right:extent,bottom:-extent,top:extent,near:-100,far:170})
@@ -472,7 +507,8 @@ export function world(canvas, onSelect, marker) {
       obj.visible = !coarse && v < 38 && obj.count > 0;
     }
     glow.visible = night && !inside;
-    altarLight.visible = inside;
+    altarLight.visible = inside || chapelOpen;
+    if(!inside)altarLight.intensity = chapelOpen ? (night ? 24 : 7) : 0;
     if (probeStart !== null) {
       let f = Math.min(1, (t - probeStart) / 16000);
       route.step(Math.max(0, f));
@@ -810,6 +846,16 @@ export function world(canvas, onSelect, marker) {
       return night;
     },
     pose(id) {
+      if(!PRIMERA_PERSONA){
+        // Vistas heredadas del recorrido interior: se sustituyen por el tejado quitado.
+        if(id==='sm-planta'){view(false);roofs.toggle('santa-maria',true);locate(4);wake();return}
+        if(id.startsWith('sm-')||['entrada','regreso','retablo','ecce','clemencia','cupula'].includes(id))return
+        if(id==='interior'||id==='altar'){
+          view(false);roofs.toggle('capilla',true)
+          Object.assign(goal,id==='altar'?{x:0,z:-4.6,y:2.4,a:0.06,elev:0.62,v:11}:{x:0,z:0,y:2.2,a:-0.6,elev:0.86,v:27})
+          wake();return
+        }
+      }
       if(id.startsWith('sm-')){enterSM(id);return}
       const visits={entrada:[0,8.5,1.94,0,.06,24],regreso:[0,-3.84,2.38,Math.PI,.04,26],retablo:[0,-4.52,2.52,0,.16,27],ecce:[1,-4.55,2.53,-.665,.023,21],clemencia:[0,-4.56,2.48,0,0,22],cupula:[0,-5.3,2.2,0,1.34,31]}
       if(visits[id]){
@@ -864,8 +910,15 @@ export function world(canvas, onSelect, marker) {
       return inside;
     },
     enterSM, exitSM,
-    smCam(p){enterSM();smPoses.custom=p;smPose('custom');if(p[7])smPlan=true,smGroup.userData.techo.visible=false},
+    smCam(p){if(!PRIMERA_PERSONA)return;enterSM();smPoses.custom=p;smPose('custom');if(p[7])smPlan=true,smGroup.userData.techo.visible=false},
     get sm(){return smWalk},
+    get primeraPersona(){return PRIMERA_PERSONA},
+    tejado(id,on){if(on!==false&&inside)view(false);const r=roofs.toggle(id,on);wake();return r},
+    tejadoAbierto:id=>roofs.abierto(id),
+    tejadoActivo:id=>roofs.activo(id),
+    tejadoProgreso:id=>roofs.progreso(id),
+    tejadoCorte:(id)=>roofs.corte(id,Math.max(.22,now.elev)),
+    get tejados(){return roofs.lista()},
     get smFigures(){return SM_FIGURES},
   };
 }

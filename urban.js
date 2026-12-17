@@ -11,6 +11,7 @@ import pitches from "./cubiertas.json";
 import {temple,courtyard,convent,gallery} from "./patrimonio";
 import {santaMaria,SM_TREES} from "./santamaria";
 import {santaMariaInterior} from "./santamaria_interior";
+import {convento} from "./convento";
 import {sanFrancisco} from "./sanfrancisco";
 import grades from "./categorias.json";
 import extra from "./volumes.json";
@@ -392,18 +393,11 @@ export function urban(scene) {
     fixed = [],
     active = new Map();
   const churches=data.buildings.filter(row=>['151228821','151229065'].includes(row[0]))
-  const shells=new Map(),interiors=new Map()
+  const shells=new Map(),parts=new Map()
+  // Herramienta de auditoría: oculta la cubierta de una iglesia. Ya no genera
+  // interiores genéricos; los interiores reales se ven con el sistema de tejados.
   function cutaway(id,enabled){
-    if(!shells.has(id))return
-    const roof=shells.get(id)
-    roof.visible=!enabled
-    if(enabled&&!interiors.has(id)){
-      const interior=temple(batch,churches.find(r=>r[0]===id),H,'interior')
-      scene.add(interior);interiors.set(id,interior)
-    }
-    if(!enabled&&interiors.has(id)){
-      const m=interiors.get(id);scene.remove(m);m.material.dispose();m.geometry.dispose();interiors.delete(id)
-    }
+    if(shells.has(id))shells.get(id).visible=!enabled
   }
   for (const original of [...data.buildings,...extra.models,["r8113888",[],-297.56,667.3],["r2627706",[],-158.41,623.74],["r2627707",[],-215.62,538.27]]) {
     const row=original.slice(), levels=extra.levels[row[0]];
@@ -434,6 +428,7 @@ export function urban(scene) {
       deck.name="Ponte_Misericordia";portal.name="Porta_Carlos_V"
       fixed.push(base(),deck,portal);
       for(const [id,tris] of Object.entries(pitches)){
+        if(id==='r3394133')continue   // cubiertas del convento de San Francisco: convento.js
         const raft=batch(),h=H(data.courts.find(row=>row[0]===id)[3])+11
         for(const tri of tris)raft.tri(...tri.map(([x,y,z])=>[x,h+y,z]),id==='r2531121'?0x535363:0x505664)
         const m=raft.mesh()
@@ -443,11 +438,17 @@ export function urban(scene) {
       for(const row of churches){
         // Santa María do Campo usa el modelo de santamaria.js (intervención exterior/02).
         const sm=row[0]==='151228821',sf=row[0]==='151229065',build=sm?santaMaria:sf?sanFrancisco:temple
-        const roof=build(batch,row,H,'cubierta')
-        shells.set(row[0],roof)
-        fixed.push(dress(build(batch,row,H,'estructura')),roof)
+        const roof=build(batch,row,H,'cubierta'),body=dress(build(batch,row,H,'estructura'))
+        shells.set(row[0],roof);parts.set(row[0]+':cubierta',roof);parts.set(row[0]+':estructura',body)
+        fixed.push(body,roof)
         if(sm){const floor=dress(santaMaria(batch,row,H,'pavimento'),9);floor.castShadow=false;fixed.push(floor,santaMaria(batch,row,H,'arbolado'))}
-        if(sf){const floor=dress(sanFrancisco(batch,row,H,'pavimento'),9);floor.castShadow=false;fixed.push(floor)}
+        if(sf){
+          const floor=dress(sanFrancisco(batch,row,H,'pavimento'),9);floor.castShadow=false;fixed.push(floor)
+          // Convento de San Francisco (0.24.0): sustituye al bloque genérico del patio r3394133.
+          const body=dress(convento(batch,row,H,'estructura')),roof=convento(batch,row,H,'cubierta'),yard=convento(batch,row,H,'patios')
+          parts.set('r3394133:estructura',body);parts.set('r3394133:cubierta',roof);parts.set('r3394133:patios',yard)
+          fixed.push(body,roof,yard)
+        }
       }
       scene.add(...fixed);
     }
@@ -502,6 +503,7 @@ export function urban(scene) {
   }
   return {
     update,cutaway,santaInterior,
+    part:(id,name)=>parts.get(id+':'+name),
     active,
     select(ray) {
       let hit = ray.intersectObjects(
@@ -526,7 +528,7 @@ export const routePath = itinerary.points;
 
 export function patios(b,courts){
   for (let [id, name, x, z, rings, tris] of courts) {
-    if(id==="r8113888"||id==="r2627706"||id==="r2627707")continue;
+    if(id==="r8113888"||id==="r2627706"||id==="r2627707"||id==="r3394133")continue; // r3394133: convento.js
     const h = H(z) + 11;
     if(!pitches[id])for (let tri of tris) b.flat(tri, () => h, 0x555462);
     if(id==='r2531121')convent(b,H)
