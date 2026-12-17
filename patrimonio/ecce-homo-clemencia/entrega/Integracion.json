@@ -1,0 +1,30 @@
+{
+  "revision": "Estudios faciales 01",
+  "base": "cda8a6bd212d28e1a31b49c4e4e93c5136260cab",
+  "rama": "patrimonio/ecce-homo-clemencia",
+  "aprobado": false,
+  "instalar": false,
+  "escala_metrica": null,
+  "origen": "Centro (200,240) de la vista normalizada con profundidad media de los controles igual a cero. 400 px por unidad de estudio.",
+  "geometria": "Mallas abiertas y estáticas. Blender Z arriba, frente -Y. GLB Y arriba, frente +Z.",
+  "recursos": [
+    {"id":"MM_E_FACIAL_ESTUDIO_01","archivo":"Ecce-Homo-Estudio.glb","color":"IMG_4683.jpg","controles":56,"triangulos":30320,"anclaje":null,"lod":[]},
+    {"id":"MM_C_FACIAL_ESTUDIO_01","archivo":"Clemencia-Estudio.glb","color":"IMG_4927 2.jpg","controles":43,"triangulos":18792,"anclaje":null,"lod":[]}
+  ],
+  "capilla": {
+    "rama":"interiores/01-capilla-misericordia",
+    "commit":"b467244a354ad350a0f7a571a9e5ccfec686f1e9",
+    "fuente":"interiores/capilla-misericordia/scripts/build.py",
+    "marco":"Metros de la escena provisional de Blender. +Y hacia altar, +X hacia sacristía. Three.js recibe (x,z,-y). No son cotas medidas de las tallas.",
+    "ecce": {
+      "venera":{"id":"hornacina_ecce_venera","centro":[3.92,6.6,2.55],"radio":1.12,"profundidad":0.5},"grupo":"IMG_Santisimo_Ecce_Homo","centro_cabeza":[3.54,6.1,2.93],"giro_z_rad":null,
+      "soporte":"ecce_peana_marmol","centro_tablero":[3.6,6.6,1.25],"dimensiones_tablero":[0.56,1.9,0.08],
+      "columna":"ecce_columna_marmol","base_columna":[3.56,5.95,1.29],"altura_columna":1.45,"radio_maximo":0.17
+    },
+    "clemencia":{
+      "soporte":"dolorosa_peana_jaspeada","grupo":"IMG_Dolorosa_Clemencia","centro_cabeza":[3.25,8.2,2.58],"giro_z_rad":-0.45,
+      "base_provisional":[3.25,8.2,0.98],"centro_tablero":[3.25,8.2,0.96],"dimensiones_tablero":[0.7,0.6,0.06],
+      "grupos_ropa":["IMG_Dolorosa_vestimenta_roja","IMG_Dolorosa_vestimenta_negra"]
+    }
+  }
+}

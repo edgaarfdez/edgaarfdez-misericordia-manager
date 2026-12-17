@@ -1,0 +1,29 @@
+MISERICORDIA MANAGER    /    PATRIMONIO 01    /    17-12-2026
+Estado de revisión    Pendiente de nueva captura. No apto para instalación.
+
+BASE
+Juego 0.20.0. npm test pasó las 18 pruebas. Se abrió el .blend de partida.
+No se ha inyectado contenido en la escena del juego ni se ha probado el encaje físico.
+
+RECONSTRUCCIÓN
+PyCOLMAP 4.2.1 en CPU. Extracción y emparejamiento exhaustivo en 9 recortes del Ecce-Homo y 11 de la Clemencia. El primer grupo registró solo tres vistas y 34 puntos, error medio interno de 0,31 px. El segundo no produjo reconstrucción. Un segundo intento con siete vistas enmascaradas del cuerpo del Ecce-Homo tampoco dio un modelo disperso. Datos insuficientes para densificación fiable.
+No se ejecutaron Meshroom, AliceVision, COLMAP de línea de comandos ni OpenMVS. No hubo escaneo ni reconstrucción densa por MVS.
+
+Estudio alternativo con controles manuales multivista, ajuste ortográfico robusto con escala por imagen, interpolación y corrección local por correspondencia de ventanas. Se redujo la influencia óptica para contener el ruido. En Ecce-Homo, 27 697 de 61 745 píxeles de la región tuvieron apoyo óptico adicional de dos o más vistas. En Clemencia, 16 967 de 38 407. Los demás dependen de interpolación. No equivale a una medición de precisión.
+
+Ecce-Homo    7 vistas de ajuste, 56 controles, 15 428 vértices, 30 320 triángulos
+Clemencia    5 vistas de ajuste, 43 controles, 9 593 vértices, 18 792 triángulos
+Errores proyectados de ajuste en 400 × 480, mediana y percentil 90 en píxeles, incluida la vista de color fijada en XY y controles auxiliares de borde antes del recorte de la malla.
+Ecce-Homo    2,88 y 7,11
+Clemencia    2,67 y 7,60
+
+CONTROL CON VISTAS EXCLUIDAS DEL AJUSTE FACIAL
+Se orientó cada cámara con referencias distintas de los seis controles evaluados. Desviación 2D en píxeles en el orden punta, ala nasal, tabique, comisuras y mentón.
+IMG_6940 2   4,1 / 8,5 / 3,6 / 7,7 / 9,9 / 8,0    mediana 7,84
+IMG_3601     0,6 / 6,1 / 4,2 / 1,2 / 8,6 / 2,4    mediana 3,33
+No equivalen a precisión métrica ni verifican la mirada. La comparación visual de los GLB con y sin textura muestra el problema de expresión y la falta de volumen fino. No se puede comparar la espalda, perfiles completos, cuerpo, manos ni vestimentas sin reconstrucción contrastada de esas regiones.
+
+ARCHIVOS Y VISOR
+Blender 4.3.2. Validación de mallas, áreas positivas, reapertura de ambos .blend, coordenadas finitas, textura empaquetada y recuento de polígonos. Draco ausente, exportación GLB sin compresión Draco.
+Three.js 0.180.0, GLTFLoader, Playwright y Chromium con SwiftShader. Archivo HTML autónomo abierto desde disco a 1150 × 760 y 390 × 844. Ambas mallas cargaron. Comprobados selector de cámaras, zoom, frontal, reverso, color, relieve y alambre. Una llamada de dibujo por superficie en color. Sin errores JavaScript observados. No representa una medición de FPS en el dispositivo del usuario.
+No existen LOD ni cambios de vestimenta disponibles en esta revisión.
