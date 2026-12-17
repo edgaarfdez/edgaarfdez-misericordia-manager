@@ -5,10 +5,11 @@ import {batch,H} from './urban'
 import data from './city.json'
 import {santaMaria} from './santamaria'
 import {temple} from './patrimonio'
+import {santaMariaInterior} from './santamaria_interior'
 window.exportar=async()=>{
  const scene=new Scene(),row=data.buildings.find(r=>r[0]==='151228821')
  for(const part of ['estructura','cubierta','pavimento','arbolado'])scene.add(santaMaria(batch,row,H,part))
- const inner=temple(batch,row,H,'interior');inner.name='Santa_Maria_interior_anterior';inner.visible=false;scene.add(inner)
+ for(const part of ['muros','techo','mobiliario','imagenes','vanos']){const m=santaMariaInterior(batch,row,H,part);if(part==='imagenes')m.name='Santa_Maria_interior_imagenes_PROVISIONALES';scene.add(m)}
  const buffer=await new GLTFExporter().parseAsync(scene,{binary:true,onlyVisible:false})
  window.bytes=new Uint8Array(buffer);return bytes.length
 }

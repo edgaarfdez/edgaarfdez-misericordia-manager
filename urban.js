@@ -10,6 +10,7 @@ import {dress} from "./canteria";
 import pitches from "./cubiertas.json";
 import {temple,courtyard,convent,gallery} from "./patrimonio";
 import {santaMaria,SM_TREES} from "./santamaria";
+import {santaMariaInterior} from "./santamaria_interior";
 import grades from "./categorias.json";
 import extra from "./volumes.json";
 import * as T from "three";
@@ -486,8 +487,19 @@ export function urban(scene) {
     }
     return changed;
   }
+  // Interior recorrible de Santa María do Campo (se crea al entrar por primera vez).
+  function santaInterior(){
+    const row=churches.find(r=>r[0]==='151228821'),g=new T.Group()
+    g.name='Santa_Maria_interior'
+    for(const part of ['muros','techo','mobiliario','imagenes','vanos']){
+      let m=santaMariaInterior(batch,row,H,part)
+      if(part==='muros')m=dress(m,4)
+      g.add(m);g.userData[part]=m
+    }
+    return g
+  }
   return {
-    update,cutaway,
+    update,cutaway,santaInterior,
     active,
     select(ray) {
       let hit = ray.intersectObjects(

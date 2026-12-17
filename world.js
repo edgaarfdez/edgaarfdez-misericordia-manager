@@ -6,6 +6,8 @@ import { sectorManager } from "./routes";
 import { profiles } from "./optimize";
 import { urban, fits, contains as within, H, places, routePath } from "./urban";
 import * as T from "three";
+import { IN as SMI, SM_FIGURES } from "./santamaria_interior";
+import { SM } from "./santamaria";
 import { build } from "./model";
 export function world(canvas, onSelect, marker) {
   const renderer = new T.WebGLRenderer({
@@ -196,7 +198,94 @@ export function world(canvas, onSelect, marker) {
   fill.position.set(0,3.8,6)
   scene.add(fill)
   let walk=false,study=false
+  // --- Interior de Santa María do Campo ---
+  let smGroup=null,smWalk=false,smPlan=false,smSaved=null
+  const smH=H(694.02),smC=Math.cos(SM.A),smS=Math.sin(SM.A)
+  const smWorld=(u,v)=>[SM.X0+smC*u-smS*v,SM.Z0+smS*u+smC*v]
+  const smLocal=(x,z)=>{const dx=x-SM.X0,dz=z-SM.Z0;return [smC*dx+smS*dz,-smS*dx+smC*dz]}
+  const smYaw=(du,dv)=>{const dx=smC*du-smS*dv,dz=smS*du+smC*dv;return Math.atan2(-dx,-dz)}
+  function smFree(u,v){
+    const I=SMI,C=I.chapel,P=I.pass,A=I.arch
+    for(const cu of I.colU)for(const cv of I.colV)if(Math.hypot(u-cu,v-cv)<.85)return false
+    const nave=u>I.S+.45&&u<I.N-.45&&v>I.towerV+.4&&v<I.E-.35
+    const pies=u>I.stU+.4&&u<I.ntU-.4&&v>I.W+.45&&v<=I.towerV+.4
+    const arco=v>=I.E-.35&&v<20.7&&Math.abs(u-A.u)<A.half-.45
+    const pres=(v>=20.6&&v<24.1&&u>I.pres.u0+.45&&u<I.pres.u1-.45||v>=24.1&&Math.hypot(u-.6,v-24.1)<2.4)&&!(v>21.2&&v<22.6&&Math.abs(u-.6)<1.6)&&!(v>26.2)
+    const paso=v>P.v0+.45&&v<P.v1-.45&&u<=I.S+.45&&u>C.u1-.6
+    const capilla=u>C.u0+.45&&u<C.u1-.45&&v>C.v0+.45&&v<C.v1-.45&&!(u<C.u0+1.75&&v>7.2&&v<13)&&!(u>-9&&v<8.4)
+    return nave||pies||arco||pres||paso||capilla
+  }
+  const smPoses={
+    'sm-entrada':[.2,2.2,1.65,0,1,.04,27],'sm-altar':[.6,24.9,2.15,0,-1,-.03,27],
+    'sm-calvario':[-8.75,10.1,1.6,-1,0,.18,28],'sm-nave-sur':[-5.6,4.6,1.65,.55,1,.06,28],
+    'sm-planta':[.2,13,30,0,1,-1.5,31]
+  }
+  function smPose(id){
+    const [u,v,y,du,dv,elev,fov]=smPoses[id]||smPoses['sm-entrada']
+    const [x,z]=smWorld(u,v)
+    smPlan=id==='sm-planta'
+    Object.assign(goal,{x,z,y:smH+y,a:smYaw(du,dv),elev,v:fov})
+    if(smGroup)smGroup.userData.techo.visible=!smPlan
+    smUI();wake()
+  }
+  function enterSM(id='sm-entrada'){
+    if(!smGroup){smGroup=city.santaInterior();smGroup.visible=false;scene.add(smGroup)}
+    if(!smWalk){
+      if(inside)view(false)
+      smSaved={...goal};smWalk=true;walk=true;study=false
+    }
+    smPose(id)
+  }
+  function exitSM(){
+    if(!smWalk)return
+    smWalk=false;walk=false;smPlan=false
+    if(smSaved)Object.assign(goal,smSaved)
+    smUI();wake()
+  }
+  function smMove(dx,dy){
+    if(smPlan){
+      const [u,v]=smLocal(goal.x,goal.z),k=.03
+      const nu=T.MathUtils.clamp(u-dx*k,-12,9),nv=T.MathUtils.clamp(v-dy*k,-2,28);[goal.x,goal.z]=smWorld(nu,nv);wake();return
+    }
+    goal.a+=dx*.005
+    const step=-dy*.02,fx=-Math.sin(goal.a)*step,fz=-Math.cos(goal.a)*step
+    let [u,v]=smLocal(goal.x,goal.z)
+    for(const [ax,az] of [[fx,fz],[fx,0],[0,fz]]){
+      const [nu,nv]=smLocal(goal.x+ax,goal.z+az)
+      if(smFree(nu,nv)){goal.x+=ax;goal.z+=az;break}
+    }
+    const [cu,cv]=smLocal(goal.x,goal.z)
+    goal.y=smH+(cv>20.5||(cv>SMI.E-.4&&Math.abs(cu-SMI.arch.u)<SMI.arch.half)?SMI.pres.y:0)+1.65
+    wake()
+  }
+  // Botonera propia del interior: entrar, vistas y salida.
+  const smBar=document.createElement('div')
+  smBar.setAttribute('role','toolbar');smBar.setAttribute('aria-label','Santa María do Campo')
+  smBar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));z-index:30;display:none;gap:6px;flex-wrap:wrap;justify-content:center;max-width:94vw;font:600 13px/1 system-ui,sans-serif'
+  document.body.appendChild(smBar)
+  const smBtn=(label,fn,id)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.id=id
+    b.style.cssText='padding:9px 12px;border-radius:999px;border:1px solid #ffffff55;background:#1d2228e6;color:#f3efe6;cursor:pointer;min-height:36px'
+    b.onclick=e=>{e.stopPropagation();fn()};return b}
+  let smMode=''
+  function smUI(){
+    const mode=smWalk?'in':smNear()?'near':''
+    if(mode===smMode&&!(smWalk))return
+    smMode=mode;smBar.replaceChildren()
+    smBar.style.display=mode?'flex':'none'
+    if(mode==='near')smBar.append(smBtn('Entrar en Santa María',()=>enterSM('sm-entrada'),'sm-enter'))
+    if(mode==='in'){
+      for(const [id,l] of [['sm-entrada','Nave'],['sm-altar','Desde el altar'],['sm-calvario','Capilla del Calvario'],['sm-planta','Planta sin cubierta']]){
+        const b=smBtn(l,()=>smPose(id),id);if((id==='sm-planta')===smPlan&&id==='sm-planta')b.style.background='#7a5a2ee6';smBar.append(b)}
+      smBar.append(smBtn('Salir al exterior',exitSM,'sm-exit'))
+    }
+  }
+  function smNear(){
+    if(menu||inside||walk)return false
+    const [x,z]=smWorld(0,12)
+    return Math.hypot(now.x-x,now.z-z)<Math.max(28,now.v*.45)&&now.v<85
+  }
   function view(i) {
+    if(smWalk){smWalk=false;smPlan=false;smUI()}
     study=false
     walk=i
     groups.EcceHomo.visible=i
@@ -391,16 +480,19 @@ export function world(canvas, onSelect, marker) {
       else probeStart = null;
     }
     consecutive = dirty;
-    fill.intensity=walk?(night?9:24):0
+    fill.intensity=walk?(night?9:24):0;fill.distance=14
     if(walk){
       groups.ArcoEntrada.visible=groups.ArcoAltar.visible=true
       eye.aspect=aspect
       eye.fov=Math.min(94,goal.v*2.7*Math.max(1,Math.min(1.38,1/aspect)))
+      eye.far=smWalk?(smPlan?80:60):34
       eye.updateProjectionMatrix()
+      if(smWalk){fill.position.set(goal.x,goal.y+1.2,goal.z);fill.distance=smPlan?0:26;fill.intensity=night?14:30}
       eye.position.set(goal.x,goal.y,goal.z)
       eye.rotation.set(goal.elev,goal.a,0,'YXZ')
       const hidden=[]
-      for(const o of scene.children)if(o.visible&&!o.isLight&&!(study?o===groups.Clemencia:
+      if(smGroup)smGroup.visible=smWalk
+      for(const o of scene.children)if(o.visible&&!o.isLight&&!(smWalk?o===smGroup:study?o===groups.Clemencia:
         [groups.base,groups.nave,groups.inside,groups.ceiling,groups.grille,groups.ribs,groups.ArcoEntrada,groups.ArcoAltar,groups.EcceHomo].includes(o))){
         o.visible=false;hidden.push(o)
       }
@@ -409,7 +501,9 @@ export function world(canvas, onSelect, marker) {
       renderer.render(scene,eye)
       scene.background=bg
       for(const o of hidden)o.visible=true
+      if(smGroup)smGroup.visible=false
     }else renderer.render(scene, camera);
+    if(!smWalk&&(smMode==='near')!==smNear())smUI()
     let dtMs = t - prev;
     prev = t;
     if (!diag.hidden) {
@@ -482,7 +576,7 @@ export function world(canvas, onSelect, marker) {
         gpuName.slice(0, 55),
       ].join("\n");
     }
-    if(walk){marker.style.visibility="visible";marker.style.left="50%";marker.style.top="35%";return}
+    if(walk){marker.style.visibility=smWalk?"hidden":"visible";marker.style.left="50%";marker.style.top="35%";return}
     let p = new T.Vector3(
       inside ? -3.2 : -3.35,
       inside ? 1.3 : 1.55,
@@ -514,6 +608,7 @@ export function world(canvas, onSelect, marker) {
   }
   function pan(dx, dy) {
     if(walk){
+      if(smWalk){smMove(dx,dy);return}
       if(study){groups.Clemencia.rotation.y+=dx*.008;wake();return}
       goal.a+=dx*.005
       if(!study&&goal.z>=-3.72)goal.z=T.MathUtils.clamp(goal.z-dy*.018,-3.72,8.52)
@@ -561,6 +656,7 @@ export function world(canvas, onSelect, marker) {
       start = null;
     if (e.buttons === 2 || e.shiftKey) {
       goal.a -= x * 0.012;
+      if(smWalk&&!smPlan)goal.elev=T.MathUtils.clamp(goal.elev-y*.006,-.6,1.25);
       wake();
     } else pan(x, y);
   };
@@ -571,7 +667,7 @@ export function world(canvas, onSelect, marker) {
   canvas.onpointerup = (e) => {
     pointers.delete(e.pointerId);
     if (start && e.button === 0) {
-      if(walk){start=null;onSelect();return}
+      if(walk){start=null;if(!smWalk)onSelect();return}
       ray.setFromCamera(
         { x: (e.clientX / width) * 2 - 1, y: 1 - (2 * e.clientY) / height },
         camera,
@@ -714,6 +810,7 @@ export function world(canvas, onSelect, marker) {
       return night;
     },
     pose(id) {
+      if(id.startsWith('sm-')){enterSM(id);return}
       const visits={entrada:[0,8.5,1.94,0,.06,24],regreso:[0,-3.84,2.38,Math.PI,.04,26],retablo:[0,-4.52,2.52,0,.16,27],ecce:[1,-4.55,2.53,-.665,.023,21],clemencia:[0,-4.56,2.48,0,0,22],cupula:[0,-5.3,2.2,0,1.34,31]}
       if(visits[id]){
         view(true)
@@ -766,5 +863,9 @@ export function world(canvas, onSelect, marker) {
     get inside() {
       return inside;
     },
+    enterSM, exitSM,
+    smCam(p){enterSM();smPoses.custom=p;smPose('custom');if(p[7])smPlan=true,smGroup.userData.techo.visible=false},
+    get sm(){return smWalk},
+    get smFigures(){return SM_FIGURES},
   };
 }

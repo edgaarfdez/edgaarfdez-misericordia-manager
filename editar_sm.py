@@ -1,4 +1,4 @@
-"""Genera Santa-Maria-0210.glb y Santa-Maria-0210.blend (Blender >= 4.3, o bpy de pip)."""
+"""Genera Santa-Maria-0220.glb y Santa-Maria-0220.blend (Blender >= 4.3, o bpy de pip)."""
 from pathlib import Path
 import os,subprocess,base64
 from playwright.sync_api import sync_playwright
@@ -7,15 +7,15 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROME','/usr/bin/google-chrome'))
  t=b.new_page();t.add_script_tag(path='edit_sm.tmp.js')
  size=t.evaluate('exportar()')
- with open('Santa-Maria-0210.glb','wb') as f:
+ with open('Santa-Maria-0220.glb','wb') as f:
   for i in range(0,size,393216):
    f.write(base64.b64decode(t.evaluate('i=>{let s="";for(let j=i;j<i+393216;j+=32768)s+=String.fromCharCode(...bytes.subarray(j,j+32768));return btoa(s)}',i)))
 Path('edit_sm.tmp.js').unlink()
 import bpy
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=str(Path('Santa-Maria-0210.glb').resolve()))
+bpy.ops.import_scene.gltf(filepath=str(Path('Santa-Maria-0220.glb').resolve()))
 for o in bpy.data.objects:
  if o.type=='MESH':
   assert len(o.data.polygons)>0,o.name
   print(o.name,len(o.data.polygons))
-bpy.ops.wm.save_as_mainfile(filepath=str(Path('Santa-Maria-0210.blend').resolve()),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(Path('Santa-Maria-0220.blend').resolve()),compress=True)

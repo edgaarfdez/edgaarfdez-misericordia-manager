@@ -10,7 +10,7 @@ const granite = 0xb3a184, light = 0xcdb994, warm = 0xa8916f, plinth = 0x8f826d,
   slateDark = 0x40444c, iron = 0x34393d, bronze = 0x6d5a3a, tile = 0x5a5d62
 export const SM = { X0: -87.86, Z0: 680.5, A: -.15 }
 
-function frame(b, h, H) {
+export function frame(b, h, H) {
   const c = Math.cos(SM.A), s = Math.sin(SM.A)
   const xz = (u, v) => [SM.X0 + c * u - s * v, SM.Z0 + s * u + c * v]
   const P = (u, y, v) => { const [x, z] = xz(u, v); return [x, h + y, z] }
@@ -303,17 +303,19 @@ function structure(b, F) {
 
   // Anexo meridional bajo (sacristía y capillas): muros y huecos.
   const annex = [[S, 6.0], [-13.2, 5.94], [-13.29, 25.93], [-3.34, 26.17], [-3.34, BODY], [S, BODY]]
-  prism(annex, null, 4.9, granite, false)
-  for (const v of [5.97, 26.05]) T([-13.25, 4.9, v], [S, 4.9, v], [S, 6.95, v], granite)
-  Q([S, 4.9, 26.1], [-3.34, 4.9, 26.15], [-3.34, 5.65, 26.15], [S, 5.65, 26.1], granite)
+  prism(annex, null, 5.3, granite, false)
+  for (const v of [5.97, 26.05]) T([-13.25, 5.3, v], [S, 5.3, v], [S, 7.3, v], granite)
+  Q([S, 5.3, 26.1], [-3.34, 5.3, 26.15], [-3.34, 5.95, 26.15], [S, 5.95, 26.1], granite)
   { const fs = face(-13.25, 16, 0, -1, -1, 0)
-    for (const s of [-6.5, -1.5, 4.5]) fs.quad(s - .35, 2.1, s + .35, 3.3, .02, dark)
+    for (const s of [-6.5, -1.5]) fs.quad(s - .35, 2.1, s + .35, 3.3, .02, dark)
+    fs.arched(16 - 12.25, 2.75, .3, 1.2, .02, dark, 1, .1, .06)   // ventana de la capilla del Calvario (IMG_6682)
     fs.arched(-3.8, 0, 1.1, 2.4, .02, wood, 1, .16, .08)
     const fe2 = face(-8.3, 26.05, 1, 0, 0, 1); fe2.quad(-.4, 2.2, .4, 3.2, .02, dark)
-    for (let v = 6.4; v < 25.8; v += .7) B(-13.36, 4.6, v, .22, .26, .2, warm)
+    for (let v = 6.4; v < 25.8; v += .7) B(-13.36, 5.0, v, .22, .26, .2, warm)
   }
   // Muro sur del cuerpo, visible a los pies: saetera.
   face(S, 0, 0, 1, -1, 0).arched(4.8, 5.4, .3, 1.3, .0, dark, 1, .12, .08)
+  for (const v of [11.8, 17.1]) face(S, 0, 0, 1, -1, 0).arched(v, 7.3, .3, 1.2, .0, dark, 1, .12, .08)   // vanos altos sobre el anexo
 
   // Escalinata de la fachada: peldaños corridos hasta el terreno de Felipe Prieto.
   const g = Math.min(G(0, -4.6), G(8, -4.6), G(-8, -4.6))
@@ -344,8 +346,8 @@ function roofs(b, F) {
     T([APSE.u - r * Math.sin(t0), APSE.eave + .05, APSE.v + r * Math.cos(t0)], [APSE.u - r * Math.sin(t1), APSE.eave + .05, APSE.v + r * Math.cos(t1)], [pc, APSE.top, APSE.v], tile)
   }
   // anexo meridional: faldones apoyados en el cuerpo de la iglesia
-  Q([-13.6, 4.8, 5.65], [S, 7.0, 5.65], [S, 7.0, 26.45], [-13.6, 4.8, 26.45], tile)
-  Q([S, 7.0, BODY], [-3.0, 7.0, BODY], [-3.0, 5.6, 26.45], [S, 5.6, 26.45], tile)
+  Q([-13.6, 5.2, 5.65], [S, 7.35, 5.65], [S, 7.35, 26.45], [-13.6, 5.2, 26.45], tile)
+  Q([S, 7.35, BODY], [-3.0, 7.35, BODY], [-3.0, 5.9, 26.45], [S, 5.9, 26.45], tile)
 }
 
 // Plátanos de sombra podados en la plaza (posiciones OSM, contrastadas con PNOA).

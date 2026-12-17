@@ -889,6 +889,7 @@ function open(id) {
           ["above", "Aérea"],
           ["entrada","Interior · Entrada"],["retablo","Retablo"],["cupula","Cúpula"],["ecce","Ecce-Homo"],["clemencia",t("Clemencia · estudio aislado","Clemencia · estudo illado")],["regreso",t("Desde el altar","Desde o altar")],["interior", "Interior · Planta"],
           ["altar", "Altar"],
+          ["sm-entrada","Santa María · Nave"],["sm-altar","Santa María · Desde el altar"],["sm-calvario","Santa María · Capilla del Calvario"],["sm-planta","Santa María · Planta sin cubierta"],
         ],
       );
       preset.onchange = () => {
