@@ -1,3 +1,6 @@
+import south from './fg20.json'
+import real from './fg19.json'
+import {valado,prado} from './valado19'
 import casco from './fg18.json'
 import fg from './fg17.json'
 import {lotes,casaPraza,praza16} from './patrimonio16'
@@ -5,7 +8,17 @@ import stock from './centro15.json'
 const white=0xf9f6ec, stone=0xb3a38b, slate=0x46505a, iron=0x32363c, glass=0x3e5361
 export const signals={'1970232369':[53,524.12],'4512038535':[58,515.74],'7999569865':[70.1,530.38]}
 export function centro(b,id,H,fine){
- const row=stock[id]||lotes[id]||fg[id]||casco[id]
+ if(id==='151332265'){valado(b,H,fine);return true}
+ if(south[id]){if(id==='r8113888')lannion(b,H);for(const r of south[id])cuerpo(b,id,H,fine,r);return true}
+ if(real[id]){
+  for(const row of real[id])cuerpo(b,id,H,fine,row)
+  if(id==='90000000008')prado(b,H)
+  return true
+ }
+ return cuerpo(b,id,H,fine)
+}
+function cuerpo(b,id,H,fine,part){
+ const row=part||stock[id]||lotes[id]||fg[id]||casco[id]
  if(!row)return false
  const {p,s,r,c,t,i,h}=row,market=t==='mercado',town=t==='concello',lib=t==='biblioteca'
  const step=t==="musica"?3.72:id==="195272502"?3.46:market?8.6:town?3.46:lib?3.43:h>=5?2.91:3.12
@@ -95,6 +108,90 @@ export function centro(b,id,H,fine){
      const l=(k+.5)*w
      rect(l,y+.65,.06,w*.64,1.66,glass)
      if(fine){rect(l,y+.65,.08,.08,1.66,white);rect(l,y+.48,.09,w*.73,.19,white)}
+    }
+   }
+   return
+  }
+  if(south[id]){
+   if(!s[j]||L<1.6||t==='anexo')return
+   const front=s[j]===2||[4,5,8,9,78,110,112].includes(i), red=t==='colexio',court=i===4, trim=red?0x974736:court?0x6a5747:0xf5f2e9
+   if(!front&&!fine)return
+   const wide=t==='franja',bay=t==='galeria',bal=t==='forja',high=fine&&front
+   const N=Math.max(1,Math.round(L/(red?2.54:wide?3.23:bal?2.65:2.91))),w=L/N
+   const base=top-step*h,entry=j===s.indexOf(2)||court&&L>16
+   if(high){
+    band(top-.22,.23,.19,trim)
+    rect(L/2,bottom,.018,L,Math.max(.22,base+.24-bottom),red?0x885143:stone)
+    if(red||court||[8,15,54,65].includes(i))for(const l of [.16,L-.16])box(l,bottom,.056,.29,top-bottom,.13,red?trim:stone)
+   }
+   for(let f=0;f<h;f++){
+    const y=base+step*f
+    if(high&&(court||red||wide||bal&&f===1))band(y-.12,.105,.15,red?trim:court?iron:white)
+    if(t==='nave'&&h===1){if(front)rect(L/2,H((z+v)/2),.04,Math.min(L-.5,3.8),2.46,0x776a5d);break}
+    if(!high&&L>12&&wide&&f){rect(L/2,y+.68,.04,L-.93,1.48,glass);continue}
+    for(let k=0;k<N;k++){
+     const l=(k+.5)*w,ground=H(z+S*l),door=!f&&entry&&k===Math.floor(N/2)
+     const gal=front&&bay&&f>0&&(f===h-1||i===75||i===11&&k===0)
+     const rail=front&&f>0&&!gal&&(bal||bay&&f===1),shop=!f&&front&&[2,3,9,11,20,21,22,23,24,27,39,40,41,50,52,60,61,72,74,75,93,94,100,101,106,112,119].includes(i)
+     const W=Math.min(w-.28,gal?w-.13:shop?w*.85:wide?w*.78:red?1.54:rail?1.29:1.16)
+     const Y=door?ground-.08:Math.max(ground+.18,y+(gal||rail||shop?.16:.77)),ht=y+step-.52-Y
+     if(ht<.38)continue
+     const D=high&&gal?.51:.09
+     if(high){
+      if(gal)box(l,Y-.13,.22,W+.1,ht+.26,.51,white)
+      else rect(l,Y-.11,.048,W+.24,ht+.24,red?trim:wide?iron:stone)
+     }
+     rect(l,Y,D,W,ht,door?0x513f36:[0x40515f,0x556b77,0x384653,0x596875][(i+f+k)%4])
+     if(!high)continue
+     const div=gal?4:wide||shop?3:2
+     for(let u=1;u<div;u++)rect(l-W/2+W*u/div,Y,D+.014,.058,ht,trim)
+     rect(l,Y+ht*.7,D+.021,W,.069,trim)
+     if(!door&&!gal)box(l,Y-.13,.095,W+.24,.105,.22,red?trim:stone)
+     if(rail){
+      box(l,Y-.14,.28,W+.33,.12,.65,stone)
+      box(l,Y+.85,.59,W+.26,.06,.055,iron)
+      for(let m=0;m<8;m++)rect(l+(m/7-.5)*(W+.22),Y-.05,.59,.041,.9,iron)
+     }
+    }
+   }
+   return
+  }
+  if(part){
+   if(t==='muralla'||t==='anexo'||!s[j]||L<2)return
+   const front=s[j]===2,datum=top-h*step-.32
+   if(t==='nave'&&h===1){
+    if(front&&L>4)rect(L/2,bottom,.04,Math.min(4,L-.4),top-bottom-.36,0x959b99)
+    return
+   }
+   if(!fine&&!front)return
+   const N=Math.max(1,Math.round(L/(i===5?3.04:i===21?3.8:3.34))),w=L/N
+   if(fine&&front)band(top-.19,.22,.19,white)
+   for(let f=0;f<h;f++){
+    const y=datum+f*step
+    if(!fine&&L>9&&f>0){
+     rect(L/2,y+.83,.025,L-.84,1.36,0x60717b)
+     continue
+    }
+    for(let k=0;k<N;k++){
+     const l=(k+.5)*w,door=!f&&front&&k===Math.floor(N/2)
+     const bay=front&&f>0&&t==='galeria'&&(k===0||k===N-1||i===15&&k%3===0)
+     const bal=front&&f>0&&(t==='forja'||i===5&&!bay&&k%2===1)
+     const W=Math.min(w-.35,bay?w-.25:bal?1.38:i===21?2.16:1.55)
+     const Y=door?H(z+S*l)-.09:y+(bay?.33:bal?.12:.86),ht=Math.max(.6,y+step-.46-Y)
+     const D=bay&&fine?.46:.048
+     if(fine&&front){
+      if(bay)box(l,Y-.13,.21,W+.18,ht+.27,.46,white)
+      else rect(l,Y-.11,.023,W+.21,ht+.22,i===5?stone:white)
+     }
+     rect(l,Y,D,W,ht,door?0x52483f:[0x455662,0x647883,0x52636c][(f+i+k)%3])
+     if(!fine||!front)continue
+     rect(l,Y,D+.01,.065,ht,white)
+     if(bay||i===21)rect(l,Y+ht*.66,D+.016,W,.08,white)
+     if(bal){
+      box(l,y+.01,.28,W+.42,.12,.65,stone)
+      rect(l,y+.27,.58,W+.36,.74,iron)
+      rect(l,y+.35,.59,W+.3,.56,0x7b8987)
+     }
     }
    }
    return
@@ -214,9 +311,9 @@ export function centro(b,id,H,fine){
 }
 import * as T from 'three'
 export function export15(scene,batch,H){
- for(const [id,a] of Object.entries({...stock,...lotes,...fg,...casco})){
+ for(const [id,a] of Object.entries({...stock,...lotes,...fg,...casco,...real,...south})){
   const b=batch();centro(b,id,H,true)
-  const m=b.mesh();m.name=(casco[id]?"FG18_":fg[id]?'FG17_':lotes[id]?'F6_':'Centro15_')+id+'_'+a.t;scene.add(m)
+  const m=b.mesh();m.name=(south[id]?"FG20_":real[id]?"FG19_":casco[id]?"FG18_":fg[id]?'FG17_':lotes[id]?'F6_':'Centro15_')+id+'_'+(a.t||a[0].t);scene.add(m)
  }
  const b=batch();praza(b,H);const m=b.mesh();m.name='Centro15_Praza';scene.add(m)
 }
@@ -250,5 +347,17 @@ export function praza(b,H){
   const y=H(593)
   B(x,y,593,.19,3.84,.19,iron);B(x,y,593,.39,.54,.39,iron)
   B(x,y+3.74,593,.58,.13,.58,iron);B(x,y+3.87,593,.44,.69,.44,0xffe6bc);B(x,y+4.56,593,.62,.13,.62,iron)
+ }
+}
+export function lannion(b,H){
+ for(const [x,z] of [[-306.2,651.2],[-300.2,653.7],[-333.9,662],[-347.2,659.1],[-353.1,664.7],[-366.2,655.5]]){
+  const y=H(z),r=z<655?1.86:2.9+.44*Math.sin(x)
+  b.block(x,y-.22,z,.4,r,.4,0x695949)
+  const p=(j,k)=>[x+r*Math.cos(j*Math.PI/4)*Math.sin(k*Math.PI/4),y+1.47*r-r*1.17*Math.cos(k*Math.PI/4),z+r*Math.sin(j*Math.PI/4)*Math.sin(k*Math.PI/4)]
+  for(let j=0;j<8;j++)for(let k=0;k<4;k++){
+   const col=[0x354f35,0x41633b,0x567947,0x71914f][k]
+   if(k)b.tri(p(j,k),p(j+1,k),p(j+1,k+1),col)
+   if(k<3)b.tri(p(j,k),p(j+1,k+1),p(j,k+1),col)
+  }
  }
 }

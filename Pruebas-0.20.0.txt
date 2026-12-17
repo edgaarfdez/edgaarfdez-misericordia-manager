@@ -1,0 +1,120 @@
+Misericordia Manager 0.20.0 · 17 de diciembre de 2026
+G6, H5 y H6 · 32/64 intervenidas, sin aprobación definitiva.
+Base de recuperación en Biblioteca 0.19.0. H7 y H8 permanecen reservadas.
+
+Chromium con SwiftShader · 1060 × 680 · calidad media
+Llamadas, triángulos, geometrías, texturas. Cambio relativo de triángulos.
+G6   [16, 45416, 70, 15] → [16, 49507, 70, 15]   +9.01 %
+H5   [8, 13484, 71, 15] → [8, 17175, 71, 15]   +27.37 %
+H6   [11, 19919, 72, 15] → [11, 24244, 72, 15]   +21.71 %
+Chicarro   [20, 127946, 81, 15] → [20, 113693, 81, 15]   -11.14 %
+Lugo   [25, 163445, 78, 15] → [25, 169030, 78, 15]   +3.42 %
+Lannion   [7, 60598, 78, 15] → [7, 64974, 78, 15]   +7.22 %
+Alonso   [4, 18714, 78, 15] → [4, 26527, 78, 15]   +41.75 %
+
+Mismas llamadas de dibujo. Aumenta la geometría principalmente en Alonso Pérez.
+No se midieron FPS en equipos físicos. Las cámaras de control están fuera del HTML jugable.
+Se revisaron las siete parejas de imágenes. La ciudad sin edificar visible al sur queda fuera del perímetro.
+
+Pruebas superadas
+- Compilación con esbuild. npm test, 18/18. npm run test:viario.
+- Pruebas heredadas validar12, validar13, validar14, validar19, atlas_test.
+- Juego, gestión, controles, idioma, guardado, reapertura, exportación e importación en contexto limpio.
+- HUD a cuatro tamaños, gesto táctil emulado y navegación de mapa a 1280 y 390 px.
+  Se amplió a 180 s la espera de captura en mapa_test tras un timeout de 30 s.
+- 64 fichas interactivas en escritorio y móvil. Validación de superficies y cubiertas.
+- Blender 4.3.2, reapertura y validación acumulativa hasta blender20.
+- Residuos del cálculo de intersecciones del viario por debajo de 1e-7 m² en conjunto.
+  Comprobar límites compartidos no certifica cada bordillo, acceso o rasante.
+
+G6 F6 111.655 m de límite compartido
+G6 G5 101.654 m de límite compartido
+G6 G7 101.654 m de límite compartido
+G6 H6 111.655 m de límite compartido
+H5 H4 101.654 m de límite compartido
+H5 G5 111.655 m de límite compartido
+H5 H6 101.654 m de límite compartido
+H6 H7 101.654 m de límite compartido
+134 huellas, 176 cuerpos. Plantas sin solapes tras recorte H5 contra G5.
+G6 (0, 0, 887, 605)
+H5 (0, 0, 750, 680)
+H6 (179, 0, 1060, 680)
+Chicarro (0, 0, 1060, 680)
+Lugo (0, 0, 1060, 680)
+Lannion (0, 0, 1060, 680)
+Alonso (0, 0, 1060, 680)
+
+
+> vertical@0.20.0 test:viario
+> python audit/viarioP0.py && node audit/paso14.mjs
+
+Caras 29321 cantos 9999 solapes de área positiva 15 m² 6.078150007342209e-09
+Ambos estribos continuos, 83 perfiles por extremo, muros fuera del tablero
+Eje principal entre el nudo y el puente continuo. Normales, materiales y cambio de rasante OK
+Solape interno plaza -4.547473508864641e-13 con calzadas 0.0
+D6 · alcorques y semáforos en acera. E6 · pavimento sin solapes internos.
+Ida 22 segmentos, 234.71 m
+Vuelta 15 segmentos, 233.38 m
+terreno y mobiliario 117176 triángulos, 0 contactos
+puerta 4084 triángulos, 0 contactos
+orillas 5390 triángulos, 0 contactos
+puente 0 11367 triángulos, 0 contactos
+edificios 0 3381 triángulos, 0 contactos
+puente 1 29875 triángulos, 0 contactos
+edificios 1 6305 triángulos, 0 contactos
+
+Objetos, mallas únicas y caras únicas 4409 803 1008383
+Ponte 23 objetos, 18206 caras, 9 bóvedas, sin caras degeneradas
+Centro 91 objetos. Caras degeneradas []
+Centro 91 objetos. Caras degeneradas []
+Centro 57 objetos. Caras degeneradas []
+Centro 89 objetos. Caras degeneradas []
+Centro 25 objetos. Caras degeneradas []
+Centro 134 objetos. Caras degeneradas []
+Blender 4.3.2
+Read blend: "/workspace/scratch/ad4ff12c3033/work/Misericordia-0200.blend"
+
+Blender quit
+
+1400 64 fichas OK
+390 64 fichas OK
+OK
+
+1280 OK []
+390 OK []
+OK
+
+Chromium táctil emulado, 390 × 844. Inicio, puente, gesto, Carlos V y regreso a capilla sin errores JS.
+OK
+
+# Misericordia Manager 0.20.0 · G6, H5 y H6
+
+Base efectiva de trabajo en Biblioteca, Misericordia-0190.zip. La rama remota centro-f8-g8-0190 seguía en 00406ccc (0.18.0). Esta rama incorpora también los módulos necesarios de 0.19.0. Las entregas binarias y las capturas completas se conservan en Biblioteca. Abrir Misericordia-0.20.0.html en un navegador con WebGL 2.
+
+## Registro
+
+32 de 64 celdas intervenidas. No se asigna aprobación definitiva. H7 y H8 siguen reservadas. G6 aporta 107 plantas, H5 aporta 12 y H6 aporta 15. Los 176 volúmenes mantienen las huellas OSM, salvo 0,1021 m² de la medianera de 195079980 recortados junto a 195079978 en G5. Cada planta se asigna una vez por área máxima. registro0200.csv incluye la fracción de superficie de la mayor parte catastral solapada, que no equivale a confianza. Las alturas múltiples siguen el orden de los cuerpos en fg20.json.
+
+En G6 se distinguen los paños con recercado rojo de Pérez das Mariñas, galerías, forja y bajos. En H5 se han adaptado las fachadas de la Praza de Lugo, los jardines y tres pasos de peatones con su zona rayada. En H6 se separan el Xulgado y sus alturas, los bloques escalonados y seis grupos de arbolado. Se conserva la rasante H y el perímetro. El terreno visible más allá del borde sur sigue sin urbanizar.
+
+## Referencias del 17 de diciembre de 2026
+
+- © colaboradores de OpenStreetMap, ODbL 1.0, según FUENTES.md y atlas de 0.19.0. Ejes y zonas en calles0200.csv y city.json.
+- DGC INSPIRE Buildings, EPSG 25829, https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/27/27067-VIVEIRO/A.ES.SDGC.BU.27067.zip . Se estiman cambios de plantas por intersección y cortes de la huella a partir de aristas de las partes. Los volúmenes menores se simplifican.
+- Dirección General del Catastro, fotos de fachada OVC consultadas con fotos20.py. 120 imágenes legibles entre 129 referencias, asociadas a 125 huellas. No se redistribuyen. La foto de parcela puede representar solo uno de los frentes.
+- IGN PNOA-MA, CC BY 4.0, https://www.ign.es/wms-inspire/pnoa-ma . Capa OI.OrthoimageCoverage en EPSG 25829, bbox 613070,4834980,613320,4835210 a 2000 × 1840. Contraste de cubiertas, vegetación y señalización horizontal.
+
+Sin consulta directa de Google Earth, Maps, Street View ni LiDAR. No hay medición de desniveles, interiores, retranqueos, alturas métricas, muros, peldaños, farolas ni mobiliario a escala de parcela. Se interpretan colores, pendientes de cubierta, ventanas, balcones, galerías, accesos y bajos. Sin atribuir comercios. Se mantiene la documentación disponible en FUENTES.md sobre los 110 acuerdos. No se localizó el documento íntegro DISENO.md en la base ni en la raíz de main.
+
+## Reproducción
+
+npm ci, npm run build, npm test y npm run test:viario. No hacen falta datos remotos para jugar o compilar. Para recalcular, conservar ../cat.zip, ejecutar fotos20.py, fg20.py y pavimento20.py en el paquete completo con las dependencias geométricas de 0.19.0. Usar Python 3.12, Shapely 2.2, pyproj, NumPy, Pillow y py_straight_skeleton. Configurar CHROME con el ejecutable de Chromium y usar Playwright. Ejecutar python editar.py con Blender 4.3.2 y después blender -b Misericordia-0200.blend --python-exit-code 1 -P audit/blender20.py.
+
+Las cámaras aisladas de audit/sector20.py se ejecutan con DEST=audit/pre20 antes de aplicar cambios y con audit/post20 como destino por defecto después. Ejecutar audit/validar20.py, atlas20.py y audit/lamina20.py desde la raíz de la entrega completa. El ZIP conserva los recursos de la versión precedente.
+
+SHA-256
+902a351b6569bc33c189352ca5ba689b74f07209729b479e167e9760fd7991fd  Atlas-0.20.0.html
+f0321ee77433b0debb1503ba700f8526ac3d8afe48d6666523f83197ebe5b44f  Comparativa-0.20.0.jpg
+54e6c41b233c974fc146e3064215534ab13b2a5c33d7779ac52b180779774d5a  Mapa-0.20.0.png
+04d1715ed1ef35241b704db6291aa824023fe873a6e487ac79226855ca52aa2c  Misericordia-0.20.0.html
+18e14e3b88eb72e9e6c255434ecb0cbfcffb729785c551d4289761e9dea1d180  Misericordia-0200.blend

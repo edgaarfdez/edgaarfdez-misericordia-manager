@@ -1,4 +1,10 @@
 # Misericordia Manager
+## 0.20.0 · G6, H5 y H6
+
+[Reconstrucción](LEEME-0200.md) · [Pruebas](Pruebas-0.20.0.txt) · [Registro](registro0200.csv)
+
+La entrega de Biblioteca incluye el HTML jugable, el atlas interactivo y el modelo Blender.
+
 ## 0.18.0 · F7 y G7
 
 [Juego](Misericordia-0.18.0.html) · [Atlas](Atlas-0.18.0.html) · [Comparativa](Comparativa-0.18.0.jpg) · [Reconstrucción](LEEME-0180.md) · [Pruebas](Pruebas-0.18.0.txt)

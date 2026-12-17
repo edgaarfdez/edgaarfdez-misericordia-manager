@@ -402,7 +402,7 @@ export function urban(scene) {
       const m=interiors.get(id);scene.remove(m);m.material.dispose();m.geometry.dispose();interiors.delete(id)
     }
   }
-  for (const original of [...data.buildings,...extra.models,["r2627706",[],-158.41,623.74],["r2627707",[],-215.62,538.27]]) {
+  for (const original of [...data.buildings,...extra.models,["r8113888",[],-297.56,667.3],["r2627706",[],-158.41,623.74],["r2627707",[],-215.62,538.27]]) {
     const row=original.slice(), levels=extra.levels[row[0]];
     if(levels){ row[5]=levels;row[4]=levels*3+.6; }
     let [id, p, x, z] = row;
@@ -508,7 +508,7 @@ export const routePath = itinerary.points;
 
 export function patios(b,courts){
   for (let [id, name, x, z, rings, tris] of courts) {
-    if(id==="r2627706"||id==="r2627707")continue;
+    if(id==="r8113888"||id==="r2627706"||id==="r2627707")continue;
     const h = H(z) + 11;
     if(!pitches[id])for (let tri of tris) b.flat(tri, () => h, 0x555462);
     if(id==='r2531121')convent(b,H)
