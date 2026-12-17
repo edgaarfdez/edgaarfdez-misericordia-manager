@@ -1,11 +1,12 @@
+import {lotes,casaPraza,praza16} from './patrimonio16'
 import stock from './centro15.json'
 const white=0xf9f6ec, stone=0xb3a38b, slate=0x46505a, iron=0x32363c, glass=0x3e5361
 export const signals={'1970232369':[53,524.12],'4512038535':[58,515.74],'7999569865':[70.1,530.38]}
 export function centro(b,id,H,fine){
- const row=stock[id]
+ const row=stock[id]||lotes[id]
  if(!row)return false
  const {p,s,r,c,t,i,h}=row,market=t==='mercado',town=t==='concello',lib=t==='biblioteca'
- const step=market?8.6:town?3.46:lib?3.43:h>=5?2.91:3.12
+ const step=id==="195272502"?3.46:market?8.6:town?3.46:lib?3.43:h>=5?2.91:3.12
  const base=H((p[0][1]+p[1][1])/2),top=(market?.8:town||lib?base:H(p.reduce((a,v)=>a+v[1],0)/p.length))+step*h+.32
  // Cubiertas descompuestas en faldones según el esqueleto recto.
  for(const [j,face] of r.entries()){
@@ -14,6 +15,10 @@ export function centro(b,id,H,fine){
    b.tri(...tri.map(k=>[face[k][0],top+face[k][2]*(market?.45:1),face[k][1]]),[0x4c535e,0x59616a,0x535a61,0x434a52][(j+i)%4])
  }
  const wood=[7,14,18,44,55,98].includes(i)?0x714438:[16,37,48,69].includes(i)?0x3c5852:white
+ if(row.hole)row.hole.forEach(([x,z],j)=>{
+  const [u,v]=row.hole[(j+1)%row.hole.length]
+  b.quad([x,H(z)-.2,z],[u,H(v)-.2,v],[u,top,v],[x,top,z],0xc8beac)
+ })
  p.forEach(([x,z],j)=>{
   const [u,v]=p[(j+1)%p.length],L=Math.hypot(u-x,v-z),a=Math.atan2(v-z,u-x),C=Math.cos(a),S=Math.sin(a)
   const pt=(l,y,d)=>[x+C*l+S*d,y,z+S*l-C*d]
@@ -50,10 +55,12 @@ export function centro(b,id,H,fine){
    box(L/2,y+3.68,.36,W+.82,.24,.84,trim)
    return
   }
+  if(id==="195272502"&&j===4){casaPraza({L,H,rect,box,band,top});return}
   if(!s[j]||L<1.3)return
-  const front=s[j]===2, hero=j===0&&(town||lib)
+  const front=s[j]===2||id==="195272464"&&j===3, hero=j===0&&(town||lib)
   const cornice=t==='canteria'||lib||town?stone:white
   if(!fine&&!hero&&!front)return
+  if(!fine&&!hero&&lotes[id]&&L<3.6)return
   if(!fine&&!hero){
    if(front)for(let f=0;f<h;f++){
     const gal=t==='galeria'&&f===h-1&&f>0
@@ -129,7 +136,7 @@ export function centro(b,id,H,fine){
   rect(L/2,bottom,.012,L,Math.max(.15,y0+.72-bottom),stone)
   for(let f=0;f<h;f++){
    const y=y0+f*step
-   const gal=main&&t==='galeria'&&f>0&&(f===h-1||([12,17,32,33,34,35,41,42,45,46,49,54,104,105,106].includes(i)&&f>=2))
+   const gal=main&&t==='galeria'&&f>0&&(f===h-1||((lotes[id]?[1,2,3,7,8,21,36,47,53,56,58,79,87]:[12,17,32,33,34,35,41,42,45,46,49,54,104,105,106]).includes(i)&&f>=2))
    const shop=main&&!f&&h>1&&L>4.1&&i!==2
    if(gal){
     box(L/2,y+.08,.31,L-.1,step-.12,.66,wood)
@@ -164,14 +171,15 @@ export function centro(b,id,H,fine){
 }
 import * as T from 'three'
 export function export15(scene,batch,H){
- for(const [id,a] of Object.entries(stock)){
+ for(const [id,a] of Object.entries({...stock,...lotes})){
   const b=batch();centro(b,id,H,true)
-  const m=b.mesh();m.name='Centro15_'+id+'_'+a.t;scene.add(m)
+  const m=b.mesh();m.name=(lotes[id]?'F6_':'Centro15_')+id+'_'+a.t;scene.add(m)
  }
  const b=batch();praza(b,H);const m=b.mesh();m.name='Centro15_Praza';scene.add(m)
 }
 import paving from './praza15.json'
 export function praza(b,H){
+ praza16(b,H)
  for(const [j,v] of paving.entries()){
   const pt=i=>[v[i]/1000,H(v[i+1]/1000)+.014,v[i+1]/1000]
   for(let i=0;i<v.length;i+=6)b.tri(pt(i),pt(i+2),pt(i+4),[0xd7c6a9,0xcfc2ab,0xb1a48e][j])

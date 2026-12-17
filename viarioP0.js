@@ -1,4 +1,4 @@
-import mesh from './viario15.json'
+import mesh from './viario16.json'
 // Posiciones milimétricas compartidas. Las dos salidas usan la misma rasante.
 // Transición de la sección de tablero (ponte14.py) a la calle del municipio.
 function point(x,z,h){
@@ -9,6 +9,13 @@ function point(x,z,h){
 }
 export function viario(b,part){
  for(const [name,c,h,v] of mesh.surfaces){
+  if(name==="grada" && part!=="Calzadas"){
+   for(let i=0;i<v.length;i+=6){
+    const a=[0,2,4].map(j=>point(v[i+j],v[i+j+1],h)),y=(Math.floor(((a[0][2]+a[1][2]+a[2][2])/3-652)/1.5)*1.5+652.75-540)*.08+.052
+    b.tri(...a.map(([x,_,z])=>[x,y,z]),c)
+    a.forEach(([x,_,z],j)=>{const [u,,w]=a[(j+1)%3];if(z===w&&z>652&&Math.abs((z-652)%1.5)<.001&&z<a[(j+2)%3][2])b.quad([x,y,z],[u,y,w],[u,y-.12,w],[x,y-.12,z],0x928979)})
+   }continue
+  }
   if(part && part!==(h===61?'Calzadas':'Sendas'))continue
   for(let i=0;i<v.length;i+=6)
    b.tri(point(v[i],v[i+1],h),point(v[i+2],v[i+3],h),point(v[i+4],v[i+5],h),c)

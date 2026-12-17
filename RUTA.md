@@ -1,4 +1,6 @@
 # Prioridades de Viveiro · decisión extraordinaria de Edgar
+El 17/12/2026 Edgar seleccionó F6 para 0.16.0. Intervención pendiente de revisión local. No se asigna la siguiente celda.
+
 El 17/12/2026 Edgar reanudó la operación con D6 y E6. Intervención 0.15.0 pendiente de revisión local. F6 queda sin iniciar. La siguiente selección corresponde a Edgar.
 
 

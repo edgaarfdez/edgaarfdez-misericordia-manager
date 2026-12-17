@@ -23,13 +23,13 @@ function decode(s){
  return v
 }
 export const compactar={name:'viario',setup(api){
- api.onLoad({filter:/viario15\.json$/},({path})=>{
+ api.onLoad({filter:/viario16\.json$/},({path})=>{
   const data=JSON.parse(fs.readFileSync(path,'utf8'))
   for(const a of [...data.surfaces,data]){
-   const k=a===data?'walls':3,s=encode(a[k])
+   const k=a===data?'walls':3;if(!a[k].every(Number.isInteger))continue;const s=encode(a[k])
    if(JSON.stringify(decode(s))!==JSON.stringify(a[k]))throw Error('Error de compresión')
    a[k]=s
   }
-  return {loader:'js',contents:decode.toString()+';const m='+JSON.stringify(data)+';for(const a of m.surfaces)a[3]=decode(a[3]);m.walls=decode(m.walls);export default m'}
+  return {loader:'js',contents:decode.toString()+';const m='+JSON.stringify(data)+';for(const a of m.surfaces)if(typeof a[3]==="string")a[3]=decode(a[3]);m.walls=decode(m.walls);export default m'}
  })
 }}
