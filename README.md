@@ -1,4 +1,12 @@
 # Misericordia Manager
+## 0.15.0 · D6 y E6
+
+[Juego](Misericordia-0.15.0.html) · [Atlas](Atlas-0.15.0.html) · [Comparativa](Comparativa-0.15.0.jpg) · [Datos y reconstrucción del ZIP y Blender](LEEME-0150.md) · [Pruebas](Pruebas-0.15.0.txt)
+
+## 0.14.2 · Viario de Cruz Roja
+
+[Versión de recuperación](Misericordia-0.14.2.html)
+
 
 ## 0.14.1 · P0 · Viario y accesos al puente
 

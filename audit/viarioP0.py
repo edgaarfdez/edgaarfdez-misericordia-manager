@@ -1,7 +1,7 @@
 """Contrato geométrico del viario entregado. Ejecutar python audit/viarioP0.py."""
 from pathlib import Path
 import json,numpy as np,shapely as s
-m=json.load(open('viario142.json'))
+m=json.load(open('viario15.json'))
 city=json.load(open('city.json'))
 parts=[];drive=[];paint=[];n=0
 for name,c,h,coords in m['surfaces']:
@@ -44,3 +44,13 @@ for i,t,w,pts,n in city['roads']:
  if not l.intersects(s.box(-70,40,0,490)):continue
  assert road.buffer(.003).covers(l.intersection(s.box(-70,40,0,490))),i
 print('Eje principal entre el nudo y el puente continuo. Normales, materiales y cambio de rasante OK')
+walk=s.union_all([s.Polygon(t) for name,_,_,v in m['surfaces'] if name=='acera' for t in np.array(v).reshape(-1,3,2)/1000])
+for x,z in [(67.1,537.05),(64.63,544.42),(53,524.12),(58,515.74),(70.1,530.38)]:
+ assert walk.contains(s.Point(x,z).buffer(.18)),(x,z)
+plaza=np.concatenate([np.array(v).reshape(-1,3,2)/1000 for v in json.load(open('praza15.json'))])
+tiles=s.polygons(plaza)
+assert s.is_valid(tiles).all()
+surf=s.union_all(tiles)
+print('Solape interno plaza',s.area(tiles).sum()-surf.area,'con calzadas',surf.intersection(road).area)
+assert abs(s.area(tiles).sum()-surf.area)<1e-6 and surf.intersection(road).area<1e-7
+print('D6 · alcorques y semáforos en acera. E6 · pavimento sin solapes internos.')

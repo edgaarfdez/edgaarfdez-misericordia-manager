@@ -1,4 +1,6 @@
 # Prioridades de Viveiro · decisión extraordinaria de Edgar
+El 17/12/2026 Edgar reanudó la operación con D6 y E6. Intervención 0.15.0 pendiente de revisión local. F6 queda sin iniciar. La siguiente selección corresponde a Edgar.
+
 
 El 16/12/2026 Edgar adelantó el puente, su entorno y la entrada al núcleo urbano. La 0.14.0 interviene exclusivamente en C4, D3, D4, E3, E4, E5, D5 y C5. C3 conserva su estado. Quedan pendientes la validación local y las mediciones de detalle. La ría fuera de este bloque y el resto de intervenciones quedan aplazados.
 

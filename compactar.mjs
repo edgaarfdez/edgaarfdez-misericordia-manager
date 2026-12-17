@@ -23,7 +23,7 @@ function decode(s){
  return v
 }
 export const compactar={name:'viario',setup(api){
- api.onLoad({filter:/viario142\.json$/},({path})=>{
+ api.onLoad({filter:/viario15\.json$/},({path})=>{
   const data=JSON.parse(fs.readFileSync(path,'utf8'))
   for(const a of [...data.surfaces,data]){
    const k=a===data?'walls':3,s=encode(a[k])

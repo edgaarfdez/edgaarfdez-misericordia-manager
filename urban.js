@@ -5,7 +5,7 @@ import {estuary,ponte,masonry} from './landro'
 import {manzana,paseo12,copas,furniture,treeSites} from './tramos'
 import {parcela,paseo} from './siete'
 import {barrio,replaced} from './barrio'
-import plazaBands from "./lousas.json";
+import {centro,praza,signals} from './centro15'
 import {dress} from "./canteria";
 import pitches from "./cubiertas.json";
 import {temple,courtyard,convent,gallery} from "./patrimonio";
@@ -108,7 +108,7 @@ function base() {
   for(const [id,type,roadX,roadZ] of data.items){
     // El nodo OSM indica el cruce. Situar el soporte fuera del eje y del paso de peatones.
     const lateral=id==='1227767482'&&type==='traffic_signals'
-    const x=lateral?-53.46:roadX,z=lateral?300.72:roadZ
+    const [x,z]=signals[id] || (lateral?[-53.46,300.72]:[roadX,roadZ])
     if(furniture.has(id))continue
     const y=H(z),B=b.block
     if(type==='bench'){
@@ -153,6 +153,9 @@ function base() {
   }
   patios(b,data.courts)
   for (let [x, z] of data.trees) {
+    // En Cervantes los dos alcorques se sitúan en la acera del mercado.
+    if(x===64.53&&z===537.05)x=67.1;
+    if(x===62.64&&z===544.42)x=64.63;
     if(treeSites.has(x+','+z))continue
     let y = H(z);
     b.block(x, y - 0.2, z, 0.24, 3.8, 0.24, 0x765741);
@@ -169,28 +172,7 @@ function base() {
       if(j<3)b.tri(a,c,d,color)
     }
   }
-  for (let j = 0; j < 4; j++)
-    b.block(
-      -40,
-      H(564) + 0.06 + j * 0.24,
-      564,
-      4 - j * 0.6,
-      0.24,
-      4 - j * 0.6,
-      stone,
-    );
-  b.block(-40, H(564) + 1, 564, 1.7, 2.85, 1.7, 0x978877);
-  for (let j = 0; j < 7; j++)
-    b.block(-58 + j * 3, H(592), 592, 0.18, 3.6, 0.18, iron);
-  for (let j = 0; j < 7; j++)
-    b.block(-58 + j * 3, H(592) + 3.6, 592, 0.66, 0.8, 0.66, 0xffe6bc);
-  b.flat(data.plaza, (z) => H(z) + 0.014, 0xd7c6a9);
-  for(const [x,z,u,v] of plazaBands){
-    const len=Math.hypot(u-x,v-z)
-    if(len<.2)continue
-    const a=Math.atan2(v-z,u-x),dx=Math.sin(a)*.033,dz=-Math.cos(a)*.033
-    b.quad([x+dx,H(z)+.023,z+dz],[u+dx,H(v)+.023,v+dz],[u-dx,H(v)+.023,v-dz],[x-dx,H(z)+.023,z-dz],0xb8a991)
-  }
+  praza(b,H)
   viario(b)
   paseo(b,H,data)
   let surface = b.mesh();
@@ -309,7 +291,7 @@ function district(rows, fine) {
   let b = batch(),
     B = b.block;
   for (let [id, p, x, z, h, f, t, name] of rows) {
-    if(casa14(b,id,fine)||manzana(b,id,fine)||parcela(b,id,H,fine))continue
+    if(centro(b,id,H,fine)||casa14(b,id,fine)||manzana(b,id,fine)||parcela(b,id,H,fine))continue
     let church = id === "151229065" || id === "151228821",
       wall =
         t === 1
