@@ -10,14 +10,14 @@ const granite = 0xb3a184, light = 0xcdb994, warm = 0xa8916f, plinth = 0x8f826d,
   slateDark = 0x40444c, iron = 0x34393d, bronze = 0x6d5a3a, tile = 0x5a5d62
 export const SM = { X0: -87.86, Z0: 680.5, A: -.15 }
 
-export function frame(b, h, H) {
-  const c = Math.cos(SM.A), s = Math.sin(SM.A)
-  const xz = (u, v) => [SM.X0 + c * u - s * v, SM.Z0 + s * u + c * v]
+export function frame(b, h, H, O = SM) {
+  const c = Math.cos(O.A), s = Math.sin(O.A)
+  const xz = (u, v) => [O.X0 + c * u - s * v, O.Z0 + s * u + c * v]
   const P = (u, y, v) => { const [x, z] = xz(u, v); return [x, h + y, z] }
   const G = (u, v) => H(xz(u, v)[1]) - h          // suelo relativo al pavimento interior
   const Q = (p, q, r, t, k) => b.quad(P(...p), P(...q), P(...r), P(...t), k)
   const T = (p, q, r, k) => b.tri(P(...p), P(...q), P(...r), k)
-  const B = (u, y, v, w, t, d, k, r = 0) => b.block(...P(u, y, v), w, t, d, k, SM.A + r)
+  const B = (u, y, v, w, t, d, k, r = 0) => b.block(...P(u, y, v), w, t, d, k, O.A + r)
   // Prisma vertical sobre un polígono [[u,v]...] entre y0 e y1 (y0 null: hasta el terreno).
   function prism(poly, y0, y1, k, top = true, kt = k) {
     const n = poly.length

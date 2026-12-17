@@ -11,6 +11,7 @@ import pitches from "./cubiertas.json";
 import {temple,courtyard,convent,gallery} from "./patrimonio";
 import {santaMaria,SM_TREES} from "./santamaria";
 import {santaMariaInterior} from "./santamaria_interior";
+import {sanFrancisco} from "./sanfrancisco";
 import grades from "./categorias.json";
 import extra from "./volumes.json";
 import * as T from "three";
@@ -441,11 +442,12 @@ export function urban(scene) {
       }
       for(const row of churches){
         // Santa María do Campo usa el modelo de santamaria.js (intervención exterior/02).
-        const sm=row[0]==='151228821',build=sm?santaMaria:temple
+        const sm=row[0]==='151228821',sf=row[0]==='151229065',build=sm?santaMaria:sf?sanFrancisco:temple
         const roof=build(batch,row,H,'cubierta')
         shells.set(row[0],roof)
         fixed.push(dress(build(batch,row,H,'estructura')),roof)
         if(sm){const floor=dress(santaMaria(batch,row,H,'pavimento'),9);floor.castShadow=false;fixed.push(floor,santaMaria(batch,row,H,'arbolado'))}
+        if(sf){const floor=dress(sanFrancisco(batch,row,H,'pavimento'),9);floor.castShadow=false;fixed.push(floor)}
       }
       scene.add(...fixed);
     }
