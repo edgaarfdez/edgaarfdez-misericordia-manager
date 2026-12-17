@@ -9,6 +9,7 @@ import {centro,praza,signals} from './centro15'
 import {dress} from "./canteria";
 import pitches from "./cubiertas.json";
 import {temple,courtyard,convent,gallery} from "./patrimonio";
+import {santaMaria,SM_TREES} from "./santamaria";
 import grades from "./categorias.json";
 import extra from "./volumes.json";
 import * as T from "three";
@@ -156,7 +157,7 @@ function base() {
     // En Cervantes los dos alcorques se sitúan en la acera del mercado.
     if(x===64.53&&z===537.05)x=67.1;
     if(x===62.64&&z===544.42)x=64.63;
-    if(treeSites.has(x+','+z))continue
+    if(treeSites.has(x+','+z)||SM_TREES.some(([a,c])=>a===x&&c===z))continue
     let y = H(z);
     b.block(x, y - 0.2, z, 0.24, 3.8, 0.24, 0x765741);
     const seed=x*.53+z*.91,scale=1+.14*Math.sin(seed)
@@ -438,9 +439,12 @@ export function urban(scene) {
         fixed.push(m)
       }
       for(const row of churches){
-        const roof=temple(batch,row,H,'cubierta')
+        // Santa María do Campo usa el modelo de santamaria.js (intervención exterior/02).
+        const sm=row[0]==='151228821',build=sm?santaMaria:temple
+        const roof=build(batch,row,H,'cubierta')
         shells.set(row[0],roof)
-        fixed.push(dress(temple(batch,row,H,'estructura')),roof)
+        fixed.push(dress(build(batch,row,H,'estructura')),roof)
+        if(sm){const floor=dress(santaMaria(batch,row,H,'pavimento'),9);floor.castShadow=false;fixed.push(floor,santaMaria(batch,row,H,'arbolado'))}
       }
       scene.add(...fixed);
     }

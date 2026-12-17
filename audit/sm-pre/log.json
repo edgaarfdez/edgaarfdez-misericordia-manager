@@ -1,0 +1,81 @@
+{
+ "views": {
+  "01_aerea_cenital": [
+   11,
+   148596,
+   78,
+   15
+  ],
+  "02_fachada_noroeste": [
+   20,
+   127794,
+   84,
+   15
+  ],
+  "03_fachada_suroeste": [
+   23,
+   165666,
+   92,
+   15
+  ],
+  "04_lateral_norte": [
+   51,
+   264645,
+   100,
+   16
+  ],
+  "05_cabecera_noreste": [
+   23,
+   181571,
+   100,
+   16
+  ],
+  "06_cabecera_sureste": [
+   60,
+   313935,
+   101,
+   16
+  ],
+  "07_aproximacion_felipe_prieto": [
+   20,
+   133294,
+   101,
+   16
+  ],
+  "10_torres_oeste": [
+   16,
+   96933,
+   101,
+   16
+  ],
+  "08_portada": [
+   16,
+   77787,
+   101,
+   16
+  ],
+  "09_vista_juego": [
+   18,
+   173593,
+   101,
+   16
+  ],
+  "11_vista_juego_cercana": [
+   12,
+   130808,
+   101,
+   16
+  ]
+ },
+ "refs": {
+  "01_aerea_cenital": "pnoa_100m.jpg",
+  "02_fachada_noroeste": "no_fachada_freire.jpg",
+  "03_fachada_suroeste": "so_fachada_wikipedia.jpg",
+  "04_lateral_norte": "n_lateral_firkincat.jpg",
+  "05_cabecera_noreste": "ne_cabecera_amarinalucense.jpg",
+  "06_cabecera_sureste": "se_cabecera_freire.jpg",
+  "07_aproximacion_felipe_prieto": null,
+  "10_torres_oeste": null,
+  "08_portada": "portada_wikipedia.jpg"
+ }
+}
