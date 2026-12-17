@@ -31,10 +31,10 @@ export function viario(b,part){
 // Cada caja contiene los tres vértices completos de sus triángulos, incluso en los
 // límites entre celdas. Se envían en un solo lote las cajas que tocan el frustum.
 import * as T from 'three'
-export function sectorizar(m){
+export function sectorizar(m,size=52){
  const g=m.geometry,p=g.attributes.position,map=new Map(),v=new T.Vector3()
  for(let i=0;i<p.count;i+=3){
-  const key=Math.floor(p.getX(i)/52)+1024*Math.floor(p.getZ(i)/52)
+  const key=Math.floor(p.getX(i)/size)+1024*Math.floor(p.getZ(i)/size)
   if(!map.has(key))map.set(key,{bounds:new T.Box3(),idx:[],active:true})
   const group=map.get(key)
   for(let j=i;j<i+3;j++){
@@ -45,6 +45,7 @@ export function sectorizar(m){
  const index=new T.BufferAttribute(Uint32Array.from({length:p.count},(_,i)=>i),1).setUsage(T.DynamicDrawUsage)
  g.setIndex(index)
  const frustum=new T.Frustum(),matrix=new T.Matrix4()
+ if(m.castShadow)m.onBeforeShadow=()=>{if(g.drawRange.count===p.count)return;for(const s of map.values())s.active=true;let n=0;for(const s of map.values()){index.array.set(s.idx,n);n+=s.idx.length}g.setDrawRange(0,n);index.clearUpdateRanges();index.needsUpdate=true}
  m.onBeforeRender=(renderer,scene,camera)=>{
   matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(m.matrixWorld)
   frustum.setFromProjectionMatrix(matrix)
@@ -58,7 +59,7 @@ export function sectorizar(m){
   let n=0
   for(const s of map.values())if(s.active){index.array.set(s.idx,n);n+=s.idx.length}
   g.setDrawRange(0,n)
-  index.needsUpdate=true
+  index.clearUpdateRanges();if(n)index.addUpdateRange(0,n);index.needsUpdate=true
  }
  return m
 }

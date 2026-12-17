@@ -1,3 +1,4 @@
+import {norte,espacios} from './norte22'
 import {campo21} from './chamorro'
 import {viario,sectorizar} from './viarioP0'
 import {casa14,paseo14,coronacion} from './marina14'
@@ -154,6 +155,7 @@ function base() {
       );
   }
   patios(b,data.courts)
+  espacios(b,H)
   for (let [x, z] of data.trees) {
     // En Cervantes los dos alcorques se sitúan en la acera del mercado.
     if(x===64.53&&z===537.05)x=67.1;
@@ -294,6 +296,7 @@ function district(rows, fine) {
     B = b.block;
   for (let [id, p, x, z, h, f, t, name] of rows) {
     if(id==='321495091')campo21(b,H,fine)
+    if(norte(b,id,H,fine))continue
     if(centro(b,id,H,fine)||casa14(b,id,fine)||manzana(b,id,fine)||parcela(b,id,H,fine))continue
     let church = id === "151229065" || id === "151228821",
       wall =
@@ -383,7 +386,7 @@ function district(rows, fine) {
     }
 
   }
-  return b.mesh();
+  const result=b.mesh();return result.geometry.attributes.position.count>2400?sectorizar(result,18):result;
 }
 export function urban(scene) {
   let zoomBridge,wharf;const coast=new Map()
@@ -405,7 +408,7 @@ export function urban(scene) {
       const m=interiors.get(id);scene.remove(m);m.material.dispose();m.geometry.dispose();interiors.delete(id)
     }
   }
-  for (const original of [...data.buildings,...extra.models,["r8113888",[],-297.56,667.3],["r2627706",[],-158.41,623.74],["r2627707",[],-215.62,538.27]]) {
+  for (const original of [...data.buildings,...extra.models,["r2588568",[],294,560],["r8113888",[],-297.56,667.3],["r2627706",[],-158.41,623.74],["r2627707",[],-215.62,538.27]]) {
     const row=original.slice(), levels=extra.levels[row[0]];
     if(levels){ row[5]=levels;row[4]=levels*3+.6; }
     let [id, p, x, z] = row;
@@ -511,7 +514,7 @@ export const routePath = itinerary.points;
 
 export function patios(b,courts){
   for (let [id, name, x, z, rings, tris] of courts) {
-    if(id==="r8113888"||id==="r2627706"||id==="r2627707")continue;
+    if(id==="r2588568"||id==="r8113888"||id==="r2627706"||id==="r2627707")continue;
     const h = H(z) + 11;
     if(!pitches[id])for (let tri of tris) b.flat(tri, () => h, 0x555462);
     if(id==='r2531121')convent(b,H)

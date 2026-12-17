@@ -1,0 +1,135 @@
+Operación Viveiro | Astra 0.22.0 | 17 diciembre 2026
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> vertical@0.22.0 build
+> node build.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> vertical@0.22.0 test
+> node --test test.mjs vertical.test.mjs
+
+✔ inicio 5000 EUR, 600, 20 EUR (1.240652ms)
+✔ cuota única de 12000 y año de 52 semanas (5.807018ms)
+✔ cuota dentro del rango y cambio posterior al cobro para año siguiente (4.038283ms)
+✔ presupuesto no mueve efectivo (0.371125ms)
+✔ gasto real y rechazo sin mutar (0.393203ms)
+✔ campaña cambia saldo y cofrades, sin límite artificial de acciones (0.800016ms)
+✔ Jueves Santo 2027 y 2028 se calculan correctamente (0.246412ms)
+✔ guardado separado, recuperación exacta (1.232455ms)
+✔ rechazo estado dañado (0.297746ms)
+✔ una sola modificación anual de cuota (5.410042ms)
+✔ compra y mantenimiento del inventario (2.105783ms)
+✔ 52 semanas, cuotas exactas, cero duplicados, gastos y conservación (12.967798ms)
+✔ centimos y cuotas tras campaña (0.68016ms)
+✔ cada acto solo una vez, recompensa al cierre de su semana (0.756558ms)
+✔ deuda y recuperación sin destitución (0.456316ms)
+✔ límite del almacén y protección (1.967712ms)
+✔ 12 temporadas, conciliación y 36 actos (682.635073ms)
+✔ reserva, escritura concurrente e independencia del legado (1.545042ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 810.824937
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> vertical@0.22.0 test:viario
+> python audit/viarioP0.py && node audit/paso14.mjs
+
+Caras 29321 cantos 9999 solapes de área positiva 15 m² 6.078150007342209e-09
+Ambos estribos continuos, 83 perfiles por extremo, muros fuera del tablero
+Eje principal entre el nudo y el puente continuo. Normales, materiales y cambio de rasante OK
+Solape interno plaza -4.547473508864641e-13 con calzadas 0.0
+D6 · alcorques y semáforos en acera. E6 · pavimento sin solapes internos.
+Ida 22 segmentos, 234.71 m
+Vuelta 15 segmentos, 233.38 m
+terreno y mobiliario 120160 triángulos, 0 contactos
+puerta 4084 triángulos, 0 contactos
+orillas 5390 triángulos, 0 contactos
+puente 0 11367 triángulos, 0 contactos
+edificios 0 3381 triángulos, 0 contactos
+puente 1 29875 triángulos, 0 contactos
+edificios 1 6305 triángulos, 0 contactos
+19 huellas registradas, 3 conservadas, 16 intervenidas, 21 cuerpos. Verificación de envolventes nuevas, cubiertas y altura sobre rasante.
+B7 B8 101.654 m
+B8 C8 111.655 m
+B7 C7 111.655 m
+C8 C7 101.654 m
+B8 A8 111.655 m
+C8 D8 111.655 m
+27 ejes cubiertos ±2 cm. 25 copas fuera de vías y huellas. 10 tramos de cierre.
+Pendientes A4, A5, A6, A7, A8, B4, B5, B6, C6, D1, D2, D8, E1, E2, E8, F1, F2, F3, F4, G1, G2, G3, G4, H1, H2, H3, H4
+Objetos, mallas únicas y caras únicas 4444 838 1070155
+Ponte 23 objetos, 18206 caras, 9 bóvedas, sin caras degeneradas
+Centro 91 objetos. Caras degeneradas []
+Centro 91 objetos. Caras degeneradas []
+Centro 57 objetos. Caras degeneradas []
+Centro 89 objetos. Caras degeneradas []
+Centro 25 objetos. Caras degeneradas []
+Centro 134 objetos. Caras degeneradas []
+Astra21_321495091_cubierta 36 0
+Astra21_321495091_muros 4562 0
+Astra21_90000000000_cubierta 6 0
+Astra21_90000000000_muros 5118 0
+Astra21_Chamorro 9531 0
+Astra 0220 30 mallas, 42519 caras. Acumuladas 4444
+Blender 4.3.2
+Read blend: "/workspace/scratch/5f8952507c20/v/Astra-Viveiro-0220.blend"
+
+Blender quit
+Astra-Viveiro-0210.html 1 []
+Astra-Viveiro-0220.html 1 []
+Revisión visual antes y después. Capturas del motor 1060 × 680. Llamadas, triángulos, geometrías, texturas y errores.
+B7 [9, 22073, 72, 14] []
+B8 [6, 12200, 78, 14] []
+C8 [9, 20633, 81, 14] []
+Betania [9, 17739, 81, 14] []
+Ramón [11, 25379, 80, 14] []
+Residencia [14, 36410, 80, 15] []
+Galceran [21, 103984, 86, 15] []
+Rego [27, 173941, 93, 16] []
+Bas [9, 26269, 93, 16] []
+Juego [12, 29771, 89, 16] []
+B7 [9, 31990, 72, 14] []
+B8 [7, 32601, 78, 14] []
+C8 [9, 37011, 81, 14] []
+Betania [9, 35955, 81, 14] []
+Ramón [11, 43465, 80, 14] []
+Residencia [14, 36214, 80, 15] []
+Galceran [21, 111979, 86, 15] []
+Rego [27, 169445, 93, 16] []
+Bas [9, 27270, 93, 16] []
+Juego [12, 54247, 89, 16] []
+Chromium SwiftShader por software. Calidad media, 1060 × 680. Mediana de 11 renders con lectura síncrona de un píxel después de 3 de calentamiento. Sin extrapolación a FPS reales. Las cifras de memoria son recuentos de recursos. Primera serie 0.21.0, segunda 0.22.0.
+B7 160.29999999993015 ms
+B7 [9, 22073, 72, 14] []
+B8 126 ms
+B8 [6, 12200, 78, 14] []
+C8 140.59999999997672 ms
+C8 [9, 20633, 81, 14] []
+Rego 548.8000000000466 ms
+Rego [27, 173941, 94, 16] []
+Juego 178 ms
+Juego [12, 29771, 90, 16] []
+H8 121.5 ms
+H8 [6, 13763, 71, 16] []
+B7 194.39999999990687 ms
+B7 [9, 31990, 72, 14] []
+B8 170.5 ms
+B8 [7, 32601, 78, 14] []
+C8 177.10000000009313 ms
+C8 [9, 37011, 81, 14] []
+Rego 464.0999999999767 ms
+Rego [27, 169445, 94, 16] []
+Juego 234.59999999997672 ms
+Juego [12, 54247, 90, 16] []
+H8 116.40000000002328 ms
+H8 [6, 9032, 71, 16] []
+ 6955024 Astra-Viveiro-0210.html
+ 7010027 Astra-Viveiro-0220.html
+13965051 total
+Los tiempos suben en las tres vistas aéreas y la isométrica local. Bajan en Rego y en H8. Pendiente comprobar GPU, accesos, rasantes y fachadas actuales. Sin pruebas de tráfico.

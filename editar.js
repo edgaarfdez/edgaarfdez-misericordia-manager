@@ -1,3 +1,4 @@
+import {export22} from './norte22'
 import {export15} from './centro15'
 import {viario} from './viarioP0'
 import {casa14,paseo14} from './marina14'
@@ -18,6 +19,7 @@ window.exportar=async()=>{
  barrio(scene,batch)
  export12(scene,batch,data)
  export15(scene,batch,H)
+ export22(scene,batch,H)
  for(const name of ['Calzadas','Sendas']){
   const q=batch();viario(q,name);const m=q.mesh();m.name='Marina_'+name;scene.add(m)
  }
