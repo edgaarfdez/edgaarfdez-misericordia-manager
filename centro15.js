@@ -1,12 +1,13 @@
+import fg from './fg17.json'
 import {lotes,casaPraza,praza16} from './patrimonio16'
 import stock from './centro15.json'
 const white=0xf9f6ec, stone=0xb3a38b, slate=0x46505a, iron=0x32363c, glass=0x3e5361
 export const signals={'1970232369':[53,524.12],'4512038535':[58,515.74],'7999569865':[70.1,530.38]}
 export function centro(b,id,H,fine){
- const row=stock[id]||lotes[id]
+ const row=stock[id]||lotes[id]||fg[id]
  if(!row)return false
  const {p,s,r,c,t,i,h}=row,market=t==='mercado',town=t==='concello',lib=t==='biblioteca'
- const step=id==="195272502"?3.46:market?8.6:town?3.46:lib?3.43:h>=5?2.91:3.12
+ const step=t==="musica"?3.72:id==="195272502"?3.46:market?8.6:town?3.46:lib?3.43:h>=5?2.91:3.12
  const base=H((p[0][1]+p[1][1])/2),top=(market?.8:town||lib?base:H(p.reduce((a,v)=>a+v[1],0)/p.length))+step*h+.32
  // Cubiertas descompuestas en faldones según el esqueleto recto.
  for(const [j,face] of r.entries()){
@@ -56,14 +57,42 @@ export function centro(b,id,H,fine){
    return
   }
   if(id==="195272502"&&j===4){casaPraza({L,H,rect,box,band,top});return}
+  if(t==='musica'){
+   if(!fine){for(let f=0;f<h;f++) {const y=top-(h-f)*step;rect(L/2,y,.04,L,.25,0xf3e7d8);for(let m=0;m<6;m++){const l=L*(m+.5)/6;rect(l,y+.31,.04,2,2.88,0xf3e7d8);rect(l,y+.49,.08,1.58,2.47,iron)}}return}
+   const ivory=0xf3e7d8,N=j%2?5:7,w=L/N
+   band(top-.24,.34,.22,ivory)
+   band(top,.15,.41,ivory)
+   for(let f=0;f<h;f++){
+    const y=top-(h-f)*step
+    band(y-.12,.17,.16,ivory)
+    for(let k=0;k<N;k++){
+     const l=(k+.5)*w,bal=f>0&&f<3&&k%3!==2
+     const width=k===Math.floor(N/2)?w*.69:w*.47
+     const low=f===3?.95:f&&!bal?.56:0
+     rect(l,y+low-.2,.04,width+.36,step-low-.22,ivory)
+     rect(l,y+low,.07,width,step-low-.72,0x382d35)
+     if(fine){
+      rect(l,y+low,.09,.08,step-low-.72,ivory)
+      rect(l,y+step-1.36,.1,width,.08,ivory)
+     }
+     if(bal){
+      box(l,y-.15,.27,width+.65,.21,.76,ivory)
+      box(l,y+.85,.59,width+.56,.12,.17,ivory)
+      for(let m=-4;m<=4;m++)rect(l+m*(width+.39)/8,y,.59,.095,.85,ivory)
+     }
+    }
+   }
+   for(let k=0;k<=N;k++)box(.18+(L-.36)*k/N,bottom,.09,.32,top-bottom,.23,ivory)
+   return
+  }
   if(!s[j]||L<1.3)return
   const front=s[j]===2||id==="195272464"&&j===3, hero=j===0&&(town||lib)
   const cornice=t==='canteria'||lib||town?stone:white
   if(!fine&&!hero&&!front)return
-  if(!fine&&!hero&&lotes[id]&&L<3.6)return
+  if(!fine&&!hero&&(lotes[id]||fg[id])&&L<3.6)return
   if(!fine&&!hero){
    if(front)for(let f=0;f<h;f++){
-    const gal=t==='galeria'&&f===h-1&&f>0
+    const gal=t==='galeria'&&(f===h-1||fg[id]&&f>=2)&&f>0
     const width=gal?L-.2:L*.69
     if(gal)rect(L/2,top-(h-f)*step+.25,.047,width,2.16,0x889aa5)
     else{const n=Math.max(1,Math.round(L/3));for(let k=0;k<n;k++)rect((k+.5)*L/n,top-(h-f)*step+.38,.047,Math.min(L/n-.18,1.22),1.6,0x47535d)}
@@ -136,7 +165,7 @@ export function centro(b,id,H,fine){
   rect(L/2,bottom,.012,L,Math.max(.15,y0+.72-bottom),stone)
   for(let f=0;f<h;f++){
    const y=y0+f*step
-   const gal=main&&t==='galeria'&&f>0&&(f===h-1||((lotes[id]?[1,2,3,7,8,21,36,47,53,56,58,79,87]:[12,17,32,33,34,35,41,42,45,46,49,54,104,105,106]).includes(i)&&f>=2))
+   const gal=main&&t==='galeria'&&f>0&&(f===h-1||((fg[id]?[0,1,9,10,13,14,25,30,34,41,42,49,51,53]:lotes[id]?[1,2,3,7,8,21,36,47,53,56,58,79,87]:[12,17,32,33,34,35,41,42,45,46,49,54,104,105,106]).includes(i)&&f>=2))
    const shop=main&&!f&&h>1&&L>4.1&&i!==2
    if(gal){
     box(L/2,y+.08,.31,L-.1,step-.12,.66,wood)
@@ -145,7 +174,7 @@ export function centro(b,id,H,fine){
     const m=Math.ceil(L/.79)
     for(let k=1;k<m;k++)rect(.13+(L-.26)*k/m,y+.36,.662,.069,step-.65,wood)
     for(const dy of [.92,step-1.04])rect(L/2,y+dy,.667,L-.2,.079,wood)
-    if(fine)for(let k=0;k<n;k++)box((k+.5)*w,y-.33,.21,.14,.32,.49,stone)
+    if(fine&&!fg[id])for(let k=0;k<n;k++)box((k+.5)*w,y-.33,.21,.14,.32,.49,stone)
     continue
    }
    for(let k=0;k<n;k++){
@@ -171,9 +200,9 @@ export function centro(b,id,H,fine){
 }
 import * as T from 'three'
 export function export15(scene,batch,H){
- for(const [id,a] of Object.entries({...stock,...lotes})){
+ for(const [id,a] of Object.entries({...stock,...lotes,...fg})){
   const b=batch();centro(b,id,H,true)
-  const m=b.mesh();m.name=(lotes[id]?'F6_':'Centro15_')+id+'_'+a.t;scene.add(m)
+  const m=b.mesh();m.name=(fg[id]?'FG17_':lotes[id]?'F6_':'Centro15_')+id+'_'+a.t;scene.add(m)
  }
  const b=batch();praza(b,H);const m=b.mesh();m.name='Centro15_Praza';scene.add(m)
 }

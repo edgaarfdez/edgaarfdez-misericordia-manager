@@ -1,0 +1,125 @@
+Misericordia Manager 0.17.0 · F5 y G5
+Chromium, SwiftShader, 1060 × 680, calidad media. Comparación de llamadas, triángulos enviados, geometrías y texturas. No mide FPS físicos. Cámaras equivalentes de auditoría. Revisión visual de F5 y G5, Travesía da Marina, Conservatorio, F6 y Cruz Roja.
+F5  [11, 59649, 69, 15] → [11, 60949, 69, 15]   +2.18 %
+G5  [10, 22428, 71, 15] → [10, 23813, 71, 15]   +6.18 %
+Cenital  [11, 40639, 72, 15] → [11, 42024, 72, 15]   +3.41 %
+Marina  [29, 235675, 89, 16] → [29, 208739, 89, 16]   -11.43 %
+Conservatorio  [11, 53960, 83, 16] → [11, 55761, 83, 16]   +3.34 %
+F6  [23, 85159, 86, 16] → [23, 86473, 86, 16]   +1.54 %
+CruzRoja  [13, 108869, 71, 16] → [13, 108869, 71, 16]   +0.00 %
+
+
+> vertical@0.17.0 test
+> node --test test.mjs vertical.test.mjs
+
+✔ inicio 5000 EUR, 600, 20 EUR (2.663924ms)
+✔ cuota única de 12000 y año de 52 semanas (8.878039ms)
+✔ cuota dentro del rango y cambio posterior al cobro para año siguiente (5.02022ms)
+✔ presupuesto no mueve efectivo (0.218099ms)
+✔ gasto real y rechazo sin mutar (0.306125ms)
+✔ campaña cambia saldo y cofrades, sin límite artificial de acciones (0.340716ms)
+✔ Jueves Santo 2027 y 2028 se calculan correctamente (0.202975ms)
+✔ guardado separado, recuperación exacta (0.937382ms)
+✔ rechazo estado dañado (0.387073ms)
+✔ una sola modificación anual de cuota (7.662998ms)
+✔ compra y mantenimiento del inventario (0.793563ms)
+✔ 52 semanas, cuotas exactas, cero duplicados, gastos y conservación (27.155644ms)
+✔ centimos y cuotas tras campaña (1.074933ms)
+✔ cada acto solo una vez, recompensa al cierre de su semana (2.166456ms)
+✔ deuda y recuperación sin destitución (0.785501ms)
+✔ límite del almacén y protección (3.33484ms)
+✔ 12 temporadas, conciliación y 36 actos (1089.828378ms)
+✔ reserva, escritura concurrente e independencia del legado (1.887853ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1311.676049
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> vertical@0.17.0 test:viario
+> python audit/viarioP0.py && node audit/paso14.mjs
+
+Caras 28623 cantos 9999 solapes de área positiva 2 m² 7.800293199279797e-10
+Ambos estribos continuos, 83 perfiles por extremo, muros fuera del tablero
+Eje principal entre el nudo y el puente continuo. Normales, materiales y cambio de rasante OK
+Solape interno plaza -4.547473508864641e-13 con calzadas 0.0
+D6 · alcorques y semáforos en acera. E6 · pavimento sin solapes internos.
+Ida 22 segmentos, 234.71 m
+Vuelta 15 segmentos, 233.38 m
+terreno y mobiliario 116802 triángulos, 0 contactos
+puerta 4084 triángulos, 0 contactos
+orillas 5390 triángulos, 0 contactos
+puente 0 11367 triángulos, 0 contactos
+edificios 0 3381 triángulos, 0 contactos
+puente 1 29875 triángulos, 0 contactos
+edificios 1 6305 triángulos, 0 contactos
+
+1280 OK []
+390 OK []
+
+VIVEIRO / GALICIA
+Misericordia
+MANAGER
+Continuar
+Nueva partida
+Partidas guardadas
+Tutorial
+Logros y récords
+Enciclopedia cofrade
+Configuración
+Información y créditos
+Volver a la app oficial
+Reconstrucción parcial · © OpenStreetMap · ODbL · DGC · IGN
+16.998 €
+CAJA
+602
+COFRADES
+71 %
+SATISFACCIÓN
+29 ene 2027
+SEMANA 5 / 52
+1
+NIVEL
+Economía
+Irmandade
+Calendario
+Patrimonio
+Mercado
+Avanzar semana
+OK
+Reapertura OK
+HUD 844 390 OK
+HUD 667 375 OK
+HUD 390 844 OK
+HUD 1280 720 OK
+Cancelación OK
+Controles OK
+Exportación JSON OK
+benchmark.py ausente, medición independiente en audit/capilla.py
+Recuperación en contexto limpio OK
+
+Chromium táctil emulado, 390 × 844. Inicio, puente, gesto, Carlos V y regreso a capilla sin errores JS.
+
+1400 64 fichas OK
+390 64 fichas OK
+
+Objetos, mallas únicas y caras únicas 4158 552 872996
+Ponte 23 objetos, 18206 caras, 9 bóvedas, sin caras degeneradas
+Centro 91 objetos. Caras degeneradas []
+Centro 91 objetos. Caras degeneradas []
+Centro 57 objetos. Caras degeneradas []
+Blender 4.3.2
+
+Validación histórica del puente y sus capturas originales
+Atlas 64, 752 asignaciones, 8 edificios propios, eje continuo 180.787 m
+LOD 0 999 muestras interiores de eje, calzada nominal 8,30 m, distancia mínima eje a vértices a altura de ensayo 5.25 m
+LOD 1 999 muestras interiores de eje, calzada nominal 8,30 m, distancia mínima eje a vértices a altura de ensayo 5.25 m
+42 capturas válidas. Paso del volumen de ensayo por 12 posiciones por versión.
+
+SHA-256 Blender
+3566763ae297813bcdcebf3e92c950baa94f1e9bb8c94bcab05cef0a66002d0b
