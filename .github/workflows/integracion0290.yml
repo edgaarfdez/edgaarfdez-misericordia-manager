@@ -1,0 +1,23 @@
+name: Verificación de integración 0290
+on:
+  push:
+    branches: ['integracion/v0.29.0-astra-claude-altimetria']
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npm run build && npm test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: juego-${{ github.sha }}
+          path: Misericordia.html
+          if-no-files-found: error
