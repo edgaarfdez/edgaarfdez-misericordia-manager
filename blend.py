@@ -33,5 +33,34 @@ bump=nodes.new('ShaderNodeBump');bump.inputs['Distance'].default_value=.06
 links.new(noise.outputs['Fac'],bump.inputs['Height']);links.new(bump.outputs['Normal'],bs.inputs['Normal'])
 water.data.materials.clear();water.data.materials.append(m)
 bpy.ops.object.select_all(action='DESELECT')
+c=bpy.data.collections.new('Astra 0210 · H7 H8')
+bpy.context.scene.collection.children.link(c)
+for o in list(bpy.data.objects):
+ if o.name.startswith('Astra21_'):
+  for col in list(o.users_collection):col.objects.unlink(o)
+  c.objects.link(o)
+assert len(c.objects)==5
+for cell in ['B7','B8','C8','Viario']:
+ c=bpy.data.collections.new('Astra 0220 · '+cell)
+ bpy.context.scene.collection.children.link(c)
+ for o in list(bpy.data.objects):
+  if o.name.startswith('Astra22_'+cell):
+   for col in list(o.users_collection):col.objects.unlink(o)
+   c.objects.link(o)
+ assert len(c.objects)
+# Aplicar la distribución del maestro sin sobrescribir el original.
+layout=json.load(open('colecciones26.json'))
+root=bpy.context.scene.collection
+grid=bpy.data.collections.new("Viveiro · 64 cuadrículas");root.children.link(grid)
+for name in layout:
+ if name not in bpy.data.collections:
+  col=bpy.data.collections.new(name)
+  parent=bpy.data.collections.get('Viveiro · 64 cuadrículas') if len(name)==2 else None
+  (parent or root).children.link(col)
+for name,names in layout.items():
+ col=bpy.data.collections[name]
+ for n in names:
+  o=bpy.data.objects.get(n)
+  if o and n not in col.objects:col.objects.link(o)
 bpy.ops.file.pack_all()
-bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('Misericordia-0200.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('Revision-0260.blend'),compress=True)

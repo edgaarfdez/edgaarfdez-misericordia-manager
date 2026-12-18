@@ -55,10 +55,10 @@
   "ok": true,
   "info": {
    "claustros_con_tejado": {
-    "mediana_ms": 16.6
+    "mediana_ms": 16.7
    },
    "claustros_sin_tejado": {
-    "mediana_ms": 16.7
+    "mediana_ms": 17
    }
   }
  },

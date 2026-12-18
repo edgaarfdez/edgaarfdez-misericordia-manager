@@ -36,11 +36,6 @@ window.exportar=async()=>{
  for(const id of Object.keys(gis.build)){
   const b=batch();casa14(b,id,true);const m=b.mesh();m.name='Marina_'+id;scene.add(m)
  }
- const light=batch()
- light.block(-53.46,-.17,300.72,.105,2.7,.105,0x35444a)
- light.block(-53.46,2.48,300.72,.34,.74,.32,0x35444a)
- light.block(-53.46,3,300.89,.14,.14,.04,0xc45b41)
- const signal=light.mesh();signal.name='Semaforo_1227767482';scene.add(signal)
  const bank=batch();paseo14(bank,true);const quay=bank.mesh();quay.name='Marina_Orillas';scene.add(quay)
  for(const [k,h,c] of [['Auga',-4.4,0x366866],['Terra',-.16,0xa9a38b]]){
   const q=batch()
@@ -58,6 +53,7 @@ import roofs from './cubiertas.json'
 function patrimonio7(scene)
 {
  patrimonio25(scene)
+ scene.remove(scene.getObjectByName("Urbano_Muro_Porta_do_Valado"))
  auxiliares26(scene)
  for(let court of data.courts.filter(r=>['r2623080','r2625132'].includes(r[0]))){
   let b=batch();patios(b,[court])

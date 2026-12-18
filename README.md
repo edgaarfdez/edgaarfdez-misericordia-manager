@@ -1,4 +1,15 @@
-# Misericordia Manager
+# Misericordia Manager 0.26.0
+
+[Juego](Misericordia-0.26.0.html) · [Desarrollo y recuperación](DESARROLLO-COMUN.md) · [Matriz](MATRIZ-0260.md) · [Pruebas](Pruebas-0.26.0.txt) · [Atlas](Atlas-0.26.0.html)
+
+## Operación Viveiro · Astra 0.22.0 · B7, B8 y C8
+
+[Entrega](LEEME-0220.md) · [Pruebas](Astra-Pruebas-0220.txt) · [Registro](registro0220.csv)
+
+## Operación Viveiro · Astra 0.21.0 · H7 y H8
+
+[Entrega e integración](LEEME-0210.md) · [Pruebas](Astra-Pruebas-0210.txt) · [Registro](registro0210.csv)
+
 ## 0.25.0 · Concepcionistas, Gruta de Lourdes y perfeccionamiento urbano
 
 [Juego](Misericordia-0.25.0.html) · [Cambios](LEEME-0250.md) · [Pruebas](Pruebas-0.25.0.txt) · Comparativas: [Concepcionistas](Comparativa-Concepcionistas-0250.jpg), [Gruta](Comparativa-Gruta-Lourdes-0250.jpg), [Parque](Comparativa-Parque-Misericordia-0250.jpg), [Urbano](Comparativa-Urbano-0250.jpg) · [Claustros](Capturas-Claustros-0250.jpg)

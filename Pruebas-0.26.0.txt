@@ -1,0 +1,112 @@
+Misericordia Manager 0.26.0 · integración y recuperación
+Código de juego e278263ad1f5e8373e319e8a16613a07d8bdbf1f. Datos de origen y protocolo en DESARROLLO-COMUN.md.
+Se recuperaron HTML, maestro y cuatro láminas de Biblioteca. Se recompuso la fuente con el ZIP Astra y los archivos Git de Claude. La compilación final coincide byte por byte con el HTML conservado. El ZIP independiente de Claude no se encontró. Su HTML original coincidió con la compilación 0.25.0 en la auditoría inicial.
+La primera ejecución del Chromium del sistema falló al arrancar. La repetición con Chromium y SwiftShader terminó sin errores de consola.
+Pruebas anteriores a la interrupción, con registros originales perdidos durante el mantenimiento
+- 18/18 de cada origen. Prueba de interfaz, gallego, guardado, restauración, rotación y cuatro tamaños de pantalla.
+- 11/11 controles de tejados tras repetir por tiempo de espera. Comparación de 23 componentes con el generador de Claude, recreando GLB desde fuentes. El Blender 5.3 de origen no se pudo abrir directamente en 4.3.2.
+- 72 vistas de revisión, 20 contrastes de imagen con la rama correspondiente. Las cuatro láminas recuperadas contienen capturas reales. Revisión por muestreo, sin barrido de todas las colisiones.
+Rendimiento medido antes de la interrupción. WebGL SwiftShader 768 × 500, calidad media, tres calentamientos y mediana de siete renders sincronizados por lectura de píxel. Milisegundos. Sin medición en GPU física ni RAM.
+                    Astra 0220   Claude 0250   Común 0260
+Inicio instrumentado   6296         6717          6503
+Capilla                 302,3        350,9         310,5
+Betania                 152,0        123,3         144,2
+Concepcionistas         160,9        199,5         194,9
+Santa María             209,6        243,0         236,9
+Triángulos en Concepcionistas de 131084 en Claude a 63455 en común. Santa María de 128048 a 77131. No extrapolar a FPS de juego.
+Comprobaciones repetidas tras recuperar la fuente. Los tiempos de animación del test 25 usan otra metodología.
+
+> vertical@0.26.0 test
+> node --test test.mjs vertical.test.mjs
+
+✔ inicio 5000 EUR, 600, 20 EUR (7.863526ms)
+✔ cuota única de 12000 y año de 52 semanas (5.36663ms)
+✔ cuota dentro del rango y cambio posterior al cobro para año siguiente (3.171684ms)
+✔ presupuesto no mueve efectivo (0.322131ms)
+✔ gasto real y rechazo sin mutar (0.322732ms)
+✔ campaña cambia saldo y cofrades, sin límite artificial de acciones (0.435448ms)
+✔ Jueves Santo 2027 y 2028 se calculan correctamente (0.136415ms)
+✔ guardado separado, recuperación exacta (1.083193ms)
+✔ rechazo estado dañado (0.259474ms)
+✔ una sola modificación anual de cuota (2.058844ms)
+✔ compra y mantenimiento del inventario (0.268575ms)
+✔ 52 semanas, cuotas exactas, cero duplicados, gastos y conservación (24.786733ms)
+✔ centimos y cuotas tras campaña (0.893787ms)
+✔ cada acto solo una vez, recompensa al cierre de su semana (1.065392ms)
+✔ deuda y recuperación sin destitución (0.878275ms)
+✔ límite del almacén y protección (1.720459ms)
+✔ 12 temporadas, conciliación y 36 actos (980.945705ms)
+✔ reserva, escritura concurrente e independencia del legado (2.871702ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1180.974811
+
+> vertical@0.26.0 test:viario
+> python audit/viarioP0.py && node audit/paso14.mjs
+
+Caras 29321 cantos 9999 solapes de área positiva 15 m² 6.078150007342209e-09
+Ambos estribos continuos, 83 perfiles por extremo, muros fuera del tablero
+Eje principal entre el nudo y el puente continuo. Normales, materiales y cambio de rasante OK
+Solape interno plaza -4.547473508864641e-13 con calzadas 0.0
+D6 · alcorques y semáforos en acera. E6 · pavimento sin solapes internos.
+Ida 22 segmentos, 234.71 m
+Vuelta 15 segmentos, 233.38 m
+terreno y mobiliario 102356 triángulos, 0 contactos
+puerta 4084 triángulos, 0 contactos
+orillas 5390 triángulos, 0 contactos
+puente 0 11367 triángulos, 0 contactos
+edificios 0 3381 triángulos, 0 contactos
+puente 1 29875 triángulos, 0 contactos
+edificios 1 6305 triángulos, 0 contactos
+321495091 251.88 m². Faldones 12
+90000000000 21.3 m². Faldones 4
+G7 H7 111.655
+H6 H7 101.654
+H7 H8 101.654
+G8 H8 111.655
+60 copas libres. Lindes libres de edificios y viales. Tres ejes conectados y cubiertos.
+Seis pares de capturas
+19 huellas registradas, 3 conservadas, 16 intervenidas, 21 cuerpos. Verificación de envolventes nuevas, cubiertas y altura sobre rasante.
+B7 B8 101.654 m
+B8 C8 111.655 m
+B7 C7 111.655 m
+C8 C7 101.654 m
+B8 A8 111.655 m
+C8 D8 111.655 m
+27 ejes cubiertos ±2 cm. 25 copas fuera de vías y huellas. 10 tramos de cierre.
+OK  coches_sin_solape {'coches': 56, 'solapes': [], 'coches_oblicuos_jardin': False}
+OK  primera_persona_sin_boton 
+OK  objetos_nuevos []
+OK  sin_bloque_generico_concepcionistas 
+OK  paso_inferior_libre []
+OK  tejados_independientes {'capilla': {'quitado': True, 'repuesto': True, 'otros_abiertos': []}, 'santa-maria': {'quitado': True, 'repuesto': True, 'otros_abiertos': []}, 'claustros-sf': {'quitado': True, 'repuesto': True, 'otros_abiertos': []}}
+OK  tejados_registrados ['capilla', 'santa-maria', 'claustros-sf']
+OK  rendimiento_medido {'claustros_con_tejado': {'mediana_ms': 16.7}, 'claustros_sin_tejado': {'mediana_ms': 17}}
+OK  sin_errores_consola []
+FALLOS: []
+37/64 A1 A2 A3 B1 B2 B3 B7 B8 C1 C2 C3 C4 C5 C7 C8 D3 D4 D5 D6 D7 E3 E4 E5 E6 E7 F5 F6 F7 F8 G5 G6 G7 G8 H5 H6 H7 H8 · 752 registros únicos
+HTML SHA256 4731530df36d61c81cb893f1dd7956021897329ac6470bf9222784233f8b18d2
+Comparativa-Urbana-0260.jpg (2384, 4274)
+Comparativa-Patrimonio-0260.jpg (2384, 3696)
+Comparativa-Interiores-0260.jpg (2384, 4274)
+Comparativa-General-0260.jpg (2384, 3696)
+9/9 resultados del navegador y geometría
+4515 909 1199005
+['Arquitectura urbana', 'Astra 0210 · H7 H8', 'Astra 0220 · B7', 'Astra 0220 · B8', 'Astra 0220 · C8', 'Astra 0220 · Viario', 'Capilla de la Misericordia', 'Casa de Hermandad y ensayo', 'Concepcionistas', 'Correcciones urbanas', 'Cubiertas desmontables', 'Gruta de Lourdes', 'Imágenes provisionales', 'Marina · accesos y orillas', 'Mobiliario', 'Otros monumentos', 'Ponte da Misericordia · detalle', 'Red viaria', 'San Francisco · convento', 'San Francisco · iglesia', 'Santa María · exterior', 'Santa María · interior', 'Terreno y ría', 'Vegetación', 'Viveiro · 64 cuadrículas']
+Blender 4.3.2
+Read blend: "/workspace/scratch/5f8952507c20/u/Misericordia-Viveiro-0260.blend"
+
+Blender quit
+8b60e52573d16bf70db981b2e35cd10ebd3363e9fb49f998c39e40dc04939213  Misericordia-Viveiro-0260.blend
+Reexportación corregida tras detectar un semáforo y un muro repetidos en la copia intermedia. Comparación de nombres idéntica al maestro. Se conservan 4515 objetos de malla, 909 mallas distintas y 1199005 caras únicas. No se presupone identidad binaria entre exportaciones.
+4515 909 1199005
+['Arquitectura urbana', 'Astra 0210 · H7 H8', 'Astra 0220 · B7', 'Astra 0220 · B8', 'Astra 0220 · C8', 'Astra 0220 · Viario', 'Capilla de la Misericordia', 'Casa de Hermandad y ensayo', 'Concepcionistas', 'Correcciones urbanas', 'Cubiertas desmontables', 'Gruta de Lourdes', 'Imágenes provisionales', 'Marina · accesos y orillas', 'Mobiliario', 'Otros monumentos', 'Ponte da Misericordia · detalle', 'Red viaria', 'San Francisco · convento', 'San Francisco · iglesia', 'Santa María · exterior', 'Santa María · interior', 'Terreno y ría', 'Vegetación', 'Viveiro · 64 cuadrículas']
+Blender 4.3.2
+Read blend: "/workspace/scratch/5f8952507c20/u/Revision-0260.blend"
+
+Blender quit
