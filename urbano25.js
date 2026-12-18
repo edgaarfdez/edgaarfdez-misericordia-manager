@@ -401,8 +401,18 @@ export function quiosco(b) {
   for (let h = .8; h < 2.0; h += .42) ring(3.415, h, 3.415, h + .03, 0xb6a98f)
   // puerta en la cara este (hacia la travesía) y escalera de hierro en la cara sur
   b.block(x + .1, 0, z + 3.35, 1.0, 1.85, .12, 0x6a5a48)
-  for (let i = 0; i < 8; i++) b.block(x - 3.2 - i * .28, .28 * i, z - 1.0, .3, .28, 1.0, 0x6d6a64)
-  b.block(x - 4.1, 1.15, z - 1.5, 2.4, .05, .05, ironK, -.66)
+  // El peldaño más alto llega al borde de la plataforma, con zancas
+  // y pasamanos que siguen la subida hacia el centro del quiosco.
+  for(let i=0;i<8;i++){
+    const u=x-5.16+i*.28,alto=2.3*(i+1)/8
+    b.block(u,alto-.12,z-1,.30,.12,1,0x6d6a64)
+    for(const side of [-1,1]){
+      const zz=z-1+side*.47
+      b.block(u,i===0?-.12:alto-.41,zz,.29,i===0?alto+.12:.41,.055,ironK)
+      b.block(u,alto,zz,.03,.87,.03,ironK)
+      b.block(u,alto+.87,zz,.30,.04,.04,ironK)
+    }
+  }
   // columnas de fundición, barandilla calada y arcos de hierro
   const C = oct(3.25, 2.3)
   for (const [cx, , cz] of C) b.block(cx, 2.3, cz, .12, 3.4, .12, ironK)

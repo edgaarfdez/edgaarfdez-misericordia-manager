@@ -148,3 +148,25 @@ test('5.401 muestras de la trayectoria, mismo recorrido en planta y vehículo so
  assert(max<1e-8)
  console.log('Error máximo en el centro del vehículo, m',max)
 })
+
+test('Boca del paso inferior libre en las dos mallas del puente, sin descarte por shader',async()=>{
+ const result=await build({stdin:{contents:`
+   import {batch} from './urban'
+   import {anclaPuente} from './altimetria'
+   import {ponte} from './landro'
+   import {PASO,PASO_ANCLA} from './urbano25'
+   import * as T from 'three'
+   export function rayos(fine){
+     const m=ponte(()=>batch({ancla:anclaPuente(),puente:true}),fine)
+     m.updateMatrixWorld(true)
+     const hits=[]
+     for(const z of [-.9,0,.9])for(const h of [.6,1.2,1.6]){
+       const ray=new T.Raycaster(new T.Vector3(-74,PASO.suelo+PASO_ANCLA+h,488.45+z),new T.Vector3(1,0,0),0,16)
+       if(ray.intersectObject(m).length)hits.push([z,h])
+     }
+     return hits
+   }
+ `,resolveDir:process.cwd()},loader:{'.bin':'binary'},bundle:true,format:'esm',platform:'node',write:false})
+ const api=await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64'))
+ for(const fine of [false,true])assert.deepEqual(api.rayos(fine),[])
+})

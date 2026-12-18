@@ -1,3 +1,4 @@
+import {puente29} from './puente29.mjs'
 import {lodeiro,espacios28} from './lodeiro28'
 import zona28 from './lodeiro28.json'
 import {este,espacios27} from './este27'
@@ -17,7 +18,7 @@ import {dress} from "./canteria";
 import pitches from "./cubiertas.json";
 import {temple,courtyard,gallery} from "./patrimonio";
 import {conventoConcepcion} from "./concepcionistas";
-import {colegio,pasoInferior,parque,huecoSuelo,huecoPuente,noriega,huerta,PASO_ANCLA,HUECOS} from "./urbano25";
+import {colegio,pasoInferior,parque,huecoSuelo,PASO,noriega,huerta,PASO_ANCLA,HUECOS} from "./urbano25";
 import {santaMaria,SM_TREES,SM} from "./santamaria";
 import {santaMariaInterior} from "./santamaria_interior";
 import {convento} from "./convento";
@@ -121,7 +122,7 @@ export function batch(opciones = {}) {
   }
   function mesh() {
     let g = new T.BufferGeometry();
-    const fuera = opciones.modelo || soloModelo ? { pos, rgb } : desplazar(pos, rgb, anc, ALT, opciones.huecos);
+    const fuera = opciones.modelo || soloModelo ? { pos, rgb } : opciones.puente ? puente29(pos,rgb,anc,PASO,PASO_ANCLA) : desplazar(pos, rgb, anc, ALT, opciones.huecos);
     g.setAttribute("position", new T.Float32BufferAttribute(fuera.pos, 3));
     g.setAttribute("color", new T.Float32BufferAttribute(fuera.rgb, 3));
     g.computeVertexNormals();
@@ -430,8 +431,8 @@ export function urban(scene) {
     for(const [key,m] of coast)m.visible=near&&key===detail
     zona.visible=Math.hypot(x,z)<205+radius;
     if (!fixed.length) {
-      const deck=ponte(()=>batch({ancla:anclaPuente()}),false),portal=masonry(gate(batch({ancla:rigidoHuella(cuadro(-70.76,519.36,6),519.36,'media')})))
-      deck.name="Ponte_Misericordia";portal.name="Porta_Carlos_V";huecoPuente(deck.material)
+      const deck=ponte(()=>batch({ancla:anclaPuente(),puente:true}),false),portal=masonry(gate(batch({ancla:rigidoHuella(cuadro(-70.76,519.36,6),519.36,'media')})))
+      deck.name="Ponte_Misericordia";portal.name="Porta_Carlos_V"
       fixed.push(base(),deck,portal);
       for(const [id,tris] of Object.entries(pitches)){
         if(id==='r3394133'||id==='r2531121')continue   // cubiertas propias: convento.js y concepcionistas.js
@@ -479,7 +480,7 @@ export function urban(scene) {
     if(wharf)wharf.visible=atPort
     const visible=Math.hypot(x+64,Math.max(0,Math.abs(z-400)-91))<radius+22
     const high=visible&&v<125&&level>0
-    if(high&&!zoomBridge){zoomBridge=ponte(()=>batch({ancla:anclaPuente()}),true);huecoPuente(zoomBridge.material);scene.add(zoomBridge)}
+    if(high&&!zoomBridge){zoomBridge=ponte(()=>batch({ancla:anclaPuente(),puente:true}),true);scene.add(zoomBridge)}
     if(zoomBridge)zoomBridge.visible=high
     fixed[1].visible=visible&&!high
     let changed = false;

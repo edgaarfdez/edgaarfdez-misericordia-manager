@@ -22,9 +22,9 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e: errors.append(str(e)))
  p.add_init_script("""localStorage.setItem('mm.v02.settings',JSON.stringify({q:'medium'}));addEventListener('DOMContentLoaded',()=>{const c=k=>document.querySelector('[data-id="'+k+'"]').click();c('new');c('skip');document.querySelector('#play').style.display='none'})""")
  p.goto(Path('v28.html').resolve().as_uri(),timeout=120000);p.wait_for_function('()=>window.fly',timeout=120000)
- views={'Lourdes':[-126,729.6,2.5,.6,32,[-118.9,6.8,720.1,-126.15,3.8,729.6,47]],
+ views={'Lourdes':[-126,729.6,2.5,.6,32,[-125.4,4.2,722.5,-126.15,3.3,729.6,69]],
  'Noriega':[-154,495,2.1,.55,36,[-166,4.8,506,-153.83,4.5,495.04,48]],
- 'Paso':[-69,488,2.4,.53,30,[-79,.15,488.45,-58,-.35,488.6,58]],
+ 'Paso':[-69,488,2.4,.53,30,[-73.2,-.54,488.45,-58,-.52,488.5,65]],
  'Puente':[-64,400,1.08,.6,90,[-156,.5,400,-64,0,400,1050]],
  'Capilla':[0,0,-.6,.93,34],'SantaMaria':[-88,694,2.7,.91,65],'Claustros':[104,632,2,1.12,66],
  'Aerea':[-40,400,1.3,1,640,[-40,0,400,0,0,0,-462]]}
