@@ -25,7 +25,7 @@ def preview(im,k):
 def capture():
  # La misma instrumentación, resolución, calidad, GPU por software y tiempos de espera.
  V.RENDER+=''';window.measure.push(renderer.info.memory.geometries,renderer.info.memory.textures,renderer.info.programs.length,renderer.shadowMap.enabled,Array.from(city.active.values()).filter(o=>o.userData.fine).length,new Set((()=>{let a=[];scene.traverseVisible(o=>{if(o.isMesh)a.push(o.material)});return a})()).size)'''
- for name,base in zip(series,[root/'bases/a',root/'bases/c',root]):
+ for name,base in ([('Integrada',root)] if '--solo-integrada' in sys.argv else zip(series,[root/'bases/a',root/'bases/c',root])):
   os.chdir(base)
   d=dest/name;d.mkdir(exist_ok=True)
   subprocess.run(['node','build.mjs'],check=True)
@@ -34,6 +34,9 @@ def capture():
   assert not log['errores'],log['errores']
   assert all(log[v[0]][1]>0 for v in views)
   print('Vista, llamadas, triángulos, geometrías, texturas, programas, sombras, lotes finos, materiales')
+  if '--solo-integrada' in sys.argv:
+   (d/'metricas.json').unlink(missing_ok=True)
+   continue
   p=subprocess.run([sys.executable,str(root/'audit/pruebas28.py'),'--raiz',str(base),'--salida',str(d/'metricas.json')])
   print(name,'código de pruebas 28:',p.returncode)
   if (d/'metricas.json').exists():print(name,json.load(open(d/'metricas.json'))['_rendimiento'])
