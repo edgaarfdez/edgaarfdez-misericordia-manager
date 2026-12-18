@@ -4,8 +4,9 @@ on:
     branches: ['integracion/v0.29.0-astra-claude-altimetria']
 permissions:
   contents: read
+  actions: read
 jobs:
-  detalle:
+  preparar:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -26,25 +27,92 @@ jobs:
           python -m pip install numpy==1.26.4 pillow shapely pyproj playwright
           npm run build
           mkdir -p out
-      - run: python audit/detalle29.py
-      - if: always()
-        run: |
-          python - <<'PY'
-          from PIL import Image
-          import io,base64
-          from pathlib import Path
-          dest=Path('out')
-          im=Image.new('RGB',(1400,4*438),'#ffffff')
-          for i,n in enumerate(['Lourdes','Noriega','Paso','Puente','Capilla','SantaMaria','Claustros','Aerea']):
-           if not (dest/(n+'.png')).exists():continue
-           shot=Image.open(dest/(n+'.png')).convert('RGB');shot.thumbnail((700,437))
-           im.paste(shot,(i%2*700,i//2*438))
-          buf=io.BytesIO();im.save(buf,'JPEG',quality=78)
-          t=base64.b64encode(buf.getvalue()).decode()
-          for j in range(0,len(t),5000):print('PREVIEWD '+t[j:j+5000])
-          PY
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - uses: actions/download-artifact@v4
         with:
+          github-token: ${{ github.token }}
+          run-id: 50363064963
+          name: verificacion-0290
+          path: validado/qa
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50362519818
+          name: maestro-0290
+          path: validado/maestro
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50360977418
+          name: comparativa-0290
+          path: validado/vistas
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50363064963
+          name: rendimiento-0290
+          path: validado/bench
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50362035000
+          name: originales-0290
+          path: validado/originales
+      - name: Confirmar capturas completas antes de empaquetar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..30}; do
+            result=$(gh api repos/${{ github.repository }}/actions/runs/50363987225 --jq '.conclusion // "pending"')
+            if [ "$result" = "success" ]; then break; fi
+            if [ "$result" != "pending" ]; then exit 1; fi
+            sleep 10
+          done
+          test "$result" = "success"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50363987225
           name: detalle-0290
-          path: out/
+          path: validado/detalle
+      - run: |
+          find validado -maxdepth 2 -type f | sort
+          python audit/entrega29.py
+          cd entrega-0290 && sha256sum -c SHA256-0290.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Misericordia-0290
+          path: entrega-0290/
+          compression-level: 1
+          if-no-files-found: error
+  conservar:
+    needs: preparar
+    if: github.ref == 'refs/heads/integracion/v0.29.0-astra-claude-altimetria'
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Misericordia.html
+            /README.md
+      - uses: actions/download-artifact@v4
+        with:
+          name: Misericordia-0290
+          path: entrega-0290/
+      - name: Conservar en la rama candidata y verificar contra Git
+        run: |
+          (cd entrega-0290 && sha256sum -c SHA256-0290.txt)
+          cp entrega-0290/Misericordia-0.29.0.html Misericordia.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse -f -- Misericordia.html entrega-0290/*
+          git commit -m "0.29.0 · Conservar el HTML, el maestro, las capturas y las pruebas de la candidata"
+          git push origin HEAD:refs/heads/integracion/v0.29.0-astra-claude-altimetria
+          git rev-parse HEAD
+          mkdir control
+          git archive HEAD:entrega-0290 | tar -xf - -C control
+          cd control && sha256sum -c SHA256-0290.txt
