@@ -46,6 +46,7 @@ for name in ['Astra','Claude','Integrada']:
  assert n==23,(n,name)
 print('69 capturas completas')
 copy(Path('MATRIZ-CONSERVACION-0290.md'))
+for p in (dst/'Misericordia-0.29.0.html',dst/'Misericordia-Viveiro-0290.blend'):assert p.stat().st_size>1000000
 met=json.load(open(b/'rendimiento.json'))
 assert len(met)==3
 assert met['Integrada']['recorrido']['err']<.00001
@@ -70,12 +71,12 @@ report.extend(['','EJECUCIÓN EN LA RAMA DE INTEGRACIÓN', (qa/'out/estado.txt')
  'PRUEBAS HISTÓRICAS EN SUS BASES', (h/'originales.txt').read_text()])
 report.extend(['','Comparación cruzada de los tres ejecutables con la batería de Claude'])
 for nombre in ('Astra','Claude','Integrada'):
-    q=json.load(open(v/nombre/'metricas.json'))
+    q=json.load(open(qa/'out/juego.json' if nombre=='Integrada' else v/nombre/'metricas.json'))
     report.append(nombre+' · Incidencias '+json.dumps({k:item for k,item in q.items() if isinstance(item,dict) and item.get('ok') is False},ensure_ascii=False))
     nt=(v/nombre/'node.txt').read_text()
     report.append(nombre+' · '+str([x for x in nt.splitlines() if x.startswith(('# pass','# fail'))]))
-    if nombre!='Integrada':assert '# fail 0' in nt, nombre
-report.append('Las capturas triples se produjeron antes de corregir la comprobación de las rampas y la interpolación del vehículo, oculto durante esas capturas. Consultar arriba la ejecución definitiva sobre el código del ZIP.')
+    assert '# fail 0' in nt, nombre
+report.append('Las tres series se capturaron con el vehículo y la guía de recorrido ocultos. El ensayo de movimiento comprueba aparte la cota del vehículo.')
 report.append('Astra en solitario aún no contiene los jardines y la huerta de Claude. El resultado cruzado esperado se distingue del de la candidata.')
 save('Pruebas-0.29.0.txt','\n'.join(report))
 files=[Path(p) for p in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if p]
@@ -99,6 +100,9 @@ for lite in (True,False):
     assert not f.testzip()
     assert all(not n.startswith('blender-') for n in f.namelist())
     if lite:f.extractall('prueba-ligera')
+    else:
+        assert hashlib.sha256(f.read(html)).hexdigest()==debit(dst/html)
+        assert all(f.read(str(p))==p.read_bytes() for p in sources)
 run('npm','ci',cwd='prueba-ligera')
 run('npm','run','build',cwd='prueba-ligera')
 run('npm','test',cwd='prueba-ligera')

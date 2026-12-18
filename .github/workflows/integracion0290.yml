@@ -6,7 +6,7 @@ permissions:
   contents: read
   actions: read
 jobs:
-  capturas:
+  preparar:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -30,11 +30,78 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 50360977418
+          run-id: 50364997158
+          name: verificacion-0290
+          path: validado/qa
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50364997158
+          name: maestro-0290
+          path: validado/maestro
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50365087854
           name: comparativa-0290
-          path: out/
-      - run: python audit/comparar29.py --solo-integrada
+          path: validado/vistas
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50364997158
+          name: rendimiento-0290
+          path: validado/bench
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50362035000
+          name: originales-0290
+          path: validado/originales
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50364997158
+          name: detalle-0290
+          path: validado/detalle
+      - run: |
+          python audit/entrega29.py
+          cd entrega-0290 && sha256sum -c SHA256-0290.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: comparativa-0290
-          path: out/
+          name: Misericordia-0290
+          path: entrega-0290/
+          compression-level: 1
+          if-no-files-found: error
+  conservar:
+    needs: preparar
+    if: github.ref == 'refs/heads/integracion/v0.29.0-astra-claude-altimetria'
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Misericordia.html
+            /README.md
+            /entrega-0290/
+      - uses: actions/download-artifact@v4
+        with:
+          name: Misericordia-0290
+          path: entrega-0290/
+      - name: Conservar en la rama candidata y verificar contra Git
+        run: |
+          (cd entrega-0290 && sha256sum -c SHA256-0290.txt)
+          cp entrega-0290/Misericordia-0.29.0.html Misericordia.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse -f -- Misericordia.html entrega-0290/*
+          git commit -m "0.29.0 · Conservar el HTML, el maestro, las capturas y las pruebas de la candidata"
+          git push origin HEAD:refs/heads/integracion/v0.29.0-astra-claude-altimetria
+          git rev-parse HEAD
+          mkdir control
+          git archive HEAD:entrega-0290 | tar -xf - -C control
+          cd control && sha256sum -c SHA256-0290.txt
