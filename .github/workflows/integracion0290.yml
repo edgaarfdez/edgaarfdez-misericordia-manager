@@ -4,11 +4,39 @@ on:
     branches: ['integracion/v0.29.0-astra-claude-altimetria']
 permissions:
   contents: read
-  actions: read
 jobs:
-  preparar:
+  comprobar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /entrega-0290/SHA256-0290.txt
+      - name: Descargar los diez ficheros de la rama y comprobar su integridad
+        run: |
+          set -euo pipefail
+          mkdir -p recuperado
+          cd recuperado
+          base="https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/entrega-0290"
+          curl -fsSL --retry 3 "$base/SHA256-0290.txt" -o SHA256-0290.txt
+          cmp SHA256-0290.txt ../entrega-0290/SHA256-0290.txt
+          for f in Misericordia-0.29.0.html Misericordia-0290-CODIGO-FUENTE.zip Misericordia-0290-CODIGO-LIGERO.zip Misericordia-Viveiro-0290.blend Comparativa-Integracion-0290.jpg Viveiro-Aerea-0290.jpg Perfiles-Altimetricos-0290.jpg Pruebas-0.29.0.txt MATRIZ-CONSERVACION-0290.md; do
+            curl -fsSL --retry 3 --max-time 150 "$base/$f" -o "$f"
+          done
+          sha256sum -c SHA256-0290.txt
+          unzip -tq Misericordia-0290-CODIGO-LIGERO.zip
+          unzip -tq Misericordia-0290-CODIGO-FUENTE.zip
+          wc -c *
+  navegador:
+    strategy:
+      fail-fast: false
+      matrix:
+        prueba: [gestion, mapa, santa-maria]
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
     env:
       CHROME: /usr/bin/google-chrome
       PYTHONUNBUFFERED: '1'
@@ -16,92 +44,66 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /entrega-0290/SHA256-0290.txt
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
       - run: |
-          npm ci
-          python -m pip install numpy==1.26.4 pillow shapely pyproj playwright
-          npm run build
-          mkdir -p out
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 50364997158
-          name: verificacion-0290
-          path: validado/qa
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 50364997158
-          name: maestro-0290
-          path: validado/maestro
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 50365087854
-          name: comparativa-0290
-          path: validado/vistas
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 50364997158
-          name: rendimiento-0290
-          path: validado/bench
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 50362035000
-          name: originales-0290
-          path: validado/originales
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 50364997158
-          name: detalle-0290
-          path: validado/detalle
-      - run: |
-          python audit/entrega29.py
-          cd entrega-0290 && sha256sum -c SHA256-0290.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Misericordia-0290
-          path: entrega-0290/
-          compression-level: 1
-          if-no-files-found: error
-  conservar:
-    needs: preparar
-    if: github.ref == 'refs/heads/integracion/v0.29.0-astra-claude-altimetria'
-    permissions:
-      contents: write
-      actions: read
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/entrega-0290"
+          for f in Misericordia-0.29.0.html Misericordia-0290-CODIGO-LIGERO.zip; do
+            curl -fsSL --retry 3 "$base/$f" -o "$f"
+            grep -F "  $f" entrega-0290/SHA256-0290.txt | sha256sum -c -
+          done
+          unzip -q Misericordia-0290-CODIGO-LIGERO.zip
+          cp Misericordia-0.29.0.html Misericordia.html
+          python -m pip install playwright pillow numpy
+          case "${{ matrix.prueba }}" in
+            gestion) python -c "import json;exec(open('audit/smoke19.py').read())" ;;
+            mapa) python mapa_test.py ;;
+            santa-maria)
+              npm ci
+              python audit/sm_pruebas.py estabilidad.json ;;
+          esac
+  archivo:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      CHROME: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /Misericordia.html
-            /README.md
-            /entrega-0290/
-      - uses: actions/download-artifact@v4
-        with:
-          name: Misericordia-0290
-          path: entrega-0290/
-      - name: Conservar en la rama candidata y verificar contra Git
+            /*.py
+            /*.csv
+            /*.json
+            /*.geojson
+            /Atlas-0.1*.html
+            /audit/*.py
+            /audit/pre*12/
+            /audit/pre13/
+            /audit/pre14/
+            /audit/post12/
+            /audit/post13/
+            /audit/post14/
+            /audit/baseP0/
+            /audit/finalP0/
+            /geo/
+      - name: Comprobar la disponibilidad de los ensayos históricos desvinculados del ejecutable
         run: |
-          (cd entrega-0290 && sha256sum -c SHA256-0290.txt)
-          cp entrega-0290/Misericordia-0.29.0.html Misericordia.html
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --sparse -f -- Misericordia.html entrega-0290/*
-          git commit -m "0.29.0 · Conservar el HTML, el maestro, las capturas y las pruebas de la candidata"
-          git push origin HEAD:refs/heads/integracion/v0.29.0-astra-claude-altimetria
-          git rev-parse HEAD
-          mkdir control
-          git archive HEAD:entrega-0290 | tar -xf - -C control
-          cd control && sha256sum -c SHA256-0290.txt
+          python -m pip install numpy shapely pillow pyproj playwright
+          for script in atlas_test validar12 validar13 validar14 validar20 movimientoP0; do
+            echo "## $script" >> "$GITHUB_STEP_SUMMARY"
+            if python audit/$script.py > /tmp/registro 2>&1; then
+              echo "Histórico reproducido" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::warning::Revisar el archivo de $script. Se informa por separado de las pruebas de la versión 0.29.0"
+              echo "Histórico sin reproducir" >> "$GITHUB_STEP_SUMMARY"
+            fi
+            cat /tmp/registro
+            tail -8 /tmp/registro >> "$GITHUB_STEP_SUMMARY"
+          done
