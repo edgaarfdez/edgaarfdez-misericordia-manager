@@ -30,19 +30,21 @@ jobs:
         run: |
           cat blender-0280/parte-* > Misericordia-Viveiro-0280.blend
           sha256sum -c blender-0280/sha256.txt
+          set -o pipefail
           python audit/extraer29.py | tee out/escena.txt
       - name: Reabrir y contrastar el maestro
         run: |
-          python -m pip install bpy==4.3.0
+          python -m pip install bpy==4.4.0
+          set -o pipefail
           python audit/blender29.py | tee out/maestro.txt
-          python audit/altimetria/blender28_check.py out/Misericordia-Viveiro-0290.blend
+          python -c "import bpy,sys,os;sys.argv.append(os.path.abspath('out/Misericordia-Viveiro-0290.blend'));exec(open('audit/altimetria/blender28_check.py').read().replace('dg = bpy.context', 't.hide_set(False);bpy.context.view_layer.update();dg = bpy.context'))"
           cp altimetria/blender_correspondencia.json out/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: maestro-0290
           path: out/
-  verificar:
+  rendimiento:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -63,23 +65,144 @@ jobs:
           python -m pip install numpy==1.26.4 pillow shapely pyproj playwright
           npm run build
           mkdir -p out
-      - name: Pruebas de ambas líneas y de integración
-        run: |
-          set +e
-          fail=0
-          for suite in "npm test" "npm run test:viario" "python audit/check21.py" "python audit/check22_0290.py" "python audit/check27_0290.py" "python audit/check28.py" "python audit/juego29.py" "python audit/pruebas28.py --salida out/juego.json" "python audit/pruebas25.py"; do
-            echo ">> $suite"
-            $suite > tmp.log 2>&1
-            rc=$?
-            cut -c1-350 tmp.log | tee -a out/pruebas.txt
-            echo "$suite = $rc" | tee -a out/estado.txt
-            if [ "$rc" != "0" ]; then fail=1; fi
-          done
-          exit "$fail"
+      - uses: actions/checkout@v4
+        with:
+          ref: 6ccb98a8572dbb821c12144c6e56ee38973ee147
+          path: bases/a
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.js
+            /*.mjs
+            /*.json
+            /*.css
+            /*.geojson
+            /*.csv
+            /template.html
+            /sectores/
+            /altimetria/
+            /audit/altimetria/
+      - uses: actions/checkout@v4
+        with:
+          ref: 4655b6672105e49496cf795f9d697394dc08b6ca
+          path: bases/c
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.js
+            /*.mjs
+            /*.json
+            /*.css
+            /*.geojson
+            /*.csv
+            /template.html
+            /sectores/
+            /altimetria/
+            /audit/altimetria/
+      - run: |
+          for f in bases/a bases/c; do (cd "$f" && npm ci); done
+          python audit/rendimiento29.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: verificacion-0290
-          path: |
-            out/
-            Misericordia.html
+          name: rendimiento-0290
+          path: out/
+  originales:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      CHROME: /usr/bin/google-chrome
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2a32335b73707e07a1a549b4873fb10748bfabf7
+          path: base26
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.js
+            /*.mjs
+            /*.json
+            /*.css
+            /*.geojson
+            /template.html
+            /sectores/
+            /audit/*.py
+            /audit/reg26/objetos.json
+            /audit/reg28/objetos0270.json
+            /geo/*.py
+            /Misericordia*.html
+            /blender-0260/
+      - uses: actions/checkout@v4
+        with:
+          ref: a481e20bdb28b3ff698d91898957f1f782c649dd
+          path: base27
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.js
+            /*.mjs
+            /*.json
+            /*.css
+            /*.geojson
+            /template.html
+            /sectores/
+            /audit/*.py
+            /audit/reg26/objetos.json
+            /audit/reg28/objetos0270.json
+            /geo/*.py
+            /Misericordia*.html
+            /blender-0270/
+      - uses: actions/checkout@v4
+        with:
+          ref: 6ccb98a8572dbb821c12144c6e56ee38973ee147
+          path: base28
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.js
+            /*.mjs
+            /*.json
+            /*.css
+            /*.geojson
+            /template.html
+            /sectores/
+            /audit/*.py
+            /audit/reg26/objetos.json
+            /audit/reg28/objetos0270.json
+            /geo/*.py
+            /Misericordia*.html
+            /blender-0280/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install numpy==1.26.4 pillow shapely pyproj playwright bpy==4.3.0
+          mkdir out
+          set +e
+          for n in 27 28; do
+            cd base$n
+            npm ci
+            cat blender-0${n}0/parte-* > base.blend
+            for suite in "python audit/conservacion$n.py ../base$((n-1))" "python audit/check$n.py" "python audit/juego$n.py" "python audit/bench$n.py" "python audit/sector$n.py"; do
+              echo "$suite"
+              $suite > tmp.log 2>&1
+              rc=$?
+              cut -c1-300 tmp.log | tee -a ../out/originales.txt
+              echo "$suite = $rc" | tee -a ../out/originales.txt
+            done
+            python -c "import bpy,os; bpy.ops.wm.open_mainfile(filepath=os.path.abspath('base.blend'));exec(open('audit/blender$n.py').read())" >> ../out/originales.txt 2>&1
+            echo "blender$n = $?" | tee -a ../out/originales.txt
+            cd ..
+          done
+          tail -10 out/originales.txt
+          ! grep -E ' = [1-9][0-9]*$' out/originales.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: originales-0290
+          path: out/

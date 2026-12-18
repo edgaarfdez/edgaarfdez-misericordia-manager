@@ -60,16 +60,22 @@ with open('vertices.f32','rb') as f:
             for c in orig[r['name']]:
                 if o.name not in group(c).objects:group(c).objects.link(o)
         r['obj']=o.name;r['hash']=digest(xyz);r['bounds']=[xyz.min(0).tolist(),xyz.max(0).tolist()]
-        if o.name=='Terreno_MDT':o.hide_render=True;o.hide_viewport=True
+        if o.name=='Terreno_MDT':o.hide_render=True;o.display_type="WIRE";o.hide_set(True)
     assert not f.read(1)
 # Referencias registrales independientes para patios, agrupaciones y excepciones.
+terrain=bpy.data.objects['Terreno_MDT']
+terrain.hide_set(False);bpy.context.view_layer.update()
 for row in csv.DictReader(open('Edificios-0280.csv',encoding='utf-8-sig'),delimiter=';'):
     k=row['ID'];o=bpy.data.objects.new('ID_'+k,None)
     group('Registro · 752 identificadores').objects.link(o);place(o,k)
     o.empty_display_size=.3;o.hide_viewport=True;o.hide_render=True
     o['malla_individual']=k in keys
-    o.location=(float(row['X']),-float(row['Z']),0)
-    o['tipo']='Centro de inventario en planta, sin cota de construcción'
+    x,y=float(row['X']),-float(row['Z'])
+    hit,p,_,_=terrain.ray_cast(Vector((x,y,500)),Vector((0,0,-1)))
+    assert hit,k
+    o.location=(x,y,p.z)
+    o['tipo']='Centro de inventario sobre el MDT, sin definir el anclaje del edificio'
+terrain.hide_set(True)
 for r in csv.DictReader(open(out/'controles.csv')):
     o=bpy.data.objects.new('PC_'+r['id'],None);group('Puntos de control').objects.link(o)
     o.location=(float(r['x']),-float(r['z']),float(r['suelo_mdt'])-4.37)
@@ -92,7 +98,7 @@ for r in rows:
     assert digest(v)==r['hash'],r
     if r['id'] in owners:assert o['id_osm']==r['id'] and o['cuadricula']==owners[r['id']]
 assert len([r for r in rows if r['name'].startswith(('Este27_','Lodeiro28_'))])==96
-t=O['Terreno_MDT'];t.hide_viewport=False;bpy.context.view_layer.update()
+t=O['Terreno_MDT'];t.hide_viewport=False;t.hide_set(False);bpy.context.view_layer.update()
 diff=[]
 for o in bpy.data.collections['Puntos de control'].objects:
     x,y,z=o.location
