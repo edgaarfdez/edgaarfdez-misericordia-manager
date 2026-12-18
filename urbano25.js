@@ -6,7 +6,7 @@
 //  · Muro de la Porta do Valado: lienzo de mampostería adosado a la torre, con plataforma y
 //    barandilla de acceso a la puerta alta (foto de Fernando Patacona, marzo de 2026). Sustituye a la
 //    casita genérica que el generador levantaba sobre la huella OSM 187975700.
-import { correccion, anclaPuente } from './altimetria'
+import { correccion, anclaPuente, registrarPlataforma } from './altimetria'
 const brick = 0x8f4b38, brick2 = 0x9c5641, coping = 0xb9b2a6, zinc = 0x9aa2a4, zinc2 = 0x838b8e,
   gateRed = 0xb3262a, rubble = [0x8d8272, 0x9a8e7c, 0x7f7465, 0xa49884, 0x877b6b], rail = 0x7d8386
 
@@ -178,6 +178,14 @@ const arranque = (x, z) => correccion(x, z) - PASO_ANCLA
 const t01 = v => Math.min(1, Math.max(0, v))
 export const rasanteSur = x => { const t = t01((x + 130.2) / 58.2), a = arranque(-130.2, 484); return a + (PASO.suelo - a) * t }
 export const rasanteNorte = x => { const t = t01((-31 - x) / 28), a = arranque(-31, 489); return a + (PASO.suelo - a) * t }
+// Superficies transitables del paso inferior: las rampas sustituyen al terreno; bajo el estribo hay dos niveles
+// (tablero del puente arriba, túnel abajo) y el túnel se consulta con transitable(x, z, 'inferior').
+{
+  const [S, Tn, N] = HUECOS, en = ([x0, x1, z0, z1], x, z) => x > x0 && x < x1 && z > z0 && z < z1
+  registrarPlataforma('Rampa sur del paso inferior', (x, z) => en(S, x, z), x => rasanteSur(x) + PASO_ANCLA)
+  registrarPlataforma('Rampa norte del paso inferior', (x, z) => en(N, x, z), x => rasanteNorte(x) + PASO_ANCLA)
+  registrarPlataforma('Túnel del paso inferior', (x, z) => en(Tn, x, z), () => PASO.suelo + PASO_ANCLA, 'inferior')
+}
 const muelleSur = x => 480.82 + (x + 72.56) * (4.13 / 116.22)
 export function pasoInferior(b) {
   const P = PASO, y = P.suelo

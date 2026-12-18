@@ -67,6 +67,8 @@ try:
                 const h=rc.intersectObjects(__scene.children,true).filter(i=>i.object.visible&&!i.object.isInstancedMesh&&!/Ponte_Misericordia/.test(i.object.name))[0];if(h)out.push([dz,dy,+h.distance.toFixed(2),h.object.name||'?'])}
               return {suelo,altitud:suelo===null?null:suelo+4.37,obstaculos:out}}""")
             check('paso_inferior_libre', info['suelo'] is not None and not info['obstaculos'], info)
+            nv = p.evaluate("()=>({tunel:__altimetria.niveles(-65.7,488.45),rampa:__altimetria.transitable(-100,486).superficie,llano:__altimetria.niveles(0,0)})")
+            check('niveles_superpuestos', len(nv['tunel']) == 2 and len(nv['llano']) == 1 and 'Rampa' in nv['rampa'], nv)
         # Tejados independientes
         def roof(id, on):
             p.evaluate(f"__roofs.toggle('{id}',{str(on).lower()})"); p.evaluate("fly([" + {'capilla': '0,0,-.6,.56,26', 'santa-maria': '-88,694,2.7,.6,60', 'claustros-sf': '104,632,2,.62,62'}[id] + "])")

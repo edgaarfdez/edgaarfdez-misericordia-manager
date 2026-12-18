@@ -18,12 +18,14 @@ export function rigidoEdificio(poly, z, h) {
   return Math.max(lo, hi - .6 * (h || 6)) - Hmodelo(z)
 }
 // Superficies transitables superpuestas (puente, paso inferior...): se registran al construirlas.
+// nivel 'unico': sustituye al terreno; 'inferior': solo cuando se pide el nivel bajo (túneles bajo un tablero).
 const plataformas = []
-export function registrarPlataforma(nombre, dentro, y) { plataformas.push({ nombre, dentro, y }) }
-export function transitable(x, z) {
-  for (const p of plataformas) if (p.dentro(x, z)) return { y: p.y(x, z), superficie: p.nombre }
-  return { y: suelo(x, z), superficie: 'terreno' }
+export function registrarPlataforma(nombre, dentro, y, nivel = 'unico') { plataformas.push({ nombre, dentro, y, nivel }) }
+export function transitable(x, z, nivel = 'superior') {
+  for (const p of plataformas) if ((p.nivel === 'unico' || p.nivel === nivel) && p.dentro(x, z)) return { y: p.y(x, z), superficie: p.nombre }
+  return { y: suelo(x, z), superficie: nivel === 'inferior' ? 'terreno (sin nivel inferior)' : 'terreno' }
 }
+export const niveles = (x, z) => [...new Set([transitable(x, z).y, transitable(x, z, 'inferior').y].map(v => +v.toFixed(3)))]
 export const altitudReal = (y) => y + ALT.Y0
 
 // Adaptación de los objetos que no salen de batch() (modelo de la capilla, jardines, coches, sombras...).

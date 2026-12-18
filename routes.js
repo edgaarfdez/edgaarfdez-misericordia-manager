@@ -1,3 +1,4 @@
+import { transitable, pendiente } from './altimetria'
 import * as T from "three";
 import data from "./sector.json";
 import { within } from "./district";
@@ -28,7 +29,7 @@ export function sectorManager(scene) {
             ...data.road[347190255][1].slice().reverse(),
             ...data.road[395907284][1].slice().reverse().slice(1, -1),
           ]
-    ).map(([x, z]) => new T.Vector3(x, 0.18, z));
+    ).map(([x, z]) => new T.Vector3(x, transitable(x, z).y + 0.18, z));   // 0.28.0: sobre la superficie transitable real
     if (!pts.every((p) => within(p.x, p.z))) throw Error("Fuera de zona");
     const curve = new T.CatmullRomCurve3(pts);
     g.userData.path = curve;
@@ -57,8 +58,10 @@ export function sectorManager(scene) {
       dir = g.userData.path.getTangentAt(f);
     if (!within(p.x, p.z)) return false;
     g.userData.probe.position.copy(p);
-    g.userData.probe.position.y = 0.75;
+    g.userData.probe.position.y = transitable(p.x, p.z).y + 0.75;
+    // el cuerpo sigue vertical; solo se registra la pendiente del tramo (preparada para la fatiga de portadores)
     g.userData.probe.rotation.y = Math.atan2(dir.x, dir.z);
+    g.userData.pendiente = pendiente(p.x, p.z).valor;
     return true;
   }
   return { load, unload, step, active };

@@ -1,3 +1,4 @@
+import {usarModelo} from './urban';usarModelo(true)   // 0.28.0: el maestro se conserva en espacio de modelo
 // Exporta el patrimonio reconstruido (0.25.0): Santa María, San Francisco y su convento con los claustros,
 // Concepcionistas y Gruta de Lourdes, y las correcciones urbanas de la 0.25.0, para edición en Blender.
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'

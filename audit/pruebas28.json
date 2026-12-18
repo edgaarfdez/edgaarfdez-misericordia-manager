@@ -4,6 +4,7 @@
   "info": null
  },
  "_nombres": [
+  "Arbolado_y_mobiliario",
   "ArcoAltar",
   "ArcoEntrada",
   "Casa_Hermandad_y_ensayo",
@@ -129,9 +130,9 @@
      75,
      391
     ],
-    "terreno": -4.21,
-    "objetivo": 3.06,
-    "sup": 0.06
+    "terreno": -4.19,
+    "objetivo": 3.04,
+    "sup": 0.04
    },
    {
     "cam": [
@@ -229,7 +230,7 @@
      141.8,
      7
     ],
-    "terreno": -1.4,
+    "terreno": -1.41,
     "objetivo": 3.91,
     "sup": 0.91
    },
@@ -251,6 +252,19 @@
    "suelo": -1.6370701789855957,
    "altitud": 2.7329298210144044,
    "obstaculos": []
+  }
+ },
+ "niveles_superpuestos": {
+  "ok": true,
+  "info": {
+   "tunel": [
+    1.165,
+    -1.637
+   ],
+   "rampa": "Rampa sur del paso inferior",
+   "llano": [
+    -1.082
+   ]
   }
  },
  "tejados_independientes": {
@@ -284,68 +298,68 @@
   }
  },
  "_rendimiento": {
-  "carga_s": 7.3,
-  "html_bytes": 7963665,
-  "memoria_js_mb": 236,
+  "carga_s": 6.8,
+  "html_bytes": 7965573,
+  "memoria_js_mb": 226,
   "escena": {
-   "mallas": 211,
-   "vertices": 4749423,
-   "triangulos": 1590564
+   "mallas": 212,
+   "vertices": 4513869,
+   "triangulos": 1512046
   },
   "vistas": {
    "capilla": {
-    "mediana_ms": 16.6,
-    "llamadas": 72,
-    "triangulos": 349618
+    "mediana_ms": 16.7,
+    "llamadas": 73,
+    "triangulos": 367477
    },
    "puente": {
-    "mediana_ms": 16.7,
-    "llamadas": 8,
-    "triangulos": 125811
+    "mediana_ms": 16.6,
+    "llamadas": 9,
+    "triangulos": 144154
    },
    "casco": {
     "mediana_ms": 16.6,
-    "llamadas": 57,
-    "triangulos": 548607
+    "llamadas": 58,
+    "triangulos": 526744
    },
    "general": {
     "mediana_ms": 16.6,
-    "llamadas": 78,
-    "triangulos": 873149
+    "llamadas": 79,
+    "triangulos": 825782
    }
   }
  },
  "rendimiento_medido": {
   "ok": true,
   "info": {
-   "carga_s": 7.3,
-   "html_bytes": 7963665,
-   "memoria_js_mb": 236,
+   "carga_s": 6.8,
+   "html_bytes": 7965573,
+   "memoria_js_mb": 226,
    "escena": {
-    "mallas": 211,
-    "vertices": 4749423,
-    "triangulos": 1590564
+    "mallas": 212,
+    "vertices": 4513869,
+    "triangulos": 1512046
    },
    "vistas": {
     "capilla": {
-     "mediana_ms": 16.6,
-     "llamadas": 72,
-     "triangulos": 349618
+     "mediana_ms": 16.7,
+     "llamadas": 73,
+     "triangulos": 367477
     },
     "puente": {
-     "mediana_ms": 16.7,
-     "llamadas": 8,
-     "triangulos": 125811
+     "mediana_ms": 16.6,
+     "llamadas": 9,
+     "triangulos": 144154
     },
     "casco": {
      "mediana_ms": 16.6,
-     "llamadas": 57,
-     "triangulos": 548607
+     "llamadas": 58,
+     "triangulos": 526744
     },
     "general": {
      "mediana_ms": 16.6,
-     "llamadas": 78,
-     "triangulos": 873149
+     "llamadas": 79,
+     "triangulos": 825782
     }
    }
   }

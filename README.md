@@ -2,6 +2,10 @@
 
 [Juego](Misericordia-0.26.0.html) · [Desarrollo y recuperación](DESARROLLO-COMUN.md) · [Matriz](MATRIZ-0260.md) · [Pruebas](Pruebas-0.26.0.txt) · [Atlas](Atlas-0.26.0.html)
 
+## 0.28.0 · Operación Viveiro Altimetría
+
+Terreno real a partir del MDT50cm del IGN (vuelo 2024), con escala vertical 1:1. Incluye un sistema global de alturas (`altimetria.js`); edificios y monumentos como cuerpos rígidos asentados en el terreno; el puente con su perfil real; el paso inferior con dos niveles; validación con 367 puntos de control (EAM 0,13 m y RMSE 0,20 m frente al MDT) y archivo de Blender georreferenciado. Ver [LEEME-0280.md](LEEME-0280.md), [Comparativa-Altimetria-General-0280.jpg](Comparativa-Altimetria-General-0280.jpg) y [altimetria/validacion.json](altimetria/validacion.json).
+
 ## Operación Viveiro · Astra 0.22.0 · B7, B8 y C8
 
 [Entrega](LEEME-0220.md) · [Pruebas](Astra-Pruebas-0220.txt) · [Registro](registro0220.csv)

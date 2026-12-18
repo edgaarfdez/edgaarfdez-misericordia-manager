@@ -1,3 +1,4 @@
+import {usarModelo} from './urban';usarModelo(true)   // 0.28.0: el maestro se conserva en espacio de modelo
 import {patrimonio25} from './editar25'
 import {auxiliares26} from './urban'
 import {export22} from './norte22'

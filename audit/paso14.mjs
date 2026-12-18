@@ -3,8 +3,9 @@
 import {build} from 'esbuild'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const result=await build({stdin:{contents:`
-import {base,gate,batch,routePath,district} from './urban'
+const result=await build({loader:{'.bin':'binary'},stdin:{contents:`
+import {base,gate,batch,routePath,district,usarModelo} from './urban'
+usarModelo(true)   // 0.28.0: comprobación geométrica en espacio de modelo
 import {ponte} from './landro'
 import {paseo14} from './marina14'
 import data from './city.json'

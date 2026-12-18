@@ -93,7 +93,7 @@ pts = [p for p in pts if edge.contains(Point(p[1], p[2]))]
 # --- Medida en el juego -------------------------------------------------------------------------------
 MEDIR = r'''(pts)=>{
   const T=__T,suelo=[];__scene.updateMatrixWorld(true)
-  __scene.traverse(o=>{if(o.isMesh&&o.userData.suelo&&o.geometry?.attributes?.position)suelo.push(o)})
+  __scene.traverse(o=>{if(o.isMesh&&['base','paseo12','ribeira','atrio','Paso_inferior_Ponte'].includes(o.userData.suelo)&&o.geometry?.attributes?.position)suelo.push(o)})
   const C=6,bins=new Map(),key=(i,j)=>i*100003+j
   for(const o of suelo){const p=o.geometry.attributes.position,a=p.array,mw=o.matrixWorld,ident=mw.equals(new T.Matrix4())
     const v=new T.Vector3()
@@ -145,6 +145,7 @@ CALLES = {n: cadena(n) for n in ['Rúa Pastor Díaz', 'Rúa María Sarmiento', '
                                   'Avenida Nicolás Cora Montenegro', 'Rúa Alfolies', 'Calexón do Muro', 'Rúa da Misericordia', 'Avenida de Galicia',
                                   'Travesía da Marina', 'Rúa Irmáns Vilar Ponte', 'Avenida Martín Ledesma']}
 CALLES = {k: v for k, v in CALLES.items() if len(v) > 1}
+CALLES['Tablero del puente (eje, Misericordia → Carlos V)'] = [(-64.4, 330), (-64.4, 410), (-64.4, 488), (-66, 505), (-70.8, 519.4)]
 
 def main():
     V.build()

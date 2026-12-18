@@ -61,6 +61,11 @@ const colors = new Map(),
 // batch(): triángulos sueltos con color por vértice. Altimetría (0.28.0): cada triángulo lleva un ancla;
 // NaN = se adapta al terreno vértice a vértice; número = cuerpo rígido que sube o baja en bloque.
 // batch({ancla}) fija el ancla de todo el lote; b.anchor(v) la cambia; b.block pequeño es rígido por sí mismo.
+// Exportaciones al maestro de Blender (editar*.js): espacio de modelo, sin corrección altimétrica, para no
+// mezclar el maestro 0.26.0 con la 0.28.0. La geometría asentada en el terreno se exporta con
+// audit/altimetria/blender28.py desde el juego ejecutado.
+let soloModelo = false;
+export const usarModelo = (v = true) => { soloModelo = v; };
 export function batch(opciones = {}) {
   let pos = [],
     rgb = [],
@@ -112,7 +117,7 @@ export function batch(opciones = {}) {
   }
   function mesh() {
     let g = new T.BufferGeometry();
-    const fuera = opciones.modelo ? { pos, rgb } : desplazar(pos, rgb, anc, ALT, opciones.huecos);
+    const fuera = opciones.modelo || soloModelo ? { pos, rgb } : desplazar(pos, rgb, anc, ALT, opciones.huecos);
     g.setAttribute("position", new T.Float32BufferAttribute(fuera.pos, 3));
     g.setAttribute("color", new T.Float32BufferAttribute(fuera.rgb, 3));
     g.computeVertexNormals();
@@ -130,7 +135,7 @@ export function batch(opciones = {}) {
 function base() {
   let b = batch({ huecos: HUECOS });
   b.flat(data.edge,()=>-4.8,0x275662)
-  mobiliario26(b)
+  const objetos=batch();mobiliario26(objetos)
   for (let p of data.land) b.flat(p, (z) => -0.16, 0x999e76);
   // Terrain east of the break in grade is clipped in the generator
   b.flat(data.hill, (z) => H(z) - 0.12, 0xb7ac94);
@@ -159,15 +164,16 @@ function base() {
       );
   }
   const corrales=batch();patios(corrales,data.courts)
-  espacios(b,H)
-  arboles26(b)
+  espacios(b,H,objetos)
+  arboles26(objetos)
   praza(b,H)
   viario(b)
-  paseo(b,H,data)
+  paseo(b,H,data,objetos)
   let surface = b.mesh();
   surface.castShadow = false;
   surface.userData.suelo = 'base';
   const bloques=corrales.mesh();bloques.name='Patios_de_manzana';surface.add(bloques);
+  const sueltos=objetos.mesh();sueltos.name='Arbolado_y_mobiliario';surface.add(sueltos);
   const m = sectorizar(estuary(surface));
   huecoSuelo(m.material);   // 0.25.0: plaza baja y túnel del estribo del puente
   return m;

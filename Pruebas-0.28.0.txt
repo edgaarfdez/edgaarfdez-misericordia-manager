@@ -1,0 +1,14 @@
+Misericordia Manager 0.28.0 · Operación Viveiro Altimetría · pruebas del 18-12-2026
+(Chrome + SwiftShader, sin GPU; Node 22; Blender 5.3.1 como módulo bpy)
+
+npm test ................................ 29/29 (18 de gestión + 11 de altimetría)
+npm run test:viario ..................... OK (espacio de modelo)
+python3 audit/check21.py ................ OK
+python3 audit/check22.py ................ OK
+python3 audit/smoke19.py ................ OK (salida 0)
+python3 audit/tejados.py ................ TODO OK
+python3 audit/pruebas28.py .............. 10/10 (audit/pruebas28.json)
+python3 audit/altimetria/validar.py ..... 367 puntos; MDT50cm EAM 0,126 m, RMSE 0,198 m; MDT02 independiente EAM 0,192 m, RMSE 0,373 m
+audit/altimetria/blender28_check.py ..... Blender ↔ juego: media 0,010 m, P95 0,160 m (257 puntos de suelo)
+Capturas: audit/alt28-pre (base) y audit/alt28-post (0.28.0), sin errores de consola.
+Sustituidas: audit/pruebas25.py y audit/integracion26.py (cotas absolutas e igualdad con el HTML de la 0.26.0).

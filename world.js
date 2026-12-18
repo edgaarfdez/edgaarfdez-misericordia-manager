@@ -5,7 +5,7 @@ const fit=frame(mapData.edge)
 import { sectorManager } from "./routes";
 import { profiles } from "./optimize";
 import { urban, fits, contains as within, H, places, routePath, anclaTemplo } from "./urban";
-import { suelo, transitable, adaptarEscena, rigidoHuella, prepararTopografia, modoTopografia, aUTM, pendiente } from "./altimetria";
+import { suelo, transitable, adaptarEscena, rigidoHuella, prepararTopografia, modoTopografia, aUTM, pendiente, niveles, perfil } from "./altimetria";
 import * as T from "three";
 import { IN as SMI, SM_FIGURES } from "./santamaria_interior";
 import { SM } from "./santamaria";
@@ -179,6 +179,7 @@ export function world(canvas, onSelect, marker) {
   }
   window.addEventListener("resize", resize);
   // Inspección topográfica de desarrollo (0.28.0): solo por consola, sin acceso en la interfaz del jugador.
+  window.__altimetria = { suelo, transitable, niveles, pendiente, perfil }   // consulta de desarrollo
   {
     let marcas = null, clic = null
     window.__topografia = (modo, datos) => {
