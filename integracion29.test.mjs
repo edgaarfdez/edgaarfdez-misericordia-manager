@@ -6,6 +6,8 @@ import {build} from 'esbuild'
 import {A} from './audit/altimetria/cargar.mjs'
 const json=f=>JSON.parse(fs.readFileSync(f))
 test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara y tejados',()=>{
+ const original=Buffer.from(fs.readFileSync('world.js','utf8').replace("import {recorrido29} from './recorrido29.mjs'\n",'').replace("  const path = recorrido29(T,routePath,transitable);\n","  const path = new T.CurvePath();\n  routePath.slice(1).forEach(([x, z], i) => {\n    const [u, v] = routePath[i];\n    path.add(\n      new T.LineCurve3(\n        new T.Vector3(u, transitable(u, v).y + 0.93, v),\n        new T.Vector3(x, transitable(x, z).y + 0.93, z),\n      ),\n    );\n  });\n"))
+ assert.equal(createHash('sha1').update('blob '+original.length+'\0').update(original).digest('hex'),'19a05e2552af9dc51d74fa282c972ad13f43886f')
  for (const [f,id] of [
  [
   "atlas.geojson",
@@ -58,10 +60,6 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
  [
   "tejados.js",
   "617077227dbb05f273a9ac791b980543fd43e783"
- ],
- [
-  "world.js",
-  "19a05e2552af9dc51d74fa282c972ad13f43886f"
  ]
 ]) {
    const b=fs.readFileSync(f)
@@ -129,4 +127,24 @@ test('48 edificios específicos · cubiertas rígidas y apoyos en el lote del ju
    n++
  }
  assert.equal(n,48);console.log(n,'lotes comprobados y',vertices,'vértices rígidos')
+})
+
+test('5.401 muestras de la trayectoria, mismo recorrido en planta y vehículo sobre la rasante',async()=>{
+ const {recorrido29}=await import('./recorrido29.mjs')
+ const T=await import('three')
+ const result=await build({stdin:{contents:"import './urbano25';export {transitable} from './altimetria'",resolveDir:process.cwd()},loader:{'.bin':'binary'},bundle:true,format:'esm',platform:'node',write:false})
+ const {transitable}=await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64'))
+ const {points}=json('sectores/itinerario.json')
+ assert.deepEqual(points[0],points.at(-1))
+ const path=recorrido29(T,points,transitable)
+ let max=0
+ for(let i=0;i<=5400;i++){
+   const t=i/5400,p=path.getPoint(t),q=T.CurvePath.prototype.getPoint.call(path,t)
+   assert.equal(p.x,q.x);assert.equal(p.z,q.z)
+   const h=p.y-transitable(p.x,p.z).y
+   max=Math.max(max,Math.abs(h-.93))
+   assert(h>1.35/2)
+ }
+ assert(max<1e-8)
+ console.log('Error máximo en el centro del vehículo, m',max)
 })

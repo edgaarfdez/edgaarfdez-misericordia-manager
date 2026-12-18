@@ -1,3 +1,4 @@
+import {recorrido29} from './recorrido29.mjs'
 import {setTide} from './landro'
 import {frame} from './bounds.mjs'
 import mapData from './city.json'
@@ -58,16 +59,7 @@ export function world(canvas, onSelect, marker) {
   const gpuName = String(
     gl.getParameter(gpu ? gpu.UNMASKED_RENDERER_WEBGL : gl.RENDERER),
   );
-  const path = new T.CurvePath();
-  routePath.slice(1).forEach(([x, z], i) => {
-    const [u, v] = routePath[i];
-    path.add(
-      new T.LineCurve3(
-        new T.Vector3(u, transitable(u, v).y + 0.93, v),
-        new T.Vector3(x, transitable(x, z).y + 0.93, z),
-      ),
-    );
-  });
+  const path = recorrido29(T,routePath,transitable);
   const car = new T.Mesh(
     new T.BoxGeometry(1.2, 1.35, 2.4),
     new T.MeshStandardMaterial({ color: 0xffae33 }),
