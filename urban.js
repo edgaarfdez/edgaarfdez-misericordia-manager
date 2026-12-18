@@ -1,3 +1,4 @@
+import {especiales,templos} from './registro26'
 import {norte,espacios} from './norte22'
 import {campo21} from './chamorro'
 import {viario,sectorizar} from './viarioP0'
@@ -10,7 +11,13 @@ import {barrio,replaced} from './barrio'
 import {centro,praza,signals} from './centro15'
 import {dress} from "./canteria";
 import pitches from "./cubiertas.json";
-import {temple,courtyard,convent,gallery} from "./patrimonio";
+import {temple,courtyard,gallery} from "./patrimonio";
+import {conventoConcepcion} from "./concepcionistas";
+import {colegio,pasoInferior,parque} from "./urbano25";
+import {santaMaria,SM_TREES} from "./santamaria";
+import {santaMariaInterior} from "./santamaria_interior";
+import {convento} from "./convento";
+import {sanFrancisco} from "./sanfrancisco";
 import grades from "./categorias.json";
 import extra from "./volumes.json";
 import * as T from "three";
@@ -108,25 +115,7 @@ export function batch() {
 function base() {
   let b = batch();
   b.flat(data.edge,()=>-4.8,0x275662)
-  for(const [id,type,roadX,roadZ] of data.items){
-    // El nodo OSM indica el cruce. Situar el soporte fuera del eje y del paso de peatones.
-    const lateral=id==='1227767482'&&type==='traffic_signals'
-    const [x,z]=signals[id] || (lateral?[-53.46,300.72]:[roadX,roadZ])
-    if(furniture.has(id))continue
-    const y=H(z),B=b.block
-    if(type==='bench'){
-      for(const dx of [-.65,.65]) B(x+dx,y-.16,z,.1,.59,.4,iron)
-      B(x,y+.4,z,1.78,.09,.48,0xa9744d)
-      B(x,y+.49,z+.21,1.78,.4,.08,0x906044)
-    }else if(type==='drinking_water') B(x,y-.15,z,.48,1.14,.42,stone)
-    else{
-      const lamp=type==='street_lamp'
-      B(x,y-.17,z,.105,lamp?4:2.7,.105,iron)
-      B(x,y+(lamp?3.8:2.48),z,.34,lamp?.42:.74,.32,lamp?0xffefbf:iron)
-      if(lamp)B(x,y+4.22,z,.44,.08,.44,iron)
-      else B(x,y+3,z+.17,.14,.14,.04,0xc45b41)
-    }
-  }
+  mobiliario26(b)
   for (let p of data.land) b.flat(p, (z) => -0.16, 0x999e76);
   // Terrain east of the break in grade is clipped in the generator
   b.flat(data.hill, (z) => H(z) - 0.12, 0xb7ac94);
@@ -156,26 +145,7 @@ function base() {
   }
   patios(b,data.courts)
   espacios(b,H)
-  for (let [x, z] of data.trees) {
-    // En Cervantes los dos alcorques se sitúan en la acera del mercado.
-    if(x===64.53&&z===537.05)x=67.1;
-    if(x===62.64&&z===544.42)x=64.63;
-    if(treeSites.has(x+','+z))continue
-    let y = H(z);
-    b.block(x, y - 0.2, z, 0.24, 3.8, 0.24, 0x765741);
-    const seed=x*.53+z*.91,scale=1+.14*Math.sin(seed)
-    function crown(i,k){
-      const theta=i*Math.PI/4,phi=k*Math.PI/4
-      const r=scale*Math.sin(phi)*(1.79+.26*Math.cos(theta*3+seed+k))
-      return [x+r*Math.cos(theta)+.25*Math.sin(seed)*k/4,y+4.19-scale*2.08*Math.cos(phi),z+r*Math.sin(theta)]
-    }
-    for(let i=0;i<8;i++)for(let j=0;j<4;j++){
-      const color=[0x476547,0x547743,0x659050,0x749451][j]
-      const a=crown(i,j),b1=crown(i+1,j),c=crown(i+1,j+1),d=crown(i,j+1)
-      if(j>0)b.tri(a,b1,c,color)
-      if(j<3)b.tri(a,c,d,color)
-    }
-  }
+  arboles26(b)
   praza(b,H)
   viario(b)
   paseo(b,H,data)
@@ -394,19 +364,12 @@ export function urban(scene) {
   const tiles = new Map(),
     fixed = [],
     active = new Map();
-  const churches=data.buildings.filter(row=>['151228821','151229065'].includes(row[0]))
-  const shells=new Map(),interiors=new Map()
+  const churches=data.buildings.filter(row=>templos.has(row[0]))
+  const shells=new Map(),parts=new Map()
+  // Herramienta de auditoría: oculta la cubierta de una iglesia. Ya no genera
+  // interiores genéricos; los interiores reales se ven con el sistema de tejados.
   function cutaway(id,enabled){
-    if(!shells.has(id))return
-    const roof=shells.get(id)
-    roof.visible=!enabled
-    if(enabled&&!interiors.has(id)){
-      const interior=temple(batch,churches.find(r=>r[0]===id),H,'interior')
-      scene.add(interior);interiors.set(id,interior)
-    }
-    if(!enabled&&interiors.has(id)){
-      const m=interiors.get(id);scene.remove(m);m.material.dispose();m.geometry.dispose();interiors.delete(id)
-    }
+    if(shells.has(id))shells.get(id).visible=!enabled
   }
   for (const original of [...data.buildings,...extra.models,["r2588568",[],294,560],["r8113888",[],-297.56,667.3],["r2627706",[],-158.41,623.74],["r2627707",[],-215.62,538.27]]) {
     const row=original.slice(), levels=extra.levels[row[0]];
@@ -437,6 +400,7 @@ export function urban(scene) {
       deck.name="Ponte_Misericordia";portal.name="Porta_Carlos_V"
       fixed.push(base(),deck,portal);
       for(const [id,tris] of Object.entries(pitches)){
+        if(id==='r3394133'||id==='r2531121')continue   // cubiertas propias: convento.js y concepcionistas.js
         const raft=batch(),h=H(data.courts.find(row=>row[0]===id)[3])+11
         for(const tri of tris)raft.tri(...tri.map(([x,y,z])=>[x,h+y,z]),id==='r2531121'?0x535363:0x505664)
         const m=raft.mesh()
@@ -444,10 +408,27 @@ export function urban(scene) {
         fixed.push(m)
       }
       for(const row of churches){
-        const roof=temple(batch,row,H,'cubierta')
-        shells.set(row[0],roof)
-        fixed.push(dress(temple(batch,row,H,'estructura')),roof)
+        // Santa María do Campo usa el modelo de santamaria.js (intervención exterior/02).
+        const sm=row[0]==='151228821',sf=row[0]==='151229065',build=sm?santaMaria:sf?sanFrancisco:temple
+        const roof=build(batch,row,H,'cubierta'),body=dress(build(batch,row,H,'estructura'))
+        shells.set(row[0],roof);parts.set(row[0]+':cubierta',roof);parts.set(row[0]+':estructura',body)
+        fixed.push(body,roof)
+        if(sm){const floor=dress(santaMaria(batch,row,H,'pavimento'),9);floor.castShadow=false;fixed.push(floor,santaMaria(batch,row,H,'arbolado'))}
+        if(sf){
+          const floor=dress(sanFrancisco(batch,row,H,'pavimento'),9);floor.castShadow=false;fixed.push(floor)
+          // Convento de San Francisco (0.24.0): sustituye al bloque genérico del patio r3394133.
+          const body=dress(convento(batch,row,H,'estructura')),roof=convento(batch,row,H,'cubierta'),yard=convento(batch,row,H,'patios')
+          parts.set('r3394133:estructura',body);parts.set('r3394133:cubierta',roof);parts.set('r3394133:patios',yard)
+          fixed.push(body,roof,yard)
+        }
       }
+      // Concepcionistas y Gruta de Lourdes (0.25.0): sustituyen al patio genérico r2531121.
+      for(const part of ['estructura','cubierta','gruta','entorno']){
+        const m=conventoConcepcion(batch,H,part);if(part==='estructura')dress(m);parts.set('r2531121:'+part,m);fixed.push(m)
+      }
+      {const q=batch();colegio(q,H);const m=q.mesh();m.name='Cierre_CEIP_Lois_Tobio';parts.set('colegio:cierre',m);fixed.push(m)}
+      {const q=batch();parque(q);const m=q.mesh();m.name='Parque_infantil_Misericordia';parts.set('parque:juegos',m);fixed.push(m)}
+      {const q=batch();pasoInferior(q);const m=q.mesh();m.name='Paso_inferior_Ponte';parts.set('ponte:paso',m);fixed.push(m)}
       scene.add(...fixed);
     }
 
@@ -488,8 +469,20 @@ export function urban(scene) {
     }
     return changed;
   }
+  // Interior recorrible de Santa María do Campo (se crea al entrar por primera vez).
+  function santaInterior(){
+    const row=churches.find(r=>r[0]==='151228821'),g=new T.Group()
+    g.name='Santa_Maria_interior'
+    for(const part of ['muros','techo','mobiliario','imagenes','vanos']){
+      let m=santaMariaInterior(batch,row,H,part)
+      if(part==='muros')m=dress(m,4)
+      g.add(m);g.userData[part]=m
+    }
+    return g
+  }
   return {
-    update,cutaway,
+    update,cutaway,santaInterior,
+    part:(id,name)=>parts.get(id+':'+name),
     active,
     select(ray) {
       let hit = ray.intersectObjects(
@@ -514,10 +507,9 @@ export const routePath = itinerary.points;
 
 export function patios(b,courts){
   for (let [id, name, x, z, rings, tris] of courts) {
-    if(id==="r2588568"||id==="r8113888"||id==="r2627706"||id==="r2627707")continue;
+    if(especiales.has(id))continue;
     const h = H(z) + 11;
     if(!pitches[id])for (let tri of tris) b.flat(tri, () => h, 0x555462);
-    if(id==='r2531121')convent(b,H)
     for (let p of rings)
       if(id==='r3394133' && p===rings[2])courtyard(b,p,H,h)
       else
@@ -558,4 +550,62 @@ export function patios(b,courts){
             );
       }
   }
+}
+
+export function mobiliario26(b){const B=b.block
+  for(const [id,type,roadX,roadZ] of data.items){
+    // El nodo OSM indica el cruce. Situar el soporte fuera del eje y del paso de peatones.
+    const lateral=id==='1227767482'&&type==='traffic_signals'
+    const [x,z]=signals[id] || (lateral?[-53.46,300.72]:[roadX,roadZ])
+    if(furniture.has(id))continue
+    const y=H(z),B=b.block
+    if(type==='bench'){
+      for(const dx of [-.65,.65]) B(x+dx,y-.16,z,.1,.59,.4,iron)
+      B(x,y+.4,z,1.78,.09,.48,0xa9744d)
+      B(x,y+.49,z+.21,1.78,.4,.08,0x906044)
+    }else if(type==='drinking_water') B(x,y-.15,z,.48,1.14,.42,stone)
+    else{
+      const lamp=type==='street_lamp'
+      B(x,y-.17,z,.105,lamp?4:2.7,.105,iron)
+      B(x,y+(lamp?3.8:2.48),z,.34,lamp?.42:.74,.32,lamp?0xffefbf:iron)
+      if(lamp)B(x,y+4.22,z,.44,.08,.44,iron)
+      else B(x,y+3,z+.17,.14,.14,.04,0xc45b41)
+    }
+  }
+}
+export function arboles26(b){
+  for (let [x, z] of data.trees) {
+    // En Cervantes los dos alcorques se sitúan en la acera del mercado.
+    if(x===64.53&&z===537.05)x=67.1;
+    if(x===62.64&&z===544.42)x=64.63;
+    if(treeSites.has(x+','+z)||SM_TREES.some(([a,c])=>a===x&&c===z))continue
+    let y = H(z);
+    b.block(x, y - 0.2, z, 0.24, 3.8, 0.24, 0x765741);
+    const seed=x*.53+z*.91,scale=1+.14*Math.sin(seed)
+    function crown(i,k){
+      const theta=i*Math.PI/4,phi=k*Math.PI/4
+      const r=scale*Math.sin(phi)*(1.79+.26*Math.cos(theta*3+seed+k))
+      return [x+r*Math.cos(theta)+.25*Math.sin(seed)*k/4,y+4.19-scale*2.08*Math.cos(phi),z+r*Math.sin(theta)]
+    }
+    for(let i=0;i<8;i++)for(let j=0;j<4;j++){
+      const color=[0x476547,0x547743,0x659050,0x749451][j]
+      const a=crown(i,j),b1=crown(i+1,j),c=crown(i+1,j+1),d=crown(i,j+1)
+      if(j>0)b.tri(a,b1,c,color)
+      if(j<3)b.tri(a,c,d,color)
+    }
+  }
+}
+
+export function auxiliares26(scene){
+ const ids=new Set(["129208827", "129208828", "129208838", "1298820145", "148952810", "151347026", "186044851", "194776560", "194776566", "194776567", "194776570", "194776981", "194776986", "196526935", "196526936", "196526937", "196526940", "196526941", "196526942", "196526943", "196864355", "196864364", "196864369", "196865778", "196865780", "196865783", "196865784", "204522090", "204522091", "204522092", "204522093", "204522095", "204522096", "204522098", "204522099", "204522101", "206371442", "219485064", "237826315", "237996869", "237996871", "237996873", "237996875", "237996877", "237996878", "237996879", "321701227", "321701271", "327307702", "768383852", "860663490", "860663491"])
+ for(const original of [...data.buildings,...extra.models]){
+  const row=original.slice(),id=row[0]
+  if(!ids.delete(id))continue
+  if(extra.levels[id]){row[5]=extra.levels[id];row[4]=row[5]*3+.6}
+  const m=district([row],true);m.name='Urbano26_'+id;scene.add(m)
+ }
+ if(ids.size)throw Error([...ids].join(','))
+ for(const [name,fn] of [['Vegetacion26',arboles26],['Mobiliario26',mobiliario26],['Rasante26',b=>b.flat(data.hill,z=>H(z)-.12,0xb7ac94)]]){
+ const b=batch();fn(b);const m=b.mesh();m.name=name;scene.add(m)
+ }
 }

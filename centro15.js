@@ -2,6 +2,7 @@ import {casa21,export21} from './chamorro'
 import south from './fg20.json'
 import real from './fg19.json'
 import {valado,prado} from './valado19'
+import {muroValado} from './urbano25'
 import casco from './fg18.json'
 import fg from './fg17.json'
 import {lotes,casaPraza,praza16} from './patrimonio16'
@@ -11,6 +12,7 @@ export const signals={'1970232369':[53,524.12],'4512038535':[58,515.74],'7999569
 export function centro(b,id,H,fine){
  if(casa21(b,id,H,fine))return true
  if(id==='151332265'){valado(b,H,fine);return true}
+ if(id==='187975700'){muroValado(b,H,fine);return true}   // 0.25.0: muro, no vivienda
  if(south[id]){if(id==='r8113888')lannion(b,H);for(const r of south[id])cuerpo(b,id,H,fine,r);return true}
  if(real[id]){
   for(const row of real[id])cuerpo(b,id,H,fine,row)
@@ -316,7 +318,7 @@ export function export15(scene,batch,H){
  export21(scene,batch,H)
  for(const [id,a] of Object.entries({...stock,...lotes,...fg,...casco,...real,...south})){
   const b=batch();centro(b,id,H,true)
-  const m=b.mesh();m.name=(south[id]?"FG20_":real[id]?"FG19_":casco[id]?"FG18_":fg[id]?'FG17_':lotes[id]?'F6_':'Centro15_')+id+'_'+(a.t||a[0].t);scene.add(m)
+  const m=b.mesh();m.name=(south[id]?"FG20_":real[id]?"FG19_":casco[id]?"FG18_":fg[id]?'FG17_':lotes[id]?'F6_':'Centro15_')+id+'_'+ (id==='187975700'?'muralla':(a.t||a[0].t));scene.add(m)
  }
  const b=batch();praza(b,H);const m=b.mesh();m.name='Centro15_Praza';scene.add(m)
 }

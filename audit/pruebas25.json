@@ -1,0 +1,69 @@
+{
+ "coches_sin_solape": {
+  "ok": true,
+  "info": {
+   "coches": 56,
+   "solapes": [],
+   "coches_oblicuos_jardin": false
+  }
+ },
+ "primera_persona_sin_boton": {
+  "ok": true,
+  "info": null
+ },
+ "objetos_nuevos": {
+  "ok": true,
+  "info": []
+ },
+ "sin_bloque_generico_concepcionistas": {
+  "ok": true,
+  "info": null
+ },
+ "paso_inferior_libre": {
+  "ok": true,
+  "info": []
+ },
+ "tejados_independientes": {
+  "ok": true,
+  "info": {
+   "capilla": {
+    "quitado": true,
+    "repuesto": true,
+    "otros_abiertos": []
+   },
+   "santa-maria": {
+    "quitado": true,
+    "repuesto": true,
+    "otros_abiertos": []
+   },
+   "claustros-sf": {
+    "quitado": true,
+    "repuesto": true,
+    "otros_abiertos": []
+   }
+  }
+ },
+ "tejados_registrados": {
+  "ok": true,
+  "info": [
+   "capilla",
+   "santa-maria",
+   "claustros-sf"
+  ]
+ },
+ "rendimiento_medido": {
+  "ok": true,
+  "info": {
+   "claustros_con_tejado": {
+    "mediana_ms": 16.6
+   },
+   "claustros_sin_tejado": {
+    "mediana_ms": 16.7
+   }
+  }
+ },
+ "sin_errores_consola": {
+  "ok": true,
+  "info": []
+ }
+}

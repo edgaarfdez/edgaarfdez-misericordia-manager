@@ -28,6 +28,7 @@ import {
   Trophy,
   House,
   DoorOpen,
+  Eye,
 } from "lucide";
 import { balance, CATALOG, CATEGORIES } from "./engine.mjs";
 import { fresh, events, play, verify } from "./simulation.mjs";
@@ -137,6 +138,20 @@ function row(a, b) {
 }
 const action = (title, fn, id, primary = false, icon) =>
   button(panel, title, icon, fn, id, primary ? "cta" : "");
+// Opción contextual del sistema de tejados desmontables (0.24.0).
+function roofAction(id, reopen, primary = true) {
+  const off = game.tejadoAbierto(id);
+  action(
+    off ? t("Mostrar tejado", "Amosar tellado") : t("Quitar tejado", "Quitar tellado"),
+    () => {
+      game.tejado(id);
+      reopen();
+    },
+    "roof-" + id,
+    primary,
+    off ? House : Eye,
+  );
+}
 function field(title, v, type = "number", options = []) {
   let label = el(panel, "label", title),
     i = el(label, type === "select" ? "select" : "input");
@@ -360,15 +375,17 @@ function draw() {
       "",
       true,
     );
-    button(
-      cam,
-      game.inside ? "Exterior" : "Interior",
-      game.inside ? House : DoorOpen,
-      toggle,
-      "inside",
-      "",
-      true,
-    );
+    // Entrada a interiores en primera persona: solo si la modalidad está activa (config.js).
+    if (game.primeraPersona)
+      button(
+        cam,
+        game.inside ? "Exterior" : "Interior",
+        game.inside ? House : DoorOpen,
+        toggle,
+        "inside",
+        "",
+        true,
+      );
     mark();
   }
 }
@@ -515,8 +532,8 @@ function open(id) {
     case "tutorial":
       p(
         t(
-          "Arrastra para recorrer el entorno. Usa la rueda o pellizca para acercarte. Gira con dos dedos, Q y E o el botón de rotación. Pulsa la capilla para entrar.",
-          "Arrastra para percorrer a contorna. Usa a roda ou belisca para achegarte. Xira con dous dedos, Q e E ou o botón de rotación. Preme a capela para entrar.",
+          "Arrastra para recorrer el entorno. Usa la rueda o pellizca para acercarte. Gira con dos dedos, Q y E o el botón de rotación. Pulsa la capilla o Santa María y elige «Quitar tejado» para ver su interior.",
+          "Arrastra para percorrer a contorna. Usa a roda ou belisca para achegarte. Xira con dous dedos, Q e E ou o botón de rotación. Preme a capela ou Santa María e escolle «Quitar tellado» para ver o seu interior.",
         ),
       );
       p(
@@ -527,9 +544,10 @@ function open(id) {
       );
       if (!home)
         action(
-          t("1 · Visitar el interior", "1 · Visitar o interior"),
+          t("1 · Ver el interior sin tejado", "1 · Ver o interior sen tellado"),
           () => {
-            game.pose("interior");
+            game.view(false);
+            game.tejado("capilla", true);
             ring();
             step = 1;
             open("place");
@@ -647,7 +665,7 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.22.0 Astra");
+      h("Misericordia Manager · 0.26.0");
       p(
         "Relieve / Relevo · MDT05 © Instituto Geográfico Nacional (IGN) · CC BY 4.0",
       );
@@ -748,15 +766,17 @@ function open(id) {
           "tour2",
           true,
         );
-      action(
-        game.inside
-          ? t("Ver exterior", "Ver exterior")
-          : t("Entrar en la capilla", "Entrar na capela"),
-        toggle,
-        "roof",
-        step !== 1,
-        DoorOpen,
-      );
+      if (game.primeraPersona)
+        action(
+          game.inside
+            ? t("Ver exterior", "Ver exterior")
+            : t("Entrar en la capilla", "Entrar na capela"),
+          toggle,
+          "enter",
+          false,
+          DoorOpen,
+        );
+      roofAction("capilla", () => open("place"), step !== 1);
       go("assets");
       go("agenda");
       break;
@@ -797,6 +817,8 @@ function open(id) {
           "Modelo provisional · Cartografía © OpenStreetMap · ODbL",
         ),
       );
+      for (const r of game.tejados)
+        if (r.landmark === landmark) roofAction(r.id, () => open("site"));
       action(
         t("Centrar cámara", "Centrar cámara"),
         () => {
@@ -817,6 +839,17 @@ function open(id) {
         ],
       );
       nav.id = "town";
+      for (const r of game.tejados)
+        action(
+          (r.abierto ? t("Mostrar tejado · ", "Amosar tellado · ") : t("Quitar tejado · ", "Quitar tellado · ")) + r.nombre,
+          () => {
+            game.tejado(r.id);
+            open("layers");
+          },
+          "roof-list-" + r.id,
+          false,
+          r.abierto ? House : Eye,
+        );
       nav.onchange = () => {
         if (nav.value !== "") {
           game.fly(+nav.value);
@@ -887,8 +920,13 @@ function open(id) {
           ["side", "Lateral"],
           ["rear", t("Posterior", "Posterior")],
           ["above", "Aérea"],
-          ["interior", "Interior · Planta"],
-          ["altar", "Altar"],
+          ...(game.primeraPersona
+            ? [["entrada","Interior · Entrada"],["retablo","Retablo"],["cupula","Cúpula"],["ecce","Ecce-Homo"],["clemencia",t("Clemencia · estudio aislado","Clemencia · estudo illado")],["regreso",t("Desde el altar","Desde o altar")],
+               ["sm-entrada","Santa María · Nave"],["sm-altar","Santa María · Desde el altar"],["sm-calvario","Santa María · Capilla del Calvario"]]
+            : []),
+          ["interior", t("Capilla · sin tejado", "Capela · sen tellado")],
+          ["altar", t("Altar · sin tejado", "Altar · sen tellado")],
+          ["sm-planta", t("Santa María · sin tejado", "Santa María · sen tellado")],
         ],
       );
       preset.onchange = () => {

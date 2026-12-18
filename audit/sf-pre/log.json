@@ -1,0 +1,60 @@
+{
+ "views": {
+  "01_aerea_cenital": [
+   15,
+   138751,
+   82,
+   15
+  ],
+  "02_fachada_oeste": [
+   22,
+   133073,
+   87,
+   15
+  ],
+  "03_cabecera_desde_el_este": [
+   49,
+   256779,
+   93,
+   16
+  ],
+  "04_avenida_cervantes_oeste": [
+   19,
+   117331,
+   93,
+   16
+  ],
+  "05_avenida_cervantes_este": [
+   47,
+   237469,
+   94,
+   16
+  ],
+  "06_plaza_oeste_noroeste": [
+   28,
+   153951,
+   98,
+   16
+  ],
+  "07_vista_juego": [
+   17,
+   143079,
+   98,
+   16
+  ],
+  "08_vista_juego_cercana": [
+   13,
+   126304,
+   98,
+   16
+  ]
+ },
+ "refs": {
+  "01_aerea_cenital": "sf_pnoa_120m.jpg",
+  "02_fachada_oeste": "sf_fachada_patacona_2026.jpg",
+  "03_cabecera_desde_el_este": "sf_abside_nemio_2026.jpg",
+  "04_avenida_cervantes_oeste": null,
+  "05_avenida_cervantes_este": null,
+  "06_plaza_oeste_noroeste": null
+ }
+}

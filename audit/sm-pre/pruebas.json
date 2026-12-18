@@ -1,0 +1,21 @@
+{
+ "carga_s": 8.85,
+ "arrastre_diff": 42.72,
+ "rueda_diff": 29.83,
+ "teclado_diff": 19.92,
+ "errores_js": [],
+ "juego_santa_maria": {
+  "mediana": 0.6999999999534339,
+  "p90": 2.300000000046566,
+  "llamadas": 11,
+  "triangulos": 125418,
+  "geometrias": 68
+ },
+ "juego_general": {
+  "mediana": 0.7000000001862645,
+  "p90": 3.800000000046566,
+  "llamadas": 18,
+  "triangulos": 173593,
+  "geometrias": 78
+ }
+}

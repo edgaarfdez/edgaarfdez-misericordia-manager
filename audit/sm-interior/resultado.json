@@ -1,0 +1,146 @@
+{
+ "vistas": {
+  "i01_nave_hacia_altar": {
+   "ref": "nave_teran_2019.jpg",
+   "cam": [
+    0.2,
+    1.8,
+    1.6,
+    0,
+    1,
+    0.06,
+    26
+   ]
+  },
+  "i02_calvario_frontal": {
+   "ref": "IMG_3743_calvario_frontal.jpg",
+   "cam": [
+    -9.35,
+    10.1,
+    1.5,
+    -1,
+    0,
+    0.3,
+    19
+   ]
+  },
+  "i03_calvario_techo": {
+   "ref": "IMG_6680_calvario_techo_pintado.jpg",
+   "cam": [
+    -8.35,
+    8.55,
+    1.2,
+    -1,
+    0.55,
+    0.5,
+    23
+   ]
+  },
+  "i04_dolorosa_ventana": {
+   "ref": "IMG_6682_dolorosa_ventana.jpg",
+   "cam": [
+    -10.25,
+    9.7,
+    2.0,
+    -1,
+    0.75,
+    0.34,
+    14
+   ]
+  },
+  "i05_urna_yacente": {
+   "ref": "IMG_6681_urna_cristo_yacente.jpg",
+   "cam": [
+    -9.55,
+    11.7,
+    1.25,
+    -1,
+    -0.62,
+    -0.33,
+    19
+   ]
+  },
+  "i06_figura_verde": {
+   "ref": "IMG_6684_figura_tunica_verde.jpg",
+   "cam": [
+    -10.3,
+    7.2,
+    1.7,
+    -1,
+    0.25,
+    0.28,
+    13
+   ]
+  },
+  "i07_pie_cruz_y_paso": {
+   "ref": "IMG_6679_virgen_pie_cruz_arco.jpg",
+   "cam": [
+    -11.0,
+    9.2,
+    1.45,
+    1,
+    -0.05,
+    0.12,
+    20
+   ]
+  },
+  "i08_desde_el_altar": {
+   "ref": null,
+   "cam": [
+    0.6,
+    24.9,
+    2.15,
+    0,
+    -1,
+    -0.03,
+    27
+   ]
+  },
+  "i09_planta_sin_cubierta": {
+   "ref": null,
+   "cam": [
+    -1.5,
+    13,
+    34,
+    0,
+    1,
+    -1.5707,
+    27,
+    1
+   ]
+  },
+  "i10_seccion_sin_cubierta": {
+   "ref": null,
+   "cam": [
+    -19,
+    -8,
+    24,
+    1,
+    1.15,
+    -0.72,
+    21,
+    1
+   ]
+  }
+ },
+ "boton_entrar_visible": true,
+ "dentro": true,
+ "avance_m": 5.2,
+ "limite_local": [
+  2.76,
+  25.12
+ ],
+ "giro_rad": 1.5,
+ "zoom_v": [
+  27,
+  31
+ ],
+ "rendimiento_interior": {
+  "calls": 4,
+  "tris": 6205
+ },
+ "fuera": true,
+ "camara_restaurada": true,
+ "diff_antes_despues": 0.0,
+ "errores_js": []
+}
