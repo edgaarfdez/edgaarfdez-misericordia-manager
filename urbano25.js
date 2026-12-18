@@ -11,11 +11,14 @@ const brick = 0x8f4b38, brick2 = 0x9c5641, coping = 0xb9b2a6, zinc = 0x9aa2a4, z
 
 // Vértices del cierre (sentido: norte del paseo → esquina de Cruz Roja → poniente).
 export const COLEGIO = {
-  tramos: [[50.2, 152.66], [4.86, 197.37], [-5.13, 172.01], [-20.63, 123.99], [9.41, 107.65]],
+  // 0.25.0b: el recinto llega a la acera de la LU-540 (Street View, agosto de 2026: murete de hormigón y
+  // malla verde), de modo que la cuña de césped con la palmera queda dentro del colegio.
+  tramos: [[50.2, 152.66], [4.86, 197.37], [-5.13, 172.01], [-31.56, 181.82], [-38.6, 183.6], [-31.9, 150.5], [-27.0, 131.0], [-23.0, 113.5], [9.41, 107.65]],
+  verde: 3,   // desde este tramo, cierre de hormigón y malla verde
   porton: { tramo: 0, t: .355, ancho: 3.3 },
 }
 
-function seg(b, H, ax, az, bx, bz, gate) {
+function seg(b, H, ax, az, bx, bz, gate, verde = false) {
   const L = Math.hypot(bx - ax, bz - az), a = Math.atan2(bz - az, bx - ax), dx = (bx - ax) / L, dz = (bz - az) / L
   const at = s => [ax + dx * s, az + dz * s]
   const y = s => H(at(s)[1])
@@ -24,16 +27,19 @@ function seg(b, H, ax, az, bx, bz, gate) {
     const s0 = i * step, s1 = s0 + step, sm = (s0 + s1) / 2
     if (gate && sm > gate[0] - .2 && sm < gate[1] + .2) continue
     const [x, z] = at(sm), y0 = y(sm)
+    if (verde) { b.block(x, y0 - .3, z, step, .8, .22, 0xa7a59c, a); b.block(x, y0 + .5, z, step + .02, .04, .26, 0xb9b7ae, a) }
+    else {
     b.block(x, y0 - .3, z, step, .9, .26, brick, a)                   // murete de ladrillo
     b.block(x, y0 + .6, z, step + .02, .07, .32, coping, a)           // albardilla
+    }
     // panel de malla: marco y varillas
-    const w = step - .42
-    b.block(x, y0 + .7, z, w, .05, .05, zinc, a)
-    b.block(x, y0 + 1.86, z, w, .05, .05, zinc, a)
-    b.block(x, y0 + 1.28, z, w, .03, .04, zinc2, a)
+    const w = step - .42, m1 = verde ? 0x3e6a4c : zinc, m2 = verde ? 0x4a7656 : zinc2, yb = verde ? .55 : .7
+    b.block(x, y0 + yb, z, w, .05, .05, m1, a)
+    b.block(x, y0 + 1.86, z, w, .05, .05, m1, a)
+    b.block(x, y0 + 1.28, z, w, .03, .04, m2, a)
     for (let k = 1; k < Math.round(w / .2); k++) {
       const [px, pz] = at(s0 + .21 + k * w / Math.round(w / .2))
-      b.block(px, y0 + .7, pz, .022, 1.18, .022, zinc2, a)
+      b.block(px, y0 + yb, pz, .022, 1.86 - yb, .022, m2, a)
     }
   }
   // pilares de ladrillo en cada junta (también en los extremos)
@@ -41,6 +47,7 @@ function seg(b, H, ax, az, bx, bz, gate) {
     const s = i * step
     if (gate && s > gate[0] + .1 && s < gate[1] - .1) continue
     const [x, z] = at(s)
+    if (verde) { b.block(x, y(s) + .5, z, .07, 1.45, .07, 0x3e6a4c, a); continue }
     b.block(x, y(s) - .3, z, .42, 2.3, .42, i % 2 ? brick : brick2, a)
     b.block(x, y(s) + 2.0, z, .5, .08, .5, coping, a)
   }
@@ -71,7 +78,7 @@ export function colegio(b, H) {
       const c = COLEGIO.porton.t * L, w = COLEGIO.porton.ancho
       gate = [c - w / 2, c + w / 2]
     }
-    seg(b, H, ax, az, bx, bz, gate)
+    seg(b, H, ax, az, bx, bz, gate, i >= COLEGIO.verde)
   }
 }
 
@@ -125,74 +132,132 @@ export function muroValado(b, H, fine) {
   }
 }
 
-// Paso inferior del Puente de la Misericordia junto a la Porta de Carlos V.
-// Pasarela de granito bajo el último arco de la orilla de la villa (clave en z = 477,33 según la
-// rasante analítica de landro.js: pilas cada 11,88 m desde 376,35, arranque −4,95, clave −1,06),
-// (paso libre de 2,4 m de ancho y 2,1 m de alto como mínimo bajo el intradós apuntado del modelo),
-// con escaleras desde los paseos sur y norte (Street View de junio de 2026: escalera junto al pretil
-// sur). El terreno del juego es plano junto al puente, por eso el paso se resuelve sobre la lámina
-// de agua, adosado al muelle, sin excavar ni tapar el tablero. Geometría aproximada: ver LEEME-0250.md.
-export const PASO = { zc: 477.33, ancho: 2.4, suelo: -3.6, xs: -73.8, xn: -55.0 }
+// Paso inferior del Puente de la Misericordia junto a la Porta de Carlos V (corrección de la 0.25.0).
+// Arco rebajado de cantería que atraviesa el estribo del puente, a ras de la plaza del muelle
+// (3x3 Urban Basket), y comunica con el paseo del norte. 0.25.0b: sin escaleras; la plaza baja en una
+// rampa suave (4,6 %) desde los jardines de Noriega Varela y la salida norte sube igual (9,6 %) (Street View de Antonio Lamas, mayo de 2018:
+// boca de unos 3 m de luz y 2,2 m de alto en el estribo, plaza de losas, pretil de granito al río y
+// escalinata hacia la Travesía da Mariña). En el juego el tablero llega plano al estribo (y ≈ 0,1),
+// así que la plaza y la salida norte se rebajan 2,7 m: el suelo existente se recorta en el sombreador
+// (huecoSuelo) y se construyen pavimento, muros de contención, escalinatas, pretiles y el túnel.
+// No se modifica la geometría del puente.
+export const HUECOS = [
+  [-130.2, -70.35, 478.6, 496.2],  // plaza sur (muelle), en rampa suave desde los jardines
+  [-70.4, -61.0, 486.7, 490.25],   // túnel bajo el tablero
+  [-61.25, -31.0, 486.9, 491.6],   // salida norte en rampa suave
+]
+// Caras del estribo medidas con rayos sobre el modelo del puente: sur x = −70,15, norte x = −61,3.
+export const PASO = { suelo: -2.7, z0: 486.95, z1: 489.95, xs: -70.22, xn: -61.22, arranque: -1.35, clave: -.62 }
+const GLSL_RECTS = () => HUECOS.map(([a, b, c, d]) => `(p.x>${a.toFixed(2)}&&p.x<${b.toFixed(2)}&&p.y>${c.toFixed(2)}&&p.y<${d.toFixed(2)})`).join('||')
+function inyectar(material, cond, key) {
+  const prev = material.onBeforeCompile
+  material.onBeforeCompile = (s, r) => {
+    prev?.(s, r)
+    s.vertexShader = 'varying vec3 h25;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nh25=(modelMatrix*vec4(transformed,1.)).xyz;')
+    s.fragmentShader = 'varying vec3 h25;\n' + s.fragmentShader.replace('void main() {', `void main() {\n  { vec3 q=h25; vec2 p=q.xz; if(${cond})discard; }`)
+  }
+  const k0 = material.customProgramCacheKey
+  material.customProgramCacheKey = () => (k0 ? k0.call(material) : '') + key
+  material.needsUpdate = true
+}
+// Suelo, muelles y bordillos existentes: se recortan entre −3,2 y 0,45 dentro de los rebajes.
+export function huecoSuelo(material) { inyectar(material, `q.y>-3.2&&q.y<.45&&(${GLSL_RECTS()})`, 'hueco25') }
+// Puente: solo se abre la boca del túnel (perfil del arco rebajado) en los paramentos del estribo.
+export function huecoPuente(material) {
+  const P = PASO, zc = ((P.z0 + P.z1) / 2).toFixed(3), r = ((P.z1 - P.z0) / 2 + .02).toFixed(3)
+  inyectar(material, `q.x>${(P.xs - .3).toFixed(2)}&&q.x<${(P.xn + .3).toFixed(2)}&&abs(q.z-${zc})<${r}&&q.y>-3.1&&q.y<${P.arranque.toFixed(2)}+${(P.clave - P.arranque).toFixed(2)}*sqrt(max(0.,1.-pow((q.z-${zc})/${r},2.)))`, 'boca25')
+}
+// Rasante de los rebajes: 0 en el arranque de cada rampa, −2,7 junto al túnel.
+export const rasanteSur = x => PASO.suelo * Math.min(1, Math.max(0, (x + 130.2) / 58.2))
+export const rasanteNorte = x => PASO.suelo * Math.min(1, Math.max(0, (-31 - x) / 28))
+const muelleSur = x => 480.82 + (x + 72.56) * (4.13 / 116.22)
 export function pasoInferior(b) {
-  const P = PASO, z0 = P.zc - P.ancho / 2, z1 = P.zc + P.ancho / 2, y = P.suelo
-  const gran = 0xb9b1a1, gran2 = 0xa9a090, wall = 0x8e8576, dark = 0x3a3833
-  const rail = (x0, z0_, x1, z1_, y0, y1) => {
-    const L = Math.hypot(x1 - x0, z1_ - z0_), a = Math.atan2(z1_ - z0_, x1 - x0)
-    const cx = (x0 + x1) / 2, cz = (z0_ + z1_) / 2, cy = (y0 + y1) / 2
-    const k = Math.atan2(y1 - y0, L)
-    // pasamanos inclinado como serie de tramos cortos
-    const n = Math.max(1, Math.ceil(L / .6))
+  const P = PASO, y = P.suelo
+  const slab = 0xb5ad9e, slab2 = 0xa9a192, wall = 0xa0957f, wall2 = 0x968b76, cope = 0xc7bfae, rail = 0x353b40, dark = 0x2c2a27
+  // Rampa con losas: franjas de 1,2 m a lo largo de x (cota f(x)), entre z0(x) y z1.
+  const rampa = (x0, x1, z0f, z1, f) => {
+    for (let x = x0, i = 0; x < x1 - 1e-6; x += 1.2, i++) {
+      const xb = Math.min(x1, x + 1.2), za = z0f(x), zb = z0f(xb)
+      b.quad([x, f(x), za], [xb, f(xb), zb], [xb, f(xb), z1], [x, f(x), z1], i % 2 ? slab : slab2)
+      for (let z = Math.ceil(za / 1.2) * 1.2; z < z1; z += 1.2) b.quad([x, f(x) + .004, z], [xb, f(xb) + .004, z], [xb, f(xb) + .004, z + .03], [x, f(x) + .004, z + .03], 0x8e8779)
+    }
+  }
+  // Muro de contención de altura variable (de f(x) a 0) a lo largo de x, en z fija.
+  const muroRampa = (x0, x1, z, f, side) => {
+    for (let x = x0; x < x1 - 1e-6; x += 1.2) {
+      const xb = Math.min(x1, x + 1.2)
+      if (f(x) > -.02 && f(xb) > -.02) continue
+      b.quad([x, f(x) - .02, z], [xb, f(xb) - .02, z], [xb, 0, z], [x, 0, z], wall)
+      b.block((x + xb) / 2, -.04, z + side * .1, xb - x + .02, .12, .4, cope)
+      if (Math.min(f(x), f(xb)) < -.55) {
+        b.block((x + xb) / 2, 1.0, z + side * .1, xb - x, .05, .05, rail)
+        b.block((x + xb) / 2, .55, z + side * .1, xb - x, .03, .03, rail)
+        b.block(x, .08, z + side * .1, .04, .92, .04, rail)
+      }
+    }
+  }
+  const [S, Tn, N] = HUECOS
+  // --- Plaza sur en rampa ---
+  const [sx0, sx1, , sz1] = S
+  const fS = rasanteSur
+  rampa(sx0, sx1, x => muelleSur(x) + .45, sz1, fS)
+  muroRampa(sx0, sx1, sz1, fS, 1)
+  // pretil al río con bolas (Street View de Lamas 2018), siguiendo la rampa
+  for (let x = sx0, i = 0; x < sx1 - 1e-6; x += 1.2, i++) {
+    const xb = Math.min(sx1, x + 1.2), za = muelleSur(x) + .2, zb = muelleSur(xb) + .2, fa = fS(x), fb = fS(xb)
+    b.quad([x, -4.5, za], [xb, -4.5, zb], [xb, fb + .9, zb], [x, fa + .9, za], 0x8d8371)
+    b.quad([x, fa, za + .5], [xb, fb, zb + .5], [xb, fb + .9, zb + .5], [x, fa + .9, za + .5], wall2)
+    b.quad([x, fa + .92, za - .06], [xb, fb + .92, zb - .06], [xb, fb + .92, zb + .56], [x, fa + .92, za + .56], cope)
+    if (i % 2 === 0) b.block(x, fa + .92, za + .25, .26, .26, .26, cope)
+  }
+  // canasta y marcas del 3x3 (foto y ortofoto)
+  b.block(-84, fS(-84) + .004, 488.5, 6.8, .008, .07, 0xc8a12a); b.block(-84, fS(-84) + .004, 492.5, .07, .008, 8, 0xc8a12a)
+  b.block(-80.6, y, 492.5, .14, 3.0, .14, 0x2d3236); b.block(-80.9, y + 2.9, 492.5, .7, .45, 1.1, 0xf1efe8); b.block(-81.3, y + 2.75, 492.5, .4, .03, .4, 0xd9662c)
+  // farolas de fundición junto al pretil
+  for (const x of [-124, -110, -96, -82, -73]) { const z = muelleSur(x) + .9, f = fS(x); b.block(x, f + .9, z, .12, 3.6, .12, rail); b.block(x, f + 4.4, z, .32, .42, .32, 0xfff0c8) }
+  // fuente de beber y banco de OSM recolocados sobre la rampa
+  b.block(-102.18, fS(-102.18) - .15, 491.14, .48, 1.14, .42, 0xaf9575)
+  { const x = -111.24, z = 489.96, f = fS(x)
+    for (const dx of [-.65, .65]) b.block(x + dx, f - .16, z, .1, .59, .4, rail)
+    b.block(x, f + .4, z, 1.78, .09, .48, 0xa9744d); b.block(x, f + .49, z + .21, 1.78, .4, .08, 0x906044) }
+  // --- Túnel bajo el estribo ---
+  const z0 = P.z0, z1 = P.z1, zc = (z0 + z1) / 2, r = (z1 - z0) / 2, xs = P.xs, xn = P.xn
+  for (const zz of [z0, z1]) b.quad([xs, y, zz], [xn, y, zz], [xn, P.arranque, zz], [xs, P.arranque, zz], 0x8f8574)
+  const arc = t => { const k = Math.cos(t), rise = P.clave - P.arranque; return [zc + r * k, P.arranque + rise * Math.sin(t)] }
+  const n = 12
+  for (let i = 0; i < n; i++) {
+    const [za, ya] = arc(Math.PI * i / n), [zb, yb] = arc(Math.PI * (i + 1) / n)
+    b.quad([xs, ya, za], [xn, ya, za], [xn, yb, zb], [xs, yb, zb], i % 2 ? 0x837968 : 0x8c8270)    // intradós
+  }
+  b.block((xs + xn) / 2, P.clave - .06, zc, .2, .05, .2, 0xffe3a6)                                  // luminaria
+  // Frentes de cantería del estribo con dovelas, en las dos caras del puente.
+  for (const [x, zA, zB] of [[xs, S[2] + .2, S[3]], [xn, N[2], N[3]]]) {
+    const top = -.42
+    // paños a ambos lados de la boca
+    b.quad([x, y, zA], [x, y, z0], [x, .04, z0], [x, .04, zA], wall)
+    b.quad([x, y, z1], [x, y, zB], [x, .04, zB], [x, .04, z1], wall)
+    b.block(x, -.02, (zA + zB) / 2, .5, .08, zB - zA, cope)   // albardilla del frente (cierra la junta con el estribo)
+    // tímpano sobre el arco
     for (let i = 0; i < n; i++) {
-      const t = (i + .5) / n
-      b.block(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + .95, z0_ + (z1_ - z0_) * t, L / n + .02, .05, .05, 0x3b4146, a)
+      const [za, ya] = arc(Math.PI * i / n), [zb, yb] = arc(Math.PI * (i + 1) / n)
+      b.quad([x, ya, za], [x, yb, zb], [x, top, zb], [x, top, za], wall)
+      // dovelas
+      const zm = (za + zb) / 2, ym = (ya + yb) / 2
+      b.block(x + (x < -65 ? -.06 : .06), ym - .02, zm, .14, .3, Math.abs(zb - za) + .03, i % 2 ? cope : 0xbdb4a2)
     }
-    for (let i = 0; i <= n; i += 2) {
-      const t = i / n
-      b.block(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, z0_ + (z1_ - z0_) * t, .045, 1.0, .045, 0x3b4146)
-    }
-    void cx; void cz; void cy; void k
+    b.quad([x, y, z0], [x, y, z0 - .001], [x, P.arranque, z0 - .001], [x, P.arranque, z0], wall)
+    for (const zz of [z0 - .25, z1 + .25]) b.block(x + (x < -65 ? -.05 : .05), P.arranque - .1, zz, .12, .16, .7, cope)   // impostas
   }
-  // Losa del paso bajo el arco y sus muretes laterales (antepechos hacia el agua).
-  b.block((P.xs + P.xn) / 2, y - .45, P.zc, P.xn - P.xs, .45, P.ancho, gran)
-  for (let x = P.xs + .6; x < P.xn; x += .6) b.block(x, y + .005, P.zc, .02, .01, P.ancho - .1, 0x8f877a)
-  for (const z of [z0 + .12, z1 - .12]) {
-    // bajo el tablero (x de −68,3 a −60,2) los antepechos se sustituyen por bordillos
-    for (const [a, c, h] of [[P.xs, -68.3, .9], [-68.3, -60.2, .22], [-60.2, P.xn, .9]])
-      b.block((a + c) / 2, y, z, c - a, h, .24, gran2)
-  }
-  // Ménsulas de apoyo bajo la losa (vistas desde el agua).
-  for (let x = P.xs + 1.2; x < P.xn - 1; x += 3.1) b.block(x, y - 1.3, P.zc, .5, .9, P.ancho - .4, wall)
-  // Faroles de pared en las bocas del paso.
-  for (const x of [-68.6, -59.9]) b.block(x, y + 2.0, z0 + .2, .22, .3, .18, 0xffd890)
-
-  // Escalera sur: baja desde el paseo (y = 0, z ≈ 482) junto al pretil, hacia el oeste del puente.
-  const stair = (xTop, xBot, zA, zB) => {
-    const n = 20, dy = -y / n, run = (xBot - xTop) / n
-    for (let i = 0; i < n; i++) {
-      const x = xTop + run * (i + .5), top = -dy * (i + 1)
-      b.block(x, top - .17, (zA + zB) / 2, Math.abs(run) + .01, .17, zB - zA, i % 2 ? gran : gran2)
-      b.block(x, top - .5, (zA + zB) / 2, Math.abs(run) + .01, .33, zB - zA, wall)
-    }
-    // zanca y muro hacia el agua
-    b.block((xTop + xBot) / 2, y - .6, zA - .15, Math.abs(xBot - xTop), -y + .6, .3, wall)
-    rail(xTop, zA - .15, xBot, zA - .15, -.02, y + .02)
-    rail(xTop, zB + .05, xBot, zB + .05, -.02, y + .02)
-  }
-  // Rellano superior sur sobre el muelle y tramo hacia el arco.
-  b.block(-80.6, -.45, 480.8, 2.4, .45, 2.6, gran)
-  stair(-79.4, -73.8, 479.6, 482.0)
-  b.block((P.xs - 1.2 + -68.3) / 2, y - .45, (z0 + 482.0) / 2, -68.3 - (P.xs - 1.2), .45, 482.0 - z0, gran)   // rellano inferior sur
-  rail(P.xs - 1.2, z0 - .1, -68.4, z0 - .1, y, y)
-  rail(P.xs - 1.2, z0 - .1, P.xs - 1.2, 482.0, y, y)
-  // Rellano inferior norte y escalera que sube hasta el paseo de la Ribeira (z ≈ 487,5).
-  b.block((-60.2 + P.xn + 1.2) / 2, y - .45, (z0 + 481.4) / 2, P.xn + 1.2 + 60.2, .45, 481.4 - z0, gran)
-  rail(-60.1, z0 - .1, P.xn + 1.2, z0 - .1, y, y)
-  stair(-49.0, -54.6, 479.4, 481.4)
-  b.block(-48.2, -.45, 483.8, 2.0, .45, 7.6, gran)               // pasarela hasta el muelle norte
-  rail(-47.2, 480.0, -47.2, 487.6, 0, 0)
-  rail(-49.2, 481.6, -49.2, 487.6, 0, 0)
-  // Sombra del intradós: banda oscura en las bocas para leer el hueco desde la cámara isométrica.
-  for (const x of [-68.25, -60.25]) b.block(x, y + .01, P.zc, .08, .01, P.ancho - .3, dark)
+  // suelo del túnel (cota −2,7)
+  { const [a, c, d, e] = Tn; b.quad([a, y, d], [c, y, d], [c, y, e], [a, y, e], slab)
+    for (let x = a + 1.2; x < c; x += 1.2) b.block(x, y + .003, (d + e) / 2, .025, .006, e - d, 0x8e8779) }
+  // --- Salida norte en rampa ---
+  const [nx0, nx1, nz0, nz1] = N
+  const fN = rasanteNorte
+  rampa(nx0, nx1, () => nz0, nz1, fN)
+  muroRampa(nx0, nx1, nz0, fN, -1)
+  muroRampa(nx0, nx1, nz1, fN, 1)
+  void Tn
 }
 
 // Parque infantil de la Misericordia, detrás de la capilla (foto de Enrique Hernández, julio de 2019,
@@ -277,4 +342,176 @@ export function parque(b) {
   // Talud con muro bajo de mampostería al fondo y cartel amarillo.
   for (let i = 0; i < 14; i++) B(-6 + i * 1.1, 0, -4.4 - .04 * i, 1.12, .7 + .12 * Math.sin(i * 1.7), .5, [0x8d8474, 0x9a917f, 0x7f7667][i % 3])
   B(8.2, 0, -2.2, .06, 1.0, .06, 0x55595c); B(8.2, 1.0, -2.2, .5, .6, .04, yellow)
+}
+
+// Xardíns de Noriega Varela (paseo do muelle entre la Porta de Carlos V y la Travesía da Mariña).
+// Referencias: ortofoto Google/Airbus 2026; fotos de Google Maps (Frattini 2022, Bellas 2019, fotinasdejuan
+// 2025, Nemio 2026). Explanada enlosada de granito con franjas de césped (polígonos OSM «garden»),
+// quiosco de música octogonal (zócalo de cantería, columnas y barandilla de hierro, cubierta de madera),
+// fuente circular, bancos de bloque de granito, plataneros (OSM), farolas junto al pretil, paneles de
+// acero corten y cañones sobre cureña de madera.
+export const NORIEGA = {
+  parque: [[-233.66, 518.55], [-232.22, 518.08], [-222.44, 514.09], [-209.36, 509.92], [-189.79, 508.25], [-126.36, 505.97], [-100.59, 505.5], [-96.06, 505.75], [-92.16, 505.97], [-90.86, 506.26], [-87.16, 506.37], [-83.22, 505.94], [-79.35, 504.57], [-76.0, 502.54], [-73.44, 500.49], [-71.64, 497.03], [-70.03, 492.62], [-72.88, 492.73], [-72.67, 484.75], [-72.56, 480.82], [-188.78, 476.69], [-219.24, 480.95], [-238.28, 487.15], [-257.28, 495.47], [-261.16, 499.1], [-260.45, 500.7], [-256.83, 508.87], [-250.01, 524.25], [-249.54, 525.32], [-246.14, 523.88]],
+  muelle: [[-130.2, 478.99], [-188.78, 476.69], [-219.24, 480.95], [-238.28, 487.15], [-257.28, 495.47]],
+  cesped: [
+    [[-220.4, 510.93], [-214.77, 509.15], [-210.8, 508.14], [-206.42, 507.29], [-202.56, 506.67], [-199.26, 506.36], [-195.23, 505.91], [-195.48, 502.14], [-198.32, 502.35], [-201.38, 502.82], [-205.2, 503.35], [-209.66, 504.22], [-213.51, 505.1], [-217.4, 506.08], [-221.68, 507.4], [-224.95, 508.39], [-223.76, 511.95]],
+    [[-172.76, 504.16], [-169.47, 504.2], [-168.78, 492.02], [-172.52, 491.91]], [[-243.02, 520.76], [-226.08, 513.42], [-227.86, 509.06], [-245.09, 515.66]],
+    [[-243.1, 497.61], [-258.24, 504.04], [-256.95, 506.79], [-241.99, 500.53]], [[-227.76, 498.77], [-226.4, 503.38], [-224.08, 502.52], [-225.42, 497.98]],
+    [[-175.59, 504.8], [-175.55, 500.91], [-191.83, 501.6], [-191.18, 505.73]], [[-198.77, 492.37], [-198.23, 497.49], [-195.63, 497.13], [-196.43, 492.02]],
+    [[-231.26, 504.93], [-229.47, 504.29], [-230.94, 499.63], [-232.92, 500.44]], [[-236.46, 506.71], [-234.55, 505.93], [-238.0, 495.36], [-240.65, 496.44]],
+    [[-205.24, 486.65], [-203.46, 498.16], [-200.92, 497.64], [-201.96, 486.26]], [[-168.86, 488.69], [-168.82, 485.4], [-180.74, 485.02], [-181.1, 488.35]],
+    [[-224.33, 490.98], [-221.09, 501.65], [-218.72, 500.93], [-221.91, 490.17]], [[-183.46, 485.09], [-186.75, 485.23], [-187.18, 496.6], [-183.9, 496.64]],
+    [[-189.51, 491.52], [-191.77, 491.66], [-191.74, 497.0], [-189.45, 496.93]], [[-255.77, 509.5], [-250.46, 521.64], [-247.11, 520.19], [-252.13, 508.1]],
+    [[-211.73, 490.93], [-207.89, 490.23], [-208.46, 487.36], [-211.12, 487.58], [-213.65, 488.1], [-215.55, 488.7], [-217.72, 489.5], [-216.69, 492.44], [-214.09, 491.47]]],
+  quiosco: { x: -153.83, z: 495.04 },
+  fuente: { x: -207.5, z: 498.0, r: 2.7 },
+}
+export function dentroNoriega(x, z) {
+  const p = NORIEGA.parque; let ok = false
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+    const [a, b] = p[i], [c, d] = p[j]
+    if ((b > z) !== (d > z) && x < (c - a) * (z - b) / (d - b) + a) ok = !ok
+  }
+  return ok
+}
+export function quiosco(b) {
+  const { x, z } = NORIEGA.quiosco, pi = Math.PI
+  const stone = 0xd9ccb3, stone2 = 0xcabda4, ironK = 0x24282b, roof = 0x5b3f2d, roof2 = 0x7a5a42
+  const oct = (r, y, k = 0) => Array.from({ length: 8 }, (_, i) => { const t = pi / 8 + i * pi / 4 + k; return [x + r * Math.cos(t), y, z + r * Math.sin(t)] })
+  const ring = (r0, y0, r1, y1, col) => { const A = oct(r0, y0), B = oct(r1, y1); for (let i = 0; i < 8; i++) b.quad(A[i], A[(i + 1) % 8], B[(i + 1) % 8], B[i], col) }
+  const cap = (r, y, col) => { const A = oct(r, y); for (let i = 0; i < 8; i++) b.tri([x, y, z], A[i], A[(i + 1) % 8], col) }
+  // zócalo de cantería con cornisa y basa
+  ring(3.55, -.2, 3.55, .35, stone2); ring(3.4, .35, 3.4, 2.05, stone); ring(3.62, 2.05, 3.62, 2.3, stone2); cap(3.62, 2.3, 0x8c7d68)
+  for (let h = .8; h < 2.0; h += .42) ring(3.415, h, 3.415, h + .03, 0xb6a98f)
+  // puerta en la cara este (hacia la travesía) y escalera de hierro en la cara sur
+  b.block(x + .1, 0, z + 3.35, 1.0, 1.85, .12, 0x6a5a48)
+  for (let i = 0; i < 8; i++) b.block(x - 3.2 - i * .28, .28 * i, z - 1.0, .3, .28, 1.0, 0x6d6a64)
+  b.block(x - 4.1, 1.15, z - 1.5, 2.4, .05, .05, ironK, -.66)
+  // columnas de fundición, barandilla calada y arcos de hierro
+  const C = oct(3.25, 2.3)
+  for (const [cx, , cz] of C) b.block(cx, 2.3, cz, .12, 3.4, .12, ironK)
+  for (let i = 0; i < 8; i++) {
+    const [ax, , az] = C[i], [bx, , bz] = C[(i + 1) % 8], L = Math.hypot(bx - ax, bz - az), a = Math.atan2(bz - az, bx - ax)
+    for (const h of [2.4, 3.25]) b.block((ax + bx) / 2, h, (az + bz) / 2, L, .05, .05, ironK, a)
+    for (let s = .15; s < L; s += .16) b.block(ax + (bx - ax) * s / L, 2.42, az + (bz - az) * s / L, .025, .82, .025, ironK)
+    for (let k = 0; k < 6; k++) { const t = (k + .5) / 6; b.block(ax + (bx - ax) * t, 5.45 - .35 * Math.sin(t * pi), az + (bz - az) * t, L / 6 + .02, .05, .05, ironK, a) }
+  }
+  // cubierta octogonal de madera con alero amplio y remate
+  ring(3.3, 5.7, 5.05, 5.55, roof2)            // intradós del alero
+  ring(5.05, 5.55, 5.1, 5.85, roof)            // frente del alero
+  ring(5.1, 5.85, 1.0, 7.05, roof)             // faldones
+  cap(1.0, 7.05, roof)
+  b.block(x, 7.0, z, .16, .7, .16, ironK); b.block(x, 7.65, z, .22, .22, .22, 0xb08d3a)
+  b.block(x, 5.35, z, .45, .45, .45, 0xfff3c4)   // farol central
+}
+export function noriega(b, H) {
+  const N = NORIEGA, lawn = 0x6f9149, kerb = 0xc9c2b4, gran = 0xc8c1b2, corten = 0x7a3f22, iron = 0x2c3135
+  // franjas de césped con bordillo de granito
+  for (const p of N.cesped) {
+    b.flat(p, () => .035, lawn)
+    for (let i = 0; i < p.length; i++) {
+      const [ax, az] = p[i], [bx, bz] = p[(i + 1) % p.length], L = Math.hypot(bx - ax, bz - az)
+      b.block((ax + bx) / 2, 0, (az + bz) / 2, L, .09, .14, kerb, Math.atan2(bz - az, bx - ax))
+    }
+  }
+  // fuente circular de granito
+  { const { x, z, r } = N.fuente, n = 20
+    for (let i = 0; i < n; i++) {
+      const t0 = 2 * Math.PI * i / n, t1 = 2 * Math.PI * (i + 1) / n
+      const P = (rr, y, t) => [x + rr * Math.cos(t), y, z + rr * Math.sin(t)]
+      b.quad(P(r, 0, t0), P(r, 0, t1), P(r, .55, t1), P(r, .55, t0), gran)
+      b.quad(P(r, .55, t0), P(r, .55, t1), P(r - .35, .55, t1), P(r - .35, .55, t0), 0xd5cfc2)
+      b.tri([x, .38, z], P(r - .35, .38, t0), P(r - .35, .38, t1), 0x5e8a93)
+    }
+    b.block(x, 0, z, .7, .9, .7, gran); b.block(x, .9, z, 1.3, .18, 1.3, gran); b.block(x, 1.08, z, .3, .5, .3, gran)
+  }
+  // bancos de bloque de granito junto a las franjas de césped (aproximado)
+  for (const p of N.cesped) {
+    const cx = p.reduce((t, q) => t + q[0], 0) / p.length, cz = p.reduce((t, q) => t + q[1], 0) / p.length
+    let best = 0, ia = 0
+    for (let i = 0; i < p.length; i++) { const j = (i + 1) % p.length, L = Math.hypot(p[j][0] - p[i][0], p[j][1] - p[i][1]); if (L > best) { best = L; ia = i } }
+    const [ax, az] = p[ia], [bx, bz] = p[(ia + 1) % p.length], dx = (bx - ax) / best, dz = (bz - az) / best
+    let nx = dz, nz = -dx
+    const mx = (ax + bx) / 2, mz = (az + bz) / 2
+    if (nx * (mx - cx) + nz * (mz - cz) < 0) { nx = -nx; nz = -nz }
+    if (best > 4) b.block(mx + nx * 1.0, 0, mz + nz * 1.0, 2.2, .46, .6, 0xd0c9ba, Math.atan2(dz, dx))
+  }
+  const M = N.muelle
+  // pretil de granito del muelle con bolas (Street View de Lamas 2018 en la plaza del puente)
+  for (let i = 0; i < M.length - 1; i++) {
+    const [ax, az] = M[i], [bx, bz] = M[i + 1], L = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / L, dz = (bz - az) / L, a = Math.atan2(dz, dx)
+    const ox = dz * -.35, oz = -dx * -.35
+    b.block((ax + bx) / 2 + ox, 0, (az + bz) / 2 + oz, L, .8, .45, 0xb4ab99, a)
+    b.block((ax + bx) / 2 + ox, .8, (az + bz) / 2 + oz, L + .05, .12, .58, 0xc9c1b1, a)
+    for (let s2 = 1; s2 < L; s2 += 4.5) b.block(ax + dx * s2 + ox, .92, az + dz * s2 + oz, .28, .28, .28, 0xc9c1b1)
+  }
+  // farolas de fundición junto al pretil del muelle
+  for (let i = 0; i < M.length - 1; i++) {
+    const [ax, az] = M[i], [bx, bz] = M[i + 1], L = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / L, dz = (bz - az) / L
+    for (let s = 6; s < L; s += 14) {
+      const x = ax + dx * s - dz * -1.6, z = az + dz * s + dx * 1.6
+      b.block(x, 0, z, .14, 4.3, .14, iron); b.block(x, 4.3, z, .36, .5, .36, 0xfff0c8); b.block(x, 4.8, z, .44, .08, .44, iron)
+    }
+  }
+  // paneles interpretativos de acero corten (foto de Frattini 2022, posiciones aproximadas)
+  for (const [x, z, a] of [[-176, 499.5, .3], [-214, 496.5, -.2], [-238, 503, .4]]) {
+    b.block(x, 0, z, .55, .95, .14, corten, a); b.block(x, .95, z - .05, .62, .04, .5, corten, a)
+  }
+  // cañones de la fragata Magdalena sobre cureña de madera (foto; posición aproximada)
+  for (const [x, z, a] of [[-163, 500.5, .25], [-163, 497.0, .25]]) {
+    const c = Math.cos(a), s = Math.sin(a)
+    b.block(x, 0, z, 1.5, .45, .8, 0x6b4a2e, a)
+    for (const f of [-1, 1]) b.block(x + f * .45 * c, 0, z + f * .45 * s, .34, .34, .9, 0x4b3524, a + Math.PI / 2)
+    for (let k = 0; k < 6; k++) b.block(x - c * (.6 - k * .38), .5, z - s * (.6 - k * .38), .4, .36 - k * .02, .36 - k * .02, 0x3d4a43, a)
+  }
+  // palmera canaria en el extremo sur (foto de Bellas 2019; posición aproximada)
+  { const x = -244, z = 511, h = 5.2
+    for (let i = 0; i < 7; i++) b.block(x, i * h / 7, z, .7 - i * .02, h / 7 + .02, .7 - i * .02, i % 2 ? 0x6b5a45 : 0x5d4e3b, i * .4)
+    for (let k = 0; k < 16; k++) {
+      const t = 2 * Math.PI * k / 16, L = 3.2, ex = Math.cos(t) * L, ez = Math.sin(t) * L
+      b.tri([x, h, z], [x + ex - ez * .18, h + .5, z + ez + ex * .18], [x + ex + ez * .18, h + .5, z + ez - ex * .18], k % 2 ? 0x46682f : 0x547a37)
+      b.tri([x + ex - ez * .18, h + .5, z + ez + ex * .18], [x + ex * 1.3, h - .6, z + ez * 1.3], [x + ex + ez * .18, h + .5, z + ez - ex * .18], 0x3f5e2a)
+    }
+  }
+  void H
+}
+
+// Huerta de las Concepcionistas entre el convento y la Porta do Valado (0.25.0b). La ortofoto muestra
+// una huerta cerrada con muro de mampostería hacia la avenida Nicolás Cora y hacia el Valado, con una
+// entrada peatonal junto a la esquina noreste del convento; no hay calzada. Se retira el bucle de
+// servicio OSM 220427296 (el viario se pinta como césped) y se levanta el muro.
+export const HUERTA = {
+  poli: [[-110.24, 763.09], [-114.56, 763.24], [-117.46, 760.71], [-126.75, 760.78], [-128.09, 764.38], [-128.9, 766.76], [-121.2, 771.92], [-111.71, 778.57], [-103.84, 783.32], [-91.49, 789.3], [-83.15, 793.58], [-84.2, 795.3], [-79.2, 795.3], [-80.85, 790.36], [-77.3, 777.14], [-76.22, 777.1], [-80.77, 766.2], [-100.09, 762.43]],
+  muro: [[-128.9, 766.76], [-121.2, 771.92], [-111.71, 778.57], [-103.84, 783.32], [-91.49, 789.3], [-83.15, 793.58], [-82.13, 789.88], [-80.85, 790.36], [-77.3, 777.14], [-76.22, 777.1], [-78.2, 772.4]],
+}
+export function dentroHuerta(x, z) {
+  const p = HUERTA.poli; let ok = false
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+    const [a, b] = p[i], [c, d] = p[j]
+    if ((b > z) !== (d > z) && x < (c - a) * (z - b) / (d - b) + a) ok = !ok
+  }
+  return ok
+}
+export function huerta(b, H) {
+  const M = HUERTA.muro, rub = [0x8a8070, 0x978b79, 0x7d7364, 0xa09482, 0x857a6a]
+  let seed = 11; const r = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280)
+  for (let i = 0; i < M.length - 1; i++) {
+    const [ax, az] = M[i], [bx, bz] = M[i + 1], L = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / L, dz = (bz - az) / L, a = Math.atan2(dz, dx)
+    for (let s = 0; s < L - .01; s += 1.0) {
+      const w = Math.min(1.0, L - s), x = ax + dx * (s + w / 2), z = az + dz * (s + w / 2), y = H(z), h = 2.6 + .25 * Math.sin(x * 1.7 + z)
+      b.block(x, y - .5, z, w + .02, h + .5, .55, rub[Math.floor(r() * 5)], a)
+      for (let k = 0; k < 4; k++) b.block(x + (r() - .5) * .4 * dx, y + .2 + k * .6, z + (r() - .5) * .4 * dz, .3 + r() * .4, .22, .6, rub[Math.floor(r() * 5)], a)
+      b.block(x, y + h, z, w + .04, .14, .66, 0x9e9483, a)        // albardilla de lajas
+    }
+  }
+  // portilla de entrada junto a la esquina del convento
+  { const x = -78.9, z = 769.2, y = H(z); b.block(x, y, z, .08, 2.0, 1.4, 0x3a3f43, -1.2) }
+  // senda de tierra, frutales y bancales (ortofoto: césped con árboles dispersos)
+  for (let k = 0; k < 7; k++) { const t = k / 6, x = -79.5 - t * 10, z = 768 + t * 6; b.block(x, H(z) + .02, z, 1.6, .03, 1.2, 0xb9a88a, .6) }
+  for (const [x, z, s] of [[-96, 772, 1], [-104, 768, .9], [-112, 770, 1.1], [-90, 780, .8], [-118, 766, .9], [-99, 779, 1]]) {
+    const y = H(z)
+    b.block(x, y, z, .22, 1.6 * s, .22, 0x5b4636)
+    b.block(x, y + 1.4 * s, z, 2.4 * s, 1.8 * s, 2.4 * s, 0x4e6d36, x)
+    b.block(x, y + 2.4 * s, z, 1.6 * s, 1.1 * s, 1.6 * s, 0x5d7e40, z)
+  }
 }

@@ -2,7 +2,7 @@ import {casa21,export21} from './chamorro'
 import south from './fg20.json'
 import real from './fg19.json'
 import {valado,prado} from './valado19'
-import {muroValado} from './urbano25'
+import {muroValado,quiosco} from './urbano25'
 import casco from './fg18.json'
 import fg from './fg17.json'
 import {lotes,casaPraza,praza16} from './patrimonio16'
@@ -13,6 +13,7 @@ export function centro(b,id,H,fine){
  if(casa21(b,id,H,fine))return true
  if(id==='151332265'){valado(b,H,fine);return true}
  if(id==='187975700'){muroValado(b,H,fine);return true}   // 0.25.0: muro, no vivienda
+ if(id==='206371442'){quiosco(b);return true}               // 0.25.0: quiosco de música, no torre
  if(south[id]){if(id==='r8113888')lannion(b,H);for(const r of south[id])cuerpo(b,id,H,fine,r);return true}
  if(real[id]){
   for(const row of real[id])cuerpo(b,id,H,fine,row)
@@ -329,7 +330,8 @@ export function praza(b,H){
   const pt=i=>[v[i]/1000,H(v[i+1]/1000)+.014,v[i+1]/1000]
   for(let i=0;i<v.length;i+=6)b.tri(pt(i),pt(i+2),pt(i+4),[0xd7c6a9,0xcfc2ab,0xb1a48e][j])
  }
- const X=-55.6,Z=592.4,Y=H(Z),B=b.block,bronze=0x46534a
+ // 0.25.0: posición del monumento según Google Maps (43.6624393, −7.5956267), al norte del centro de la plaza.
+ const X=-38.1,Z=562.0,Y=H(Z),B=b.block,bronze=0x46534a
  for(const [w,y,h,k] of [[3.52,-.17,.39,stone],[3.1,.22,.21,0xc3b59f],[2.65,.43,.32,stone],[2.2,.75,.22,0x94846f],[1.88,.97,2.52,0xac9d8b],[2.05,3.49,.18,0x958777],[2.27,3.67,.24,stone],[1.76,3.91,.16,bronze]])B(X,Y+y,Z,w,h,w,k)
  B(X,Y+1.6,Z-.96,.94,1.32,.08,bronze)
  // Silueta de la escultura de Pastor Díaz, con levita y libro.

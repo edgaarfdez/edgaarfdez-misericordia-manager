@@ -13,7 +13,7 @@ import {dress} from "./canteria";
 import pitches from "./cubiertas.json";
 import {temple,courtyard,gallery} from "./patrimonio";
 import {conventoConcepcion} from "./concepcionistas";
-import {colegio,pasoInferior,parque} from "./urbano25";
+import {colegio,pasoInferior,parque,huecoSuelo,huecoPuente,noriega,huerta} from "./urbano25";
 import {santaMaria,SM_TREES} from "./santamaria";
 import {santaMariaInterior} from "./santamaria_interior";
 import {convento} from "./convento";
@@ -151,7 +151,9 @@ function base() {
   paseo(b,H,data)
   let surface = b.mesh();
   surface.castShadow = false;
-  return sectorizar(estuary(surface));
+  const m = sectorizar(estuary(surface));
+  huecoSuelo(m.material);   // 0.25.0: plaza baja y túnel del estribo del puente
+  return m;
 }
 export function fits(w, h) {
   return w <= 3.9 && h <= 3.2 + Math.sqrt(4 - (w * w) / 4);
@@ -397,7 +399,7 @@ export function urban(scene) {
     zona.visible=Math.hypot(x,z)<205+radius;
     if (!fixed.length) {
       const deck=ponte(batch,false),portal=masonry(gate(batch()))
-      deck.name="Ponte_Misericordia";portal.name="Porta_Carlos_V"
+      deck.name="Ponte_Misericordia";portal.name="Porta_Carlos_V";huecoPuente(deck.material)
       fixed.push(base(),deck,portal);
       for(const [id,tris] of Object.entries(pitches)){
         if(id==='r3394133'||id==='r2531121')continue   // cubiertas propias: convento.js y concepcionistas.js
@@ -427,17 +429,19 @@ export function urban(scene) {
         const m=conventoConcepcion(batch,H,part);if(part==='estructura')dress(m);parts.set('r2531121:'+part,m);fixed.push(m)
       }
       {const q=batch();colegio(q,H);const m=q.mesh();m.name='Cierre_CEIP_Lois_Tobio';parts.set('colegio:cierre',m);fixed.push(m)}
+      {const q=batch();huerta(q,H);const m=q.mesh();m.name='Huerta_Concepcionistas';parts.set('r2531121:huerta',m);fixed.push(m)}
+      {const q=batch();noriega(q,H);const m=q.mesh();m.name='Xardins_Noriega_Varela';parts.set('noriega:xardins',m);fixed.push(m)}
       {const q=batch();parque(q);const m=q.mesh();m.name='Parque_infantil_Misericordia';parts.set('parque:juegos',m);fixed.push(m)}
       {const q=batch();pasoInferior(q);const m=q.mesh();m.name='Paso_inferior_Ponte';parts.set('ponte:paso',m);fixed.push(m)}
       scene.add(...fixed);
     }
 
     const atPort=Math.hypot(x+30,z-380)<radius+224
-    if(!wharf&&atPort){const q=batch();paseo14(q,true);wharf=radial(q.mesh());wharf.name="Ribeira";wharf.castShadow=false;scene.add(wharf)}
+    if(!wharf&&atPort){const q=batch();paseo14(q,true);wharf=radial(q.mesh());huecoSuelo(wharf.material);wharf.name="Ribeira";wharf.castShadow=false;scene.add(wharf)}
     if(wharf)wharf.visible=atPort
     const visible=Math.hypot(x+64,Math.max(0,Math.abs(z-400)-91))<radius+22
     const high=visible&&v<125&&level>0
-    if(high&&!zoomBridge){zoomBridge=ponte(batch,true);scene.add(zoomBridge)}
+    if(high&&!zoomBridge){zoomBridge=ponte(batch,true);huecoPuente(zoomBridge.material);scene.add(zoomBridge)}
     if(zoomBridge)zoomBridge.visible=high
     fixed[1].visible=visible&&!high
     let changed = false;
@@ -557,7 +561,7 @@ export function mobiliario26(b){const B=b.block
     // El nodo OSM indica el cruce. Situar el soporte fuera del eje y del paso de peatones.
     const lateral=id==='1227767482'&&type==='traffic_signals'
     const [x,z]=signals[id] || (lateral?[-53.46,300.72]:[roadX,roadZ])
-    if(furniture.has(id))continue
+    if(furniture.has(id)||id==='1840285245'||id==='2304997265')continue   // 0.25.0: recolocados sobre la rampa del muelle (urbano25.js)
     const y=H(z),B=b.block
     if(type==='bench'){
       for(const dx of [-.65,.65]) B(x+dx,y-.16,z,.1,.59,.4,iron)
