@@ -1,3 +1,5 @@
+import {este,espacios27} from './este27'
+import zona27 from './este27.json'
 import {especiales,templos} from './registro26'
 import {norte,espacios} from './norte22'
 import {campo21} from './chamorro'
@@ -145,6 +147,7 @@ function base() {
   }
   patios(b,data.courts)
   espacios(b,H)
+  espacios27(b,H)
   arboles26(b)
   praza(b,H)
   viario(b)
@@ -266,6 +269,7 @@ function district(rows, fine) {
     B = b.block;
   for (let [id, p, x, z, h, f, t, name] of rows) {
     if(id==='321495091')campo21(b,H,fine)
+    if(este(b,id,H,fine))continue
     if(norte(b,id,H,fine))continue
     if(centro(b,id,H,fine)||casa14(b,id,fine)||manzana(b,id,fine)||parcela(b,id,H,fine))continue
     let church = id === "151229065" || id === "151228821",
@@ -601,6 +605,7 @@ export function auxiliares26(scene){
  for(const original of [...data.buildings,...extra.models]){
   const row=original.slice(),id=row[0]
   if(!ids.delete(id))continue
+  if(zona27.models[id])continue
   if(extra.levels[id]){row[5]=extra.levels[id];row[4]=row[5]*3+.6}
   const m=district([row],true);m.name='Urbano26_'+id;scene.add(m)
  }

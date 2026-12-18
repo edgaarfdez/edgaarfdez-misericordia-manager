@@ -1,0 +1,44 @@
+id,tipo,nombre,ancho base,m,sin cobertura m
+91248170,residential,Praza Juan Donapetry,4.8,60.869,0.0
+91248185,residential,Rúa Rego das Flores,4.8,32.732,0.0
+107465297,living_street,Avenida de Cervantes,2.1,13.52,0.0
+134932088,residential,Rúa Jesús Noya,4.8,88.525,0.0
+142688453,residential,Praza Juan Donapetry,4.8,18.032,0.0
+151485687,tertiary,Rúa Antonio Bas,6,110.693,0.0
+172164546,service,Camiño Matadoiro,3.7,75.463,0.0
+183975375,steps,,2,4.88,0.0
+183975376,service,Travesía Rego das Flores,3.7,15.877,0.0
+184545465,residential,Rúa Campo de Urraca,4.8,29.33,0.0
+187932065,service,,3.7,27.386,0.0
+190506705,tertiary,Rúa Río dos Foles,6,97.565,0.0
+206370272,service,,3.7,42.513,0.0
+219033924,tertiary,Avenida Benito Galcerán,6,12.954,0.0
+238296589,service,,3.7,3.457,0.0
+253107912,service,,3.7,50.885,0.0
+273430172,pedestrian,Rúa Irmáns Vilar Ponte,4,24.427,0.0
+279036244,path,,2.1,5.389,0.0
+379795821,residential,Rúa Rego das Flores,4.8,27.298,0.0
+379795822,footway,,2.1,25.558,0.0
+389417322,residential,Rúa Campo de Urraca,4.8,20.309,0.0
+389417322,residential,Rúa Campo de Urraca,4.8,52.466,0.0
+409105713,residential,Avenida Nicolás Cora Montenegro,4.8,68.504,0.0
+574042623,residential,Rúa Lodeiro,4.8,95.969,0.0
+592113910,service,,3.7,53.4,0.0
+592113911,footway,,2.1,109.953,0.0
+625726494,footway,,2.1,90.623,0.0
+625726496,footway,,2.1,11.046,0.0
+625938434,footway,,2.1,14.152,0.0
+625938435,residential,Rúa Jesús Noya,4.8,71.962,0.0
+625938437,footway,,2.1,110.733,0.0
+625938443,footway,,2.1,102.981,0.0
+625938444,footway,,2.1,43.876,0.0
+625938446,footway,,2.1,8.523,0.0
+763972480,service,,3.7,33.582,0.0
+858589468,footway,,2.1,70.68,0.0
+909970829,footway,,2.1,70.848,0.0
+909970830,footway,,2.1,105.716,0.0
+1023614887,footway,,2.1,8.411,0.0
+1023614888,footway,,2.1,11.896,0.0
+1023614889,footway,,2.1,61.22,0.0
+1091244000,footway,,2.1,84.98,0.0
+1091244005,footway,,2.1,71.582,0.0
