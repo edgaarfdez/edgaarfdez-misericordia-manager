@@ -78,13 +78,15 @@ test('64 celdas, 43 intervenidas incluidas 7 perfeccionadas y 752 IDs únicos',(
  assert.equal(ids.length,752);assert.equal(new Set(ids).size,752)
  for(const c of ['A6','A7','B6','A8','D8','E8'])assert(prev.some(r=>r.id===c))
 })
-test('367 controles de la red utilizada por Claude y continuidad en los ejes de Astra',()=>{
+test('367 controles de la red utilizada por Claude y continuidad en los ejes de Astra',async()=>{
  assert.equal(A.meta.crs,'EPSG:25829')
  const rows=fs.readFileSync('altimetria/puntos_control.csv','utf8').trim().split(/\r?\n/).slice(1)
+ const result=await build({stdin:{contents:"import './urbano25';export {transitable} from './altimetria'",resolveDir:process.cwd()},loader:{'.bin':'binary'},bundle:true,format:'esm',platform:'node',write:false})
+ const {transitable}=await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64'))
  let e=[]
  for(const row of rows){
    const q=row.split(',');if(!q[15])continue
-   e.push(Math.abs(A.suelo(+q[2],+q[3])+A.Y0-Number(q[15])))
+   e.push(Math.abs(transitable(+q[2],+q[3]).y+A.Y0-Number(q[15])))
  }
  console.log('Controles, máximo frente a alt_red (m)',e.length,Math.max(...e))
  assert.equal(e.length,367);assert(Math.max(...e)<.05)

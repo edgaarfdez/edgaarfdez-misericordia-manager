@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 jobs:
-  comparar:
+  maestro:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -26,45 +26,60 @@ jobs:
           python -m pip install numpy==1.26.4 pillow shapely pyproj playwright
           npm run build
           mkdir -p out
-      - uses: actions/checkout@v4
-        with:
-          ref: 6ccb98a8572dbb821c12144c6e56ee38973ee147
-          path: bases/a
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*.js
-            /*.mjs
-            /*.json
-            /*.css
-            /*.geojson
-            /*.csv
-            /template.html
-            /sectores/
-            /altimetria/
-            /audit/altimetria/
-      - uses: actions/checkout@v4
-        with:
-          ref: 4655b6672105e49496cf795f9d697394dc08b6ca
-          path: bases/c
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*.js
-            /*.mjs
-            /*.json
-            /*.css
-            /*.geojson
-            /*.csv
-            /template.html
-            /sectores/
-            /altimetria/
-            /audit/altimetria/
-      - run: |
-          for f in bases/a bases/c; do (cd "$f" && npm ci); done
-          python audit/comparar29.py
+      - name: Geometría y perfiles
+        run: |
+          cat blender-0280/parte-* > Misericordia-Viveiro-0280.blend
+          sha256sum -c blender-0280/sha256.txt
+          python audit/extraer29.py | tee out/escena.txt
+      - name: Reabrir y contrastar el maestro
+        run: |
+          python -m pip install bpy==4.3.0
+          python audit/blender29.py | tee out/maestro.txt
+          python audit/altimetria/blender28_check.py out/Misericordia-Viveiro-0290.blend
+          cp altimetria/blender_correspondencia.json out/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: comparativa-0290
+          name: maestro-0290
           path: out/
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CHROME: /usr/bin/google-chrome
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          npm ci
+          python -m pip install numpy==1.26.4 pillow shapely pyproj playwright
+          npm run build
+          mkdir -p out
+      - name: Pruebas de ambas líneas y de integración
+        run: |
+          set +e
+          fail=0
+          for suite in "npm test" "npm run test:viario" "python audit/check21.py" "python audit/check22_0290.py" "python audit/check27_0290.py" "python audit/check28.py" "python audit/juego29.py" "python audit/pruebas28.py --salida out/juego.json" "python audit/pruebas25.py"; do
+            echo ">> $suite"
+            $suite > tmp.log 2>&1
+            rc=$?
+            cut -c1-350 tmp.log | tee -a out/pruebas.txt
+            echo "$suite = $rc" | tee -a out/estado.txt
+            if [ "$rc" != "0" ]; then fail=1; fi
+          done
+          exit "$fail"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verificacion-0290
+          path: |
+            out/
+            Misericordia.html
