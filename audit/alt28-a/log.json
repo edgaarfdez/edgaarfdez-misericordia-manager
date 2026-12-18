@@ -1,0 +1,87 @@
+{
+ "general_aerea": [
+  72,
+  1137515
+ ],
+ "general_iso": [
+  77,
+  872190
+ ],
+ "general_lateral_sur": [
+  52,
+  997553
+ ],
+ "general_lateral_oeste": [
+  52,
+  997553
+ ],
+ "casco_iso": [
+  56,
+  547646
+ ],
+ "casco_lateral": [
+  31,
+  749308
+ ],
+ "misericordia": [
+  72,
+  349652
+ ],
+ "misericordia_amplia": [
+  83,
+  454202
+ ],
+ "puente": [
+  8,
+  128946
+ ],
+ "puente_lateral": [
+  7,
+  217624
+ ],
+ "carlosv": [
+  11,
+  128550
+ ],
+ "paso_juego": [
+  10,
+  112238
+ ],
+ "praza_maior": [
+  14,
+  228516
+ ],
+ "santa_maria": [
+  19,
+  147342
+ ],
+ "san_francisco": [
+  20,
+  176886
+ ],
+ "concepcionistas": [
+  20,
+  113589
+ ],
+ "valado": [
+  12,
+  55227
+ ],
+ "noriega": [
+  12,
+  173144
+ ],
+ "escalinata": [
+  13,
+  120231
+ ],
+ "chamorro": [
+  5,
+  34604
+ ],
+ "hortas": [
+  6,
+  53535
+ ],
+ "errores": []
+}

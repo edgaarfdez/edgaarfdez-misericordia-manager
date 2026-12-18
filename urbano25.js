@@ -6,6 +6,7 @@
 //  · Muro de la Porta do Valado: lienzo de mampostería adosado a la torre, con plataforma y
 //    barandilla de acceso a la puerta alta (foto de Fernando Patacona, marzo de 2026). Sustituye a la
 //    casita genérica que el generador levantaba sobre la huella OSM 187975700.
+import { correccion, anclaPuente } from './altimetria'
 const brick = 0x8f4b38, brick2 = 0x9c5641, coping = 0xb9b2a6, zinc = 0x9aa2a4, zinc2 = 0x838b8e,
   gateRed = 0xb3262a, rubble = [0x8d8272, 0x9a8e7c, 0x7f7465, 0xa49884, 0x877b6b], rail = 0x7d8386
 
@@ -161,15 +162,22 @@ function inyectar(material, cond, key) {
   material.needsUpdate = true
 }
 // Suelo, muelles y bordillos existentes: se recortan entre −3,2 y 0,45 dentro de los rebajes.
-export function huecoSuelo(material) { inyectar(material, `q.y>-3.2&&q.y<.45&&(${GLSL_RECTS()})`, 'hueco25') }
+export function huecoSuelo(material) { inyectar(material, `q.y>-4.0&&q.y<${(1.6 + Math.max(0, PASO_ANCLA)).toFixed(2)}&&(${GLSL_RECTS()})`, 'hueco28') }
 // Puente: solo se abre la boca del túnel (perfil del arco rebajado) en los paramentos del estribo.
 export function huecoPuente(material) {
   const P = PASO, zc = ((P.z0 + P.z1) / 2).toFixed(3), r = ((P.z1 - P.z0) / 2 + .02).toFixed(3)
-  inyectar(material, `q.x>${(P.xs - .3).toFixed(2)}&&q.x<${(P.xn + .3).toFixed(2)}&&abs(q.z-${zc})<${r}&&q.y>-3.1&&q.y<${P.arranque.toFixed(2)}+${(P.clave - P.arranque).toFixed(2)}*sqrt(max(0.,1.-pow((q.z-${zc})/${r},2.)))`, 'boca25')
+  inyectar(material, `q.x>${(P.xs - .3).toFixed(2)}&&q.x<${(P.xn + .3).toFixed(2)}&&abs(q.z-${zc})<${r}&&q.y>${(-3.1 + PASO_ANCLA).toFixed(2)}&&q.y<${(P.arranque + PASO_ANCLA).toFixed(2)}+${(P.clave - P.arranque).toFixed(2)}*sqrt(max(0.,1.-pow((q.z-${zc})/${r},2.)))`, 'boca28')
 }
 // Rasante de los rebajes: 0 en el arranque de cada rampa, −2,7 junto al túnel.
-export const rasanteSur = x => PASO.suelo * Math.min(1, Math.max(0, (x + 130.2) / 58.2))
-export const rasanteNorte = x => PASO.suelo * Math.min(1, Math.max(0, (-31 - x) / 28))
+// 0.28.0 · Altimetría real: el conjunto del paso inferior es un cuerpo rígido unido al estribo norte del
+// puente (PASO_ANCLA). Las rampas arrancan a la cota real del muelle (MDT) y bajan hasta el túnel; su
+// rasante se expresa en coordenadas de modelo restando el ancla. El suelo del túnel queda 3 m por debajo
+// del tablero, como en la 0.25.0 (2,1 m libres bajo la clave).
+export const PASO_ANCLA = anclaPuente()(PASO.x ?? -65.7, (PASO.z0 + PASO.z1) / 2)
+const arranque = (x, z) => correccion(x, z) - PASO_ANCLA
+const t01 = v => Math.min(1, Math.max(0, v))
+export const rasanteSur = x => { const t = t01((x + 130.2) / 58.2), a = arranque(-130.2, 484); return a + (PASO.suelo - a) * t }
+export const rasanteNorte = x => { const t = t01((-31 - x) / 28), a = arranque(-31, 489); return a + (PASO.suelo - a) * t }
 const muelleSur = x => 480.82 + (x + 72.56) * (4.13 / 116.22)
 export function pasoInferior(b) {
   const P = PASO, y = P.suelo

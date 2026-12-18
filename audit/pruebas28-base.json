@@ -1,0 +1,193 @@
+{
+ "primera_persona_sin_boton": {
+  "ok": true,
+  "info": null
+ },
+ "_nombres": [
+  "ArcoAltar",
+  "ArcoEntrada",
+  "Casa_Hermandad_y_ensayo",
+  "Cierre_CEIP_Lois_Tobio",
+  "Cierre_Misericordia",
+  "Cierres y viario",
+  "Clemencia",
+  "Concepcionistas_cubierta",
+  "Concepcionistas_entorno",
+  "Concepcionistas_estructura",
+  "Concepcionistas_gruta",
+  "Convento_San_Francisco_cubierta",
+  "Convento_San_Francisco_estructura",
+  "Convento_San_Francisco_patios",
+  "EcceHomo",
+  "Huerta_Concepcionistas",
+  "Misericordia C1 C2 B1",
+  "Oclusión en el perímetro",
+  "Parque_infantil_Misericordia",
+  "Paso_inferior_Ponte",
+  "Ponte_Misericordia",
+  "Porta_Carlos_V",
+  "Ribeira",
+  "Sacristia",
+  "San_Francisco_cubierta",
+  "San_Francisco_estructura",
+  "San_Francisco_pavimento",
+  "Santa_Maria_arbolado",
+  "Santa_Maria_cubierta",
+  "Santa_Maria_estructura",
+  "Santa_Maria_pavimento",
+  "Xardins_Noriega_Varela",
+  "aulas",
+  "aulas · cubierta",
+  "bajos",
+  "bajos · cubierta",
+  "base",
+  "canteria",
+  "canteria · cubierta",
+  "casona",
+  "casona · cubierta",
+  "ceiling",
+  "cubierta",
+  "detail",
+  "escuela",
+  "escuela · cubierta",
+  "esquina",
+  "esquina · cubierta",
+  "galeria",
+  "galeria · cubierta",
+  "garaje",
+  "garaje · cubierta",
+  "granate",
+  "granate · cubierta",
+  "grille",
+  "inside",
+  "instituto",
+  "instituto · cubierta",
+  "miradores",
+  "miradores · cubierta",
+  "mostaza",
+  "mostaza · cubierta",
+  "nave",
+  "naveAzul",
+  "naveAzul · cubierta",
+  "naveSur",
+  "naveSur · cubierta",
+  "ocre",
+  "ocre · cubierta",
+  "pabellon",
+  "pabellon · cubierta",
+  "patio",
+  "patio · cubierta",
+  "plinto",
+  "plinto · cubierta",
+  "residencial",
+  "residencial · cubierta",
+  "ribs",
+  "roja",
+  "roja · cubierta",
+  "sala",
+  "sala · cubierta",
+  "shell",
+  "streets",
+  "taller",
+  "taller · cubierta",
+  "terrain",
+  "town",
+  "villa",
+  "villa · cubierta"
+ ],
+ "objetos_conservados": {
+  "ok": true,
+  "info": []
+ },
+ "tejados_independientes": {
+  "ok": true,
+  "info": {
+   "capilla": {
+    "quitado": true,
+    "repuesto": true,
+    "otros_abiertos": []
+   },
+   "santa-maria": {
+    "quitado": true,
+    "repuesto": true,
+    "otros_abiertos": []
+   },
+   "claustros-sf": {
+    "quitado": true,
+    "repuesto": true,
+    "otros_abiertos": []
+   }
+  }
+ },
+ "_rendimiento": {
+  "carga_s": 4.4,
+  "html_bytes": 7096121,
+  "memoria_js_mb": 136,
+  "escena": {
+   "mallas": 210,
+   "vertices": 2084505,
+   "triangulos": 702258
+  },
+  "vistas": {
+   "capilla": {
+    "mediana_ms": 16.6,
+    "llamadas": 72,
+    "triangulos": 208441
+   },
+   "puente": {
+    "mediana_ms": 16.6,
+    "llamadas": 8,
+    "triangulos": 58653
+   },
+   "casco": {
+    "mediana_ms": 16.6,
+    "llamadas": 57,
+    "triangulos": 183029
+   },
+   "general": {
+    "mediana_ms": 16.6,
+    "llamadas": 77,
+    "triangulos": 289164
+   }
+  }
+ },
+ "rendimiento_medido": {
+  "ok": true,
+  "info": {
+   "carga_s": 4.4,
+   "html_bytes": 7096121,
+   "memoria_js_mb": 136,
+   "escena": {
+    "mallas": 210,
+    "vertices": 2084505,
+    "triangulos": 702258
+   },
+   "vistas": {
+    "capilla": {
+     "mediana_ms": 16.6,
+     "llamadas": 72,
+     "triangulos": 208441
+    },
+    "puente": {
+     "mediana_ms": 16.6,
+     "llamadas": 8,
+     "triangulos": 58653
+    },
+    "casco": {
+     "mediana_ms": 16.6,
+     "llamadas": 57,
+     "triangulos": 183029
+    },
+    "general": {
+     "mediana_ms": 16.6,
+     "llamadas": 77,
+     "triangulos": 289164
+    }
+   }
+  }
+ },
+ "sin_errores_consola": {
+  "ok": true,
+  "info": []
+ }
+}

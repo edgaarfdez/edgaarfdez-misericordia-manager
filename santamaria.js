@@ -14,7 +14,7 @@ export function frame(b, h, H, O = SM) {
   const c = Math.cos(O.A), s = Math.sin(O.A)
   const xz = (u, v) => [O.X0 + c * u - s * v, O.Z0 + s * u + c * v]
   const P = (u, y, v) => { const [x, z] = xz(u, v); return [x, h + y, z] }
-  const G = (u, v) => H(xz(u, v)[1]) - h          // suelo relativo al pavimento interior
+  const G = (u, v) => (O.suelo ? O.suelo(...xz(u, v)) : H(xz(u, v)[1])) - h          // suelo relativo al pavimento interior (0.28.0: terreno real si el conjunto lo aporta)
   const Q = (p, q, r, t, k) => b.quad(P(...p), P(...q), P(...r), P(...t), k)
   const T = (p, q, r, k) => b.tri(P(...p), P(...q), P(...r), k)
   const B = (u, y, v, w, t, d, k, r = 0) => b.block(...P(u, y, v), w, t, d, k, O.A + r)

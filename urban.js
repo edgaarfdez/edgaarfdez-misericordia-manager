@@ -13,15 +13,16 @@ import {dress} from "./canteria";
 import pitches from "./cubiertas.json";
 import {temple,courtyard,gallery} from "./patrimonio";
 import {conventoConcepcion} from "./concepcionistas";
-import {colegio,pasoInferior,parque,huecoSuelo,huecoPuente,noriega,huerta} from "./urbano25";
-import {santaMaria,SM_TREES} from "./santamaria";
+import {colegio,pasoInferior,parque,huecoSuelo,huecoPuente,noriega,huerta,PASO_ANCLA,HUECOS} from "./urbano25";
+import {santaMaria,SM_TREES,SM} from "./santamaria";
 import {santaMariaInterior} from "./santamaria_interior";
 import {convento} from "./convento";
-import {sanFrancisco} from "./sanfrancisco";
+import {sanFrancisco,SF,ATRIO} from "./sanfrancisco";
 import grades from "./categorias.json";
 import extra from "./volumes.json";
 import * as T from "three";
 import data from "./city.json";
+import { ALT, desplazar, rigido, rigidoHuella, rigidoEdificio, anclaPuente, suelo } from "./altimetria";
 export const H = (z) => Math.max(0, z - 540) * 0.08;
 export function contains(x, z, p = data.edge) {
   let ok = false;
@@ -57,14 +58,21 @@ export const places = [
 const colors = new Map(),
   stone = 0xaf9575,
   iron = 0x35444a;
-export function batch() {
+// batch(): triángulos sueltos con color por vértice. Altimetría (0.28.0): cada triángulo lleva un ancla;
+// NaN = se adapta al terreno vértice a vértice; número = cuerpo rígido que sube o baja en bloque.
+// batch({ancla}) fija el ancla de todo el lote; b.anchor(v) la cambia; b.block pequeño es rígido por sí mismo.
+export function batch(opciones = {}) {
   let pos = [],
-    rgb = [];
+    rgb = [],
+    anc = [],
+    fijo = opciones.ancla ?? NaN;
   function tri(a, b, c, k) {
     if (!colors.has(k)) colors.set(k, new T.Color(k).toArray());
     const col = colors.get(k);
     pos.push(...a, ...b, ...c);
     rgb.push(...col, ...col, ...col);
+    if (typeof fijo === "function") anc.push(fijo(a[0], a[2]), fijo(b[0], b[2]), fijo(c[0], c[2]));
+    else anc.push(fijo, fijo, fijo);
   }
   function quad(a, b, c, d, k) {
     tri(a, b, c, k);
@@ -77,6 +85,8 @@ export function batch() {
       tri(f(a), f(b), f(c), k);
   }
   function block(x, y, z, w, h, d, k, a = 0) {
+    const previo = fijo;
+    if (Number.isNaN(fijo) && Math.max(Math.abs(w), Math.abs(d)) <= 3.2) fijo = rigido(x, z);
     let s = Math.sin(a),
       c = Math.cos(a),
       q = (i, j) => [
@@ -91,29 +101,34 @@ export function batch() {
       let j = (i + 1) % 4;
       quad(p[i], p[j], u[j], u[i], k);
     }
+    fijo = previo;
   }
   function tide(tri){
     for(const [x,z,t] of tri){
       pos.push(x,-4.4,z)
       rgb.push(.014+.24*t,.133+.17*t,.19+.016*t)
+      anc.push(NaN)
     }
   }
   function mesh() {
     let g = new T.BufferGeometry();
-    g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
-    g.setAttribute("color", new T.Float32BufferAttribute(rgb, 3));
+    const fuera = opciones.modelo ? { pos, rgb } : desplazar(pos, rgb, anc, ALT, opciones.huecos);
+    g.setAttribute("position", new T.Float32BufferAttribute(fuera.pos, 3));
+    g.setAttribute("color", new T.Float32BufferAttribute(fuera.rgb, 3));
     g.computeVertexNormals();
     let m = new T.Mesh(
       g,
       new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }),
     );
     m.castShadow = m.receiveShadow = true;
+    m.userData.altimetria = true;
     return m;
   }
-  return { tri, quad, flat, block, mesh, tide };
+  const anchor = (v = NaN) => { fijo = v; };
+  return { tri, quad, flat, block, mesh, tide, anchor };
 }
 function base() {
-  let b = batch();
+  let b = batch({ huecos: HUECOS });
   b.flat(data.edge,()=>-4.8,0x275662)
   mobiliario26(b)
   for (let p of data.land) b.flat(p, (z) => -0.16, 0x999e76);
@@ -143,7 +158,7 @@ function base() {
         i % 3 ? 0x5099a0 : 0x84b9b8,
       );
   }
-  patios(b,data.courts)
+  const corrales=batch();patios(corrales,data.courts)
   espacios(b,H)
   arboles26(b)
   praza(b,H)
@@ -151,6 +166,8 @@ function base() {
   paseo(b,H,data)
   let surface = b.mesh();
   surface.castShadow = false;
+  surface.userData.suelo = 'base';
+  const bloques=corrales.mesh();bloques.name='Patios_de_manzana';surface.add(bloques);
   const m = sectorizar(estuary(surface));
   huecoSuelo(m.material);   // 0.25.0: plaza baja y túnel del estribo del puente
   return m;
@@ -267,6 +284,7 @@ function district(rows, fine) {
   let b = batch(),
     B = b.block;
   for (let [id, p, x, z, h, f, t, name] of rows) {
+    b.anchor(p?.length>2?rigidoEdificio(p,z,h):rigido(x,z));
     if(id==='321495091')campo21(b,H,fine)
     if(norte(b,id,H,fine))continue
     if(centro(b,id,H,fine)||casa14(b,id,fine)||manzana(b,id,fine)||parcela(b,id,H,fine))continue
@@ -360,6 +378,7 @@ function district(rows, fine) {
   }
   const result=b.mesh();return result.geometry.attributes.position.count>2400?sectorizar(result,18):result;
 }
+export const ANCLAS = new Map();
 export function urban(scene) {
   let zoomBridge,wharf;const coast=new Map()
   const zona=barrio(scene,batch);
@@ -391,19 +410,19 @@ export function urban(scene) {
     const detail=v<120&&level>0
     if(near&&!coast.has(detail)){
       const b=batch();paseo12(b,data,detail,detail)
-      const mesh=b.mesh();mesh.castShadow=false
+      const mesh=b.mesh();mesh.castShadow=false;mesh.userData.suelo='paseo12'
       if(detail)mesh.add(copas())
       coast.set(detail,mesh);scene.add(mesh)
     }
     for(const [key,m] of coast)m.visible=near&&key===detail
     zona.visible=Math.hypot(x,z)<205+radius;
     if (!fixed.length) {
-      const deck=ponte(batch,false),portal=masonry(gate(batch()))
+      const deck=ponte(()=>batch({ancla:anclaPuente()}),false),portal=masonry(gate(batch({ancla:rigidoHuella(cuadro(-70.76,519.36,6),519.36,'media')})))
       deck.name="Ponte_Misericordia";portal.name="Porta_Carlos_V";huecoPuente(deck.material)
       fixed.push(base(),deck,portal);
       for(const [id,tris] of Object.entries(pitches)){
         if(id==='r3394133'||id==='r2531121')continue   // cubiertas propias: convento.js y concepcionistas.js
-        const raft=batch(),h=H(data.courts.find(row=>row[0]===id)[3])+11
+        const raft=batch({ancla:anclaPatio(id)}),h=H(data.courts.find(row=>row[0]===id)[3])+11
         for(const tri of tris)raft.tri(...tri.map(([x,y,z])=>[x,h+y,z]),id==='r2531121'?0x535363:0x505664)
         const m=raft.mesh()
         m.name=id==='r2531121'?'Concepcionistas_cubierta':'Claustros_cubierta'
@@ -412,36 +431,42 @@ export function urban(scene) {
       for(const row of churches){
         // Santa María do Campo usa el modelo de santamaria.js (intervención exterior/02).
         const sm=row[0]==='151228821',sf=row[0]==='151229065',build=sm?santaMaria:sf?sanFrancisco:temple
-        const roof=build(batch,row,H,'cubierta'),body=dress(build(batch,row,H,'estructura'))
+        const ancla=anclaTemplo(row),fijo=()=>batch({ancla});ANCLAS.set(row[0],ancla)
+        // Los generadores calculan escalinatas y zócalos "hasta el terreno": se les da el terreno real
+        // expresado en coordenadas de modelo del cuerpo rígido.
+        if(sm)SM.suelo=(x,z)=>suelo(x,z)-ancla
+        if(sf)SF.suelo=(x,z)=>suelo(x,z)-ancla
+        const roof=build(fijo,row,H,'cubierta'),body=dress(build(fijo,row,H,'estructura'))
         shells.set(row[0],roof);parts.set(row[0]+':cubierta',roof);parts.set(row[0]+':estructura',body)
         fixed.push(body,roof)
-        if(sm){const floor=dress(santaMaria(batch,row,H,'pavimento'),9);floor.castShadow=false;fixed.push(floor,santaMaria(batch,row,H,'arbolado'))}
+        if(sm){const floor=dress(santaMaria(batch,row,H,'pavimento'),9);floor.castShadow=false;floor.userData.suelo='atrio';fixed.push(floor,santaMaria(batch,row,H,'arbolado'))}
         if(sf){
-          const floor=dress(sanFrancisco(batch,row,H,'pavimento'),9);floor.castShadow=false;fixed.push(floor)
+          const floor=dress(sanFrancisco(fijo,row,H,'pavimento'),9);floor.castShadow=false;floor.userData.suelo='atrio';fixed.push(floor)
           // Convento de San Francisco (0.24.0): sustituye al bloque genérico del patio r3394133.
-          const body=dress(convento(batch,row,H,'estructura')),roof=convento(batch,row,H,'cubierta'),yard=convento(batch,row,H,'patios')
+          const body=dress(convento(fijo,row,H,'estructura')),roof=convento(fijo,row,H,'cubierta'),yard=convento(fijo,row,H,'patios')
           parts.set('r3394133:estructura',body);parts.set('r3394133:cubierta',roof);parts.set('r3394133:patios',yard)
           fixed.push(body,roof,yard)
         }
       }
       // Concepcionistas y Gruta de Lourdes (0.25.0): sustituyen al patio genérico r2531121.
+      const anclaConc=rigidoHuella(cuadro(-101.85,725.2,13),725.2,'max');ANCLAS.set('r2531121',anclaConc)
       for(const part of ['estructura','cubierta','gruta','entorno']){
-        const m=conventoConcepcion(batch,H,part);if(part==='estructura')dress(m);parts.set('r2531121:'+part,m);fixed.push(m)
+        const m=conventoConcepcion(part==='entorno'?batch:()=>batch({ancla:anclaConc}),H,part);if(part==='estructura')dress(m);parts.set('r2531121:'+part,m);fixed.push(m)
       }
       {const q=batch();colegio(q,H);const m=q.mesh();m.name='Cierre_CEIP_Lois_Tobio';parts.set('colegio:cierre',m);fixed.push(m)}
-      {const q=batch();huerta(q,H);const m=q.mesh();m.name='Huerta_Concepcionistas';parts.set('r2531121:huerta',m);fixed.push(m)}
-      {const q=batch();noriega(q,H);const m=q.mesh();m.name='Xardins_Noriega_Varela';parts.set('noriega:xardins',m);fixed.push(m)}
+      {const q=batch();huerta(q,H);const m=q.mesh();m.name='Huerta_Concepcionistas';m.userData.suelo='Huerta_Concepcionistas';parts.set('r2531121:huerta',m);fixed.push(m)}
+      {const q=batch();noriega(q,H);const m=q.mesh();m.name='Xardins_Noriega_Varela';m.userData.suelo='Xardins_Noriega_Varela';parts.set('noriega:xardins',m);fixed.push(m)}
       {const q=batch();parque(q);const m=q.mesh();m.name='Parque_infantil_Misericordia';parts.set('parque:juegos',m);fixed.push(m)}
-      {const q=batch();pasoInferior(q);const m=q.mesh();m.name='Paso_inferior_Ponte';parts.set('ponte:paso',m);fixed.push(m)}
+      {const q=batch({ancla:PASO_ANCLA});pasoInferior(q);const m=q.mesh();m.name='Paso_inferior_Ponte';m.userData.suelo='Paso_inferior_Ponte';parts.set('ponte:paso',m);fixed.push(m)}
       scene.add(...fixed);
     }
 
     const atPort=Math.hypot(x+30,z-380)<radius+224
-    if(!wharf&&atPort){const q=batch();paseo14(q,true);wharf=radial(q.mesh());huecoSuelo(wharf.material);wharf.name="Ribeira";wharf.castShadow=false;scene.add(wharf)}
+    if(!wharf&&atPort){const q=batch({huecos:HUECOS});paseo14(q,true);wharf=radial(q.mesh());huecoSuelo(wharf.material);wharf.name="Ribeira";wharf.userData.suelo='ribeira';wharf.castShadow=false;scene.add(wharf)}
     if(wharf)wharf.visible=atPort
     const visible=Math.hypot(x+64,Math.max(0,Math.abs(z-400)-91))<radius+22
     const high=visible&&v<125&&level>0
-    if(high&&!zoomBridge){zoomBridge=ponte(batch,true);huecoPuente(zoomBridge.material);scene.add(zoomBridge)}
+    if(high&&!zoomBridge){zoomBridge=ponte(()=>batch({ancla:anclaPuente()}),true);huecoPuente(zoomBridge.material);scene.add(zoomBridge)}
     if(zoomBridge)zoomBridge.visible=high
     fixed[1].visible=visible&&!high
     let changed = false;
@@ -478,7 +503,7 @@ export function urban(scene) {
     const row=churches.find(r=>r[0]==='151228821'),g=new T.Group()
     g.name='Santa_Maria_interior'
     for(const part of ['muros','techo','mobiliario','imagenes','vanos']){
-      let m=santaMariaInterior(batch,row,H,part)
+      let m=santaMariaInterior(()=>batch({ancla:ANCLAS.get('151228821')}),row,H,part)
       if(part==='muros')m=dress(m,4)
       g.add(m);g.userData[part]=m
     }
@@ -509,9 +534,35 @@ export function urban(scene) {
 import itinerary from "./sectores/itinerario.json";
 export const routePath = itinerary.points;
 
+// Asiento de los patios de manzana: cota mínima del terreno bajo su anillo exterior (cimentación a la vista
+// desde la calle baja). La misma ancla la usan las cubiertas de cubiertas.json.
+export function anclaPatio(id){
+  const row=data.courts.find(r=>r[0]===id)
+  if(!row)return NaN
+  const anillo=row[4][0]
+  return anillo?.length>2?rigidoHuella(anillo,row[3]):rigido(row[2],row[3])
+}
+// Anclas de los conjuntos patrimoniales (cuerpos rígidos). Ver LEEME-0280.md.
+const cuadro=(x,z,r)=>[[x-r,z-r],[x+r,z-r],[x+r,z+r],[x-r,z+r]]
+export function anclaTemplo(row){
+  const sm=row[0]==='151228821',sf=row[0]==='151229065'
+  if(sf){
+    // San Francisco: el atrio enlosado (ATRIO, 1 m bajo el pavimento interior) se asienta en la cota
+    // mediana del MDT sobre su superficie; la escalinata baja después hasta la Avenida de Cervantes.
+    const c=Math.cos(SF.A),s=Math.sin(SF.A),v=[]
+    for(let u=ATRIO.u0;u<=ATRIO.u1;u+=1.5)for(let w=ATRIO.v0;w<=-.5;w+=1.5)v.push(suelo(SF.X0+c*u-s*w,SF.Z0+s*u+c*w))
+    v.sort((a,b)=>a-b)
+    return v[v.length>>1]-(H(row[3])+ATRIO.y)
+  }
+  // Santa María se asienta en la cota más alta de su huella (pavimento interior a la altura de la puerta;
+  // la escalinata de la fachada baja hasta la calle). Los demás templos, en la cota media.
+  const poly=row[1]?.length>2?row[1]:cuadro(row[2],row[3],10)
+  return rigidoHuella(poly,row[3],sm?'max':'media')
+}
 export function patios(b,courts){
   for (let [id, name, x, z, rings, tris] of courts) {
     if(especiales.has(id))continue;
+    b.anchor(anclaPatio(id));
     const h = H(z) + 11;
     if(!pitches[id])for (let tri of tris) b.flat(tri, () => h, 0x555462);
     for (let p of rings)
@@ -554,6 +605,7 @@ export function patios(b,courts){
             );
       }
   }
+  b.anchor();
 }
 
 export function mobiliario26(b){const B=b.block
@@ -610,6 +662,6 @@ export function auxiliares26(scene){
  }
  if(ids.size)throw Error([...ids].join(','))
  for(const [name,fn] of [['Vegetacion26',arboles26],['Mobiliario26',mobiliario26],['Rasante26',b=>b.flat(data.hill,z=>H(z)-.12,0xb7ac94)]]){
- const b=batch();fn(b);const m=b.mesh();m.name=name;scene.add(m)
+ const b=batch();fn(b);const m=b.mesh();m.name=name;if(name==='Rasante26')m.userData.suelo=name;scene.add(m)
  }
 }

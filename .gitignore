@@ -8,3 +8,8 @@ __pycache__/
 .DS_Store
 *.blend1
 *.blend2
+
+# Operación Viveiro Altimetría: recortes del MDT (reproducibles con geo/altimetria/recortar.py)
+geo/altimetria/fuentes/*.tif
+geo/altimetria/fuente_mascara.npy
+audit/altimetria/_t*.mjs

@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test test.mjs vertical.test.mjs",
+    "test": "node --test test.mjs vertical.test.mjs altimetria.test.mjs",
     "test:viario": "python audit/viarioP0.py && node audit/paso14.mjs",
     "build": "node build.mjs"
   },
@@ -14,6 +14,7 @@
   "type": "module",
   "dependencies": {
     "esbuild": "^0.25.11",
+    "fflate": "^0.8.4",
     "lucide": "^0.468.0",
     "three": "^0.180.0"
   }

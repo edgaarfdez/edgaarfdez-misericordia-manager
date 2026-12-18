@@ -4,7 +4,8 @@ import mapData from './city.json'
 const fit=frame(mapData.edge)
 import { sectorManager } from "./routes";
 import { profiles } from "./optimize";
-import { urban, fits, contains as within, H, places, routePath } from "./urban";
+import { urban, fits, contains as within, H, places, routePath, anclaTemplo } from "./urban";
+import { suelo, transitable, adaptarEscena, rigidoHuella, prepararTopografia, modoTopografia, aUTM, pendiente } from "./altimetria";
 import * as T from "three";
 import { IN as SMI, SM_FIGURES } from "./santamaria_interior";
 import { SM } from "./santamaria";
@@ -62,8 +63,8 @@ export function world(canvas, onSelect, marker) {
     const [u, v] = routePath[i];
     path.add(
       new T.LineCurve3(
-        new T.Vector3(u, H(v) + 0.93, v),
-        new T.Vector3(x, H(z) + 0.93, z),
+        new T.Vector3(u, transitable(u, v).y + 0.93, v),
+        new T.Vector3(x, transitable(x, z).y + 0.93, z),
       ),
     );
   });
@@ -88,7 +89,7 @@ export function world(canvas, onSelect, marker) {
       v,
       a,
       elev,
-      y: H(z) + (i === 2 ? 5 : i === 1 ? 0 : 4),
+      y: transitable(x, z).y + (i === 2 ? 5 : i === 1 ? 0 : 4),
     });
   }
 
@@ -102,13 +103,18 @@ export function world(canvas, onSelect, marker) {
     probeStart = null;
   }
   const groups = build(scene);
+  // Altimetría (0.28.0): la capilla y sus capas interiores son un cuerpo rígido asentado en la cota media
+  // de su huella; el resto del entorno del modelo (capa town) y los objetos sueltos se adaptan al terreno.
+  const capillaY = rigidoHuella([[-10,-10],[10,-10],[10,10],[-10,10]], 0, 'media');
+  for (const [k, g] of Object.entries(groups)) if (k !== 'town' && g?.isObject3D) g.userData.rigido = capillaY;
+  adaptarEscena(scene, T);
   const applyProfile = profiles(groups);
   // --- Tejados desmontables (0.24.0) ---
   const roofs = tejados();
   roofs.register({
     id: "capilla", nombre: "Capilla de la Misericordia", landmark: 0,
     marco: { X0: 0, Z0: 0, A: 0 }, rect: [-4.75, 4.75, -10.1, 10.05],
-    suelo: 0.3, luz: 7.6, factor: 0.36, minCorte: 2.45, maxCorte: 6.6, poche: 0xe6dfd2,
+    suelo: 0.3 + capillaY, luz: 7.6, factor: 0.36, minCorte: 2.45, maxCorte: 6.6, poche: 0xe6dfd2,
     ocultar: () => [groups.cubierta],
     cortar: () => [groups.base, groups.shell, groups.nave, groups.ribs, groups.ArcoEntrada, groups.ArcoAltar, groups.grille],
     mostrar: () => [groups.inside, groups.nave, groups.ribs, groups.grille, groups.ArcoEntrada, groups.ArcoAltar, groups.EcceHomo],
@@ -123,8 +129,8 @@ export function world(canvas, onSelect, marker) {
   renderer.outputColorSpace = T.SRGBColorSpace;
   const glow = new T.PointLight(0xffbb60, 0, 15, 2),
     altarLight = new T.PointLight(0xffe6c6, 0, 10, 2);
-  glow.position.set(-2, 3.8, 12.85);
-  altarLight.position.set(0.5, 4.52, -5.7);
+  glow.position.set(-2, 3.8 + capillaY, 12.85);
+  altarLight.position.set(0.5, 4.52 + capillaY, -5.7);
   scene.add(glow, altarLight);
   let night = false,
     mode = "auto",
@@ -172,6 +178,39 @@ export function world(canvas, onSelect, marker) {
     wake();
   }
   window.addEventListener("resize", resize);
+  // Inspección topográfica de desarrollo (0.28.0): solo por consola, sin acceso en la interfaz del jugador.
+  {
+    let marcas = null, clic = null
+    window.__topografia = (modo, datos) => {
+      prepararTopografia(scene)
+      if (modo === 'clic') {
+        if (!clic) {
+          const caja = document.createElement('pre'); caja.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;background:#000c;color:#cfe;font:11px monospace;padding:6px;pointer-events:none'
+          document.body.append(caja)
+          clic = (e) => {
+            const r = canvas.getBoundingClientRect(), p = new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1)
+            ray.setFromCamera(p, camera); const h = ray.intersectObjects(scene.children, true).find(i => i.object.visible)
+            if (!h) return
+            const { x, y, z } = h.point, [E, N] = aUTM(x, z), t = transitable(x, z)
+            caja.textContent = `x ${x.toFixed(2)}  z ${z.toFixed(2)}\nUTM 29N ${E.toFixed(2)} ${N.toFixed(2)}\ny ${y.toFixed(2)}  altitud ${(y + 4.37).toFixed(2)} m\nterreno ${(suelo(x, z) + 4.37).toFixed(2)} m · ${t.superficie}\npendiente ${(pendiente(x, z).valor * 100).toFixed(1)} %`
+          }
+          canvas.addEventListener('pointerdown', clic)
+        }
+        return 'clic'
+      }
+      if (modo === 'puntos') {
+        if (marcas) { scene.remove(marcas); marcas = null }
+        if (datos?.length) {
+          marcas = new T.InstancedMesh(new T.SphereGeometry(.9, 8, 6), new T.MeshBasicMaterial(), datos.length)
+          const m = new T.Matrix4(), c = new T.Color()
+          datos.forEach(([x, z, e], i) => { marcas.setMatrixAt(i, m.makeTranslation(x, suelo(x, z) + 1.2, z)); marcas.setColorAt(i, c.setHSL(Math.max(0, .33 - Math.min(1, Math.abs(e) / .5) * .33), .9, .5)) })
+          marcas.name = 'Puntos_de_control'; scene.add(marcas)
+        }
+        wake(); return datos?.length || 0
+      }
+      const v = modoTopografia(modo); wake(); return v
+    }
+  }
   document.addEventListener("visibilitychange", wake);
   canvas.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
@@ -210,12 +249,12 @@ export function world(canvas, onSelect, marker) {
     resize();
   }
   const eye=new T.PerspectiveCamera(64,1,.045,34),fill=new T.PointLight(0xfff8ec,0,14)
-  fill.position.set(0,3.8,6)
+  fill.position.set(0,3.8+capillaY,6)
   scene.add(fill)
   let walk=false,study=false
   // --- Interior de Santa María do Campo ---
   let smGroup=null,smWalk=false,smPlan=false,smSaved=null
-  const smH=H(694.02),smC=Math.cos(SM.A),smS=Math.sin(SM.A)
+  const smH=H(694.02)+anclaTemplo(mapData.buildings.find(r=>r[0]==='151228821')),smC=Math.cos(SM.A),smS=Math.sin(SM.A)
   const smWorld=(u,v)=>[SM.X0+smC*u-smS*v,SM.Z0+smS*u+smC*v]
   const smLocal=(x,z)=>{const dx=x-SM.X0,dz=z-SM.Z0;return [smC*dx+smS*dz,-smS*dx+smC*dz]}
   const smYaw=(du,dv)=>{const dx=smC*du-smS*dv,dz=smS*du+smC*dv;return Math.atan2(-dx,-dz)}
@@ -262,7 +301,7 @@ export function world(canvas, onSelect, marker) {
     roofs.register({
       id: "claustros-sf", nombre: "Claustros de San Francisco", landmark: 11,
       marco: SF, rect: [5.6, 68.6, -.8, 43.6],
-      suelo: H(sfRow[3])+CONV.F0, luz: 21, factor: 0.34, minCorte: 2.9, maxCorte: 7.4, poche: 0xe8e3d6,
+      suelo: H(sfRow[3])+CONV.F0+anclaTemplo(mapData.buildings.find(r=>r[0]==='151229065')), luz: 21, factor: 0.34, minCorte: 2.9, maxCorte: 7.4, poche: 0xe8e3d6,
       ocultar: () => [city.part("r3394133", "cubierta")],
       cortar: () => [city.part("r3394133", "estructura")],
       mostrar: () => [],
@@ -390,7 +429,7 @@ export function world(canvas, onSelect, marker) {
         let u = Math.sin(((phase - 8) * Math.PI) / 82) ** 2;
         goal.z = u * 590;
         goal.x = -Math.min(62, goal.z * 0.18);
-        goal.y = H(goal.z) + 4;
+        goal.y = transitable(goal.x, goal.z).y + 4;
         goal.v = 25 + Math.min(85, goal.z * 0.45);
         goal.elev = 0.72;
         goal.a = -0.54 - u * 1.35;
@@ -504,7 +543,7 @@ export function world(canvas, onSelect, marker) {
       Math.hypot(now.x - sun.target.position.x, now.z - sun.target.position.z) >
       17
     ) {
-      sun.target.position.set(now.x, H(now.z), now.z);
+      sun.target.position.set(now.x, suelo(now.x, now.z), now.z);
       sun.position.copy(sun.target.position).add(new T.Vector3(-20, 30, 20));
       renderer.shadowMap.needsUpdate = true;
     }
@@ -672,7 +711,7 @@ export function world(canvas, onSelect, marker) {
     const old=clip(goal.x,goal.z)
     k=old.v/height
     const next=clip(old.x-k*(dx*Math.cos(a)+dy*Math.sin(a)),old.z+k*(dx*Math.sin(a)-dy*Math.cos(a)))
-    goal.x=next.x;goal.z=next.z;goal.y=H(next.z)+3
+    goal.x=next.x;goal.z=next.z;goal.y=transitable(next.x,next.z).y+3
     wake()
   }
   canvas.oncontextmenu = (e) => e.preventDefault();

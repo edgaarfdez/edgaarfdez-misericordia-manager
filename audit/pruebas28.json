@@ -1,0 +1,357 @@
+{
+ "primera_persona_sin_boton": {
+  "ok": true,
+  "info": null
+ },
+ "_nombres": [
+  "ArcoAltar",
+  "ArcoEntrada",
+  "Casa_Hermandad_y_ensayo",
+  "Cierre_CEIP_Lois_Tobio",
+  "Cierre_Misericordia",
+  "Cierres y viario",
+  "Clemencia",
+  "Concepcionistas_cubierta",
+  "Concepcionistas_entorno",
+  "Concepcionistas_estructura",
+  "Concepcionistas_gruta",
+  "Convento_San_Francisco_cubierta",
+  "Convento_San_Francisco_estructura",
+  "Convento_San_Francisco_patios",
+  "EcceHomo",
+  "Huerta_Concepcionistas",
+  "Misericordia C1 C2 B1",
+  "Oclusión en el perímetro",
+  "Parque_infantil_Misericordia",
+  "Paso_inferior_Ponte",
+  "Patios_de_manzana",
+  "Ponte_Misericordia",
+  "Porta_Carlos_V",
+  "Ribeira",
+  "Sacristia",
+  "San_Francisco_cubierta",
+  "San_Francisco_estructura",
+  "San_Francisco_pavimento",
+  "Santa_Maria_arbolado",
+  "Santa_Maria_cubierta",
+  "Santa_Maria_estructura",
+  "Santa_Maria_pavimento",
+  "Xardins_Noriega_Varela",
+  "aulas",
+  "aulas · cubierta",
+  "bajos",
+  "bajos · cubierta",
+  "base",
+  "canteria",
+  "canteria · cubierta",
+  "casona",
+  "casona · cubierta",
+  "ceiling",
+  "cubierta",
+  "detail",
+  "escuela",
+  "escuela · cubierta",
+  "esquina",
+  "esquina · cubierta",
+  "galeria",
+  "galeria · cubierta",
+  "garaje",
+  "garaje · cubierta",
+  "granate",
+  "granate · cubierta",
+  "grille",
+  "inside",
+  "instituto",
+  "instituto · cubierta",
+  "miradores",
+  "miradores · cubierta",
+  "mostaza",
+  "mostaza · cubierta",
+  "nave",
+  "naveAzul",
+  "naveAzul · cubierta",
+  "naveSur",
+  "naveSur · cubierta",
+  "ocre",
+  "ocre · cubierta",
+  "pabellon",
+  "pabellon · cubierta",
+  "patio",
+  "patio · cubierta",
+  "plinto",
+  "plinto · cubierta",
+  "residencial",
+  "residencial · cubierta",
+  "ribs",
+  "roja",
+  "roja · cubierta",
+  "sala",
+  "sala · cubierta",
+  "shell",
+  "streets",
+  "taller",
+  "taller · cubierta",
+  "terrain",
+  "town",
+  "villa",
+  "villa · cubierta"
+ ],
+ "objetos_conservados": {
+  "ok": true,
+  "info": []
+ },
+ "camara_sobre_el_terreno": {
+  "ok": true,
+  "info": [
+   {
+    "cam": [
+     -69.3,
+     105.3,
+     101.3
+    ],
+    "terreno": -2.08,
+    "objetivo": 1.92,
+    "sup": -1.08
+   },
+   {
+    "cam": [
+     95.6,
+     128.5,
+     484.3
+    ],
+    "terreno": -0.55,
+    "objetivo": 4.64,
+    "sup": 1.64
+   },
+   {
+    "cam": [
+     -98.5,
+     75,
+     391
+    ],
+    "terreno": -4.21,
+    "objetivo": 3.06,
+    "sup": 0.06
+   },
+   {
+    "cam": [
+     -21.4,
+     122.2,
+     464.6
+    ],
+    "terreno": -4.22,
+    "objetivo": 4.51,
+    "sup": 1.51
+   },
+   {
+    "cam": [
+     -38.2,
+     135.6,
+     588.7
+    ],
+    "terreno": 3.03,
+    "objetivo": 18.11,
+    "sup": 15.11
+   },
+   {
+    "cam": [
+     176.2,
+     136,
+     558.1
+    ],
+    "terreno": -0.4,
+    "objetivo": 9.61,
+    "sup": 6.61
+   },
+   {
+    "cam": [
+     -68.9,
+     152.1,
+     628.7
+    ],
+    "terreno": 6.17,
+    "objetivo": 18.97,
+    "sup": 15.97
+   },
+   {
+    "cam": [
+     26.4,
+     130.4,
+     751.8
+    ],
+    "terreno": 17.59,
+    "objetivo": 23.54,
+    "sup": 20.54
+   },
+   {
+    "cam": [
+     -41.8,
+     98.9,
+     438.6
+    ],
+    "terreno": -4.23,
+    "objetivo": 2.12,
+    "sup": -0.88
+   },
+   {
+    "cam": [
+     40.7,
+     109.5,
+     533.4
+    ],
+    "terreno": -0.44,
+    "objetivo": 7.88,
+    "sup": 4.88
+   },
+   {
+    "cam": [
+     -143.8,
+     190.4,
+     704.6
+    ],
+    "terreno": 14,
+    "objetivo": 51.61,
+    "sup": 48.61
+   },
+   {
+    "cam": [
+     -209.8,
+     161.7,
+     644.7
+    ],
+    "terreno": 3.18,
+    "objetivo": 29,
+    "sup": 26
+   },
+   {
+    "cam": [
+     166.1,
+     141.8,
+     7
+    ],
+    "terreno": -1.4,
+    "objetivo": 3.91,
+    "sup": 0.91
+   },
+   {
+    "cam": [
+     163.9,
+     476.6,
+     427.3
+    ],
+    "terreno": -4.12,
+    "objetivo": -1.23,
+    "sup": -4.23
+   }
+  ]
+ },
+ "paso_inferior_libre": {
+  "ok": true,
+  "info": {
+   "suelo": -1.6370701789855957,
+   "altitud": 2.7329298210144044,
+   "obstaculos": []
+  }
+ },
+ "tejados_independientes": {
+  "ok": true,
+  "info": {
+   "capilla": {
+    "quitado": true,
+    "repuesto": true,
+    "otros_abiertos": []
+   },
+   "santa-maria": {
+    "quitado": true,
+    "repuesto": true,
+    "otros_abiertos": []
+   },
+   "claustros-sf": {
+    "quitado": true,
+    "repuesto": true,
+    "otros_abiertos": []
+   }
+  }
+ },
+ "interior_santa_maria_construible": {
+  "ok": true,
+  "info": 5
+ },
+ "herramienta_topografica_solo_consola": {
+  "ok": true,
+  "info": {
+   "modo_tras_apagar": 0
+  }
+ },
+ "_rendimiento": {
+  "carga_s": 7.3,
+  "html_bytes": 7963665,
+  "memoria_js_mb": 236,
+  "escena": {
+   "mallas": 211,
+   "vertices": 4749423,
+   "triangulos": 1590564
+  },
+  "vistas": {
+   "capilla": {
+    "mediana_ms": 16.6,
+    "llamadas": 72,
+    "triangulos": 349618
+   },
+   "puente": {
+    "mediana_ms": 16.7,
+    "llamadas": 8,
+    "triangulos": 125811
+   },
+   "casco": {
+    "mediana_ms": 16.6,
+    "llamadas": 57,
+    "triangulos": 548607
+   },
+   "general": {
+    "mediana_ms": 16.6,
+    "llamadas": 78,
+    "triangulos": 873149
+   }
+  }
+ },
+ "rendimiento_medido": {
+  "ok": true,
+  "info": {
+   "carga_s": 7.3,
+   "html_bytes": 7963665,
+   "memoria_js_mb": 236,
+   "escena": {
+    "mallas": 211,
+    "vertices": 4749423,
+    "triangulos": 1590564
+   },
+   "vistas": {
+    "capilla": {
+     "mediana_ms": 16.6,
+     "llamadas": 72,
+     "triangulos": 349618
+    },
+    "puente": {
+     "mediana_ms": 16.7,
+     "llamadas": 8,
+     "triangulos": 125811
+    },
+    "casco": {
+     "mediana_ms": 16.6,
+     "llamadas": 57,
+     "triangulos": 548607
+    },
+    "general": {
+     "mediana_ms": 16.6,
+     "llamadas": 78,
+     "triangulos": 873149
+    }
+   }
+  }
+ },
+ "sin_errores_consola": {
+  "ok": true,
+  "info": []
+ }
+}
