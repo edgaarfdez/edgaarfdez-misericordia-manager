@@ -63,6 +63,8 @@ with open('vertices.f32','rb') as f:
         if o.name=='Terreno_MDT':o.hide_render=True;o.display_type="WIRE";o.hide_set(True)
     assert not f.read(1)
 # Referencias registrales independientes para patios, agrupaciones y excepciones.
+centros=json.load(open('centros.json'))
+sin_malla=[]
 terrain=bpy.data.objects['Terreno_MDT']
 terrain.hide_set(False);bpy.context.view_layer.update()
 for row in csv.DictReader(open('Edificios-0280.csv',encoding='utf-8-sig'),delimiter=';'):
@@ -72,9 +74,12 @@ for row in csv.DictReader(open('Edificios-0280.csv',encoding='utf-8-sig'),delimi
     o['malla_individual']=k in keys
     x,y=float(row['X']),-float(row['Z'])
     hit,p,_,_=terrain.ray_cast(Vector((x,y,500)),Vector((0,0,-1)))
-    assert hit,k
-    o.location=(x,y,p.z)
+    if hit:assert abs(p.z-centros[k])<.005,(k,p.z,centros[k])
+    else:sin_malla.append(k)
+    o['rayo_en_malla_recortada']=bool(hit)
+    o.location=(x,y,centros[k])
     o['tipo']='Centro de inventario sobre el MDT, sin definir el anclaje del edificio'
+print('Centros sin intersección con el MDT recortado, cota consultada en la red del juego',len(sin_malla),sin_malla)
 terrain.hide_set(True)
 for r in csv.DictReader(open(out/'controles.csv')):
     o=bpy.data.objects.new('PC_'+r['id'],None);group('Puntos de control').objects.link(o)
@@ -98,6 +103,7 @@ for r in rows:
     assert digest(v)==r['hash'],r
     if r['id'] in owners:assert o['id_osm']==r['id'] and o['cuadricula']==owners[r['id']]
 assert len([r for r in rows if r['name'].startswith(('Este27_','Lodeiro28_'))])==96
+assert all(abs(O['ID_'+k].location.z-centros[k])<.0001 for k in owners)
 t=O['Terreno_MDT'];t.hide_viewport=False;t.hide_set(False);bpy.context.view_layer.update()
 diff=[]
 for o in bpy.data.collections['Puntos de control'].objects:

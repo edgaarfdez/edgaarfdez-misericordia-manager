@@ -55,6 +55,14 @@
        buf[k++]=col.r;buf[k++]=col.g;buf[k++]=col.b
      }
    }
+   if(rows[i].group==='Edificios'){
+     let lo=Infinity,hi=-Infinity,min=Infinity,max=-Infinity
+     for(let q=0;q<buf.length;q+=6){
+       const y=buf[q+2],z=y-__altimetria.suelo(buf[q],-buf[q+1])
+       lo=Math.min(lo,z);hi=Math.max(hi,z);min=Math.min(min,y);max=Math.max(max,y)
+     }
+     window.test29=[lo,hi,min,max]
+   }
    window.mmBytes=new Uint8Array(buf.buffer)
    return mmBytes.length
  }

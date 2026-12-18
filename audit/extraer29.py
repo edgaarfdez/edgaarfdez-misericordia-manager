@@ -70,14 +70,24 @@ with sync_playwright() as pw:
         s=sampled[k]
         print('Perfil',k,len(s),'longitud',round(s[-1][0],2),'máx Δy en 25 cm',round(max(abs(t[1]-u[1]) for t,u in zip(s,s[1:])),3))
     json.dump(sampled,open(out/'perfiles.json','w'),allow_nan=False)
+    centros=list(csv.DictReader(open('Edificios-0280.csv',encoding='utf-8-sig'),delimiter=';'))
+    alturas=p.evaluate('pts=>pts.map(([x,z])=>__altimetria.suelo(x,z))',[[float(row['X']),float(row['Z'])] for row in centros])
+    json.dump({r['ID']:h for r,h in zip(centros,alturas)},open('centros.json','w'),allow_nan=False)
     rows=p.evaluate(Path('audit/escena29.js').read_text())
     print('Mallas y vértices',len(rows),sum(r['count'] for r in rows))
     with open('vertices.f32','wb') as f:
         for i,row in enumerate(rows):
             n=p.evaluate('i=>window.pack29(i)',i)
             assert n==24*row['count']
+            if row['group']=='Edificios':row['despeje']=p.evaluate('test29')
             for start in range(0,n,393216):
                 f.write(base64.b64decode(p.evaluate("""i=>{let s="";for(let j=i;j<Math.min(mmBytes.length,i+393216);j+=32768)s+=String.fromCharCode(...mmBytes.subarray(j,Math.min(mmBytes.length,j+32768)));return btoa(s)}""",start)))
             if i%500==0:print('Mallas exportadas',i)
+    alertas=[]
+    for k in sorted(set(r['id'] for r in rows if 'despeje' in r)):
+        h=[r['despeje'] for r in rows if r['id']==k and 'despeje' in r]
+        l=min(s[0] for s in h);u=max(s[1] for s in h)
+        if l>.05 or u<.1:alertas.append([k,round(l,2),round(u,2)])
+    print('Revisión de contacto por lote individual. Alertas de separación >5 cm o altura libre <10 cm',len(alertas),alertas[:40])
     json.dump(rows,open('mallas.json','w'))
     b.close()
