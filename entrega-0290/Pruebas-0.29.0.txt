@@ -3,35 +3,35 @@ Rama integracion/v0.29.0-astra-claude-altimetria
 Astra 6ccb98a8572dbb821c12144c6e56ee38973ee147
 Claude 4655b6672105e49496cf795f9d697394dc08b6ca
 Fusión 1b38b052c6f88f24215422ad7cb7c80eaa3f2b33
-HTML final SHA256 6050a5874c968cf58686df496173e08becb829d759d5768b37a66bc47281982a
+HTML final SHA256 a46bde933005b6124a0607e0b45ea6d5e48dcbb472aa09b3a654626e3c680a40
 
 Los HTML instrumentados se usan solo en las mediciones. La apertura se comprueba sobre el HTML normal.
 Chrome sin interfaz, SwiftShader, 1100 × 700, calidad media. Una carga por versión. No se midió una GPU física.
 Mediana de cinco dibujos después de dos de calentamiento. Lectura de un píxel para sincronizar. Las muestras rAF de la batería anterior incluyen reposo y no representan tiempo de dibujo.
 Versión / vista / ms / llamadas / triángulos / geometrías / materiales / texturas / programas / sombras / lotes finos / heap JS MiB
-Astra  ·  carga instrumentada 7.26 s  ·  7355603 bytes
+Astra  ·  carga instrumentada 9.9 s  ·  7355603 bytes
 Recorrido, separación vertical del centro en m y muestras fuera del perímetro {"err": 0.5173069540580372, "min": 0.9299999999999954, "max": 1.4473069540580372, "fuera": 0}
-Astra / capilla / 950 / 72 / 205778 / 89 / 95 / 14 / 23 / True / 0 / 114.9
-Astra / puente / 362.1 / 7 / 52827 / 98 / 51 / 15 / 24 / True / 0 / 104.2
-Astra / casco / 592.7 / 55 / 182562 / 142 / 90 / 16 / 28 / True / 0 / 159.1
-Astra / general / 575 / 75 / 298057 / 148 / 157 / 16 / 28 / True / 0 / 122.6
-Astra / marina / 394.9 / 17 / 66286 / 132 / 70 / 16 / 28 / True / 0 / 123.0
+Astra / capilla / 1326 / 72 / 205778 / 89 / 95 / 14 / 23 / True / 0 / 117.4
+Astra / puente / 470.8 / 7 / 52827 / 98 / 51 / 15 / 24 / True / 0 / 104.2
+Astra / casco / 781.1 / 55 / 182562 / 142 / 90 / 16 / 28 / True / 0 / 118.7
+Astra / general / 762.9 / 75 / 298057 / 148 / 157 / 16 / 28 / True / 0 / 146.7
+Astra / marina / 513.3 / 17 / 66286 / 132 / 70 / 16 / 28 / True / 0 / 116.7
 ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
-Claude  ·  carga instrumentada 8.1 s  ·  7966643 bytes
+Claude  ·  carga instrumentada 9.94 s  ·  7966643 bytes
 Recorrido, separación vertical del centro en m y muestras fuera del perímetro {"err": 0.33155168117107503, "min": 0.598448318828925, "max": 1.0365893881195858, "fuera": 0}
-Claude / capilla / 984.7 / 73 / 367477 / 90 / 99 / 14 / 23 / True / 0 / 200.4
-Claude / puente / 436.1 / 9 / 144154 / 100 / 55 / 15 / 25 / True / 0 / 207.7
-Claude / casco / 1040 / 58 / 526744 / 146 / 94 / 16 / 29 / True / 0 / 221.9
-Claude / general / 1087.3 / 79 / 825782 / 152 / 161 / 16 / 29 / True / 0 / 241.8
-Claude / marina / 637.4 / 18 / 235649 / 136 / 74 / 16 / 29 / True / 0 / 223.1
+Claude / capilla / 1292.8 / 73 / 367477 / 90 / 99 / 14 / 23 / True / 0 / 493.6
+Claude / puente / 568.2 / 9 / 144154 / 100 / 55 / 15 / 25 / True / 0 / 379.5
+Claude / casco / 1379 / 58 / 526744 / 146 / 94 / 16 / 29 / True / 0 / 424.1
+Claude / general / 1442.5 / 79 / 825782 / 152 / 161 / 16 / 29 / True / 0 / 240.2
+Claude / marina / 832.6 / 18 / 235649 / 136 / 74 / 16 / 29 / True / 0 / 223.1
 ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
-Integrada  ·  carga instrumentada 9.46 s  ·  8236311 bytes
+Integrada  ·  carga instrumentada 10.62 s  ·  8237355 bytes
 Recorrido, separación vertical del centro en m y muestras fuera del perímetro {"err": 1.1102230246251565e-16, "min": 0.9299999999999999, "max": 0.9300000000000002, "fuera": 0}
-Integrada / capilla / 985 / 73 / 367499 / 90 / 99 / 14 / 23 / True / 0 / 434.1
-Integrada / puente / 441.6 / 9 / 144176 / 100 / 55 / 15 / 25 / True / 0 / 365.3
-Integrada / casco / 1048.7 / 58 / 538765 / 146 / 94 / 16 / 29 / True / 0 / 404.8
-Integrada / general / 1119 / 79 / 853628 / 152 / 161 / 16 / 29 / True / 0 / 271.5
-Integrada / marina / 683.4 / 18 / 248325 / 136 / 74 / 16 / 29 / True / 0 / 234.4
+Integrada / capilla / 1290.2 / 73 / 367499 / 90 / 99 / 14 / 23 / True / 0 / 489.1
+Integrada / puente / 548.6 / 9 / 144360 / 100 / 55 / 15 / 25 / True / 0 / 378.3
+Integrada / casco / 1392 / 58 / 539419 / 146 / 94 / 16 / 29 / True / 0 / 230.8
+Integrada / general / 1508.7 / 79 / 854282 / 152 / 161 / 16 / 29 / True / 0 / 234.7
+Integrada / marina / 910.6 / 18 / 248325 / 136 / 74 / 16 / 29 / True / 0 / 234.6
 ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
 
 EJECUCIÓN EN LA RAMA DE INTEGRACIÓN
@@ -53,219 +53,225 @@ TAP version 13
 # Subtest: coordenadas: ida y vuelta UTM ↔ juego sin deriva
 ok 1 - coordenadas: ida y vuelta UTM ↔ juego sin deriva
   ---
-  duration_ms: 0.728971
+  duration_ms: 0.825142
   type: 'test'
   ...
 # Subtest: ejes: la rotación conserva distancias (escala 1:1, sin espejo)
 ok 2 - ejes: la rotación conserva distancias (escala 1:1, sin espejo)
   ---
-  duration_ms: 0.152671
+  duration_ms: 0.165317
   type: 'test'
   ...
 # Subtest: escala vertical 1:1 y sin inversión: la ría es lo más bajo, el monte del este lo más alto
 ok 3 - escala vertical 1:1 y sin inversión: la ría es lo más bajo, el monte del este lo más alto
   ---
-  duration_ms: 0.106618
+  duration_ms: 0.1006
   type: 'test'
   ...
 # Subtest: valores válidos en todo el perímetro aprobado (sin NaN, rango físico)
 ok 4 - valores válidos en todo el perímetro aprobado (sin NaN, rango físico)
   ---
-  duration_ms: 3.539101
+  duration_ms: 6.707122
   type: 'test'
   ...
 # Subtest: continuidad: sin escalones entre cuadrículas ni en la red del terreno
 ok 5 - continuidad: sin escalones entre cuadrículas ni en la red del terreno
   ---
-  duration_ms: 24.239494
+  duration_ms: 26.985753
   type: 'test'
   ...
 # Subtest: coincidencia con la rejilla fuente (MDT50cm a 1 m) en los nodos de la red
 ok 6 - coincidencia con la rejilla fuente (MDT50cm a 1 m) en los nodos de la red
   ---
-  duration_ms: 0.366059
+  duration_ms: 0.599244
   type: 'test'
   ...
 # Subtest: capas del suelo: dos capas superpuestas conservan su separación en todo punto (no se atraviesan)
 ok 7 - capas del suelo: dos capas superpuestas conservan su separación en todo punto (no se atraviesan)
   ---
-  duration_ms: 13.56078
+  duration_ms: 12.628791
   type: 'test'
   ...
 # Subtest: agua: lo que está bajo y = -4.3 no se desplaza
 ok 8 - agua: lo que está bajo y = -4.3 no se desplaza
   ---
-  duration_ms: 0.803916
+  duration_ms: 1.029597
   type: 'test'
   ...
 # Subtest: cuerpos rígidos: los edificios no se inclinan ni flotan (asiento en la cota mínima de la huella)
 ok 9 - cuerpos rígidos: los edificios no se inclinan ni flotan (asiento en la cota mínima de la huella)
   ---
-  duration_ms: 15.475736
+  duration_ms: 19.804423
   type: 'test'
   ...
 # Subtest: puente: el tablero sigue el perfil del MDT, no el lecho de la ría
 ok 10 - puente: el tablero sigue el perfil del MDT, no el lecho de la ría
   ---
-  duration_ms: 0.334122
+  duration_ms: 0.592475
   type: 'test'
   ...
 # Subtest: perfiles: pendiente media de la Rúa Pastor Díaz razonable y reproducible
 ok 11 - perfiles: pendiente media de la Rúa Pastor Díaz razonable y reproducible
   ---
-  duration_ms: 0.321824
+  duration_ms: 0.551033
   type: 'test'
   ...
 # Subtest: Fuentes originales por ID Git y contrato de perímetro, gestión, cámara y tejados
 ok 12 - Fuentes originales por ID Git y contrato de perímetro, gestión, cámara y tejados
   ---
-  duration_ms: 3.778597
+  duration_ms: 3.546644
   type: 'test'
   ...
 # Subtest: 64 celdas, 43 intervenidas incluidas 7 perfeccionadas y 752 IDs únicos
 ok 13 - 64 celdas, 43 intervenidas incluidas 7 perfeccionadas y 752 IDs únicos
   ---
-  duration_ms: 1.428662
+  duration_ms: 1.476784
   type: 'test'
   ...
 # Controles, máximo frente a alt_red (m) 367 0.0029362736543392387
 # Subtest: 367 controles de la red utilizada por Claude y continuidad en los ejes de Astra
 ok 14 - 367 controles de la red utilizada por Claude y continuidad en los ejes de Astra
   ---
-  duration_ms: 163.372366
+  duration_ms: 175.063996
   type: 'test'
   ...
 # 48 lotes comprobados y 233125 vértices rígidos
 # Subtest: 48 edificios específicos · cubiertas rígidas y apoyos en el lote del juego
 ok 15 - 48 edificios específicos · cubiertas rígidas y apoyos en el lote del juego
   ---
-  duration_ms: 1099.364557
+  duration_ms: 1001.537191
   type: 'test'
   ...
 # Error máximo en el centro del vehículo, m 1.1102230246251565e-16
 # Subtest: 5.401 muestras de la trayectoria, mismo recorrido en planta y vehículo sobre la rasante
 ok 16 - 5.401 muestras de la trayectoria, mismo recorrido en planta y vehículo sobre la rasante
   ---
-  duration_ms: 53.429753
+  duration_ms: 49.662933
+  type: 'test'
+  ...
+# Subtest: Boca del paso inferior libre en las dos mallas del puente, sin descarte por shader
+ok 17 - Boca del paso inferior libre en las dos mallas del puente, sin descarte por shader
+  ---
+  duration_ms: 398.818415
   type: 'test'
   ...
 # Subtest: inicio 5000 EUR, 600, 20 EUR
-ok 17 - inicio 5000 EUR, 600, 20 EUR
+ok 18 - inicio 5000 EUR, 600, 20 EUR
   ---
-  duration_ms: 1.04323
+  duration_ms: 2.260214
   type: 'test'
   ...
 # Subtest: cuota única de 12000 y año de 52 semanas
-ok 18 - cuota única de 12000 y año de 52 semanas
+ok 19 - cuota única de 12000 y año de 52 semanas
   ---
-  duration_ms: 5.250685
+  duration_ms: 5.242486
   type: 'test'
   ...
 # Subtest: cuota dentro del rango y cambio posterior al cobro para año siguiente
-ok 19 - cuota dentro del rango y cambio posterior al cobro para año siguiente
+ok 20 - cuota dentro del rango y cambio posterior al cobro para año siguiente
   ---
-  duration_ms: 1.668832
+  duration_ms: 1.555703
   type: 'test'
   ...
 # Subtest: presupuesto no mueve efectivo
-ok 20 - presupuesto no mueve efectivo
+ok 21 - presupuesto no mueve efectivo
   ---
-  duration_ms: 0.183552
+  duration_ms: 0.169723
   type: 'test'
   ...
 # Subtest: gasto real y rechazo sin mutar
-ok 21 - gasto real y rechazo sin mutar
+ok 22 - gasto real y rechazo sin mutar
   ---
-  duration_ms: 0.341085
+  duration_ms: 0.276904
   type: 'test'
   ...
 # Subtest: campaña cambia saldo y cofrades, sin límite artificial de acciones
-ok 22 - campaña cambia saldo y cofrades, sin límite artificial de acciones
+ok 23 - campaña cambia saldo y cofrades, sin límite artificial de acciones
   ---
-  duration_ms: 1.194118
+  duration_ms: 1.210487
   type: 'test'
   ...
 # Subtest: Jueves Santo 2027 y 2028 se calculan correctamente
-ok 23 - Jueves Santo 2027 y 2028 se calculan correctamente
+ok 24 - Jueves Santo 2027 y 2028 se calculan correctamente
   ---
-  duration_ms: 0.223542
+  duration_ms: 0.251345
   type: 'test'
   ...
 # Subtest: guardado separado, recuperación exacta
-ok 24 - guardado separado, recuperación exacta
+ok 25 - guardado separado, recuperación exacta
   ---
-  duration_ms: 0.538455
+  duration_ms: 0.658012
   type: 'test'
   ...
 # Subtest: rechazo estado dañado
-ok 25 - rechazo estado dañado
+ok 26 - rechazo estado dañado
   ---
-  duration_ms: 0.266496
+  duration_ms: 0.369782
   type: 'test'
   ...
 # Subtest: una sola modificación anual de cuota
-ok 26 - una sola modificación anual de cuota
+ok 27 - una sola modificación anual de cuota
   ---
-  duration_ms: 2.954643
+  duration_ms: 5.875851
   type: 'test'
   ...
 # Subtest: compra y mantenimiento del inventario
-ok 27 - compra y mantenimiento del inventario
+ok 28 - compra y mantenimiento del inventario
   ---
-  duration_ms: 0.347467
+  duration_ms: 0.376923
   type: 'test'
   ...
 # Subtest: 52 semanas, cuotas exactas, cero duplicados, gastos y conservación
-ok 28 - 52 semanas, cuotas exactas, cero duplicados, gastos y conservación
+ok 29 - 52 semanas, cuotas exactas, cero duplicados, gastos y conservación
   ---
-  duration_ms: 13.434293
+  duration_ms: 13.322627
   type: 'test'
   ...
 # Subtest: centimos y cuotas tras campaña
-ok 29 - centimos y cuotas tras campaña
+ok 30 - centimos y cuotas tras campaña
   ---
-  duration_ms: 0.831149
+  duration_ms: 0.836018
   type: 'test'
   ...
 # Subtest: cada acto solo una vez, recompensa al cierre de su semana
-ok 30 - cada acto solo una vez, recompensa al cierre de su semana
+ok 31 - cada acto solo una vez, recompensa al cierre de su semana
   ---
-  duration_ms: 1.121284
+  duration_ms: 0.833304
   type: 'test'
   ...
 # Subtest: deuda y recuperación sin destitución
-ok 31 - deuda y recuperación sin destitución
+ok 32 - deuda y recuperación sin destitución
   ---
-  duration_ms: 0.472961
+  duration_ms: 0.440687
   type: 'test'
   ...
 # Subtest: límite del almacén y protección
-ok 32 - límite del almacén y protección
+ok 33 - límite del almacén y protección
   ---
-  duration_ms: 2.079775
+  duration_ms: 1.76158
   type: 'test'
   ...
 # Subtest: 12 temporadas, conciliación y 36 actos
-ok 33 - 12 temporadas, conciliación y 36 actos
+ok 34 - 12 temporadas, conciliación y 36 actos
   ---
-  duration_ms: 702.503433
+  duration_ms: 687.873615
   type: 'test'
   ...
 # Subtest: reserva, escritura concurrente e independencia del legado
-ok 34 - reserva, escritura concurrente e independencia del legado
+ok 35 - reserva, escritura concurrente e independencia del legado
   ---
-  duration_ms: 1.161913
+  duration_ms: 1.176086
   type: 'test'
   ...
-1..34
-# tests 34
+1..35
+# tests 35
 # suites 0
-# pass 34
+# pass 35
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1522.486758
+# duration_ms 1854.757501
 
 > vertical@0.29.0 test:viario
 > python audit/viarioP0.py && node audit/paso14.mjs
@@ -324,7 +330,7 @@ OK  niveles_superpuestos {"tunel": [1.165, -1.637], "rampa": "Rampa sur del paso
 OK  tejados_independientes {"capilla": {"quitado": true, "repuesto": true, "otros_abiertos": []}, "santa-maria": {"quitado": true, "repuesto": true, "otros_abiertos": []}, "claustros-sf": {"quitado": true, "repuesto": true, "otros_abiertos": []}}
 OK  interior_santa_maria_construible 5
 OK  herramienta_topografica_solo_consola {"modo_tras_apagar": 0}
-OK  rendimiento_medido {"carga_s": 7.4, "html_bytes": 8235285, "memoria_js_mb": 237, "escena": {"mallas": 212, "vertices": 4740417, "triangulos": 1587562}, "vistas": {"capilla": {"mediana_ms": 16.7, "llamadas": 73, "triangulos": 367499}, "puente": {"mediana_ms": 16.7, "llamadas": 9, "triangulos": 144176}, "casco": {"media
+OK  rendimiento_medido {"carga_s": 6.9, "html_bytes": 8236329, "memoria_js_mb": 253, "escena": {"mallas": 212, "vertices": 4742931, "triangulos": 1588400}, "vistas": {"capilla": {"mediana_ms": 16.7, "llamadas": 73, "triangulos": 367499}, "puente": {"mediana_ms": 16.7, "llamadas": 9, "triangulos": 144360}, "casco": {"media
 OK  sin_errores_consola []
 FALLOS: []
 OK  coches_sin_solape {'coches': 56, 'solapes': [], 'coches_oblicuos_jardin': False}
@@ -334,7 +340,7 @@ OK  sin_bloque_generico_concepcionistas
 OK  paso_inferior_libre []
 OK  tejados_independientes {'capilla': {'quitado': True, 'repuesto': True, 'otros_abiertos': []}, 'santa-maria': {'quitado': True, 'repuesto': True, 'otros_abiertos': []}, 'claustros-sf': {'quitado': True, 'repuesto': True, 'otros_abiertos': []}}
 OK  tejados_registrados ['capilla', 'santa-maria', 'claustros-sf']
-OK  rendimiento_medido {'claustros_con_tejado': {'mediana_ms': 16.8}, 'claustros_sin_tejado': {'mediana_ms': 16.7}}
+OK  rendimiento_medido {'claustros_con_tejado': {'mediana_ms': 16.7}, 'claustros_sin_tejado': {'mediana_ms': 16.7}}
 OK  sin_errores_consola []
 FALLOS: []
 
@@ -357,7 +363,7 @@ Perfil Travesía da Marina 1174 longitud 291.74 máx Δy en 25 cm 0.01
 Perfil Rúa Irmáns Vilar Ponte 591 longitud 146.63 máx Δy en 25 cm 0.027
 Perfil Avenida Martín Ledesma 1370 longitud 341.01 máx Δy en 25 cm 0.006
 Perfil Tablero del puente (eje, Misericordia → Carlos V) 763 longitud 190.25 máx Δy en 25 cm 0.068
-Mallas y vértices 912 6507270
+Mallas y vértices 912 6509232
 Mallas exportadas 0
 Mallas exportadas 500
 Revisión de contacto por lote individual. Alertas de separación >5 cm o altura libre <10 cm 0 []
@@ -368,7 +374,7 @@ Centros sin intersección con el MDT recortado, cota consultada en la red del ju
 Info: Saved "Misericordia-Viveiro-0290.blend"
 Read blend: "/home/runner/work/edgaarfdez-misericordia-manager/edgaarfdez-misericordia-manager/out/Misericordia-Viveiro-0290.blend"
 MDT 367 rayos, error máximo frente a suelo del juego 9.009242057800293e-05
-BLEND verificado 912 mallas, 6507270 vértices, 727 IDs directos y 752 referencias, bytes 68388280
+BLEND verificado 912 mallas, 6509232 vértices, 727 IDs directos y 752 referencias, bytes 68396091
 
 {
  "puntos": 257,
@@ -467,6 +473,6 @@ Astra · ['# pass 18', '# fail 0']
 Claude · Incidencias {}
 Claude · ['# pass 29', '# fail 0']
 Integrada · Incidencias {}
-Integrada · ['# pass 32', '# fail 1']
-Las capturas triples se produjeron antes de corregir la comprobación de las rampas y la interpolación del vehículo, oculto durante esas capturas. Consultar arriba la ejecución definitiva sobre el código del ZIP.
+Integrada · ['# pass 35', '# fail 0']
+Las tres series se capturaron con el vehículo y la guía de recorrido ocultos. El ensayo de movimiento comprueba aparte la cota del vehículo.
 Astra en solitario aún no contiene los jardines y la huerta de Claude. El resultado cruzado esperado se distingue del de la candidata.
