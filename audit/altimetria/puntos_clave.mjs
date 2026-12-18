@@ -1,0 +1,3 @@
+import { A } from './cargar.mjs'
+const pts={capilla:[0,0],capilla40e:[0,40],capilla40w:[0,-40],capilla40n:[40,0],capilla40s:[-40,0],puenteS:[-64,305],puenteN:[-64,495],carlosV:[-70.76,519.36],prazaMaior:[-51,575],santaMaria:[-88,694],sanFrancisco:[79,645],valado:[-68,795],portaVila:[-219,690],teatro:[-1,650],concep:[-96,740],noriega:[-160,495],escalinata:[67,615],chamorro:[-257,851],hortas:[-305,764],A1:[148,-77],A3:[224,77],colegio:[33,75]}
+for(const [k,[x,z]] of Object.entries(pts)){const s=A.suelo(x,z);console.log(k.padEnd(12),'alt',(s+A.Y0).toFixed(2),'y',s.toFixed(2),'Hmod',(Math.max(0,z-540)*.08).toFixed(2),'corr',A.correccion(x,z).toFixed(2))}

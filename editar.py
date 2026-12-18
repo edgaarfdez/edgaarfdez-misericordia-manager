@@ -1,7 +1,7 @@
 from pathlib import Path
 import os,subprocess,base64
 from playwright.sync_api import sync_playwright
-subprocess.run(['node_modules/.bin/esbuild','editar.js','--bundle','--outfile=edit.tmp.js'],check=True)
+subprocess.run(['node_modules/.bin/esbuild','editar.js','--bundle','--loader:.bin=binary','--outfile=edit.tmp.js'],check=True)
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROME'))
  t=b.new_page()

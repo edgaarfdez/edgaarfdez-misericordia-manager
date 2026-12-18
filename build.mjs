@@ -9,6 +9,7 @@ let result = await build({
   minify: true,
   legalComments: "inline",
   target: "es2021",
+  loader: { ".bin": "binary" },
 });
 const read = (p) => fs.readFileSync(p, "utf8");
 fs.writeFileSync(
@@ -21,6 +22,8 @@ fs.writeFileSync(
         read("node_modules/three/LICENSE") +
         "\n" +
         read("node_modules/lucide/LICENSE") +
+        "\n" +
+        read("node_modules/fflate/LICENSE") +
         "\n--></body>",
     )
     .replace("/*css*/", () => read("style.css"))

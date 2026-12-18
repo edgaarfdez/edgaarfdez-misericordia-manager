@@ -7,7 +7,10 @@ permissions:
 jobs:
   verificar:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
+    env:
+      CHROME: /usr/bin/google-chrome
+      PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,9 +18,31 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci && npm run build && npm test
-      - uses: actions/upload-artifact@v4
+      - uses: actions/setup-python@v5
         with:
-          name: juego-${{ github.sha }}
-          path: Misericordia.html
-          if-no-files-found: error
+          python-version: '3.11'
+      - run: |
+          npm ci
+          python -m pip install numpy==1.26.4 pillow shapely pyproj playwright
+          npm run build
+          mkdir -p out
+      - name: Pruebas de ambas líneas y de integración
+        run: |
+          set +e
+          fail=0
+          for suite in "npm test" "npm run test:viario" "python audit/check21.py" "python audit/check22.py" "python audit/check27_0290.py" "python audit/check28.py" "python audit/juego29.py" "python audit/pruebas28.py --salida out/juego.json" "python audit/pruebas25.py"; do
+            echo ">> $suite"
+            $suite > tmp.log 2>&1
+            rc=$?
+            cut -c1-350 tmp.log | tee -a out/pruebas.txt
+            echo "$suite = $rc" | tee -a out/estado.txt
+            if [ "$rc" != "0" ]; then fail=1; fi
+          done
+          exit "$fail"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verificacion-0290
+          path: |
+            out/
+            Misericordia.html

@@ -1,0 +1,9 @@
+{
+ "puntos": 257,
+ "medio": 0.009816821384059178,
+ "p95": 0.16044482421875017,
+ "max": 1.4983845214843736,
+ "colecciones": 12,
+ "objetos": 450,
+ "crs": "ETRS89 / UTM 29N (EPSG:25829), alturas ortométricas"
+}

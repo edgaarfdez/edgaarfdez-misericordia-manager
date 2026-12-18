@@ -1,3 +1,4 @@
+import { rigido } from './altimetria'
 import D from './norte22.json'
 import {ShapeUtils,Vector2} from 'three'
 const glass=0x456175,white=0xf2eee3,iron=0x454947,stone=0xb3a99a
@@ -141,10 +142,10 @@ export function norte(b,id,H,fine,part='todo'){
  }
  return true
 }
-export function espacios(b,H){
+export function espacios(b,H,arb=b){
  for(const [color,h,vs] of D.green)b.tri(...vs.map(([x,z])=>[x,H(z)+h,z]),color)
  for(const [x,z] of D.lights){
-  b.block(x,H(z),z,.105,5.1,.105,iron);b.block(x,H(z)+5,z,.62,.17,.27,0xd1d2c8)
+  arb.block(x,H(z),z,.105,5.1,.105,iron);arb.block(x,H(z)+5,z,.62,.17,.27,0xd1d2c8)
  }
  for(const [g,h,k] of D.lines)g.slice(1).forEach(([u,v],j)=>{
   const [x,z]=g[j],n=Math.ceil(Math.hypot(u-x,v-z)/2.65)
@@ -160,17 +161,19 @@ export function espacios(b,H){
  })
  for(const [x,z,r] of D.trees){
   const y=H(z)
-  b.block(x,y-.15,z,.2,1.24*r,.2,0x765844)
+  arb.anchor?.(rigido(x,z))   // 0.28.0: copa y tronco como un cuerpo rígido (árbol vertical)
+  arb.block(x,y-.15,z,.2,1.24*r,.2,0x765844)
   function crown(k,m){
    const t=k*Math.PI/4+m*.19,q=Math.PI*m/5,R=r*Math.sin(q)*(.91+.08*Math.sin(3*t+x))
    return [x+R*Math.cos(t),y+r*(1.73-Math.cos(q)),z+R*Math.sin(t)]
   }
   for(let k=0;k<8;k++)for(let m=0;m<5;m++){
    const a=crown(k,m),c=crown(k+1,m),d=crown(k+1,m+1),e=crown(k,m+1),color=[0x3d5a39,0x4b6945,0x527949,0x69884b,0x849e60][m]
-   if(m)b.tri(a,c,d,color)
-   if(m<4)b.tri(a,d,e,color)
+   if(m)arb.tri(a,c,d,color)
+   if(m<4)arb.tri(a,d,e,color)
   }
  }
+ arb.anchor?.()
 }
 export function export22(scene,batch,H){
  for(const [id,m] of Object.entries(D.models)){

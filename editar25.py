@@ -4,7 +4,7 @@ Cada edificio va en su colección y cada componente (cubiertas, muros, interior,
 from pathlib import Path
 import os,subprocess,base64
 from playwright.sync_api import sync_playwright
-subprocess.run(['node_modules/.bin/esbuild','editar25.js','--bundle','--outfile=edit25.tmp.js','--log-level=warning'],check=True)
+subprocess.run(['node_modules/.bin/esbuild','editar25.js','--bundle','--loader:.bin=binary','--outfile=edit25.tmp.js','--log-level=warning'],check=True)
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROME','/usr/bin/google-chrome'))
  t=b.new_page();t.add_script_tag(path='edit25.tmp.js')

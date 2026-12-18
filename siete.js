@@ -81,7 +81,7 @@ export function parcela(b,id,H,fine){
  }
  return true
 }
-export function paseo(b,H,data){
+export function paseo(b,H,data,arb=b){
  for(const [id,type,w,p,name] of data.roads){
   if(!/Escalinata|Alfolies|Cervantes|Fonte de Area|Galcerán|Canosa|Díaz Freijo|Constanza|Calexón|Pedro Farto/.test(name))continue
   for(let i=1;i<p.length;i++){
@@ -120,10 +120,10 @@ export function paseo(b,H,data){
  // Copas situadas en coordenadas de la ortofoto de control de 550 px.
  for(const [px,py,R] of [[198,357,4],[218,378,3],[245,346,5],[277,159,4],[257,231,3],[296,239,4],[330,228,3],[231,211,2.6],[307,379,2]]){
   const e=613220+px*230/550-612721.259,n=4835600-py*230/550-4835578.943,x=.362*e+.93218*n,z=.93218*e-.362*n,y=H(z)
-  b.block(x,y-.3,z,.43,4.6,.43,0x654e3a)
+  arb.block(x,y-.3,z,.43,4.6,.43,0x654e3a)
   for(let j=0;j<5;j++){
    const geo=new T.IcosahedronGeometry(R*(j?.57:.83),1),P=geo.attributes.position
-   for(let i=0;i<P.count;i+=3)b.tri(...[0,1,2].map(k=>[x+P.getX(i+k)+Math.sin(j*2.7)*R*.5,y+4.4+P.getY(i+k)+(j?0:1.3),z+P.getZ(i+k)+(j?Math.cos(j*2.7)*R*.5:0)]),[0x647b41,0x415b37,0x597745,0x466737,0x728a47][j])
+   for(let i=0;i<P.count;i+=3)arb.tri(...[0,1,2].map(k=>[x+P.getX(i+k)+Math.sin(j*2.7)*R*.5,y+4.4+P.getY(i+k)+(j?0:1.3),z+P.getZ(i+k)+(j?Math.cos(j*2.7)*R*.5:0)]),[0x647b41,0x415b37,0x597745,0x466737,0x728a47][j])
    geo.dispose()
   }
  }

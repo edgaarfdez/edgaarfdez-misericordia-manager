@@ -98,8 +98,11 @@ export function lodeiro(b,id,H,fine,part='todo'){
  }
  return true
 }
-export function espacios28(b,H){
+export function espacios28(b,H,anclar){
  if(D.blocks.length===4){
+  // Un único asiento para la estructura de la marina. Los cuatro apoyos
+  // prolongan su base hasta el terreno sin combar las vigas superiores.
+  if(anclar)b.anchor(Math.max(...D.blocks.map(([x,z])=>anclar(x,z))))
   const top=7.6+Math.max(...D.blocks.map(([x,z])=>H(z)))
   for(const [x,z] of D.blocks){
    b.block(x,H(z),z,.73,.71,.9,0x363838);b.block(x,H(z)+.6,z,.43,top-H(z)-.6,.41,0x2d669c)
@@ -108,6 +111,7 @@ export function espacios28(b,H){
    const [x,z]=D.blocks[j],[u,v]=D.blocks[k]
    b.block((x+u)/2,top-.24,(z+v)/2,Math.hypot(u-x,v-z)+.36,.63,.54,0x326b9c,Math.atan2(v-z,u-x))
   }
+  if(anclar)b.anchor()
  }
  for(const [color,h,vs] of D.green)b.tri(...vs.map(([x,z])=>[x,H(z)+h,z]),color)
  for(const [x,z] of D.lights){
@@ -126,6 +130,7 @@ export function espacios28(b,H){
   }
  })
  for(const [x,z,r] of D.trees){
+  if(anclar)b.anchor(anclar(x,z))
   const y=H(z)
   b.block(x,y-.15,z,.2,1.24*r,.2,0x765844)
   function crown(k,m){
@@ -137,6 +142,7 @@ export function espacios28(b,H){
    if(m)b.tri(a,c,d,color)
    if(m<4)b.tri(a,d,e,color)
   }
+  if(anclar)b.anchor()
  }
 }
 export function export28(scene,batch,H){

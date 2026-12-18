@@ -1,0 +1,130 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import {createHash} from 'node:crypto'
+import {build} from 'esbuild'
+import {A} from './audit/altimetria/cargar.mjs'
+const json=f=>JSON.parse(fs.readFileSync(f))
+test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara y tejados',()=>{
+ for (const [f,id] of [
+ [
+  "atlas.geojson",
+  "33b69f1bb602b9c574b94b5c33d39a9d5590a669"
+ ],
+ [
+  "limite.geojson",
+  "42458921feffae2a6edaf43bafd9e71566682894"
+ ],
+ [
+  "city.json",
+  "a89b51903e940f3ee5f419b0592e014fd6d44c37"
+ ],
+ [
+  "store.js",
+  "02b7e2366b784682db410f98b18cced827008787"
+ ],
+ [
+  "sectores/itinerario.json",
+  "9e7adc84d19699c737d6f873e8c93a740eedaf74"
+ ],
+ [
+  "lodeiro28.json",
+  "9e4034822ba2827258936b275aeba14f6b5d59a7"
+ ],
+ [
+  "este27.json",
+  "1c18e05472d375f8c7b6b46741535ffc846e29f3"
+ ],
+ [
+  "Edificios-0280.csv",
+  "06ed83f2457beeda509521d9ab073a4079737931"
+ ],
+ [
+  "Cuadriculas-0280.csv",
+  "e7f7bad162b1031aefb9123911a913561682236e"
+ ],
+ [
+  "altimetria/terreno.bin",
+  "7ee9b57242e37c33dee5acd40114c4f860fdb367"
+ ],
+ [
+  "altimetria/terreno.json",
+  "4ffc55a4632f20cbb784109b48c0797fbeaa6883"
+ ],
+ [
+  "altimetria_nucleo.mjs",
+  "96a2f06d251fe550c01c9236cf3b9692d9dfbf61"
+ ],
+ [
+  "tejados.js",
+  "617077227dbb05f273a9ac791b980543fd43e783"
+ ],
+ [
+  "world.js",
+  "19a05e2552af9dc51d74fa282c972ad13f43886f"
+ ]
+]) {
+   const b=fs.readFileSync(f)
+   assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),id,f)
+ }
+})
+test('64 celdas, 43 intervenidas incluidas 7 perfeccionadas y 752 IDs únicos',()=>{
+ const rows=json('atlas.geojson').features.map(f=>f.properties)
+ const ids=rows.flatMap(r=>r.edificios)
+ assert.equal(rows.length,64); assert.equal(new Set(rows.map(r=>r.id)).size,64)
+ const prev=rows.filter(r=>r.estado!=='Pendiente')
+ assert.equal(prev.length,43)
+ assert.equal(fs.readFileSync('Cuadriculas-0280.csv','utf8').match(/^[A-H][1-8];Perfeccionada;/gm).length,7)
+ assert.equal(ids.length,752);assert.equal(new Set(ids).size,752)
+ for(const c of ['A6','A7','B6','A8','D8','E8'])assert(prev.some(r=>r.id===c))
+})
+test('367 controles de la red utilizada por Claude y continuidad en los ejes de Astra',()=>{
+ assert.equal(A.meta.crs,'EPSG:25829')
+ const rows=fs.readFileSync('altimetria/puntos_control.csv','utf8').trim().split(/\r?\n/).slice(1)
+ let e=[]
+ for(const row of rows){
+   const q=row.split(',');if(!q[15])continue
+   e.push(Math.abs(A.suelo(+q[2],+q[3])+A.Y0-Number(q[15])))
+ }
+ console.log('Controles, máximo frente a alt_red (m)',e.length,Math.max(...e))
+ assert.equal(e.length,367);assert(Math.max(...e)<.05)
+ for(const f of ['este27','lodeiro28'])for(const [id,,pts] of json(f+'.json').axes){
+  for(let i=1;i<pts.length;i++){
+   const [x,z]=pts[i-1],[u,v]=pts[i],n=Math.ceil(Math.hypot(u-x,v-z)*2)
+   for(let j=0;j<=n;j++){
+    const a=x+(u-x)*j/(n||1),b=z+(v-z)*j/(n||1)
+    assert(Math.abs(A.suelo(a+.0001,b)-A.suelo(a-.0001,b))<.01,id)
+    assert(Math.abs(A.suelo(a,b+.0001)-A.suelo(a,b-.0001))<.01,id)
+   }
+  }
+ }
+})
+test('48 edificios específicos · cubiertas rígidas y apoyos en el lote del juego',async()=>{
+ const src=fs.readFileSync('urban.js','utf8').replace('function district(', 'export function district(')
+ const result=await build({stdin:{contents:src+`
+ export {data,extra,rigidoEdificio,suelo,zona27,zona28}
+ `,resolveDir:process.cwd()},loader:{'.bin':'binary'},bundle:true,format:'esm',platform:'node',write:false})
+ const api=await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64'))
+ const {data,extra,rigidoEdificio,suelo,zona27,zona28,district,usarModelo,H}=api
+ let n=0,vertices=0
+ for(const id of Object.keys({...zona27.models,...zona28.models})){
+   const row=[...data.buildings,...extra.models].find(r=>r[0]===id).slice()
+   if(extra.levels[id])row[4]=extra.levels[id]*3+.6
+   const [,p,x,z,h]=row,d=rigidoEdificio(p,z,h)
+   usarModelo(true);const a=district([row],true).geometry.attributes.position
+   usarModelo(false);const b=district([row],true).geometry.attributes.position
+   assert.equal(a.count,b.count,id);assert(a.count>0,id)
+   let contact=false,clear=false
+   for(let i=0;i<b.count;i++){
+    const X=b.getX(i),Z=b.getZ(i),Y=b.getY(i)
+    assert.equal(X,a.getX(i));assert.equal(Z,a.getZ(i));assert(Number.isFinite(Y))
+    if(a.getY(i)>H(Z)+.03){assert(Math.abs(Y-a.getY(i)-d)<.001,id);vertices++}
+    const delta=Y-suelo(X,Z)
+    if(delta<=.05)contact=true
+    if(delta>1)clear=true
+   }
+   assert(contact&&clear,id+' sin contacto o sin altura libre')
+   n++
+ }
+ assert.equal(n,48);console.log(n,'lotes comprobados y',vertices,'vértices rígidos')
+})

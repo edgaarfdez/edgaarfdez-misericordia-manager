@@ -125,7 +125,7 @@ export function este(b,id,H,fine,part='todo'){
  }
  return true
 }
-export function espacios27(b,H){
+export function espacios27(b,H,anclar){
  for(const [color,h,vs] of D.green)b.tri(...vs.map(([x,z])=>[x,H(z)+h,z]),color)
  for(const [x,z] of D.lights){
   b.block(x,H(z),z,.105,5.1,.105,iron);b.block(x,H(z)+5,z,.62,.17,.27,0xd1d2c8)
@@ -143,6 +143,7 @@ export function espacios27(b,H){
   }
  })
  for(const [x,z,r] of D.trees){
+  if(anclar)b.anchor(anclar(x,z))
   const y=H(z)
   b.block(x,y-.15,z,.2,1.24*r,.2,0x765844)
   function crown(k,m){
@@ -154,6 +155,7 @@ export function espacios27(b,H){
    if(m)b.tri(a,c,d,color)
    if(m<4)b.tri(a,d,e,color)
   }
+  if(anclar)b.anchor()
  }
 }
 export function export27(scene,batch,H){

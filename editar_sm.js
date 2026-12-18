@@ -1,3 +1,4 @@
+import {usarModelo} from './urban';usarModelo(true)   // 0.28.0: el maestro se conserva en espacio de modelo
 // Exporta el patrimonio reconstruido (Santa María, San Francisco y su convento) para edición en Blender.
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
 import {Scene} from 'three'

@@ -1,0 +1,31 @@
+{
+ "crs": "EPSG:25829",
+ "vertical": "altitud ortométrica (REDNAP, nivel medio del mar en Alicante)",
+ "origen": [
+  612600.0,
+  4835835.0
+ ],
+ "paso": 1.0,
+ "ancho": 955,
+ "alto": 875,
+ "unidad": "cm",
+ "codificacion": "int16 diferencias por fila + zlib",
+ "Y0": 4.37,
+ "juego": "x = .362*dE + .93218*dN ; z = .93218*dE - .362*dN ; dE = E-612721.259 ; dN = N-4835578.943 ; y = altitud - Y0",
+ "fuentes": {
+  "MDT50CM-ETRS89-H29-0008-7-1-COB3-V1_recorte.tif": "c3117330f4bde1f05b3f4be067c027c70c50bb743ddba24ba59e6bafa9431831",
+  "MDT02-ETRS89-HU29-0008-2-COB2_recorte.tif": "29c91a6a0f17a49dad490c392e13759e52f7eb8a99491addc9eacd6b4a5b1fd6",
+  "MDT50CM-ETRS89-H29-0008-6-1-COB3-V1_recorte.tif": "2c7db3095ace792f2f291a8255db1c461bd82df8d05c01dbd7ac632455931229",
+  "viveiro_mdt05_4258.tif": "a0c8bcbc6abe8c13bcca794ef1d731400f4437ce486e7c9508d458c03bbb8375"
+ },
+ "celdas": {
+  "mdt50cm": 786945,
+  "mdt02_relleno": 0,
+  "vacio_rellenado": 0,
+  "artefacto_npc01_mdt02": 48680
+ },
+ "min": -0.07499999552965164,
+ "max": 106.76000213623047,
+ "bytes": 634992,
+ "licencia": "MDT50cm-cob3 2022-2025 CC-BY 4.0 scne.es · MDT02-cob2 2015-2021 CC-BY 4.0 scne.es (derivado: remuestreo a 1 m)"
+}

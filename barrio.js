@@ -1,4 +1,5 @@
 import {penumbra} from './sombra'
+import {rigidoHuella} from './altimetria'
 import * as T from 'three'
 import houses from './manzanas.json'
 import {jardin} from './jardin'
@@ -13,13 +14,13 @@ export function barrio(scene,batch){
  group.name='Misericordia C1 C2 B1'
  scene.add(group)
  let seed=298,rand=()=>((seed=Math.imul(seed,16807)>>>0)/4294967296)
- function materialize(b,name,kind){
+ function materialize(b,name,kind,base=0){
   const m=b.mesh();m.name=name
   const p=m.geometry.attributes.position
   if(!p.count)return
   const uv=[],n=m.geometry.attributes.normal,col=m.geometry.attributes.color
   for(let i=0;i<p.count;i++){
-   let x=p.getX(i),z=p.getZ(i),y=p.getY(i)
+   let x=p.getX(i),z=p.getZ(i),y=p.getY(i)-base
    if(kind===0){
     const t=.69+.31*Math.min(1,Math.max(0,y)/2)
     col.setXYZ(i,t*col.getX(i),t*col.getY(i),t*col.getZ(i))
@@ -47,7 +48,7 @@ export function barrio(scene,batch){
   let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t
  })
  for(let {name,p,h,f,facades,wall,roof,faces,sign} of houses){
-  const b=batch(),r=batch(),points=p.map(local)
+  const points=p.map(local),ancla=rigidoHuella(points,0),b=batch({ancla}),r=batch({ancla})
   const bloque=name==='residencial'
   if(bloque)wall=0xdedbd2
   if(name==='naveAzul'||name==='naveSur'){
@@ -271,7 +272,7 @@ export function barrio(scene,batch){
     }
    }
   }
-  materialize(b,name,0);materialize(r,name+' · cubierta',1)
+  materialize(b,name,0,ancla);materialize(r,name+' · cubierta',1,ancla)
  }
  jardin(group,batch,local,rand,materialize)
  penumbra(group,local,rand)

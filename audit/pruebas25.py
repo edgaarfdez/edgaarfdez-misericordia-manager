@@ -50,14 +50,16 @@ try:
         p.wait_for_function('()=>window.fly', timeout=60000); p.wait_for_timeout(2500)
         check('primera_persona_sin_boton', p.locator('[data-id="inside"]').count() == 0)
         names = p.evaluate("()=>{const n=[];__scene.traverse(o=>{if(o.name)n.push(o.name)});return n}")
-        need = ['Concepcionistas_estructura', 'Concepcionistas_cubierta', 'Concepcionistas_gruta', 'Concepcionistas_entorno', 'Cierre_CEIP_Lois_Tobio', 'Paso_inferior_Ponte', 'Parque_infantil_Misericordia']
+        need = ['Concepcionistas_estructura', 'Concepcionistas_cubierta', 'Concepcionistas_gruta', 'Concepcionistas_entorno', 'Cierre_CEIP_Lois_Tobio', 'Paso_inferior_Ponte', 'Parque_infantil_Misericordia', 'Xardins_Noriega_Varela']
         check('objetos_nuevos', all(n in names for n in need), [n for n in need if n not in names])
         check('sin_bloque_generico_concepcionistas', 'Concepcionistas_cubierta' in names and names.count('Concepcionistas_cubierta') == 1)
-        # 3. Paso inferior libre
-        p.evaluate("fly([-64,478,2.4,.42,30])"); p.wait_for_timeout(1500)
+        # 3. Paso inferior libre: rayos por el túnel del estribo y la plaza baja (suelo −2,7). Los paramentos
+        #    del puente se abren en el sombreador (huecoPuente), por eso el puente se excluye del cálculo
+        #    geométrico; la apertura se comprueba en la captura audit/v25-post/paso_dentro.png.
+        p.evaluate("fly([-66,488,5.4,.45,34])"); p.wait_for_timeout(1500)
         hits = p.evaluate("""()=>{const T=__T,rc=new T.Raycaster(),out=[];__scene.updateMatrixWorld(true)
-          for(const dz of [-.9,0,.9])for(const y of [-3.6+1.2,-3.6+1.9]){rc.set(new T.Vector3(-73.0,y,477.33+dz),new T.Vector3(1,0,0));rc.far=17.5
-            const h=rc.intersectObjects(__scene.children,true).filter(i=>i.object.visible&&!i.object.isInstancedMesh)[0];if(h)out.push([dz,y,+h.distance.toFixed(2),h.object.name||h.object.parent?.name||'?'])}
+          for(const dz of [-.9,0,.9])for(const y of [-2.7+.6,-2.7+1.2]){rc.set(new T.Vector3(-74.0,y,488.45+dz),new T.Vector3(1,0,0));rc.far=16.0
+            const h=rc.intersectObjects(__scene.children,true).filter(i=>i.object.visible&&!i.object.isInstancedMesh&&!/Ponte_Misericordia/.test(i.object.name))[0];if(h)out.push([dz,y,+h.distance.toFixed(2),h.object.name||h.object.parent?.name||'?'])}
           return out}""")
         check('paso_inferior_libre', not hits, hits)
         # 5. Tejados independientes

@@ -1,0 +1,18 @@
+{
+ "MDT50CM-ETRS89-H29-0008-6-1-COB3-V1.tif": {
+  "sha256": "d9fe9b161cdc84610bd70804a4928b0eb91d894fe62e2cc98c4ab7f62d95ad05",
+  "bytes": 58745848
+ },
+ "MDT02-ETRS89-HU29-0008-2-COB2.tif": {
+  "sha256": "1c8a28af42ce581e1fde34df4a49d24ff22a78784b8c78f496b6686ca8e97236",
+  "bytes": 132962661
+ },
+ "viveiro_mdt05_4258.tif": {
+  "sha256": "a0c8bcbc6abe8c13bcca794ef1d731400f4437ce486e7c9508d458c03bbb8375",
+  "bytes": 173842
+ },
+ "MDT50CM-ETRS89-H29-0008-7-1-COB3-V1.tif": {
+  "sha256": "94ef87fa6a107a55a9e8b070db1f96e61a09bd15757f1816ed7c3838c6fe7dba",
+  "bytes": 57262631
+ }
+}

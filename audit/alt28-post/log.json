@@ -1,0 +1,43 @@
+{
+ "general_lateral_sur": [
+  23,
+  645451
+ ],
+ "general_lateral_oeste": [
+  105,
+  1133675
+ ],
+ "casco_lateral": [
+  29,
+  703913
+ ],
+ "puente_lateral": [
+  8,
+  213686
+ ],
+ "misericordia_lateral": [
+  89,
+  691330
+ ],
+ "santa_maria_lateral": [
+  28,
+  247123
+ ],
+ "sf_lateral": [
+  30,
+  281135
+ ],
+ "concep_lateral": [
+  35,
+  311332
+ ],
+ "praza_lateral": [
+  35,
+  359949
+ ],
+ "carlosv_lateral": [
+  33,
+  535806
+ ],
+ "errores": []
+}

@@ -4,12 +4,12 @@
  "vistas_recorrido_en_menu": [],
  "lista_tejados_en_capas": 3,
  "capilla_opcion": "Quitar tejado",
- "capilla_quitar_diff": 7.25,
+ "capilla_quitar_diff": 8.2,
  "capilla_estado_quitado": true,
  "capilla_interior_visible": true,
  "capilla_corte_m": 2.75,
- "capilla_giro_diff": 35.39,
- "capilla_zoom_diff": 40.42,
+ "capilla_giro_diff": 35.2,
+ "capilla_zoom_diff": 41.56,
  "capilla_sigue_quitado_tras_giro_zoom": true,
  "capilla_opcion_tras_quitar": "Mostrar tejado",
  "capilla_repuesto_diff_con_original": 0.0,
@@ -47,32 +47,32 @@
   "go-agenda"
  ],
  "rend_sm_con_tejado": {
-  "mediana": 0.6000000000931323,
-  "p90": 0.8000000002793968,
+  "mediana": 0.6999999999534339,
+  "p90": 0.9000000000232831,
   "llamadas": 13,
-  "triangulos": 127618,
-  "geometrias": 102
+  "triangulos": 124820,
+  "geometrias": 103
  },
  "rend_sm_sin_tejado": {
-  "mediana": 0.6999999997206032,
-  "p90": 3.2000000001862645,
+  "mediana": 0.7999999999301508,
+  "p90": 2.900000000023283,
   "llamadas": 16,
-  "triangulos": 133441,
-  "geometrias": 102
+  "triangulos": 130643,
+  "geometrias": 103
  },
  "rend_capilla_con_tejado": {
-  "mediana": 1,
-  "p90": 2,
+  "mediana": 1.2000000000698492,
+  "p90": 3.400000000023283,
   "llamadas": 47,
-  "triangulos": 163167,
-  "geometrias": 91
+  "triangulos": 162637,
+  "geometrias": 92
  },
  "rend_capilla_sin_tejado": {
-  "mediana": 1.1999999997206032,
-  "p90": 2.1000000000931323,
+  "mediana": 1.2999999999301508,
+  "p90": 2.400000000023283,
   "llamadas": 65,
-  "triangulos": 253107,
-  "geometrias": 91
+  "triangulos": 252577,
+  "geometrias": 92
  },
  "errores_js": [],
  "resultado": {
