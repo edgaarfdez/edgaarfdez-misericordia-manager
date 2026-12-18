@@ -30,43 +30,6 @@ jobs:
           unzip -tq Misericordia-0290-CODIGO-LIGERO.zip
           unzip -tq Misericordia-0290-CODIGO-FUENTE.zip
           wc -c *
-  navegador:
-    strategy:
-      fail-fast: false
-      matrix:
-        prueba: [gestion, mapa, santa-maria]
-    runs-on: ubuntu-latest
-    timeout-minutes: 14
-    env:
-      CHROME: /usr/bin/google-chrome
-      PYTHONUNBUFFERED: '1'
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /entrega-0290/SHA256-0290.txt
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: |
-          set -euo pipefail
-          base="https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/entrega-0290"
-          for f in Misericordia-0.29.0.html Misericordia-0290-CODIGO-LIGERO.zip; do
-            curl -fsSL --retry 3 "$base/$f" -o "$f"
-            grep -F "  $f" entrega-0290/SHA256-0290.txt | sha256sum -c -
-          done
-          unzip -q Misericordia-0290-CODIGO-LIGERO.zip
-          cp Misericordia-0.29.0.html Misericordia.html
-          python -m pip install playwright pillow numpy
-          case "${{ matrix.prueba }}" in
-            gestion) python -c "import json;exec(open('audit/smoke19.py').read())" ;;
-            mapa) python mapa_test.py ;;
-            santa-maria)
-              npm ci
-              python audit/sm_pruebas.py estabilidad.json ;;
-          esac
   archivo:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -93,9 +56,19 @@ jobs:
             /audit/baseP0/
             /audit/finalP0/
             /geo/
+            /sectores/
       - name: Comprobar la disponibilidad de los ensayos históricos desvinculados del ejecutable
         run: |
           python -m pip install numpy shapely pillow pyproj playwright
+          python - <<'PY'
+          from pathlib import Path
+          for n, boundary in [('12','for key in keys:'), ('13',"for group in ('pre13'"), ('14',"for stage in ('pre14'"), ('20',"for k in ['G6'")]:
+              p=Path('audit/validar'+n+'.py')
+              src, marker, extra = p.read_text().partition(boundary)
+              assert marker and 'assert ' in src
+              exec(compile(src,str(p),'exec'),{})
+              print('Geometría histórica validada',n)
+          PY
           for script in atlas_test validar12 validar13 validar14 validar20 movimientoP0; do
             echo "## $script" >> "$GITHUB_STEP_SUMMARY"
             if python audit/$script.py > /tmp/registro 2>&1; then

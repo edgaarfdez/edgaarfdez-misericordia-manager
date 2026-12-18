@@ -1,0 +1,45 @@
+name: Navegación y partidas 0290
+on:
+  push:
+    branches: ['integracion/v0.29.0-astra-claude-altimetria']
+    paths: ['entrega-0290/**']
+permissions:
+  contents: read
+jobs:
+  navegador:
+    strategy:
+      fail-fast: false
+      matrix:
+        prueba: [gestion, mapa, santa-maria]
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      CHROME: /usr/bin/google-chrome
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /entrega-0290/SHA256-0290.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/entrega-0290"
+          for f in Misericordia-0.29.0.html Misericordia-0290-CODIGO-LIGERO.zip; do
+            curl -fsSL --retry 3 "$base/$f" -o "$f"
+            grep -F "  $f" entrega-0290/SHA256-0290.txt | sha256sum -c -
+          done
+          unzip -q Misericordia-0290-CODIGO-LIGERO.zip
+          cp Misericordia-0.29.0.html Misericordia.html
+          python -m pip install playwright pillow numpy
+          case "${{ matrix.prueba }}" in
+            gestion) python -c "import json;exec(open('audit/smoke19.py').read())" ;;
+            mapa) python mapa_test.py ;;
+            santa-maria)
+              npm ci
+              python audit/sm_pruebas.py estabilidad.json ;;
+          esac
