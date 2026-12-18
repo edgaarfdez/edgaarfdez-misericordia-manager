@@ -38,6 +38,14 @@ Rama `v0.25.0/concepcionistas-lourdes`, creada desde `88d8e25` (0.24.0). Las ver
     - los cinco coches restantes se retrasan 1 m para que no invadan la calzada.
   - **Parque infantil de la Misericordia**: torre doble con tejadillos, tobogán, pasarela, caseta, columpio, mesa, abeto, murete y cartel.
 
+### Correcciones del 18-12-2026
+
+- **Plaza del puente:** sin escaleras. La plaza baja en rampa suave (4,6 %) desde los jardines de Noriega Varela hasta el túnel, con el pretil siguiendo la pendiente. La salida norte sube también en rampa. La fuente y el banco de OSM se recolocan sobre la rampa.
+- **Capilla:** se retira el árbol que había delante de la fachada.
+- **Colegio Lois Tobío:** el cierre sigue por la acera de la LU-540 (murete de hormigón y malla verde, Street View de agosto de 2026); la cuña de césped con la palmera queda dentro del recinto.
+- **Monumento a Pastor Díaz:** trasladado a su posición en la Praza Maior según Google Maps, al norte del centro de la plaza; ya no está delante del Concello.
+- **Huerta de las Concepcionistas** (detrás del convento, hacia el Valado): se quita el bucle de calzada de servicio y se cierra con muro de mampostería hacia Nicolás Cora y el Valado, con portilla, senda y frutales.
+
 ## Contrastado, aproximado y pendiente
 
 - **Contrastado:**

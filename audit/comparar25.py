@@ -36,9 +36,13 @@ lamina('Comparativa-Parque-Misericordia-0250.jpg', 'Parque infantil detrás de l
 lamina('Comparativa-Urbano-0250.jpg', 'Errores urbanos corregidos', [
     ('aparc_detalle', 'Aparcamiento junto a la capilla: coches atravesados y sobre el césped'),
     ('colegio_calle', 'Cierre del CEIP Lois Tobío junto a Cruz Roja (referencia: Street View, julio de 2026)'),
-    ('colegio_juego', 'Cierre del colegio, cámara del juego'),
+    ('colegio_juego', 'Cierre del colegio hasta la acera de la LU-540 (malla verde sobre murete)'),
     ('valado_j2', 'Porta do Valado: muro de mampostería en lugar de la casita genérica'),
-    ('paso_juego', 'Plaza baja del muelle junto al estribo del puente (Porta de Carlos V)'),
+    ('capilla_fachada', 'Capilla de la Misericordia: se retira el árbol delante de la fachada'),
+    ('praza_cenital', 'Praza Maior: monumento a Pastor Díaz en su sitio (Google Maps), ya no delante del Concello'),
+    ('huerta_juego', 'Huerta de las Concepcionistas: muro de mampostería y sin el bucle de calzada'),
+    ('paso_juego', 'Plaza baja del muelle en rampa suave junto al estribo del puente (Porta de Carlos V)'),
+    ('paso_rampa', 'Rampa desde los jardines hacia el túnel, sin escaleras'),
     ('paso_juego2', 'Boca del túnel en el estribo, vista desde el suroeste'),
     ('paso_boca', 'Desde la plaza baja (referencia: Street View de Lamas, 2018)'),
     ('paso_dentro', 'Dentro del túnel, hacia la escalinata del paseo norte')])

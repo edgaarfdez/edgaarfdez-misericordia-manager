@@ -1,23 +1,15 @@
 {
- "paso_juego": [
-  7,
-  75000
+ "colegio_cenital": [
+  14,
+  79845
  ],
- "paso_juego2": [
-  11,
-  97009
- ],
- "paso_boca": [
+ "colegio_juego": [
   13,
-  122176
+  75905
  ],
- "paso_dentro": [
-  19,
-  135232
- ],
- "paso_juego3": [
-  7,
-  66525
+ "colegio_calle": [
+  70,
+  212494
  ],
  "errores": []
 }

@@ -30,7 +30,6 @@ audit/tejados.py (regresión 0.24.0)
   independencia: True
   sin_primera_persona: True
   sin_errores_js: True
-  lista_tejados_en_capas: 3
 
 audit/pruebas25.py
   OK    coches_sin_solape · {"coches": 56, "solapes": [], "coches_oblicuos_jardin": false}
@@ -42,6 +41,3 @@ audit/pruebas25.py
   OK    tejados_registrados · ["capilla", "santa-maria", "claustros-sf"]
   OK    rendimiento_medido · {"claustros_con_tejado": {"mediana_ms": 16.7}, "claustros_sin_tejado": {"mediana_ms": 16.7}}
   OK    sin_errores_consola
-
-El túnel se abre en los paramentos del puente desde el sombreador (huecoPuente); la prueba geométrica
-excluye el puente y la apertura se comprueba en audit/v25-post/paso_dentro.png.

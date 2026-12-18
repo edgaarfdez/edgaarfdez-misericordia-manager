@@ -327,7 +327,8 @@ export function praza(b,H){
   const pt=i=>[v[i]/1000,H(v[i+1]/1000)+.014,v[i+1]/1000]
   for(let i=0;i<v.length;i+=6)b.tri(pt(i),pt(i+2),pt(i+4),[0xd7c6a9,0xcfc2ab,0xb1a48e][j])
  }
- const X=-55.6,Z=592.4,Y=H(Z),B=b.block,bronze=0x46534a
+ // 0.25.0: posición del monumento según Google Maps (43.6624393, −7.5956267), al norte del centro de la plaza.
+ const X=-38.1,Z=562.0,Y=H(Z),B=b.block,bronze=0x46534a
  for(const [w,y,h,k] of [[3.52,-.17,.39,stone],[3.1,.22,.21,0xc3b59f],[2.65,.43,.32,stone],[2.2,.75,.22,0x94846f],[1.88,.97,2.52,0xac9d8b],[2.05,3.49,.18,0x958777],[2.27,3.67,.24,stone],[1.76,3.91,.16,bronze]])B(X,Y+y,Z,w,h,w,k)
  B(X,Y+1.6,Z-.96,.94,1.32,.08,bronze)
  // Silueta de la escultura de Pastor Díaz, con levita y libro.

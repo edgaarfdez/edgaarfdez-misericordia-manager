@@ -14,6 +14,11 @@ def P(x, z, y, tx, tz, ty, fov=60):
     return [x, H(z) + y, z, tx, H(tz) + ty, tz, fov]
 
 VISTAS = [
+    # Praza Maior: monumento a Pastor Díaz
+    ('praza_maior', 'juego', [-50, 572, 2.6, .62, 60]),
+    ('praza_cenital', 'fija', [-50, 0, 572, 0, 0, 0, -32]),
+    # Capilla, árbol retirado
+    ('capilla_fachada', 'juego', [0, 8, -0.6, .55, 30]),
     # Concepcionistas y gruta
     ('conc_juego', 'juego', [-100, 738, 2.9, .78, 70]),
     ('conc_juego_cerca', 'juego', [-112, 730, 2.4, .62, 38]),
@@ -40,7 +45,8 @@ VISTAS = [
     ('carlosv_cenital', 'fija', [-66, 0, 495, 0, 0, 0, -45]),
     ('paso_juego', 'juego', [-64, 478, 2.4, .42, 30]),
     ('paso_juego2', 'juego', [-66, 488, 5.4, .45, 34]),
-    ('paso_boca', 'fija', [-86, -1.05, 492.5, -70.5, -1.9, 488.4, 64]),
+    ('paso_boca', 'fija', [-88, 1.0+(-2.7*min(1,(-88+130.2)/58.2)), 492.5, -70.5, -1.9, 488.4, 64]),
+    ('paso_rampa', 'fija', [-128, 1.7, 490, -80, -1.5, 488, 62]),
     ('paso_dentro', 'fija', [-73.5, -1.15, 488.45, -50, -1.6, 489.2, 66]),
     ('paso_juego3', 'juego', [-72, 488, 4.2, .4, 26]),
     # Xardíns de Noriega Varela
@@ -51,6 +57,8 @@ VISTAS = [
     # Porta do Valado
     ('valado_juego', 'juego', [-68, 795, 2, .6, 40]),
     ('valado_cenital', 'fija', [-75, 0, 790, 0, 0, 0, -40]),
+    ('huerta_juego', 'juego', [-95, 775, 2.9, .62, 60]),
+    ('huerta_cenital', 'fija', [-100, 0, 778, 0, 0, 0, -30]),
     ('valado_cerca', 'fija', [-72, 0, 796, 0, 0, 0, -16]),
     ('valado_j1', 'juego', [-73, 794, 0.6, .5, 26]),
     ('valado_j2', 'juego', [-73, 794, 3.7, .5, 26]),
