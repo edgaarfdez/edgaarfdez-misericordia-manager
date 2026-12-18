@@ -1,0 +1,10 @@
+OK  coches_sin_solape {'coches': 56, 'solapes': [], 'coches_oblicuos_jardin': False}
+OK  primera_persona_sin_boton 
+OK  objetos_nuevos []
+OK  sin_bloque_generico_concepcionistas 
+OK  paso_inferior_libre []
+OK  tejados_independientes {'capilla': {'quitado': True, 'repuesto': True, 'otros_abiertos': []}, 'santa-maria': {'quitado': True, 'repuesto': True, 'otros_abiertos': []}, 'claustros-sf': {'quitado': True, 'repuesto': True, 'otros_abiertos': []}}
+OK  tejados_registrados ['capilla', 'santa-maria', 'claustros-sf']
+OK  rendimiento_medido {'claustros_con_tejado': {'mediana_ms': 16.7}, 'claustros_sin_tejado': {'mediana_ms': 16.7}}
+OK  sin_errores_consola []
+FALLOS: []

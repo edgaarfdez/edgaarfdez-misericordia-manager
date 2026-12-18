@@ -1,3 +1,4 @@
+import {export28} from './lodeiro28'
 import {export27} from './este27'
 import {patrimonio25} from './editar25'
 import {auxiliares26} from './urban'
@@ -24,6 +25,7 @@ window.exportar=async()=>{
  export15(scene,batch,H)
  export22(scene,batch,H)
  export27(scene,batch,H)
+ export28(scene,batch,H)
  for(const name of ['Calzadas','Sendas']){
   const q=batch();viario(q,name);const m=q.mesh();m.name='Marina_'+name;scene.add(m)
  }

@@ -1,0 +1,753 @@
+﻿Celda;ID;Nombre de inventario;Estado de celda;Área m²;X;Z;Detalle documentado;Procedencia del detalle
+A1;198778964;;Perfeccionada;1277.03;134.698;-60.28;198778964 · 2736716PJ1323N · curva;Atlas e inventario
+A1;198778971;;Perfeccionada;214.12;153.248;-50.399;198778971 · 2736715PJ1323N · casa;Atlas e inventario
+A1;198778972;;Perfeccionada;578.59;209.919;-90.155;198778972 · 2736709PJ1323N · coral;Atlas e inventario
+A1;198778975;;Perfeccionada;92.01;136.368;-47.916;198778975 · 2736749PJ1323N · crema;Atlas e inventario
+A1;198778979;;Perfeccionada;348.87;200.251;-87.499;198778979 · 2736710PJ1323N · patio;Atlas e inventario
+A1;198778981;;Perfeccionada;1067.2;168.882;-68.726;198778981 · 2736713PJ1323N · ocre;Atlas e inventario
+A1;198778982;;Perfeccionada;643.66;191.21;-76.163;198778982 · 2736750PJ1323N · negro;Atlas e inventario
+A1;237997679;;Perfeccionada;146.97;153.201;-110.676;237997679 · 2736751PJ1323N · villa;Atlas e inventario
+A1;237997689;;Perfeccionada;146.36;177.865;-119.802;237997689 · 2736746PJ1323N · galeria;Atlas e inventario
+A1;237997691;;Perfeccionada;123.01;125.332;-116.622;237997691 · 2858102PJ1325N · galeria;Atlas e inventario
+A1;327488758;;Perfeccionada;47.55;163.502;-165.86;327488758 · 2736724PJ1323N · garaje;Atlas e inventario
+A1;90000000001;;Perfeccionada;84.96;140.307;-122.082;90000000001 · 2736721PJ1323N · casa;Atlas e inventario
+A1;90000000002;;Perfeccionada;212.77;137.32;-137.522;90000000002 · 2736722PJ1323N · casa;Atlas e inventario
+A1;90000000003;;Perfeccionada;125.44;121.4;-132.5;90000000003 · 2858101PJ1325N · garaje;Atlas e inventario
+A2;186047135;;Perfeccionada;341.52;226.127;-35.145;186047135 · 2959217PJ1325N · esquina;Atlas e inventario
+A2;186051496;;Perfeccionada;949.78;152.878;61.684;186051496 · 2959203PJ1325N · aulas;Atlas e inventario
+A2;186051617;Polideportivo Antonio Tarrío;Perfeccionada;1471.9;229.372;46.663;186051617 · 2959202PJ1325N · pabellon;Atlas e inventario
+A2;198778967;;Perfeccionada;429.09;206.916;-29.57;198778967 · 2959216PJ1325N · verde;Atlas e inventario
+A2;198778969;Edificio Montemar;Perfeccionada;819.42;166.431;-16.402;198778969 · 2959215PJ1325N · montemar;Atlas e inventario
+A2;198778970;;Perfeccionada;405.5;143.12;-8.872;198778970 · 2959220PJ1325N · ambar;Atlas e inventario
+A2;198778973;;Perfeccionada;437.13;190.375;-24.206;198778973 · 2959219PJ1325N · rosa;Atlas e inventario
+A2;206389379;;Perfeccionada;423.57;127.439;-3.694;206389379 · 2959214PJ1325N · mirador;Atlas e inventario
+A6;148952810;Mariña de Viveiro;Intervenida;122.94;387.646;442.66;3359105PJ1336S | 3 | 122.94 | Mariña de Viveiro | 1 | intervenido;Registro de intervención
+A6;186044851;Antigo Casino de Viveiro;Intervenida;872.71;311.347;414.917;3359106PJ1336S | 4 | 872.71 | Antigo Casino de Viveiro | 2 | intervenido;Registro de intervención
+A6;860663490;;Intervenida;16.77;383.068;441.959;3359105PJ1336S | 5 | 16.77 | Anexo sur marina | 1 | intervenido;Registro de intervención
+A6;860663491;;Intervenida;16.61;393.181;443.226;3359105PJ1336S | 6 | 16.61 | Anexo norte marina | 1 | intervenido;Registro de intervención
+A7;129208827;Centro Comarcal da Mariña Occidental;Intervenida;682.84;466.64;542.619;3563242PJ1336S | 0 | 682.84 | Centro Comarcal da Mariña Occidental | 1 | intervenido;Registro de intervención
+A7;129208838;;Intervenida;766.52;406.724;550.392;3563239PJ1336S | 2 | 766.52 | Edificio en L de Lodeiro | 1 | intervenido;Registro de intervención
+A8;196865778;;Intervenida;1481.34;504.518;637.052;3563216PJ1336S | 21 | 1481.34 | pastel | 7 | intervenido;Registro de intervención
+A8;196865780;;Intervenida;1782.1;407.195;614.392;3563221PJ1336S | 22 | 1782.1 | torre | 7 | intervenido;Registro de intervención
+A8;196865783;;Intervenida;588.11;448.865;636.964;3563219PJ1336S | 23 | 588.11 | arco | 7 | intervenido;Registro de intervención
+A8;196865784;;Intervenida;632.94;470.272;637.286;3563218PJ1336S | 24 | 632.94 | arco | 7 | intervenido;Registro de intervención
+A8;237826315;;Intervenida;228.77;402.333;674.119;3658301PJ1335N | 34 | 228.77 | balcon | 4 | intervenido;Registro de intervención
+A8;237996869;;Intervenida;207.7;467.631;682.42;3659404PJ1335N | 35 | 207.7 | villa | 2 | intervenido;Registro de intervención
+A8;237996871;;Intervenida;39.86;412.601;676.534;3659407PJ1335N | 36 | 39.86 | casco | 3 | intervenido;Registro de intervención
+A8;237996873;;Intervenida;73.26;398.661;646.257;3558302PJ1335N | 37 | 73.26 | balcon | 4 | intervenido;Registro de intervención
+A8;237996875;;Intervenida;88.2;414.975;668.147;3659408PJ1335N | 38 | 88.2 | piedra | 3 | intervenido;Registro de intervención
+A8;237996877;;Intervenida;49.57;396.924;637.074;3558301PJ1335N | 39 | 49.57 | blanco | 3 | intervenido;Registro de intervención
+A8;237996878;;Intervenida;90.95;412.036;647.62;3563220PJ1336S | 40 | 90.95 | garaje | 1 | intervenido;Registro de intervención
+A8;237996879;;Intervenida;226.55;387.497;643.611;3558303PJ1335N | 41 | 226.55 | granito | 5 | intervenido;Registro de intervención
+A8;321701227;;Intervenida;59.06;424.559;681.923;3659405PJ1335N | 42 | 59.06 | piedra | 3 | intervenido;Registro de intervención
+A8;321701271;;Intervenida;79.49;417.986;678.492;3659409PJ1335N | 43 | 79.49 | piedra | 3 | intervenido;Registro de intervención
+B1;198778965;;Perfeccionada;1628.08;60.743;-40.113;Sin atribución individual confirmada;Atlas e inventario
+B1;198778974;;Perfeccionada;593.91;96.881;-58.962;Sin atribución individual confirmada;Atlas e inventario
+B1;198778976;;Perfeccionada;826.16;60.896;-82.963;Sin atribución individual confirmada;Atlas e inventario
+B1;198778980;;Perfeccionada;314.82;85.976;-37.793;Sin atribución individual confirmada;Atlas e inventario
+B2;186005457;;Perfeccionada;1428.22;43.389;55.319;186005457 · 2959207PJ1325N · previo;Atlas e inventario
+B2;186039572;;Perfeccionada;482.08;65.969;87.56;186039572 · 2959204PJ1325N · previo;Atlas e inventario
+B2;198778966;Edificio Vaticano;Perfeccionada;799.84;104.436;3.962;198778966 · 2959213PJ1325N · previo;Atlas e inventario
+B2;198778968;;Perfeccionada;587.08;53.842;20.084;198778968 · 2959210PJ1325N · previo;Atlas e inventario
+B2;204520324;;Perfeccionada;135.32;30.759;18.173;204520324 · 2959209PJ1325N · previo;Atlas e inventario
+B2;585356339;;Perfeccionada;188.17;134.728;57.493;585356339 · 2959203PJ1325N · aulas;Atlas e inventario
+B6;129208828;Gadis;Intervenida;2262.72;221.279;490.93;3359106PJ1336S | 1 | 2262.72 | Gadis | 2 | intervenido;Registro de intervención
+B7;148952132;;Intervenida;428.21;249.389;567.344;3558306PJ1335N | 6 | 428.21 | franja | 3 | conservado;Registro de intervención
+B7;183962560;Residencia Betania;Intervenida;3101.57;309.518;609.2;3558305PJ1335N | 5 | 3038.63 | Betania | 4 | intervenido;Registro de intervención
+B7;922451465;CAISS;Intervenida;502.06;333.183;551.969;3558308PJ1335N | 8 | 502.06 | CAISS | 1 | intervenido;Registro de intervención
+B7;r2588568;;Intervenida;411.19;293.761;559.56;3558307PJ1335N | 7 | 367.38 | galería blanca | 2 | intervenido;Registro de intervención
+B8;196865781;;Intervenida;710.76;300.823;666.924;3456505PJ1335N | 1 | 710.76 | galerías azules | 7 | intervenido;Registro de intervención
+B8;196865782;;Intervenida;909.46;330.412;674.436;3456502PJ1335N | 0 | 909.46 | esquina terracota | 8/6 | intervenido;Registro de intervención
+B8;237826316;;Intervenida;75.52;372.484;644.029;3558304PJ1335N | 4 | 75.52 | caseta | 1 | intervenido;Registro de intervención
+B8;321701205;;Intervenida;50.43;364.527;667.193;3658308PJ1335N | 13 | 50.43 | frente deteriorado | 2 | intervenido;Registro de intervención
+B8;321701208;;Intervenida;45.04;369.726;668.063;3658309PJ1335N | 14 | 45.04 | casa rosa | 2 | intervenido;Registro de intervención
+B8;321701215;;Intervenida;75.62;376.009;667.855;3658304PJ1335N | 11 | 75.62 | muro de piedra | 2 | intervenido;Registro de intervención
+B8;321701241;;Intervenida;37.1;352.063;713.015;3658622PJ1335N | 17 | 37.1 | cierre vegetal | 1 | intervenido;Registro de intervención
+B8;321701249;;Intervenida;174.9;358.763;687.794;3658305PJ1335N | 12 | 174.9 | almacén | 2 | intervenido;Registro de intervención
+C1;1050747128;;Intervenida;224.52;-57.681;-20.112;Sin atribución individual confirmada;Atlas e inventario
+C1;186001860;;Intervenida;166.42;0.003;-0.002;Sin atribución individual confirmada;Atlas e inventario
+C1;186001861;;Intervenida;636.5;11.642;-15.176;Sin atribución individual confirmada;Atlas e inventario
+C1;204520314;Cines Viveiro;Intervenida;888.49;-100.936;-29.536;Sin atribución individual confirmada;Atlas e inventario
+C1;204520315;;Intervenida;159.97;-77.11;-16.691;Sin atribución individual confirmada;Atlas e inventario
+C1;204520316;;Intervenida;129.38;-17.675;-3.805;Sin atribución individual confirmada;Atlas e inventario
+C1;204520318;;Intervenida;532.65;-43.517;-9.313;Sin atribución individual confirmada;Atlas e inventario
+C1;204520319;;Intervenida;128.64;-80.827;7.252;Sin atribución individual confirmada;Atlas e inventario
+C1;204520320;;Intervenida;248.02;-29.982;-4.399;Sin atribución individual confirmada;Atlas e inventario
+C1;204520323;;Intervenida;137.99;-69.757;-13.456;Sin atribución individual confirmada;Atlas e inventario
+C2;186039574;;Intervenida;1312.5;21.905;94.288;Sin atribución individual confirmada;Atlas e inventario
+C2;204520321;;Intervenida;145.74;18.603;23.994;Sin atribución individual confirmada;Atlas e inventario
+C3;186038294;;Perfeccionada;970.05;16.896;142.899;186038294 · 2959205PJ1325N · previo;Atlas e inventario
+C6;151347026;Estación de autobuses de Viveiro;Pendiente;962.12;143.007;516.185;Sin atribución individual confirmada;Atlas e inventario
+C6;768383852;;Pendiente;453.46;150.69;506.123;Sin atribución individual confirmada;Atlas e inventario
+C7;192005996;Oficina de Información Turística;Intervenida;94.95;213.272;573.563;Sin atribución individual confirmada;Atlas e inventario
+C7;196523743;;Intervenida;2422.2;187.631;648.523;Sin atribución individual confirmada;Atlas e inventario
+C7;196526934;;Intervenida;731.11;214.364;623.035;Sin atribución individual confirmada;Atlas e inventario
+C7;196526939;;Intervenida;246.69;166.381;600.811;Sin atribución individual confirmada;Atlas e inventario
+C8;189575313;;Intervenida;1074.63;261.223;645.606;3456506PJ1335N | 2 | 1074.63 | portón | 2 | conservado;Registro de intervención
+C8;196526933;;Intervenida;523.15;225.789;700.424;3658617PJ1335N | 15 | 523.15 | esquina salmón | 6/7 | intervenido;Registro de intervención
+C8;196526938;;Intervenida;666.91;217.594;661.276;3456507PJ1335N | 3 | 666.91 | torre | 6 | conservado;Registro de intervención
+C8;196865779;;Intervenida;2279.03;288.156;709.687;3658652PJ1335N | 18 | 2279.03 | terrazas | 12/10/10/5 | intervenido;Registro de intervención
+C8;204522094;;Intervenida;107.77;213.014;726.445;3656502PJ1335N | 10 | 107.77 | balcones | 2 | intervenido;Registro de intervención
+C8;204522100;;Intervenida;116.61;245.58;734.853;3656501PJ1335N | 9 | 116.61 | arco | 1 | intervenido;Registro de intervención
+C8;90000000011;;Intervenida;34.47;247.405;684.343;3658619PJ1335N | 16 | 34.47 | garaje | 1 | intervenido;Registro de intervención
+D3;151347627;Cruz Roja Española;Intervenida;323.64;-29.817;211.332;Sin atribución individual confirmada;Atlas e inventario
+D6;190079009;Praza de Abastos;Intervenida;394.54;78.055;547.474;Sin atribución individual confirmada;Atlas e inventario
+D6;196523740;;Intervenida;95.63;67.117;581.178;Sin atribución individual confirmada;Atlas e inventario
+D6;196523741;;Intervenida;68.83;67.424;570.995;Sin atribución individual confirmada;Atlas e inventario
+D6;196523746;;Intervenida;116.3;18.103;538.457;Sin atribución individual confirmada;Atlas e inventario
+D6;196523748;;Intervenida;177.46;24.385;539.099;Sin atribución individual confirmada;Atlas e inventario
+D6;196523749;;Intervenida;158.45;102.364;561.184;Sin atribución individual confirmada;Atlas e inventario
+D6;196523750;;Intervenida;46.56;64.024;574.32;Sin atribución individual confirmada;Atlas e inventario
+D6;196523754;;Intervenida;35.33;78.771;565.738;Sin atribución individual confirmada;Atlas e inventario
+D6;196523758;;Intervenida;39.38;90.224;553.406;Sin atribución individual confirmada;Atlas e inventario
+D6;196523759;;Intervenida;52.38;34.87;544.815;Sin atribución individual confirmada;Atlas e inventario
+D6;196523766;;Intervenida;6.49;35.099;530.267;Sin atribución individual confirmada;Atlas e inventario
+D6;196523768;;Intervenida;62.09;96.711;578.353;Sin atribución individual confirmada;Atlas e inventario
+D6;196523770;;Intervenida;25.31;65.217;566.418;Sin atribución individual confirmada;Atlas e inventario
+D6;196523772;;Intervenida;57.9;90.97;574.276;Sin atribución individual confirmada;Atlas e inventario
+D6;196523773;;Intervenida;20.88;37.851;594.23;Sin atribución individual confirmada;Atlas e inventario
+D6;196523774;;Intervenida;37.06;63.665;593.96;Sin atribución individual confirmada;Atlas e inventario
+D6;196523775;;Intervenida;85.76;33.391;560.82;Sin atribución individual confirmada;Atlas e inventario
+D6;196523778;;Intervenida;16.41;39.857;573.588;Sin atribución individual confirmada;Atlas e inventario
+D6;196523779;;Intervenida;32.45;63.574;583.318;Sin atribución individual confirmada;Atlas e inventario
+D6;196523780;;Intervenida;518.26;117.207;569.679;Sin atribución individual confirmada;Atlas e inventario
+D6;196523781;;Intervenida;46.41;85.726;570.718;Sin atribución individual confirmada;Atlas e inventario
+D6;196523782;;Intervenida;58.27;26.088;559.47;Sin atribución individual confirmada;Atlas e inventario
+D6;196523783;;Intervenida;162.23;94.856;556.907;Sin atribución individual confirmada;Atlas e inventario
+D6;196523786;;Intervenida;64.21;63.701;588.378;Sin atribución individual confirmada;Atlas e inventario
+D6;196523788;;Intervenida;139.2;47.25;600.541;Sin atribución individual confirmada;Atlas e inventario
+D6;196523791;;Intervenida;74.03;67.404;562.031;Sin atribución individual confirmada;Atlas e inventario
+D6;196523792;;Intervenida;249.07;43.55;543.786;Sin atribución individual confirmada;Atlas e inventario
+D6;196523798;;Intervenida;81.08;41.038;565.505;Sin atribución individual confirmada;Atlas e inventario
+D6;196523799;;Intervenida;133.95;44.654;530.177;Sin atribución individual confirmada;Atlas e inventario
+D6;196523800;;Intervenida;72.22;39.064;580.282;Sin atribución individual confirmada;Atlas e inventario
+D6;196523802;;Intervenida;124.77;30.783;539.729;Sin atribución individual confirmada;Atlas e inventario
+D6;196523805;;Intervenida;24.51;73.602;564.858;Sin atribución individual confirmada;Atlas e inventario
+D6;196523806;;Intervenida;44.79;37.289;588.41;Sin atribución individual confirmada;Atlas e inventario
+D7;151229065;Igrexa do Convento de San Francisco;Intervenida;1089.83;79.136;645.487;Sin atribución individual confirmada;Atlas e inventario
+D7;196523742;;Intervenida;163.66;136.732;587.296;Sin atribución individual confirmada;Atlas e inventario
+D7;196523744;;Intervenida;42.16;110.304;586.097;Sin atribución individual confirmada;Atlas e inventario
+D7;196523755;;Intervenida;50.71;48.466;615.981;Sin atribución individual confirmada;Atlas e inventario
+D7;196523760;;Intervenida;38.55;47.849;610.965;Sin atribución individual confirmada;Atlas e inventario
+D7;196523765;;Intervenida;29.46;116.047;588.904;Sin atribución individual confirmada;Atlas e inventario
+D7;196523796;;Intervenida;74.9;103.362;582.631;Sin atribución individual confirmada;Atlas e inventario
+D7;196523808;;Intervenida;96.34;75.808;592.681;Sin atribución individual confirmada;Atlas e inventario
+D7;196523810;;Intervenida;1311.34;133.663;685.897;Sin atribución individual confirmada;Atlas e inventario
+D7;r3394133;;Intervenida;2526.17;115.317;628.887;Sin atribución individual confirmada;Atlas e inventario
+D8;1298820145;Viveiro-Apeadoiro;Intervenida;22.35;136.724;799.924; | 45 | 22.35 | anexo | 1 | intervenido;Registro de intervención
+D8;190079010;Casa da Xuventude;Intervenida;298.93;104.18;704.164;3456511PJ1335N | 0 | 298.93 | - | 1 | conservado;Registro de intervención
+D8;196526935;;Intervenida;693.37;112.569;730.837;3556709PJ1335N | 11 | 693.37 | mirador | 8 | intervenido;Registro de intervención
+D8;196526936;;Intervenida;1193.14;127.718;762.139;3556707PJ1335N | 12 | 1193.14 | esquina | 9 | intervenido;Registro de intervención
+D8;204522090;;Intervenida;725.64;174.418;751.762;3656513PJ1335N | 25 | 725.64 | torre | 7 | intervenido;Registro de intervención
+D8;204522091;;Intervenida;53.31;141.119;716.403;3656507PJ1335N | 26 | 53.31 | ocre | 2 | intervenido;Registro de intervención
+D8;204522092;;Intervenida;49.83;147.951;714.899;3656508PJ1335N | 27 | 49.83 | madera | 2 | intervenido;Registro de intervención
+D8;204522093;;Intervenida;92.79;154.724;736.668;3656505PJ1335N | 28 | 92.79 | patio | 1 | intervenido;Registro de intervención
+D8;204522095;;Intervenida;46.86;144.055;723.274;3656506PJ1335N | 29 | 46.86 | ocre | 2 | intervenido;Registro de intervención
+D8;204522096;;Intervenida;43.71;154.243;714.071;3656509PJ1335N | 30 | 43.71 | madera | 2 | intervenido;Registro de intervención
+D8;204522098;;Intervenida;53.17;160.883;713.574;3656510PJ1335N | 31 | 53.17 | madera | 2 | intervenido;Registro de intervención
+D8;204522099;;Intervenida;451.29;175.246;725.16;3656511PJ1335N | 32 | 451.29 | ladrillo | 6 | intervenido;Registro de intervención
+D8;204522101;;Intervenida;644.97;196.637;730.684;3656503PJ1335N | 33 | 644.97 | ladrillo | 7 | intervenido;Registro de intervención
+D8;327307702;;Intervenida;33.2;161.355;792.175;3656609PJ1335N | 44 | 33.2 | caseta | 1 | intervenido;Registro de intervención
+E1;219485064;;Pendiente;109.43;-246.088;5.643;Sin atribución individual confirmada;Atlas e inventario
+E5;151332587;Porta de Carlos V;Intervenida;44.38;-70.755;519.365;Sin atribución individual confirmada;Atlas e inventario
+E5;192763329;;Intervenida;252.51;-27.178;502.007;Sin atribución individual confirmada;Atlas e inventario
+E5;195272518;;Intervenida;175.76;-96.11;537.083;Sin atribución individual confirmada;Atlas e inventario
+E5;196483977;;Intervenida;132.45;-80.101;531.935;Sin atribución individual confirmada;Atlas e inventario
+E5;196483981;;Intervenida;163.52;-91.645;539.553;Sin atribución individual confirmada;Atlas e inventario
+E5;196484022;;Intervenida;35.85;-75.872;522.881;Sin atribución individual confirmada;Atlas e inventario
+E5;196484028;;Intervenida;119.07;-84.131;523.994;Sin atribución individual confirmada;Atlas e inventario
+E6;104364177;Concello de Viveiro;Intervenida;496.02;-55.803;604.907;Sin atribución individual confirmada;Atlas e inventario
+E6;190705023;Biblioteca Pública Municipal de Viveiro;Intervenida;177.88;-19.162;580.165;Sin atribución individual confirmada;Atlas e inventario
+E6;194941717;;Intervenida;24.05;2.532;620.048;Sin atribución individual confirmada;Atlas e inventario
+E6;194941732;;Intervenida;82.99;-22.976;630.756;Sin atribución individual confirmada;Atlas e inventario
+E6;194941733;;Intervenida;38.66;-43.485;637.106;Sin atribución individual confirmada;Atlas e inventario
+E6;194941734;;Intervenida;48.42;-35.363;634.414;Sin atribución individual confirmada;Atlas e inventario
+E6;194941736;;Intervenida;33.58;-6.509;624.234;Sin atribución individual confirmada;Atlas e inventario
+E6;194941740;;Intervenida;24.72;-50.418;641.058;Sin atribución individual confirmada;Atlas e inventario
+E6;194941765;;Intervenida;36.46;-10.303;625.284;Sin atribución individual confirmada;Atlas e inventario
+E6;194941772;;Intervenida;44.0;-15.729;627.013;Sin atribución individual confirmada;Atlas e inventario
+E6;195272525;;Intervenida;107.29;-83.83;565.941;Sin atribución individual confirmada;Atlas e inventario
+E6;196483978;;Intervenida;182.9;-0.717;586.364;Sin atribución individual confirmada;Atlas e inventario
+E6;196483983;;Intervenida;85.11;-3.144;536.084;Sin atribución individual confirmada;Atlas e inventario
+E6;196483985;;Intervenida;164.4;-35.89;534.918;Sin atribución individual confirmada;Atlas e inventario
+E6;196483986;;Intervenida;43.06;-26.486;615.949;Sin atribución individual confirmada;Atlas e inventario
+E6;196483987;;Intervenida;42.72;-65.253;542.475;Sin atribución individual confirmada;Atlas e inventario
+E6;196483988;;Intervenida;95.05;-18.88;534.756;Sin atribución individual confirmada;Atlas e inventario
+E6;196483989;;Intervenida;85.86;-6.984;535.863;Sin atribución individual confirmada;Atlas e inventario
+E6;196483990;;Intervenida;43.44;-16.926;554.025;Sin atribución individual confirmada;Atlas e inventario
+E6;196483992;;Intervenida;50.62;3.182;612.243;Sin atribución individual confirmada;Atlas e inventario
+E6;196483993;;Intervenida;145.79;-42.133;534.989;Sin atribución individual confirmada;Atlas e inventario
+E6;196483994;;Intervenida;64.08;-81.898;551.595;Sin atribución individual confirmada;Atlas e inventario
+E6;196483995;;Intervenida;154.66;2.172;536.736;Sin atribución individual confirmada;Atlas e inventario
+E6;196483997;;Intervenida;46.35;-65.055;537.404;Sin atribución individual confirmada;Atlas e inventario
+E6;196483998;;Intervenida;181.03;-25.1;534.19;Sin atribución individual confirmada;Atlas e inventario
+E6;196483999;;Intervenida;55.24;-24.719;620.746;Sin atribución individual confirmada;Atlas e inventario
+E6;196484000;;Intervenida;153.85;-44.289;619.068;Sin atribución individual confirmada;Atlas e inventario
+E6;196484001;;Intervenida;40.82;-21.11;553.93;Sin atribución individual confirmada;Atlas e inventario
+E6;196484002;;Intervenida;56.29;0.305;601.947;Sin atribución individual confirmada;Atlas e inventario
+E6;196484003;;Intervenida;58.75;-82.089;555.695;Sin atribución individual confirmada;Atlas e inventario
+E6;196484004;;Intervenida;171.27;-12.805;535.259;Sin atribución individual confirmada;Atlas e inventario
+E6;196484005;;Intervenida;73.38;-17.129;615.837;Sin atribución individual confirmada;Atlas e inventario
+E6;196484007;;Intervenida;98.55;-0.064;606.513;Sin atribución individual confirmada;Atlas e inventario
+E6;196484008;;Intervenida;50.43;-54.523;544.193;Sin atribución individual confirmada;Atlas e inventario
+E6;196484009;;Intervenida;96.75;-25.132;597.671;Sin atribución individual confirmada;Atlas e inventario
+E6;196484010;;Intervenida;151.48;-18.745;572.626;Sin atribución individual confirmada;Atlas e inventario
+E6;196484011;;Intervenida;83.11;0.093;597.953;Sin atribución individual confirmada;Atlas e inventario
+E6;196484012;;Intervenida;68.65;-6.426;612.893;Sin atribución individual confirmada;Atlas e inventario
+E6;196484013;;Intervenida;44.95;-65.656;547.568;Sin atribución individual confirmada;Atlas e inventario
+E6;196484014;;Intervenida;92.76;-23.682;609.998;Sin atribución individual confirmada;Atlas e inventario
+E6;196484015;;Intervenida;98.47;-81.869;539.432;Sin atribución individual confirmada;Atlas e inventario
+E6;196484016;;Intervenida;140.19;-19.724;565.57;Sin atribución individual confirmada;Atlas e inventario
+E6;196484017;;Intervenida;140.53;7.782;574.154;Sin atribución individual confirmada;Atlas e inventario
+E6;196484018;;Intervenida;89.57;-22.929;604.221;Sin atribución individual confirmada;Atlas e inventario
+E6;196484019;;Intervenida;110.48;-5.116;559.398;Sin atribución individual confirmada;Atlas e inventario
+E6;196484020;;Intervenida;90.32;-80.8;546.443;Sin atribución individual confirmada;Atlas e inventario
+E6;196484021;;Intervenida;165.42;-42.642;626.829;Sin atribución individual confirmada;Atlas e inventario
+E6;196484024;;Intervenida;259.73;-60.15;527.62;Sin atribución individual confirmada;Atlas e inventario
+E6;196484025;;Intervenida;105.26;-23.596;557.161;Sin atribución individual confirmada;Atlas e inventario
+E6;196484026;;Intervenida;77.17;-57.858;541.31;Sin atribución individual confirmada;Atlas e inventario
+E6;196484027;;Intervenida;256.07;-18.93;590.788;Sin atribución individual confirmada;Atlas e inventario
+E6;196484029;;Intervenida;177.39;-48.387;534.763;Sin atribución individual confirmada;Atlas e inventario
+E6;196484030;;Intervenida;77.08;-11.17;554.856;Sin atribución individual confirmada;Atlas e inventario
+E6;196523745;;Intervenida;30.99;20.369;556.243;Sin atribución individual confirmada;Atlas e inventario
+E6;196523747;;Intervenida;38.39;36.921;606.717;Sin atribución individual confirmada;Atlas e inventario
+E6;196523751;;Intervenida;38.42;22.514;597.183;Sin atribución individual confirmada;Atlas e inventario
+E6;196523753;;Intervenida;106.75;13.278;537.919;Sin atribución individual confirmada;Atlas e inventario
+E6;196523757;;Intervenida;41.08;7.199;558.111;Sin atribución individual confirmada;Atlas e inventario
+E6;196523761;;Intervenida;37.12;-1.197;559.337;Sin atribución individual confirmada;Atlas e inventario
+E6;196523762;;Intervenida;123.1;8.267;537.46;Sin atribución individual confirmada;Atlas e inventario
+E6;196523763;;Intervenida;83.64;22.386;593.982;Sin atribución individual confirmada;Atlas e inventario
+E6;196523767;;Intervenida;35.68;21.255;580.623;Sin atribución individual confirmada;Atlas e inventario
+E6;196523769;;Intervenida;17.15;37.822;598.182;Sin atribución individual confirmada;Atlas e inventario
+E6;196523776;;Intervenida;56.45;17.847;609.176;Sin atribución individual confirmada;Atlas e inventario
+E6;196523777;;Intervenida;65.52;11.139;558.773;Sin atribución individual confirmada;Atlas e inventario
+E6;196523784;;Intervenida;47.92;22.104;583.64;Sin atribución individual confirmada;Atlas e inventario
+E6;196523785;;Intervenida;67.37;21.768;599.859;Sin atribución individual confirmada;Atlas e inventario
+E6;196523787;;Intervenida;32.38;31.4;582.656;Sin atribución individual confirmada;Atlas e inventario
+E6;196523789;;Intervenida;129.79;25.829;573.541;Sin atribución individual confirmada;Atlas e inventario
+E6;196523790;;Intervenida;128.29;22.903;588.485;Sin atribución individual confirmada;Atlas e inventario
+E6;196523793;;Intervenida;74.47;19.031;604.136;Sin atribución individual confirmada;Atlas e inventario
+E6;196523794;;Intervenida;69.29;25.361;578.179;Sin atribución individual confirmada;Atlas e inventario
+E6;196523797;;Intervenida;32.0;36.94;602.08;Sin atribución individual confirmada;Atlas e inventario
+E6;196523803;;Intervenida;127.66;26.261;567.521;Sin atribución individual confirmada;Atlas e inventario
+E6;196523807;;Intervenida;39.69;0.879;559.637;Sin atribución individual confirmada;Atlas e inventario
+E6;196523809;;Intervenida;66.1;3.668;560.567;Sin atribución individual confirmada;Atlas e inventario
+E7;188965176;Teatro Nicomedes Pastor Díaz;Intervenida;642.19;-0.813;650.553;Sin atribución individual confirmada;Atlas e inventario
+E7;194776979;;Intervenida;129.54;2.025;728.824;Sin atribución individual confirmada;Atlas e inventario
+E7;194776982;;Intervenida;120.88;19.127;729.702;Sin atribución individual confirmada;Atlas e inventario
+E7;194776983;;Intervenida;91.36;11.058;728.927;Sin atribución individual confirmada;Atlas e inventario
+E7;194776985;;Intervenida;439.55;-8.055;739.029;Sin atribución individual confirmada;Atlas e inventario
+E7;194941701;;Intervenida;42.47;16.845;677.573;Sin atribución individual confirmada;Atlas e inventario
+E7;194941703;;Intervenida;83.12;-32.923;675.403;Sin atribución individual confirmada;Atlas e inventario
+E7;194941705;;Intervenida;124.74;-7.441;695.458;Sin atribución individual confirmada;Atlas e inventario
+E7;194941707;;Intervenida;59.96;16.457;694.292;Sin atribución individual confirmada;Atlas e inventario
+E7;194941708;;Intervenida;65.74;-34.133;667.551;Sin atribución individual confirmada;Atlas e inventario
+E7;194941709;;Intervenida;63.73;16.543;697.711;Sin atribución individual confirmada;Atlas e inventario
+E7;194941710;;Intervenida;53.24;-2.816;711.059;Sin atribución individual confirmada;Atlas e inventario
+E7;194941711;;Intervenida;39.75;20.073;707.8;Sin atribución individual confirmada;Atlas e inventario
+E7;194941713;;Intervenida;16.28;15.844;714.575;Sin atribución individual confirmada;Atlas e inventario
+E7;194941716;;Intervenida;96.6;-34.403;663.067;Sin atribución individual confirmada;Atlas e inventario
+E7;194941718;;Intervenida;53.28;2.174;711.221;Sin atribución individual confirmada;Atlas e inventario
+E7;194941720;;Intervenida;40.92;1.964;624.658;Sin atribución individual confirmada;Atlas e inventario
+E7;194941722;;Intervenida;24.81;-15.833;676.338;Sin atribución individual confirmada;Atlas e inventario
+E7;194941723;;Intervenida;40.41;15.832;674.893;Sin atribución individual confirmada;Atlas e inventario
+E7;194941724;;Intervenida;71.57;-13.313;709.148;Sin atribución individual confirmada;Atlas e inventario
+E7;194941725;;Intervenida;12.49;13.187;634.952;Sin atribución individual confirmada;Atlas e inventario
+E7;194941726;;Intervenida;96.03;-16.521;643.584;Sin atribución individual confirmada;Atlas e inventario
+E7;194941727;;Intervenida;73.36;-33.679;671.301;Sin atribución individual confirmada;Atlas e inventario
+E7;194941728;;Intervenida;56.53;16.296;690.989;Sin atribución individual confirmada;Atlas e inventario
+E7;194941729;;Intervenida;26.24;5.882;711.318;Sin atribución individual confirmada;Atlas e inventario
+E7;194941730;;Intervenida;131.59;-32.57;681.068;Sin atribución individual confirmada;Atlas e inventario
+E7;194941735;;Intervenida;22.73;14.111;638.155;Sin atribución individual confirmada;Atlas e inventario
+E7;194941738;;Intervenida;102.25;17.143;682.502;Sin atribución individual confirmada;Atlas e inventario
+E7;194941739;;Intervenida;20.52;11.99;631.618;Sin atribución individual confirmada;Atlas e inventario
+E7;194941741;;Intervenida;37.14;12.113;713.111;Sin atribución individual confirmada;Atlas e inventario
+E7;194941742;;Intervenida;149.73;-14.079;665.511;Sin atribución individual confirmada;Atlas e inventario
+E7;194941743;;Intervenida;91.1;-38.219;640.916;Sin atribución individual confirmada;Atlas e inventario
+E7;194941744;;Intervenida;50.73;21.733;715.043;Sin atribución individual confirmada;Atlas e inventario
+E7;194941745;;Intervenida;87.41;15.199;668.779;Sin atribución individual confirmada;Atlas e inventario
+E7;194941746;;Intervenida;37.24;-3.004;623.673;Sin atribución individual confirmada;Atlas e inventario
+E7;194941747;;Intervenida;56.91;16.194;687.647;Sin atribución individual confirmada;Atlas e inventario
+E7;194941748;;Intervenida;41.16;14.968;672.492;Sin atribución individual confirmada;Atlas e inventario
+E7;194941749;;Intervenida;71.39;-7.902;709.547;Sin atribución individual confirmada;Atlas e inventario
+E7;194941753;;Intervenida;31.27;8.511;711.581;Sin atribución individual confirmada;Atlas e inventario
+E7;194941755;;Intervenida;48.97;18.06;704.558;Sin atribución individual confirmada;Atlas e inventario
+E7;194941758;;Intervenida;32.17;20.456;710.811;Sin atribución individual confirmada;Atlas e inventario
+E7;194941760;;Intervenida;151.26;12.462;662.64;Sin atribución individual confirmada;Atlas e inventario
+E7;194941762;;Intervenida;124.74;-31.482;687.536;Sin atribución individual confirmada;Atlas e inventario
+E7;194941767;;Intervenida;69.01;15.915;701.227;Sin atribución individual confirmada;Atlas e inventario
+E7;194941770;;Intervenida;74.56;-7.31;700.906;Sin atribución individual confirmada;Atlas e inventario
+E7;194941775;;Intervenida;131.18;-18.162;637.272;Sin atribución individual confirmada;Atlas e inventario
+E7;194941776;;Intervenida;30.25;9.254;635.043;Sin atribución individual confirmada;Atlas e inventario
+E7;194941777;;Intervenida;193.77;-37.167;649.465;Sin atribución individual confirmada;Atlas e inventario
+E7;194941781;;Intervenida;66.06;5.145;635.333;Sin atribución individual confirmada;Atlas e inventario
+E7;195034707;;Intervenida;240.14;69.056;702.949;Sin atribución individual confirmada;Atlas e inventario
+E7;195034708;;Intervenida;42.13;30.744;651.7;Sin atribución individual confirmada;Atlas e inventario
+E7;195034709;;Intervenida;90.4;25.065;631.627;Sin atribución individual confirmada;Atlas e inventario
+E7;195034710;;Intervenida;36.49;32.074;654.729;Sin atribución individual confirmada;Atlas e inventario
+E7;195034711;;Intervenida;37.42;29.527;648.464;Sin atribución individual confirmada;Atlas e inventario
+E7;195034713;;Intervenida;85.73;38.543;677.594;Sin atribución individual confirmada;Atlas e inventario
+E7;195034714;;Intervenida;76.73;49.885;634.951;Sin atribución individual confirmada;Atlas e inventario
+E7;195034715;;Intervenida;38.41;33.616;659.793;Sin atribución individual confirmada;Atlas e inventario
+E7;195034716;;Intervenida;49.95;49.264;628.32;Sin atribución individual confirmada;Atlas e inventario
+E7;195034717;;Intervenida;43.02;31.774;670.164;Sin atribución individual confirmada;Atlas e inventario
+E7;195034718;;Intervenida;24.0;63.576;715.222;Sin atribución individual confirmada;Atlas e inventario
+E7;195034719;;Intervenida;40.44;27.978;645.208;Sin atribución individual confirmada;Atlas e inventario
+E7;195034720;;Intervenida;37.08;32.631;657.414;Sin atribución individual confirmada;Atlas e inventario
+E7;195034721;;Intervenida;59.55;26.749;640.812;Sin atribución individual confirmada;Atlas e inventario
+E7;195034722;;Intervenida;44.38;41.726;668.63;Sin atribución individual confirmada;Atlas e inventario
+E7;195034723;;Intervenida;64.53;52.078;708.828;Sin atribución individual confirmada;Atlas e inventario
+E7;195034724;;Intervenida;38.87;25.858;636.658;Sin atribución individual confirmada;Atlas e inventario
+E7;195034725;;Intervenida;94.54;40.246;685.799;Sin atribución individual confirmada;Atlas e inventario
+E7;195034726;;Intervenida;42.42;48.902;623.377;Sin atribución individual confirmada;Atlas e inventario
+E7;195034727;;Intervenida;98.25;39.386;681.675;Sin atribución individual confirmada;Atlas e inventario
+E7;195034728;;Intervenida;40.93;31.243;666.065;Sin atribución individual confirmada;Atlas e inventario
+E7;195034729;;Intervenida;40.57;34.308;662.168;Sin atribución individual confirmada;Atlas e inventario
+E7;195034730;;Intervenida;111.73;60.176;684.981;Sin atribución individual confirmada;Atlas e inventario
+E7;195034731;;Intervenida;91.84;57.993;675.364;Sin atribución individual confirmada;Atlas e inventario
+E7;195034733;;Intervenida;88.54;37.774;673.575;Sin atribución individual confirmada;Atlas e inventario
+E7;195034734;;Intervenida;61.2;48.513;709.619;Sin atribución individual confirmada;Atlas e inventario
+E7;195034735;;Intervenida;47.09;45.082;710.786;Sin atribución individual confirmada;Atlas e inventario
+E7;195034736;;Intervenida;38.16;40.575;664.381;Sin atribución individual confirmada;Atlas e inventario
+E7;195034737;;Intervenida;45.92;41.662;711.5;Sin atribución individual confirmada;Atlas e inventario
+E7;195034738;;Intervenida;78.27;56.081;708.738;Sin atribución individual confirmada;Atlas e inventario
+E7;195034739;;Intervenida;40.91;33.274;714.892;Sin atribución individual confirmada;Atlas e inventario
+E7;195034740;;Intervenida;172.14;41.582;696.024;Sin atribución individual confirmada;Atlas e inventario
+E7;195034741;;Intervenida;25.58;38.103;714.834;Sin atribución individual confirmada;Atlas e inventario
+E7;195034742;;Intervenida;45.86;34.527;709.112;Sin atribución individual confirmada;Atlas e inventario
+E7;195034743;;Intervenida;89.55;39.925;689.815;Sin atribución individual confirmada;Atlas e inventario
+E7;195034744;;Intervenida;201.42;53.415;662.568;Sin atribución individual confirmada;Atlas e inventario
+E7;195034745;;Intervenida;82.2;36.461;703.28;Sin atribución individual confirmada;Atlas e inventario
+E7;196523752;;Intervenida;54.43;36.702;617.795;Sin atribución individual confirmada;Atlas e inventario
+E7;196523756;;Intervenida;48.05;36.658;611.991;Sin atribución individual confirmada;Atlas e inventario
+E7;196523764;;Intervenida;54.5;20.95;616.403;Sin atribución individual confirmada;Atlas e inventario
+E7;196523771;;Intervenida;75.32;20.435;619.685;Sin atribución individual confirmada;Atlas e inventario
+E7;196523795;;Intervenida;55.52;21.277;613.608;Sin atribución individual confirmada;Atlas e inventario
+E7;196523801;;Intervenida;101.82;18.968;624.295;Sin atribución individual confirmada;Atlas e inventario
+E7;196523804;;Intervenida;20.17;39.437;625.282;Sin atribución individual confirmada;Atlas e inventario
+E7;r2623080;;Intervenida;182.36;-27.146;696.608;Sin atribución individual confirmada;Atlas e inventario
+E7;r2625132;;Intervenida;211.03;49.308;646.926;Sin atribución individual confirmada;Atlas e inventario
+E8;194776560;;Intervenida;405.15;23.195;793.902;3555805PJ1335N | 1 | 405.15 | obra | 4 | intervenido;Registro de intervención
+E8;194776566;;Intervenida;196.81;63.735;766.908;3555802PJ1335N | 2 | 196.81 | galeria | 5 | intervenido;Registro de intervención
+E8;194776567;;Intervenida;310.93;66.991;783.041;3555803PJ1335N | 3 | 310.93 | galeria | 5 | intervenido;Registro de intervención
+E8;194776570;;Intervenida;722.05;42.677;780.602;3555804PJ1335N | 4 | 722.05 | banda | 5 | intervenido;Registro de intervención
+E8;194776976;;Intervenida;81.18;34.286;728.863;3555816PJ1335N | 5 | 81.18 | - | 3 | conservado;Registro de intervención
+E8;194776978;;Intervenida;86.44;48.745;729.201;3555818PJ1335N | 6 | 86.44 | - | 4 | conservado;Registro de intervención
+E8;194776980;;Intervenida;147.18;26.447;735.77;3555815PJ1335N | 7 | 147.18 | - | 3 | conservado;Registro de intervención
+E8;194776981;;Intervenida;98.34;54.955;729.965;3555819PJ1335N | 8 | 98.34 | casco | 4 | intervenido;Registro de intervención
+E8;194776984;;Intervenida;201.36;40.242;733.66;3555817PJ1335N | 9 | 201.36 | - | 2 | conservado;Registro de intervención
+E8;194776986;;Intervenida;373.53;61.666;745.206;3555801PJ1335N | 10 | 373.53 | doble | 6 | intervenido;Registro de intervención
+E8;196526937;;Intervenida;608.93;106.405;777.86;3556704PJ1335N | 13 | 608.93 | mansarda | 6 | intervenido;Registro de intervención
+E8;196526940;;Intervenida;223.88;64.787;816.385;3655102PJ1335N | 14 | 223.88 | banda | 6 | intervenido;Registro de intervención
+E8;196526941;;Intervenida;118.83;77.774;815.276;3655101PJ1335N | 15 | 118.83 | villa | 2 | intervenido;Registro de intervención
+E8;196526942;;Intervenida;202.74;94.688;753.676;3556705PJ1335N | 16 | 202.74 | terraza | 2 | intervenido;Registro de intervención
+E8;196526943;;Intervenida;329.12;92.572;736.97;3556706PJ1335N | 17 | 329.12 | bajo | 1 | intervenido;Registro de intervención
+E8;196864355;;Intervenida;137.07;24.755;825.117;3655105PJ1335N | 18 | 137.07 | galeria | 5 | intervenido;Registro de intervención
+E8;196864364;;Intervenida;679.7;39.434;828.532;3655104PJ1335N | 19 | 679.7 | nave | 6 | intervenido;Registro de intervención
+E8;196864369;;Intervenida;316.98;54.813;823.983;3655103PJ1335N | 20 | 316.98 | banda | 6 | intervenido;Registro de intervención
+F5;195218431;;Intervenida;51.39;-169.16;564.178;Sin atribución individual confirmada;Atlas e inventario
+F5;195218438;;Intervenida;118.25;-170.279;556.334;Sin atribución individual confirmada;Atlas e inventario
+F5;195218466;;Intervenida;151.25;-194.649;535.667;Sin atribución individual confirmada;Atlas e inventario
+F5;195218478;;Intervenida;93.78;-194.664;557.534;Sin atribución individual confirmada;Atlas e inventario
+F5;195218480;;Intervenida;198.17;-201.73;536.553;Sin atribución individual confirmada;Atlas e inventario
+F5;195272451;;Intervenida;425.3;-105.393;536.07;Sin atribución individual confirmada;Atlas e inventario
+F5;195272453;;Intervenida;622.76;-120.871;536.43;Sin atribución individual confirmada;Atlas e inventario
+F5;195272459;;Intervenida;173.33;-142.455;534.859;Sin atribución individual confirmada;Atlas e inventario
+F5;195272476;;Intervenida;455.53;-153.627;534.623;Sin atribución individual confirmada;Atlas e inventario
+F5;195272482;;Intervenida;86.35;-186.067;528.86;Sin atribución individual confirmada;Atlas e inventario
+F5;195272484;;Intervenida;38.73;-132.464;548.368;Sin atribución individual confirmada;Atlas e inventario
+F5;195272491;;Intervenida;58.47;-180.459;528.689;Sin atribución individual confirmada;Atlas e inventario
+F5;195272510;;Intervenida;209.96;-136.109;535.454;Sin atribución individual confirmada;Atlas e inventario
+F5;195272511;;Intervenida;77.96;-185.296;541.917;Sin atribución individual confirmada;Atlas e inventario
+F5;195272512;;Intervenida;46.47;-179.948;542.206;Sin atribución individual confirmada;Atlas e inventario
+F5;195272519;;Intervenida;354.05;-171.283;534.717;Sin atribución individual confirmada;Atlas e inventario
+F5;206371442;;Intervenida;93.59;-153.832;495.041;Sin atribución individual confirmada;Atlas e inventario
+F6;194787241;;Intervenida;67.04;-144.639;677.703;Sin atribución individual confirmada;Atlas e inventario
+F6;194787242;;Intervenida;31.9;-125.861;666.902;Sin atribución individual confirmada;Atlas e inventario
+F6;194787243;;Intervenida;50.66;-89.127;652.106;Sin atribución individual confirmada;Atlas e inventario
+F6;194787244;;Intervenida;53.82;-140.8;675.748;Sin atribución individual confirmada;Atlas e inventario
+F6;194787245;;Intervenida;25.57;-119.545;662.212;Sin atribución individual confirmada;Atlas e inventario
+F6;194787246;;Intervenida;36.91;-107.33;658.949;Sin atribución individual confirmada;Atlas e inventario
+F6;194787247;;Intervenida;62.71;-136.963;674.267;Sin atribución individual confirmada;Atlas e inventario
+F6;194787249;;Intervenida;27.34;-115.41;660.646;Sin atribución individual confirmada;Atlas e inventario
+F6;194787251;;Intervenida;36.92;-103.259;657.401;Sin atribución individual confirmada;Atlas e inventario
+F6;194787252;;Intervenida;34.24;-115.614;666.086;Sin atribución individual confirmada;Atlas e inventario
+F6;194787253;;Intervenida;53.33;-133.402;672.152;Sin atribución individual confirmada;Atlas e inventario
+F6;194787256;;Intervenida;59.07;-94.173;655.029;Sin atribución individual confirmada;Atlas e inventario
+F6;194787261;;Intervenida;48.16;-98.824;656.898;Sin atribución individual confirmada;Atlas e inventario
+F6;194787263;;Intervenida;99.16;-76.924;649.096;Sin atribución individual confirmada;Atlas e inventario
+F6;194787264;;Intervenida;45.44;-84.152;651.506;Sin atribución individual confirmada;Atlas e inventario
+F6;194787265;;Intervenida;37.83;-122.62;665.549;Sin atribución individual confirmada;Atlas e inventario
+F6;194787266;;Intervenida;74.44;-129.312;670.595;Sin atribución individual confirmada;Atlas e inventario
+F6;194941706;;Intervenida;99.01;-59.797;643.246;Sin atribución individual confirmada;Atlas e inventario
+F6;195218432;;Intervenida;173.04;-167.701;591.078;Sin atribución individual confirmada;Atlas e inventario
+F6;195218439;;Intervenida;68.09;-168.224;569.729;Sin atribución individual confirmada;Atlas e inventario
+F6;195218443;;Intervenida;34.81;-158.958;610.635;Sin atribución individual confirmada;Atlas e inventario
+F6;195218447;;Intervenida;226.38;-170.32;579.587;Sin atribución individual confirmada;Atlas e inventario
+F6;195218452;;Intervenida;217.53;-164.342;602.877;Sin atribución individual confirmada;Atlas e inventario
+F6;195272447;;Intervenida;107.82;-133.67;574.959;Sin atribución individual confirmada;Atlas e inventario
+F6;195272448;;Intervenida;190.25;-86.674;625.99;Sin atribución individual confirmada;Atlas e inventario
+F6;195272449;;Intervenida;189.19;-87.607;594.517;Sin atribución individual confirmada;Atlas e inventario
+F6;195272450;;Intervenida;733.61;-151.467;579.115;Sin atribución individual confirmada;Atlas e inventario
+F6;195272452;;Intervenida;170.68;-141.182;651.372;Sin atribución individual confirmada;Atlas e inventario
+F6;195272454;;Intervenida;109.52;-135.115;635.13;Sin atribución individual confirmada;Atlas e inventario
+F6;195272455;;Intervenida;57.06;-81.389;609.655;Sin atribución individual confirmada;Atlas e inventario
+F6;195272456;;Intervenida;24.59;-137.037;624.457;Sin atribución individual confirmada;Atlas e inventario
+F6;195272457;;Intervenida;38.4;-100.283;642.894;Sin atribución individual confirmada;Atlas e inventario
+F6;195272458;;Intervenida;51.7;-100.954;549.698;Sin atribución individual confirmada;Atlas e inventario
+F6;195272460;;Intervenida;87.79;-112.052;607.002;Sin atribución individual confirmada;Atlas e inventario
+F6;195272461;;Intervenida;25.1;-140.204;625.85;Sin atribución individual confirmada;Atlas e inventario
+F6;195272462;;Intervenida;88.05;-144.715;610.192;Sin atribución individual confirmada;Atlas e inventario
+F6;195272463;;Intervenida;49.8;-146.664;640.739;Sin atribución individual confirmada;Atlas e inventario
+F6;195272464;;Intervenida;118.32;-114.209;565.596;Sin atribución individual confirmada;Atlas e inventario
+F6;195272465;;Intervenida;24.6;-153.845;653.616;Sin atribución individual confirmada;Atlas e inventario
+F6;195272466;;Intervenida;44.3;-123.729;627.588;Sin atribución individual confirmada;Atlas e inventario
+F6;195272467;;Intervenida;144.1;-129.902;597.204;Sin atribución individual confirmada;Atlas e inventario
+F6;195272468;;Intervenida;75.74;-139.534;560.583;Sin atribución individual confirmada;Atlas e inventario
+F6;195272469;;Intervenida;119.01;-107.172;644.522;Sin atribución individual confirmada;Atlas e inventario
+F6;195272470;;Intervenida;169.67;-86.94;586.255;Sin atribución individual confirmada;Atlas e inventario
+F6;195272471;;Intervenida;158.23;-86.472;578.459;Sin atribución individual confirmada;Atlas e inventario
+F6;195272472;;Intervenida;44.69;-90.317;563.042;Sin atribución individual confirmada;Atlas e inventario
+F6;195272473;;Intervenida;69.5;-133.38;561.58;Sin atribución individual confirmada;Atlas e inventario
+F6;195272474;;Intervenida;21.95;-155.685;643.24;Sin atribución individual confirmada;Atlas e inventario
+F6;195272475;;Intervenida;24.95;-158.488;644.547;Sin atribución individual confirmada;Atlas e inventario
+F6;195272477;;Intervenida;50.1;-96.085;641.719;Sin atribución individual confirmada;Atlas e inventario
+F6;195272478;;Intervenida;41.61;-91.431;610.843;Sin atribución individual confirmada;Atlas e inventario
+F6;195272479;;Intervenida;25.64;-122.48;632.494;Sin atribución individual confirmada;Atlas e inventario
+F6;195272480;;Intervenida;39.9;-131.98;644.549;Sin atribución individual confirmada;Atlas e inventario
+F6;195272481;;Intervenida;51.96;-107.813;565.836;Sin atribución individual confirmada;Atlas e inventario
+F6;195272483;;Intervenida;53.46;-108.883;636.526;Sin atribución individual confirmada;Atlas e inventario
+F6;195272485;;Intervenida;55.39;-103.589;565.773;Sin atribución individual confirmada;Atlas e inventario
+F6;195272486;;Intervenida;49.32;-152.851;664.167;Sin atribución individual confirmada;Atlas e inventario
+F6;195272487;;Intervenida;162.04;-81.298;635.76;Sin atribución individual confirmada;Atlas e inventario
+F6;195272488;;Intervenida;39.89;-121.334;642.552;Sin atribución individual confirmada;Atlas e inventario
+F6;195272489;;Intervenida;223.03;-127.02;613.105;Sin atribución individual confirmada;Atlas e inventario
+F6;195272490;;Intervenida;80.5;-108.848;613.29;Sin atribución individual confirmada;Atlas e inventario
+F6;195272492;;Intervenida;47.9;-132.27;641.049;Sin atribución individual confirmada;Atlas e inventario
+F6;195272494;;Intervenida;52.72;-146.282;663.967;Sin atribución individual confirmada;Atlas e inventario
+F6;195272495;;Intervenida;43.5;-122.523;637.561;Sin atribución individual confirmada;Atlas e inventario
+F6;195272496;;Intervenida;54.56;-137.921;660.292;Sin atribución individual confirmada;Atlas e inventario
+F6;195272497;;Intervenida;101.15;-130.8;590.104;Sin atribución individual confirmada;Atlas e inventario
+F6;195272498;;Intervenida;40.89;-144.056;626.408;Sin atribución individual confirmada;Atlas e inventario
+F6;195272499;;Intervenida;66.58;-90.984;639.069;Sin atribución individual confirmada;Atlas e inventario
+F6;195272500;;Intervenida;65.03;-108.099;617.248;Sin atribución individual confirmada;Atlas e inventario
+F6;195272501;;Intervenida;44.68;-151.701;642.538;Sin atribución individual confirmada;Atlas e inventario
+F6;195272502;;Intervenida;199.12;-107.535;601.123;Sin atribución individual confirmada;Atlas e inventario
+F6;195272503;;Intervenida;170.77;-86.151;617.386;Sin atribución individual confirmada;Atlas e inventario
+F6;195272504;;Intervenida;68.81;-81.665;602.798;Sin atribución individual confirmada;Atlas e inventario
+F6;195272505;;Intervenida;118.11;-86.233;571.751;Sin atribución individual confirmada;Atlas e inventario
+F6;195272506;;Intervenida;33.59;-155.218;649.816;Sin atribución individual confirmada;Atlas e inventario
+F6;195272507;;Intervenida;60.4;-98.56;565.336;Sin atribución individual confirmada;Atlas e inventario
+F6;195272508;;Intervenida;37.68;-128.105;632.019;Sin atribución individual confirmada;Atlas e inventario
+F6;195272509;;Intervenida;72.22;-145.284;560.188;Sin atribución individual confirmada;Atlas e inventario
+F6;195272513;;Intervenida;26.8;-152.183;656.219;Sin atribución individual confirmada;Atlas e inventario
+F6;195272514;;Intervenida;91.37;-131.194;584.942;Sin atribución individual confirmada;Atlas e inventario
+F6;195272516;;Intervenida;110.25;-124.29;654.628;Sin atribución individual confirmada;Atlas e inventario
+F6;195272520;;Intervenida;93.5;-134.462;616.056;Sin atribución individual confirmada;Atlas e inventario
+F6;195272521;;Intervenida;110.98;-142.34;617.41;Sin atribución individual confirmada;Atlas e inventario
+F6;195272523;;Intervenida;60.28;-122.67;648.558;Sin atribución individual confirmada;Atlas e inventario
+F6;195272524;;Intervenida;227.04;-130.022;566.578;Sin atribución individual confirmada;Atlas e inventario
+F6;195272526;;Intervenida;106.25;-131.539;579.825;Sin atribución individual confirmada;Atlas e inventario
+F6;195272527;;Intervenida;154.27;-107.503;623.666;Sin atribución individual confirmada;Atlas e inventario
+F6;195272528;;Intervenida;86.55;-105.838;631.165;Sin atribución individual confirmada;Atlas e inventario
+F6;196483996;;Intervenida;64.45;-63.147;622.081;Sin atribución individual confirmada;Atlas e inventario
+F6;196484006;;Intervenida;69.17;-63.677;618.117;Sin atribución individual confirmada;Atlas e inventario
+F6;196484023;;Intervenida;213.44;-61.773;630.377;Sin atribución individual confirmada;Atlas e inventario
+F6;r2627706;;Intervenida;359.86;-158.346;623.721;Sin atribución individual confirmada;Atlas e inventario
+F7;151228821;Igrexa de Santa María do Campo;Intervenida;520.42;-88.168;694.022;Sin atribución individual confirmada;Atlas e inventario
+F7;194776557;;Intervenida;453.21;-52.896;732.128;Sin atribución individual confirmada;Atlas e inventario
+F7;194776561;;Intervenida;293.23;-32.309;752.763;Sin atribución individual confirmada;Atlas e inventario
+F7;194776562;;Intervenida;110.7;-32.377;728.809;Sin atribución individual confirmada;Atlas e inventario
+F7;194776565;;Intervenida;112.18;-39.693;728.408;Sin atribución individual confirmada;Atlas e inventario
+F7;194776569;;Intervenida;310.81;-28.101;737.046;Sin atribución individual confirmada;Atlas e inventario
+F7;194778071;;Intervenida;292.02;-118.174;704.624;Sin atribución individual confirmada;Atlas e inventario
+F7;194778072;;Intervenida;29.33;-112.32;703.691;Sin atribución individual confirmada;Atlas e inventario
+F7;194778074;;Intervenida;30.38;-112.364;707.156;Sin atribución individual confirmada;Atlas e inventario
+F7;194778075;;Intervenida;38.21;-126.484;709.437;Sin atribución individual confirmada;Atlas e inventario
+F7;194778078;;Intervenida;91.81;-131.423;708.315;Sin atribución individual confirmada;Atlas e inventario
+F7;194778079;;Intervenida;166.22;-113.517;688.251;Sin atribución individual confirmada;Atlas e inventario
+F7;194787250;;Intervenida;42.09;-103.312;666.623;Sin atribución individual confirmada;Atlas e inventario
+F7;194787254;;Intervenida;37.87;-123.028;674.384;Sin atribución individual confirmada;Atlas e inventario
+F7;194787255;;Intervenida;48.86;-85.07;662.84;Sin atribución individual confirmada;Atlas e inventario
+F7;194787257;;Intervenida;40.12;-73.105;662.873;Sin atribución individual confirmada;Atlas e inventario
+F7;194787258;;Intervenida;48.17;-74.452;657.444;Sin atribución individual confirmada;Atlas e inventario
+F7;194787259;;Intervenida;57.15;-80.188;661.617;Sin atribución individual confirmada;Atlas e inventario
+F7;194787260;;Intervenida;75.19;-115.113;671.844;Sin atribución individual confirmada;Atlas e inventario
+F7;194787262;;Intervenida;97.28;-92.246;665.091;Sin atribución individual confirmada;Atlas e inventario
+F7;194826746;;Intervenida;71.46;-38.508;709.628;Sin atribución individual confirmada;Atlas e inventario
+F7;194826747;;Intervenida;85.19;-46.579;709.985;Sin atribución individual confirmada;Atlas e inventario
+F7;194826748;;Intervenida;264.5;-55.091;704.79;Sin atribución individual confirmada;Atlas e inventario
+F7;194826750;;Intervenida;151.92;-26.016;709.512;Sin atribución individual confirmada;Atlas e inventario
+F7;194941702;;Intervenida;54.12;-49.683;677.576;Sin atribución individual confirmada;Atlas e inventario
+F7;194941712;;Intervenida;53.46;-58.796;678.587;Sin atribución individual confirmada;Atlas e inventario
+F7;194941737;;Intervenida;146.27;-53.761;691.197;Sin atribución individual confirmada;Atlas e inventario
+F7;194941756;;Intervenida;119.78;-53.961;684.201;Sin atribución individual confirmada;Atlas e inventario
+F7;194941763;;Intervenida;84.99;-57.168;648.174;Sin atribución individual confirmada;Atlas e inventario
+F7;194941769;;Intervenida;140.12;-54.406;666.203;Sin atribución individual confirmada;Atlas e inventario
+F7;194941771;;Intervenida;54.49;-59.925;659.399;Sin atribución individual confirmada;Atlas e inventario
+F7;194941778;;Intervenida;153.06;-54.349;654.66;Sin atribución individual confirmada;Atlas e inventario
+F7;r2531121;;Intervenida;2302.8;-95.422;739.911;Sin atribución individual confirmada;Atlas e inventario
+F8;151332265;Porta do Valado;Intervenida;53.41;-67.578;794.82;Sin atribución individual confirmada;Atlas e inventario
+F8;187975700;;Intervenida;26.58;-74.48;794.135;Sin atribución individual confirmada;Atlas e inventario
+F8;194776563;;Intervenida;675.13;-32.82;772.353;Sin atribución individual confirmada;Atlas e inventario
+F8;194776564;;Intervenida;563.5;-32.875;796.638;Sin atribución individual confirmada;Atlas e inventario
+F8;194776568;;Intervenida;1279.66;-3.991;781.916;Sin atribución individual confirmada;Atlas e inventario
+F8;196864346;;Intervenida;472.03;3.393;834.477;Sin atribución individual confirmada;Atlas e inventario
+F8;196864349;;Intervenida;1409.46;-30.562;841.247;Sin atribución individual confirmada;Atlas e inventario
+F8;196864354;;Intervenida;19.53;-74.152;812.162;Sin atribución individual confirmada;Atlas e inventario
+F8;196864356;;Intervenida;18.48;-71.383;812.94;Sin atribución individual confirmada;Atlas e inventario
+F8;196864357;;Intervenida;178.53;-50.958;820.994;Sin atribución individual confirmada;Atlas e inventario
+F8;196864360;;Intervenida;119.67;-27.672;823.533;Sin atribución individual confirmada;Atlas e inventario
+F8;196864361;;Intervenida;129.08;17.796;826.528;Sin atribución individual confirmada;Atlas e inventario
+F8;196864366;;Intervenida;65.25;-78.987;810.817;Sin atribución individual confirmada;Atlas e inventario
+F8;196864368;;Intervenida;221.54;-14.168;827.041;Sin atribución individual confirmada;Atlas e inventario
+F8;321487242;;Intervenida;160.49;-59.081;885.804;Sin atribución individual confirmada;Atlas e inventario
+F8;321487260;;Intervenida;249.01;-67.161;865.081;Sin atribución individual confirmada;Atlas e inventario
+F8;321487274;;Intervenida;174.66;-53.808;844.69;Sin atribución individual confirmada;Atlas e inventario
+F8;321487275;;Intervenida;345.27;-62.397;825.32;Sin atribución individual confirmada;Atlas e inventario
+F8;90000000010;;Intervenida;12.11;-1.88;862.465;Sin atribución individual confirmada;Atlas e inventario
+G5;172224249;Conservatorio de Música Profesional de Viveiro;Intervenida;364.59;-267.877;518.055;Sin atribución individual confirmada;Atlas e inventario
+G5;195079963;;Intervenida;128.59;-255.993;602.642;Sin atribución individual confirmada;Atlas e inventario
+G5;195079965;;Intervenida;58.96;-233.472;585.331;Sin atribución individual confirmada;Atlas e inventario
+G5;195079966;;Intervenida;58.72;-231.181;575.159;Sin atribución individual confirmada;Atlas e inventario
+G5;195079967;;Intervenida;61.8;-235.578;577.662;Sin atribución individual confirmada;Atlas e inventario
+G5;195079968;;Intervenida;47.49;-240.031;580.185;Sin atribución individual confirmada;Atlas e inventario
+G5;195079969;;Intervenida;57.43;-244.291;583.305;Sin atribución individual confirmada;Atlas e inventario
+G5;195079970;;Intervenida;50.88;-248.789;586.177;Sin atribución individual confirmada;Atlas e inventario
+G5;195079973;;Intervenida;152.79;-255.523;592.016;Sin atribución individual confirmada;Atlas e inventario
+G5;195079974;;Intervenida;95.61;-265.047;596.717;Sin atribución individual confirmada;Atlas e inventario
+G5;195079975;;Intervenida;72.87;-251.514;568.984;Sin atribución individual confirmada;Atlas e inventario
+G5;195079976;;Intervenida;146.51;-275.028;605.142;Sin atribución individual confirmada;Atlas e inventario
+G5;195079977;;Intervenida;78.76;-255.511;572.1;Sin atribución individual confirmada;Atlas e inventario
+G5;195079978;;Intervenida;90.25;-282.124;609.171;Sin atribución individual confirmada;Atlas e inventario
+G5;195079979;;Intervenida;187.31;-263.482;564.781;Sin atribución individual confirmada;Atlas e inventario
+G5;195079981;;Intervenida;81.04;-238.255;590.221;Sin atribución individual confirmada;Atlas e inventario
+G5;195079983;;Intervenida;104.55;-276.687;585.552;Sin atribución individual confirmada;Atlas e inventario
+G5;195079984;;Intervenida;37.51;-281.932;588.698;Sin atribución individual confirmada;Atlas e inventario
+G5;195079985;;Intervenida;116.85;-287.861;591.844;Sin atribución individual confirmada;Atlas e inventario
+G5;195079990;;Intervenida;85.16;-235.833;593.386;Sin atribución individual confirmada;Atlas e inventario
+G5;195079993;;Intervenida;841.01;-282.055;573.38;Sin atribución individual confirmada;Atlas e inventario
+G5;195079999;;Intervenida;217.27;-241.902;553.756;Sin atribución individual confirmada;Atlas e inventario
+G5;195080001;;Intervenida;176.57;-247.72;557.308;Sin atribución individual confirmada;Atlas e inventario
+G5;195080003;;Intervenida;199.83;-255.067;558.66;Sin atribución individual confirmada;Atlas e inventario
+G5;195218408;;Intervenida;19.89;-215.583;562.335;Sin atribución individual confirmada;Atlas e inventario
+G5;195218409;;Intervenida;64.89;-216.917;575.781;Sin atribución individual confirmada;Atlas e inventario
+G5;195218411;;Intervenida;74.69;-215.423;587.953;Sin atribución individual confirmada;Atlas e inventario
+G5;195218413;;Intervenida;66.85;-215.249;579.392;Sin atribución individual confirmada;Atlas e inventario
+G5;195218426;;Intervenida;34.98;-223.002;551.765;Sin atribución individual confirmada;Atlas e inventario
+G5;195218429;;Intervenida;36.74;-226.03;553.248;Sin atribución individual confirmada;Atlas e inventario
+G5;195218435;;Intervenida;48.18;-211.309;547.979;Sin atribución individual confirmada;Atlas e inventario
+G5;195218440;;Intervenida;57.06;-214.008;582.713;Sin atribución individual confirmada;Atlas e inventario
+G5;195218445;;Intervenida;40.3;-215.497;548.905;Sin atribución individual confirmada;Atlas e inventario
+G5;195218458;;Intervenida;57.4;-211.258;562.513;Sin atribución individual confirmada;Atlas e inventario
+G5;195218461;;Intervenida;83.16;-203.711;560.589;Sin atribución individual confirmada;Atlas e inventario
+G5;195218462;;Intervenida;52.32;-218.299;566.657;Sin atribución individual confirmada;Atlas e inventario
+G5;195218468;;Intervenida;104.02;-194.089;575.569;Sin atribución individual confirmada;Atlas e inventario
+G5;195218471;;Intervenida;95.02;-222.281;569.309;Sin atribución individual confirmada;Atlas e inventario
+G5;195218476;;Intervenida;160.63;-193.063;567.032;Sin atribución individual confirmada;Atlas e inventario
+G5;195218477;;Intervenida;231.93;-231.417;544.11;Sin atribución individual confirmada;Atlas e inventario
+G5;r2627707;;Intervenida;435.26;-215.531;538.247;Sin atribución individual confirmada;Atlas e inventario
+G6;151332554;Porta da Vila;Intervenida;57.72;-218.623;690.191;Sin atribución individual confirmada;Atlas e inventario
+G6;194779682;;Intervenida;45.14;-208.757;699.339;Sin atribución individual confirmada;Atlas e inventario
+G6;194779690;;Intervenida;99.62;-214.879;696.315;Sin atribución individual confirmada;Atlas e inventario
+G6;194787248;;Intervenida;61.75;-148.819;679.732;Sin atribución individual confirmada;Atlas e inventario
+G6;194941704;;Intervenida;26.5;-186.388;690.779;Sin atribución individual confirmada;Atlas e inventario
+G6;194941714;;Intervenida;41.35;-167.813;685.584;Sin atribución individual confirmada;Atlas e inventario
+G6;194941719;;Intervenida;56.09;-178.206;692.335;Sin atribución individual confirmada;Atlas e inventario
+G6;194941721;;Intervenida;26.87;-194.361;692.935;Sin atribución individual confirmada;Atlas e inventario
+G6;194941750;;Intervenida;83.94;-172.422;689.994;Sin atribución individual confirmada;Atlas e inventario
+G6;194941773;;Intervenida;42.74;-181.914;693.19;Sin atribución individual confirmada;Atlas e inventario
+G6;194941774;;Intervenida;33.31;-190.437;692.048;Sin atribución individual confirmada;Atlas e inventario
+G6;195035280;;Intervenida;100.74;-223.357;645.466;Sin atribución individual confirmada;Atlas e inventario
+G6;195035281;;Intervenida;126.56;-244.652;665.05;Sin atribución individual confirmada;Atlas e inventario
+G6;195035282;;Intervenida;30.46;-207.981;680.669;Sin atribución individual confirmada;Atlas e inventario
+G6;195035285;;Intervenida;53.67;-216.192;655.774;Sin atribución individual confirmada;Atlas e inventario
+G6;195035286;;Intervenida;30.0;-206.561;685.24;Sin atribución individual confirmada;Atlas e inventario
+G6;195035288;;Intervenida;49.06;-212.789;667.136;Sin atribución individual confirmada;Atlas e inventario
+G6;195035290;;Intervenida;34.43;-217.051;648.086;Sin atribución individual confirmada;Atlas e inventario
+G6;195035291;;Intervenida;65.12;-227.695;659.503;Sin atribución individual confirmada;Atlas e inventario
+G6;195035293;;Intervenida;36.25;-224.579;671.305;Sin atribución individual confirmada;Atlas e inventario
+G6;195035295;;Intervenida;92.94;-214.226;678.779;Sin atribución individual confirmada;Atlas e inventario
+G6;195035296;;Intervenida;35.93;-213.43;685.458;Sin atribución individual confirmada;Atlas e inventario
+G6;195035297;;Intervenida;48.97;-235.105;653.026;Sin atribución individual confirmada;Atlas e inventario
+G6;195035298;;Intervenida;64.38;-232.861;656.19;Sin atribución individual confirmada;Atlas e inventario
+G6;195035299;;Intervenida;175.23;-231.36;679.812;Sin atribución individual confirmada;Atlas e inventario
+G6;195035301;;Intervenida;92.75;-215.627;673.425;Sin atribución individual confirmada;Atlas e inventario
+G6;195035303;;Intervenida;47.04;-218.197;651.926;Sin atribución individual confirmada;Atlas e inventario
+G6;195035304;;Intervenida;91.95;-223.445;640.461;Sin atribución individual confirmada;Atlas e inventario
+G6;195035306;;Intervenida;75.2;-240.115;646.785;Sin atribución individual confirmada;Atlas e inventario
+G6;195035308;;Intervenida;166.93;-220.999;663.754;Sin atribución individual confirmada;Atlas e inventario
+G6;195079951;;Intervenida;52.47;-246.172;634.405;Sin atribución individual confirmada;Atlas e inventario
+G6;195079952;;Intervenida;39.92;-255.592;650.273;Sin atribución individual confirmada;Atlas e inventario
+G6;195079953;;Intervenida;49.72;-253.083;654.336;Sin atribución individual confirmada;Atlas e inventario
+G6;195079954;;Intervenida;81.03;-242.261;641.672;Sin atribución individual confirmada;Atlas e inventario
+G6;195079955;;Intervenida;119.29;-234.16;600.722;Sin atribución individual confirmada;Atlas e inventario
+G6;195079956;;Intervenida;71.94;-233.119;604.973;Sin atribución individual confirmada;Atlas e inventario
+G6;195079957;;Intervenida;81.7;-231.871;608.31;Sin atribución individual confirmada;Atlas e inventario
+G6;195079958;;Intervenida;70.08;-230.612;611.781;Sin atribución individual confirmada;Atlas e inventario
+G6;195079959;;Intervenida;98.08;-229.391;615.892;Sin atribución individual confirmada;Atlas e inventario
+G6;195079960;;Intervenida;58.33;-226.135;619.514;Sin atribución individual confirmada;Atlas e inventario
+G6;195079961;;Intervenida;105.21;-229.252;624.652;Sin atribución individual confirmada;Atlas e inventario
+G6;195079962;;Intervenida;93.5;-228.998;628.885;Sin atribución individual confirmada;Atlas e inventario
+G6;195079964;;Intervenida;102.7;-225.036;632.459;Sin atribución individual confirmada;Atlas e inventario
+G6;195079971;;Intervenida;178.16;-254.775;611.348;Sin atribución individual confirmada;Atlas e inventario
+G6;195079987;;Intervenida;122.11;-262.15;639.633;Sin atribución individual confirmada;Atlas e inventario
+G6;195079988;;Intervenida;151.26;-248.927;620.206;Sin atribución individual confirmada;Atlas e inventario
+G6;195079991;;Intervenida;68.49;-258.133;645.989;Sin atribución individual confirmada;Atlas e inventario
+G6;195079992;;Intervenida;132.58;-247.08;627.928;Sin atribución individual confirmada;Atlas e inventario
+G6;195079994;;Intervenida;61.57;-234.248;596.407;Sin atribución individual confirmada;Atlas e inventario
+G6;195079996;;Intervenida;27.66;-261.351;629.6;Sin atribución individual confirmada;Atlas e inventario
+G6;195079997;;Intervenida;48.78;-274.838;629.837;Sin atribución individual confirmada;Atlas e inventario
+G6;195080000;;Intervenida;79.87;-269.994;617.139;Sin atribución individual confirmada;Atlas e inventario
+G6;195218401;;Intervenida;100.08;-199.787;631.704;Sin atribución individual confirmada;Atlas e inventario
+G6;195218403;;Intervenida;71.04;-192.516;579.898;Sin atribución individual confirmada;Atlas e inventario
+G6;195218405;;Intervenida;17.9;-194.61;657.054;Sin atribución individual confirmada;Atlas e inventario
+G6;195218406;;Intervenida;30.11;-162.066;668.377;Sin atribución individual confirmada;Atlas e inventario
+G6;195218407;;Intervenida;61.53;-209.135;599.479;Sin atribución individual confirmada;Atlas e inventario
+G6;195218410;;Intervenida;19.59;-197.261;657.759;Sin atribución individual confirmada;Atlas e inventario
+G6;195218412;;Intervenida;51.81;-208.305;602.346;Sin atribución individual confirmada;Atlas e inventario
+G6;195218414;;Intervenida;53.29;-160.774;672.234;Sin atribución individual confirmada;Atlas e inventario
+G6;195218415;;Intervenida;38.76;-201.608;658.913;Sin atribución individual confirmada;Atlas e inventario
+G6;195218416;;Intervenida;48.84;-205.977;623.479;Sin atribución individual confirmada;Atlas e inventario
+G6;195218417;;Intervenida;24.02;-202.748;648.281;Sin atribución individual confirmada;Atlas e inventario
+G6;195218418;;Intervenida;11.78;-194.578;620.512;Sin atribución individual confirmada;Atlas e inventario
+G6;195218420;;Intervenida;151.93;-188.131;596.313;Sin atribución individual confirmada;Atlas e inventario
+G6;195218421;;Intervenida;59.25;-189.758;643.879;Sin atribución individual confirmada;Atlas e inventario
+G6;195218422;;Intervenida;32.35;-165.891;646.173;Sin atribución individual confirmada;Atlas e inventario
+G6;195218423;;Intervenida;65.48;-203.476;636.215;Sin atribución individual confirmada;Atlas e inventario
+G6;195218424;;Intervenida;55.77;-196.962;681.133;Sin atribución individual confirmada;Atlas e inventario
+G6;195218425;;Intervenida;77.18;-178.307;606.564;Sin atribución individual confirmada;Atlas e inventario
+G6;195218427;;Intervenida;51.43;-192.133;679.893;Sin atribución individual confirmada;Atlas e inventario
+G6;195218428;;Intervenida;62.8;-167.825;658.212;Sin atribución individual confirmada;Atlas e inventario
+G6;195218430;;Intervenida;130.22;-190.054;589.293;Sin atribución individual confirmada;Atlas e inventario
+G6;195218433;;Intervenida;26.31;-181.54;651.909;Sin atribución individual confirmada;Atlas e inventario
+G6;195218434;;Intervenida;25.76;-201.851;651.11;Sin atribución individual confirmada;Atlas e inventario
+G6;195218436;;Intervenida;83.28;-191.176;583.779;Sin atribución individual confirmada;Atlas e inventario
+G6;195218437;;Intervenida;56.76;-184.463;677.956;Sin atribución individual confirmada;Atlas e inventario
+G6;195218441;;Intervenida;43.96;-202.407;644.55;Sin atribución individual confirmada;Atlas e inventario
+G6;195218442;;Intervenida;56.57;-195.769;667.851;Sin atribución individual confirmada;Atlas e inventario
+G6;195218444;;Intervenida;44.44;-171.744;674.586;Sin atribución individual confirmada;Atlas e inventario
+G6;195218446;;Intervenida;44.23;-167.229;661.509;Sin atribución individual confirmada;Atlas e inventario
+G6;195218448;;Intervenida;36.5;-163.502;665.747;Sin atribución individual confirmada;Atlas e inventario
+G6;195218449;;Intervenida;40.39;-166.479;663.97;Sin atribución individual confirmada;Atlas e inventario
+G6;195218450;;Intervenida;33.21;-188.407;678.888;Sin atribución individual confirmada;Atlas e inventario
+G6;195218451;;Intervenida;37.41;-190.894;656.108;Sin atribución individual confirmada;Atlas e inventario
+G6;195218453;;Intervenida;40.67;-185.972;654.613;Sin atribución individual confirmada;Atlas e inventario
+G6;195218454;;Intervenida;64.02;-173.955;649.183;Sin atribución individual confirmada;Atlas e inventario
+G6;195218455;;Intervenida;83.09;-208.489;614.787;Sin atribución individual confirmada;Atlas e inventario
+G6;195218456;;Intervenida;42.6;-180.037;677.006;Sin atribución individual confirmada;Atlas e inventario
+G6;195218457;;Intervenida;32.07;-167.658;673.613;Sin atribución individual confirmada;Atlas e inventario
+G6;195218459;;Intervenida;65.41;-210.421;596.337;Sin atribución individual confirmada;Atlas e inventario
+G6;195218460;;Intervenida;97.29;-169.29;653.57;Sin atribución individual confirmada;Atlas e inventario
+G6;195218463;;Intervenida;61.35;-195.43;672.549;Sin atribución individual confirmada;Atlas e inventario
+G6;195218464;;Intervenida;50.8;-195.271;646.144;Sin atribución individual confirmada;Atlas e inventario
+G6;195218465;;Intervenida;63.93;-196.992;663.57;Sin atribución individual confirmada;Atlas e inventario
+G6;195218467;;Intervenida;188.1;-176.207;627.314;Sin atribución individual confirmada;Atlas e inventario
+G6;195218469;;Intervenida;70.31;-203.627;626.834;Sin atribución individual confirmada;Atlas e inventario
+G6;195218470;;Intervenida;92.32;-210.425;592.089;Sin atribución individual confirmada;Atlas e inventario
+G6;195218472;;Intervenida;91.42;-203.472;618.7;Sin atribución individual confirmada;Atlas e inventario
+G6;195218473;;Intervenida;73.69;-198.437;639.508;Sin atribución individual confirmada;Atlas e inventario
+G6;195218474;;Intervenida;49.94;-176.235;675.106;Sin atribución individual confirmada;Atlas e inventario
+G6;195218475;;Intervenida;150.32;-182.632;618.478;Sin atribución individual confirmada;Atlas e inventario
+G6;196864900;;Intervenida;65.25;-233.165;702.649;Sin atribución individual confirmada;Atlas e inventario
+G6;196864902;;Intervenida;84.4;-226.716;707.418;Sin atribución individual confirmada;Atlas e inventario
+G6;196864906;;Intervenida;83.47;-244.041;700.051;Sin atribución individual confirmada;Atlas e inventario
+G6;196864907;;Intervenida;62.15;-238.939;701.128;Sin atribución individual confirmada;Atlas e inventario
+G6;90000000004;;Intervenida;114.35;-182.963;639.309;Sin atribución individual confirmada;Atlas e inventario
+G7;194778063;;Intervenida;67.81;-152.311;727.821;Sin atribución individual confirmada;Atlas e inventario
+G7;194778064;;Intervenida;51.2;-156.548;729.099;Sin atribución individual confirmada;Atlas e inventario
+G7;194778067;;Intervenida;71.92;-140.07;730.914;Sin atribución individual confirmada;Atlas e inventario
+G7;194778069;;Intervenida;68.58;-143.958;728.295;Sin atribución individual confirmada;Atlas e inventario
+G7;194778070;;Intervenida;59.22;-148.013;728.936;Sin atribución individual confirmada;Atlas e inventario
+G7;194778073;;Intervenida;36.52;-140.593;710.168;Sin atribución individual confirmada;Atlas e inventario
+G7;194778076;;Intervenida;39.14;-142.315;696.043;Sin atribución individual confirmada;Atlas e inventario
+G7;194778077;;Intervenida;44.22;-136.891;709.846;Sin atribución individual confirmada;Atlas e inventario
+G7;194779659;;Intervenida;44.99;-191.883;712.625;Sin atribución individual confirmada;Atlas e inventario
+G7;194779660;;Intervenida;28.88;-150.701;700.608;Sin atribución individual confirmada;Atlas e inventario
+G7;194779661;;Intervenida;53.11;-180.698;721.948;Sin atribución individual confirmada;Atlas e inventario
+G7;194779662;;Intervenida;68.69;-195.731;709.789;Sin atribución individual confirmada;Atlas e inventario
+G7;194779663;;Intervenida;23.08;-171.077;710.819;Sin atribución individual confirmada;Atlas e inventario
+G7;194779664;;Intervenida;43.34;-150.874;710.204;Sin atribución individual confirmada;Atlas e inventario
+G7;194779665;;Intervenida;145.2;-202.679;704.187;Sin atribución individual confirmada;Atlas e inventario
+G7;194779666;;Intervenida;32.65;-175.163;729.563;Sin atribución individual confirmada;Atlas e inventario
+G7;194779667;;Intervenida;33.95;-161.586;711.763;Sin atribución individual confirmada;Atlas e inventario
+G7;194779668;;Intervenida;20.47;-169.054;713.409;Sin atribución individual confirmada;Atlas e inventario
+G7;194779669;;Intervenida;31.0;-152.348;696.775;Sin atribución individual confirmada;Atlas e inventario
+G7;194779670;;Intervenida;38.59;-157.965;711.25;Sin atribución individual confirmada;Atlas e inventario
+G7;194779671;;Intervenida;59.92;-184.386;719.203;Sin atribución individual confirmada;Atlas e inventario
+G7;194779672;;Intervenida;40.43;-158.423;740.68;Sin atribución individual confirmada;Atlas e inventario
+G7;194779673;;Intervenida;28.64;-162.234;725.784;Sin atribución individual confirmada;Atlas e inventario
+G7;194779674;;Intervenida;40.79;-154.401;710.59;Sin atribución individual confirmada;Atlas e inventario
+G7;194779675;;Intervenida;69.46;-188.319;715.673;Sin atribución individual confirmada;Atlas e inventario
+G7;194779676;;Intervenida;84.46;-138.509;752.809;Sin atribución individual confirmada;Atlas e inventario
+G7;194779677;;Intervenida;30.94;-171.8;723.243;Sin atribución individual confirmada;Atlas e inventario
+G7;194779678;;Intervenida;43.84;-164.661;735.501;Sin atribución individual confirmada;Atlas e inventario
+G7;194779679;;Intervenida;141.06;-177.722;702.337;Sin atribución individual confirmada;Atlas e inventario
+G7;194779680;;Intervenida;39.45;-159.447;727.056;Sin atribución individual confirmada;Atlas e inventario
+G7;194779681;;Intervenida;58.01;-154.1;742.579;Sin atribución individual confirmada;Atlas e inventario
+G7;194779683;;Intervenida;60.37;-142.353;748.642;Sin atribución individual confirmada;Atlas e inventario
+G7;194779684;;Intervenida;53.02;-177.413;724.616;Sin atribución individual confirmada;Atlas e inventario
+G7;194779685;;Intervenida;31.32;-161.807;738.792;Sin atribución individual confirmada;Atlas e inventario
+G7;194779686;;Intervenida;120.29;-168.396;729.197;Sin atribución individual confirmada;Atlas e inventario
+G7;194779688;;Intervenida;85.39;-146.279;746.156;Sin atribución individual confirmada;Atlas e inventario
+G7;194779689;;Intervenida;37.41;-159.969;700.846;Sin atribución individual confirmada;Atlas e inventario
+G7;194779691;;Intervenida;30.45;-165.189;711.974;Sin atribución individual confirmada;Atlas e inventario
+G7;194779692;;Intervenida;52.36;-150.037;743.863;Sin atribución individual confirmada;Atlas e inventario
+G7;194941715;;Intervenida;81.67;-154.697;684.207;Sin atribución individual confirmada;Atlas e inventario
+G7;194941731;;Intervenida;56.08;-158.783;686.018;Sin atribución individual confirmada;Atlas e inventario
+G7;194941779;;Intervenida;97.83;-163.445;689.459;Sin atribución individual confirmada;Atlas e inventario
+G7;194941780;;Intervenida;52.93;-187.775;697.91;Sin atribución individual confirmada;Atlas e inventario
+G7;196864348;;Intervenida;461.57;-155.351;790.116;Sin atribución individual confirmada;Atlas e inventario
+G7;196864350;;Intervenida;1360.86;-212.392;756.388;3452229PJ1335S |  |  | Cruce de borde conservado en G7 | Sin duplicar;Registro de intervención
+G7;196864351;;Intervenida;64.66;-158.288;761.629;Sin atribución individual confirmada;Atlas e inventario
+G7;196864352;;Intervenida;30.37;-170.881;748.559;Sin atribución individual confirmada;Atlas e inventario
+G7;196864353;;Intervenida;122.41;-139.69;781.373;Sin atribución individual confirmada;Atlas e inventario
+G7;196864358;;Intervenida;165.58;-194.605;756.751;Sin atribución individual confirmada;Atlas e inventario
+G7;196864359;;Intervenida;63.64;-153.442;765.748;Sin atribución individual confirmada;Atlas e inventario
+G7;196864362;;Intervenida;62.46;-164.86;756.979;Sin atribución individual confirmada;Atlas e inventario
+G7;196864363;;Intervenida;46.78;-167.887;752.384;Sin atribución individual confirmada;Atlas e inventario
+G7;196864365;;Intervenida;104.31;-184.301;740.315;Sin atribución individual confirmada;Atlas e inventario
+G7;196864370;;Intervenida;54.54;-174.735;745.523;Sin atribución individual confirmada;Atlas e inventario
+G7;196864371;;Intervenida;98.98;-191.595;737.828;Sin atribución individual confirmada;Atlas e inventario
+G7;196864903;;Intervenida;29.19;-221.064;711.571;Sin atribución individual confirmada;Atlas e inventario
+G7;196864905;;Intervenida;79.46;-213.392;720.475;Sin atribución individual confirmada;Atlas e inventario
+G7;196864908;;Intervenida;114.96;-219.578;718.195;Sin atribución individual confirmada;Atlas e inventario
+G7;220629924;;Intervenida;58.54;-135.921;727.409;Sin atribución individual confirmada;Atlas e inventario
+G7;90000000005;;Intervenida;48.73;-147.336;709.313;Sin atribución individual confirmada;Atlas e inventario
+G7;90000000006;;Intervenida;19.61;-171.159;708.27;Sin atribución individual confirmada;Atlas e inventario
+G7;90000000009;;Intervenida;22.86;-187.039;802.85;Sin atribución individual confirmada;Atlas e inventario
+G8;196864345;;Intervenida;549.19;-96.819;808.422;Sin atribución individual confirmada;Atlas e inventario
+G8;196864347;;Intervenida;517.22;-132.83;798.011;Sin atribución individual confirmada;Atlas e inventario
+G8;196864367;;Intervenida;180.61;-122.144;791.76;Sin atribución individual confirmada;Atlas e inventario
+G8;321487270;;Intervenida;196.37;-83.608;897.24;Sin atribución individual confirmada;Atlas e inventario
+G8;90000000007;;Intervenida;23.33;-122.557;814.326;Sin atribución individual confirmada;Atlas e inventario
+G8;90000000008;;Intervenida;18.3;-107.505;853.854;Sin atribución individual confirmada;Atlas e inventario
+H5;189749270;Edificio Neptuno;Intervenida;629.98;-371.846;581.204;Sin atribución individual confirmada;Atlas e inventario
+H5;191103910;Viveiro Hotel Urban;Intervenida;253.99;-407.943;587.168;Sin atribución individual confirmada;Atlas e inventario
+H5;195079980;;Intervenida;42.52;-287.632;609.714;Sin atribución individual confirmada;Atlas e inventario
+H5;195079982;;Intervenida;46.63;-291.077;611.931;Sin atribución individual confirmada;Atlas e inventario
+H5;195079986;;Intervenida;46.77;-294.063;595.458;Sin atribución individual confirmada;Atlas e inventario
+H5;195079989;;Intervenida;76.16;-298.839;598.188;Sin atribución individual confirmada;Atlas e inventario
+H5;195079995;;Intervenida;50.64;-305.852;590.154;Sin atribución individual confirmada;Atlas e inventario
+H5;195079998;;Intervenida;87.36;-309.956;581.069;Sin atribución individual confirmada;Atlas e inventario
+H5;196529862;;Intervenida;155.17;-328.773;623.637;Sin atribución individual confirmada;Atlas e inventario
+H5;196529863;;Intervenida;395.06;-355.281;622.898;Sin atribución individual confirmada;Atlas e inventario
+H5;196529867;;Intervenida;161.78;-391.09;623.188;Sin atribución individual confirmada;Atlas e inventario
+H5;196529870;;Intervenida;173.62;-317.775;623.724;Sin atribución individual confirmada;Atlas e inventario
+H6;185992348;;Intervenida;146.79;-317.94;661.404;Sin atribución individual confirmada;Atlas e inventario
+H6;195080002;;Intervenida;138.26;-280.144;620.822;Sin atribución individual confirmada;Atlas e inventario
+H6;196529858;;Intervenida;735.13;-278.852;705.97;Sin atribución individual confirmada;Atlas e inventario
+H6;196529861;;Intervenida;254.87;-304.561;623.672;Sin atribución individual confirmada;Atlas e inventario
+H6;196529864;;Intervenida;195.59;-264.354;671.344;Sin atribución individual confirmada;Atlas e inventario
+H6;196529865;;Intervenida;158.07;-343.056;641.926;Sin atribución individual confirmada;Atlas e inventario
+H6;196529871;;Intervenida;348.1;-281.818;650.593;Sin atribución individual confirmada;Atlas e inventario
+H6;196864899;Fonte do Cadalso;Intervenida;9.6;-260.582;691.858;Sin atribución individual confirmada;Atlas e inventario
+H6;196864901;;Intervenida;86.54;-250.176;699.156;Sin atribución individual confirmada;Atlas e inventario
+H6;196864904;;Intervenida;87.83;-256.576;698.082;Sin atribución individual confirmada;Atlas e inventario
+H6;204521915;;Intervenida;2690.45;-343.949;695.056;Sin atribución individual confirmada;Atlas e inventario
+H6;204521918;;Intervenida;100.4;-306.837;687.241;Sin atribución individual confirmada;Atlas e inventario
+H6;321495094;;Intervenida;330.06;-295.658;692.474;Sin atribución individual confirmada;Atlas e inventario
+H6;383430695;;Intervenida;131.03;-251.204;713.95;Sin atribución individual confirmada;Atlas e inventario
+H6;r8113888;;Intervenida;372.31;-297.56;667.305;Sin atribución individual confirmada;Atlas e inventario
+H7;90000000000;;Intervenida;21.3;-322.65;758.95;27067A01000221 | 21.30 | 1 | Piedra carpintería chimenea barandilla e hileras de cultivo | Intervenida;Registro de intervención
+H8;321495091;;Intervenida;251.88;-264.566;853.976;27067A01000231 | 251.88 | 2+3 parcial | Garaje vuelos escalera terraza y volumen superior | Intervenida;Registro de intervención

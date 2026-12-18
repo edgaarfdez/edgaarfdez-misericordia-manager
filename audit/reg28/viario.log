@@ -1,0 +1,18 @@
+
+> vertical@0.28.0 test:viario
+> python audit/viarioP0.py && node audit/paso14.mjs
+
+Caras 29321 cantos 9999 solapes de área positiva 15 m² 6.078150007342209e-09
+Ambos estribos continuos, 83 perfiles por extremo, muros fuera del tablero
+Eje principal entre el nudo y el puente continuo. Normales, materiales y cambio de rasante OK
+Solape interno plaza -4.547473508864641e-13 con calzadas 0.0
+D6 · alcorques y semáforos en acera. E6 · pavimento sin solapes internos.
+Ida 22 segmentos, 234.71 m
+Vuelta 15 segmentos, 233.38 m
+terreno y mobiliario 109119 triángulos, 0 contactos
+puerta 4084 triángulos, 0 contactos
+orillas 5390 triángulos, 0 contactos
+puente 0 11367 triángulos, 0 contactos
+edificios 0 3381 triángulos, 0 contactos
+puente 1 29875 triángulos, 0 contactos
+edificios 1 6305 triángulos, 0 contactos

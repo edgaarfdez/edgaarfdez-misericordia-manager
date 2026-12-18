@@ -1,0 +1,122 @@
+Misericordia Manager 0.28.0 · Operación Viveiro
+Base a481e20bdb28b3ff698d91898957f1f782c649dd · astra/operacion-viveiro-0280-a6-a7-b6
+Objeto de la versión: A6, A7 y B6. 43/64 intervenidas, 21 pendientes. 0 validadas definitivamente.
+Revisión de tres vistas aéreas, tres oblicuas y tres cámaras de calle por versión. Modelo y fotos reales a distintas fechas. Las cámaras de diagnóstico no aparecen en el juego. La casa comarcal cruza el corte del perímetro y el pórtico es aproximado. No se ha certificado cada acceso o colisión. Los conteos de ejes incluyen fragmentos de vías.
+Prueba de rendimiento por software. Chromium WebGL2 SwiftShader 1060 × 680. Mediana de siete renders tras dos de calentamiento con lectura síncrona. No extrapolar a FPS de GPU física. Los registros base y final son la medición comparativa. Los registros de captura se obtuvieron por separado.
+Cuadrícula    0.27.0 ms   0.28.0 ms    Triángulos antes y después    Dibujados
+A6               167,9       268,5           14943 → 21902                6
+A7               302,3       411,6           43977 → 50644               11
+B6               235,9       270,3           34536 → 42615                9
+Aumentó el coste de renderizado. No se midió memoria ni GPU. La exportación inicial falló por el atributo de perfil de Blender. Se corrigió y se reabrió el maestro sobre la base 0.27.0.
+
+npm
+
+> vertical@0.28.0 test
+> node --test test.mjs vertical.test.mjs
+
+✔ inicio 5000 EUR, 600, 20 EUR (0.949244ms)
+✔ cuota única de 12000 y año de 52 semanas (7.142496ms)
+✔ cuota dentro del rango y cambio posterior al cobro para año siguiente (2.770032ms)
+✔ presupuesto no mueve efectivo (0.200029ms)
+✔ gasto real y rechazo sin mutar (0.256273ms)
+✔ campaña cambia saldo y cofrades, sin límite artificial de acciones (0.291079ms)
+✔ Jueves Santo 2027 y 2028 se calculan correctamente (1.205056ms)
+✔ guardado separado, recuperación exacta (1.593457ms)
+✔ rechazo estado dañado (1.648343ms)
+✔ una sola modificación anual de cuota (2.85784ms)
+✔ compra y mantenimiento del inventario (0.247356ms)
+✔ 52 semanas, cuotas exactas, cero duplicados, gastos y conservación (14.68528ms)
+✔ centimos y cuotas tras campaña (0.728764ms)
+✔ cada acto solo una vez, recompensa al cierre de su semana (0.977691ms)
+✔ deuda y recuperación sin destitución (0.320584ms)
+✔ límite del almacén y protección (1.492189ms)
+✔ 12 temporadas, conciliación y 36 actos (741.160721ms)
+✔ reserva, escritura concurrente e independencia del legado (1.726628ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 890.392522
+
+viario
+
+> vertical@0.28.0 test:viario
+> python audit/viarioP0.py && node audit/paso14.mjs
+
+Caras 29321 cantos 9999 solapes de área positiva 15 m² 6.078150007342209e-09
+Ambos estribos continuos, 83 perfiles por extremo, muros fuera del tablero
+Eje principal entre el nudo y el puente continuo. Normales, materiales y cambio de rasante OK
+Solape interno plaza -4.547473508864641e-13 con calzadas 0.0
+D6 · alcorques y semáforos en acera. E6 · pavimento sin solapes internos.
+Ida 22 segmentos, 234.71 m
+Vuelta 15 segmentos, 233.38 m
+terreno y mobiliario 109119 triángulos, 0 contactos
+puerta 4084 triángulos, 0 contactos
+orillas 5390 triángulos, 0 contactos
+puente 0 11367 triángulos, 0 contactos
+edificios 0 3381 triángulos, 0 contactos
+puente 1 29875 triángulos, 0 contactos
+edificios 1 6305 triángulos, 0 contactos
+
+mapa
+7 huellas registradas, 7 intervenidas, 7 cuerpos. Verificación de envolventes nuevas, cubiertas y altura sobre rasante.
+A6 B6 111.655
+A6 A7 101.654
+A7 A8 101.654
+A7 B7 111.655
+B6 B7 101.654
+27 ejes cubiertos ±2 cm 14 copas 13 cierres
+
+atlas
+64
+
+juego
+HTML distribuido · nueva partida · WebGL2 visible · sin primera persona ni excepciones JS en arranque
+
+patrimonio
+OK  coches_sin_solape {'coches': 56, 'solapes': [], 'coches_oblicuos_jardin': False}
+OK  primera_persona_sin_boton 
+OK  objetos_nuevos []
+OK  sin_bloque_generico_concepcionistas 
+OK  paso_inferior_libre []
+OK  tejados_independientes {'capilla': {'quitado': True, 'repuesto': True, 'otros_abiertos': []}, 'santa-maria': {'quitado': True, 'repuesto': True, 'otros_abiertos': []}, 'claustros-sf': {'quitado': True, 'repuesto': True, 'otros_abiertos': []}}
+OK  tejados_registrados ['capilla', 'santa-maria', 'claustros-sf']
+OK  rendimiento_medido {'claustros_con_tejado': {'mediana_ms': 16.7}, 'claustros_sin_tejado': {'mediana_ms': 16.7}}
+OK  sin_errores_consola []
+FALLOS: []
+
+conservacion
+91 archivos de base intactos. Perímetro idéntico.
+Atlas con 752 registros únicos. Solo A6 A7 B6 cambian de estado.
+HTML compilado idéntico al distribuido.
+
+blender
+4565 mallas. 7 pares de fachada y cubierta. Vértices de cubiertas verificados. Resto del inventario conservado.
+Blender 4.3.2
+Read blend: "/workspace/scratch/5f8952507c20/v28/Misericordia-Viveiro-0280.blend"
+
+Blender quit
+
+base
+ms A6iso [151.60000000009313, 163, 163.20000000018626, 167.89999999990687, 179.39999999990687, 184.1999999997206, 198.10000000009313]
+A6iso [6, 14943, 64, 14] []
+ms A7iso [283.60000000009313, 294, 302, 302.29999999981374, 308.5, 317.29999999981374, 333.5]
+A7iso [11, 43977, 70, 14] []
+ms B6iso [223, 226.09999999962747, 233.10000000009313, 235.90000000037253, 242.40000000037253, 252, 279.1999999997206]
+B6iso [9, 34536, 74, 14] []
+
+final
+ms A6iso [209.89999999990687, 225.39999999990687, 240.8000000002794, 268.5, 273.1999999997206, 284.10000000009313, 287.5]
+A6iso [6, 21902, 64, 14] []
+ms A7iso [385.39999999990687, 387.29999999981374, 408.5, 411.60000000009313, 469, 486.70000000018626, 499.09999999962747]
+A7iso [11, 50644, 70, 14] []
+ms B6iso [261.1999999997206, 266.60000000009313, 268.3000000002794, 270.3000000002794, 295.39999999990687, 345.3000000002794, 354.29999999981374]
+B6iso [9, 42615, 74, 14] []
+2f7371fa440657a83c4e61ea208d8db056b976fe87993ccb88c24f3e4f5745cd  Misericordia-0.28.0.html
+9f847c21ff3f4ecd1c199dbdbfeb3ecfc7a7b4f7562e6f514e08543689eec795  Misericordia-Viveiro-0280.blend
+4b5c1b9af985f995524ee5b1c91b00740022392f2b3624df360508022753ccf2  Atlas-0.28.0.html
+0b6280fa44eb19402726f38fc8d42ba59a1e9218ae40d2412aa98dbba86d57b9  atlas.geojson
+686befac93e3ea2c6d3888a5faf1ad6fd907796bbbbee0834e78a611b27f95ea  lodeiro28.json
