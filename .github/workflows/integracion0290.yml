@@ -36,6 +36,7 @@ jobs:
           dest=Path('out')
           im=Image.new('RGB',(1400,4*438),'#ffffff')
           for i,n in enumerate(['Lourdes','Noriega','Paso','Puente','Capilla','SantaMaria','Claustros','Aerea']):
+           if not (dest/(n+'.png')).exists():continue
            shot=Image.open(dest/(n+'.png')).convert('RGB');shot.thumbnail((700,437))
            im.paste(shot,(i%2*700,i//2*438))
           buf=io.BytesIO();im.save(buf,'JPEG',quality=78)

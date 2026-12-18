@@ -34,14 +34,14 @@ with sync_playwright() as pw:
     p.evaluate('v=>fly(v)',q)
     roof={'Capilla':'capilla','SantaMaria':'santa-maria','Claustros':'claustros-sf'}.get(n)
     if roof:
-        p.evaluate('r=>__roofs.toggle(r,true)',roof)
-        p.wait_for_function('r=>__roofs.progreso(r)===1',arg=roof,timeout=90000)
+        p.evaluate('([r,q])=>{__roofs.toggle(r,true);fly(q)}',[roof,q])
+        p.wait_for_function('r=>__roofs.progreso(r)===1',arg=roof,timeout=50000)
     p.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r))))')
     p.wait_for_timeout(1700)
     p.screenshot(path=str(dest/(n+'.png')),timeout=90000)
     print(n,p.evaluate('window.measure'))
     if roof:
-        p.evaluate('r=>__roofs.toggle(r,false)',roof)
+        p.evaluate('([r,q])=>{__roofs.toggle(r,false);fly(q)}',[roof,q])
         p.wait_for_function('r=>__roofs.progreso(r)===0',arg=roof,timeout=90000)
  p.set_viewport_size({'width':900,'height':600});p.evaluate('fly([-64,400,1.08,.6,90])')
  for f in [0,.15,.3,.5,.75,.9,1]:
