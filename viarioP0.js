@@ -1,4 +1,6 @@
 import mesh from './viario20.json'
+import {dentroNoriega} from './urbano25'
+const losa=[0xbdb6a8,0xb7b0a2]
 // Posiciones milimétricas compartidas. Las dos salidas usan la misma rasante.
 // Transición de la sección de tablero (ponte14.py) a la calle del municipio.
 function point(x,z,h){
@@ -17,8 +19,13 @@ export function viario(b,part){
    }continue
   }
   if(part && part!==(h===61?'Calzadas':'Sendas'))continue
-  for(let i=0;i<v.length;i+=6)
-   b.tri(point(v[i],v[i+1],h),point(v[i+2],v[i+3],h),point(v[i+4],v[i+5],h),c)
+  const park=name==='zona'||name==='jardin'||name==='acera'
+  for(let i=0;i<v.length;i+=6){
+   let k=c
+   // 0.25.0: Xardíns de Noriega Varela enlosados en granito (el césped va en franjas, urbano25.js).
+   if(park&&dentroNoriega((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))k=losa[(i/6)%2|0]
+   b.tri(point(v[i],v[i+1],h),point(v[i+2],v[i+3],h),point(v[i+4],v[i+5],h),k)
+  }
  }
  if(part==='Calzadas')return
  const w=mesh.walls

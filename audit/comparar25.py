@@ -38,5 +38,12 @@ lamina('Comparativa-Urbano-0250.jpg', 'Errores urbanos corregidos', [
     ('colegio_calle', 'Cierre del CEIP Lois Tobío junto a Cruz Roja (referencia: Street View, julio de 2026)'),
     ('colegio_juego', 'Cierre del colegio, cámara del juego'),
     ('valado_j2', 'Porta do Valado: muro de mampostería en lugar de la casita genérica'),
-    ('paso_juego', 'Paso inferior bajo el último arco del puente, junto a la Porta de Carlos V'),
-    ('paso_dentro', 'Paso inferior: vista a lo largo de la pasarela')])
+    ('paso_juego', 'Plaza baja del muelle junto al estribo del puente (Porta de Carlos V)'),
+    ('paso_juego2', 'Boca del túnel en el estribo, vista desde el suroeste'),
+    ('paso_boca', 'Desde la plaza baja (referencia: Street View de Lamas, 2018)'),
+    ('paso_dentro', 'Dentro del túnel, hacia la escalinata del paseo norte')])
+lamina('Comparativa-Noriega-Varela-0250.jpg', 'Xardíns de Noriega Varela', [
+    ('noriega_juego', 'Cámara del juego'), ('noriega_cenital', 'Planta (referencia: ortofoto Google/Airbus 2026)'),
+    ('quiosco_cerca', 'Quiosco de música (referencia: fotos de fotinasdejuan 2025 y Nemio 2026)'),
+    ('noriega_paseo', 'Paseo entre las franjas de césped, hacia el puente (referencia: Frattini 2022, Bellas 2019)')],
+    'Antes: césped genérico y una torre octogonal de 12,6 m generada a partir de la huella OSM del quiosco.')

@@ -39,9 +39,15 @@ VISTAS = [
     ('carlosv_juego', 'juego', [-70, 505, 3.38, .55, 40]),
     ('carlosv_cenital', 'fija', [-66, 0, 495, 0, 0, 0, -45]),
     ('paso_juego', 'juego', [-64, 478, 2.4, .42, 30]),
-    ('paso_juego2', 'juego', [-64, 478, 5.4, .45, 30]),
-    ('paso_dentro', 'fija', [-77.5, -1.95, 477.3, -55, -2.45, 477.4, 66]),
-    ('paso_agua', 'fija', [-64, -2.6, 455, -64, -2.4, 477, 64]),
+    ('paso_juego2', 'juego', [-66, 488, 5.4, .45, 34]),
+    ('paso_boca', 'fija', [-86, -1.05, 492.5, -70.5, -1.9, 488.4, 64]),
+    ('paso_dentro', 'fija', [-73.5, -1.15, 488.45, -50, -1.6, 489.2, 66]),
+    ('paso_juego3', 'juego', [-72, 488, 4.2, .4, 26]),
+    # Xardíns de Noriega Varela
+    ('noriega_juego', 'juego', [-165, 495, 2.0, .62, 70]),
+    ('noriega_cenital', 'fija', [-165, 0, 496, 0, 0, 0, -55]),
+    ('quiosco_cerca', 'fija', [-160, 1.7, 507, -153.8, 3.6, 495, 64]),
+    ('noriega_paseo', 'fija', [-232, 1.7, 495, -190, 1.4, 497, 66]),
     # Porta do Valado
     ('valado_juego', 'juego', [-68, 795, 2, .6, 40]),
     ('valado_cenital', 'fija', [-75, 0, 790, 0, 0, 0, -40]),

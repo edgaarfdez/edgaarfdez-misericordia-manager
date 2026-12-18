@@ -27,7 +27,12 @@ Rama `v0.25.0/concepcionistas-lourdes`, creada desde `88d8e25` (0.24.0). Las ver
 - **Correcciones urbanas** (`urbano25.js`, `jardin.js`, `district.js`, `centro15.js`):
   - **Cierre del CEIP Lois Tobío**, junto a Cruz Roja. Lleva murete y pilares de ladrillo, malla galvanizada y portón rojo.
   - **Muro de la Porta do Valado**: lienzo de mampostería con plataforma y barandilla. Sustituye a la casita generada sobre la huella OSM 187975700.
-  - **Paso inferior del puente**, bajo el último arco de la orilla de la villa: pasarela de 2,4 m de ancho y dos escaleras desde los paseos.
+  - **Paso inferior del puente** (corregido): túnel de arco rebajado que atraviesa el estribo junto a la Porta de Carlos V, de unos 3 m de luz. Se entra desde la plaza del muelle (3x3 Urban Basket), con pretil de granito con bolas, farolas, canasta y escalinatas hacia la travesía y los jardines, y se sale por una escalinata al paseo norte. Se retira la pasarela sobre el agua de la primera entrega, que no correspondía a la realidad.
+  - **Xardíns de Noriega Varela**:
+    - explanada enlosada de granito con las franjas de césped OSM y su bordillo;
+    - quiosco de música octogonal con zócalo de cantería, columnas y barandilla de hierro y cubierta de madera (sustituye a una torre de 12,6 m generada desde su huella);
+    - fuente circular, bancos de bloque de granito, farolas y pretil de granito del muelle;
+    - paneles de acero corten, cañones sobre cureña y palmera.
   - **Aparcamiento de la capilla**:
     - se retiran ocho coches oblicuos y doce plazas pintadas sobre el césped, que duplicaban la batería real;
     - los cinco coches restantes se retrasan 1 m para que no invadan la calzada.
@@ -51,7 +56,7 @@ Rama `v0.25.0/concepcionistas-lourdes`, creada desde `88d8e25` (0.24.0). Las ver
   - posición del parque (desplazado 7 m para no chocar con el cierre y un árbol existentes);
   - paso inferior: el terreno del juego es plano junto al puente, así que el paso va adosado al muelle sobre el agua. La escalera sur está vista en Street View.
 - **Pendiente de referencias:**
-  - fotos del interior del paso inferior y de su escalera norte;
+  - fotos del interior del túnel y de su salida norte;
   - identidad de la imagen blanca sobre pedestal de la placita (modelo provisional sin iconografía);
   - detalle de la Virgen de la gruta (representación esquemática);
   - fachadas oriental y norte del convento;
