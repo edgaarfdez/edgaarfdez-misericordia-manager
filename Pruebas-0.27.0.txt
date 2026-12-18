@@ -1,0 +1,124 @@
+Misericordia Manager 0.27.0 · Operación Viveiro
+Rama astra/operacion-viveiro-0270-d8-e8-a8
+Base 2a32335b73707e07a1a549b4873fb10748bfabf7 · Código 3d105f59c5105071d4f2aec4bfb4878c783cff9e
+40/64 intervenidas, 24 pendientes. Avance territorial del 62,5 %. No implica validación definitiva.
+Comprobación visual de las tres zonas en capturas cenitales, oblicuas y a nivel de calle. Ortofoto IGN PNOA-MA, 44 fotografías OVC disponibles, 43 de julio de 2014. Consultar límites y procedencia en LEEME-0270.md.
+Rendimiento de software WebGL2 SwiftShader 1060 × 680. Mediana de siete renders tras dos de calentamiento, lectura de píxel síncrona y misma cámara isométrica por par. Variabilidad alta. No expresa FPS en GPU.
+Zona   Tiempo anterior y nuevo (ms)   Triángulos antes y después   Llamadas
+D8         312,0    420,6                54236   72504               20
+E8         324,6    443,7                43271   65698               18
+A8         213,3    457,5                17195   38739               10
+Los registros base y final corresponden a esta medición. Antes y después son sesiones de captura separadas, con distinto encuadre general.
+SHA-256  94518884f643e474a04043dee51075b60167f73a2996493a59544aacd0ed1645  Misericordia-0.27.0.html
+SHA-256  8b31e5a891934fe502b87031c02e5f046c0665a55ea035fbaa03517cd4be0e76  Misericordia-Viveiro-0270.blend
+SHA-256  eed897b0d0f919e373bb89b0d923bf1a952c597fcf93900e8253c8ecddbfc82d  Atlas-0.27.0.html
+SHA-256  1b062c92ea7a819fee3f45fba2062b85bc86639d20671b607d2181549ef146f6  este27.json
+
+JUEGO
+HTML distribuido · nueva partida · WebGL2 visible · sin primera persona ni excepciones JS en arranque
+
+CONSERVACION
+88 archivos de base intactos. Perímetro idéntico.
+Atlas con 752 registros únicos. Solo D8 E8 A8 cambian de estado.
+HTML compilado idéntico al distribuido.
+
+MAPA
+46 huellas registradas, 5 conservadas, 41 intervenidas, 58 cuerpos. Verificación de envolventes nuevas, cubiertas y altura sobre rasante.
+A8 B8 111.655
+D8 C8 111.655
+E8 F8 111.655
+E8 D8 111.655
+E8 E7 101.654
+D8 D7 101.654
+43 ejes cubiertos ±2 cm 16 copas 13 cierres
+
+ATLAS
+64
+3 vistas de calle y 45 enlaces de consulta. Disponibilidad externa variable.
+
+BLENDER
+4557 mallas. 41 pares de fachada y cubierta. Vértices de cubiertas verificados. Resto del inventario conservado.
+Blender 4.3.2
+Read blend: "/workspace/scratch/5f8952507c20/v27/Misericordia-Viveiro-0270.blend"
+
+Blender quit
+
+NPM
+
+> vertical@0.27.0 test
+> node --test test.mjs vertical.test.mjs
+
+✔ inicio 5000 EUR, 600, 20 EUR (1.428243ms)
+✔ cuota única de 12000 y año de 52 semanas (6.424466ms)
+✔ cuota dentro del rango y cambio posterior al cobro para año siguiente (4.785959ms)
+✔ presupuesto no mueve efectivo (0.26537ms)
+✔ gasto real y rechazo sin mutar (0.390896ms)
+✔ campaña cambia saldo y cofrades, sin límite artificial de acciones (0.527028ms)
+✔ Jueves Santo 2027 y 2028 se calculan correctamente (0.508577ms)
+✔ guardado separado, recuperación exacta (1.244516ms)
+✔ rechazo estado dañado (0.389533ms)
+✔ una sola modificación anual de cuota (3.760232ms)
+✔ compra y mantenimiento del inventario (0.584603ms)
+✔ 52 semanas, cuotas exactas, cero duplicados, gastos y conservación (91.79378ms)
+✔ centimos y cuotas tras campaña (1.0018ms)
+✔ cada acto solo una vez, recompensa al cierre de su semana (12.549343ms)
+✔ deuda y recuperación sin destitución (2.242252ms)
+✔ límite del almacén y protección (14.543756ms)
+✔ 12 temporadas, conciliación y 36 actos (2494.771275ms)
+✔ reserva, escritura concurrente e independencia del legado (3.55888ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2965.406581
+
+VIARIO
+
+> vertical@0.27.0 test:viario
+> python audit/viarioP0.py && node audit/paso14.mjs
+
+Caras 29321 cantos 9999 solapes de área positiva 15 m² 6.078150007342209e-09
+Ambos estribos continuos, 83 perfiles por extremo, muros fuera del tablero
+Eje principal entre el nudo y el puente continuo. Normales, materiales y cambio de rasante OK
+Solape interno plaza -4.547473508864641e-13 con calzadas 0.0
+D6 · alcorques y semáforos en acera. E6 · pavimento sin solapes internos.
+Ida 22 segmentos, 234.71 m
+Vuelta 15 segmentos, 233.38 m
+terreno y mobiliario 105224 triángulos, 0 contactos
+puerta 4084 triángulos, 0 contactos
+orillas 5390 triángulos, 0 contactos
+puente 0 11367 triángulos, 0 contactos
+edificios 0 3381 triángulos, 0 contactos
+puente 1 29875 triángulos, 0 contactos
+edificios 1 6305 triángulos, 0 contactos
+
+REPETICION
+OK  coches_sin_solape {'coches': 56, 'solapes': [], 'coches_oblicuos_jardin': False}
+OK  primera_persona_sin_boton 
+OK  objetos_nuevos []
+OK  sin_bloque_generico_concepcionistas 
+OK  paso_inferior_libre []
+OK  tejados_independientes {'capilla': {'quitado': True, 'repuesto': True, 'otros_abiertos': []}, 'santa-maria': {'quitado': True, 'repuesto': True, 'otros_abiertos': []}, 'claustros-sf': {'quitado': True, 'repuesto': True, 'otros_abiertos': []}}
+OK  tejados_registrados ['capilla', 'santa-maria', 'claustros-sf']
+OK  rendimiento_medido {'claustros_con_tejado': {'mediana_ms': 16.7}, 'claustros_sin_tejado': {'mediana_ms': 16.8}}
+OK  sin_errores_consola []
+FALLOS: []
+
+BASE
+ms D8iso [306.5999999998603, 307.70000000018626, 311.60000000009313, 312, 333.89999999990687, 344.5, 500.19999999995343]
+D8iso [20, 54236, 80, 15] []
+ms E8iso [298.5, 303.9000000001397, 311.0999999998603, 324.5999999998603, 352.70000000018626, 449.80000000004657, 453.60000000009313]
+E8iso [18, 43271, 88, 15] []
+ms A8iso [210.10000000009313, 210.10000000009313, 211.60000000009313, 213.30000000004657, 213.69999999995343, 236.60000000009313, 240.89999999990687]
+A8iso [10, 17195, 81, 15] []
+
+FINAL
+ms D8iso [410.60000000009313, 415.29999999981374, 420.10000000009313, 420.5999999998603, 424, 428.39999999990687, 436.30000000004657]
+D8iso [20, 72504, 80, 15] []
+ms E8iso [401.5, 411.4000000001397, 425, 443.69999999995343, 456.80000000004657, 458.0999999998603, 548.8000000000466]
+E8iso [18, 65698, 88, 15] []
+ms A8iso [342.60000000009313, 365.4000000001397, 410.39999999990687, 457.5, 461.80000000004657, 467.29999999981374, 521]
+A8iso [10, 38739, 81, 15] []

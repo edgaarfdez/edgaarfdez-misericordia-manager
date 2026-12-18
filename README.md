@@ -1,3 +1,7 @@
+# Misericordia Manager 0.27.0 · Operación Viveiro
+
+[Juego](Misericordia-0.27.0.html) · [D8, E8 y A8](LEEME-0270.md) · [Registro](registro0270.csv) · [Atlas](Atlas-0.27.0.html) · [Pruebas](Pruebas-0.27.0.txt)
+
 # Misericordia Manager 0.26.0
 
 [Juego](Misericordia-0.26.0.html) · [Desarrollo y recuperación](DESARROLLO-COMUN.md) · [Matriz](MATRIZ-0260.md) · [Pruebas](Pruebas-0.26.0.txt) · [Atlas](Atlas-0.26.0.html)
