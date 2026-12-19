@@ -4,7 +4,8 @@ from pathlib import Path
 import base64,io
 root=Path('revision320')
 if not root.exists():quit()
-for k in ['0310-general','0320-general','0310-granate','0320-granate','0310-noriega','0320-noriega','0310-puerta','0320-puerta','0320-origen','0320-cruce','0320-llegada','0320-movil-peaton','0320-noche','0320-lluvia','0320-tunel','0320-santa-maria0']:
+pares='capilla puente plaza santa-maria san-francisco valado ameixoa lodeiro oeste tunel sur noche'.split()
+for k in [v+'-'+n for v in ('0310','0320') for n in pares]+['0320-capilla0','0320-claustros-sf0','0320-alta','0320-baja']:
     file=root/(k+'.jpg')
     if not file.exists():continue
     im=Image.open(file)

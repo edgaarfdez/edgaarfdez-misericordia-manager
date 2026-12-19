@@ -66,6 +66,10 @@ def ejercicio(b,version,movil=False):
     met['fps']=round(1000/data['mean'],2)
     met['p95ms']=round(sorted(q['dtMs'] for q in rows)[52],2)
     met['heapMiB']=round(p.evaluate('performance.memory.usedJSHeapSize')/1048576,1)
+    session=p.context.new_cdp_session(p)
+    session.send('HeapProfiler.collectGarbage')
+    met['retenidoMiB']=round(session.send('Runtime.getHeapUsage')['usedSize']/1048576,1)
+    session.detach()
     print('METRICAS',name,met,flush=True)
     for i in range(5):
         bloque=rows[11*i:11*i+11]
@@ -126,6 +130,7 @@ def ejercicio(b,version,movil=False):
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROME','/usr/bin/google-chrome'),
         args=['--enable-unsafe-swiftshader','--use-angle=swiftshader','--enable-precise-memory-info'])
+    print('CHROME',b.version,flush=True)
     for v in ['0310','0320']:ejercicio(b,v)
     ejercicio(b,'0320',True)
     b.close()
