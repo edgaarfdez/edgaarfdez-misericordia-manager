@@ -105,6 +105,5 @@ with sync_playwright() as pw:
           }
           return c.toDataURL('image/jpeg',.68).split(',')[1]}""",imgs)
         (out/('control'+str(start)+'.jpg')).write_bytes(base64.b64decode(url))
-        for i in range(0,len(url),5000):print('VISTA',start,url[i:i+5000])
     b.close()
 assert not errors,errors

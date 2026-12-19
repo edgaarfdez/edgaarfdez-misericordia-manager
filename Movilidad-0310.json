@@ -1,0 +1,435 @@
+{
+  "info": {
+    "G5": {
+      "metros": 727.5218360414184,
+      "tramos": 388,
+      "vecinas": [
+        "G6",
+        "F5",
+        "H5"
+      ]
+    },
+    "G6": {
+      "metros": 497.788094386626,
+      "tramos": 259,
+      "vecinas": [
+        "G5",
+        "F6",
+        "G7",
+        "H6"
+      ]
+    },
+    "E6": {
+      "metros": 528.701843906607,
+      "tramos": 282,
+      "vecinas": [
+        "F6",
+        "D6",
+        "E7",
+        "E5"
+      ]
+    },
+    "F6": {
+      "metros": 517.850871324255,
+      "tramos": 273,
+      "vecinas": [
+        "E6",
+        "F5",
+        "G6",
+        "F7"
+      ]
+    },
+    "F5": {
+      "metros": 669.1630667032011,
+      "tramos": 364,
+      "vecinas": [
+        "F6",
+        "G5",
+        "E5"
+      ]
+    },
+    "D6": {
+      "metros": 421.86513103467485,
+      "tramos": 229,
+      "vecinas": [
+        "E6",
+        "D7",
+        "C6",
+        "E7"
+      ]
+    },
+    "F7": {
+      "metros": 541.2506439382007,
+      "tramos": 293,
+      "vecinas": [
+        "F6",
+        "G7",
+        "E7",
+        "F8"
+      ]
+    },
+    "G7": {
+      "metros": 180.30235783801828,
+      "tramos": 97,
+      "vecinas": [
+        "G6",
+        "F7",
+        "G8"
+      ]
+    },
+    "E7": {
+      "metros": 367.8318959540675,
+      "tramos": 191,
+      "vecinas": [
+        "D7",
+        "E6",
+        "F7",
+        "D6",
+        "E8"
+      ]
+    },
+    "D7": {
+      "metros": 359.6767701187752,
+      "tramos": 193,
+      "vecinas": [
+        "D6",
+        "E7",
+        "C7",
+        "D8"
+      ]
+    },
+    "C7": {
+      "metros": 418.1576276271251,
+      "tramos": 224,
+      "vecinas": [
+        "D7",
+        "B7",
+        "C6",
+        "C8"
+      ]
+    },
+    "D8": {
+      "metros": 345.3084286485051,
+      "tramos": 186,
+      "vecinas": [
+        "D7",
+        "C8"
+      ]
+    },
+    "F8": {
+      "metros": 332.1086935998603,
+      "tramos": 175,
+      "vecinas": [
+        "F7",
+        "E8",
+        "G8"
+      ]
+    },
+    "G1": {
+      "metros": 84.29005719584877,
+      "tramos": 46,
+      "vecinas": [
+        "F1"
+      ]
+    },
+    "C6": {
+      "metros": 159.91569889207713,
+      "tramos": 92,
+      "vecinas": [
+        "D6",
+        "C7",
+        "B6"
+      ]
+    },
+    "H6": {
+      "metros": 277.11100968970715,
+      "tramos": 149,
+      "vecinas": [
+        "G6",
+        "H5"
+      ]
+    },
+    "A6": {
+      "metros": 120.1313206586867,
+      "tramos": 73,
+      "vecinas": [
+        "B6",
+        "A7"
+      ]
+    },
+    "B6": {
+      "metros": 119.81390863592594,
+      "tramos": 65,
+      "vecinas": [
+        "A6",
+        "B7",
+        "C6"
+      ]
+    },
+    "B7": {
+      "metros": 300.7449790450503,
+      "tramos": 156,
+      "vecinas": [
+        "B6",
+        "A7",
+        "C7",
+        "B8"
+      ]
+    },
+    "B2": {
+      "metros": 126.56905276386861,
+      "tramos": 65,
+      "vecinas": [
+        "A2",
+        "B1",
+        "C2",
+        "B3"
+      ]
+    },
+    "A2": {
+      "metros": 290.7187568554111,
+      "tramos": 153,
+      "vecinas": [
+        "B2",
+        "A1"
+      ]
+    },
+    "H5": {
+      "metros": 572.0192992238459,
+      "tramos": 301,
+      "vecinas": [
+        "G5",
+        "H6"
+      ]
+    },
+    "E5": {
+      "metros": 420.86260946374716,
+      "tramos": 217,
+      "vecinas": [
+        "F5",
+        "E6",
+        "E4"
+      ]
+    },
+    "A7": {
+      "metros": 348.9270294159754,
+      "tramos": 186,
+      "vecinas": [
+        "B7",
+        "A8",
+        "A6"
+      ]
+    },
+    "E8": {
+      "metros": 231.30564379638543,
+      "tramos": 121,
+      "vecinas": [
+        "E7",
+        "F8"
+      ]
+    },
+    "A8": {
+      "metros": 452.2446370811533,
+      "tramos": 238,
+      "vecinas": [
+        "A7",
+        "B8"
+      ]
+    },
+    "D1": {
+      "metros": 238.8352900404907,
+      "tramos": 127,
+      "vecinas": [
+        "C1",
+        "E1",
+        "D2"
+      ]
+    },
+    "C3": {
+      "metros": 247.6729947135819,
+      "tramos": 131,
+      "vecinas": [
+        "B3",
+        "D3"
+      ]
+    },
+    "A3": {
+      "metros": 217.17725199264385,
+      "tramos": 112,
+      "vecinas": [
+        "B3"
+      ]
+    },
+    "D4": {
+      "metros": 146.05322259376635,
+      "tramos": 72,
+      "vecinas": [
+        "D3",
+        "E4"
+      ]
+    },
+    "B1": {
+      "metros": 397.20176529138604,
+      "tramos": 217,
+      "vecinas": [
+        "B2",
+        "A1",
+        "C1"
+      ]
+    },
+    "C1": {
+      "metros": 119.5424608088607,
+      "tramos": 67,
+      "vecinas": [
+        "D1",
+        "B1"
+      ]
+    },
+    "B3": {
+      "metros": 255.40731137199998,
+      "tramos": 136,
+      "vecinas": [
+        "A3",
+        "C3",
+        "B2"
+      ]
+    },
+    "D3": {
+      "metros": 316.58275925079136,
+      "tramos": 169,
+      "vecinas": [
+        "C3",
+        "D4",
+        "D2"
+      ]
+    },
+    "C2": {
+      "metros": 262.486623822433,
+      "tramos": 140,
+      "vecinas": [
+        "B2",
+        "D2"
+      ]
+    },
+    "D2": {
+      "metros": 108.31059825458688,
+      "tramos": 58,
+      "vecinas": [
+        "C2",
+        "D3",
+        "D1"
+      ]
+    },
+    "A1": {
+      "metros": 101.9950541135034,
+      "tramos": 53,
+      "vecinas": [
+        "B1",
+        "A2"
+      ]
+    },
+    "C8": {
+      "metros": 399.07374646332113,
+      "tramos": 212,
+      "vecinas": [
+        "C7",
+        "B8",
+        "D8"
+      ]
+    },
+    "B8": {
+      "metros": 362.88690282738736,
+      "tramos": 190,
+      "vecinas": [
+        "C8",
+        "A8",
+        "B7"
+      ]
+    },
+    "F1": {
+      "metros": 149.91468617446387,
+      "tramos": 79,
+      "vecinas": [
+        "E1",
+        "G1"
+      ]
+    },
+    "E1": {
+      "metros": 212.88335924549745,
+      "tramos": 111,
+      "vecinas": [
+        "F1",
+        "D1"
+      ]
+    },
+    "H1": {
+      "metros": 5.979285889852644,
+      "tramos": 3,
+      "vecinas": []
+    },
+    "G8": {
+      "metros": 11.96610501606173,
+      "tramos": 6,
+      "vecinas": [
+        "F8",
+        "G7"
+      ]
+    },
+    "H8": {
+      "metros": 54.77379468395583,
+      "tramos": 28,
+      "vecinas": []
+    },
+    "E4": {
+      "metros": 124.19892972937564,
+      "tramos": 64,
+      "vecinas": [
+        "D4",
+        "E5"
+      ]
+    }
+  },
+  "tipos": {
+    "pedestrian": 1564,
+    "steps": 103,
+    "footway": 5005,
+    "path": 61,
+    "paso": 15,
+    "acera": 188,
+    "enlace": 4,
+    "rampa": 46,
+    "tunel": 5
+  },
+  "pendientes": {
+    "obstáculo": 195,
+    "pendiente": 126,
+    "agua": 82
+  },
+  "nodos": 6997,
+  "vehiculos": 129,
+  "edificios": 740,
+  "portales": [
+    {
+      "edificio": "ed:186001860",
+      "x": 0,
+      "z": 9.57,
+      "interior": "capilla",
+      "habilitado": false
+    },
+    {
+      "edificio": "ed:151228821",
+      "x": -87.86,
+      "z": 680.5,
+      "interior": "santa-maria",
+      "habilitado": false
+    },
+    {
+      "edificio": "ed:151229065",
+      "x": 74.22,
+      "z": 616.82,
+      "interior": null,
+      "habilitado": false
+    }
+  ],
+  "tramos": 6991
+}
