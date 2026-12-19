@@ -7,7 +7,7 @@ globalThis.FileReader=class {
  async readAsArrayBuffer(blob){this.result=await blob.arrayBuffer();this.onloadend?.()}
 }
 const out=new T.Scene()
-out.name='Viveiro 0.30.0'
+out.name='Viveiro 0.31.0'
 out.userData={crs:'ETRS89 / UTM 29N',altitud:'Y + 4.37 m',fuentes:'IGN MDT50cm-cob3 y MDT02-cob2 CC BY 4.0 scne.es, © OpenStreetMap ODbL, DGC'}
 const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:1})
 // Colores base de materials.js y model.js cuando la textura procede de Canvas.
@@ -20,6 +20,15 @@ for(const c of cells){
 let count=0,ntri=0
 function guardar(o,group,name){
  if(!o.isMesh||o.isInstancedMesh||o.material.transparent&&(!o.material.depthWrite||o.material.opacity<.45))return
+ // La ría se dibuja en un lote. Para edición conservar las piezas por celda.
+ if(o.name==='Landro'&&o.userData.rangos){
+   for(const {id,start,count} of o.userData.rangos){
+     const piece=new T.BufferGeometry()
+     for(const k of ['position','color'])piece.setAttribute(k,new T.BufferAttribute(o.geometry.attributes[k].array.slice(3*start,3*(start+count)),3))
+     guardar(new T.Mesh(piece,o.material),out.getObjectByName(id),'Landro_'+id)
+   }
+   return
+ }
  const g=o.geometry,attr=g.attributes,p=attr.position
  if(!p?.count)return
  const geo=new T.BufferGeometry()
@@ -60,5 +69,5 @@ for(const original of [...mapData.buildings,...extra.models,['r2588568',[],294,5
  guardar(district([row],true),g,(g.name||'Urbano')+'_'+id)
 }
 const data=await new GLTFExporter().parseAsync(out,{binary:true,onlyVisible:false})
-writeFileSync(process.argv[2]||'Viveiro-0.30.0.glb',Buffer.from(data))
+writeFileSync(process.argv[2]||'Viveiro-0.31.0.glb',Buffer.from(data))
 console.log(count,'mallas',ntri,'triángulos',data.byteLength,'bytes')

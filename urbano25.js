@@ -228,15 +228,21 @@ export function pasoInferior(b) {
   }
   // Muro de contención de altura variable (de f(x) a 0) a lo largo de x, en z fija.
   const muroRampa = (x0, x1, z, f, side) => {
+    const alto=t=>Math.max(f(t),arranque(t,z)+.078)
     for (let x = x0; x < x1 - 1e-6; x += 1.2) {
       const xb = Math.min(x1, x + 1.2)
-      if (f(x) > -.02 && f(xb) > -.02) continue
-      b.quad([x, f(x) - .02, z], [xb, f(xb) - .02, z], [xb, 0, z], [x, 0, z], wall)
-      b.block((x + xb) / 2, -.04, z + side * .1, xb - x + .02, .12, .4, cope)
-      if (Math.min(f(x), f(xb)) < -.55) {
-        b.block((x + xb) / 2, 1.0, z + side * .1, xb - x, .05, .05, rail)
-        b.block((x + xb) / 2, .55, z + side * .1, xb - x, .03, .03, rail)
-        b.block(x, .08, z + side * .1, .04, .92, .04, rail)
+      const perfil=(t,d,h)=>[t,alto(t)+h,z+side*d]
+      b.quad([x,f(x)-.02,z],[xb,f(xb)-.02,z],perfil(xb,0,0),perfil(x,0,0),wall)
+      const cinta=(lo,hi,r,k)=>{
+        const q=(t,d,y)=>perfil(t,.1+d*r,y)
+        for(const d of [-1,1])b.quad(q(x,d,lo),q(xb,d,lo),q(xb,d,hi),q(x,d,hi),k)
+        b.quad(q(x,-1,hi),q(xb,-1,hi),q(xb,1,hi),q(x,1,hi),k)
+      }
+      cinta(-.04,.08,.20,cope)
+      if(Math.max(alto(x)-f(x),alto(xb)-f(xb))>.55){
+        cinta(1,1.05,.025,rail);cinta(.55,.58,.015,rail)
+        b.block(x,alto(x)+.08,z+side*.1,.04,.92,.04,rail)
+        if(alto(xb)-f(xb)<=.55)b.block(xb,alto(xb)+.08,z+side*.1,.04,.92,.04,rail)
       }
     }
   }
@@ -285,7 +291,7 @@ export function pasoInferior(b) {
   b.block((xs + xn) / 2, P.clave - .06, zc, .2, .05, .2, 0xffe3a6)                                  // luminaria
   // Frentes de cantería del estribo con dovelas, en las dos caras del puente.
   for (const [x, zA, zB] of [[xs, S[2] + .2, S[3]], [xn, N[2], N[3]]]) {
-    const top = -.42
+    const top = -.02
     // paños a ambos lados de la boca
     b.quad([x, y, zA], [x, y, z0], [x, .04, z0], [x, .04, zA], wall)
     b.quad([x, y, z1], [x, y, zB], [x, .04, zB], [x, .04, z1], wall)
@@ -295,14 +301,17 @@ export function pasoInferior(b) {
       const [za, ya] = arc(Math.PI * i / n), [zb, yb] = arc(Math.PI * (i + 1) / n)
       b.quad([x, ya, za], [x, yb, zb], [x, top, zb], [x, top, za], wall)
       // dovelas
-      const zm = (za + zb) / 2, ym = (ya + yb) / 2
-      b.block(x + (x < -65 ? -.06 : .06), ym - .02, zm, .14, .3, Math.abs(zb - za) + .03, i % 2 ? cope : 0xbdb4a2)
+      const frente=x+(x< -65?-.09:.09),dovela=j=>[frente,ya+(yb-ya)*j,za+(zb-za)*j]
+      const exterior=j=>{const [u,h,z]=dovela(j);return [u,h+.23,zc+(z-zc)*1.12]}
+      b.quad(dovela(.012),dovela(.988),exterior(.988),exterior(.012),i%2?cope:0xbdb4a2)
+      b.quad([x,ya,za],[x,yb,zb],dovela(1),dovela(0),wall2)
+
     }
     b.quad([x, y, z0], [x, y, z0 - .001], [x, P.arranque, z0 - .001], [x, P.arranque, z0], wall)
     for (const zz of [z0 - .25, z1 + .25]) b.block(x + (x < -65 ? -.05 : .05), P.arranque - .1, zz, .12, .16, .7, cope)   // impostas
   }
   // suelo del túnel (cota −2,7)
-  { const [a, c, d, e] = Tn; b.quad([a, y, d], [c, y, d], [c, y, e], [a, y, e], slab)
+  { const a=S[1],c=N[0],d=Tn[2],e=Tn[3]; b.quad([a, y, d], [c, y, d], [c, y, e], [a, y, e], slab)
     for (let x = a + 1.2; x < c; x += 1.2) b.block(x, y + .003, (d + e) / 2, .025, .006, e - d, 0x8e8779) }
   // --- Salida norte en rampa ---
   const [nx0, nx1, nz0, nz1] = N
@@ -463,9 +472,18 @@ export function quiosco(b) {
   }
   // cubierta octogonal de madera con alero amplio y remate
   ring(3.3, 5.7, 5.05, 5.55, roof2)            // intradós del alero
-  ring(5.05, 5.55, 5.1, 5.85, roof)            // frente del alero
+  ring(5.05, 5.55, 5.10, 5.60, roof)            // frente del alero
   ring(5.1, 5.85, 1.0, 7.05, roof)             // faldones
   cap(1.0, 7.05, roof)
+  // Limatesas y fascia de la cubierta octogonal, sin mover el perímetro.
+  for(let i=0;i<8;i++){
+    const t=pi/8+i*pi/4
+    const ala=(r,h,w)=>[x+Math.cos(t)*r-w*Math.sin(t),h,z+Math.sin(t)*r+w*Math.cos(t)]
+    b.quad(ala(5.1,5.87,-.047),ala(5.1,5.87,.047),ala(1,7.07,.047),ala(1,7.07,-.047),0x926f51)
+  }
+  ring(5.10,5.60,5.14,5.67,0x946949)
+  ring(5.14,5.67,5.14,5.74,0x61442d)
+  ring(5.14,5.74,5.1,5.85,0x976f4d)
   b.block(x, 7.0, z, .16, .7, .16, ironK); b.block(x, 7.65, z, .22, .22, .22, 0xb08d3a)
   b.block(x, 5.35, z, .45, .45, .45, 0xfff3c4)   // farol central
 }
@@ -503,7 +521,12 @@ export function noriega(b, H) {
       b.quad(P(r-.35,.55,t0),P(r-.35,.55,t1),P(r-.35,.38,t1),P(r-.35,.38,t0),0xb2a693)
       b.tri([x, .38, z], P(r - .35, .38, t0), P(r - .35, .38, t1), 0x5e8a93)
     }
-    b.block(x, 0, z, .7, .9, .7, gran); b.block(x, .9, z, 1.3, .18, 1.3, gran); b.block(x, 1.08, z, .3, .5, .3, gran)
+    // Despiece de las losas de coronación y vaso, manteniendo el radio de inventario.
+    for(let i=0;i<16;i++){
+      const a=i*Math.PI/8,pt=(d,t)=>[x+d*Math.cos(t),.553,z+d*Math.sin(t)]
+      b.quad(pt(r-.35,a),pt(r,a),pt(r,a+.008),pt(r-.35,a+.008),0x968977)
+    }
+    b.block(x, .38, z, .7, .52, .7, gran); b.block(x, .9, z, 1.3, .18, 1.3, gran); b.block(x, 1.08, z, .3, .5, .3, gran)
   }
   b.anchor()
   // bancos de bloque de granito junto a las franjas de césped (aproximado)

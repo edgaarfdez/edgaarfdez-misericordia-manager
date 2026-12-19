@@ -48,6 +48,21 @@ export function construir(A){
    cambios.set(clave(x,z),get(z)*(1-f)+f*(a+(b-a)*t))
   }
  }
+ // Relajar el salto en el talud de la casa granate. Nodos de cimentación
+ // interiores fijos, límites de ambas calles de Dirichlet. No tocar el MDT.
+ const banda=[]
+ for(let x=-99;x<=-63;x+=3)for(let z=-3;z<=18;z+=3){
+  if(z<=5.59+(x+60.09)*32.06/81.18+3.1||z>=23.07+(x+109.67)*2/43.36-4.25)continue
+  const u=(x+83.83934)*.929+(z+.227)*.371
+  const v=-(x+83.83934)*.371+(z+.227)*.929
+  if(u>=0&&u<=11.65&&v>=0&&v<=11.52)continue
+  banda.push([x,z])
+ }
+ const lee=(x,z)=>cambios.get(clave(x,z))??A.suelo(x,z)
+ for(let iter=0;iter<16;iter++){
+  const h=banda.map(([x,z])=>(lee(x+3,z)+lee(x-3,z)+lee(x,z-3)+lee(x,z+3)+2*lee(x,z))/6)
+  banda.forEach(([x,z],i)=>cambios.set(clave(x,z),h[i]))
+ }
  // Perfil común hasta la primera sección del tablero muestreada sobre el MDT.
  for(let z=285;z<=330;z+=3){
   const c=centro(z),w=suave((z-285)/18)

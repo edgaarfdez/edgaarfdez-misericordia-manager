@@ -519,9 +519,9 @@ export function world(canvas, onSelect, marker) {
     groups.detail.visible = groups.detail.visible && level >= 1 && !chapelOpen;
     scene.fog.near=range+f.radius*.84
     scene.fog.far=range+f.radius*2.7
-    setTide(t,night)
-    if(!menu&&!reduce&&!inside&&Math.abs(now.z-357)<200&&now.x>-224&&now.x<188&&!tideTimer){
-      tideTimer=setTimeout(()=>{tideTimer=0;wake()},level>1?65:120)
+    setTide(reduce?0:t,night,level)
+    if(!menu&&!reduce&&!inside&&Math.abs(now.z-314)<256&&now.x>-585&&now.x<420&&!tideTimer){
+      tideTimer=setTimeout(()=>{tideTimer=0;wake()},level>1?80:level?145:240)
     }
     if(city.update(f.x,f.z,v,level,f.radius))
       renderer.shadowMap.needsUpdate = true;
@@ -618,7 +618,7 @@ export function world(canvas, onSelect, marker) {
             new Blob(
               [
                 JSON.stringify({
-                  version: "0.11.1",
+                  version: "0.31.0",
                   gpuName,
                   mean,
                   mode,
@@ -628,7 +628,7 @@ export function world(canvas, onSelect, marker) {
               { type: "application/json" },
             ),
           );
-          a.download = "Viveiro-050.json";
+          a.download = "Viveiro-0310.json";
           a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 30000);
           run = null;

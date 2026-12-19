@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {sectoresAgua,distanciaTramo} from './atlas31.mjs'
 import close from './ponte1.json'
 import far from './ponte0.json'
 // Textura propia, repetible, juntas y grano de granito. Un único atlas mipmapped.
@@ -75,37 +76,59 @@ export function ponte(batch,fine){
  const m=masonry(b.mesh(),true);m.name='Ponte_Misericordia';return m
 }
 const dark={value:0},clock={value:0}
-export function setTide(time,night){clock.value=time*.001;dark.value=night?1:0}
-// Coordenadas ortogonales del atlas, origen E3. Máscara continua de la unión sin C3.
-export function estuary(m){
+const marea={value:0},calidad={value:1}
+// Ciclo visual comprimido. No se usa para navegación, calados ni previsiones reales.
+export function setTide(time,night,level=1){
+ clock.value=time*.001;dark.value=night?1:0
+ marea.value=.09+.145*Math.sin(time*.001*Math.PI/90)
+ calidad.value=level>0?1:0
+}
+export function ria31(data){
+ const pos=[],rgb=[],dist=[],rangos=[],orilla=new Map()
+ const bordes=data.shore.flatMap(p=>p.slice(1).map((b,i)=>[p[i],b]))
+ for(const {id,area,tri} of sectoresAgua(data.tide)){
+  const start=pos.length/3
+  for(const t of tri)for(const [x,z,k] of t){
+   const key=Math.round(x*1e4)+':'+Math.round(z*1e4)
+   if(!orilla.has(key)){
+    let d=300
+    for(const [a,b] of bordes)d=Math.min(d,distanciaTramo(x,z,a,b))
+    orilla.set(key,d)
+   }
+   const d=orilla.get(key),bank=Math.exp(-d/18)
+   dist.push(d)
+   pos.push(x,-4.4,z)
+   rgb.push(.017+.050*k+.078*bank,.125+.081*k+.121*bank,.158+.05*k+.041*bank)
+  }
+  rangos.push({id,start,count:pos.length/3-start,area})
+ }
+ const g=new T.BufferGeometry()
+ for(const [name,v,n] of [['position',pos,3],['color',rgb,3],['ribera',dist,1]])g.setAttribute(name,new T.Float32BufferAttribute(v,n))
+ g.computeVertexNormals()
+ const m=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
+ m.name='Landro';m.userData={altimetria:true,rangos}
  const noise=waves()
  m.material.onBeforeCompile=s=>{
   s.uniforms.ruido={value:noise}
   s.uniforms.mar=clock;s.uniforms.noche=dark
-  s.vertexShader='varying vec3 localPos;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlocalPos=position;')
-  s.fragmentShader='varying vec3 localPos;uniform float mar,noche;uniform sampler2D ruido;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
-  if(localPos.y< -4.34 && localPos.y> -4.41){
+  s.uniforms.nivelMar=marea;s.uniforms.calidadMar=calidad
+  s.vertexShader='attribute float ribera; varying float costa; varying vec3 localPos; uniform float nivelMar;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y+=nivelMar;localPos=transformed;costa=ribera;')
+  s.fragmentShader='varying vec3 localPos; varying float costa; uniform sampler2D ruido; uniform float mar,noche,calidadMar;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+  {
    vec2 p=localPos.xz;
-   vec2 d=p-vec2(-218.87468,228.39174);
-   vec2 uv=vec2(dot(d,vec2(.37306,.9278))/111.65,dot(d,vec2(.9278,-.37306))/101.65);
-   float edge=min(min(uv.x,uv.y),min(3.-uv.x,3.-uv.y));
-   float inside14=min(edge,max(uv.x-1.,2.-uv.y));
-   float fringe=texture2D(ruido,p/5100.).g;
-   float mask=smoothstep(.002,.50+.32*fringe,inside14);
-   if(inside14>.002){
     vec3 eye=isOrthographic?vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(cameraPosition-localPos);
     float t=mar*.55;
     vec2 flow=vec2(p.x*.92+p.y*.38,p.y*.92-p.x*.38);
     vec3 n=texture2D(ruido,flow/vec2(690.,1230.)+vec2(.0003*t,0.)).rgb-.5;
     float big=2.*n.r+n.g;
     vec3 mid=texture2D(ruido,flow/vec2(103.,366.)+n.gb*.012+vec2(.0013*t,.0004*t)).rgb-.5;
-    vec3 hi=texture2D(ruido,flow/vec2(36.,151.)+mid.rg*.009+vec2(-.002*t,.001*t)).rgb-.5;
+    vec3 hi=mid; if(calidadMar>.5)hi=texture2D(ruido,flow/vec2(36.,151.)+mid.rg*.009+vec2(-.002*t,.001*t)).rgb-.5;
     float w=mid.g*2.7+n.r*.55;
     float ripple=hi.r*3.1+hi.b+mid.b*.55;
     float glint=pow(max(0.,.39*ripple+.32*w),6.);
     float f=pow(1.-clamp(abs(eye.y),0.,1.),3.);
-    float channel=smoothstep(12.,60.,abs(p.y-362.+.09*p.x)+big*6.);
-    vec3 deep=mix(vec3(.076,.207,.185),vec3(.023,.126,.153),channel);
+    float channel=smoothstep(1.,82.,costa+big*3.);
+    vec3 deep=mix(outgoingLight,vec3(.017,.106,.147),.48*channel);
     vec3 sky=mix(vec3(.48,.68,.77),vec3(.026,.05,.106),noche);
     vec3 water=mix(deep*(1.-noche*.81),sky,.07+.67*f+.027*w+.033*ripple+.013*big);
     float dx=p.x+64.25;
@@ -115,7 +138,7 @@ export function estuary(m){
     // Reflejo analítico de arcos y tablero sobre el plano de marea, sin otra cámara.
     float travel=(abs(dx)-3.72)/max(.001,abs(eye.x));
     float z=p.y-travel*eye.z+.16*ripple;
-    float h=travel*abs(eye.y)-4.4+.12*w+.11*ripple;
+    float h=travel*abs(eye.y)+localPos.y+.12*w+.11*ripple;
     float localZ=abs(mod(z-376.35+5.94,11.88)-5.94);
     float soffit=-4.95+3.89*sqrt(max(0.,1.-pow(clamp((5.94-localZ)/4.13,0.,1.),2.)));
     float solid=step(327.,z)*step(z,484.)*step(0.,dx*eye.x)*step(0.,travel);
@@ -124,15 +147,12 @@ export function estuary(m){
     float caustic=(1.-smoothstep(.0,.13,abs(abs(dx)-5.66+.07*w)))*step(localZ,1.95)*step(385.,p.y)*step(p.y,478.);
     water+=vec3(.26,.32,.32)*(glint+.2*caustic)*(1.-noche*.88);
     water+=noche*vec3(.89,.43,.105)*pow(max(0.,cos((z-411.)*.2094)),95.)*solid*step(.4,h)*step(h,6.)*(.25+.12*ripple);
-    // En el perímetro se funden primero la profundidad y luego las pequeñas ondas.
-    float soft=smoothstep(.002,.18+.21*fringe,inside14);
-    vec3 inherited=outgoingLight*(1.+soft*(.11*big+.115*w+.136*ripple));
-    outgoingLight=mix(inherited,water,mask);
-   }
+    float orla=(1.-smoothstep(.0,1.35,costa+.2*w))*(.36+.19*cos(costa*10.-mar+big));
+    outgoingLight=water+vec3(.15,.23,.21)*orla*(1.-.91*noche);
   }
   #include <opaque_fragment>`)
  }
- m.material.customProgramCacheKey=()=>'landro14'
+ m.material.customProgramCacheKey=()=>'landro31'
  return m
 }
 // Orden espacial estático. No descartar triángulos largos que atraviesan la zona.

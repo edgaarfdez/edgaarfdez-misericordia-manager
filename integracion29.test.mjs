@@ -6,7 +6,16 @@ import {build} from 'esbuild'
 import {A} from './audit/altimetria/cargar.mjs'
 const json=f=>JSON.parse(fs.readFileSync(f))
 test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara y tejados',()=>{
- const original=Buffer.from(fs.readFileSync('world.js','utf8').replace("import {recorrido29} from './recorrido29.mjs'\n",'').replace("  const path = recorrido29(T,routePath,transitable);\n","  const path = new T.CurvePath();\n  routePath.slice(1).forEach(([x, z], i) => {\n    const [u, v] = routePath[i];\n    path.add(\n      new T.LineCurve3(\n        new T.Vector3(u, transitable(u, v).y + 0.93, v),\n        new T.Vector3(x, transitable(x, z).y + 0.93, z),\n      ),\n    );\n  });\n"))
+ // Exclusiones explícitas de 0310. Se conserva la firma histórica de todos los demás bytes.
+ const fuente=fs.readFileSync('world.js','utf8')
+ const anterior=[
+   ['setTide(reduce?0:t,night,level)','setTide(t,night)'],
+   ['Math.abs(now.z-314)<256&&now.x>-585&&now.x<420','Math.abs(now.z-357)<200&&now.x>-224&&now.x<188'],
+   ['level>1?80:level?145:240','level>1?65:120'],
+   ['version: "0.31.0"','version: "0.11.1"'],
+   ['Viveiro-0310.json','Viveiro-050.json']
+ ].reduce((s,[a,b])=>{assert.equal(s.split(a).length,2,a);return s.replace(a,b)},fuente)
+ const original=Buffer.from(anterior.replace("import {recorrido29} from './recorrido29.mjs'\n",'').replace("  const path = recorrido29(T,routePath,transitable);\n","  const path = new T.CurvePath();\n  routePath.slice(1).forEach(([x, z], i) => {\n    const [u, v] = routePath[i];\n    path.add(\n      new T.LineCurve3(\n        new T.Vector3(u, transitable(u, v).y + 0.93, v),\n        new T.Vector3(x, transitable(x, z).y + 0.93, z),\n      ),\n    );\n  });\n"))
  assert.equal(createHash('sha1').update('blob '+original.length+'\0').update(original).digest('hex'),'196adb3a41856ade7ad23c05fc47fe302a824196')
  for (const [f,id] of [
  [

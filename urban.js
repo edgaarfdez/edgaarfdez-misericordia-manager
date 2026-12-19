@@ -1,3 +1,4 @@
+import {talud31,ameixoa} from './ribera31'
 import {fuente30,estacion30} from './fuente30'
 import {margen} from './margen292'
 import {puente29} from './puente29.mjs'
@@ -11,7 +12,7 @@ import {campo21} from './chamorro'
 import {viario,sectorizar} from './viarioP0'
 import {casa14,paseo14,coronacion} from './marina14'
 import {radial} from './landro'
-import {estuary,ponte,masonry} from './landro'
+import {ria31,ponte,masonry} from './landro'
 import {manzana,paseo12,copas,furniture,treeSites} from './tramos'
 import {parcela,paseo} from './siete'
 import {barrio,replaced} from './barrio'
@@ -67,6 +68,14 @@ export const places = [
   ["Revisión 4 · Cierre lateral", 21, -48, 65, .04, .8],
   ["Revisión 5 · Cierre del colegio", 66, 144, 33, .13, .57],
   ["Revisión 6 · Acceso al pabellón", -12, 80, 57, -1.85, .73],
+  ["Ameixoá · paseo", -246,23,71,-.23,.7],
+  ["Ría · Landro", -304,240,330,1.3,1.02],
+  ["Lodeiro · beira", 276,376,125,2.77,.68],
+  ["Xardíns de Noriega Varela", -179,499,100,2.69,.75],
+  ["Bifurcación da Misericordia",-81,6,36,.28,.53],
+  ["Ponte · acceso oeste", -59,310,38,-1.35,.49],
+  ["Ponte · paso inferior", -71,488,39,-2.0,.38],
+  ["Paseo · extremo sur", -452,99,111,-.1,.78],
 ];
 const colors = new Map(),
   stone = 0xaf9575,
@@ -121,13 +130,6 @@ export function batch(opciones = {}) {
     }
     fijo = previo;
   }
-  function tide(tri){
-    for(const [x,z,t] of tri){
-      pos.push(x,-4.4,z)
-      rgb.push(.014+.24*t,.133+.17*t,.19+.016*t)
-      anc.push(NaN)
-    }
-  }
   function mesh() {
     let g = new T.BufferGeometry();
     const fuera = opciones.modelo || soloModelo ? { pos, rgb } : opciones.puente ? puente29(pos,rgb,anc,PASO,PASO_ANCLA) : desplazar(pos, rgb, anc, ALT, opciones.huecos);
@@ -143,7 +145,7 @@ export function batch(opciones = {}) {
     return m;
   }
   const anchor = (v = NaN) => { fijo = v; };
-  return { tri, quad, flat, block, mesh, tide, anchor };
+  return { tri, quad, flat, block, mesh, anchor };
 }
 function base() {
   let b = batch({ huecos: HUECOS });
@@ -153,11 +155,11 @@ function base() {
   // Terrain east of the break in grade is clipped in the generator
   b.flat(data.hill, (z) => H(z) - 0.12, 0xb7ac94);
   fuente30(b)
-  for(const tri of data.tide)b.tide(tri);
+
   for (let p of data.shore){
     const construido=margen(b,p)
     for (let i = 1; i < p.length; i++) {
-      if(construido(i))continue
+      if(construido(i)||talud31(b,p,i,suelo))continue
       let [x, z] = p[i - 1],
         [u, v] = p[i];
       b.quad(
@@ -168,17 +170,6 @@ function base() {
         0x837668,
       );
     }
-  }
-  for (let i = 0; i < 8500; i++) {
-    let x = -585 + ((i * 73.817) % 1090),
-      z = 38 + ((i * 13.711) % 535);
-    if (contains(x, z, data.sea) && contains(x + 2, z, data.sea))
-      b.tri(
-        [x, -4.36, z],
-        [x + 2, -4.36, z + 0.4],
-        [x + 0.6, -4.36, z + 0.24],
-        i % 3 ? 0x5099a0 : 0x84b9b8,
-      );
   }
   const corrales=batch();patios(corrales,data.courts)
   espacios(b,H,objetos)
@@ -199,7 +190,8 @@ function base() {
   surface.userData.suelo = 'base';
   const bloques=corrales.mesh();bloques.name='Patios_de_manzana';surface.add(bloques);
   const sueltos=objetos.mesh();sueltos.name='Arbolado_y_mobiliario';surface.add(sueltos);
-  const m = sectorizar(estuary(surface));
+  const m = sectorizar(surface);
+  m.add(sectorizar(ria31(data),82))
   huecoSuelo(m.material);   // 0.25.0: plaza baja y túnel del estribo del puente
   return m;
 }
@@ -347,6 +339,7 @@ function district(rows, fine) {
     B = b.block;
   for (let [id, p, x, z, h, f, t, name] of rows) {
     b.anchor(p?.length>2?rigidoEdificio(p,z,h):rigido(x,z));
+    if(id==="219485064"){ameixoa(b,p,h,fine);continue}
     if(estacion30(b,id,p,fine))continue
     if(id==='321495091')campo21(b,H,fine)
     if(lodeiro(b,id,H,fine)||este(b,id,H,fine))continue
