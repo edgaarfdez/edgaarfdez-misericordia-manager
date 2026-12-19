@@ -666,7 +666,7 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.31.0");
+      h("Misericordia Manager · 0.32.0");
       p(
         "Relieve / Relevo · MDT50cm-cob3 y MDT02-cob2 · IGN/CNIG · CC BY 4.0 scne.es",
       );
@@ -844,6 +844,10 @@ function open(id) {
         ],
       );
       nav.id = "town";
+      action(t("Caminar · experimental","Camiñar · experimental"),()=>{
+        close()
+        game.iniciarPaseo(t)
+      },"paseo32",true,LocateFixed)
       for (const r of game.tejados)
         action(
           (r.abierto ? t("Mostrar tejado · ", "Amosar tellado · ") : t("Quitar tejado · ", "Quitar tellado · ")) + r.nombre,

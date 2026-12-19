@@ -1,3 +1,4 @@
+import {paseo32} from './paseo32'
 import {ambiente,atmosfera} from './ambiente31'
 import {recorrido29} from './recorrido29.mjs'
 import {setTide} from './landro'
@@ -86,8 +87,11 @@ export function world(canvas, onSelect, marker) {
     });
   }
 
+  let peaton
+  function salir32(){peaton?.destruir();peaton=null;wake()}
   let probeStart = null;
   function stop() {
+    if(peaton)salir32()
     travel = null;
     trace.visible = car.visible = false;
     run = null;
@@ -447,6 +451,7 @@ export function world(canvas, onSelect, marker) {
       );
     }
     dirty = false;
+    peaton?.actualizar(t)
     if (travel !== null) {
       let f = Math.min(1, (t - travel) / 108000),
         p = path.getPoint(f),
@@ -620,7 +625,7 @@ export function world(canvas, onSelect, marker) {
             new Blob(
               [
                 JSON.stringify({
-                  version: "0.31.0",
+                  version: "0.32.0",
                   gpuName,
                   mean,
                   mode,
@@ -630,7 +635,7 @@ export function world(canvas, onSelect, marker) {
               { type: "application/json" },
             ),
           );
-          a.download = "Viveiro-0310.json";
+          a.download = "Viveiro-0320.json";
           a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 30000);
           run = null;
@@ -690,6 +695,7 @@ export function world(canvas, onSelect, marker) {
     wake();
   }
   function pan(dx, dy) {
+    peaton?.soltar()
     if(walk){
       if(smWalk){smMove(dx,dy);return}
       if(study){groups.Clemencia.rotation.y+=dx*.008;wake();return}
@@ -755,6 +761,7 @@ export function world(canvas, onSelect, marker) {
         { x: (e.clientX / width) * 2 - 1, y: 1 - (2 * e.clientY) / height },
         camera,
       );
+      if(peaton){peaton.elegir(ray);start=null;return}
       if (!inside) {
         let i = city.select(ray);
         if (i > 0) {
@@ -859,6 +866,10 @@ export function world(canvas, onSelect, marker) {
     },
     get touring() {
       return car.visible;
+    },
+    iniciarPaseo(t){
+      view(false)
+      peaton=paseo32({city,scene,goal,wake,t,salir:salir32})
     },
     diagnostics() {
       diag.hidden = !diag.hidden;

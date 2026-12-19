@@ -1,12 +1,14 @@
 {
   "name": "vertical",
-  "version": "0.31.0",
+  "version": "0.32.0",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test test.mjs vertical.test.mjs altimetria.test.mjs audit/integracion29.mjs integracion29.test.mjs audit/expansion31.test.mjs",
+    "test": "node --test test.mjs vertical.test.mjs altimetria.test.mjs audit/integracion29.mjs integracion29.test.mjs audit/expansion31.test.mjs audit/red32.test.mjs",
     "test:viario": "python audit/viarioP0.py && node audit/paso14.mjs",
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "atlas": "node --max-old-space-size=5500 audit/barrer32.mjs && node audit/rutas32.mjs",
+    "glb": "node audit/modelo29.mjs Viveiro-0.32.0.glb"
   },
   "keywords": [],
   "author": "",
