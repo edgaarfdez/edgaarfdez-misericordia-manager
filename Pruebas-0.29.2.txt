@@ -1,0 +1,81 @@
+
+> vertical@0.29.2 test
+> node --test test.mjs vertical.test.mjs altimetria.test.mjs audit/integracion29.mjs integracion29.test.mjs
+
+✔ coordenadas: ida y vuelta UTM ↔ juego sin deriva (0.743375ms)
+✔ ejes: la rotación conserva distancias (escala 1:1, sin espejo) (0.12525ms)
+✔ escala vertical 1:1 y sin inversión: la ría es lo más bajo, el monte del este lo más alto (0.113125ms)
+✔ valores válidos en todo el perímetro aprobado (sin NaN, rango físico) (11.106ms)
+✔ continuidad: sin escalones entre cuadrículas ni en la red del terreno (36.004958ms)
+✔ coincidencia con la rejilla fuente (MDT50cm a 1 m) en los nodos de la red (0.850542ms)
+✔ capas del suelo: dos capas superpuestas conservan su separación en todo punto (no se atraviesan) (15.583541ms)
+✔ agua: lo que está bajo y = -4.3 no se desplaza (0.731584ms)
+✔ cuerpos rígidos: los edificios no se inclinan ni flotan (asiento en la cota mínima de la huella) (14.688458ms)
+✔ puente: el tablero sigue el perfil del MDT, no el lecho de la ría (0.2165ms)
+✔ perfiles: pendiente media de la Rúa Pastor Díaz razonable y reproducible (0.339541ms)
+Puntos con superficie urbana añadida: 9
+Desviación máxima neumático/pavimento (m) 0.004391011590426062
+Pintura por paso en m² [ 9.680309302033715, 15.229499999999943 ]
+✔ 64 cuadrículas, 752 registros y seis zonas integradas sin duplicados (1.525958ms)
+✔ 48 edificios en dos niveles de detalle, desplazamiento y malla coincidentes (220.683125ms)
+✔ Patrimonio, huerta, colegio, parque y jardines conservados (9.665791ms)
+✔ Túnel sin obstáculos en seis trayectorias y con dos niveles transitables (499.717166ms)
+✔ Cada cubierta se abre y recupera su cota original (8.383375ms)
+✔ Control de la superficie integrada en 367 puntos del archivo altimétrico (196.523375ms)
+✔ El terreno queda bajo el pavimento de los claustros de San Francisco (5.699458ms)
+✔ Batería de la capilla: 20 apoyos sobre aparcamiento y césped por debajo (1130.930541ms)
+✔ Cubiertas: pendientes positivas, sin caras duplicadas ni degeneradas (0.727041ms)
+✔ La sombra de perímetro no atraviesa el patio (0.264667ms)
+✔ Cierre escolar continuo con apoyos cada 25 cm de muestreo (126.502458ms)
+✔ Dos pasos en los nodos peatonales y caras horizontales sin degeneración (23.489166ms)
+✔ Fuentes originales por ID Git y contrato de perímetro, gestión, cámara y tejados (6.164458ms)
+✔ 64 celdas, 43 intervenidas incluidas 7 perfeccionadas y 752 IDs únicos (0.963834ms)
+Controles, máximo frente a alt_red (m) 367 0.0029362736543392387
+✔ 367 controles de la red utilizada por Claude y continuidad en los ejes de Astra (161.711167ms)
+48 lotes comprobados y 233125 vértices rígidos
+✔ 48 edificios específicos · cubiertas rígidas y apoyos en el lote del juego (1092.589916ms)
+Error máximo en el centro del vehículo, m 1.1102230246251565e-16
+✔ 5.401 muestras de la trayectoria, mismo recorrido en planta y vehículo sobre la rasante (63.899167ms)
+✔ Boca del paso inferior libre en las dos mallas del puente, sin descarte por shader (594.446042ms)
+✔ inicio 5000 EUR, 600, 20 EUR (1.649417ms)
+✔ cuota única de 12000 y año de 52 semanas (4.613208ms)
+✔ cuota dentro del rango y cambio posterior al cobro para año siguiente (1.906958ms)
+✔ presupuesto no mueve efectivo (0.32025ms)
+✔ gasto real y rechazo sin mutar (0.269333ms)
+✔ campaña cambia saldo y cofrades, sin límite artificial de acciones (0.339833ms)
+✔ Jueves Santo 2027 y 2028 se calculan correctamente (0.145083ms)
+✔ guardado separado, recuperación exacta (0.640792ms)
+✔ rechazo estado dañado (0.205708ms)
+✔ una sola modificación anual de cuota (2.1695ms)
+✔ compra y mantenimiento del inventario (0.262417ms)
+✔ 52 semanas, cuotas exactas, cero duplicados, gastos y conservación (14.417959ms)
+✔ centimos y cuotas tras campaña (0.677792ms)
+✔ cada acto solo una vez, recompensa al cierre de su semana (0.822125ms)
+✔ deuda y recuperación sin destitución (0.296334ms)
+✔ límite del almacén y protección (1.44175ms)
+✔ 12 temporadas, conciliación y 36 actos (1171.870417ms)
+✔ reserva, escritura concurrente e independencia del legado (1.8115ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5999.214208
+acceso segunda diferencia media a 1 m 0.03515589213274999 0.0008381963955976775
+bifurcación segunda diferencia media a 1 m 0.16598105891990783 0.06418579113903189
+Tramo 1 holgura respecto a huella descontando albardilla (m) 3.615182214675451
+Tramo 2 holgura respecto a huella descontando albardilla (m) 0.44480729734029656
+Tramo 3 holgura respecto a huella descontando albardilla (m) 0.7170930232558139
+Tramo 4 holgura respecto a huella descontando albardilla (m) 5.858561831884246
+{
+  '72230576': { libre: 184 },
+  '232569902': { libre: 40 },
+  '377660710': { libre: 184 },
+  '395907284': { libre: 145 },
+  '625734714': { libre: 71 },
+  '783473703': { libre: 22 },
+  '783473704': { libre: 12 },
+  '869896462': { libre: 54 }
+}

@@ -84,7 +84,7 @@ export function casa14(b,id,fine){
 }
 export function paseo14(b,fine){
  const B=b.block
- for(const path of ground.banks)for(let i=1;i<path.length;i++){
+ for(const path of ground.banks.slice(1))for(let i=1;i<path.length;i++){
   const [x,z]=path[i-1],[u,v]=path[i],L=Math.hypot(u-x,v-z),a=Math.atan2(v-z,u-x)
   const beam=(y,h,d,c)=>B((x+u)/2,y,(z+v)/2,L,h,d,c,a)
   beam(-4.49,1.16,.41,0x676758);beam(-3.33,3.21,.36,0x928977)

@@ -4,22 +4,28 @@ export function jardin(group,batch,local,rand,materialize){
  const b=batch(),slate=0x5c6066,walk=0xc6bfb1,grass=0x819251,paint=0xedece2,iron=0x343936
  const path=a=>Array.from({length:a.length/2},(_,i)=>local(a.slice(i*2,i*2+2)))
 
- function line(a,y,t,w,k){
-  let p=path(a)
+ function line(p,y,t,w,k){
   for(let i=1;i<p.length;i++){
    let [x,z]=p[i-1],[u,v]=p[i]
    b.block((x+u)/2,y,(z+v)/2,Math.hypot(u-x,v-z)+.03,t,w,k,Math.atan2(v-z,u-x))
   }
  }
  for(let [u,v] of [[152,464],[185,474],[55,628],[89,625],[388,644]]){
-  for(let j=0;j<4;j++)line([u,v+j*.4,u+5,v+j*.4],.49,.08,.096,0xa4784d)
-  for(let j=0;j<3;j++)line([u,v,u+5,v],.64+j*.14,.11,.08,0x92613b)
-  for(let j of [1,4])line([u+j,v,u+j,v+1.4],0,.49,.09,iron)
+  for(let j=0;j<4;j++)line(path([u,v+j*.4,u+5,v+j*.4]),.49,.08,.096,0xa4784d)
+  for(let j=0;j<3;j++)line(path([u,v,u+5,v]),.64+j*.14,.11,.08,0x92613b)
+  for(let j of [1,4])line(path([u+j,v,u+j,v+1.4]),0,.49,.09,iron)
  }
  for(let a of [[10,443,25,576,77,640,130,658],[434,359,520,364,510,705],[352,586,351,618,417,619,425,475],[517,734,526,528,695,532],[439,373,430,665]]){
-  line(a,0,.81,.26,0xdbd3bc);line(a,.81,.1,.34,0xab9d80)
-  for(let y of [1,1.71])line(a,y,.05,.05,iron)
-  let p=path(a)
+  const p=path(a)
+  if(a.at(-2)===695){
+   // Intersección de la directriz del patio con la cara interior del zócalo de ladrillo.
+   const [x,z]=p.at(-2),[u,v]=p.at(-1),dx=u-x,dz=v-z
+   const normal=(X,Z)=>(X-50.2)*17.33+(Z-152.66)*32.23
+   const t=(-.13*Math.hypot(17.33,32.23)-normal(x,z))/(normal(u,v)-normal(x,z))
+   p[p.length-1]=[x+t*dx,z+t*dz]
+  }
+  line(p,0,.81,.26,0xdbd3bc);line(p,.81,.1,.34,0xab9d80)
+  for(let y of [1,1.71])line(p,y,.05,.05,iron)
   for(let i=1;i<p.length;i++){
    let [x,z]=p[i-1],[u,v]=p[i],n=Math.ceil(Math.hypot(u-x,v-z)/.31)
    for(let j=0;j<n;j++)b.block(x+(u-x)*j/n,.89,z+(v-z)*j/n,.036,.96,.036,iron)
@@ -27,7 +33,7 @@ export function jardin(group,batch,local,rand,materialize){
  }
  // La finca mantiene la huella de la villa. Las dos caras a la calle y a la capilla
  // siguen las alineaciones del inventario y se cierran con fábrica continua.
- const finca=path([195,609,178,631,210,664,233,678,267,638])
+ const finca=path([195,609,176,633,212,671,233,678,267,638])
  function muro(P,h,t){
   for(let i=1;i<P.length;i++){
    const [x,z]=P[i-1],[u,v]=P[i],L=Math.hypot(u-x,v-z),a=Math.atan2(v-z,u-x)

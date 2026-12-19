@@ -1,3 +1,4 @@
+import {margen} from './margen292'
 import {puente29} from './puente29.mjs'
 import {lodeiro,espacios28} from './lodeiro28'
 import zona28 from './lodeiro28.json'
@@ -151,8 +152,10 @@ function base() {
   // Terrain east of the break in grade is clipped in the generator
   b.flat(data.hill, (z) => H(z) - 0.12, 0xb7ac94);
   for(const tri of data.tide)b.tide(tri);
-  for (let p of data.shore)
+  for (let p of data.shore){
+    const construido=margen(b,p)
     for (let i = 1; i < p.length; i++) {
+      if(construido(i))continue
       let [x, z] = p[i - 1],
         [u, v] = p[i];
       b.quad(
@@ -163,6 +166,7 @@ function base() {
         0x837668,
       );
     }
+  }
   for (let i = 0; i < 8500; i++) {
     let x = -585 + ((i * 73.817) % 1090),
       z = 38 + ((i * 13.711) % 535);
