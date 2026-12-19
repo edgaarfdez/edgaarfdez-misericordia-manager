@@ -26,3 +26,20 @@ export function paseoD2(b,p){
  }
  return true
 }
+
+// El triángulo completo de 0300 dejaba una cuña en el aire sobre la pista.
+// Preservar el ancho de 5,79 m a cada lado del eje del tablero en la junta
+// y restar únicamente la parte de los dos huecos que queda fuera de ella.
+import {recorta} from './atlas31.mjs'
+export function recortaEstribo(b,p,color){
+ const emitir=v=>{
+  for(let i=2;i<v.length;i++){
+   const [a,c,d]=[v[0],v[i-1],v[i]]
+   if(Math.abs((c[0]-a[0])*(d[2]-a[2])-(d[0]-a[0])*(c[2]-a[2]))>1e-10)b.tri(a,c,d,color)
+  }
+ }
+ const sur=([x])=>x+71.76,norte=([x])=>-60.14-x
+ emitir(recorta(recorta(p,sur),norte))
+ emitir(recorta(recorta(p,q=>-sur(q)),q=>q[2]-496.2))
+ emitir(recorta(recorta(p,q=>-norte(q)),q=>q[2]-491.6))
+}

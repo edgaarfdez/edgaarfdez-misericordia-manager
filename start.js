@@ -1,3 +1,4 @@
+import {ambiente} from './ambiente31'
 import { places } from "./urban";
 let landmark = 0;
 import {
@@ -912,6 +913,14 @@ function open(id) {
         "night",
         true,
       );
+      action(ambiente.lluvia?t("Cesar lluvia","Deter choiva"):t("Probar lluvia","Probar choiva"),()=>{
+        ambiente.lluvia=!ambiente.lluvia
+        game.illuminate(game.night);close()
+      },"rain31")
+      action(t("Marea visual · ","Marea visual · ")+({auto:t("automática","automática"),alta:"alta",baja:t("baja","baixa")})[ambiente.marea],()=>{
+        ambiente.marea=({auto:"alta",alta:"baja",baja:"auto"})[ambiente.marea]
+        game.illuminate(game.night);close()
+      },"tide31")
       const preset = field(
         t("Punto de vista", "Punto de vista"),
         "",

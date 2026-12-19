@@ -1,5 +1,5 @@
 import {paseo31} from './ribera31'
-import {tableroUrbano,paseoD2} from './enlace30'
+import {tableroUrbano,paseoD2,recortaEstribo} from './enlace30'
 import {ajustarEntorno} from './entorno291'
 import {fuera,bateria} from './apoyo291'
 import mesh from './viario20.json'
@@ -40,7 +40,7 @@ export function viario(b,part,salida){
    if(paseo31(b,p,name))continue
    if(name==='acera'&&paseoD2(b,p))continue
    if(salida&&['acera','borde','pintura','asfalto'].includes(name)&&tableroUrbano(p)){
-    salida.tri(...p,k)
+    recortaEstribo(salida,p,k)
     continue
    }
    fuera(p,q=>{for(let j=2;j<q.length;j++)b.tri(q[0],q[j-1],q[j],k)})

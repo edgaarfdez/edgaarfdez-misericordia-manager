@@ -1,0 +1,128 @@
+// Grafo de preparación, sin estado de partida. Coordenadas de suelo en metros.
+// Los segmentos descartados se conservan para inspección, nunca se conectan por proximidad.
+import {celda,distanciaTramo} from './atlas31.mjs'
+const pie=new Set(['footway','pedestrian','steps','path'])
+const dentro=(x,z,p)=>p.reduce((r,[a,b],i)=>{
+ const [u,v]=p[(i+1)%p.length]
+ return (z<b)!==(z<v)&&x<a+(u-a)*(z-b)/(v-b)?!r:r
+},false)
+const redondea=x=>Math.round(x*1000)/1000
+const clave=(x,z,n)=>n+':'+Math.round(1000*x)+':'+Math.round(1000*z)
+const casilla=(x,z)=>Math.floor(x/16)+1024*Math.floor(z/16)
+export function movilidad({data,extra,planta,transitable,puente,pasos,SM,SF}){
+ const obstaculos=new Map(),edificios=new Map(),nodos=new Map(),aristas=[],rechazos=[],vehiculos=[]
+ function indexar(p,test,r){
+  const u=p.map(q=>q[0]),v=p.map(q=>q[1])
+  for(let i=Math.floor((Math.min(...u)-r)/16);i<=Math.floor((Math.max(...u)+r)/16);i++)
+  for(let j=Math.floor((Math.min(...v)-r)/16);j<=Math.floor((Math.max(...v)+r)/16);j++){
+   const k=i+1024*j
+   if(!obstaculos.has(k))obstaculos.set(k,[])
+   obstaculos.get(k).push(test)
+  }
+ }
+ for(const [id,p] of [...data.buildings,...extra.models,['186001860',planta['186001860']]]){
+  if(p.length<3)continue
+  edificios.set('ed:'+id,p)
+  indexar(p,(x,z)=>dentro(x,z,p)||p.some((a,i)=>distanciaTramo(x,z,a,p[(i+1)%p.length])<.28),.3)
+ }
+ for(const [u,v,r] of [...data.items.map(([,t,x,z])=>[x,z,t==='bench'?1.25:.49]),...data.trees.map(([x,z])=>[x,z,.48])])
+  indexar([[u,v]],(x,z)=>(x-u)**2+(z-v)**2<r*r,r)
+ function bloqueo(x,z,nivel){
+  if(!celda(x,z))return 'límite'
+  if(nivel==='calle'&&dentro(x,z,data.sea))return 'agua'
+  if(obstaculos.get(casilla(x,z))?.some(test=>test(x,z)))return 'obstáculo'
+  return null
+ }
+ function camino(id,t,w,pts,nivel='calle'){
+  const pos=(x,z)=>{
+   const bajo=nivel==='inferior'
+   const d=transitable(x,z,bajo?'inferior':'superior')
+   const y=nivel==='tablero'?puente(x,z)+.198:d.y+(bajo||d.superficie.startsWith('Rampa')?0:.078)
+   return {id:clave(x,z,nivel),x,z,y:redondea(y),celda:celda(x,z),nivel}
+  }
+  for(let i=1;i<pts.length;i++){
+   const [x,z]=pts[i-1],[u,v]=pts[i],l=Math.hypot(u-x,v-z)
+   if(l<.01)continue
+   const pasos=Math.ceil(l/2)
+   let a=pos(x,z)
+   for(let j=1;j<=pasos;j++){
+    const b=pos(x+(u-x)*j/pasos,z+(v-z)*j/pasos)
+    let causa
+    for(let k=0;k<=5&&!causa;k++)causa=bloqueo(a.x+(b.x-a.x)*k/5,a.z+(b.z-a.z)*k/5,nivel)
+    const pendiente=Math.abs(b.y-a.y)*pasos/l
+    if(t!=='steps'&&pendiente>.25)causa='pendiente'
+    const tipo=nivel==='inferior'&&(a.x< -70.4||a.x>=-61)?'rampa':t
+    if(causa)rechazos.push({id,causa,a:a.id,b:b.id})
+    else{
+     for(const q of [a,b])if(!nodos.has(q.id))nodos.set(q.id,{...q,salidas:[]})
+     const longitud=Math.hypot(b.x-a.x,b.z-a.z,b.y-a.y)
+     const e={id,tipo,ancho:w,a:a.id,b:b.id,longitud,pendiente}
+     nodos.get(a.id).salidas.push([b.id,longitud,tipo])
+     nodos.get(b.id).salidas.push([a.id,longitud,tipo])
+     aristas.push(e)
+    }
+    a=b
+   }
+  }
+ }
+ // Ejes OSM sobre el tablero y el paso inferior se ajustan a las secciones reales del modelo.
+ const sustituidos=new Set(['561891597','561891598','561891599','561891600','1539737958','1539737959','1539737960'])
+ const bajo=(x,z)=>x>=-130.2&&x<=-31&&z>=478.6&&z<=496.2
+ for(const [id,t,w,p] of data.roads){
+  if(!pie.has(t)){if(id!=='220427296')vehiculos.push({id,t,w,p});continue}
+  if(sustituidos.has(id))continue
+  for(let j=1;j<p.length;j++){
+   const a=p[j-1],b=p[j]
+   if(bajo(...a)||bajo(...b))continue
+   const tipo=pasos.some(([x,z])=>Math.min(Math.hypot(a[0]-x,a[1]-z),Math.hypot(b[0]-x,b[1]-z))<.05)?'paso':t
+   camino(id,tipo,w,[a,b])
+  }
+ }
+ for(const s of [-1,1]){
+  const acera=data.bridge.map(([x,z],i,p)=>{
+   const [a,c]=p[Math.max(0,i-1)],[u,v]=p[Math.min(i+1,p.length-1)]
+   const k=s*4.96/Math.hypot(u-a,v-c)
+   return [x+k*(v-c),z-k*(u-a)]
+  })
+  const id=s===1?'561891597':'561891598'
+  camino(id,'acera',1.62,acera,'tablero')
+  // Solo cuatro encuentros explícitos de las aceras con sus prolongaciones
+  // cartografiadas. No empalmar por distancia una acera y la rampa inferior.
+  for(const [a,extremo,codigo] of [
+   [acera[0],s===1?[-52.65,303.93]:[-61.5,302.34],s===1?'561891599':'561891600'],
+   [acera.at(-1),s===1?[-59.65,498.4]:[-72.38,497.86],s===1?'268013241':'253775977']]){
+   const A=nodos.get(clave(...a,'tablero')),B=nodos.get(clave(...extremo,'calle'))
+   if(!A||!B)continue
+   const l=Math.hypot(A.x-B.x,A.z-B.z),pendiente=Math.abs(A.y-B.y)/l
+   const puntos=Array.from({length:25},(_,i)=>[A.x+(B.x-A.x)*i/24,A.z+(B.z-A.z)*i/24])
+   if(pendiente>.15||puntos.some(q=>bloqueo(...q,'tablero')))continue
+   const longitud=Math.hypot(l,B.y-A.y)
+   aristas.push({id:codigo,tipo:'enlace',ancho:1.62,a:A.id,b:B.id,longitud,pendiente})
+   A.salidas.push([B.id,longitud,'enlace']);B.salidas.push([A.id,longitud,'enlace'])
+  }
+ }
+ camino('paso:Landro','tunel',3,[[-130.19,488.45],[-72,488.45],[-70.4,488.45],[-61,488.45],[-59,488.45],[-31.01,488.45]],'inferior')
+ // Dijkstra solo bajo demanda. Sin teletransporte entre componentes ni plantas.
+ function ruta(origen,fin,sinEscaleras=false){
+  if(!nodos.has(origen)||!nodos.has(fin))return null
+  const d=new Map([[origen,0]]),prev=new Map(),cola=new Set([origen])
+  while(cola.size){
+   let a
+   for(const k of cola)if(a===undefined||d.get(k)<d.get(a))a=k
+   if(a===fin){
+    const camino=[]
+    for(let k=a;k;k=prev.get(k))camino.push(k)
+    return {metros:d.get(a),camino:camino.reverse()}
+   }
+   cola.delete(a)
+   for(const [b,l,t] of nodos.get(a).salidas){
+    if(sinEscaleras&&t==='steps')continue
+    if((d.get(b)??Infinity)>d.get(a)+l){prev.set(b,a);d.set(b,d.get(a)+l);cola.add(b)}
+   }
+  }
+  return null
+ }
+ const portales=[['186001860',0,9.57,'capilla'],['151228821',SM.X0,SM.Z0,'santa-maria'],['151229065',SF.X0,SF.Z0,null]]
+ .map(([id,x,z,interior])=>({edificio:'ed:'+id,x,z,interior,habilitado:false}))
+ return {nodos,aristas,vehiculos,edificios,portales,rechazos,ruta,bloqueo}
+}

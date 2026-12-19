@@ -1,14 +1,14 @@
 """Compara dos HTML autónomos en el mismo Chrome, con partidas aisladas."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import json, os, statistics, time
+import json, os, statistics, time, base64
 out=Path('revision310')
 out.mkdir(exist_ok=True)
 errors=[]
 def ejercicio(b,version,movil=False):
     base=version=='0300'
     name=version+('-movil' if movil else '')
-    url=Path(('base300/' if base else '')+'Misericordia.html').resolve().as_uri()
+    url=Path('Limpia.html' if version=='limpia' else ('base300/' if base else '')+'Misericordia.html').resolve().as_uri()
     p=b.new_page(viewport=dict(width=390,height=844) if movil else dict(width=1280,height=800),
                  reduced_motion='reduce',is_mobile=movil,has_touch=movil,device_scale_factor=1)
     p.set_default_timeout(100000)
@@ -39,6 +39,10 @@ def ejercicio(b,version,movil=False):
         p.locator('#town').select_option(str(i))
         p.wait_for_timeout(650)
         snap(k)
+    if version=='limpia':
+        ver(1,'puente')
+        p.close()
+        return
     if movil:
         ver(1,'puente')
         ver(4,'santa')
@@ -73,6 +77,10 @@ def ejercicio(b,version,movil=False):
                 assert ('Mostrar' if not n else 'Quitar') in p.locator('[data-id="roof-list-'+id+'"]').first.inner_text()
             click('layers')
         ver(1,'dia')
+        for control,k in [('tide31','alta'),('tide31','baja'),('tide31','auto'),('rain31','lluvia'),('rain31','seco')]:
+            click('layers');click(control);p.wait_for_timeout(650);snap(k)
+        for a,c in [('alta','baja'),('lluvia','seco')]:
+            assert (out/(name+'-'+a+'.jpg')).read_bytes()!=(out/(name+'-'+c+'.jpg')).read_bytes()
         click('layers');click('night');snap('noche')
         assert (out/(name+'-dia.jpg')).read_bytes()!=(out/(name+'-noche.jpg')).read_bytes()
     p.close()
@@ -81,5 +89,22 @@ with sync_playwright() as pw:
         args=['--enable-unsafe-swiftshader','--use-angle=swiftshader','--enable-precise-memory-info'])
     for v in ['0300','0310']:ejercicio(b,v)
     ejercicio(b,'0310',True)
+    if Path('Limpia.html').exists():ejercicio(b,'limpia')
+    # Hoja de revisión pintada por el navegador. Originales completos en el artefacto.
+    pagina=b.new_page()
+    names=['0300-general','0310-general','0300-puente','0310-puente','0310-ameixoa','0310-granate',
+           '0310-noriega','0310-tunel','0310-lluvia','0310-noche','0310-capilla0','0310-santa-maria0']
+    for start in range(0,len(names),4):
+        imgs=['data:image/jpeg;base64,'+base64.b64encode((out/(k+'.jpg')).read_bytes()).decode() for k in names[start:start+4]]
+        url=pagina.evaluate("""async imgs=>{
+          const c=document.createElement('canvas'),ctx=c.getContext('2d')
+          c.width=800;c.height=500
+          for(let [i,url] of imgs.entries()){
+            const im=new Image();im.src=url;await im.decode()
+            ctx.drawImage(im,(i%2)*400,Math.floor(i/2)*250,400,250)
+          }
+          return c.toDataURL('image/jpeg',.68).split(',')[1]}""",imgs)
+        (out/('control'+str(start)+'.jpg')).write_bytes(base64.b64decode(url))
+        for i in range(0,len(url),5000):print('VISTA',start,url[i:i+5000])
     b.close()
 assert not errors,errors

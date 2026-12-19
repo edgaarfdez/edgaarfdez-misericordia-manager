@@ -1,3 +1,4 @@
+import {redPeatonal} from './movilidadJuego31'
 import {talud31,ameixoa} from './ribera31'
 import {fuente30,estacion30} from './fuente30'
 import {margen} from './margen292'
@@ -569,7 +570,7 @@ export function urban(scene) {
     return g
   }
   return {
-    update,cutaway,santaInterior,
+    update,cutaway,santaInterior,redPeatonal,
     part:(id,name)=>parts.get(id+':'+name),
     active,
     select(ray) {

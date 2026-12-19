@@ -1,3 +1,4 @@
+import {ambiente,atmosfera} from './ambiente31'
 import {recorrido29} from './recorrido29.mjs'
 import {setTide} from './landro'
 import {frame} from './bounds.mjs'
@@ -520,7 +521,8 @@ export function world(canvas, onSelect, marker) {
     scene.fog.near=range+f.radius*.84
     scene.fog.far=range+f.radius*2.7
     setTide(reduce?0:t,night,level)
-    if(!menu&&!reduce&&!inside&&Math.abs(now.z-314)<256&&now.x>-585&&now.x<420&&!tideTimer){
+    atmosfera(scene,f.x,now.y,f.z,v,reduce?0:t,level,!menu&&!inside)
+    if(!menu&&!reduce&&!inside&&(ambiente.lluvia||Math.abs(now.z-314)<256&&now.x>-585&&now.x<420)&&!tideTimer){
       tideTimer=setTimeout(()=>{tideTimer=0;wake()},level>1?80:level?145:240)
     }
     if(city.update(f.x,f.z,v,level,f.radius))

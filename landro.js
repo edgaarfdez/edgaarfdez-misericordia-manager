@@ -1,3 +1,4 @@
+import {ambiente} from './ambiente31'
 import * as T from 'three'
 import {sectoresAgua,distanciaTramo} from './atlas31.mjs'
 import close from './ponte1.json'
@@ -80,7 +81,7 @@ const marea={value:0},calidad={value:1}
 // Ciclo visual comprimido. No se usa para navegación, calados ni previsiones reales.
 export function setTide(time,night,level=1){
  clock.value=time*.001;dark.value=night?1:0
- marea.value=.09+.145*Math.sin(time*.001*Math.PI/90)
+ marea.value=ambiente.marea==="alta"?.235:ambiente.marea==="baja"?-.055:.09+.145*Math.sin(time*.001*Math.PI/90)
  calidad.value=level>0?1:0
 }
 export function ria31(data){

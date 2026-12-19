@@ -9,8 +9,10 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
  // Exclusiones explícitas de 0310. Se conserva la firma histórica de todos los demás bytes.
  const fuente=fs.readFileSync('world.js','utf8')
  const anterior=[
+   ["import {ambiente,atmosfera} from './ambiente31'\n",''],
+   ['    atmosfera(scene,f.x,now.y,f.z,v,reduce?0:t,level,!menu&&!inside)\n',''],
    ['setTide(reduce?0:t,night,level)','setTide(t,night)'],
-   ['Math.abs(now.z-314)<256&&now.x>-585&&now.x<420','Math.abs(now.z-357)<200&&now.x>-224&&now.x<188'],
+   ['(ambiente.lluvia||Math.abs(now.z-314)<256&&now.x>-585&&now.x<420)','Math.abs(now.z-357)<200&&now.x>-224&&now.x<188'],
    ['level>1?80:level?145:240','level>1?65:120'],
    ['version: "0.31.0"','version: "0.11.1"'],
    ['Viveiro-0310.json','Viveiro-050.json']
