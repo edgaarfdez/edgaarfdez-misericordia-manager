@@ -1,3 +1,4 @@
+import {suelo} from './altimetria'
 import {recorta,area2} from './atlas31.mjs'
 
 // Sustituir solo la cara vertical preexistente. Mantener el contorno cartográfico
@@ -35,13 +36,13 @@ export function talud31(b,p,i,suelo){
 }
 // Juntas longitudinales y transversales en viario20. Se subdivide la cara
 // original sin superponer pavimento, ocupar calzada ni desplazar el bordillo.
-export function paseo31(b,p,name){
+export function paseo31(b,p,name,jardin=false){
  if(!['acera','borde','zona'].includes(name))return false
  const x=(p[0][0]+p[1][0]+p[2][0])/3,z=(p[0][2]+p[1][2]+p[2][2])/3
  const sur=x< -113&&z<126&&z> -35, norte=x>207&&x<382&&z>354&&z<427
- if(!sur&&!norte)return false
+ if(!sur&&!norte&&!jardin)return false
  const verde=name==='zona',borde=name==='borde'
- const ang=norte?-.24:x< -455?-.64:x< -221?-.207:x< -165?.09:.32
+ const ang=jardin?(x< -213?-.385:-.038):norte?-.24:x< -455?-.64:x< -221?-.207:x< -165?.09:.32
  const c=Math.cos(ang),s=Math.sin(ang)
  const coord=([a,,d])=>(a*c+d*s)/(verde?4.7:borde?.88:1.55)
  const dist=([a,,d])=>(d*c-a*s)/(verde?3.7:1.12)
@@ -71,6 +72,7 @@ export function paseo31(b,p,name){
 // Conservar aleros y vanos orientativos, sustituir el volumen genérico con
 // tapa plana por cuatro faldones con cumbrera sobre el eje largo.
 export function ameixoa(b,p,h,fine){
+ const cota=Math.min(...p.map(([x,z])=>suelo(x,z)))
  const pared=0xe6d7bd,marco=0xf5ebd6,pizarra=0x505664
  const mix=(a,c,t)=>a.map((v,i)=>v+(c[i]-v)*t)
  const at=([x,z],y)=>[x,y,z]
@@ -86,12 +88,22 @@ export function ameixoa(b,p,h,fine){
   if(i===2)b.quad(A,C,r,s,pizarra)
   if(i%2)b.tri(A,C,i===1?s:r,0x596068)
   b.block(...pt(L/2,h-.17),L,.17,.24,marco,ang)
+  // Encuentro de los cuatro faldones y goterón del alero ya modelado.
+  const R=i===0||i===3?r:s,Q=i===0||i===3?s:r
+  const arista=(U,V)=>{
+   const offset=(p,k)=>[p[0]+k*dz/L,p[1]+.045,p[2]-k*dx/L]
+   b.quad(offset(U,-.08),offset(V,-.08),offset(V,.08),offset(U,.08),0x383e47)
+  }
+  arista(A,R)
+  if(i===0)arista(R,Q)
   if(!fine)continue
+  b.block(...pt(L/2,h-.27,.096),L,.105,.082,0x595957,ang)
   panel(L/2,-.18,L,.67,.011,0x948773)
   panel(L/2,3.21,L,.11,.015,marco)
   for(let j=0;j<3;j++)for(let n=0;n<2;n++){
    const t=L*(j+.5)/3,y=.73+n*3.22
-   if(!n&&i===0)continue // evitar huecos ficticios enterrados en el talud alto
+   const [X,,Z]=pt(t,0,.07)
+   if(!n&&(i===0||suelo(X,Z)-cota>y-.12))continue // evitar huecos ficticios enterrados en el talud alto
    panel(t,y-.1,1.31,1.71,.031,marco)
    panel(t,y,1.11,1.48,.055,0x3c5965)
    panel(t,y,.052,1.49,.072,marco)

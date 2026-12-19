@@ -63,6 +63,18 @@ export function construir(A){
   const h=banda.map(([x,z])=>(lee(x+3,z)+lee(x-3,z)+lee(x,z-3)+lee(x,z+3)+2*lee(x,z))/6)
   banda.forEach(([x,z],i)=>cambios.set(clave(x,z),h[i]))
  }
+ // Segunda difusión limitada a la transición de la calle alta. Mantener el
+ // triángulo exacto de cimentación y la rasante de las dos calles.
+ const borde=[]
+ for(let x=-93;x<=-66;x+=3)for(let z=-3;z<=12;z+=3){
+  if(z<=5.59+(x+60.09)*32.06/81.18+.8)continue
+  if(x>=-78&&x<=-75&&z>=6&&z<=9)continue
+  borde.push([x,z])
+ }
+ for(let k=0;k<8;k++){
+  const h=borde.map(([x,z])=>(lee(x-3,z)+lee(x+3,z)+lee(x,z-3)+lee(x,z+3)+lee(x,z)*3)/7)
+  borde.forEach(([x,z],i)=>cambios.set(clave(x,z),h[i]))
+ }
  // Perfil común hasta la primera sección del tablero muestreada sobre el MDT.
  for(let z=285;z<=330;z+=3){
   const c=centro(z),w=suave((z-285)/18)

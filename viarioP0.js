@@ -72,6 +72,7 @@ export function sectorizar(m,size=52){
    group.idx.push(j)
   }
  }
+ for(const s of map.values()){s.idx=Uint32Array.from(s.idx);if(m.name==='Landro')s.bounds.expandByScalar(.24)}
  const index=new T.BufferAttribute(Uint32Array.from({length:p.count},(_,i)=>i),1).setUsage(T.DynamicDrawUsage)
  g.setIndex(index)
  const frustum=new T.Frustum(),matrix=new T.Matrix4()

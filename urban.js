@@ -1,5 +1,6 @@
+import {zocalo,pizarra} from './apoyo32'
 import {redPeatonal} from './movilidadJuego31'
-import {talud31,ameixoa} from './ribera31'
+import {talud31,ameixoa,paseo31} from './ribera31'
 import {fuente30,estacion30} from './fuente30'
 import {margen} from './margen292'
 import {puente29} from './puente29.mjs'
@@ -103,6 +104,7 @@ export function batch(opciones = {}) {
     else anc.push(fijo, fijo, fijo);
   }
   function quad(a, b, c, d, k) {
+    if((opciones.inmueble||opciones.ancla!=null&&!opciones.puente)&&zocalo(tri,opciones.inmueble,a,b,c,d,k,fijo))return
     tri(a, b, c, k);
     tri(a, c, d, k);
   }
@@ -134,6 +136,27 @@ export function batch(opciones = {}) {
   function mesh() {
     let g = new T.BufferGeometry();
     const fuera = opciones.modelo || soloModelo ? { pos, rgb } : opciones.puente ? puente29(pos,rgb,anc,PASO,PASO_ANCLA) : desplazar(pos, rgb, anc, ALT, opciones.huecos);
+    // Cortar las losas después de desplazar la cara para no rectificar el MDT.
+    if(opciones.jardin){
+      const P=fuera.pos,C=fuera.rgb,N=P.length
+      const emite={tri:(a,b,c,k)=>{
+        if(!colors.has(k))colors.set(k,new T.Color(k).toArray())
+        const v=colors.get(k)
+        P.push(...a,...b,...c);C.push(...v,...v,...v)
+      }}
+      let t=0
+      for(let i=0;i<N;i+=9){
+        if(P[i]< -130.2&&P[i]> -260&&P[i+2]>482&&P[i+2]<523&&
+           (Math.abs(C[i]-new T.Color(0xbdb6a8).r)<.00001||Math.abs(C[i]-new T.Color(0xb7b0a2).r)<.00001)){
+          const q=[0,3,6].map(k=>P.slice(i+k,i+k+3))
+          const [a,b,c]=q
+          if(q.every(([x,y,z])=>x< -130.2&&z>482)&&Math.abs((b[0]-a[0])*(c[2]-a[2])-(b[2]-a[2])*(c[0]-a[0]))>1e-6&&paseo31(emite,q,'acera',true))continue
+        }
+        if(i!==t){P.copyWithin(t,i,i+9);C.copyWithin(t,i,i+9)}
+        t+=9
+      }
+      P.copyWithin(t,N);C.copyWithin(t,N);P.length-=N-t;C.length-=N-t
+    }
     g.setAttribute("position", new T.Float32BufferAttribute(fuera.pos, 3));
     g.setAttribute("color", new T.Float32BufferAttribute(fuera.rgb, 3));
     g.computeVertexNormals();
@@ -149,7 +172,7 @@ export function batch(opciones = {}) {
   return { tri, quad, flat, block, mesh, anchor };
 }
 function base() {
-  let b = batch({ huecos: HUECOS });
+  let b = batch({ huecos: HUECOS, jardin:true });
   b.flat(data.edge,()=>-4.8,0x275662)
   const objetos=batch();mobiliario26(objetos)
   for (let p of data.land) b.flat(p, (z) => -0.16, 0x999e76);
@@ -189,9 +212,9 @@ function base() {
   surface.add(firme)
   surface.castShadow = false;
   surface.userData.suelo = 'base';
-  const bloques=corrales.mesh();bloques.name='Patios_de_manzana';surface.add(bloques);
-  const sueltos=objetos.mesh();sueltos.name='Arbolado_y_mobiliario';surface.add(sueltos);
-  const m = sectorizar(surface);
+  const bloques=corrales.mesh();bloques.name='Patios_de_manzana';surface.add(sectorizar(bloques,22));
+  const sueltos=objetos.mesh();sueltos.name='Arbolado_y_mobiliario';surface.add(sectorizar(sueltos,18));
+  const m = sectorizar(surface,18);
   m.add(sectorizar(ria31(data),82))
   huecoSuelo(m.material);   // 0.25.0: plaza baja y túnel del estribo del puente
   return m;
@@ -336,9 +359,11 @@ export function gate(b) {
   return m;
 }
 function district(rows, fine) {
-  let b = batch(),
+  const opciones={}
+  let b = batch(opciones),
     B = b.block;
   for (let [id, p, x, z, h, f, t, name] of rows) {
+    opciones.inmueble=id
     b.anchor(p?.length>2?rigidoEdificio(p,z,h):rigido(x,z));
     if(id==="219485064"){ameixoa(b,p,h,fine);continue}
     if(estacion30(b,id,p,fine))continue
@@ -434,7 +459,7 @@ function district(rows, fine) {
     }
 
   }
-  const result=b.mesh();return result.geometry.attributes.position.count>2400?sectorizar(result,18):result;
+  const result=b.mesh();return result.geometry.attributes.position.count>1800?sectorizar(result,14):result;
 }
 export const ANCLAS = new Map();
 export function urban(scene) {
@@ -468,7 +493,7 @@ export function urban(scene) {
     const detail=v<120&&level>0
     if(near&&!coast.has(detail)){
       const b=batch();paseo12(b,data,detail,detail)
-      const mesh=b.mesh();mesh.castShadow=false;mesh.userData.suelo='paseo12'
+      const mesh=sectorizar(b.mesh(),18);mesh.castShadow=false;mesh.userData.suelo='paseo12'
       if(detail)mesh.add(copas())
       coast.set(detail,mesh);scene.add(mesh)
     }
@@ -477,7 +502,7 @@ export function urban(scene) {
     if (!fixed.length) {
       const deck=ponte(()=>batch({ancla:anclaPuente(),puente:true}),false),portal=masonry(gate(batch({ancla:rigidoHuella(cuadro(-70.76,519.36,6),519.36,'media')})))
       deck.name="Ponte_Misericordia";portal.name="Porta_Carlos_V"
-      fixed.push(base(),deck,portal);
+      fixed.push(base(),sectorizar(deck,16),portal);
       for(const [id,tris] of Object.entries(pitches)){
         if(id==='r3394133'||id==='r2531121')continue   // cubiertas propias: convento.js y concepcionistas.js
         const raft=batch({ancla:anclaPatio(id)}),h=H(data.courts.find(row=>row[0]===id)[3])+11
@@ -513,7 +538,7 @@ export function urban(scene) {
       for(const part of ['estructura','cubierta','gruta','entorno']){
         const m=conventoConcepcion(part==='entorno'?batch:()=>batch({ancla:anclaConc}),H,part);if(part==='estructura')dress(m);parts.set('r2531121:'+part,m);fixed.push(m)
       }
-      {const q=batch();colegio(q,H);const m=q.mesh();m.name='Cierre_CEIP_Lois_Tobio';parts.set('colegio:cierre',m);fixed.push(m)}
+      {const q=batch();colegio(q,H);const m=q.mesh();sectorizar(m,16);m.name='Cierre_CEIP_Lois_Tobio';parts.set('colegio:cierre',m);fixed.push(m)}
       {const q=batch();huerta(q,H);const m=q.mesh();m.name='Huerta_Concepcionistas';m.userData.suelo='Huerta_Concepcionistas';parts.set('r2531121:huerta',m);fixed.push(m)}
       {const q=batch();noriega(q,H);const m=q.mesh();m.name='Xardins_Noriega_Varela';m.userData.suelo='Xardins_Noriega_Varela';parts.set('noriega:xardins',m);fixed.push(m)}
       {const q=batch();parque(q);const m=q.mesh();m.name='Parque_infantil_Misericordia';parts.set('parque:juegos',m);fixed.push(m)}
@@ -526,7 +551,7 @@ export function urban(scene) {
     if(wharf)wharf.visible=atPort
     const visible=Math.hypot(x+64,Math.max(0,Math.abs(z-400)-91))<radius+22
     const high=visible&&v<125&&level>0
-    if(high&&!zoomBridge){zoomBridge=ponte(()=>batch({ancla:anclaPuente(),puente:true}),true);scene.add(zoomBridge)}
+    if(high&&!zoomBridge){zoomBridge=ponte(()=>batch({ancla:anclaPuente(),puente:true}),true);scene.add(sectorizar(zoomBridge,16))}
     if(zoomBridge)zoomBridge.visible=high
     fixed[1].visible=visible&&!high
     let changed = false;
@@ -546,6 +571,7 @@ export function urban(scene) {
       }
       if (old?.userData.fine === fine) continue;
       let m = district(t.rows, fine); if(fine&&((t.z>550&&t.x> -72&&t.x<270)||(t.x>70&&t.x<275&&t.z<120)))dress(m);
+      if(fine)pizarra(m)
       m.userData.fine = fine;
       if (old) {
         scene.remove(old);

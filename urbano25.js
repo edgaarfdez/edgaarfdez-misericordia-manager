@@ -251,7 +251,7 @@ export function pasoInferior(b) {
   const [sx0, sx1, , sz1] = S
   const fS = rasanteSur
   rampa(sx0, sx1, x => muelleSur(x) + .45, sz1, fS)
-  jardinMuro(sx0, sx1, sz1)
+  jardinMuro(sx0, -71.76, sz1)
   // pretil al río con bolas (Street View de Lamas 2018), siguiendo la rampa
   for (let x = sx0, i = 0; x < sx1 - 1e-6; x += 1.2, i++) {
     const xb = Math.min(sx1, x + 1.2), za = muelleSur(x) + .2, zb = muelleSur(xb) + .2, fa = fS(x), fb = fS(xb)
@@ -279,6 +279,26 @@ export function pasoInferior(b) {
   { const x = -111.24, z = 489.96, f = fS(x)
     for (const dx of [-.65, .65]) b.block(x + dx, f - .16, z, .1, .59, .4, rail)
     b.block(x, f + .4, z, 1.78, .09, .48, 0xa9744d); b.block(x, f + .49, z + .21, 1.78, .4, .08, 0x906044) }
+  // El enlosado superior sobresale de las caras del arco. Cerrar intradós,
+  // canto y extremos en la propia rasante, y devolver el pasamanos sin cortar la acera.
+  for(const [x,interior,zA,zB,dir] of [[-71.76,-70.22,490.09,496.2,-1],[-60.14,-61.22,490.75,491.6,1]]){
+    const Y=(u,z)=>arranque(u,z)+.078+.12*Math.min(1,(501-z)/10)
+    const P=(d,z,h)=>[x-dir*d,Y(x-dir*d,z)+h,z]
+    const L=Math.abs(interior-x),steps=Math.ceil((zB-zA)/.75)
+    for(let i=0;i<steps;i++){
+      const a=zA+(zB-zA)*i/steps,c=zA+(zB-zA)*(i+1)/steps
+      b.quad(P(0,a,-.24),P(L,a,-.24),P(L,c,-.24),P(0,c,-.24),wall2)
+      b.quad(P(0,a,-.24),P(0,c,-.24),P(0,c,-.01),P(0,a,-.01),wall)
+      for(const h of [0,.54,1]){
+        const w=h?.046:.16,H=h?.05:.11,k=h?rail:cope
+        for(const d of [0,w])b.quad(P(d,a,h),P(d,c,h),P(d,c,h+H),P(d,a,h+H),k)
+        b.quad(P(0,a,h+H),P(w,a,h+H),P(w,c,h+H),P(0,c,h+H),k)
+      }
+      if(i%2===0)b.block(...P(.026,a,.07),.05,.95,.05,rail)
+    }
+    b.block(...P(.026,zB,.07),.05,.95,.05,rail)
+    for(const z of [zA,zB])b.quad(P(0,z,-.24),P(L,z,-.24),P(L,z,0),P(0,z,0),wall2)
+  }
   // --- Túnel bajo el estribo ---
   const z0 = P.z0, z1 = P.z1, zc = (z0 + z1) / 2, r = (z1 - z0) / 2, xs = P.xs, xn = P.xn
   for (const zz of [z0, z1]) b.quad([xs, y, zz], [xn, y, zz], [xn, P.arranque, zz], [xs, P.arranque, zz], 0x8f8574)
@@ -318,7 +338,7 @@ export function pasoInferior(b) {
   const fN = rasanteNorte
   rampa(nx0, nx1, () => nz0, nz1, fN)
   muroRampa(nx0, nx1, nz0, fN, -1)
-  muroRampa(nx0, nx1, nz1, fN, 1)
+  muroRampa(-60.14, nx1, nz1, fN, 1)
   void Tn
 }
 
