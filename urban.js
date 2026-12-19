@@ -21,7 +21,7 @@ import {conventoConcepcion} from "./concepcionistas";
 import {colegio,pasoInferior,parque,huecoSuelo,PASO,noriega,huerta,PASO_ANCLA,HUECOS} from "./urbano25";
 import {santaMaria,SM_TREES,SM} from "./santamaria";
 import {santaMariaInterior} from "./santamaria_interior";
-import {convento} from "./convento";
+import {convento,cotaConvento} from "./convento";
 import {sanFrancisco,SF,ATRIO} from "./sanfrancisco";
 import grades from "./categorias.json";
 import extra from "./volumes.json";
@@ -170,8 +170,8 @@ function base() {
   }
   const corrales=batch();patios(corrales,data.courts)
   espacios(b,H,objetos)
-  espacios27(b,H,rigido)
-  espacios28(b,H,rigido)
+  espacios27(b,H,objetos)
+  espacios28(b,H,objetos)
   arboles26(objetos)
   praza(b,H)
   viario(b)
@@ -457,7 +457,9 @@ export function urban(scene) {
         if(sf){
           const floor=dress(sanFrancisco(fijo,row,H,'pavimento'),9);floor.castShadow=false;floor.userData.suelo='atrio';fixed.push(floor)
           // Convento de San Francisco (0.24.0): sustituye al bloque genérico del patio r3394133.
-          const body=dress(convento(fijo,row,H,'estructura')),roof=convento(fijo,row,H,'cubierta'),yard=convento(fijo,row,H,'patios')
+          const cota=cotaConvento(suelo), lote=()=>batch({ancla:0})
+          const pieza=part=>convento(lote,row,H,part,cota,suelo)
+          const body=dress(pieza('estructura')),roof=pieza('cubierta'),yard=pieza('patios')
           parts.set('r3394133:estructura',body);parts.set('r3394133:cubierta',roof);parts.set('r3394133:patios',yard)
           fixed.push(body,roof,yard)
         }

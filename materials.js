@@ -72,7 +72,8 @@ export function finishes(mats, random) {
     });
   };
   gen("stone", [190, 165, 136], 12, 6, 32, 0.14);
-  gen("roof", [70, 76, 83], 23, 16, 24, 0.095);
+  gen("roof", [49, 55, 62], 23, 16, 16, 0.045);
+  mats.roof.roughness=.97;
   gen("walk", [177, 169, 157], 13, 8, 19, 0.08);
   gen("floor", [158, 147, 136], 9, 9, 24, 0.08);
   for (let c of [0xd4a048, 0x966739, 0x9a7747])

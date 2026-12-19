@@ -1,3 +1,4 @@
+import {fuera,bateria} from './apoyo291'
 import mesh from './viario20.json'
 import {dentroNoriega,dentroHuerta} from './urbano25'
 const losa=[0xbdb6a8,0xb7b0a2]
@@ -10,6 +11,7 @@ function point(x,z,h){
  return [x,Math.max(0,z-540)*.08+y,z]
 }
 export function viario(b,part){
+ if(!part||part==='Calzadas')bateria(b)
  for(const [name,c,h,v] of mesh.surfaces){
   if(name==="grada" && part!=="Calzadas"){
    for(let i=0;i<v.length;i+=6){
@@ -29,7 +31,8 @@ export function viario(b,part){
    }
    // 0.25.0: Xardíns de Noriega Varela enlosados en granito (el césped va en franjas, urbano25.js).
    if(park&&dentroNoriega((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))k=losa[(i/6)%2|0]
-   b.tri(point(v[i],v[i+1],hh),point(v[i+2],v[i+3],hh),point(v[i+4],v[i+5],hh),k)
+   const p=[0,2,4].map(j=>point(v[i+j],v[i+j+1],hh))
+   fuera(p,q=>{for(let j=2;j<q.length;j++)b.tri(q[0],q[j-1],q[j],k)})
   }
  }
  if(part==='Calzadas')return
@@ -37,7 +40,9 @@ export function viario(b,part){
  for(let i=0;i<w.length;i+=6){
   const [x,z,u,v,lo,hi]=w.slice(i,i+6)
   if(dentroHuerta((x+u)/2000,(z+v)/2000))continue
-  b.quad(point(x,z,hi),point(x,z,lo),point(u,v,lo),point(u,v,hi),0xa79f8f)
+  fuera([point(x,z,hi),point(x,z,lo),point(u,v,lo),point(u,v,hi)],q=>{
+    for(let j=2;j<q.length;j++)b.tri(q[0],q[j-1],q[j],0xa79f8f)
+  })
  }
 }
 

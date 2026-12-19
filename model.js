@@ -106,20 +106,39 @@ export function build(scene) {
   function arc(x, y, z, r, t, c, start = 0, len = pi) {
     put(new T.TorusGeometry(r, t, r<.2?6:8, r<.2?16:28, len), c, x, y, z, start);
   }
-  function roof(x, y, z, w, d, h) {
-    let q = Math.atan2(h, w / 2);
-    for (let s of [-1, 1])
-      box(
-        x + (s * w) / 4,
-        y + h / 2,
-        z,
-        Math.hypot(w / 2, h) + 0.22,
-        0.16,
-        d + 0.28,
-        "roof",
-        -s * q,
-      );
-    box(x, y + h, z, 0.23, 0.22, d + 0.32, 0x64636a);
+  // Sección continua de alero a alero. La cumbrera ya no cruza dos cajas.
+  function roof(x,y,z,w,d,h,extremo=null) {
+    const r=w/2, L=z-d/2-.14, R=extremo??(z+d/2+.14)
+    const V=(a,b,c)=>new T.Vector3(x+a,y+b,c)
+    const A=V(0,h,L), B=V(0,h,R)
+    function cara(a,b,c){
+      const g=new T.BufferGeometry().setFromPoints([a,b,c])
+      g.setAttribute('uv',new T.Float32BufferAttribute([0,0,1,0,0,1],2))
+      g.computeVertexNormals()
+      put(g,'roof',0,0,0)
+    }
+    function tablero(a,b,c){
+      const abajo=v=>v.clone().add(new T.Vector3(0,-.16,0))
+      cara(a,b,c);cara(abajo(c),abajo(b),abajo(a))
+    }
+    function canto(a,b){
+      const u=a.clone(),v=b.clone();u.y-=.16;v.y-=.16
+      cara(a,v,u);cara(a,b,v)
+    }
+    for(const f of [-1,1]){
+      const a=V(f*r,0,L),b=V(f*r,0,R)
+      if(f>0){tablero(A,B,b);tablero(A,b,a);canto(a,b);canto(A,a)}
+      else {tablero(A,b,B);tablero(A,a,b);canto(b,a);canto(a,A)}
+      if(extremo===null)f>0?canto(b,B):canto(B,b)
+      else {
+        const c=V(0,0,R+r)
+        // El faldón frontal comparte exactamente la arista de las dos vertientes.
+        const e=V(f*r,0,R+r)
+        if(f>0){tablero(B,e,b);tablero(B,c,e);canto(b,e);canto(e,c)}
+        else {tablero(B,b,e);tablero(B,e,c);canto(e,b);canto(c,e)}
+      }
+    }
+    box(x,y+h,(L+R)/2,.23,.22,R-L,0x44474b)
   }
   function windowAt(x, y, z, w, h) {
     box(x, y, z, w + 0.32, h + 0.36, 0.18, trim);
@@ -190,8 +209,7 @@ export function build(scene) {
   }
   layer="Sacristia";
   patio({box,col,put,T,white,iron,wood,trim})
-  roof(7.37,6.03,-.73,6.38,14.68,1.35)
-  hip(7.37,6.04,6.45,6.38,6.38,1.35)
+  roof(7.37,6.03,-.73,6.38,14.68,1.35,6.45)
   box(7.35, 5.94, 9.43, 6.2, 0.18, 0.35, trim);
   windowAt(6.7, 4.52, 9.45, 1.32, 1.45);
   windowAt(6.7, 1.99, 9.45, 0.98, 0.62);
@@ -748,6 +766,9 @@ export function build(scene) {
     g.remove(...shadows);g.add(combined)
     for(const part of parts)part.dispose()
   }
+  // Los vértices se entregan en coordenadas mundiales con el MDT aplicado.
+  groups.terrain.userData.altimetriaHecha=true
+  groups.streets.userData.altimetriaHecha=true
   batch(groups);
   for(const mesh of groups.ceiling.children){
     mesh.material=mesh.material.clone()

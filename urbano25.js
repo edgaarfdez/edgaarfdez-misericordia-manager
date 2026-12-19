@@ -34,12 +34,12 @@ function seg(b, H, ax, az, bx, bz, gate, verde = false) {
     b.block(x, y0 + .6, z, step + .02, .07, .32, coping, a)           // albardilla
     }
     // panel de malla: marco y varillas
-    const w = step - .42, m1 = verde ? 0x3e6a4c : zinc, m2 = verde ? 0x4a7656 : zinc2, yb = verde ? .55 : .7
+    const margen = verde ? .035 : .21, w = step - 2*margen, m1 = verde ? 0x3e6a4c : zinc, m2 = verde ? 0x4a7656 : zinc2, yb = verde ? .55 : .7
     b.block(x, y0 + yb, z, w, .05, .05, m1, a)
     b.block(x, y0 + 1.86, z, w, .05, .05, m1, a)
     b.block(x, y0 + 1.28, z, w, .03, .04, m2, a)
     for (let k = 1; k < Math.round(w / .2); k++) {
-      const [px, pz] = at(s0 + .21 + k * w / Math.round(w / .2))
+      const [px, pz] = at(s0 + margen + k * w / Math.round(w / .2))
       b.block(px, y0 + yb, pz, .022, 1.86 - yb, .022, m2, a)
     }
   }

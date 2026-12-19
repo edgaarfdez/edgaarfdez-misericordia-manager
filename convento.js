@@ -23,6 +23,23 @@ const SC = { u0: 9.8, u1: 27.4, v0: 13.1, v1: 30.6 }          // claustro sur (j
 const NC = { u0: 38.8, u1: 54.7, v0: 13.0, v1: 31.5 }         // patio norte (enlosado)
 const GAL = 3.0                                               // fondo de las pandas del claustro sur
 
+// Cota propia del convento. El atrio de la iglesia queda más bajo que sus patios.
+export function cotaConvento(suelo) {
+  const { xz } = frame(null, 0, null, SF)
+  let maxima = -Infinity
+  for (let u = 6; u <= 68; u += 1) {
+    for (let v = 0; v <= 43; v += 1) {
+      if (OUT.some(([a, b], i) => {
+        const [c, d] = OUT[(i + 1) % OUT.length]
+        return (c - a) * (v - b) < (d - b) * (u - a)
+      })) continue
+      maxima = Math.max(maxima, suelo(...xz(u, v)))
+    }
+  }
+  for (const [u, v] of OUT) maxima = Math.max(maxima, suelo(...xz(u, v)))
+  return maxima + .15
+}
+
 function structure(b, F) {
   const { B, Q, G, face, prism } = F
   // Muro exterior (fachadas oeste, norte y este) desde el terreno hasta el alero.
@@ -222,8 +239,11 @@ function courts(b, F) {
   for (const v of [17.3, 20.6, 23.9, 27.2]) tree(52.6, v, .55)
 }
 
-export function convento(batch, row, H, part) {
-  const h = H(row[3]), b = batch(), F = frame(b, h, H, SF)
+export function convento(batch, row, H, part, cota, suelo) {
+  const b = batch()
+  const F = cota === undefined
+    ? frame(b, H(row[3]), H, SF)
+    : frame(b, cota - F0, H, { ...SF, suelo })
   if (part === 'estructura') structure(b, F)
   else if (part === 'cubierta') roofs(b, F)
   else if (part === 'patios') courts(b, F)

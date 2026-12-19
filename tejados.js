@@ -31,6 +31,8 @@ const meshes = list => {
 
 export function tejados() {
   const entries = new Map()
+  // El grupo de la capilla ya incorpora su cota local del MDT.
+  const cotas = new WeakMap()
 
   function register(cfg) {
     const e = {
@@ -102,7 +104,8 @@ export function tejados() {
       for (const o of e.ocultar()) {
         if (!o) continue
         o.visible = k < 1
-        o.position.y = 5.5 * k
+        if (!cotas.has(o)) cotas.set(o, o.position.y)
+        o.position.y = cotas.get(o) + 5.5 * k
         for (const m of meshes([o])) {
           const mat = m.material
           const fade = k > 0 && k < 1

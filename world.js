@@ -11,7 +11,7 @@ import * as T from "three";
 import { IN as SMI, SM_FIGURES } from "./santamaria_interior";
 import { SM } from "./santamaria";
 import { SF } from "./sanfrancisco";
-import { CONV } from "./convento";
+import { cotaConvento } from "./convento";
 import { build } from "./model";
 import { tejados } from "./tejados";
 import { PRIMERA_PERSONA } from "./config";
@@ -290,11 +290,10 @@ export function world(canvas, onSelect, marker) {
   });
   // 0.25.0: claustros del convento de San Francisco (galerías y patios desde la cámara isométrica).
   {
-    const sfRow=mapData.courts.find(r=>r[0]==='r3394133')
     roofs.register({
       id: "claustros-sf", nombre: "Claustros de San Francisco", landmark: 11,
       marco: SF, rect: [5.6, 68.6, -.8, 43.6],
-      suelo: H(sfRow[3])+CONV.F0+anclaTemplo(mapData.buildings.find(r=>r[0]==='151229065')), luz: 21, factor: 0.34, minCorte: 2.9, maxCorte: 7.4, poche: 0xe8e3d6,
+      suelo: cotaConvento(suelo), luz: 21, factor: 0.34, minCorte: 2.9, maxCorte: 7.4, poche: 0xe8e3d6,
       ocultar: () => [city.part("r3394133", "cubierta")],
       cortar: () => [city.part("r3394133", "estructura")],
       mostrar: () => [],

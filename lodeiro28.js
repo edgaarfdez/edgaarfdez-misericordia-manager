@@ -1,3 +1,5 @@
+import {superficie} from './superficies29'
+import {rigido} from './altimetria'
 import D from './lodeiro28.json'
 const white=0xece9df,iron=0x46525b,stone=0xb6aea1,glass=0x50687a
 export function lodeiro(b,id,H,fine,part='todo'){
@@ -98,24 +100,23 @@ export function lodeiro(b,id,H,fine,part='todo'){
  }
  return true
 }
-export function espacios28(b,H,anclar){
+export function espacios28(b,H,objetos=b){
  if(D.blocks.length===4){
-  // Un único asiento para la estructura de la marina. Los cuatro apoyos
-  // prolongan su base hasta el terreno sin combar las vigas superiores.
-  if(anclar)b.anchor(Math.max(...D.blocks.map(([x,z])=>anclar(x,z))))
+  // Los cuatro apoyos y las vigas comparten el desplazamiento del pórtico.
+  objetos.anchor(Math.min(...D.blocks.map(([x,z])=>rigido(x,z))))
   const top=7.6+Math.max(...D.blocks.map(([x,z])=>H(z)))
   for(const [x,z] of D.blocks){
-   b.block(x,H(z),z,.73,.71,.9,0x363838);b.block(x,H(z)+.6,z,.43,top-H(z)-.6,.41,0x2d669c)
+   objetos.block(x,H(z),z,.73,.71,.9,0x363838);objetos.block(x,H(z)+.6,z,.43,top-H(z)-.6,.41,0x2d669c)
   }
   for(const [j,k] of [[0,1],[2,3],[0,2],[1,3]]){
    const [x,z]=D.blocks[j],[u,v]=D.blocks[k]
-   b.block((x+u)/2,top-.24,(z+v)/2,Math.hypot(u-x,v-z)+.36,.63,.54,0x326b9c,Math.atan2(v-z,u-x))
+   objetos.block((x+u)/2,top-.24,(z+v)/2,Math.hypot(u-x,v-z)+.36,.63,.54,0x326b9c,Math.atan2(v-z,u-x))
   }
-  if(anclar)b.anchor()
  }
- for(const [color,h,vs] of D.green)b.tri(...vs.map(([x,z])=>[x,H(z)+h,z]),color)
+ objetos.anchor()
+ for(const [color,h,vs] of D.green)superficie(b,H,vs,h,color)
  for(const [x,z] of D.lights){
-  b.block(x,H(z),z,.105,5.1,.105,iron);b.block(x,H(z)+5,z,.62,.17,.27,0xd1d2c8)
+  objetos.block(x,H(z),z,.105,5.1,.105,iron);objetos.block(x,H(z)+5,z,.62,.17,.27,0xd1d2c8)
  }
  for(const [g,h,k] of D.lines)g.slice(1).forEach(([u,v],j)=>{
   const [x,z]=g[j],n=Math.ceil(Math.hypot(u-x,v-z)/2.65)
@@ -130,20 +131,20 @@ export function espacios28(b,H,anclar){
   }
  })
  for(const [x,z,r] of D.trees){
-  if(anclar)b.anchor(anclar(x,z))
   const y=H(z)
-  b.block(x,y-.15,z,.2,1.24*r,.2,0x765844)
+  objetos.anchor(rigido(x,z))
+  objetos.block(x,y-.15,z,.2,1.24*r,.2,0x765844)
   function crown(k,m){
    const t=k*Math.PI/4+m*.19,q=Math.PI*m/5,R=r*Math.sin(q)*(.91+.08*Math.sin(3*t+x))
    return [x+R*Math.cos(t),y+r*(1.73-Math.cos(q)),z+R*Math.sin(t)]
   }
   for(let k=0;k<8;k++)for(let m=0;m<5;m++){
    const a=crown(k,m),c=crown(k+1,m),d=crown(k+1,m+1),e=crown(k,m+1),color=[0x3d5a39,0x4b6945,0x527949,0x69884b,0x849e60][m]
-   if(m)b.tri(a,c,d,color)
-   if(m<4)b.tri(a,d,e,color)
+   if(m)objetos.tri(a,c,d,color)
+   if(m<4)objetos.tri(a,d,e,color)
   }
-  if(anclar)b.anchor()
  }
+ objetos.anchor()
 }
 export function export28(scene,batch,H){
  for(const [id,m] of Object.entries(D.models)){

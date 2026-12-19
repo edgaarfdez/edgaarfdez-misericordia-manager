@@ -665,9 +665,9 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.29.0");
+      h("Misericordia Manager · 0.29.1");
       p(
-        "Relieve / Relevo · MDT05 © Instituto Geográfico Nacional (IGN) · CC BY 4.0",
+        "Relieve / Relevo · MDT50cm-cob3 y MDT02-cob2 · IGN/CNIG · CC BY 4.0 scne.es",
       );
       p(
         t(
@@ -675,8 +675,12 @@ function open(id) {
           "Versión local de desenvolvemento. Economía e calendario simulados. Planta de referencia de OpenStreetMap. Alturas, contorna e interior aproximados.",
         ),
       );
-      p("Three.js · MIT / Lucide · ISC / Web Audio");
+      p("Three.js · MIT / Lucide · ISC / fflate · MIT / Web Audio");
       for (let [name, url] of [
+        [
+          "IGN · Modelos digitales de elevaciones",
+          "https://centrodedescargas.cnig.es/CentroDescargas/modelos-digitales-elevaciones",
+        ],
         [
           "© OpenStreetMap · ODbL 1.0",
           "https://www.openstreetmap.org/copyright",

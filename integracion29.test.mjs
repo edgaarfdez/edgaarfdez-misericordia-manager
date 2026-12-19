@@ -7,7 +7,7 @@ import {A} from './audit/altimetria/cargar.mjs'
 const json=f=>JSON.parse(fs.readFileSync(f))
 test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara y tejados',()=>{
  const original=Buffer.from(fs.readFileSync('world.js','utf8').replace("import {recorrido29} from './recorrido29.mjs'\n",'').replace("  const path = recorrido29(T,routePath,transitable);\n","  const path = new T.CurvePath();\n  routePath.slice(1).forEach(([x, z], i) => {\n    const [u, v] = routePath[i];\n    path.add(\n      new T.LineCurve3(\n        new T.Vector3(u, transitable(u, v).y + 0.93, v),\n        new T.Vector3(x, transitable(x, z).y + 0.93, z),\n      ),\n    );\n  });\n"))
- assert.equal(createHash('sha1').update('blob '+original.length+'\0').update(original).digest('hex'),'19a05e2552af9dc51d74fa282c972ad13f43886f')
+ assert.equal(createHash('sha1').update('blob '+original.length+'\0').update(original).digest('hex'),'196adb3a41856ade7ad23c05fc47fe302a824196')
  for (const [f,id] of [
  [
   "atlas.geojson",
@@ -59,7 +59,7 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
  ],
  [
   "tejados.js",
-  "617077227dbb05f273a9ac791b980543fd43e783"
+  "16fb5a0751e9c487f4433ed2a7d59d282a6934dd"
  ]
 ]) {
    const b=fs.readFileSync(f)
