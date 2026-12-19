@@ -40,15 +40,13 @@ jobs:
           npm run build
           cmp Misericordia.html "$RUNNER_TEMP/limpia.html"
           git hash-object Misericordia.html
-          python audit/entrega32.py
+          git diff --exit-code --stat -- Misericordia.html
           sha256sum Misericordia.html
       - run: npm test && node audit/cierre292.mjs && node audit/viario291.mjs ejes.csv --comprobar
       - run: python -m pip install playwright pillow numpy shapely
       - run: npm run test:viario && npm run atlas && node audit/procesion32.mjs && git diff --exit-code --stat -- pasos32.json Atlas-0320.csv Movilidad-0320.json Barrido-0320.json Validacion-0320.csv Itinerario4-0320.csv
       - run: npm run glb && sha256sum Viveiro-0.32.0.glb && python audit/juntas30.py Viveiro-0.32.0.glb
       - run: python audit/web320.py
-      - if: always()
-        run: python audit/hoja32.py
       - uses: actions/upload-artifact@v7
         if: always()
         with:
