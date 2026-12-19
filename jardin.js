@@ -16,7 +16,7 @@ export function jardin(group,batch,local,rand,materialize){
   for(let j=0;j<3;j++)line([u,v,u+5,v],.64+j*.14,.11,.08,0x92613b)
   for(let j of [1,4])line([u+j,v,u+j,v+1.4],0,.49,.09,iron)
  }
- for(let a of [[-8,426,35,442,61,450,165,470,187,478],[10,443,25,576,77,640,130,658],[434,359,520,364,510,705],[352,586,351,618,417,619,425,475],[517,734,526,528,695,532],[439,373,430,665],[195,609,178,631,210,664,233,678,267,638]]){
+ for(let a of [[10,443,25,576,77,640,130,658],[434,359,520,364,510,705],[352,586,351,618,417,619,425,475],[517,734,526,528,695,532],[439,373,430,665]]){
   line(a,0,.81,.26,0xdbd3bc);line(a,.81,.1,.34,0xab9d80)
   for(let y of [1,1.71])line(a,y,.05,.05,iron)
   let p=path(a)
@@ -25,11 +25,28 @@ export function jardin(group,batch,local,rand,materialize){
    for(let j=0;j<n;j++)b.block(x+(u-x)*j/n,.89,z+(v-z)*j/n,.036,.96,.036,iron)
   }
  }
+ // La finca mantiene la huella de la villa. Las dos caras a la calle y a la capilla
+ // siguen las alineaciones del inventario y se cierran con fábrica continua.
+ const finca=path([195,609,178,631,210,664,233,678,267,638])
+ function muro(P,h,t){
+  for(let i=1;i<P.length;i++){
+   const [x,z]=P[i-1],[u,v]=P[i],L=Math.hypot(u-x,v-z),a=Math.atan2(v-z,u-x)
+   b.block((x+u)/2,-.34,(z+v)/2,L,h+.34,t,0xdbd3bc,a)
+   b.block((x+u)/2,h,(z+v)/2,L,.085,t+.05,0xab9d80,a)
+  }
+ }
+ muro(finca,1.71,.26)
+ // No cruzar el fondo de saco 571714418. El muro termina por el lado del parque.
+ muro([local([-8,426]),[13.85,-67.44],[15.4,-64.1],local([61,450]),local([187,478])],1.71,.26)
  // 0.25.0: se retiran las doce plazas oblicuas pintadas y sus ocho coches. Duplicaban la batería
  // perpendicular de viarioP0 (marcas de ribeira14.json), invadían el césped y la acera, y los coches
  // (girados 0,69 rad sobre plazas de 2,62 m) se atravesaban entre sí y con los de district.js.
- for(let [x,z] of path([550,416,536,595,521,705,429,683,286,407,125,410,262,622,221,786,489,760,655,691])){
+ for(let [x,z] of path([550,416,536,595,521,705,286,407,125,410,655,691])){
   b.block(x,.03,z,.11,5.25,.11,iron);b.block(x,5.25,z,.67,.13,.59,0xebe4ce)
+ }
+ // Farolas antes situadas sobre el eje y el acceso de servicio. Anclaje al margen interior.
+ for(const [x,z] of [[-13.84,84.14],[-4.2,56.15]]){
+  b.block(x,-.12,z,.11,5.4,.11,iron);b.block(x,5.25,z,.67,.13,.59,0xebe4ce)
  }
  // 0.25.0: se retira el árbol [281,611] delante de la fachada de la capilla, a petición del usuario.
  // Árboles medidos por copas. Ramas y grupos de follaje con profundidad y luz.
@@ -46,7 +63,7 @@ export function jardin(group,batch,local,rand,materialize){
    }
   }
  }
- for(let [u,v,r] of [[271,506,6.1],[291,412,4],[283,384,4],[280,344,4],[296,313,2.7],[361,482,3],[396,515,3],[396,485,3.8],[147,638,4.5],[88,663,3],[43,701,5],[6,642,4],[21,589,5],[12,504,4],[58,579,3],[493,678,4.6],[472,676,4.5],[544,412,5],[526,483,3],[523,534,3.7],[747,610,3.6],[686,618,2.6],[186,491,1.9],[276,717,1.6],[261,742,1.7],[379,649,1.6],[404,657,1.9],[202,475,2.5]])tree(...local([u,v]),r,2.1+r*1.72)
+ for(let [u,v,r] of [[271,506,6.1],[291,412,4],[283,384,4],[280,344,4],[296,313,2.7],[361,482,3],[396,515,3],[396,485,3.8],[147,638,4.5],[88,663,3],[43,701,5],[6,642,4],[21,589,5],[12,504,4],[58,579,3],[493,678,4.6],[472,676,4.5],[544,412,5],[526,483,3],[523,534,3.7],[747,610,3.6],[686,618,2.6],[186,491,1.9],[379,649,1.6],[404,657,1.9],[202,475,2.5]])tree(...local([u,v]),r,2.1+r*1.72)
  let branch=new T.InstancedMesh(new T.CylinderGeometry(.42,1,1,7),new T.MeshLambertMaterial({color:0x594637}),branches.length),o=new T.Object3D()
  branches.forEach(([a,b,r],i)=>{
   let A=new T.Vector3(...a),B=new T.Vector3(...b)

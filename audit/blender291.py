@@ -9,8 +9,8 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(src))
 def comprobar():
  meshes=[o for o in bpy.context.scene.objects if o.type=='MESH']
- assert len(meshes)==827
- assert sum(len(o.data.polygons) for o in meshes)==1945082
+ assert len(meshes)==826
+ assert sum(len(o.data.polygons) for o in meshes)==1948863
 comprobar()
 bpy.ops.wm.save_as_mainfile(filepath=str(dst),compress=True)
 bpy.ops.wm.open_mainfile(filepath=str(dst))

@@ -14,12 +14,12 @@ const brick = 0x8f4b38, brick2 = 0x9c5641, coping = 0xb9b2a6, zinc = 0x9aa2a4, z
 export const COLEGIO = {
   // 0.25.0b: el recinto llega a la acera de la LU-540 (Street View, agosto de 2026: murete de hormigón y
   // malla verde), de modo que la cuña de césped con la palmera queda dentro del colegio.
-  tramos: [[50.2, 152.66], [4.86, 197.37], [-5.13, 172.01], [-31.56, 181.82], [-38.6, 183.6], [-31.9, 150.5], [-27.0, 131.0], [-23.0, 113.5], [9.41, 107.65]],
+  tramos: [[50.2, 152.66], [4.86, 197.37], [-5.13, 172.01], [-31.56, 181.82], [-38.6, 183.6], [-31.9, 150.5], [-27.0, 131.0], [-23.0, 113.5]],
   verde: 3,   // desde este tramo, cierre de hormigón y malla verde
   porton: { tramo: 0, t: .355, ancho: 3.3 },
 }
 
-function seg(b, H, ax, az, bx, bz, gate, verde = false) {
+function seg(b, H, ax, az, bx, bz, gate, verde = false, enlace = false) {
   const L = Math.hypot(bx - ax, bz - az), a = Math.atan2(bz - az, bx - ax), dx = (bx - ax) / L, dz = (bz - az) / L
   const at = s => [ax + dx * s, az + dz * s]
   const y = s => H(at(s)[1])
@@ -46,6 +46,7 @@ function seg(b, H, ax, az, bx, bz, gate, verde = false) {
   // pilares de ladrillo en cada junta (también en los extremos)
   for (let i = 0; i <= n; i++) {
     const s = i * step
+    if (enlace && i === 0) continue
     if (gate && s > gate[0] + .1 && s < gate[1] - .1) continue
     const [x, z] = at(s)
     if (verde) { b.block(x, y(s) + .5, z, .07, 1.45, .07, 0x3e6a4c, a); continue }
@@ -71,6 +72,10 @@ function seg(b, H, ax, az, bx, bz, gate, verde = false) {
 }
 
 export function colegio(b, H) {
+  // Enlace con el cierre del paseo de tramos.js. La prolongación transversal
+  // que cruzaba la explanada del pabellón se ha eliminado del trazado.
+  seg(b,H,50.2,152.66,82.43,135.33,null,false,true)
+
   const T = COLEGIO.tramos
   for (let i = 0; i < T.length - 1; i++) {
     const [ax, az] = T[i], [bx, bz] = T[i + 1], L = Math.hypot(bx - ax, bz - az)

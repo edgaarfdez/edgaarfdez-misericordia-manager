@@ -22,6 +22,12 @@ with sync_playwright() as pw:
   print(name,errors,flush=True)
  click('new');click('skip')
  assert p.evaluate("()=>[...document.querySelectorAll('canvas')].some(c=>!!c.getContext('webgl2'))")
+ for i in range(1,7):
+  click('layers')
+  option=p.locator('#town option').filter(has_text='Revisión '+str(i)+' ·')
+  p.locator('#town').select_option(option.get_attribute('value'))
+  p.wait_for_timeout(2100)
+  snap('anexo'+str(i))
  for i in [14,13,12,0]:
   click('layers')
   p.locator('#town').select_option(str(i))

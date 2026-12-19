@@ -1,4 +1,3 @@
-import {penumbra} from './sombra'
 import {rigidoHuella} from './altimetria'
 import * as T from 'three'
 import houses from './manzanas.json'
@@ -275,6 +274,6 @@ export function barrio(scene,batch){
   materialize(b,name,0,ancla);materialize(r,name+' · cubierta',1,ancla)
  }
  jardin(group,batch,local,rand,materialize)
- penumbra(group,local,rand)
+ // La antigua lámina de sombra de 330 m atravesaba las cubiertas al aplicar el MDT.
  return group
 }

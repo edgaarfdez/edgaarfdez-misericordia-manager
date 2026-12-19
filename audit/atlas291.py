@@ -26,7 +26,7 @@ def write(f,ls):
  with (out/f).open('w',encoding='utf-8-sig') as file:csv.writer(file,delimiter=';').writerows(ls)
 axes=rows(out/'Ejes-0291.csv')[1:]
 tags={k:[] for k in cells}
-for x,z,name in [(0,0,'Capilla'),(7,0,'Sacristía'),(12,-19,'Anexos'),(-23,113.5,'Cierre verde'),(-38.6,183.6,'Cierre verde'),(9.41,107.65,'Cierre verde')]+[(31.65,-11.74-i*2.52,'Coche '+str(i)) for i in [1,3,4,7,8]]:
+for x,z,name in [(0,0,'Capilla'),(7,0,'Sacristía'),(12,-19,'Anexos'),(-23,113.5,'Cierre verde'),(-38.6,183.6,'Cierre verde'),(-32,25,'Isleta'),(-60.09,5.59,'Paso 1'),(-109.67,23.07,'Paso 2'),(66,144,'Cierre colegio'),(14,-67,'Muro'),(-6,11,'Atrio'),(-14,84,'Alumbrado')]+[(31.65,-11.74-i*2.52,'Coche '+str(i)) for i in [1,3,4,7,8]]:
  tags[cell(x,z)].append(name)
 atlas=rows('Cuadriculas-0280.csv')
 print({k:v for k,v in tags.items() if v})

@@ -1,3 +1,4 @@
+import {ajustarEntorno} from './entorno291'
 import {fuera,bateria} from './apoyo291'
 import mesh from './viario20.json'
 import {dentroNoriega,dentroHuerta} from './urbano25'
@@ -11,6 +12,7 @@ function point(x,z,h){
  return [x,Math.max(0,z-540)*.08+y,z]
 }
 export function viario(b,part){
+ const ajuste=ajustarEntorno(b,mesh,part)
  if(!part||part==='Calzadas')bateria(b)
  for(const [name,c,h,v] of mesh.surfaces){
   if(name==="grada" && part!=="Calzadas"){
@@ -24,6 +26,7 @@ export function viario(b,part){
   const park=name==='zona'||name==='jardin'||name==='acera'
   for(let i=0;i<v.length;i+=6){
    let k=c,hh=h
+   if(ajuste.trata(name,v,i))continue
    // 0.25.0b: huerta de las Concepcionistas sin el bucle de servicio (césped).
    if(name!=='zona'&&name!=='jardin'&&dentroHuerta((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000)){
     if(name==='pintura')continue
@@ -39,6 +42,7 @@ export function viario(b,part){
  const w=mesh.walls
  for(let i=0;i<w.length;i+=6){
   const [x,z,u,v,lo,hi]=w.slice(i,i+6)
+  if(ajuste.pared(x,z,u,v))continue
   if(dentroHuerta((x+u)/2000,(z+v)/2000))continue
   fuera([point(x,z,hi),point(x,z,lo),point(u,v,lo),point(u,v,hi)],q=>{
     for(let j=2;j<q.length;j++)b.tri(q[0],q[j-1],q[j],0xa79f8f)

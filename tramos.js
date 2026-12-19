@@ -217,7 +217,8 @@ export function paseo12(b,data,fine=true,foliage=false){
   for(let i=0;i<count;i++)B(...p(i*L/count,.43),.064,1.62,.064,metal,a)
   for(let j=0;j<6;j++)B(...p(L/2,.49+.3*j),L,.024,.024,metal,a)
  })
- for(const [id,type,x,z] of data.items){
+ for(const [id,type,X,Z] of data.items){
+  const [x,z]=id==="3364327871"?[X,Z+1.05]:[X,Z]
   if(!furniture.has(id))continue
   let nearest=Infinity,a=0
   segments(strip.walk,(L,t,p)=>{

@@ -168,3 +168,33 @@ test('Cubiertas: pendientes positivas, sin caras duplicadas ni degeneradas',()=>
   assert(!m.material.transparent)
  }
 })
+test('La sombra de perímetro no atraviesa el patio',()=>{
+ assert.equal(scene.getObjectByName('Oclusión en el perímetro'),undefined)
+})
+test('Cierre escolar continuo con apoyos cada 25 cm de muestreo',()=>{
+ const grupo=scene.getObjectByName('Cierre_CEIP_Lois_Tobio')
+ grupo.updateWorldMatrix(true,true)
+ for(let i=1;i<147;i++){
+  const t=i/147,x=50.2+t*32.23,z=152.66-t*17.33
+  const r=new T.Raycaster(new T.Vector3(x,30,z),new T.Vector3(0,-1,0))
+  assert(r.intersectObject(grupo,true).length>0,'hueco '+i)
+ }
+})
+import {ajustarEntorno,pasos291} from '../entorno291.js'
+test('Dos pasos en los nodos peatonales y caras horizontales sin degeneración',()=>{
+ const mesh=JSON.parse(read(new URL('../viario20.json',import.meta.url)))
+ const areas=[0,0]
+ const b={quad(){},tri(a,c,d,color){
+  const area=((d[0]-a[0])*(c[2]-a[2])-(d[2]-a[2])*(c[0]-a[0]))/2
+  assert(area>0)
+  if(color!==0xf3efe0)return
+  const i=pasos291.findIndex(([x,z])=>Math.hypot(x-a[0],z-a[2])<5)
+  assert(i>=0)
+  areas[i]+=area
+ }}
+ const ajuste=ajustarEntorno(b,mesh)
+ for(const [name,,,v] of mesh.surfaces)
+  for(let i=0;i<v.length;i+=6)ajuste.trata(name,v,i)
+ console.log('Pintura por paso en m²',areas)
+ for(const [i,n] of [7,11].entries())assert(Math.abs(areas[i]-n*3.55*.39)<.1)
+})

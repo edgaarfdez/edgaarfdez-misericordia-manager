@@ -167,45 +167,18 @@ export function build(scene) {
   }
   const parts = elements({ box, col, windowAt });
   district({ box, put, col, ball, street, mats, layer: (k) => (layer = k) });
-  box(-3, -0.011, 12.8, 20, 0.064, 5.9, "walk");
-  for (let i = 0; i < 19; i++)
-    box(-11 + i, 0.052, 13.21, 0.984, 0.16, 0.28, "stone");
-  const apron = new T.Shape(
-    [
-      [-13, 9.6],
-      [-10, 9.6],
-      [-10, 12.95],
-      [7.1, 12.95],
-      [10.23, 9.4],
-      [14.5, 9.4],
-      [13.2, 11.38],
-      [5.3, 15.46],
-      [-13, 18.3],
-    ].map(([x, z]) => new T.Vector2(x, -z)),
-  );
-  put(new T.ShapeGeometry(apron).rotateX(-pi / 2), "walk", 0, -0.021, 0);
-  for (let x = -10; x <= 5; x += 1.17)
-    box(
-      x,
-      0.038,
-      15.16 - (x + 2) * 0.215,
-      1.12,
-      0.018,
-      0.118,
-      0xf0eee4,
-      0,
-      0.212,
-    );
-  for (let x of [-11.2, 6.85]) box(x, 0.143, 12.68, 0.7, 0.027, 0.29, iron);
+  // Atrio y acera comparten borde y rasante en viarioP0. Solo se conserva el mobiliario.
+  for (let x of [-11.2, 4.85]) box(x, 0.091, 12.68, 0.7, 0.027, 0.29, iron);
   for (let i = 0; i < 9; i++)
-    for (let x of [-11.2, 6.85])
-      box(x + i * 0.067 - 0.27, 0.16, 12.68, 0.021, 0.01, 0.218, 0x716955);
+    for (let x of [-11.2, 4.85])
+      box(x + i * 0.067 - 0.27, 0.108, 12.68, 0.021, 0.01, 0.218, 0x716955);
 
-  box(-2, 0.04, 11.31, 18, 0.18, 3.8, "walk");
+
   for (let x = -10; x < 8; x += 1.85) {
-    col(x, 0.5, 12.95, 0.072, 0.76, iron, 0.05);
-    ball(x, 0.9, 12.95, 0.093, iron);
-    col(x, 0.2, 12.95, 0.117, 0.17, iron);
+    const bz=Math.min(12.95,15.46-.6065*x)
+    col(x, 0.5, bz, 0.072, 0.76, iron, 0.05);
+    ball(x, 0.9, bz, 0.093, iron);
+    col(x, 0.2, bz, 0.117, 0.17, iron);
   }
   layer="Sacristia";
   patio({box,col,put,T,white,iron,wood,trim})
