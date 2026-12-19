@@ -76,3 +76,12 @@ test('Los muros cierran las dos caras laterales bajo las losas sin tapar la boca
   assert(ray.intersectObject(paso).length>0,[x,y,z].join(','))
  }
 })
+
+test('Los cortes de cimentación corresponden a desvíos del apoyo superiores a 1 cm',()=>{
+ const b=JSON.parse(fs.readFileSync('Barrido-0320.json'))
+ const ids=Object.keys(b.apoyos)
+ assert(ids.length>0)
+ const porCelda=fs.readFileSync('Atlas-0320.csv','utf8').trim().split(/\r?\n/).slice(1).flatMap(f=>f.split(';')[7].split(' ').filter(Boolean))
+ assert.deepEqual(ids.sort(),porCelda.sort())
+ for(const h of Object.values(b.apoyos))assert(Number.isFinite(h)&&h>.01)
+})

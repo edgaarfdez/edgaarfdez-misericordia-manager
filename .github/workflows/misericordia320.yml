@@ -40,7 +40,7 @@ jobs:
           npm run build
           cmp Misericordia.html "$RUNNER_TEMP/limpia.html"
           git hash-object Misericordia.html
-          git diff --exit-code --stat -- Misericordia.html
+          python audit/entrega32.py
           sha256sum Misericordia.html
       - run: npm test && node audit/cierre292.mjs && node audit/viario291.mjs ejes.csv --comprobar
       - run: python -m pip install playwright pillow numpy shapely

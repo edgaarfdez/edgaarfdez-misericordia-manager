@@ -47,7 +47,7 @@ for(const r of rows.slice(1)){
  const mod=[ids.length?'Cimentaciones':'',k==='E1'?cambios.E1:'',...(extra[k]||[])].filter(Boolean)
  const s=info[k]
  const aguaSolo=tipo==='Agua'
- atlas.push([k,estado,tipo,c.edificios.length,aguaSolo?'No aplica':c.edificios.length?'Parcial':'Sin edificios asignados','Pendiente',estado==='Perfeccionada'?'Heredado · revisado':mod.length?'En curso':'Pendiente',ids.join(' '),mod.join(' · ')||'Sin edición localizada',aguaSolo?'Marea visual':'MDT heredado · control de sector',b.resumen[k]||0,s?.contactos||0,(s?.m||0).toFixed(2),(s?.principal||0).toFixed(2),area.toFixed(2),'Descarte espacial · sin FPS individual',aguaSolo?'Contrastar mareas y reflejo':r[10],r[11], 'Sin validación definitiva',mod.length?'En segundo pulido':'Pendiente de contraste documental'])
+ atlas.push([k,estado,tipo,c.edificios.length,aguaSolo?'No aplica':c.edificios.length?'Parcial':'Sin edificios asignados','Pendiente',estado==='Perfeccionada'?'Heredado · revisado':mod.length?'En curso':'Pendiente',ids.join(' '),[...new Set(mod)].join(' · ')||'Sin edición localizada',aguaSolo?'Marea visual':'MDT heredado · control de sector',b.resumen[k]||0,s?.contactos||0,(s?.m||0).toFixed(2),(s?.principal||0).toFixed(2),area.toFixed(2),'Descarte espacial · sin FPS individual',aguaSolo?'Contrastar mareas y reflejo':r[10],r[11], 'Sin validación definitiva',mod.length?'En segundo pulido':'Pendiente de contraste documental'])
 }
 assert.equal(atlas.length,65)
 const csv=(p,q)=>fs.writeFileSync(p,'\ufeff'+q.map(r=>r.map(t=>String(t).replaceAll(';',',')).join(';')).join('\n')+'\n')
