@@ -57,6 +57,15 @@ export function construir(A){
    cambios.set(k,h+(entrada(A,z)-h)*f)
   }
  }
+ // Encuentro con la Travesía. Las rampas y la bóveda conservan su propio nivel.
+ const fin=mediaEje(A,490),pendiente=(fin-mediaEje(A,488))/2
+ for(let z=486;z<=498;z+=3)for(let x=-78;x<=-54;x+=3){
+  const a=A.suelo(x,z)
+  const w=suave((11-Math.abs(x+66))/4)*suave((z-486)/3)*suave((501-z)/6)
+  if(z>=495&&x>=-69&&x<=-66)continue
+  const nivel=fin+(z-490)*pendiente
+  cambios.set(clave(x,z),a+(nivel-a)*w)
+ }
  const y=(x,z)=>cambios.get(clave(x,z))??A.suelo(x,z)
  function suelo(x,z){
   if(!zona(x,z))return A.suelo(x,z)
@@ -64,7 +73,7 @@ export function construir(A){
   return u+v<=1?(1-u-v)*y(i,j)+u*y(i+3,j)+v*y(i,j+3):
    (u+v-1)*y(i+3,j+3)+(1-u)*y(i,j+3)+(1-v)*y(i+3,j)
  }
- function zona(x,z){return x>=-168&&x<=-36&&z>=-54&&z<=48||x>=-90&&x<=0&&z>=102&&z<=333}
+ function zona(x,z){return x>=-81&&x<=-51&&z>=483&&z<=501||x>=-168&&x<=-36&&z>=-54&&z<=48||x>=-90&&x<=0&&z>=102&&z<=333}
  return {...A,suelo,correccion:(x,z)=>zona(x,z)?suelo(x,z):A.correccion(x,z),
   esLlano:(x,z)=>!zona(x,z)&&A.esLlano(x,z)}
 }
@@ -76,8 +85,18 @@ export function entrada(A,z){
   for(let i=-4;i<=4;i++)for(let j=-1;j<=1;j++)h+=A.altitud(x+j*1.5,t+i*1.5)
   return h/27-A.Y0
  }
- const a=media(-56.78,289.88),b=media(-64.4,336)
- const m=(media(-58.37,302.62)-a)/12.74,n=(media(-64.4,338)-b)/2
+ const a=media(-56.78,289.88),b=mediaEje(A,336)
+ const m=(media(-58.37,302.62)-a)/12.74,n=(mediaEje(A,338)-b)/2
  const L=336-289.88,t=(z-289.88)/L
  return a+(b-a)*t*t*(3-2*t)+L*t*(1-t)*(m*(1-t)-n*t)
+}
+
+// Primeros tramos curvos de city.bridge. Muestrear sobre el tablero y no en el lecho.
+export function mediaEje(A,z){
+ const x=z<342.12?-60.28-2.06*(z-320.84)/21.28:
+  z<362.68?-62.34-1.47*(z-342.12)/20.56:
+  z<384.39?-63.81-.59*(z-362.68)/21.71:-64.4
+ let s=0
+ for(let dz=-6;dz<=6;dz+=1.5)for(let dx=-1.5;dx<=1.5;dx+=1.5)s+=A.altitud(x+dx,z+dz)
+ return s/27-A.Y0
 }

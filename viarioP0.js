@@ -1,3 +1,4 @@
+import {tableroUrbano,paseoD2} from './enlace30'
 import {ajustarEntorno} from './entorno291'
 import {fuera,bateria} from './apoyo291'
 import mesh from './viario20.json'
@@ -11,7 +12,7 @@ function point(x,z,h){
  const y=h===198?.078+.120*apron-.026*Math.min(1,Math.max(0,(z-540)/5)):h===61?.04+.021*apron:h/1000
  return [x,Math.max(0,z-540)*.08+y,z]
 }
-export function viario(b,part){
+export function viario(b,part,salida){
  const ajuste=ajustarEntorno(b,mesh,part)
  if(!part||part==='Calzadas')bateria(b)
  for(const [name,c,h,v] of mesh.surfaces){
@@ -35,6 +36,11 @@ export function viario(b,part){
    // 0.25.0: Xardíns de Noriega Varela enlosados en granito (el césped va en franjas, urbano25.js).
    if(park&&dentroNoriega((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))k=losa[(i/6)%2|0]
    const p=[0,2,4].map(j=>point(v[i+j],v[i+j+1],hh))
+   if(name==='acera'&&paseoD2(b,p))continue
+   if(salida&&['acera','borde','pintura','asfalto'].includes(name)&&tableroUrbano(p)){
+    salida.tri(...p,k)
+    continue
+   }
    fuera(p,q=>{for(let j=2;j<q.length;j++)b.tri(q[0],q[j-1],q[j],k)})
   }
  }

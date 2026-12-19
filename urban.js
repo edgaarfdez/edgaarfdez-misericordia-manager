@@ -1,3 +1,4 @@
+import {fuente30,estacion30} from './fuente30'
 import {margen} from './margen292'
 import {puente29} from './puente29.mjs'
 import {lodeiro,espacios28} from './lodeiro28'
@@ -151,6 +152,7 @@ function base() {
   for (let p of data.land) b.flat(p, (z) => -0.16, 0x999e76);
   // Terrain east of the break in grade is clipped in the generator
   b.flat(data.hill, (z) => H(z) - 0.12, 0xb7ac94);
+  fuente30(b)
   for(const tri of data.tide)b.tide(tri);
   for (let p of data.shore){
     const construido=margen(b,p)
@@ -184,9 +186,15 @@ function base() {
   espacios28(b,H,objetos)
   arboles26(objetos)
   praza(b,H)
-  viario(b)
+  const salida=batch()
+  viario(b,undefined,salida)
   paseo(b,H,data,objetos)
   let surface = b.mesh();
+  const firme=salida.mesh()
+  firme.name='Enlace_Travesia'
+  firme.userData.suelo='base'
+  firme.castShadow=false
+  surface.add(firme)
   surface.castShadow = false;
   surface.userData.suelo = 'base';
   const bloques=corrales.mesh();bloques.name='Patios_de_manzana';surface.add(bloques);
@@ -199,35 +207,33 @@ export function fits(w, h) {
   return w <= 3.9 && h <= 3.2 + Math.sqrt(4 - (w * w) / 4);
 }
 export function gate(b) {
+  const granito=0xb5a98f, arista=0xd3c2a3
   const { block: B } = b;
   for (let s of [-1, 1]) {
-    B(s * 3.42, 0, 0, 2.84, 10.6, 4.55, stone);
-    for (let y of [0, 2.98, 5.65, 9.98, 10.46])
+    B(s * 3.42, 0, 0, 2.84, 9.88, 4.55, stone);
+    for (let y of [0, 2.98, 5.65])
       B(s * 3.45, y, 0, 3, 0.23, 4.89, 0xcbbb9e);
     B(4.22 * s, 0, 0, 1.36, 11.3, 5, 0xa38a68);
-    for (let i = 0; i < 5; i++)
-      B(
-        s * 4.22,
-        11.3 + i * 0.42,
-        0,
-        1.6 - i * 0.3,
-        0.43,
-        1.6 - i * 0.3,
-        stone,
-      );
+    B(s*4.22,11.30,0,1.6,.12,1.6,0xcbbb9e)
+    remate(s*4.22,11.42,0,1.6,1.6,2.08)
     B(s * 2.7, 6.6, -2.36, 1.06, 1.45, 0.3, 0x796451);
   }
-  B(0, 5.2, 0, 4.04, 5.5, 4.54, stone);
+  B(0, 5.2, 0, 4, 4.68, 4.54, stone);
   for (let i = 0; i < 24; i++) {
     let p = (j, r, z) => [
       r * Math.cos((j * Math.PI) / 24),
       3.2 + r * Math.sin((j * Math.PI) / 24),
       z,
     ];
-    for (let z of [-2.26, 2.26]) {
+    for (let z of [-2.27, 2.27]) {
       let a = p(i, 2, z),
         c = p(i + 1, 2, z);
-      b.quad(a, c, [c[0], 5.24, z], [a[0], 5.24, z], stone);
+      if(i!==11)b.tri(a,c,[c[0],5.2,z],stone)
+      if(i!==12)b.tri(a,[c[0],5.2,z],[a[0],5.2,z],stone)
+      // Canto de las dovelas. Mismos 24 sectores que la bóveda.
+      b.quad(p(i,2.52,z),p(i+1,2.52,z),p(i+1,2.52,z*1.05),p(i,2.52,z*1.05),0x897761)
+      b.quad(p(i,2.06,z*1.05),p(i+1,2.06,z*1.05),p(i+1,2.06,Math.sign(z)*2.4),p(i,2.06,Math.sign(z)*2.4),0xd3c2a3)
+      b.quad(p(i,2,Math.sign(z)*2.4),p(i+1,2,Math.sign(z)*2.4),p(i+1,2.06,Math.sign(z)*2.4),p(i,2.06,Math.sign(z)*2.4),0xcbbb9e)
       b.quad(
         p(i, 2, z * 1.05),
         p(i + 1, 2, z * 1.05),
@@ -247,8 +253,6 @@ export function gate(b) {
   for (let y of [5.82, 9.88, 10.58]) B(0, y, 0, 8.2, 0.26, 4.93, 0xd3c2a3);
   B(0, 6.52, -2.33, 2.75, 2.94, 0.37, 0x8c7557);
   B(0, 6.87, -2.53, 1.85, 2.18, 0.16, 0xc9b089);
-  for (let j = -4; j <= 4; j++)
-    for (let z of [-2, 2]) B(j * 0.85, 10.83, z, 0.49, 0.64, 0.47, stone);
   for (let side of [-1, 1]) {
     for (let j = 0; j < 14; j++)
       B(side * 4.22, j * 0.69, -2.52, 1.42, 0.054, 0.15, 0x947f60);
@@ -268,14 +272,10 @@ export function gate(b) {
     B(0, 6.3 + j * 0.14, -2.59, 0.66 + j * 0.32, 0.14, 0.25, 0xc0a37c);
   for (let j of [-1, 0, 1]) B(j * 0.53, 7, -2.64, 0.065, 1.9, 0.08, 0xaa906c);
   for(let side of [-1,1]){
-    for(let j=0;j<21;j++){
-      const p=(k,r)=>[r*Math.cos(k*Math.PI/21),3.2+r*Math.sin(k*Math.PI/21),2.32*side]
-      b.quad(p(j,2),p(j+.98,2),p(j+.98,2.46),p(j,2.46),j%2?0xc1aa8d:0xb8a186)
-    }
     for(let k=1;k<11;k++)for(let f of [-1,1])B(3.43*f,k*.53,side*2.292,2.8,.021,.028,0x817361)
   }
   for(let f of [-1,1])for(let row=0;row<2;row++){
-    const u=f*(1.93+row*.55),y=8.52-row*1.03
+    const u=f*1.83,y=8.52-row*1.03
     for(let i=0;i<20;i++){
       const pt=(j,r)=>[u+r*Math.cos(j*Math.PI/10),y+r*Math.sin(j*Math.PI/10),-2.412]
       b.quad(pt(i,.248),pt(i+1,.248),pt(i+1,.333),pt(i,.333),0xd3be98)
@@ -283,12 +283,9 @@ export function gate(b) {
     }
   }
   // Recessed parapet openings, moulded shield surround and interior paving
-  for(let i=-3;i<=3;i++)B(i*.96,10.18,-2.36,.097,.25,.26,0x453e34)
+  for(let i=0;i<3;i++)B(0,9.12+i*.108,-2.61,2.63+i*.23,.094,.28,0xc8b497)
   for(let f of [-1,1]){
-    for(let i=0;i<3;i++){
-      B(1.19*f,6.51,-2.54-i*.035,.105+i*.047,2.68,.083,0xc2aa8c)
-      B(0,9.12+i*.108,-2.61,2.63+i*.23,.094,.28,0xc8b497)
-    }
+    for(let i=0;i<3;i++)B(1.19*f,6.51,-2.54-i*.035,.105+i*.047,2.68,.083,0xc2aa8c)
     for(let j=0;j<8;j++)B(f*1.989,.18+j*.39,0,.052,.017,4.52,0x887861)
   }
   for(let i=0;i<8;i++)for(let j=0;j<5;j++)B(-1.6+j*.8,.012,-2.24+i*.62,.786,.031,.607,(i+j)%2?0xa29889:0xb3a99b)
@@ -297,7 +294,49 @@ export function gate(b) {
   B(0,6.05,2.66,3.44,.22,1.06,0xcbbb9e)
   for(let j=-8;j<=8;j++)B(j*.19,6.2,3.12,.044,.86,.04,iron)
   B(0,7.03,3.12,3.17,.06,.065,iron)
-  coronacion(b)
+  // A Mariña Lucense, /es/puerta-de-carlos-v. Seis troneras y tres torres.
+  // Se conservan cotas de 0140. Anchuras interpretativas. Se sustituyen las
+  // dos hileras contradictorias de la fachada y los siete parches oscuros.
+  // El paso superior queda abierto en las seis luces, también en el GLB.
+  const coronas=[-2.91,-1.94,-.97,.97,1.94,2.91]
+  let desde=-3.54
+  for(const x of [...coronas,3.54+.08]){
+    const hasta=x-.08
+    B((desde+hasta)/2,10.14,0,hasta-desde,.44,4.54,granito)
+    desde=x+.08
+  }
+  B(0,10.84,0,7.08,.46,4.54,granito)
+  for(const side of [-1,1]){
+    // Reutilizar la composición heráldica simplificada de marina14.
+    for(const y of [5.89,9.95,10.64])B(side*4.22,y,-2.53,1.62,.21,.23,0xbbaa89)
+    for(let j=0;j<13;j++)B(side*(1.32-j*.093),9.38+j*.054,-2.69,.184,.128,.33,0xc5b499)
+    for(let j=0;j<7;j++)B(side*(.33+j*.086),8.6-j*.109,-2.77,.159,.59-j*.032,.14,0xa08c68)
+    // Retornos de la baranda y jambas del camarín de la cara urbana.
+    B(side*1.52,7.03,2.7,.044,.06,.84,iron)
+    for(let j=0;j<4;j++)B(side*1.52,6.27,2.38+j*.19,.044,.76,.04,iron)
+    B(side*.9,6.27,2.43,.16,2.29,.31,0xb9a382)
+    B(side*.9,8.48,2.44,.28,.13,.33,arista)
+  }
+  B(0,8.61,2.44,2.2,.15,.37,arista)
+  for(let j=0;j<8;j++)B(0,7+j*.202,-2.76,.49+Math.min(j,4)*.17,.205,.17,0x8c795d)
+  // Los remates se construyen por secciones continuas, sin bloques
+  // superpuestos en la punta. La base coincide con el cuerpo precedente.
+  function remate(x,y,z,w,d,h){
+    const sec=(t,i,j)=>[x+i*w*(1-.82*t)/2,y+h*t,z+j*d*(1-.82*t)/2]
+    const esquinas=[[-1,-1],[1,-1],[1,1],[-1,1]]
+    for(let k=0;k<4;k++){
+      const a=esquinas[k],c=esquinas[(k+1)%4]
+      b.quad(sec(0,...a),sec(0,...c),sec(1,...c),sec(1,...a),0xc0ad8e)
+    }
+    b.quad(...esquinas.map(a=>sec(1,...a)),arista)
+  }
+  for(const x of coronas){
+    B(x,11.3,-2.03,.66,.33,.59,granito)
+    B(x,11.63,-2.03,.83,.08,.74,arista)
+    remate(x,11.71,-2.03,.83,.74,.38)
+  }
+  B(0,11.3,-2.03,.71,.33,.72,granito)
+  remate(0,11.63,-2.03,.71,.72,1.86)
   let m = b.mesh();
   m.position.set(-70.68, 0, 519.36);
   m.rotation.y = -0.052;
@@ -308,6 +347,7 @@ function district(rows, fine) {
     B = b.block;
   for (let [id, p, x, z, h, f, t, name] of rows) {
     b.anchor(p?.length>2?rigidoEdificio(p,z,h):rigido(x,z));
+    if(estacion30(b,id,p,fine))continue
     if(id==='321495091')campo21(b,H,fine)
     if(lodeiro(b,id,H,fine)||este(b,id,H,fine))continue
     if(norte(b,id,H,fine))continue

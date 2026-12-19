@@ -203,6 +203,29 @@ export function pasoInferior(b) {
       for (let z = Math.ceil(za / 1.2) * 1.2; z < z1; z += 1.2) b.quad([x, f(x) + .004, z], [xb, f(xb) + .004, z], [xb, f(xb) + .004, z + .03], [x, f(x) + .004, z + .03], 0x8e8779)
     }
   }
+  // En el jardín el coronamiento sigue el paseo alto, no la altura del tablero.
+  // Referencia vertical compartida con viarioP0 y la malla IGN en el borde de HUECOS.
+  const jardinAlto = (x,z) => Math.max(rasanteSur(x),arranque(x,z)+.078)
+  const jardinMuro = (x0,x1,z) => {
+    const n=Math.ceil((x1-x0)/1.2)
+    for(let i=0;i<n;i++){
+      const a=x0+i*(x1-x0)/n,c=x0+(i+1)*(x1-x0)/n
+      const u=jardinAlto(a,z),v=jardinAlto(c,z)
+      const tramo=(lo,hi,w,col)=>{
+        const P=(d,h)=>[a,u+h,z+.1+d*w/2],Q=(d,h)=>[c,v+h,z+.1+d*w/2]
+        for (const d of [-1,1]) b.quad(P(d,lo),Q(d,lo),Q(d,hi),P(d,hi),col)
+        b.quad(P(-1,hi),P(1,hi),Q(1,hi),Q(-1,hi),col)
+        b.quad(P(-1,lo),P(1,lo),Q(1,lo),Q(-1,lo),col)
+      }
+      b.quad([a,rasanteSur(a)-.02,z],[c,rasanteSur(c)-.02,z],[c,v,z],[a,u,z],i%2?wall:wall2)
+      tramo(-.04,.08,.4,cope)
+      if(Math.max(u-rasanteSur(a),v-rasanteSur(c))>.55){
+        tramo(1,1.05,.05,rail);tramo(.55,.58,.03,rail)
+        b.block(a,u+.08,z+.1,.04,.92,.04,rail)
+        if(i===n-1)b.block(c,v+.08,z+.1,.04,.92,.04,rail)
+      }
+    }
+  }
   // Muro de contención de altura variable (de f(x) a 0) a lo largo de x, en z fija.
   const muroRampa = (x0, x1, z, f, side) => {
     for (let x = x0; x < x1 - 1e-6; x += 1.2) {
@@ -222,20 +245,29 @@ export function pasoInferior(b) {
   const [sx0, sx1, , sz1] = S
   const fS = rasanteSur
   rampa(sx0, sx1, x => muelleSur(x) + .45, sz1, fS)
-  muroRampa(sx0, sx1, sz1, fS, 1)
+  jardinMuro(sx0, sx1, sz1)
   // pretil al río con bolas (Street View de Lamas 2018), siguiendo la rampa
   for (let x = sx0, i = 0; x < sx1 - 1e-6; x += 1.2, i++) {
     const xb = Math.min(sx1, x + 1.2), za = muelleSur(x) + .2, zb = muelleSur(xb) + .2, fa = fS(x), fb = fS(xb)
     b.quad([x, -4.5, za], [xb, -4.5, zb], [xb, fb + .9, zb], [x, fa + .9, za], 0x8d8371)
     b.quad([x, fa, za + .5], [xb, fb, zb + .5], [xb, fb + .9, zb + .5], [x, fa + .9, za + .5], wall2)
     b.quad([x, fa + .92, za - .06], [xb, fb + .92, zb - .06], [xb, fb + .92, zb + .56], [x, fa + .92, za + .56], cope)
-    if (i % 2 === 0) b.block(x, fa + .92, za + .25, .26, .26, .26, cope)
+    if (i % 2 === 0) bolaGranito(b,x,fa+.92,za+.25,.13,cope)
   }
   // canasta y marcas del 3x3 (foto y ortofoto)
-  b.block(-84, fS(-84) + .004, 488.5, 6.8, .008, .07, 0xc8a12a); b.block(-84, fS(-84) + .004, 492.5, .07, .008, 8, 0xc8a12a)
-  b.block(-80.6, y, 492.5, .14, 3.0, .14, 0x2d3236); b.block(-80.9, y + 2.9, 492.5, .7, .45, 1.1, 0xf1efe8); b.block(-81.3, y + 2.75, 492.5, .4, .03, .4, 0xd9662c)
-  // farolas de fundición junto al pretil
-  for (const x of [-124, -110, -96, -82, -73]) { const z = muelleSur(x) + .9, f = fS(x); b.block(x, f + .9, z, .12, 3.6, .12, rail); b.block(x, f + 4.4, z, .32, .42, .32, 0xfff0c8) }
+  const marca=(a,c,z,w)=>b.quad([a,fS(a)+.008,z],[c,fS(c)+.008,z],[c,fS(c)+.008,z+w],[a,fS(a)+.008,z+w],0xc8a12a)
+  marca(-87.4,-80.6,488.465,.07);marca(-84.035,-83.965,488.535,496.2-488.535)
+  const pista=fS(-80.6)
+  b.block(-80.6,pista,492.5,.14,3,.14,rail)
+  b.block(-80.9,pista+2.9,492.5,.12,.45,1.1,0xf1efe8)
+  b.block(-80.74,pista+2.91,492.5,.27,.09,.08,rail)
+  b.block(-81.04,pista+2.93,492.5,.19,.035,.04,0xd9662c)
+  for(let i=0;i<16;i++){
+    const t=(i+.5)*Math.PI/8
+    b.block(-81.3+.2*Math.cos(t),pista+2.93,492.5+.2*Math.sin(t),.082,.025,.025,0xd9662c,t+Math.PI/2)
+  }
+  // Soportes sobre el paseo, no suspendidos sobre el nivel del pretil.
+  for (const x of [-124,-110,-96,-82,-73]) farolMuelle(b,x,fS(x),muelleSur(x)+.9,rail)
   // fuente de beber y banco de OSM recolocados sobre la rampa
   b.block(-102.18, fS(-102.18) - .15, 491.14, .48, 1.14, .42, 0xaf9575)
   { const x = -111.24, z = 489.96, f = fS(x)
@@ -423,8 +455,10 @@ export function quiosco(b) {
   for (const [cx, , cz] of C) b.block(cx, 2.3, cz, .12, 3.4, .12, ironK)
   for (let i = 0; i < 8; i++) {
     const [ax, , az] = C[i], [bx, , bz] = C[(i + 1) % 8], L = Math.hypot(bx - ax, bz - az), a = Math.atan2(bz - az, bx - ax)
-    for (const h of [2.4, 3.25]) b.block((ax + bx) / 2, h, (az + bz) / 2, L, .05, .05, ironK, a)
-    for (let s = .15; s < L; s += .16) b.block(ax + (bx - ax) * s / L, 2.42, az + (bz - az) * s / L, .025, .82, .025, ironK)
+    // Reservar el desembarco de la escalera existente en la cara X negativa.
+    const abertura=i===3?Math.max(0,az-(z-.5)):L
+    for (const h of [2.4, 3.25]) b.block(ax+Math.cos(a)*abertura/2,h,az+Math.sin(a)*abertura/2,abertura,.05,.05,ironK,a)
+    for (let s = .15; s < abertura; s += .16) b.block(ax + (bx - ax) * s / L, 2.42, az + (bz - az) * s / L, .025, .82, .025, ironK)
     for (let k = 0; k < 6; k++) { const t = (k + .5) / 6; b.block(ax + (bx - ax) * t, 5.45 - .35 * Math.sin(t * pi), az + (bz - az) * t, L / 6 + .02, .05, .05, ironK, a) }
   }
   // cubierta octogonal de madera con alero amplio y remate
@@ -435,27 +469,43 @@ export function quiosco(b) {
   b.block(x, 7.0, z, .16, .7, .16, ironK); b.block(x, 7.65, z, .22, .22, .22, 0xb08d3a)
   b.block(x, 5.35, z, .45, .45, .45, 0xfff3c4)   // farol central
 }
+// Mismo repertorio y estaciones del inventario de 0.25.0. Detalle aproximado.
+function bolaGranito(b,x,y,z,r,col){
+  const pt=(j,i)=>[x+r*Math.sin(j*Math.PI/4)*Math.cos(i*Math.PI/4),y+r*(1-Math.cos(j*Math.PI/4)),z+r*Math.sin(j*Math.PI/4)*Math.sin(i*Math.PI/4)]
+  for(let i=0;i<8;i++){
+    b.tri(pt(0,i),pt(1,i),pt(1,i+1),col)
+    b.tri(pt(4,i),pt(3,i),pt(3,i+1),col)
+    for(let j=1;j<=2;j++)b.quad(pt(j,i),pt(j,i+1),pt(j+1,i+1),pt(j+1,i),col)
+  }
+}
+function farolMuelle(b,x,y,z,iron){
+  for(const [alt,h,d,c] of [[-.08,.37,.28,iron],[.29,.17,.21,iron],[.46,3.8,.12,iron],[4.26,.08,.37,iron],[4.34,.42,.32,0xffefc9],[4.76,.08,.44,iron],[4.84,.12,.12,iron]])b.block(x,y+alt,z,d,h,d,c)
+  for(const dx of [-.16,.16])for(const dz of [-.16,.16])b.block(x+dx,y+4.34,z+dz,.025,.42,.025,iron)
+}
 export function noriega(b, H) {
   const N = NORIEGA, lawn = 0x6f9149, kerb = 0xc9c2b4, gran = 0xc8c1b2, corten = 0x7a3f22, iron = 0x2c3135
   // franjas de césped con bordillo de granito
   for (const p of N.cesped) {
-    b.flat(p, () => .035, lawn)
+    b.flat(p, () => .098, lawn)
     for (let i = 0; i < p.length; i++) {
       const [ax, az] = p[i], [bx, bz] = p[(i + 1) % p.length], L = Math.hypot(bx - ax, bz - az)
-      b.block((ax + bx) / 2, 0, (az + bz) / 2, L, .09, .14, kerb, Math.atan2(bz - az, bx - ax))
+      b.block((ax + bx) / 2, 0, (az + bz) / 2, L, .13, .14, kerb, Math.atan2(bz - az, bx - ax))
     }
   }
   // fuente circular de granito
-  { const { x, z, r } = N.fuente, n = 20
+  { const { x, z, r } = N.fuente, n = 32
+    b.anchor(correccion(x,z))
     for (let i = 0; i < n; i++) {
       const t0 = 2 * Math.PI * i / n, t1 = 2 * Math.PI * (i + 1) / n
       const P = (rr, y, t) => [x + rr * Math.cos(t), y, z + rr * Math.sin(t)]
       b.quad(P(r, 0, t0), P(r, 0, t1), P(r, .55, t1), P(r, .55, t0), gran)
       b.quad(P(r, .55, t0), P(r, .55, t1), P(r - .35, .55, t1), P(r - .35, .55, t0), 0xd5cfc2)
+      b.quad(P(r-.35,.55,t0),P(r-.35,.55,t1),P(r-.35,.38,t1),P(r-.35,.38,t0),0xb2a693)
       b.tri([x, .38, z], P(r - .35, .38, t0), P(r - .35, .38, t1), 0x5e8a93)
     }
     b.block(x, 0, z, .7, .9, .7, gran); b.block(x, .9, z, 1.3, .18, 1.3, gran); b.block(x, 1.08, z, .3, .5, .3, gran)
   }
+  b.anchor()
   // bancos de bloque de granito junto a las franjas de césped (aproximado)
   for (const p of N.cesped) {
     const cx = p.reduce((t, q) => t + q[0], 0) / p.length, cz = p.reduce((t, q) => t + q[1], 0) / p.length
@@ -471,18 +521,28 @@ export function noriega(b, H) {
   // pretil de granito del muelle con bolas (Street View de Lamas 2018 en la plaza del puente)
   for (let i = 0; i < M.length - 1; i++) {
     const [ax, az] = M[i], [bx, bz] = M[i + 1], L = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / L, dz = (bz - az) / L, a = Math.atan2(dz, dx)
-    const ox = dz * -.35, oz = -dx * -.35
-    b.block((ax + bx) / 2 + ox, 0, (az + bz) / 2 + oz, L, .8, .45, 0xb4ab99, a)
-    b.block((ax + bx) / 2 + ox, .8, (az + bz) / 2 + oz, L + .05, .12, .58, 0xc9c1b1, a)
-    for (let s2 = 1; s2 < L; s2 += 4.5) b.block(ax + dx * s2 + ox, .92, az + dz * s2 + oz, .28, .28, .28, 0xc9c1b1)
-  }
-  // farolas de fundición junto al pretil del muelle
-  for (let i = 0; i < M.length - 1; i++) {
-    const [ax, az] = M[i], [bx, bz] = M[i + 1], L = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / L, dz = (bz - az) / L
-    for (let s = 6; s < L; s += 14) {
-      const x = ax + dx * s - dz * -1.6, z = az + dz * s + dx * 1.6
-      b.block(x, 0, z, .14, 4.3, .14, iron); b.block(x, 4.3, z, .36, .5, .36, 0xfff0c8); b.block(x, 4.8, z, .44, .08, .44, iron)
+    const ox = dz * .35, oz = -dx * .35
+    // El MDT cae al agua en el borde. Leer la altura 6 m tierra adentro.
+    const n=Math.ceil(L/2), h=t=>1.5+correccion(ax+dx*t+dz*6,az+dz*t-dx*6)
+    const punto=(t,w,y)=>[ax+dx*t+ox-dz*w,h(t)+y,az+dz*t+oz+dx*w]
+    b.anchor(-1.5)
+    for(let j=0;j<n;j++){
+      const u=j*L/n,v=(j+1)*L/n
+      // Continuidad con la cota interior del enlosado, sobre la franja erosionada del MDT.
+      for(const [a0,a1] of [[.2,1.25],[1.25,2.45],[2.45,3.65],[3.65,4.85],[4.85,5.65]]){
+        const losa=(t,w)=>punto(t,-w,.078*(5.65-w)/5.45)
+        b.quad(losa(u,a0),losa(v,a0),losa(v,a1),losa(u,a1),j%2?0xbdb6a8:0xb7b0a2)
+      }
+      for(const d of [-1,1]){
+        b.quad(punto(u,d*.225,-3.3),punto(v,d*.225,-3.3),punto(v,d*.225,.8),punto(u,d*.225,.8),j%2?0xb4ab99:0xafa692)
+        b.quad(punto(u,d*.29,.8),punto(v,d*.29,.8),punto(v,d*.29,.92),punto(u,d*.29,.92),0xc9c1b1)
+      }
+      b.quad(punto(u,-.29,.92),punto(v,-.29,.92),punto(v,.29,.92),punto(u,.29,.92),0xd2cabb)
     }
+    for(let t=1;t<L;t+=4.5)bolaGranito(b,ax+dx*t+ox,h(t)+.92,az+dz*t+oz,.14,0xc9c1b1)
+    // La normal interior es (-dz,dx) solo para el recorrido creciente en X.
+    for(let t=6;t<L;t+=14)farolMuelle(b,ax+dx*t+dz*1.6,h(t),az+dz*t-dx*1.6,iron)
+    b.anchor()
   }
   // paneles interpretativos de acero corten (foto de Frattini 2022, posiciones aproximadas)
   for (const [x, z, a] of [[-176, 499.5, .3], [-214, 496.5, -.2], [-238, 503, .4]]) {

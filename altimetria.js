@@ -1,4 +1,4 @@
-import {construir,entrada} from './rasantes292.mjs'
+import {construir,entrada,mediaEje} from './rasantes292.mjs'
 // Sistema global de alturas del juego (Operación Viveiro Altimetría). Ver altimetria_nucleo.mjs.
 import { unzlibSync } from 'fflate'
 import datos from './altimetria/terreno.bin'
@@ -85,13 +85,12 @@ export function anclaPuente() {
   if (!perfilPuente) {
     perfilPuente = []
     for (let z = PUENTE.zs; z <= PUENTE.zn; z += 2) {
-      let s = 0, n = 0
-      for (let dz = -6; dz <= 6; dz += 1.5) for (let dx = -1.5; dx <= 1.5; dx += 1.5) { s += altitud(PUENTE.x + dx, z + dz); n++ }
-      perfilPuente.push(s / n - ALT.Y0 - PUENTE.tablero)
+      perfilPuente.push(mediaEje(ALT,z)-PUENTE.tablero)
     }
   }
   return (x, z) => {
     if(z<336)return entrada(ALT,Math.max(303,z))
+    if(z>490)return perfilPuente.at(-1)+(z-490)*(perfilPuente.at(-1)-perfilPuente.at(-2))/2
     const t = Math.min(perfilPuente.length - 1.0001, Math.max(0, (z - PUENTE.zs) / 2)), i = t | 0, f = t - i
     return perfilPuente[i] * (1 - f) + perfilPuente[i + 1] * f
   }

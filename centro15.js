@@ -1,3 +1,5 @@
+import {fachadaCentro,retorno,lateralGaleria,losa} from './frentes30'
+import {rigido} from './altimetria'
 import {casa21,export21} from './chamorro'
 import south from './fg20.json'
 import real from './fg19.json'
@@ -203,6 +205,7 @@ function cuerpo(b,id,H,fine,part){
   }
   if(!s[j]||L<1.3)return
   const front=s[j]===2||id==="195272464"&&j===3, hero=j===0&&(town||lib)
+  const calle=front&&fachadaCentro((x+u)/2,(z+v)/2)
   const cornice=t==='canteria'||lib||town?stone:white
   if(!fine&&!hero&&!front)return
   if(!fine&&!hero&&(lotes[id]||fg[id]||casco[id])&&L<3.6)return
@@ -210,7 +213,15 @@ function cuerpo(b,id,H,fine,part){
    if(front)for(let f=0;f<h;f++){
     const gal=t==='galeria'&&(f===h-1||fg[id]&&f>=2)&&f>0
     const width=gal?L-.2:L*.69
-    if(gal)rect(L/2,top-(h-f)*step+.25,.047,width,2.16,0x889aa5)
+    if(gal){
+     const y=top-(h-f)*step+.25
+     rect(L/2,y,.047,width,2.16,calle?0x536976:0x889aa5)
+     if(calle){
+      const n=Math.ceil(L/.79)
+      for(let k=1;k<n;k++)rect(.13+(L-.26)*k/n,y,.066,.069,2.16,wood)
+      rect(L/2,y+.92,.071,width,.079,wood)
+     }
+    }
     else{const n=Math.max(1,Math.round(L/3));for(let k=0;k<n;k++)rect((k+.5)*L/n,top-(h-f)*step+.38,.047,Math.min(L/n-.18,1.22),1.6,0x47535d)}
    }
    return
@@ -230,10 +241,14 @@ function cuerpo(b,id,H,fine,part){
      const l=(k+.5)*width/7,door=f===0&&k===3,Y=y+(f?.72:door?-.15:.28),ht=door?3.08:f?1.8:2.5
      rect(l,Y-.15,.05,door?2.7:1.55,ht+.35,stone)
      rect(l,Y,.09,door?2.09:1.15,ht,door?0x322c25:glass)
+     // Frentes de cantería del consistorio. Mantener el número de huecos.
+     for(const side of [-1,1])box(l+side*(door?1.18:.675),Y-.15,.094,door?.26:.18,ht+.35,.115,stone)
+     box(l,Y+ht+.04,.115,door?2.7:1.55,.16,.17,stone)
      rect(l,Y,.12,.064,ht,0x755744);rect(l,Y+ht*.7,.13,1.18,.07,white)
      if((f===1&&k===3)||(f===2&&k%2===1)){
       const bw=f===1?4.6:1.97
       box(l,Y-.18,.41,bw,.16,.93,stone);box(l,Y+.72,.86,bw,.071,.08,iron)
+      retorno(pt,b,l,bw,Y+.72,.86,iron)
       for(let m=0;m<=Math.ceil(bw/.19);m++)rect(l+bw*(m/Math.ceil(bw/.19)-.5),Y-.05,.85,.042,.82,iron)
      }
     }
@@ -268,6 +283,7 @@ function cuerpo(b,id,H,fine,part){
    band(base+3.36,.97,.22,stone)
    for(let k=0;k<=42;k++)rect((k+.5)*L/43,base+3.58,.91,.05,1,iron)
    box(L/2,base+4.56,.91,L,.085,.084,iron)
+   retorno(pt,b,L/2,L,base+4.56,.91,iron)
    for(let k=0;k<9;k++)box((k+.5)*L/9,base+2.92,.34,.19,.44,.74,stone)
    band(top-.43,.55,.3,stone)
    box(L/2,top-.12,.13,2.21,1.47,.5,stone)
@@ -287,6 +303,7 @@ function cuerpo(b,id,H,fine,part){
     box(L/2,y+.08,.31,L-.1,step-.12,.66,wood)
     box(L/2,y,.29,L+.04,.14,.91,stone)
     rect(L/2,y+.42,.65,L-.26,step-.77,0x526879)
+    if(calle)lateralGaleria(pt,b,L,y,step,wood,glass)
     const m=Math.ceil(L/.79)
     for(let k=1;k<m;k++)rect(.13+(L-.26)*k/m,y+.36,.662,.069,step-.65,wood)
     for(const dy of [.92,step-1.04])rect(L/2,y+dy,.667,L-.2,.079,wood)
@@ -301,13 +318,21 @@ function cuerpo(b,id,H,fine,part){
     rect(l,Y,.079,W,hh,door?0x553928:[0x344651,0x556b77,0x45535d][(i+f+k)%3])
     if(!fine)continue
     rect(l,Y,.095,.068,hh,wood);rect(l,Y+hh*.69,.103,W,.07,wood)
+    if(calle){
+     // Dar espesor a las jambas y umbrales existentes. Sin rótulos ni nuevos vanos.
+     const marco=shop?wood:t==='canteria'?0x92816d:stone
+     for(const side of [-1,1])box(l+side*(W/2+.065),Y-.11,.078,.108,hh+.26,.12,marco)
+     box(l,Y+hh+.067,.102,W+.24,.115,.16,marco)
+     if(!door&&!bal)box(l,Y-.11,.103,W+.24,.102,.21,marco)
+    }
     if(shop)box(l,y+step-.32,.18,w-.08,.21,.43,[iron,0x743c32,0x345f57][i%3])
     if(bal){
      const bw=Math.min(w-.08,W+.53)
      box(l,y+.02,.26,bw,.11,.69,stone)
      box(l,y+1,.58,bw,.065,.074,iron)
      for(let m=0;m<=8;m++)rect(l+bw*(m/8-.5),y+.12,.58,.041,.88,iron)
-     for(const side of [-1,1])box(l+side*bw/2,y+1,.31,.05,.06,.55,iron)
+     if(calle)retorno(pt,b,l,bw,y+1,.58,iron)
+     else for(const side of [-1,1])box(l+side*bw/2,y+1,.31,.05,.06,.55,iron)
     }else if(!shop)rect(l,Y-.13,.113,W+.32,.105,white)
    }
   }
@@ -328,10 +353,12 @@ export function praza(b,H){
  praza16(b,H)
  for(const [j,v] of paving.entries()){
   const pt=i=>[v[i]/1000,H(v[i+1]/1000)+.014,v[i+1]/1000]
-  for(let i=0;i<v.length;i+=6)b.tri(pt(i),pt(i+2),pt(i+4),[0xd7c6a9,0xcfc2ab,0xb1a48e][j])
+  for(let i=0;i<v.length;i+=6)b.tri(pt(i),pt(i+2),pt(i+4),losa(v,i,j))
  }
  // 0.25.0: posición del monumento según Google Maps (43.6624393, −7.5956267), al norte del centro de la plaza.
  const X=-38.1,Z=562.0,Y=H(Z),B=b.block,bronze=0x46534a
+ // Todas las piezas del bronce y el pedestal comparten la misma cota.
+ b.anchor(rigido(X,Z))
  for(const [w,y,h,k] of [[3.52,-.17,.39,stone],[3.1,.22,.21,0xc3b59f],[2.65,.43,.32,stone],[2.2,.75,.22,0x94846f],[1.88,.97,2.52,0xac9d8b],[2.05,3.49,.18,0x958777],[2.27,3.67,.24,stone],[1.76,3.91,.16,bronze]])B(X,Y+y,Z,w,h,w,k)
  B(X,Y+1.6,Z-.96,.94,1.32,.08,bronze)
  // Silueta de la escultura de Pastor Díaz, con levita y libro.
@@ -349,11 +376,15 @@ export function praza(b,H){
  lathe(0,.04,[[4.55,.39,.245],[5.19,.288,.19],[5.68,.342,.237],[5.87,.39,.202],[6,.113,.1],[6.06,.115,.1]],bronze)
  lathe(0,-.045,[[6,.086,.117],[6.11,.156,.186],[6.29,.185,.19],[6.42,.12,.15],[6.47,0,0]],bronze)
  B(X-.32,Y+5.09,Z-.24,.41,.09,.36,0x656354,.24)
+ b.anchor()
  // Faroles delante de la casa consistorial, fuera del pedestal.
  for(let x of [-67,-62,-48,-43,-38]){
   const y=H(593)
+  b.anchor(rigido(x,593))
   B(x,y,593,.19,3.84,.19,iron);B(x,y,593,.39,.54,.39,iron)
   B(x,y+3.74,593,.58,.13,.58,iron);B(x,y+3.87,593,.44,.69,.44,0xffe6bc);B(x,y+4.56,593,.62,.13,.62,iron)
+  for(const dx of [-.22,.22])for(const dz of [-.22,.22])B(x+dx,y+3.87,593+dz,.043,.69,.043,iron)
+  b.anchor()
  }
 }
 export function lannion(b,H){
