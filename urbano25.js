@@ -298,6 +298,15 @@ export function pasoInferior(b) {
     }
     b.block(...P(.026,zB,.07),.05,.95,.05,rail)
     for(const z of [zA,zB])b.quad(P(0,z,-.24),P(L,z,-.24),P(L,z,0),P(0,z,0),wall2)
+    // Prolongar el muro hasta el frente de la boca bajo el voladizo.
+    // Se termina bajo la losa, sin cerrar la galería del paso inferior.
+    const fondo=dir<0?rasanteSur:rasanteNorte
+    const base=(u,z)=>[u,fondo(u)-.03,z]
+    b.quad(base(x,zB),base(interior,zB),P(L,zB,-.24),P(0,zB,-.24),wall)
+    for(let i=0;i<Math.floor((zB-zA)/.235);i++){
+      const z=zA+(i+.5)*(zB-zA)/Math.floor((zB-zA)/.235)
+      b.block(...P(.026,z,.085),.027,.937,.027,rail)
+    }
   }
   // --- Túnel bajo el estribo ---
   const z0 = P.z0, z1 = P.z1, zc = (z0 + z1) / 2, r = (z1 - z0) / 2, xs = P.xs, xn = P.xn

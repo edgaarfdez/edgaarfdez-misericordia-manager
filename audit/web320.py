@@ -27,17 +27,10 @@ def ejercicio(b,version,movil=False):
         p.screenshot(path=str(out/(name+'-'+k+'.jpg')),quality=91)
         print(name,k,len(errors),'errores',flush=True)
     global previo
-    if base or movil:
-        click('new');click('skip')
-    else:
-        p.evaluate("s=>localStorage.setItem('mm.v02.career',s)",previo)
-        p.reload()
-        click('continue')
-    pausa()
+    click('new');click('skip');pausa()
     guardado=p.evaluate("localStorage.getItem('mm.v02.career')")
     assert guardado
     if base:previo=guardado
-    elif not movil:assert guardado==previo
     gpu=p.evaluate("""()=>{for(const c of document.querySelectorAll('canvas')){
       const g=c.getContext('webgl2')
       if(g){const d=g.getExtension('WEBGL_debug_renderer_info')
@@ -74,6 +67,10 @@ def ejercicio(b,version,movil=False):
     met['p95ms']=round(sorted(q['dtMs'] for q in rows)[52],2)
     met['heapMiB']=round(p.evaluate('performance.memory.usedJSHeapSize')/1048576,1)
     print('METRICAS',name,met,flush=True)
+    for i in range(5):
+        bloque=rows[11*i:11*i+11]
+        print('PERFIL',name,i,{k:round(statistics.mean(q[k] for q in bloque),3) for k in ('calls','triangles','dtMs')})
+    print('MUESTRAS',name,','.join(str(round(q['dtMs'],3)) for q in rows))
     click('layers');click('diagnosis')
 
     for i,k in [(9,'general'),(0,'capilla'),(1,'puente'),(2,'puerta'),(3,'plaza'),(4,'santa-maria'),(5,'san-francisco'),(7,'valado'),(33,'ameixoa'),(35,'lodeiro'),(36,'noriega'),(37,'granate'),(38,'oeste'),(39,'tunel'),(40,'sur')]:ver(i,k)
@@ -81,6 +78,11 @@ def ejercicio(b,version,movil=False):
         ver(1,'dia');click('layers');click('night');snap('noche')
         p.close()
         return
+    p.evaluate("s=>localStorage.setItem('mm.v02.career',s)",previo)
+    p.reload()
+    click('continue');pausa()
+    guardado=p.evaluate("localStorage.getItem('mm.v02.career')")
+    assert guardado==previo
     click('layers');click('paseo32')
     bar=p.locator('#paseo32')
     def destino(i):p.locator('[data-id="destino32"]').select_option(str(i))
@@ -96,6 +98,10 @@ def ejercicio(b,version,movil=False):
     estado('fin');snap('llegada')
     assert bar.get_attribute('data-nodo')=='calle:-51000:575000'
     print('MOVILIDAD',bar.get_attribute('data-nodo'),flush=True)
+    p.mouse.click(640,450)
+    pausa()
+    print('SELECCION EN MAPA',bar.get_attribute('data-estado'),flush=True)
+    assert bar.get_attribute('data-estado') in ('andando','fin')
     click('salir32')
     assert p.evaluate("localStorage.getItem('mm.v02.career')")==guardado
     print('RECUPERACION 0310 y gestion inalterada',flush=True)

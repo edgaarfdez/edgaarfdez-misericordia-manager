@@ -66,3 +66,13 @@ test('Desmontar una cubierta no modifica el terreno ni el paso peatonal',()=>{
   }
  }
 })
+test('Los muros cierran las dos caras laterales bajo las losas sin tapar la boca',async()=>{
+ const {T,scene}=await import('./escena29.mjs')
+ const paso=scene.getObjectByName('Paso_inferior_Ponte')
+ scene.updateMatrixWorld(true)
+ const ray=new T.Raycaster(new T.Vector3(),new T.Vector3(0,0,1),0,.41)
+ for(const [x,z] of [[-71.25,496.2],[-60.7,491.6]])for(let y=-1.3;y<.4;y+=.15){
+  ray.ray.origin.set(x,y,z-.2)
+  assert(ray.intersectObject(paso).length>0,[x,y,z].join(','))
+ }
+})
