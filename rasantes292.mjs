@@ -23,13 +23,38 @@ export function construir(A){
   cambios.set(k,(cambios.get(k)??base)*(1-w)+w*(suma/total-A.Y0))
  }
  for(let z=117;z<=321;z+=3)for(let x=-78;x<=-15;x+=3)
-  seccion(x,z,z,x-centro(z),x>centro(z)?4:6,suave((z-117)/18)*suave((321-z)/15),s=>[centro(s),s])
+  seccion(x,z,z,x-centro(z),x>centro(z)?4:10,suave((z-117)/18)*suave((321-z)/15),s=>[centro(s),s])
  for(let x=-153;x<=-48;x+=3)for(let z=-42;z<=36;z+=3){
   for(const [a,b,m,r,fin] of [[-60.09,5.59,32.06/81.18,7,-51],[-109.67,23.07,2/43.36,6,-57]]){
    // Proteger la planta de granate (manzanas.json) en la ladera.
    if(a===-60.09&&x>=-87&&x<=-72&&z>=6+(x+75)*.39)continue
    const linea=s=>[s,b+(s-a)*m]
    seccion(x,z,x,z-linea(x)[1],r,suave((x+153)/15)*suave((fin-x)/12),linea)
+  }
+ }
+ // Interpolar entre las dos calles en lugar de recortar la ladera contra la huella.
+ for(let x=-126;x<=-54;x+=3){
+  const alto=3*Math.floor((5.59+(x+60.09)*32.06/81.18+4)/3)
+  const bajo=18
+  const get=z=>cambios.get(clave(x,z))??A.suelo(x,z)
+  const a=get(alto),b=get(bajo),w=suave((x+126)/24)*suave((-54-x)/12)
+  for(let z=alto+3;z<bajo;z+=3){
+   // Mantener la cimentación y fundir su contorno en el talud.
+   const u=(x+83.83934)*.929+(z+.227)*.371
+   const v=-(x+83.83934)*.371+(z+.227)*.929
+   const d=Math.max(-u,u-11.11,-v,v-11.52)
+   const f=w*suave((d-1.5)/6)
+   const t=(z-alto)/(bajo-alto)
+   cambios.set(clave(x,z),get(z)*(1-f)+f*(a+(b-a)*t))
+  }
+ }
+ // Perfil común hasta la primera sección del tablero muestreada sobre el MDT.
+ for(let z=285;z<=330;z+=3){
+  const c=centro(z),w=suave((z-285)/18)
+  for(let x=-78;x<=-42;x+=3){
+   const k=clave(x,z),h=cambios.get(k)??A.suelo(x,z)
+   const f=w*suave((14-Math.abs(x-c))/4)
+   cambios.set(k,h+(entrada(A,z)-h)*f)
   }
  }
  const y=(x,z)=>cambios.get(clave(x,z))??A.suelo(x,z)
@@ -42,4 +67,17 @@ export function construir(A){
  function zona(x,z){return x>=-168&&x<=-36&&z>=-54&&z<=48||x>=-90&&x<=0&&z>=102&&z<=333}
  return {...A,suelo,correccion:(x,z)=>zona(x,z)?suelo(x,z):A.correccion(x,z),
   esLlano:(x,z)=>!zona(x,z)&&A.esLlano(x,z)}
+}
+
+// Cotas IGN filtradas sobre el eje del acceso y primera sección estable del puente.
+export function entrada(A,z){
+ const media=(x,t)=>{
+  let h=0
+  for(let i=-4;i<=4;i++)for(let j=-1;j<=1;j++)h+=A.altitud(x+j*1.5,t+i*1.5)
+  return h/27-A.Y0
+ }
+ const a=media(-56.78,289.88),b=media(-64.4,336)
+ const m=(media(-58.37,302.62)-a)/12.74,n=(media(-64.4,338)-b)/2
+ const L=336-289.88,t=(z-289.88)/L
+ return a+(b-a)*t*t*(3-2*t)+L*t*(1-t)*(m*(1-t)-n*t)
 }

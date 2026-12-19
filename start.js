@@ -665,7 +665,7 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.29.2");
+      h("Misericordia Manager · 0.29.3");
       p(
         "Relieve / Relevo · MDT50cm-cob3 y MDT02-cob2 · IGN/CNIG · CC BY 4.0 scne.es",
       );
