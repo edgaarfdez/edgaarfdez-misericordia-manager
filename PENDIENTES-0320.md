@@ -1,0 +1,18 @@
+# Pendientes de la 0.32.0 · Orden de intervención
+
+| Prioridad | Ubicación o sistema | Qué falta y cómo comprobarlo |
+|---|---|---|
+| 1 | D7 · San Francisco desde Alfolíes | Falta gálibo en x 57,45 y z 619,03 y hay contacto con el pavimento en x 55,68 y z 602,54. Revisar la escalera, la altura de origen y el acceso con secciones y fotos. Exigir ida y vuelta por el corredor y rechazo de los muros. El último punto próximo conectado que se midió está en x 41,85 y z 590,112. |
+| 1 | Paso inferior | La galería bajo el tablero entre x −130,19 y −31,36 a z 488,45 pertenece a otro componente. Faltan empalmes de las bocas con la superficie de los paseos. El punto inferior de x −64,76 permanece separado del tablero. Medir ambas rampas antes de conectarlas. |
+| 1 | Red urbana | Resolver los 50 rechazos históricos sin contacto confirmado y revisar las 126 pendientes. Clasificar las interrupciones de los 87 componentes empezando por los más grandes. Revisar el listado de las 271 aristas directas con interferencias, incluidas las trece con desvíos ya operativos. |
+| 1 | Memoria y rendimiento | Medir picos durante la creación de mallas y el cambio de zona, tiempos de CPU y GPU por separado, cuadros lentos, calor y batería en hardware físico. Faltan recorridos largos en varios perfiles, pruebas de sombras, lluvia y mar con GPU real, safari móvil y teléfono Android. |
+| 2 | Bifurcación y cine | Obtener secciones y fotos oblicuas de la casa granate. El desnivel máximo de la muestra se ha reducido. Confirmar la transición hacia la acera, los accesos y la calle alta sin cambiar la cota protegida. |
+| 2 | Puente, Travesía y jardines | Cotejar bordillos y pretiles desde ambos extremos. Levantar el inicio de los jardines, pista, fuente, quiosco, parterres, árboles y mobiliario. El despiece nuevo se apoya en el paseo existente. Sigue siendo provisional la distribución. |
+| 2 | E1 y paseo oeste | Contrastar 219485064 con fotos de ambas calles, altura de alero y cumbrera, plantas, huecos, materiales y acceso. Comparar la costa y los muros a varias mareas. |
+| 2 | Atlas | Hay 23 de las 52 pendientes con intervenciones en esta fase y 29 sin edición localizada. Revisar igualmente las 12 históricas. Faltan alzados, huellas en ladera y fotografías por parcela. Las 64 requieren contraste final de los aspectos aplicables. |
+| 2 | Portales e interiores | Capilla, Santa María y San Francisco tienen referencias de portal desactivadas. Faltan pares de umbrales, circulación interior y alturas verificadas. Sacristía, Casa de Hermandad, local de ensayos, sedes ajenas y dependencias patrimoniales requieren planos o fotos originales suficientes. No sustituir arte provisional sin documentación. |
+| 2 | Itinerario 4 | Comprobar los tramos 56–59, 61 y 62 con la envolvente real de tronos y filas. Medir entradas, salida, giros, esquinas y trayectorias de portadores. Conservar el itinerario aprobado y la cuestión de relevos abierta. |
+| 3 | Personaje | Falta el presidente definitivo, la persistencia, la respuesta a obstáculos dinámicos, el acceso a reuniones y cultos y la lógica común de asistencias. La figura actual tiene escala de prueba y animación mínima. No hay población autónoma. |
+| 3 | Ambiente y decisiones | Integrar más adelante meteorología y mareas con el calendario. Mantener la pausa de encuestas y conciliar el presupuesto inicial solo con confirmación documental. |
+
+Las coordenadas son metros locales del juego en los ejes x y z. Para reproducir los bloqueos se pueden buscar las coordenadas y los identificadores de arista en Validacion-0320.csv. El GLB debe abrirse todavía en Blender para completar la comprobación de importación.
