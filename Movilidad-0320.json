@@ -1,0 +1,482 @@
+{
+  "candidatos": [
+    7062,
+    7059
+  ],
+  "rechazos": {
+    "obstáculo": 193,
+    "pendiente": 126,
+    "agua": 82
+  },
+  "original": {
+    "obstáculo o desnivel · contacto base": 36,
+    "obstáculo o desnivel · contacto inmueble": 99,
+    "obstáculo o desnivel · gálibo": 1,
+    "revisar rasante": 126,
+    "sin contacto en la malla · verificar inventario": 50,
+    "obstáculo o desnivel · contacto Arbolado_y_mobiliario": 4,
+    "obstáculo o desnivel · escalón": 1,
+    "recuperado y barrido": 4,
+    "agua cartografiada": 82
+  },
+  "motivos": {
+    "gálibo": 79,
+    "contacto San_Francisco_pavimento": 4,
+    "contacto base": 89,
+    "contacto inmueble": 35,
+    "contacto San_Francisco_estructura": 1,
+    "escalón": 3,
+    "contacto Concepcionistas_estructura": 2,
+    "contacto Concepcionistas_entorno": 2,
+    "contacto Xardins_Noriega_Varela": 13,
+    "contacto Arbolado_y_mobiliario": 1,
+    "contacto streets": 2,
+    "contacto Cierre_CEIP_Lois_Tobio": 8,
+    "contacto paseo12": 25,
+    "contacto town": 3,
+    "contacto inside": 1,
+    "contacto Cierre_Misericordia": 2,
+    "contacto Misericordia C1 C2 B1": 1
+  },
+  "excluidos": 271,
+  "rodeos": 13,
+  "baja": [],
+  "nodos": 6865,
+  "conexiones": 6814,
+  "metros": 12790.50480003475,
+  "componentes": [
+    3327,
+    645,
+    511,
+    407,
+    351,
+    261,
+    251,
+    147,
+    86,
+    65,
+    52,
+    46,
+    43,
+    38,
+    35,
+    32,
+    31,
+    31,
+    30,
+    27,
+    26,
+    25,
+    24,
+    21,
+    18,
+    18,
+    17,
+    14,
+    13,
+    10,
+    10,
+    10,
+    10,
+    9,
+    9,
+    9,
+    9,
+    8,
+    7,
+    7,
+    7,
+    7,
+    7,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "pruebas": [
+    {
+      "name": "Misericordia",
+      "x": -1.355,
+      "z": 13.533,
+      "nodo": "calle:-1355:13533",
+      "metros": 0,
+      "regreso": 0,
+      "visitas": 1,
+      "dijkstra": 1
+    },
+    {
+      "name": "Paseo de Ameixoá",
+      "x": -210,
+      "z": 32,
+      "nodo": "calle:-209842:31650",
+      "metros": 259.20922533921004,
+      "regreso": 259.20922533921,
+      "visitas": 208,
+      "dijkstra": 271
+    },
+    {
+      "name": "Acceso al puente",
+      "x": -61.5,
+      "z": 302.34,
+      "nodo": "calle:-61500:302340",
+      "metros": 454.5915904318951,
+      "regreso": 454.5915904318947,
+      "visitas": 281,
+      "dijkstra": 570
+    },
+    {
+      "name": "Ponte da Misericordia",
+      "x": -69,
+      "z": 404,
+      "nodo": "tablero:-69280:403833",
+      "metros": 556.7778089054145,
+      "regreso": 556.7778089054137,
+      "visitas": 335,
+      "dijkstra": 643
+    },
+    {
+      "name": "Travesía",
+      "x": -72.38,
+      "z": 497.86,
+      "nodo": "calle:-72380:497860",
+      "metros": 651.6338284037728,
+      "regreso": 651.6338284037716,
+      "visitas": 385,
+      "dijkstra": 691
+    },
+    {
+      "name": "Xardíns de Noriega Varela",
+      "x": -179,
+      "z": 499,
+      "nodo": "calle:-179110:498818",
+      "metros": 796.6151064959114,
+      "regreso": 796.615106495911,
+      "visitas": 741,
+      "dijkstra": 1163
+    },
+    {
+      "name": "Porta de Carlos V",
+      "x": -70.68,
+      "z": 519.365,
+      "nodo": "calle:-70680:519365",
+      "metros": 717.3242419302654,
+      "regreso": 717.3242419302649,
+      "visitas": 471,
+      "dijkstra": 766
+    },
+    {
+      "name": "Praza Maior",
+      "x": -51,
+      "z": 575,
+      "nodo": "calle:-51000:575000",
+      "metros": 781.9338859453909,
+      "regreso": 781.933885945391,
+      "visitas": 531,
+      "dijkstra": 1016
+    },
+    {
+      "name": "Santa María · entorno",
+      "x": -91,
+      "z": 674,
+      "nodo": "calle:-91449:673865",
+      "metros": 894.012710198546,
+      "regreso": 894.0127101985461,
+      "visitas": 723,
+      "dijkstra": 2063
+    },
+    {
+      "name": "San Francisco · Alfolíes",
+      "x": 57.45,
+      "z": 619.03,
+      "nodo": null,
+      "metros": null,
+      "regreso": null
+    },
+    {
+      "name": "Porta do Valado · entorno",
+      "x": -67,
+      "z": 791,
+      "nodo": "calle:-67080:791280",
+      "metros": 992.3887219014025,
+      "regreso": 992.3887219014026,
+      "visitas": 653,
+      "dijkstra": 2933
+    },
+    {
+      "name": "Paso inferior",
+      "x": -64,
+      "z": 488.45,
+      "nodo": "inferior:-64760:488450",
+      "metros": null,
+      "regreso": null
+    }
+  ],
+  "maxG": 0.31257683309840456,
+  "info": {
+    "G5": {
+      "m": 713.7639034857079,
+      "principal": 713.7639034857079,
+      "contactos": 7
+    },
+    "G6": {
+      "m": 497.78873858608557,
+      "principal": 474.3707622394829,
+      "contactos": 0
+    },
+    "E6": {
+      "m": 642.1095614535734,
+      "principal": 595.3880536465628,
+      "contactos": 0
+    },
+    "F6": {
+      "m": 515.1739238467485,
+      "principal": 509.3928102079451,
+      "contactos": 2
+    },
+    "F5": {
+      "m": 640.6019709013069,
+      "principal": 620.1379456711345,
+      "contactos": 18
+    },
+    "D6": {
+      "m": 415.03448941767533,
+      "principal": 123.40144959437464,
+      "contactos": 5
+    },
+    "F7": {
+      "m": 489.8809407452132,
+      "principal": 422.8750456521265,
+      "contactos": 28
+    },
+    "G7": {
+      "m": 177.29717192439747,
+      "principal": 126.03269340965454,
+      "contactos": 2
+    },
+    "E7": {
+      "m": 362.3622695675678,
+      "principal": 305.18516116212567,
+      "contactos": 5
+    },
+    "D7": {
+      "m": 283.6236681158637,
+      "principal": 0,
+      "contactos": 44
+    },
+    "C7": {
+      "m": 397.0998888558981,
+      "principal": 0,
+      "contactos": 12
+    },
+    "D8": {
+      "m": 340.48858284798894,
+      "principal": 0,
+      "contactos": 3
+    },
+    "F8": {
+      "m": 332.1086549825237,
+      "principal": 122.40057563988123,
+      "contactos": 0
+    },
+    "G1": {
+      "m": 84.29005719584877,
+      "principal": 49.2727651047061,
+      "contactos": 0
+    },
+    "C6": {
+      "m": 159.91863165291448,
+      "principal": 0,
+      "contactos": 0
+    },
+    "H6": {
+      "m": 271.55445835132497,
+      "principal": 229.44800365508758,
+      "contactos": 3
+    },
+    "A6": {
+      "m": 120.15495876289849,
+      "principal": 0,
+      "contactos": 0
+    },
+    "B6": {
+      "m": 119.81567720389242,
+      "principal": 0,
+      "contactos": 0
+    },
+    "B7": {
+      "m": 296.82443516358194,
+      "principal": 0,
+      "contactos": 2
+    },
+    "B2": {
+      "m": 126.57060926916051,
+      "principal": 0,
+      "contactos": 0
+    },
+    "A2": {
+      "m": 286.821069751133,
+      "principal": 0,
+      "contactos": 2
+    },
+    "H5": {
+      "m": 562.6560124151517,
+      "principal": 525.8129572816633,
+      "contactos": 5
+    },
+    "E5": {
+      "m": 427.1719572028963,
+      "principal": 207.55062679646176,
+      "contactos": 0
+    },
+    "A7": {
+      "m": 348.93222113170515,
+      "principal": 0,
+      "contactos": 0
+    },
+    "E8": {
+      "m": 225.0249791183483,
+      "principal": 138.00817511897026,
+      "contactos": 4
+    },
+    "A8": {
+      "m": 426.80953692975675,
+      "principal": 0,
+      "contactos": 13
+    },
+    "D1": {
+      "m": 238.83612286173909,
+      "principal": 238.83612286173909,
+      "contactos": 0
+    },
+    "C3": {
+      "m": 236.68560801836932,
+      "principal": 0,
+      "contactos": 7
+    },
+    "A3": {
+      "m": 217.17826530799047,
+      "principal": 0,
+      "contactos": 0
+    },
+    "D4": {
+      "m": 146.05697675096397,
+      "principal": 51.63272370475964,
+      "contactos": 0
+    },
+    "B1": {
+      "m": 387.7766144652539,
+      "principal": 0,
+      "contactos": 5
+    },
+    "C1": {
+      "m": 110.68086275430599,
+      "principal": 100.27533410365312,
+      "contactos": 8
+    },
+    "B3": {
+      "m": 193.6225325305578,
+      "principal": 0,
+      "contactos": 34
+    },
+    "D3": {
+      "m": 316.5858070191958,
+      "principal": 128.55037261339533,
+      "contactos": 0
+    },
+    "C2": {
+      "m": 262.48900165817577,
+      "principal": 113.24897806116591,
+      "contactos": 0
+    },
+    "D2": {
+      "m": 108.31059561976545,
+      "principal": 100.47254666899083,
+      "contactos": 0
+    },
+    "A1": {
+      "m": 101.9950541135034,
+      "principal": 0,
+      "contactos": 0
+    },
+    "C8": {
+      "m": 346.3531231889973,
+      "principal": 0,
+      "contactos": 29
+    },
+    "B8": {
+      "m": 320.00075873389613,
+      "principal": 0,
+      "contactos": 23
+    },
+    "F1": {
+      "m": 149.91468617446387,
+      "principal": 149.91468617446387,
+      "contactos": 0
+    },
+    "E1": {
+      "m": 212.88335924549745,
+      "principal": 212.88335924549745,
+      "contactos": 0
+    },
+    "H1": {
+      "m": 3.9907172343819224,
+      "principal": 0,
+      "contactos": 1
+    },
+    "G8": {
+      "m": 11.96610501606173,
+      "principal": 0,
+      "contactos": 0
+    },
+    "H8": {
+      "m": 37.101326738750885,
+      "principal": 0,
+      "contactos": 9
+    },
+    "E4": {
+      "m": 124.19891372373654,
+      "principal": 73.93770827575726,
+      "contactos": 0
+    }
+  }
+}

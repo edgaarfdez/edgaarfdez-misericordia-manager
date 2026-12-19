@@ -9,7 +9,7 @@ const dentro=(x,z,p)=>p.reduce((r,[a,b],i)=>{
 const redondea=x=>Math.round(x*1000)/1000
 const clave=(x,z,n)=>n+':'+Math.round(1000*x)+':'+Math.round(1000*z)
 const casilla=(x,z)=>Math.floor(x/16)+1024*Math.floor(z/16)
-export function movilidad({data,extra,planta,transitable,puente,pasos,SM,SF}){
+export function movilidad({data,extra,planta,transitable,terreno,puente,pasos,SM,SF}){
  const obstaculos=new Map(),edificios=new Map(),nodos=new Map(),aristas=[],rechazos=[],vehiculos=[]
  function indexar(p,test,r){
   const u=p.map(q=>q[0]),v=p.map(q=>q[1])
@@ -23,7 +23,12 @@ export function movilidad({data,extra,planta,transitable,puente,pasos,SM,SF}){
  for(const [id,p] of [...data.buildings,...extra.models,['186001860',planta['186001860']]]){
   if(p.length<3)continue
   edificios.set('ed:'+id,p)
-  indexar(p,(x,z)=>dentro(x,z,p)||p.some((a,i)=>distanciaTramo(x,z,a,p[(i+1)%p.length])<.28),.3)
+  // La huella 151332587 incluye el arco. Dejar libre solo el eje de María
+  // Sarmiento comprobado con la geometría de Porta_Carlos_V, sin abrir los machones.
+  indexar(p,(x,z)=>{
+   if(id==='151332587'&&Math.abs(x+70.76+.086*(z-519.36))<.82)return false
+   return dentro(x,z,p)||p.some((a,i)=>distanciaTramo(x,z,a,p[(i+1)%p.length])<.28)
+  },.3)
  }
  for(const [u,v,r] of [...data.items.map(([,t,x,z])=>[x,z,t==='bench'?1.25:.49]),...data.trees.map(([x,z])=>[x,z,.48])])
   indexar([[u,v]],(x,z)=>(x-u)**2+(z-v)**2<r*r,r)
@@ -78,11 +83,21 @@ export function movilidad({data,extra,planta,transitable,puente,pasos,SM,SF}){
    camino(id,tipo,w,[a,b])
   }
  }
+ // Pasos interiores en el pavimento acotado por city.plaza. Deben pasar
+ // también el barrido de obstáculos de la escena antes de poder usarse.
+ for(const [i,p] of [
+  [[-72.35,552.35],[-63,559],[-54,570],[-51,575]],
+  [[-51,575],[-42,580],[-31.245,571.66]],
+  [[-51,575],[-62,582],[-74.29,592.24]],
+  [[-51,575],[-45,565],[-30.38,548.62]]
+ ].entries())camino('plaza:'+i,'plaza',1.2,p)
  for(const s of [-1,1]){
   const acera=data.bridge.map(([x,z],i,p)=>{
    const [a,c]=p[Math.max(0,i-1)],[u,v]=p[Math.min(i+1,p.length-1)]
    const k=s*4.96/Math.hypot(u-a,v-c)
-   return [x+k*(v-c),z-k*(u-a)]
+   // En el corte exacto del primer triángulo el rayo pierde la losa por
+   // redondeo a float32. Apoyar la primera muestra 2 cm dentro del paño.
+   return [x+k*(v-c),z-k*(u-a)+(i===0&&s===1?.02:0)]
   })
   const id=s===1?'561891597':'561891598'
   camino(id,'acera',1.62,acera,'tablero')
@@ -93,15 +108,23 @@ export function movilidad({data,extra,planta,transitable,puente,pasos,SM,SF}){
    [acera.at(-1),s===1?[-59.65,498.4]:[-72.38,497.86],s===1?'268013241':'253775977']]){
    const A=nodos.get(clave(...a,'tablero')),B=nodos.get(clave(...extremo,'calle'))
    if(!A||!B)continue
-   const l=Math.hypot(A.x-B.x,A.z-B.z),pendiente=Math.abs(A.y-B.y)/l
-   const puntos=Array.from({length:25},(_,i)=>[A.x+(B.x-A.x)*i/24,A.z+(B.z-A.z)*i/24])
-   if(pendiente>.15||puntos.some(q=>bloqueo(...q,'tablero')))continue
-   const longitud=Math.hypot(l,B.y-A.y)
-   aristas.push({id:codigo,tipo:'enlace',ancho:1.62,a:A.id,b:B.id,longitud,pendiente})
-   A.salidas.push([B.id,longitud,'enlace']);B.salidas.push([A.id,longitud,'enlace'])
+   // Prolongar el eje hasta superar el retorno del pretil. No cruzar
+   // en diagonal el vacío sobre la pista ni el extremo de la baranda.
+   const via=A.z>480?(s===1?[[-60.93,492.55],[-60.52,494.27]]:[[-70.94,495.65],[-71.15,497.15]]):[]
+   const lista=[A,...via.map(([x,z])=>({id:clave(x,z,'tablero'),nivel:'tablero',celda:celda(x,z),x,z,
+    y:redondea(terreno(x,z)+.078+.12*Math.min(1,(501-z)/10)),salidas:[]})),B]
+   for(let j=1;j<lista.length;j++){
+    const a=lista[j-1],b=lista[j],l=Math.hypot(a.x-b.x,a.z-b.z),pendiente=Math.abs(a.y-b.y)/l
+    const tipo=b===B?'enlace':'acera'
+    if(pendiente>.15||Array.from({length:25},(_,i)=>i/24).some(t=>bloqueo(a.x+(b.x-a.x)*t,a.z+(b.z-a.z)*t,'tablero')))continue
+    for(const n of [a,b])nodos.set(n.id,n)
+    const longitud=Math.hypot(l,b.y-a.y)
+    aristas.push({id:codigo,tipo,ancho:1.62,a:a.id,b:b.id,longitud,pendiente})
+    a.salidas.push([b.id,longitud,tipo]);b.salidas.push([a.id,longitud,tipo])
+   }
   }
  }
- camino('paso:Landro','tunel',3,[[-130.19,488.45],[-72,488.45],[-70.4,488.45],[-61,488.45],[-59,488.45],[-31.01,488.45]],'inferior')
+ camino('paso:Landro','tunel',3,[[-130.19,488.45],[-72,488.45],[-70.4,488.45],[-61,488.45],[-59,488.45],[-31.36,488.45]],'inferior')
  // Dijkstra solo bajo demanda. Sin teletransporte entre componentes ni plantas.
  function ruta(origen,fin,sinEscaleras=false){
   if(!nodos.has(origen)||!nodos.has(fin))return null
