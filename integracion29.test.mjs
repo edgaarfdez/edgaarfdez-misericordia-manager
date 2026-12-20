@@ -9,9 +9,11 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
  // Exclusiones explícitas de 0310. Se conserva la firma histórica de todos los demás bytes.
  const fuente=fs.readFileSync('world.js','utf8')
  const anterior=[
+   ['import {ambiente34} from "./ambiente31"\n',''],
+   ['    if(!menu&&!inside)ambiente34(scene,sky,sun,dt,range,f.radius,reduce)\n',''],
    // Revertir únicamente las conexiones de 0.33 antes de comprobar la huella histórica.
-   ["Viveiro-0330.json", "Viveiro-0320.json"],
-   ["version: \"0.33.0\"", "version: \"0.32.0\""],
+   ["Viveiro-0340.json", "Viveiro-0320.json"],
+   ["version: \"0.34.0\"", "version: \"0.32.0\""],
    ["    carrera(opciones){\n      if(peaton?.id!==opciones.perfil.id){\n        peaton?.destruir()\n        peaton=paseo32({city,scene,goal,wake,groups,...opciones})\n      }\n      window.__movilidad=()=>peaton.inspeccion(camera)\n      peaton.localizar(-1,12.5,16)\n    },\n    iniciarPaseo(t,destino){\n      stop();peaton.seleccionar(destino)\n    },\n    get vida(){return peaton},", "    iniciarPaseo(t){\n      view(false)\n      peaton=paseo32({city,scene,goal,wake,t,salir:salir32})\n    },"],
    ["      if(peaton?.elegir(ray)){start=null;return}", "      if(peaton){peaton.elegir(ray);start=null;return}"],
    ["      interactive = dirty && !reduce && !peaton?.enRuta;", "      interactive = dirty && !reduce;"],

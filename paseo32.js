@@ -1,12 +1,19 @@
+import {avanzar,recorrido,procesion,jornada} from './ciudad34.mjs'
+import {calle,visitas,vestuario,fundir} from './calle34.js'
+import {tablero} from './tablero34.js'
+import {ambiente} from './ambiente31.js'
 import * as T from 'three'
 import {validar,caminante,destinos,inicio} from './rutas32.mjs'
 import datos from './pasos32.json'
 import {poblacion,circulacion} from './movilidad33.mjs'
 import {persona,turismo} from './figuras33.mjs'
 let red
-export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,groups}){
+export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,groups,estado,noticia,persistir,abrir,iluminar}){
  red??=validar(city.redPeatonal(),datos)
  const actor=caminante(red,perfil),grupo=new T.Group(),principal=persona(),gente=poblacion(red),trafico=circulacion()
+ const ruta=recorrido(red),vida=calle(grupo,ruta)
+ const ui=tablero({t,estado,abrir,config,trafico,noticia,localizar,goal,wake,persistir})
+ let velocidad=0,proximo=0,anteriorEtapa=-1
  const cuerpo=principal.root
  grupo.name='Vida urbana';scene.add(grupo);grupo.add(cuerpo)
  const dorado=new T.MeshBasicMaterial({color:0xffd382})
@@ -35,6 +42,17 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   return n
  })
  let siguiendo=false,marcha=1,ultimo=0,giro=-.45,ultimoGuardado=0,timer,espera=0
+ const correr=crear('button',t('Correr','Correr'),'correr34')
+ let carrera=false
+ correr.onclick=()=>{carrera=!carrera;correr.textContent=carrera?t('Caminar','Camiñar'):'Correr';correr.setAttribute('aria-pressed',String(carrera))}
+ function tecla(e){
+  if(bar.hidden||document.body.classList.contains('home')||!document.querySelector('aside').hidden||e.target.matches('select,input,textarea'))return
+  if(e.code==='Escape')salir()
+  if(e.code==='KeyR'&&!e.repeat)correr.click()
+  if(e.code==='Space'&&e.target===document.body){e.preventDefault();cancel.click()}
+  if(e.code==='Enter'&&e.target===document.body)follow.click()
+ }
+ addEventListener('keydown',tecla)
  const follow=crear('button','','seguir32'),speed=crear('button','×1','velocidad32'),cancel=crear('button','Cancelar','cancelar32'),close=crear('button',t('Salir','Saír'),'salir32')
  const aviso=(msg,estado)=>{mensaje.textContent=msg;bar.dataset.estado=estado}
  const fijar=()=>{
@@ -60,13 +78,13 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   wake()
  }
  function seleccionar(destino){
-  bar.hidden=false;siguiendo=true;fijar();centrar()
+  ui.soltar();bar.hidden=false;siguiendo=true;fijar();centrar()
   Object.assign(goal,{v:10,elev:.71,a:-.42})
   if(destino!==undefined)ir(puntos[destino])
   else if(!actor.cola.length)aviso(t('Elige un destino','Escolle un destino'),'listo')
   wake()
  }
- function soltar(){siguiendo=false;fijar()}
+ function soltar(){ui.soltar();siguiendo=false;fijar()}
  function salir(){bar.hidden=true;soltar();wake()}
  function guardarPos(){guardar(perfil.id,actor.guardar())}
  select.onchange=()=>{if(select.value!=='')ir(puntos[+select.value]);select.value=''}
@@ -86,9 +104,23 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
  }
  let anterior
  function actualizar(ahora,cam,noche,level,camera){
-  const dt=ultimo?Math.max(0,Math.min(.45,(ahora-ultimo)/1000)):0
+  const bruto=ultimo?Math.max(0,Math.min(.45,(ahora-ultimo)/1000)):0
   ultimo=ahora
-  const hora=noche?22:config.hora||12
+  const s=estado(),c=s.ciudad,dt=bruto*c.vel,j=avanzar(s,bruto)
+  const hora=j.hora,event=procesion(s,j,ruta),activo=event?.activa?event:null
+  const visitasHoy=visitas(j,c.min)
+  const etapa=event?.etapa??-1
+  if(etapa!==anteriorEtapa){
+   anteriorEtapa=etapa
+   if(event)ui.anunciar(event)
+   if(etapa===7&&c.ultimo!==j.d){
+    const g=c.grupos[0];g.actos++;g.reputacion=Math.min(100,g.reputacion+2);c.ultimo=j.d
+   }
+  }
+  if(ahora>proximo&&dt){persistir();proximo=ahora+12000}
+  if((j.luz<.31)!==noche)iluminar(j.luz<.31)
+  ambiente.objetivo=j;ambiente.min=c.min;ambiente.lluvia=j.lluvia>.01||ambiente.humedad>.04
+  const vial={luz:j.luzVial,lluvia:j.lluvia,corte:activo?.corte,evento:activo,festivo:j.festivo,verano:j.verano}
   const visible=(q,m=0)=>{
    proy.set(q.x,q.y+.8,q.z).project(camera)
    return Math.abs(proy.x)<1+(m+1)/camera.right&&Math.abs(proy.y)<1+(m+1)/camera.top
@@ -98,21 +130,21 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   const acceso=actor.cola.length>0,traficoActivo=config.trafico!==false
   const coches=traficoActivo?trafico.autos:[]
   const limite=Math.min([10,17,26,34][level],Number(config.densidad)||18)
-  const pasos=Math.max(1,Math.ceil(dt/.065))
+  const pasos=Math.ceil(dt/.05)
   let avanzo=false
   for(let i=0;i<pasos;i++){
    const h=dt/pasos
-   gente.paso(h,cam,hora,limite,visible,actor,coches,salto&&i===0)
-   trafico.paso(h,hora,[actor,...gente.gente.map(n=>n.a)],visible,traficoActivo)
+   gente.paso(h,cam,hora,limite,visible,actor,coches,salto&&i===0,vial)
+   trafico.paso(h,hora,[actor,...gente.gente.map(n=>n.a)],visible,traficoActivo,vial)
    const q=actor.cola[0],p=actor.punto
-   if(!q)continue
+   if(!q){velocidad=0;continue}
    giro=Math.atan2(q.x-p.x,q.z-p.z)
    const bloqueado=coches.some(c=>{
     if(Math.abs(c.p.y-p.y)>1.9)return false
     const a=Math.sin(giro),b=Math.cos(giro),x=c.p.x-p.x,z=c.p.z-p.z
     return x*a+z*b>0&&x*a+z*b<3.12&&Math.abs(x*b-z*a)<1.25
    })
-   if(bloqueado){
+   if(bloqueado){velocidad=0;
     if((espera+=h)>4){
      const fin=actor.destino
      red.cerrar(q.id);const ok=actor.ir(fin);red.cerrar(q.id,false)
@@ -121,10 +153,13 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
     }
     continue
    }
-   espera=0;actor.avanzar(h*1.42*marcha);avanzo=true
+   espera=0
+   const meta=carrera?2.85:1.42
+   velocidad=Math.min(meta,velocidad+h*4.8)
+   actor.avanzar(h*velocidad*marcha);avanzo=true
   }
   const pos=actor.punto
-  cuerpo.position.copy(pos);principal.animar(dt,avanzo?1.42:0,giro,ahora/1000)
+  cuerpo.position.copy(pos);principal.animar(dt,avanzo?velocidad:0,giro,c.min)
   bar.dataset.nodo=actor.nodo.id
   if(acceso){
    if(actor.cola.length){
@@ -137,16 +172,24 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    if(!actor.cola.length||ahora-ultimoGuardado>2500){guardarPos();ultimoGuardado=ahora}
   }
   if(siguiendo)centrar()
+  vida.dibujar(j,visitasHoy,activo,dt,visible,cam,c.min)
+  ui.actualizar(j,event,visitasHoy,camera,cam,gente.gente,actor)
   vistos.clear()
   for(const n of gente.gente){
    if(!visible(n.a.punto,2)||cam.v>240)continue
    const m=mostrar(n,'p'+n.aspecto,()=>persona(n.aspecto))
    m.root.position.copy(n.a.punto)
-   m.animar(dt,n.v,n.giro,ahora/1000,cam.v>47)
+   m.animar(dt,n.v,n.giro,c.min,cam.v>47)
+   m.ropa??=vestuario(m.root,n.aspecto);m.ropa(j)
   }
   for(const a of coches){
    if(!visible(a.p,3)||cam.v>350)continue
-   const m=mostrar(a,'v'+a.color,()=>({root:turismo(a.color)})).root
+   const m=mostrar(a,'v'+a.color,()=>{
+    const root=turismo(a.color)
+    if(a.color===2)root.scale.set(.98,1.19,1.04)
+    root.userData.fade=fundir(root);return {root}
+   }).root
+   m.userData.fade(a.i===2?1:Math.min(1,a.s/7,(a.via.largo-a.s)/7))
    const u=a.via.en(a.s-1.28),v=a.via.en(a.s+1.28)
    m.position.set(a.p.x,(u.y+v.y)/2+.012,a.p.z)
    m.rotation.set(-Math.atan2(v.y-u.y,Math.hypot(v.x-u.x,v.z-u.z)),Math.atan2(v.x-u.x,v.z-u.z),0,'YXZ')
@@ -165,6 +208,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   if(!hit)return false
   let root=hit.object
   while(root&&root!==scene){
+   if(root.userData.visita){contacto('persona',root.userData.visita);return true}
    if(root===cuerpo){contacto('presidente');return true}
    if(root===groups.Sacristia){contacto('sacristia');return true}
    if(root===groups.Casa_Hermandad_y_ensayo){contacto('casa');return true}
@@ -178,7 +222,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   return true
  }
  function destruir(){
-  clearTimeout(timer);bar.remove();scene.remove(grupo)
+  removeEventListener('keydown',tecla);ui.destruir();clearTimeout(timer);bar.remove();scene.remove(grupo)
   for(const o of [aro,marca,via])o.geometry.dispose()
   dorado.dispose();via.material.dispose()
  }
@@ -195,7 +239,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   return [dato(cuerpo,'presidente'),...[...activos].map(([n,m])=>dato(m.modelo.root,n.rol||'auto'))]
  }
  fijar();cuerpo.position.copy(actor.punto);wake()
- return {actualizar,elegir,destruir,soltar,seleccionar,salir,guardarPos,localizar,inspeccion,
+ return {ui,actualizar,elegir,destruir,soltar,seleccionar,salir,guardarPos,localizar,inspeccion,
   get enRuta(){return !!actor.cola.length},get id(){return perfil.id},
   get sitio(){return actor.nodo.id===inicio?'inicio':actor.nodo.celda},
   nombre(v){nombre.textContent=v||'Presidente'}}

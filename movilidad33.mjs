@@ -30,7 +30,12 @@ export function bandaPeatonal(base){
 }
 export function poblacion(base){
  const red=bandaPeatonal(base)
- const gente=[],nodos=[...red.nodos.values()]
+ const gente=[],nodos=[...red.nodos.values()],barrios=new Map()
+ for(const q of nodos){
+  if(!barrios.has(q.grupo))barrios.set(q.grupo,[])
+  barrios.get(q.grupo).push(q)
+ }
+ let contexto,horaLocal=12
  let ronda=0,reloj=0,semilla=37
  const azar=()=>((semilla=Math.imul(1664525,semilla)+1013904223>>>0)/4294967296)
  function crear(q,rol,aspecto){
@@ -39,10 +44,27 @@ export function poblacion(base){
   const a=caminante(red,{origen:q.id,extremo:q.id,t:0},q.id)
   const n={a,rol,aspecto,clase:rol==='secretaria'?'secundario':'ambiental',espera:0,giro:0,bloqueo:0,
    ritmo:aspecto===3||aspecto===8?.83:1.04+azar()*.45}
-  gente.push(n);siguiente(n)
+  n.casa=q;n.id=++ronda;n.edad=aspecto===3||aspecto===8?68:20+(n.id*13)%43;gente.push(n);siguiente(n)
  }
  function siguiente(n,evitar){
   let q=n.a.nodo,anterior=evitar||n.anterior
+  if(contexto){
+   const b=barrios.get(q.grupo),noche=horaLocal<8||horaLocal>=21
+   const h=horaLocal,alActo=contexto.evento&&['cofrade','visitante'].includes(n.rol)
+   const refugio=noche||contexto.lluvia>.7&&n.rol!=='cofrade'
+   const destino=refugio?n.casa:alActo?contexto.evento.foco:
+    n.rol==='turista'?{x:-71,z:519}:n.rol==='secretaria'?{x:2,z:-13}:
+    n.rol==='cofrade'?{x:-1,z:12}:h<14?{x:-51,z:575}:{x:-179,z:499}
+   n.plan=refugio?'regreso':alActo?'acto':n.rol==='turista'?'visita':n.rol==='cofrade'?'culto':n.rol==='secretaria'?'reunión':'paseo'
+   let fin=b.reduce((a,v)=>dist(v,destino)<dist(a,destino)?v:a)
+   if(fin===q||fin.id===evitar||n.volver){
+    fin=n.casa===q||evitar?b.reduce((a,v)=>dist(v,q)>dist(a,q)?v:a):n.casa
+    n.plan=fin===n.casa?'regreso':'paseo'
+   }
+   n.volver=fin!==n.casa&&!n.volver
+   if(fin!==q&&n.a.ir(fin.id))return
+   if(b.length<2){n.espera=3;return}
+  }
   const cuantos=6+Math.floor(azar()*20)
   for(let i=0;i<cuantos;i++){
    const opciones=q.salidas.filter(([id])=>id!==anterior)
@@ -72,12 +94,27 @@ export function poblacion(base){
    crear(q,roles[1+j%4],1+j%11)
   }
  }
- function paso(dt,cam,hora,limite,visible,presidente,autos,salto=false){
+ function paso(dt,cam,hora,limite,visible,presidente,autos,salto=false,mundo){
+  contexto=mundo;horaLocal=hora
+  if(mundo)limite*=mundo.evento?1.42:mundo.lluvia>.7?.64:mundo.festivo?1.18:1
   if(salto||(reloj-=dt)<=0){reloj=.65;ajustar(cam,hora,limite,salto?()=>false:visible,presidente)}
   for(const n of gente){
    const a=n.a,p=a.punto
    n.v=0
    if((n.espera-=dt)>0)continue
+   if(contexto&&n.ultimoPlan!==Math.floor(hora/3)+Number(!!contexto.evento)*10){
+    n.ultimoPlan=Math.floor(hora/3)+Number(!!contexto.evento)*10
+    siguiente(n)
+   }
+   if(contexto&&n.bloqueo===0&&n.id%3===0&&(n.charla=(n.charla??0)-dt)<=0){
+    n.charla=18
+    const amigo=gente.find(b=>b!==n&&dist(p,b.a.punto)<1.9&&Math.abs(p.y-b.a.punto.y)<.45&&b.espera<=0)
+    if(amigo&&contexto.lluvia<.6){
+     amigo.espera=n.espera=3.6;n.giro=Math.atan2(amigo.a.punto.x-p.x,amigo.a.punto.z-p.z)
+     amigo.giro=n.giro+Math.PI;amigo.social=n.social=true;continue
+    }
+   }
+   n.social=false
    if(!a.cola.length){siguiente(n);continue}
    const q=a.cola[0],d=dist(q,p)||1
    n.giro=Math.atan2(q.x-p.x,q.z-p.z)
@@ -91,7 +128,7 @@ export function poblacion(base){
     if(n.bloqueo>1.3+azar()*.4){a.cancelar();siguiente(n,q.id);n.bloqueo=0;n.espera=azar()*.6}
     continue
    }
-   n.bloqueo=0;n.v=n.ritmo
+   n.bloqueo=0;n.v=n.ritmo*(1+.18*(contexto?.lluvia||0))
    a.avanzar(dt*n.v)
    if(!a.cola.length)n.espera=(n.rol==='turista'?3:1.4)+azar()*4
   }

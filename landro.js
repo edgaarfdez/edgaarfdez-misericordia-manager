@@ -77,11 +77,11 @@ export function ponte(batch,fine){
  const m=masonry(b.mesh(),true);m.name='Ponte_Misericordia';return m
 }
 const dark={value:0},clock={value:0}
-const marea={value:0},calidad={value:1}
+const oleaje={value:0},marea={value:0},calidad={value:1}
 // Ciclo visual comprimido. No se usa para navegación, calados ni previsiones reales.
 export function setTide(time,night,level=1){
- clock.value=time*.001;dark.value=night?1:0
- marea.value=ambiente.marea==="alta"?.235:ambiente.marea==="baja"?-.055:.09+.145*Math.sin(time*.001*Math.PI/90)
+ clock.value=time*.001;dark.value=ambiente.oscuridad??(night?1:0);oleaje.value=ambiente.humedad||0
+ marea.value=ambiente.marea==="alta"?.235:ambiente.marea==="baja"?-.055:.09+.145*Math.sin((ambiente.min??time*.001)*Math.PI/372.5)
  calidad.value=level>0?1:0
 }
 export function ria31(data){
@@ -112,20 +112,20 @@ export function ria31(data){
  m.material.onBeforeCompile=s=>{
   s.uniforms.ruido={value:noise}
   s.uniforms.mar=clock;s.uniforms.noche=dark
-  s.uniforms.nivelMar=marea;s.uniforms.calidadMar=calidad
+  s.uniforms.oleaje=oleaje;s.uniforms.nivelMar=marea;s.uniforms.calidadMar=calidad
   s.vertexShader='attribute float ribera; varying float costa; varying vec3 localPos; uniform float nivelMar;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y+=nivelMar;localPos=transformed;costa=ribera;')
-  s.fragmentShader='varying vec3 localPos; varying float costa; uniform sampler2D ruido; uniform float mar,noche,calidadMar;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+  s.fragmentShader='varying vec3 localPos; varying float costa; uniform sampler2D ruido; uniform float mar,noche,calidadMar,oleaje;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
   {
    vec2 p=localPos.xz;
     vec3 eye=isOrthographic?vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(cameraPosition-localPos);
-    float t=mar*.55;
+    float t=mar*(.55+.36*oleaje);
     vec2 flow=vec2(p.x*.92+p.y*.38,p.y*.92-p.x*.38);
     vec3 n=texture2D(ruido,flow/vec2(690.,1230.)+vec2(.0003*t,0.)).rgb-.5;
     float big=2.*n.r+n.g;
     vec3 mid=texture2D(ruido,flow/vec2(103.,366.)+n.gb*.012+vec2(.0013*t,.0004*t)).rgb-.5;
     vec3 hi=mid; if(calidadMar>.5)hi=texture2D(ruido,flow/vec2(36.,151.)+mid.rg*.009+vec2(-.002*t,.001*t)).rgb-.5;
     float w=mid.g*2.7+n.r*.55;
-    float ripple=hi.r*3.1+hi.b+mid.b*.55;
+    float ripple=hi.r*3.1+hi.b+mid.b*.55+.25*sin(p.x*3.+p.y*7.+t*4.)*(.25+oleaje);
     float glint=pow(max(0.,.39*ripple+.32*w),6.);
     float f=pow(1.-clamp(abs(eye.y),0.,1.),3.);
     float channel=smoothstep(1.,82.,costa+big*3.);
@@ -134,7 +134,7 @@ export function ria31(data){
     vec3 water=mix(deep*(1.-noche*.81),sky,.07+.67*f+.027*w+.033*ripple+.013*big);
     float dx=p.x+64.25;
     float shadow=(1.-smoothstep(5.,11.,abs(dx-2.)))*smoothstep(316.,328.,p.y)*(1.-smoothstep(480.,490.,p.y));
-    water*=1.-shadow*.6;
+    water=mix(water,vec3(.18,.27,.29)*(1.-noche*.83),oleaje*.45);water*=1.-shadow*.6;
     water*=1.+.11*big+.095*w;
     // Reflejo analítico de arcos y tablero sobre el plano de marea, sin otra cámara.
     float travel=(abs(dx)-3.72)/max(.001,abs(eye.x));

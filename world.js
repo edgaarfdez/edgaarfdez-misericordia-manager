@@ -1,5 +1,6 @@
 import {adaptarCapilla} from './interior33'
 import {paseo32} from './paseo32'
+import {ambiente34} from "./ambiente31"
 import {ambiente,atmosfera} from './ambiente31'
 import {recorrido29} from './recorrido29.mjs'
 import {setTide} from './landro'
@@ -527,6 +528,7 @@ export function world(canvas, onSelect, marker) {
     groups.detail.visible = groups.detail.visible && level >= 1 && !chapelOpen;
     scene.fog.near=range+f.radius*.84
     scene.fog.far=range+f.radius*2.7
+    if(!menu&&!inside)ambiente34(scene,sky,sun,dt,range,f.radius,reduce)
     setTide(reduce?0:t,night,level)
     atmosfera(scene,f.x,now.y,f.z,v,reduce?0:t,level,!menu&&!inside)
     if(!menu&&!reduce&&!inside&&(ambiente.lluvia||Math.abs(now.z-314)<256&&now.x>-585&&now.x<420)&&!tideTimer){
@@ -629,7 +631,7 @@ export function world(canvas, onSelect, marker) {
             new Blob(
               [
                 JSON.stringify({
-                  version: "0.33.0",
+                  version: "0.34.0",
                   gpuName,
                   mean,
                   mode,
@@ -639,7 +641,7 @@ export function world(canvas, onSelect, marker) {
               { type: "application/json" },
             ),
           );
-          a.download = "Viveiro-0330.json";
+          a.download = "Viveiro-0340.json";
           a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 30000);
           run = null;

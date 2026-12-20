@@ -174,6 +174,7 @@ function field(title, v, type = "number", options = []) {
 function title(id) {
   return {
     ...textos(t),
+    cofradias:t('Otras cofradías','Outras confrarías'),ciudad:t('Viveiro vivo','Viveiro vivo'),ficha34:t('Actividad','Actividade'),
     continue: "Continuar",
     new: t("Nueva partida", "Nova partida"),
     saves: "Partidas guardadas",
@@ -270,9 +271,18 @@ function editar(nombre,edad){
     game.vida.nombre(nombre);open('presidente');notify(t('Perfil guardado','Perfil gardado'))
   }
 }
-addEventListener('pagehide',()=>game?.vida?.guardarPos())
+addEventListener('pagehide',()=>{game?.vida?.guardarPos();persistir()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)game?.vida?.guardarPos()})
+function persistir(){
+ if(!state||home)return
+ try{commit(state,recoverCopia())}catch{saveError()}
+}
+function recoverCopia(){
+ const raw=localStorage.getItem('mm.v02.career')
+ return raw?JSON.parse(raw):null
+}
 function enter(m) {
+ if(m&&!home)persistir()
   home = m;
   active = "";
   step = -1;
@@ -282,7 +292,7 @@ function enter(m) {
   document.body.classList.toggle("home", m);
   if(m&&game.vida?.id===state?.presidente.id)game.vida?.guardarPos()
   game.menu(m);
-  if(!m)game.carrera({t,perfil:state.presidente,config:prefs,guardar:guardarPosicion,contacto(id,n){
+  if(!m)game.carrera({t,perfil:state.presidente,config:prefs,estado:()=>state,abrir:open,iluminar:game.illuminate,noticia:notify,persistir,guardar:guardarPosicion,contacto(id,n){
     personaActual=n;open(id)
   }})
   draw();
@@ -305,8 +315,8 @@ function draw() {
   if (home) {
     menu.replaceChildren();
     let brand = el(menu, "div", null, "brand");
-    ico(brand, Church);
-    el(brand, "span", "Viveiro   /   Galicia");
+    el(brand,'i',null,'escudo34');
+    el(brand, "span", "Viveiro    /    Galicia    ·    0.34.0");
     let logo = el(menu, "h1", "Misericordia");
     el(logo, "span", "Manager");
     const options = {
@@ -416,11 +426,12 @@ function draw() {
     const quick=$('#acciones33')
     quick.replaceChildren()
     const elegir=k=>active===k?close():open(k)
-    for(const [k,icon,label] of [['presidente',LocateFixed,title('presidente')],['instalaciones',House,title('instalaciones')],['junta',ScrollText,t('Junta','Xunta')]]){
+    for(const [k,icon,label] of [['presidente',LocateFixed,title('presidente')],['instalaciones',House,title('instalaciones')],['junta',ScrollText,t('Junta','Xunta')],['cofradias',Church,t('Cofradías','Confrarías')]]){
       const b=button(quick,label,icon,()=>elegir(k),'hud-'+k,k===active?'active':'')
       if(k==='junta'&&state.junta.pendiente)b.classList.add('pendiente')
     }
     mark();
+    window.__viveiro=()=>({...game.vida.ui.datos(),min:state.ciudad.min,vel:state.ciudad.vel})
   }
 }
 function toggle() {
@@ -528,6 +539,8 @@ function open(id) {
     action(label, () => open(k), "go-" + k, false, dept[k]);
   const s = state;
   switch (id) {
+    case 'ciudad':case 'cofradias':case 'ficha34':
+      game.vida.ui.panel(id,{h,p,row,action,field,close,open,go});break
     case 'presidente':case 'instalaciones':case 'persona':case 'junta':case 'actas':case 'sacristia':case 'casa':case 'ensayo':
       gestionar(id,{s,t,txt,title,el,panel,h,p,row,action,go,field,value,game,open,persona:personaActual,command,close,editar})
       break
@@ -706,7 +719,7 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.33.0");
+      h("Misericordia Manager · 0.34.0");
       p(
         "Relieve / Relevo · MDT50cm-cob3 y MDT02-cob2 · IGN/CNIG · CC BY 4.0 scne.es",
       );
@@ -890,10 +903,11 @@ function open(id) {
         close()
         game.iniciarPaseo(t)
       },"paseo32",true,LocateFixed)
+      go('ciudad')
       const densidad=field(t("Población","Poboación"),prefs.densidad,"select",[[8,t("Reducida","Reducida")],[18,"Normal"],[32,"Alta"]])
       densidad.onchange=()=>{prefs.densidad=Number(densidad.value);settings()}
       const hora=field(t("Actividad de la calle","Actividade da rúa"),prefs.hora,"select",[[8,"08:00"],[12,"12:00"],[18,"18:00"]])
-      hora.onchange=()=>{prefs.hora=Number(hora.value);game.illuminate(false);settings()}
+      hora.onchange=()=>{prefs.hora=Number(hora.value);s.ciudad.min=Math.floor(s.ciudad.min/1440)*1440+prefs.hora*60;game.illuminate(false);settings();persistir()}
       action((prefs.trafico?t("Desactivar","Desactivar"):"Activar")+" tráfico",()=>{prefs.trafico=!prefs.trafico;settings();open("layers")},"trafico33")
       action(t("Ver aparcamiento","Ver aparcadoiro"),()=>{close();game.vida.localizar(34,-16,16)},"parking33")
       for (const r of game.tejados)
@@ -959,14 +973,15 @@ function open(id) {
           ? t("Luz de día", "Luz de día")
           : t("Iluminación nocturna", "Iluminación nocturna"),
         () => {
-          game.illuminate(!game.night);
+          s.ciudad.min=Math.floor(s.ciudad.min/1440)*1440+(game.night?720:1320)
+          game.illuminate(!game.night);persistir()
           close();
         },
         "night",
         true,
       );
       action(ambiente.lluvia?t("Cesar lluvia","Deter choiva"):t("Probar lluvia","Probar choiva"),()=>{
-        ambiente.lluvia=!ambiente.lluvia
+        s.ciudad.clima=ambiente.lluvia?0:5;persistir()
         game.illuminate(game.night);close()
       },"rain31")
       action(t("Marea visual · ","Marea visual · ")+({auto:t("automática","automática"),alta:"alta",baja:t("baja","baixa")})[ambiente.marea],()=>{
@@ -1015,6 +1030,7 @@ function open(id) {
         prefs.markers = layer.value;
         settings();
         mark();
+    window.__viveiro=()=>({...game.vida.ui.datos(),min:state.ciudad.min,vel:state.ciudad.vel})
       };
       p(
         t(

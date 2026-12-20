@@ -1,0 +1,77 @@
+name: Viveiro 0340
+on:
+  push:
+    branches: ['astra/0340-viveiro-vivo']
+    paths-ignore: ['**.md','**.csv','**.log']
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/entrega-0290/
+            !/blender-0280/
+            !/originales/
+      - uses: actions/checkout@v6
+        with:
+          ref: b16e397a3abb2581e39d0ca72816aa7b8a1e5ce9
+          path: base330
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Misericordia.html
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Compilación y entrega reproducibles
+        run: |
+          node --version && npm --version
+          npm ci && npm ls --depth=0
+          npm run build
+          cp Misericordia.html "$RUNNER_TEMP/limpia.html"
+          npm run build
+          cmp Misericordia.html "$RUNNER_TEMP/limpia.html"
+          git hash-object Misericordia.html
+          sha256sum Misericordia.html
+          python audit/entrega34.py
+      - run: python -m pip install playwright pillow numpy shapely
+      - name: Chrome WebGL2
+        run: python -u audit/web340.py
+      - name: Capturas
+        if: always()
+        run: python audit/hoja34.py
+      - name: Pruebas y revisión de apoyos
+        if: always()
+        run: |
+          set -e
+          npm test
+          node audit/cierre292.mjs && node audit/viario291.mjs ejes.csv --comprobar
+          npm run test:viario && npm run atlas && node audit/procesion32.mjs
+          node --max-old-space-size=5500 audit/carriles34.mjs
+          node --max-old-space-size=5500 audit/apoyos34.mjs
+          node --max-old-space-size=5500 audit/peatones33.mjs
+          git diff --exit-code --stat -- anchos34.json banda33.json pasos32.json Atlas-0320.csv Movilidad-0320.json Barrido-0320.json Validacion-0320.csv Itinerario4-0320.csv carriles34.json
+          npm run glb && python audit/juntas30.py Viveiro-0.34.0.glb
+          node audit/capillaGLB.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: WebGL-Viveiro-0340
+          path: |
+            Capilla-Interior-0330.glb
+            revision340/
+            Misericordia.html
+            ejes.csv
+            Movilidad-0320.json
+            Validacion-0320.csv
+            Itinerario4-0320.csv
+            Atlas-0320.csv

@@ -1,3 +1,4 @@
+import {superficie34} from './ambiente31'
 import {zocalo,pizarra} from './apoyo32'
 import {redPeatonal} from './movilidadJuego31'
 import {talud31,ameixoa,paseo31} from './ribera31'
@@ -162,7 +163,7 @@ export function batch(opciones = {}) {
     g.computeVertexNormals();
     let m = new T.Mesh(
       g,
-      new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }),
+      superficie34(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })),
     );
     m.castShadow = m.receiveShadow = true;
     m.userData.altimetria = true;

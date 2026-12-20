@@ -119,9 +119,9 @@ export function procesion(s,j,ruta){
  if(!ruta||j.cita===null)return null
  const t=s.ciudad.min-j.cita
  if(t<0)return null
- const pausa=11,vel=.94,alto=ruta.plaza/vel+22
- const metros=(t-22-clamp(t-alto,0,pausa))*vel
- const etapa=t<5?0:t<12?1:t<22?2:metros<14?3:t>=alto&&t<alto+pausa?5:metros<ruta.largo?4:metros<ruta.largo+25?6:7
+ const pausa=11,vel=.94,alto=(ruta.plaza-18)/vel+22
+ const metros=18+Math.max(0,t-22-clamp(t-alto,0,pausa))*vel
+ const etapa=t<5?0:t<12?1:t<22?2:metros<32?3:t>=alto&&t<alto+pausa?5:metros<ruta.largo?4:metros<ruta.largo+25?6:7
  const activa=etapa<7
  return {etapa,metros,t,activa,parada:etapa===5,corte:activa&&metros>ruta.plaza-45,
   foco:ruta.en(metros-9),fraccion:clamp(metros/ruta.largo,0,1)}

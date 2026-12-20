@@ -140,15 +140,16 @@ export function persona(indice=0){
   if(lejos&&moldes.has('Silueta_'+i+'_'+fase)){compacto(fase);return}
   const ang=lejos?fase*Math.PI/2:paso,w=lejos?Number(fase>=0):peso
   cadera.position.y=.008+(lejos?0:.006*Math.sin(reloj*2+i))+w*(.019-.017*Math.cos(2*ang))
-  cuerpo.rotation.x=mayor?.064:.024*w
+  const correr=Math.max(0,Math.min(1,(ritmo-1.6)/1.2))
+  cuerpo.rotation.x=mayor?.064:(.024+.14*correr)*w
   cuerpo.rotation.y=.071*Math.sin(ang)*w
   cara.rotation.y=lejos?0:.13*Math.sin(reloj*1.1+i)*(1-w)
   for(const {s,muslo,pierna,brazo,mano} of ext){
    let swing=Math.sin(ang)*s*w, flex=Math.max(0,Math.cos(ang)*s)*w
-   muslo.rotation.x=-.415*swing-.16*flex
+   muslo.rotation.x=-(.415+.28*correr)*swing-.16*flex
    pierna.rotation.x=.034+.63*flex
    brazo.rotation.x=.32*swing+.07
-   mano.rotation.x=-.15-.18*flex
+   mano.rotation.x=-.15-.18*flex-.81*correr
   }
   if(lejos)compacto(fase)
  }
