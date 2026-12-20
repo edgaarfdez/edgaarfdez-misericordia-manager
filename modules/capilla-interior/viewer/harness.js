@@ -3,6 +3,7 @@
 import * as T from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { buildCapillaInterior } from "../src/index.js";
+import { attachEmbedded } from "./embedded.js";
 
 const renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.outputColorSpace = T.SRGBColorSpace;
@@ -77,4 +78,4 @@ window.equirect = ({ pos, w = 2048 }) => {
 };
 window.stats = () => ({ ...api.stats(), calls: renderer.info.render.calls, rtris: renderer.info.render.triangles });
 window.setLighting = (m) => api.setLighting(m);
-window.ready = true;
+attachEmbedded(root).then(() => { window.ready = true; }).catch((e) => { console.error("patrimonio: " + e.message); window.ready = true; });

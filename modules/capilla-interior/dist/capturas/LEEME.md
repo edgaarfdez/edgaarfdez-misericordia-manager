@@ -12,3 +12,11 @@ Todas son imágenes del **modelo 3D real** del módulo (no contienen fotografía
 
 Las comparativas lado a lado con las fotoesferas de Google Maps se guardan solo en
 `referencias-privadas/` (fuera de git) porque esas fotografías no se pueden redistribuir.
+
+## Versión 2.0
+
+- `v2/`: renders 2.0 en calidad maestra (Three.js, mismo motor que el visor): primeros planos frontales
+  y laterales del Ecce-Homo y de la Clemencia, figuras completas, retablo (frontal, oblicuo, columnas y
+  capiteles, ático, banco y sagrario, hornacina) y altar. Plan: `tools/plan-capturas-2.json`.
+- `comparativa/`: parejas 1.0 | 2.0 desde la misma cámara (`tools/comparar-versiones.py`). La 1.0 se
+  renderizó desde el commit 34a9afe.

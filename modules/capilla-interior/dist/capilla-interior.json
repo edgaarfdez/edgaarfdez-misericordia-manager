@@ -1,6 +1,6 @@
 {
  "modulo": "capilla-interior",
- "version": "1.0.0",
+ "version": "2.0.0",
  "descripcion": "Interior de la Capilla de la Misericordia (Viveiro) como módulo independiente para Misericordia Manager. No modifica el juego.",
  "unidades": "metros",
  "escala": 1,
@@ -955,7 +955,7 @@
       "id": "retablo",
       "nombre": "Retablo_estructura",
       "categoria": "Retablo",
-      "estado": "estimado",
+      "estado": "sustituido en 2.0 por Retablo_Mayor (1.0: estimado)",
       "seleccionable": true,
       "nota": "Retablo mayor policromado y dorado de tres calles y ático. Advocación de la imagen titular no identificada en las fuentes consultadas.",
       "bbox": {
@@ -985,7 +985,7 @@
       "id": "retablo-columnas",
       "nombre": "Retablo_columnas",
       "categoria": "Retablo",
-      "estado": "estimado",
+      "estado": "sustituido en 2.0 por Retablo_Mayor (1.0: estimado)",
       "seleccionable": true,
       "nota": "Cuatro columnas de fuste liso jaspeado rojo con tercio inferior tallado y capitel corintio dorados.",
       "bbox": {
@@ -1010,7 +1010,7 @@
       "id": "retablo-talla",
       "nombre": "Retablo_talla",
       "categoria": "Retablo",
-      "estado": "estimado",
+      "estado": "sustituido en 2.0 por Retablo_Mayor (1.0: estimado)",
       "seleccionable": true,
       "nota": "Talla dorada: orejeras de roleos, cartelas del banco (con escudos sin identificar), peanas de las imágenes laterales.",
       "bbox": {
@@ -1036,7 +1036,7 @@
       "id": "sagrario",
       "nombre": "Retablo_sagrario",
       "categoria": "Retablo",
-      "estado": "estimado",
+      "estado": "sustituido en 2.0 por Retablo_Mayor (1.0: estimado)",
       "seleccionable": true,
       "nota": "Sagrario central del banco con portezuela y pequeña hornacina de exposición. Detalle de la portezuela no legible en las panorámicas.",
       "bbox": {
@@ -1063,7 +1063,7 @@
       "id": "retablo-atico",
       "nombre": "Retablo_atico",
       "categoria": "Retablo",
-      "estado": "pendiente",
+      "estado": "sustituido en 2.0 por Retablo_Mayor (1.0: pendiente)",
       "seleccionable": true,
       "nota": "Ático semicircular con nubes azuladas, querubines y grupo central (posible Coronación), rematado por resplandor dorado con paloma. Figuras como volúmenes provisionales.",
       "bbox": {
@@ -1253,14 +1253,14 @@
       "nota": "Peana de madera oscura sobre el altar del arcosolio derecho.",
       "bbox": {
        "min": [
-        2.53,
+        2.25,
         1.1,
-        -3.805
+        -3.88
        ],
        "max": [
-        3.13,
+        3.15,
         1.52,
-        -2.745
+        -2.67
        ]
       },
       "triangulos": 24,
@@ -1380,7 +1380,7 @@
       "id": "img-eccehomo",
       "nombre": "Imagen_Ecce_Homo",
       "categoria": "Imaginería",
-      "estado": "pendiente",
+      "estado": "sustituido en 2.0 por Santisimo_Ecce_Homo (1.0: pendiente)",
       "seleccionable": true,
       "nota": "Figura de Cristo sentado, con manto pardo rojizo, en el arcosolio derecho. Identificación probable con el Santísimo Ecce-Homo de la Misericordia (talla anónima del siglo XVII según la web de la cofradía) por su iconografía y su lugar preferente; pendiente de confirmación por la cofradía. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría.",
       "bbox": {
@@ -1406,7 +1406,7 @@
       "id": "img-clemencia",
       "nombre": "Imagen_Clemencia",
       "categoria": "Imaginería",
-      "estado": "pendiente",
+      "estado": "sustituido en 2.0 por Nuestra_Senora_de_la_Clemencia (1.0: pendiente)",
       "seleccionable": true,
       "nota": "Dolorosa con manto oscuro de galón claro, saya roja y toca blanca, a la derecha del retablo. Identificación probable con Nuestra Señora de la Clemencia (titular desde 2010 según la cofradía); pendiente de confirmación. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría.",
       "bbox": {
@@ -1458,7 +1458,7 @@
       "id": "img-titular",
       "nombre": "Imagen_titular_retablo",
       "categoria": "Imaginería",
-      "estado": "pendiente",
+      "estado": "sustituido en 2.0 por Retablo_Mayor (1.0: pendiente)",
       "seleccionable": true,
       "nota": "Imagen mariana de túnica blanca sobre trono de nubes con querubines en la hornacina central. Advocación no confirmada en las fuentes consultadas. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría.",
       "bbox": {
@@ -1485,7 +1485,7 @@
       "id": "img-ret-ib",
       "nombre": "Imagen_retablo_izq_baja",
       "categoria": "Imaginería",
-      "estado": "pendiente",
+      "estado": "sustituido en 2.0 por Retablo_Mayor (1.0: pendiente)",
       "seleccionable": true,
       "nota": "Imagen de la calle izquierda, nivel inferior (policromía azul y dorada). Advocación no identificada. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría.",
       "bbox": {
@@ -1511,7 +1511,7 @@
       "id": "img-ret-ia",
       "nombre": "Imagen_retablo_izq_alta",
       "categoria": "Imaginería",
-      "estado": "pendiente",
+      "estado": "sustituido en 2.0 por Retablo_Mayor (1.0: pendiente)",
       "seleccionable": true,
       "nota": "Imagen de la calle izquierda, nivel superior. Advocación no identificada. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría.",
       "bbox": {
@@ -1537,7 +1537,7 @@
       "id": "img-ret-db",
       "nombre": "Imagen_retablo_der_baja",
       "categoria": "Imaginería",
-      "estado": "pendiente",
+      "estado": "sustituido en 2.0 por Retablo_Mayor (1.0: pendiente)",
       "seleccionable": true,
       "nota": "Imagen de la calle derecha, nivel inferior (figura con palma). Advocación no identificada. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría.",
       "bbox": {
@@ -1563,7 +1563,7 @@
       "id": "img-ret-da",
       "nombre": "Imagen_retablo_der_alta",
       "categoria": "Imaginería",
-      "estado": "pendiente",
+      "estado": "sustituido en 2.0 por Retablo_Mayor (1.0: pendiente)",
       "seleccionable": true,
       "nota": "Imagen de la calle derecha, nivel superior. Advocación no identificada. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría.",
       "bbox": {
@@ -2466,6 +2466,111 @@
   "juego": "world.js view(i): con i = true se ocultan groups.shell y se muestran groups.inside, groups.ribs y groups.grille (model.js).",
   "propuesta": "Al entrar en la vista interior: añadir el módulo, ocultar groups.inside, groups.ribs, groups.grille, groups.ArcoEntrada, groups.ArcoAltar y groups.ceiling, y también groups.base (el módulo trae su propio pavimento a la misma cota y evitaría parpadeo por coplanaridad). Llamar a setCutaway('seccion') para la cámara isométrica y 'sinBovedas' para cámaras más bajas. Al salir, restaurar los grupos y retirar el módulo."
  },
+ "patrimonio2": {
+  "retablo": {
+   "nodo": "Retablo_Mayor",
+   "id": "retablo-mayor-2",
+   "estado": "reconstruido",
+   "posicion": [
+    0,
+    0.15,
+    -5.3
+   ],
+   "rotacionY": 0,
+   "escala": 1,
+   "sustituye": [
+    "Retablo_estructura",
+    "Retablo_columnas",
+    "Retablo_talla",
+    "Retablo_sagrario",
+    "Retablo_atico",
+    "Imagen_titular_retablo",
+    "Imagen_retablo_izq_baja",
+    "Imagen_retablo_izq_alta",
+    "Imagen_retablo_der_baja",
+    "Imagen_retablo_der_alta"
+   ],
+   "nota": "Retablo mayor modelado en 3D real (columnas torneadas con éntasis, capiteles corintios con hojas de acanto, roleos, cartelas, escudos, sagrario-manifestador, hornacina, entablamento con resaltes, ático con nubes, querubines, grupo central y resplandor). Fuente: fotoesferas de 2018 a través de la reja. Cotas estimadas (±0,2 m). Las imágenes del retablo son interpretaciones volumétricas de silueta y color: sus advocaciones no están identificadas.",
+   "maestro": {
+    "fichero": "dist/modelos/retablo/retablo-maestro.glb",
+    "MiB": 20.107,
+    "triangulos": 662553,
+    "materiales": 33,
+    "texturas": 3
+   },
+   "optimizado": {
+    "fichero": "dist/modelos/retablo/retablo-optimizado.glb",
+    "MiB": 5.521,
+    "triangulos": 127011,
+    "materiales": 33,
+    "texturas": 3
+   },
+   "blend": "dist/modelos/retablo/retablo.blend"
+  },
+  "eccehomo": {
+   "nodo": "Santisimo_Ecce_Homo",
+   "id": "img-eccehomo",
+   "estado": "reconstruido",
+   "posicion": [
+    2.75,
+    1.5199999999999998,
+    -3.2750000000000004
+   ],
+   "rotacionY": -0.95,
+   "escala": 0.92,
+   "sustituye": [
+    "Imagen_Ecce_Homo"
+   ],
+   "nota": "Santísimo Ecce-Homo de la Misericordia (anónimo, s. XVII). Cristo sentado sobre una peña, inclinado hacia delante, con los antebrazos cruzados sobre una columna truncada de mármol negro veteado y las muñecas atadas con cordón dorado. Presentación de 2026 (perizoma blanco con galón y cíngulo dorados, potencias de plata sobredorada). Fuentes: fotografías de la Cofradía (María Simón, 2026) y fotoesferas de 2018 (en 2018 vestía manto pardo: configuración documentada, no modelada). Rostro, cabello y barba interpretados a partir de las fotografías; no es un escaneo.",
+   "maestro": {
+    "fichero": "dist/modelos/ecce-homo/ecce-homo-maestro.glb",
+    "MiB": 23.966,
+    "triangulos": 842186,
+    "materiales": 11,
+    "texturas": 1
+   },
+   "optimizado": {
+    "fichero": "dist/modelos/ecce-homo/ecce-homo-optimizado.glb",
+    "MiB": 2.074,
+    "triangulos": 72080,
+    "materiales": 11,
+    "texturas": 1
+   },
+   "blend": "dist/modelos/ecce-homo/ecce-homo.blend"
+  },
+  "clemencia": {
+   "nodo": "Nuestra_Senora_de_la_Clemencia",
+   "id": "img-clemencia",
+   "estado": "reconstruido",
+   "posicion": [
+    2.12,
+    0.77,
+    -4.55
+   ],
+   "rotacionY": -0.35,
+   "escala": 1,
+   "sustituye": [
+    "Imagen_Clemencia"
+   ],
+   "nota": "Nuestra Señora de la Clemencia (Francisco Gijón, 2004). Dolorosa de candelero en su presentación de capilla documentada en 2018: manto azul marino con orla bordada en oro, saya de terciopelo granate, toca blanca, manos unidas con pañuelo; mirada elevada, lágrimas, puñal y aureola de estrellas según la fotografía de la Cofradía. No incluye la configuración procesional (corona con ráfaga, paso de plata con San Juan y la Magdalena). Rostro interpretado a partir de las fotografías; no es un escaneo.",
+   "maestro": {
+    "fichero": "dist/modelos/clemencia/clemencia-maestro.glb",
+    "MiB": 12.177,
+    "triangulos": 408632,
+    "materiales": 11,
+    "texturas": 1
+   },
+   "optimizado": {
+    "fichero": "dist/modelos/clemencia/clemencia-optimizado.glb",
+    "MiB": 1.449,
+    "triangulos": 51661,
+    "materiales": 11,
+    "texturas": 1
+   },
+   "blend": "dist/modelos/clemencia/clemencia.blend"
+  }
+ },
+ "cargaPatrimonio": "import { loadPatrimonio } from './src/index.js'; await loadPatrimonio(root, { loader: new GLTFLoader(), base: 'modules/capilla-interior/dist/modelos/', calidad: 'optimizado' })",
  "estadisticas": {
   "triangles": 119292,
   "meshes": 158,
@@ -2480,14 +2585,17 @@
  },
  "ficheros": {
   "codigo": "src/index.js (buildCapillaInterior)",
-  "glb": "dist/capilla-interior.glb (maestro, texturas hasta 2048 px)",
-  "glbOptimizado": "dist/capilla-interior-optimizado.glb (texturas 512 px)",
+  "glb": "dist/capilla-interior.glb (maestro: capilla completa con las piezas 2.0 en calidad maestra)",
+  "glbOptimizado": "dist/capilla-interior-optimizado.glb (piezas 2.0 decimadas, texturas 512 px)",
+  "modelos": "dist/modelos/<pieza>/<pieza>-maestro.glb | -optimizado.glb | .blend (retablo, ecce-homo, clemencia)",
+  "blender": "blender/*.py (scripts de reconstrucción; requieren bpy 5.x y los datos CC0 de MakeHuman/MPFB2 en MH_DATA)",
   "blend": "dist/capilla-interior.blend",
   "visor": "dist/capilla-preview.html"
  },
  "estados": {
   "verificado": "forma y posición visibles con claridad en ambas panorámicas",
   "estimado": "presente con seguridad; dimensiones o detalles estimados",
-  "pendiente": "volumen provisional; requiere fotogrametría o documentación"
+  "pendiente": "volumen provisional; requiere fotogrametría o documentación",
+  "reconstruido": "pieza 2.0 modelada en 3D a partir de fotografías; forma interpretada, no medida ni escaneada (ver INFORME-FIDELIDAD.md)"
  }
 }

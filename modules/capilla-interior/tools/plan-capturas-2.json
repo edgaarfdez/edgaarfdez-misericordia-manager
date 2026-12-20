@@ -1,0 +1,212 @@
+[
+{
+"name": "v2_ecce_homo_rostro_frontal",
+"type": "view",
+"pos": {
+"x": 2.0585968209290324,
+"y": 2.62,
+"z": -2.7805693739556987
+},
+"yaw": 54.43,
+"pitch": -2.69,
+"hfov": 34,
+"w": 1200,
+"h": 1400
+},
+{
+"name": "v2_ecce_homo_rostro_lateral",
+"type": "view",
+"pos": {
+"x": 1.8329760630852716,
+"y": 2.6,
+"z": -3.5774352808873524
+},
+"yaw": 114.43,
+"pitch": -1.27,
+"hfov": 36,
+"w": 1200,
+"h": 1400
+},
+{
+"name": "v2_ecce_homo_frontal",
+"type": "view",
+"pos": {
+"x": 0.797802788505503,
+"y": 2.35,
+"z": -1.8789605852866793
+},
+"yaw": 54.43,
+"pitch": -7.13,
+"hfov": 40,
+"w": 1200,
+"h": 1400
+},
+{
+"name": "v2_ecce_homo_lateral",
+"type": "view",
+"pos": {
+"x": 0.3925082374654969,
+"y": 2.3,
+"z": -4.250824056673108
+},
+"yaw": 114.43,
+"pitch": -6.84,
+"hfov": 42,
+"w": 1200,
+"h": 1400
+},
+{
+"name": "v2_clemencia_rostro_frontal",
+"type": "view",
+"pos": {
+"x": 1.845681754035639,
+"y": 2.38,
+"z": -3.7985018297220967
+},
+"yaw": 20.05,
+"pitch": -1.43,
+"hfov": 34,
+"w": 1200,
+"h": 1400
+},
+{
+"name": "v2_clemencia_rostro_lateral",
+"type": "view",
+"pos": {
+"x": 2.5193526277386313,
+"y": 2.38,
+"z": -3.8568063194761146
+},
+"yaw": -29.95,
+"pitch": -2.86,
+"hfov": 36,
+"w": 1200,
+"h": 1400
+},
+{
+"name": "v2_clemencia_frontal",
+"type": "view",
+"pos": {
+"x": 1.2284657006158266,
+"y": 2.0,
+"z": -2.1076309465968146
+},
+"yaw": 20.05,
+"pitch": -5.49,
+"hfov": 44,
+"w": 1100,
+"h": 1500
+},
+{
+"name": "v2_clemencia_lateral",
+"type": "view",
+"pos": {
+"x": 3.6093085366778883,
+"y": 2.0,
+"z": -2.4188125182006233
+},
+"yaw": -34.95,
+"pitch": -5.49,
+"hfov": 44,
+"w": 1100,
+"h": 1500
+},
+{
+"name": "v2_retablo_frontal",
+"type": "view",
+"pos": {
+"x": 0,
+"y": 3.0,
+"z": -0.9
+},
+"yaw": 0.0,
+"pitch": 7.77,
+"hfov": 52,
+"w": 1300,
+"h": 1500
+},
+{
+"name": "v2_retablo_oblicuo",
+"type": "view",
+"pos": {
+"x": -1.9,
+"y": 2.4,
+"z": -2.1
+},
+"yaw": 33.27,
+"pitch": 13.23,
+"hfov": 58,
+"w": 1300,
+"h": 1300
+},
+{
+"name": "v2_retablo_columnas_capiteles",
+"type": "view",
+"pos": {
+"x": 0.55,
+"y": 3.7,
+"z": -3.4
+},
+"yaw": 22.48,
+"pitch": 5.46,
+"hfov": 42,
+"w": 1300,
+"h": 1100
+},
+{
+"name": "v2_retablo_atico",
+"type": "view",
+"pos": {
+"x": 0,
+"y": 4.4,
+"z": -2.4
+},
+"yaw": 0.0,
+"pitch": 13.57,
+"hfov": 50,
+"w": 1400,
+"h": 1000
+},
+{
+"name": "v2_retablo_banco_sagrario",
+"type": "view",
+"pos": {
+"x": 0.3,
+"y": 2.1,
+"z": -2.9
+},
+"yaw": -8.53,
+"pitch": -9.82,
+"hfov": 50,
+"w": 1400,
+"h": 1000
+},
+{
+"name": "v2_altar_presbiterio",
+"type": "view",
+"pos": {
+"x": 0.0,
+"y": 1.75,
+"z": -0.9
+},
+"yaw": 0.0,
+"pitch": -5.4,
+"hfov": 70,
+"w": 1500,
+"h": 1100
+},
+{
+"name": "v2_hornacina_titular",
+"type": "view",
+"pos": {
+"x": 0,
+"y": 2.9,
+"z": -3.2
+},
+"yaw": 0.0,
+"pitch": 0.0,
+"hfov": 40,
+"w": 1100,
+"h": 1300
+}
+]

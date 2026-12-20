@@ -3,7 +3,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import * as T from "three";
-import { buildCapillaInterior, VERSION, COLLECTIONS, P, ANCHOR, ENVELOPE, CUT } from "../src/index.js";
+import { buildCapillaInterior, VERSION, COLLECTIONS, P, ANCHOR, ENVELOPE, CUT, PATRIMONIO } from "../src/index.js";
+import { glbSummary } from "./glbinfo.mjs";
 
 const mod = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const root = buildCapillaInterior({ textures: false });
@@ -13,12 +14,14 @@ const r3 = (v) => Math.round(v * 1000) / 1000;
 const bb = (o) => { const b = new T.Box3().setFromObject(o); return b.isEmpty() ? null : { min: b.min.toArray().map(r3), max: b.max.toArray().map(r3) }; };
 const tris = (o) => { let n = 0; o.traverse((m) => { if (m.isMesh) n += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3 * (m.isInstancedMesh ? m.count : 1); }); return Math.round(n); };
 
+const replacedBy = {};
+for (const v of Object.values(PATRIMONIO)) for (const n of v.replaces) replacedBy[n] = v.name;
 const hierarchy = {};
 for (const [cname, coll] of Object.entries(api.collections)) {
   hierarchy[cname] = {};
   for (const g of coll.children) {
     hierarchy[cname][g.name] = g.children.filter((p) => p.userData?.id).map((p) => ({
-      id: p.userData.id, nombre: p.name, categoria: p.userData.cat, estado: p.userData.status,
+      id: p.userData.id, nombre: p.name, categoria: p.userData.cat, estado: replacedBy[p.name] ? `sustituido en 2.0 por ${replacedBy[p.name]} (1.0: ${p.userData.status})` : p.userData.status,
       seleccionable: !!p.userData.selectable, nota: p.userData.note ?? null, bbox: bb(p), triangulos: tris(p),
       materiales: [...new Set(p.children.filter((m) => m.isMesh).map((m) => m.material.name))],
     }));
@@ -79,16 +82,25 @@ const manifest = {
     juego: "world.js view(i): con i = true se ocultan groups.shell y se muestran groups.inside, groups.ribs y groups.grille (model.js).",
     propuesta: "Al entrar en la vista interior: añadir el módulo, ocultar groups.inside, groups.ribs, groups.grille, groups.ArcoEntrada, groups.ArcoAltar y groups.ceiling, y también groups.base (el módulo trae su propio pavimento a la misma cota y evitaría parpadeo por coplanaridad). Llamar a setCutaway('seccion') para la cámara isométrica y 'sinBovedas' para cámaras más bajas. Al salir, restaurar los grupos y retirar el módulo.",
   },
+  patrimonio2: Object.fromEntries(Object.entries(PATRIMONIO).map(([k, v]) => {
+    const f = (q) => `dist/modelos/${v.file}/${v.file}-${q}.glb`;
+    const info = (q) => { try { const g = glbSummary(path.join(mod, f(q))); return { fichero: f(q), MiB: r3(g.bytes / 1048576), triangulos: g.triangulos, materiales: g.materiales.length, texturas: g.texturas }; } catch { return null; } };
+    return [k, { nodo: v.name, id: v.id, estado: "reconstruido", posicion: v.pos, rotacionY: v.rotY, escala: v.scale ?? 1, sustituye: v.replaces, nota: v.note,
+      maestro: info("maestro"), optimizado: info("optimizado"), blend: `dist/modelos/${v.file}/${v.file}.blend` }];
+  })),
+  cargaPatrimonio: "import { loadPatrimonio } from './src/index.js'; await loadPatrimonio(root, { loader: new GLTFLoader(), base: 'modules/capilla-interior/dist/modelos/', calidad: 'optimizado' })",
   estadisticas: st,
   dependencias: { three: "^0.180.0 (la misma del proyecto)", esbuild: "solo para compilar el visor", navegador: "WebGL 2" },
   ficheros: {
     codigo: "src/index.js (buildCapillaInterior)",
-    glb: "dist/capilla-interior.glb (maestro, texturas hasta 2048 px)",
-    glbOptimizado: "dist/capilla-interior-optimizado.glb (texturas 512 px)",
+    glb: "dist/capilla-interior.glb (maestro: capilla completa con las piezas 2.0 en calidad maestra)",
+    glbOptimizado: "dist/capilla-interior-optimizado.glb (piezas 2.0 decimadas, texturas 512 px)",
+    modelos: "dist/modelos/<pieza>/<pieza>-maestro.glb | -optimizado.glb | .blend (retablo, ecce-homo, clemencia)",
+    blender: "blender/*.py (scripts de reconstrucción; requieren bpy 5.x y los datos CC0 de MakeHuman/MPFB2 en MH_DATA)",
     blend: "dist/capilla-interior.blend",
     visor: "dist/capilla-preview.html",
   },
-  estados: { verificado: "forma y posición visibles con claridad en ambas panorámicas", estimado: "presente con seguridad; dimensiones o detalles estimados", pendiente: "volumen provisional; requiere fotogrametría o documentación" },
+  estados: { verificado: "forma y posición visibles con claridad en ambas panorámicas", estimado: "presente con seguridad; dimensiones o detalles estimados", pendiente: "volumen provisional; requiere fotogrametría o documentación", reconstruido: "pieza 2.0 modelada en 3D a partir de fotografías; forma interpretada, no medida ni escaneada (ver INFORME-FIDELIDAD.md)" },
 };
 const out = path.join(mod, "dist/capilla-interior.json");
 fs.writeFileSync(out, JSON.stringify(manifest, null, 1));

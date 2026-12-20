@@ -40,6 +40,27 @@ Opción B, **GLB**: `dist/capilla-interior-optimizado.glb` (5,3 MiB, texturas de
 así que no incluye la tapa del corte de sección (un plano gris a 3,6 m, `Corte_seccion`). glTF no admite `HemisphereLight`
 (el rebote interior), así que hay que recrearla.
 
+### Piezas patrimoniales 2.0
+
+El retablo mayor y las dos imágenes titulares son GLB independientes en `dist/modelos/<pieza>/`
+(`-maestro.glb` para render o exposición; `-optimizado.glb` para el juego). Tras construir la capilla:
+
+```js
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { loadPatrimonio, PATRIMONIO } from "./modules/capilla-interior/src/index.js";
+await loadPatrimonio(capilla, { loader: new GLTFLoader(), base: "modules/capilla-interior/dist/modelos/", calidad: "optimizado" });
+```
+
+`loadPatrimonio` coloca cada pieza en `PATRIMONIO[k].pos/rotY`, la marca seleccionable con su ficha
+(estado `reconstruido`) y oculta los volúmenes 1.0 que sustituye (`PATRIMONIO[k].replaces`). Las mismas
+imágenes pueden cargarse sueltas (procesiones, cultos, exposiciones, inventario): el origen de cada GLB
+es su base en el suelo; frente hacia +Z del glTF. Raíces: `Retablo_Mayor`, `Santisimo_Ecce_Homo`,
+`Nuestra_Senora_de_la_Clemencia`, con `extras` (patrimonio, configuración, fuente, estado).
+
+Presupuesto en el juego (optimizado): retablo 127 000 triángulos, Ecce-Homo 72 000, Clemencia 52 000.
+En la vista isométrica de gestión pueden sustituirse por versiones aún más ligeras regenerando
+`decimated_copies` en los scripts.
+
 ## 3. Encaje con la vista interior actual (`world.js`)
 
 Hoy `view(i)` hace `groups.shell.visible = !i; groups.inside.visible = i; groups.ribs.visible =

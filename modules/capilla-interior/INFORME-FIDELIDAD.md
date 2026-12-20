@@ -1,9 +1,101 @@
 # Informe de fidelidad — interior de la Capilla de la Misericordia
 
-Versión del módulo 1.0.0. Este informe no da porcentajes de fidelidad: no hay planos ni mediciones
-directas con los que calcularlos. Cada elemento se clasifica según lo que las fuentes permiten afirmar.
+Versión del módulo **2.0.0** (Operación Fidelidad Patrimonial). La sección A describe las piezas nuevas
+de la versión 2.0; la sección B conserva el informe de la versión 1.0 (arquitectura), que sigue vigente.
+No se dan porcentajes de fidelidad: no hay escaneos ni medidas con los que calcularlos.
 
-## 1. Fuentes consultadas y acceso real
+## A. Versión 2.0: retablo mayor e imágenes titulares
+
+### A.1 Fuentes consultadas y acceso real
+
+| Fuente | Acceso | Uso |
+|---|---|---|
+| Fotografías de la Cofradía (María Simón, 2026; compradas, uso autorizado por la Cofradía según consta en el proyecto) en el repositorio de la web oficial (`misericordiaviveiro`, galería: Ecce-Homo frente, rostro, columna, paso, noche; Clemencia rostro, vertical, paso) | Completo (1200–2200 px) | Referencia principal de postura, rostro, cabello, barba, perizoma, cordones, potencias, columna; rostro, toca, puñal, aureola y manos de la Clemencia |
+| Carpeta de Drive «Ecce-Homo y Capilla Mise» (3 fotos de la imagen en su hornacina, marzo de 2026; detalle de la columna con zuncho y argolla) | Completo | Confirma la presentación en capilla de 2026 (perizoma blanco con galón dorado, columna oscura); plafón |
+| Fotoesferas de Google Maps (2018), recortes en perspectiva servidos por Google a alta resolución | Completo, solo para consulta | Retablo (estructura, calles, columnas, banco, escudos, ático), Ecce-Homo en el arcosolio (manto pardo), Clemencia junto al retablo (manto azul con orla, saya granate, toca), altar |
+| Libros de mano y programas de Semana Santa (semanasantaviveiro.com, 2014–2026) | Texto | Datación y autoría: Ecce-Homo anónimo s. XVII; Clemencia de Francisco Gijón (2004); Sacra Conversación con San Juan y la Magdalena (2024) |
+| Web oficial de la Cofradía y de la Xunta de Cofradías | Completo | La imagen «se encuentra durante todo el año expuesta en una hornacina de piedra» de la capilla |
+| Google Imágenes, YouTube, Facebook, Instagram, prensa | No utilizados en esta sesión | Las fuentes anteriores cubrían lo necesario con mejor resolución y derechos claros; quedan como vía para afinar los rostros |
+
+**Derechos.** Ninguna fotografía se ha incorporado al modelo: no hay texturas proyectadas ni derivadas
+de fotos. Toda la policromía es color de vértice o textura generada por código (mármol, jaspe, oro,
+bordado). Los recortes de Google Maps se usaron solo para mirar y no se guardan en el repositorio. La
+malla humana de partida es de MakeHuman/MPFB2 (CC0 1.0), sin obligaciones de licencia.
+
+**Fotogrametría.** Estudiada y descartada: las fotos disponibles son de noche, con luz dirigida, desde
+pocos ángulos, en momentos y vestimentas distintos, y la imagen va casi siempre a varios metros sobre el
+paso. No hay solape suficiente para una reconstrucción multivista fiable. Lo que permitiría hacerla está
+en el punto A.6.
+
+### A.2 Santísimo Ecce-Homo de la Misericordia
+
+| Rasgo | Estado | Notas |
+|---|---|---|
+| Postura: sentado sobre peña, torso inclinado hacia delante y hacia su izquierda, antebrazos cruzados (el derecho encima) sobre columna truncada | Documentado | Fotos frontal, lateral y de la capilla (2018 y 2026). Ángulos ajustados a ojo sobre las fotos (±10°) |
+| Columna truncada de mármol negro con vetas blancas, basa moldurada | Documentado (forma) / estimado (medidas) | La columna alta y la quebrada del paso no se modelan: pertenecen al paso procesional |
+| Cabello con raya al medio, largo hasta los hombros, mechón por delante del hombro derecho | Documentado | Mechones tallados interpretados; número y trazado de cada mechón no reproducen la talla |
+| Barba bífida y bigote caído | Documentado | Volumen interpretado |
+| Rostro: alargado, nariz larga y recta, cejas elevadas en el entrecejo, ojos grandes de cristal mirando al frente, boca entreabierta | Interpretado | Modelado con modificadores anatómicos, no esculpido sobre la foto. **Es el rasgo menos fiel**: el parecido es de tipo, no de retrato |
+| Anatomía: complexión enjuta, cuello marcado | Interpretado | Proporciones de figura de tamaño natural; escala 0,92 en la capilla (estimada) |
+| Policromía: encarnación pálida agrisada, sangre en el hombro derecho, muñecas y rodillas | Documentado (tono general y llaga del hombro) / interpretado (resto) | Color de vértice |
+| Perizoma blanco con galón dorado, cíngulo de cordón dorado con borla | Documentado (presentación 2026) | Tela simulada (caída real con colisiones) |
+| Ligadura de las muñecas y cabo con borla por delante de la columna | Documentado | Recorrido de la ligadura simplificado |
+| Potencias de plata sobredorada (tres, con rayos rematados en flor de lis y rosetas con pedrería) | Documentado | Dibujo de los rayos y rosetas simplificado. Se muestran también en la capilla, aunque en las fotos de 2026 en la hornacina no se distinguen con claridad |
+| Desgaste y particularidades de la talla | No documentado | No se ha inventado |
+| Presentación de 2018 (manto pardo sobre hombros y regazo) | Documentada, **no modelada** | Configuración distinta; no se mezcla con la de 2026 |
+
+### A.3 Nuestra Señora de la Clemencia
+
+| Rasgo | Estado | Notas |
+|---|---|---|
+| Dolorosa de candelero: talla de cabeza, cuello y manos; resto vestido | Documentado (tipología) | El cuerpo interior no se modela |
+| Mirada elevada, rostro de dolor, lágrimas de cristal, boca entreabierta | Documentado (foto de rostro) / interpretado (facciones) | Parecido de tipo, no de retrato |
+| Toca blanca de tul que enmarca el rostro y cae sobre el pecho | Documentado | Sin el dibujo de topos del tul |
+| Saya y mangas de terciopelo granate, puños de encaje | Documentado (2018) | Pliegues interpretados |
+| Manto azul marino con orla bordada en oro | Documentado (2018) | El dibujo del bordado es propio (roleos y rosetas), no copia el bordado real |
+| Manos unidas con pañuelo blanco | Documentado (2018) | En la foto de rostro sostiene además la corona de espinas y un rosario (otro momento): no se mezcla |
+| Puñal de plata en el pecho, aureola de doce estrellas | Documentado (foto de rostro) | Fecha y lugar de esa foto no confirmados |
+| Peana clara | Estimada | Sobre la peana de columna de la versión 1.0 |
+| Configuración procesional (corona con ráfaga, manto bordado, paso de plata con San Juan y la Magdalena) | Documentada, **no modelada** | Otro momento |
+
+### A.4 Retablo mayor
+
+| Elemento | Estado | Notas |
+|---|---|---|
+| Tres calles, cuatro columnas de fuste jaspeado rojo con tercio inferior tallado y capitel corintio dorados | Documentado | Columnas torneadas con éntasis; capiteles con dos órdenes de acanto, volutas y ábaco cóncavo |
+| Banco con netos jaspeados bajo las columnas, cartelas doradas, dos escudos (rojo a la izquierda, azul con cruces claras a la derecha) y sagrario-manifestador | Documentado (disposición y colores) / interpretado (dibujo) | Los escudos no se han identificado ni blasonado: se pintan con sus colores dominantes |
+| Hornacina central de medio punto con arquivolta dorada y querubines; imagen mariana sobre nubes con angelotes | Documentado (disposición) / interpretado (imagen) | Advocación no identificada |
+| Calles laterales con dos imágenes cada una sobre peanas doradas | Documentado (número y lugar) / interpretado (figuras) | Advocaciones no identificadas; colores dominantes de la fotoesfera; una con palma |
+| Entablamento con resaltes, friso jaspeado y cornisa | Documentado | |
+| Ático semicircular con nubes azuladas, querubines, grupo central con cruz y resplandor con paloma | Documentado (composición) / interpretado (figuras) | Lectura del grupo como Coronación por la Trinidad: probable, no confirmada |
+| Orejeras de roleos y remates | Documentado (presencia) / interpretado (dibujo) | |
+| Cotas | Estimadas (±0,2 m) | Las de la versión 1.0 (anchura 3,6 m), sin medición nueva |
+
+### A.5 Comprobación visual y discrepancias
+
+Capturas 2.0 en `dist/capturas/v2/` y comparativas 1.0 | 2.0 en `dist/capturas/comparativa/`.
+Corregidas durante el proceso: torso inclinado hacia atrás (signo de rotación), columna demasiado alta y
+alejada, perizoma rígido (tela sin caída), barba en abanico, colores lavados (espacio de color de los
+colores de vértice), manto de la Clemencia cerrado por delante, toca que cubría los ojos, hornacina del
+retablo rellena, texturas sin coordenadas UV. Abiertas:
+
+- Rostros del Ecce-Homo y de la Clemencia: semejanza de tipo, no de retrato.
+- Cabello y barba: mechones de sección regular; la talla real es más suelta y profunda.
+- Perizoma: el paño atraviesa la columna con un hueco (la columna perfora la tela en la simulación).
+- Imágenes del retablo: interpretaciones volumétricas de pequeño formato.
+- La versión optimizada pierde detalle en cabellos y manos por la decimación automática.
+
+### A.6 Qué haría falta para un retrato fiel
+
+1. Sesión fotogramétrica de cada imagen titular fuera del paso, con luz difusa: 60–120 fotos en tres
+   alturas alrededor de la imagen, más primeros planos del rostro y las manos.
+2. Medidas: altura total sentado, anchura de hombros, altura de la columna.
+3. Foto frontal ortogonal del retablo con iluminación uniforme y tomas de cada imagen de las calles.
+4. Confirmación por la Cofradía de las advocaciones del retablo y del escudo de los patronos.
+
+## B. Versión 1.0: arquitectura (vigente)
+
+### B.1 Fuentes consultadas y acceso real
 
 | Fuente | Acceso | Uso |
 |---|---|---|
@@ -21,7 +113,7 @@ las texturas del modelo se generan por procedimiento (`src/textures.js`). Las co
 foto/render se guardan solo en `referencias-privadas/` (excluida de git y del ZIP). No se ha usado ninguna
 imagen generada por IA.
 
-## 2. Método
+### 2. Método
 
 1. Proyección de la equirectangular a vistas rectilíneas (guiñada 0 = altar) con rejilla angular
    superpuesta, para leer ángulos sin confundir la distorsión esférica con la geometría.
@@ -37,7 +129,7 @@ imagen generada por IA.
 Posiciones estimadas de las cámaras (coordenadas del módulo): fotoesfera 1 (−0,25; 1,22; 3,0) y
 fotoesfera 2 (−0,17; 1,30; 1,48).
 
-## 3. Cotas principales (todas estimadas)
+### 3. Cotas principales (todas estimadas)
 
 | Elemento | Valor | Procedencia |
 |---|---|---|
@@ -62,7 +154,7 @@ portada (≈1,6 m con el hueco rehundido) y un muro del retablo de grosor supues
 hasta el testero de la envolvente exterior (19,1 m). Ese espacio tras el retablo (z −6,3 → −9,57) no aparece en ninguna fuente: se marca
 como `Zona_no_documentada` (volumen gris, estado pendiente) y no se inventa su contenido.
 
-## 4. Clasificación
+### 4. Clasificación
 
 - **Verificado** (existencia, número y disposición visibles con claridad en ambas fotoesferas, o en una y
   confirmados por la otra): planta de nave con dos tramos y presbiterio más estrecho tras arco triunfal;
@@ -87,7 +179,7 @@ retablo, imágenes de las calles, santo del arcosolio izquierdo) no se han ident
 patronato de la familia Bermúdez de Castro, un regidor Pedro de Posada…). No se reproduce texto: las
 lápidas llevan líneas genéricas ilegibles y la lectura parcial va en la nota de la pieza.
 
-## 5. Comparativa con las fotoesferas
+### 5. Comparativa con las fotoesferas
 
 Renders del modelo real desde la posición de cada cámara (`dist/capturas/modelo/`): general, altar,
 trasera, izquierda, derecha, techo, suelo y coro (fotoesfera 1); reja, retablo, imaginería izquierda y
@@ -118,7 +210,7 @@ Discrepancias que siguen abiertas (limitaciones):
 - Coro: acceso (escalera) no visible en las fotos; no se modela.
 - Sacristía y espacio tras el retablo: sin documentación; no se modelan.
 
-## 6. Fotografías o datos que harían falta
+### 6. Fotografías o datos que harían falta
 
 1. **Imaginería** (cada imagen): serie fotogramétrica de 40–80 fotos alrededor de la pieza, con luz
    difusa y una escala de referencia; o un escaneo. Es lo único que permitiría sustituir los volúmenes.
@@ -132,7 +224,7 @@ Discrepancias que siguen abiertas (limitaciones):
    láser. Con tres medidas el error típico bajaría de ±0,3 m a centímetros.
 8. Confirmación por la cofradía de las advocaciones y de la ubicación habitual de cada imagen.
 
-## 7. Fichas de todas las piezas
+### 7. Fichas de todas las piezas
 
 Generada desde `dist/capilla-interior.json`. Grupo, estado y nota de procedencia de cada pieza.
 
@@ -172,11 +264,11 @@ Generada desde `dist/capilla-interior.json`. Grupo, estado y nota de procedencia
 | Reja_hierro | Rejeria / Reja | estimado | 11568 | Reja de hierro forjado: balaustres torneados con nudos, pasamanos y remates de lanza y bola. Cotas estimadas sobre el peldaño del presbiterio (parapeto ≈0,58 m, pasamanos ≈2,1 m, remates ≈2,4 m; desde la nave ≈0,7 / 2,25 / 2,55 m). |
 | Reja_antepechos | Rejeria / Reja | estimado | 1240 | Antepechos de granito con lápidas inscritas flanqueadas por ménsulas de voluta. Los textos se leen parcialmente en las panorámicas y no se reproducen. |
 | Reja_cancela | Rejeria / Reja | estimado | 10048 | Cancela de dos hojas con paneles inferiores de círculos concéntricos, cruz y roleos; crestería con medallón central. |
-| Retablo_estructura | Retablo / Retablo | estimado | 2080 | Retablo mayor policromado y dorado de tres calles y ático. Advocación de la imagen titular no identificada en las fuentes consultadas. |
-| Retablo_columnas | Retablo / Retablo | estimado | 5488 | Cuatro columnas de fuste liso jaspeado rojo con tercio inferior tallado y capitel corintio dorados. |
-| Retablo_talla | Retablo / Retablo | estimado | 4288 | Talla dorada: orejeras de roleos, cartelas del banco (con escudos sin identificar), peanas de las imágenes laterales. |
-| Retablo_sagrario | Retablo / Retablo | estimado | 344 | Sagrario central del banco con portezuela y pequeña hornacina de exposición. Detalle de la portezuela no legible en las panorámicas. |
-| Retablo_atico | Retablo / Retablo | pendiente | 7928 | Ático semicircular con nubes azuladas, querubines y grupo central (posible Coronación), rematado por resplandor dorado con paloma. Figuras como volúmenes provisionales. |
+| Retablo_estructura | Retablo / Retablo | sustituido en 2.0 por Retablo_Mayor (1.0: estimado) | 2080 | Retablo mayor policromado y dorado de tres calles y ático. Advocación de la imagen titular no identificada en las fuentes consultadas. |
+| Retablo_columnas | Retablo / Retablo | sustituido en 2.0 por Retablo_Mayor (1.0: estimado) | 5488 | Cuatro columnas de fuste liso jaspeado rojo con tercio inferior tallado y capitel corintio dorados. |
+| Retablo_talla | Retablo / Retablo | sustituido en 2.0 por Retablo_Mayor (1.0: estimado) | 4288 | Talla dorada: orejeras de roleos, cartelas del banco (con escudos sin identificar), peanas de las imágenes laterales. |
+| Retablo_sagrario | Retablo / Retablo | sustituido en 2.0 por Retablo_Mayor (1.0: estimado) | 344 | Sagrario central del banco con portezuela y pequeña hornacina de exposición. Detalle de la portezuela no legible en las panorámicas. |
+| Retablo_atico | Retablo / Retablo | sustituido en 2.0 por Retablo_Mayor (1.0: pendiente) | 7928 | Ático semicircular con nubes azuladas, querubines y grupo central (posible Coronación), rematado por resplandor dorado con paloma. Figuras como volúmenes provisionales. |
 | Altar_mayor | Altar / Altar | estimado | 72 | Altar adosado al retablo, cubierto con mantel blanco. Frontal no visible. |
 | Altar_mesa_celebracion | Altar / Altar | estimado | 60 | Mesa de altar exenta, cara a la nave, con mantel y frontal de encaje. |
 | Altar_candeleros | Altar / Altar | estimado | 1600 | Candeleros dorados con velas y cruz de altar. |
@@ -188,14 +280,14 @@ Generada desde `dist/capilla-interior.json`. Grupo, estado y nota de procedencia
 | Ovalos_presbiterio | Altar / Altar | pendiente | 1680 | Dos lienzos ovalados (Sagrado Corazón de Jesús a la izquierda; figura femenina con corazón, probable Inmaculado Corazón de María, a la derecha) en marcos rococó dorados y blancos. El lienzo se representa con un marcador cromático, no es una reproducción. |
 | Lampadarios | Altar / Altar | estimado | 2580 | Lampadarios votivos: vasos rojos en urna transparente sobre base de madera (arcosolio izquierdo) y velas eléctricas blancas en gradas (ambos arcosolios). Elemento de uso devocional cambiante. |
 | Flores_presbiterio | Altar / Altar | estimado | 2432 | Ramos de flores naturales (variables según el culto). Marcador simplificado. |
-| Imagen_Ecce_Homo | Imagineria / Imagineria | pendiente | 588 | Figura de Cristo sentado, con manto pardo rojizo, en el arcosolio derecho. Identificación probable con el Santísimo Ecce-Homo de la Misericordia (talla anónima del siglo XVII según la web de la cofradía) por su iconografía y su lugar preferente; pendiente de confirmación por la cofradía. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría. |
-| Imagen_Clemencia | Imagineria / Imagineria | pendiente | 672 | Dolorosa con manto oscuro de galón claro, saya roja y toca blanca, a la derecha del retablo. Identificación probable con Nuestra Señora de la Clemencia (titular desde 2010 según la cofradía); pendiente de confirmación. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría. |
+| Imagen_Ecce_Homo | Imagineria / Imagineria | sustituido en 2.0 por Santisimo_Ecce_Homo (1.0: pendiente) | 588 | Figura de Cristo sentado, con manto pardo rojizo, en el arcosolio derecho. Identificación probable con el Santísimo Ecce-Homo de la Misericordia (talla anónima del siglo XVII según la web de la cofradía) por su iconografía y su lugar preferente; pendiente de confirmación por la cofradía. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría. |
+| Imagen_Clemencia | Imagineria / Imagineria | sustituido en 2.0 por Nuestra_Senora_de_la_Clemencia (1.0: pendiente) | 672 | Dolorosa con manto oscuro de galón claro, saya roja y toca blanca, a la derecha del retablo. Identificación probable con Nuestra Señora de la Clemencia (titular desde 2010 según la cofradía); pendiente de confirmación. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría. |
 | Imagen_arcosolio_izquierdo | Imagineria / Imagineria | pendiente | 456 | Imagen de santo con hábito oscuro sobre ménsula dorada en el arcosolio izquierdo. Advocación no identificada en las fuentes consultadas. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría. |
-| Imagen_titular_retablo | Imagineria / Imagineria | pendiente | 2424 | Imagen mariana de túnica blanca sobre trono de nubes con querubines en la hornacina central. Advocación no confirmada en las fuentes consultadas. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría. |
-| Imagen_retablo_izq_baja | Imagineria / Imagineria | pendiente | 504 | Imagen de la calle izquierda, nivel inferior (policromía azul y dorada). Advocación no identificada. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría. |
-| Imagen_retablo_izq_alta | Imagineria / Imagineria | pendiente | 504 | Imagen de la calle izquierda, nivel superior. Advocación no identificada. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría. |
-| Imagen_retablo_der_baja | Imagineria / Imagineria | pendiente | 504 | Imagen de la calle derecha, nivel inferior (figura con palma). Advocación no identificada. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría. |
-| Imagen_retablo_der_alta | Imagineria / Imagineria | pendiente | 504 | Imagen de la calle derecha, nivel superior. Advocación no identificada. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría. |
+| Imagen_titular_retablo | Imagineria / Imagineria | sustituido en 2.0 por Retablo_Mayor (1.0: pendiente) | 2424 | Imagen mariana de túnica blanca sobre trono de nubes con querubines en la hornacina central. Advocación no confirmada en las fuentes consultadas. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría. |
+| Imagen_retablo_izq_baja | Imagineria / Imagineria | sustituido en 2.0 por Retablo_Mayor (1.0: pendiente) | 504 | Imagen de la calle izquierda, nivel inferior (policromía azul y dorada). Advocación no identificada. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría. |
+| Imagen_retablo_izq_alta | Imagineria / Imagineria | sustituido en 2.0 por Retablo_Mayor (1.0: pendiente) | 504 | Imagen de la calle izquierda, nivel superior. Advocación no identificada. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría. |
+| Imagen_retablo_der_baja | Imagineria / Imagineria | sustituido en 2.0 por Retablo_Mayor (1.0: pendiente) | 504 | Imagen de la calle derecha, nivel inferior (figura con palma). Advocación no identificada. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría. |
+| Imagen_retablo_der_alta | Imagineria / Imagineria | sustituido en 2.0 por Retablo_Mayor (1.0: pendiente) | 504 | Imagen de la calle derecha, nivel superior. Advocación no identificada. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría. |
 | Bancos_nave | Mobiliario / Mobiliario | estimado | 11052 | 16 bancos de caoba barnizada en dos filas de ocho; pasillo central de ≈1 m. Las tres primeras filas tienen respaldo de listones; las demás, arquería de arcos lobulados. Geometría instanciada. |
 | Escanos_barrocos | Mobiliario / Mobiliario | estimado | 1056 | Dos escaños de respaldo alto con copete de perfil sinuoso y venera central, madera oscura, contra el muro izquierdo. Talla simplificada. |
 | Sillon_tallado | Mobiliario / Mobiliario | estimado | 192 | Sillón de brazos con respaldo de copete calado, madera oscura, junto al muro derecho cerca de la reja. |

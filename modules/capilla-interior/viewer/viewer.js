@@ -6,6 +6,7 @@ import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { buildCapillaInterior, VERSION, P, ENVELOPE } from "../src/index.js";
+import { attachEmbedded } from "./embedded.js";
 
 const $ = (id) => document.getElementById(id);
 const canvas = $("c");
@@ -87,6 +88,8 @@ const PRESETS = {
   },
   pano1() { panoView(P.cams.pano1); },
   pano2() { panoView(P.cams.pano2); },
+  eccehomo() { closeUp([1.25, 2.45, -2.15], [2.72, 2.25, -3.3], 38); },
+  clemencia() { closeUp([1.45, 2.25, -2.75], [2.1, 2.05, -4.5], 38); },
   retablo() {
     useCamera(persp);
     persp.fov = 40; persp.updateProjectionMatrix();
@@ -95,6 +98,13 @@ const PRESETS = {
     setMode("completo");
   },
 };
+function closeUp(pos, tgt, fov) {
+  useCamera(persp);
+  persp.fov = fov; persp.updateProjectionMatrix();
+  persp.position.set(...pos);
+  controls.target.set(...tgt);
+  setMode("completo");
+}
 function panoView(p) {
   useCamera(persp);
   persp.fov = 75; persp.updateProjectionMatrix();
@@ -166,7 +176,8 @@ canvas.addEventListener("pointerdown", (e) => (down = [e.clientX, e.clientY]));
 canvas.addEventListener("pointerup", (e) => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 4) pick(e); down = null; });
 
 // Estadísticas
-const st = api.stats();
+let st = api.stats();
+attachEmbedded(root).then(() => { st = api.stats(); renderer.shadowMap.needsUpdate = true; stats(); }).catch((e) => console.error("patrimonio:", e));
 let frames = 0, last = performance.now(), fps = 0;
 function stats() {
   const i = renderer.info.render;

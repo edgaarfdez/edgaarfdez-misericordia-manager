@@ -2,3 +2,7 @@
 # privado de comparación, sin derechos de redistribución. No se versiona.
 referencias-privadas/
 dist/_*
+# Texturas procedurales intermedias de los scripts de Blender (se regeneran; van empaquetadas en GLB y .blend)
+blender/_tex/
+blender/__pycache__/
+*.blend1

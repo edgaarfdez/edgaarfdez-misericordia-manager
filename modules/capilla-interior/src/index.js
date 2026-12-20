@@ -13,7 +13,7 @@ import { buildImagineria } from "./imagineria.js";
 import { buildMobiliario } from "./mobiliario.js";
 import { buildIluminacion } from "./iluminacion.js";
 
-export const VERSION = "1.0.0";
+export const VERSION = "2.0.0";
 
 // Jerarquía: Capilla_Interior / <Colección> / <Grupo> / <Pieza> / mallas por material
 export const COLLECTIONS = {
@@ -77,7 +77,7 @@ export function buildCapillaInterior(opts = {}) {
   function setWalls(v) { for (const k of ["MurosBajos", "MurosAltos", "ArcoFajon", "ArcoTriunfal", "Vanos", "CortesSeccion"]) all[k].visible = v && (k !== "CortesSeccion" || cutaway === "seccion"); }
   function selectables() {
     const out = [];
-    root.traverse((o) => { if (o.userData?.selectable && o.children.some((c) => c.isMesh)) out.push(o); });
+    root.traverse((o) => { if (o.userData?.selectable && (o.userData.patrimonio || o.children.some((c) => c.isMesh))) out.push(o); });
     return out;
   }
   function stats() {
@@ -94,3 +94,4 @@ export function buildCapillaInterior(opts = {}) {
   return root;
 }
 export { P, ANCHOR, ENVELOPE, CUT };
+export { PATRIMONIO, attachPatrimonio, loadPatrimonio } from "./patrimonio.js";

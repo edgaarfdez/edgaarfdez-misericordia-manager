@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
+import { patrimonioScript } from "./embed.mjs";
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const mod = path.resolve(here, "..");
@@ -12,7 +13,7 @@ const [planFile, outDir] = process.argv.slice(2);
 const plan = JSON.parse(fs.readFileSync(planFile, "utf8"));
 fs.mkdirSync(outDir, { recursive: true });
 const res = await build({ entryPoints: [path.join(mod, "viewer/harness.js")], bundle: true, write: false, format: "iife", target: "es2021", minify: true, nodePaths: [path.resolve(mod, "../../node_modules")] });
-const html = `<!doctype html><html><body style="margin:0;background:#000"><script>${res.outputFiles[0].text.replaceAll("</script", "<\\/script")}</script></body></html>`;
+const html = `<!doctype html><html><body style="margin:0;background:#000">${process.env.SIN_PATRIMONIO ? "" : patrimonioScript(process.env.CALIDAD || "optimizado")}<script>${res.outputFiles[0].text.replaceAll("</script", "<\\/script")}</script></body></html>`;
 const tmp = path.join(outDir, "_harness.html");
 fs.writeFileSync(tmp, html);
 const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });

@@ -2,10 +2,12 @@
 import * as T from "three";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import { buildCapillaInterior, VERSION } from "../src/index.js";
+import { attachEmbedded } from "./embedded.js";
 
 window.exportGLB = async ({ maxTextureSize = 4096, lights = true } = {}) => {
   const root = buildCapillaInterior({ textures: true });
   const api = root.userData.api;
+  await attachEmbedded(root);
   api.setCutaway("completo");
   api.setLighting("dia");
   // userData serializable (las funciones de la API no viajan al GLB)

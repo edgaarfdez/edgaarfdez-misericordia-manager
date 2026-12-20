@@ -73,3 +73,18 @@ parpadeo de caras coplanarias en las vistas revisadas. Discrepancias y limitacio
 - Rendimiento con GPU real y en móviles.
 - La integración en `world.js` (no se ha hecho, por el anexo del encargo); `INTEGRACION.md` describe los pasos.
 - Apertura del `.blend` en la interfaz de Blender (solo se ha comprobado con bpy en modo headless).
+
+## Versión 2.0.0 (2026-12-20)
+
+- `node --test test/capilla.test.mjs test/patrimonio.test.mjs`: **20 pruebas, 20 correctas** (14 de la
+  1.0 y 6 nuevas: versión; GLB maestro y optimizado de cada pieza con raíz y fuente documentadas,
+  presupuesto de triángulos y `.blend`; policromía por color de vértice y materiales diferenciados en las
+  titulares; sustitución de los volúmenes 1.0, envolvente e ids únicos tras `attachPatrimonio`).
+- Prueba de humo del visor (`tools/check-viewer.mjs`): todas las vistas, incluidas «Ecce-Homo» y
+  «Clemencia», sin errores de consola; capturas en `dist/capturas/visor/`.
+- Exportación (`tools/export-glb.mjs`): capilla completa maestra 66,9 MiB y optimizada 12,4 MiB.
+- `.blend` de la capilla (`tools/make-blend.py`): 12 colecciones, 241 mallas, ≈2,0 M triángulos.
+- Renders de control: `dist/capturas/v2/` (calidad maestra) y comparativas 1.0 | 2.0 en
+  `dist/capturas/comparativa/` (la 1.0 renderizada desde el commit 34a9afe con las mismas cámaras).
+- Piezas (triángulos maestro / optimizado): retablo 663 000 / 127 000; Ecce-Homo 842 000 / 72 000;
+  Clemencia 409 000 / 52 000.

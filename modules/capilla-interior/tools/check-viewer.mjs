@@ -19,7 +19,7 @@ const tLoad = Date.now() - t0;
 const steps = [];
 const shot = async (name) => { await page.waitForTimeout(600); await page.screenshot({ path: path.join(out, name + ".jpg"), type: "jpeg", quality: 86 }); steps.push(name); };
 await shot("01_iso_seccion");
-for (const [sel, name] of [["[data-mode=sinBovedas]", "02_sin_bovedas"], ["#tRoof", "03_tejado"], ["#tRoof", null], ["[data-view=interior]", "04_interior"], ["#tLight", "05_noche"], ["#tLight", null], ["[data-view=retablo]", "06_retablo"], ["[data-view=pano1]", "07_pano1"], ["[data-view=pano2]", "08_pano2"], ["#tWalls", null], ["[data-view=iso]", "09_iso_sin_muros"], ["#tWalls", null], ["#tReset", null]]) {
+for (const [sel, name] of [["[data-mode=sinBovedas]", "02_sin_bovedas"], ["#tRoof", "03_tejado"], ["#tRoof", null], ["[data-view=interior]", "04_interior"], ["#tLight", "05_noche"], ["#tLight", null], ["[data-view=retablo]", "06_retablo"], ["[data-view=eccehomo]", "06b_ecce_homo"], ["[data-view=clemencia]", "06c_clemencia"], ["[data-view=pano1]", "07_pano1"], ["[data-view=pano2]", "08_pano2"], ["#tWalls", null], ["[data-view=iso]", "09_iso_sin_muros"], ["#tWalls", null], ["#tReset", null]]) {
   await page.click(sel);
   if (name) await shot(name);
 }
