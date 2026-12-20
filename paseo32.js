@@ -182,7 +182,10 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   for(const o of [aro,marca,via])o.geometry.dispose()
   dorado.dispose();via.material.dispose()
  }
- function localizar(x,z,v=17){salir();Object.assign(goal,{x,z,v,y:1.55,elev:.74,a:-.57});wake()}
+ function localizar(x,z,v=17,posterior=false){
+  salir()
+  Object.assign(goal,{x,z,v,y:posterior?4:1.55,elev:posterior?1.07:.74,a:posterior?2.89:-.57});wake()
+ }
  // Coordenadas proyectadas para comprobar por puntero la interacción con objetos visibles.
  function inspeccion(camera){
   const dato=(o,tipo)=>{

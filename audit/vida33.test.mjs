@@ -21,6 +21,8 @@ test('Importar 0320, recuperar identidad y punto exacto en un tramo y rechazar u
  assert.deepEqual(nueva.presidente,s.presidente)
  assert.deepEqual(caminante(red,nueva.presidente).punto,a.punto)
  assert.equal(caminante(red,{...s.presidente,extremo:inicio}).nodo.id,inicio)
+ const tramo={origen:'calle:-3108:14086',extremo:'calle:-4860:14640',t:0.21026516731328918}
+ assert.deepEqual(caminante(red,tramo).guardar(),tramo)
 })
 test('Dos accesos, una única acta y gastos, sin tope semanal',()=>{
  let s=convocar(fresh(),['campana','cruz','culto'])

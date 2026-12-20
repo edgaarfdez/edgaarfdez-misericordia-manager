@@ -109,13 +109,15 @@ export const destinos=[
 ]
 export function caminante(red,perfil={},origen=inicio){
  let nodo=red.nodos.get(origen),pos={x:nodo.x,y:nodo.y,z:nodo.z},cola=[],destino=null
- let extremo=nodo
+ let extremo=nodo,fraccion=0
  const a=red.nodos.get(perfil.origen),b=red.nodos.get(perfil.extremo)
  if(a&&b&&a.grupo===nodo.grupo&&(a===b||a.salidas.some(([id])=>id===b.id))&&perfil.t>=0&&perfil.t<=1){
-  nodo=a;extremo=b
+  nodo=a;extremo=b;fraccion=perfil.t
   for(const k of ['x','y','z'])pos[k]=a[k]+(b[k]-a[k])*perfil.t
  }
  function guardar(){
+  // Conservar exactamente la fracción cargada hasta que cambie la posición.
+  if(fraccion!==null)return {origen:nodo.id,extremo:extremo.id,t:fraccion}
   const l=dist(nodo,extremo)
   return {origen:nodo.id,extremo:extremo.id,t:l?Math.min(1,dist(nodo,pos)/l):0}
  }
@@ -129,6 +131,7 @@ export function caminante(red,perfil={},origen=inicio){
  }
  function avanzar(m){
   while(m>0&&cola.length){
+   fraccion=null
    const q=cola[0],d=dist(pos,q)
    if(m>=d){
     nodo=extremo=q;cola.shift();m-=d

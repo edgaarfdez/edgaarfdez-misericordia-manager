@@ -21,8 +21,8 @@ export function gestionar(id,{s,t,txt,title,el,panel,h,p,row,action,go,field,val
   el(card,'small',leyenda);el(card,'strong',titulo)
   if(detalle)el(card,'div',detalle)
  }
- function centrar(x,z,v=17){
-  action(t('Localizar en el mapa','Localizar no mapa'),()=>{close();game.vida.localizar(x,z,v)},'edificio-mapa')
+ function centrar(x,z,v=17,posterior=false){
+  action(t('Localizar en el mapa','Localizar no mapa'),()=>{close();game.vida.localizar(x,z,v,posterior)},'edificio-mapa')
  }
  function ir(){
   action(t('Ir al atrio de la capilla','Ir ao adro da capela'),()=>{close();game.iniciarPaseo(t,0)},'ir-atrio')
@@ -73,13 +73,13 @@ export function gestionar(id,{s,t,txt,title,el,panel,h,p,row,action,go,field,val
    junta();break
   case 'casa':
    ficha(semana,t('Gobierno y acuerdos','Goberno e acordos'),a?t('Reunión convocada','Reunión convocada'):j.actas.length+' '+t('actas registradas','actas rexistradas'))
-   junta();go('actas');go('people');centrar(1,-12,22)
+   junta();go('actas');go('people');centrar(.9,-12.58,22,true)
    p(t('La casa y el ensayo comparten volumen en el mapa. Acceso interior sin verificar.','A casa e o ensaio comparten volume no mapa. Acceso interior sen verificar.'))
    go('ensayo');go('agenda');break
   case 'ensayo':
    ficha(semana,t('Música y preparación','Música e preparación'),t('Presupuesto de bandas','Orzamento de bandas')+' · '+value(s.budget.bandas))
    p(t('Consulta el calendario y ajusta la partida de bandas desde Economía.','Consulta o calendario e axusta a partida de bandas desde Economía.'))
-   go('money');go('agenda');centrar(1,-12,22);go('casa');break
+   go('money');go('agenda');centrar(.9,-12.58,22,true);go('casa');break
   case 'sacristia':
    ficha(semana,t('Preparación de cultos','Preparación de cultos'),s.prepared.length+' / '+events(s.year).length)
    go('agenda');go('assets');centrar(7,0,20);ir();break

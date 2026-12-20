@@ -11,7 +11,7 @@ def ejercicio(b,version,movil=False):
     url=Path(('base320/' if base else '')+'Misericordia.html').resolve().as_uri()
     p=b.new_page(viewport=dict(width=390,height=844) if movil else dict(width=1280,height=800),
                  reduced_motion='reduce',is_mobile=movil,has_touch=movil,device_scale_factor=1)
-    p.set_default_timeout(100000)
+    p.set_default_timeout(34000)
     def err(msg):
         errors.append(str(msg))
         print('ERROR',str(msg)[:550],flush=True)
@@ -21,7 +21,7 @@ def ejercicio(b,version,movil=False):
     p.goto(url)
     def click(k):p.locator('[data-id="'+k+'"]').first.evaluate('b=>b.click()')
     def pausa():
-        p.evaluate('async()=>{for(let i=0;i<5;i++)await new Promise(requestAnimationFrame)}')
+        p.evaluate('async()=>{for(let i=0;i<3;i++)await new Promise(requestAnimationFrame)}')
     def snap(k):
         pausa()
         p.screenshot(path=str(out/(name+'-'+k+'.jpg')),quality=91)
@@ -105,8 +105,10 @@ def ejercicio(b,version,movil=False):
     p.mouse.click(pos['u'],pos['v']);pausa()
     print('SELECCION PRESIDENTE',dato('caminar').is_visible(),flush=True)
     if p.locator('aside').is_visible():click('close')
-    for actor in fin[1:]:
-        if actor['tipo']=='auto' or not (120<actor['u']<1200 and 160<actor['v']<650):continue
+    for _ in range(6):
+        candidatos=[q for q in p.evaluate('__movilidad()')[1:] if q['tipo']!='auto' and 90<q['u']<1200 and 160<q['v']<720]
+        if not candidatos:pausa();continue
+        actor=candidatos[_%len(candidatos)]
         p.mouse.click(actor['u'],actor['v'])
         if p.locator('aside').is_visible():
             if 'Encuentro' in p.locator('aside').inner_text():
@@ -142,7 +144,10 @@ def ejercicio(b,version,movil=False):
     a=carrera()
     assert a['members']==602 and a['xp']==5 and a['week']==1 and sum(v['amount'] for v in a['ledger'])==485000
     assert len(a['junta']['actas'])==1 and not a['junta']['pendiente']
-    p.reload();click('continue');assert carrera()==a
+    p.reload();click('continue')
+    after=carrera()
+    if after!=a:print('DELTA',[(k,str(a[k])[:300],str(after[k])[:300]) for k in a if after[k]!=a[k]],flush=True)
+    assert after==a
     click('next');assert carrera()['week']==2
     print('JUNTA dos accesos, recarga, saldo y semana OK',flush=True)
     click('hud-instalaciones');click('go-sacristia');click('edificio-mapa');snap('sacristia')
@@ -182,6 +187,8 @@ with sync_playwright() as pw:
     print('CHROME',b.version,flush=True)
     ejercicio(b,'0320')
     try:ejercicio(b,'0330')
-    finally:ejercicio(b,'0330',True)
+    finally:
+        for ctx in b.contexts:ctx.close()
+        ejercicio(b,'0330',True)
     b.close()
 assert not errors,errors
