@@ -1,0 +1,99 @@
+{
+ "tBuild": 2422,
+ "log": [
+  {
+   "name": "p1_01_general",
+   "ms": 2568
+  },
+  {
+   "name": "p1_02_altar",
+   "ms": 903
+  },
+  {
+   "name": "p1_03_trasera",
+   "ms": 1150
+  },
+  {
+   "name": "p1_04_izquierda",
+   "ms": 942
+  },
+  {
+   "name": "p1_05_derecha",
+   "ms": 1211
+  },
+  {
+   "name": "p1_06_techo",
+   "ms": 1549
+  },
+  {
+   "name": "p1_07_suelo",
+   "ms": 925
+  },
+  {
+   "name": "p1_08_coro",
+   "ms": 1072
+  },
+  {
+   "name": "p2_01_reja",
+   "ms": 1266
+  },
+  {
+   "name": "p2_02_retablo",
+   "ms": 1113
+  },
+  {
+   "name": "p2_03_imagineria_izq",
+   "ms": 1147
+  },
+  {
+   "name": "p2_04_imagineria_der",
+   "ms": 844
+  },
+  {
+   "name": "p2_05_mobiliario",
+   "ms": 982
+  },
+  {
+   "name": "p1_360",
+   "ms": 3699
+  },
+  {
+   "name": "p2_360",
+   "ms": 2567
+  },
+  {
+   "name": "iso_01_seccion_dia",
+   "ms": 330
+  },
+  {
+   "name": "iso_02_sin_bovedas",
+   "ms": 259
+  },
+  {
+   "name": "iso_03_completo",
+   "ms": 255
+  },
+  {
+   "name": "noche_01_general",
+   "ms": 1310
+  },
+  {
+   "name": "noche_02_trasera",
+   "ms": 1142
+  },
+  {
+   "name": "noche_03_iso",
+   "ms": 328
+  }
+ ],
+ "stats": {
+  "triangles": 119292,
+  "meshes": 158,
+  "vertices": 80456,
+  "materials": 44,
+  "pieces": 69,
+  "calls": 126,
+  "rtris": 76752
+ },
+ "errors": []
+}

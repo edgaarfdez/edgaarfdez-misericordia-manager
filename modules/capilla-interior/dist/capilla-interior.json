@@ -1,0 +1,2493 @@
+{
+ "modulo": "capilla-interior",
+ "version": "1.0.0",
+ "descripcion": "Interior de la Capilla de la Misericordia (Viveiro) como módulo independiente para Misericordia Manager. No modifica el juego.",
+ "unidades": "metros",
+ "escala": 1,
+ "sistema": {
+  "ejes": "Y arriba; +Z hacia las portadas (fachada); −Z hacia el altar; mirando al altar, +X a la derecha (lado de la sacristía).",
+  "origen": "Centro de la planta OSM 186001860 (planta.json), el mismo origen de la escena del juego. Cerca de E 612721,26 N 4835578,94 (EPSG:25829) según FUENTES.md.",
+  "deEPSG25829aEscena": "x = 0,362·ΔE + 0,93218·ΔN ; z = 0,93218·ΔE − 0,362·ΔN, con ΔE = E − 612721,259 y ΔN = N − 4835578,943 (siete.js, línea 122).",
+  "altimetria": "El módulo no altera la altimetría. El pavimento interior de model.js está en y = 0,30 (cara superior de la caja 'floor' del grupo base); el módulo usa y = 0 local para ese plano."
+ },
+ "anclaje": {
+  "x": 0,
+  "y": 0.3,
+  "z": 0,
+  "rotationY": 0,
+  "scale": 1,
+  "nota": "Añadir el grupo raíz a la escena en (x, y, z) = (0, 0,30, 0), sin rotación ni escala."
+ },
+ "envolvente": {
+  "xMin": -4.35,
+  "xMax": 4.35,
+  "zMin": -9.57,
+  "zMax": 9.58,
+  "fuente": "planta.json 186001860 regularizada (8,70 × 19,14 m)"
+ },
+ "dimensiones": {
+  "bboxLocal": {
+   "min": [
+    -4.35,
+    -0.3,
+    -9.57
+   ],
+   "max": [
+    4.35,
+    8,
+    9.58
+   ]
+  },
+  "nave": {
+   "anchura": 6.8,
+   "desdeArcoTriunfal": -0.35,
+   "hastaHastial": 7.95,
+   "cornisa": 4.5,
+   "claveBoveda": 7.55
+  },
+  "presbiterio": {
+   "anchura": 5.3,
+   "desde": -1.35,
+   "hasta": -5.3,
+   "peldaño": 0.15
+  },
+  "coro": {
+   "piso": 4.25,
+   "frente": 6.1
+  },
+  "nota": "Medidas estimadas por fotogrametría manual de dos fotoesferas (error típico ±0,3 m). Ver INFORME-FIDELIDAD.md."
+ },
+ "jerarquia": {
+  "raiz": "Capilla_Interior",
+  "colecciones": {
+   "Arquitectura": [
+    "MurosBajos",
+    "MurosAltos",
+    "ArcoFajon",
+    "ArcoTriunfal",
+    "Vanos",
+    "CortesSeccion",
+    "ZonaNoDocumentada"
+   ],
+   "Pavimento": [
+    "Pavimento"
+   ],
+   "Bovedas": [
+    "Bovedas"
+   ],
+   "Coro": [
+    "Coro"
+   ],
+   "Rejeria": [
+    "Reja"
+   ],
+   "Retablo": [
+    "Retablo"
+   ],
+   "Altar": [
+    "Altar"
+   ],
+   "Imagineria": [
+    "Imagineria"
+   ],
+   "Mobiliario": [
+    "Mobiliario"
+   ],
+   "Decoracion": [
+    "Decoracion"
+   ],
+   "Iluminacion": [
+    "Iluminacion"
+   ],
+   "ElementosInteractivos": [
+    "Interactivos"
+   ]
+  },
+  "piezas": {
+   "Arquitectura": {
+    "MurosBajos": [
+     {
+      "id": "muros-nave",
+      "nombre": "Muros_nave_bajos",
+      "categoria": "Arquitectura",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Muros enlucidos y encalados. Anchura interior estimada 6,8 m.",
+      "bbox": {
+       "min": [
+        -4.35,
+        0,
+        -0.35
+       ],
+       "max": [
+        4.35,
+        3.6,
+        7.95
+       ]
+      },
+      "triangulos": 72,
+      "materiales": [
+       "plaster",
+       "graniteWorn"
+      ]
+     },
+     {
+      "id": "pilastras",
+      "nombre": "Pilastras_fajon",
+      "categoria": "Arquitectura",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Pilastras de sillería que reciben el arco fajón entre los dos tramos.",
+      "bbox": {
+       "min": [
+        -3.4,
+        0,
+        3.5
+       ],
+       "max": [
+        3.4,
+        3.6,
+        4.5
+       ]
+      },
+      "triangulos": 168,
+      "materiales": [
+       "ashlar",
+       "graniteWorn"
+      ]
+     },
+     {
+      "id": "arco-triunfal-machones",
+      "nombre": "Arco_triunfal_machones",
+      "categoria": "Arquitectura",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Machones del arco triunfal, sillería de granito con pilastras escalonadas.",
+      "bbox": {
+       "min": [
+        -4.35,
+        0,
+        -1.35
+       ],
+       "max": [
+        4.35,
+        3.6,
+        -0.13
+       ]
+      },
+      "triangulos": 120,
+      "materiales": [
+       "ashlar",
+       "graniteWorn"
+      ]
+     },
+     {
+      "id": "muro-fachada",
+      "nombre": "Muro_fachada_bajo",
+      "categoria": "Arquitectura",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Cara interior del hastial. Portada izquierda en hueco adintelado de sillería con peldaños; la portada derecha queda tras el entablado de madera. Ejes de las portadas tomados de model.js.",
+      "bbox": {
+       "min": [
+        -4.35,
+        0,
+        7.93
+       ],
+       "max": [
+        4.35,
+        3.6,
+        9.58
+       ]
+      },
+      "triangulos": 208,
+      "materiales": [
+       "plaster",
+       "ashlar",
+       "graniteWorn"
+      ]
+     },
+     {
+      "id": "muros-presbiterio",
+      "nombre": "Muros_presbiterio_bajos",
+      "categoria": "Arquitectura",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Muros de sillería con un arcosolio de medio punto en cada lado.",
+      "bbox": {
+       "min": [
+        -4.35,
+        0,
+        -5.3
+       ],
+       "max": [
+        4.35,
+        3.6,
+        -1.35
+       ]
+      },
+      "triangulos": 376,
+      "materiales": [
+       "ashlar",
+       "granite"
+      ]
+     },
+     {
+      "id": "muro-testero",
+      "nombre": "Muro_testero",
+      "categoria": "Arquitectura",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Muro del retablo. Profundidad del presbiterio estimada ≈3,95 m.",
+      "bbox": {
+       "min": [
+        -4.35,
+        0,
+        -6.3
+       ],
+       "max": [
+        4.35,
+        3.6,
+        -5.3
+       ]
+      },
+      "triangulos": 12,
+      "materiales": [
+       "ashlar"
+      ]
+     }
+    ],
+    "MurosAltos": [
+     {
+      "id": "muros-nave-altos",
+      "nombre": "Muros_nave_altos",
+      "categoria": "Arquitectura",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": null,
+      "bbox": {
+       "min": [
+        -4.35,
+        3.6,
+        -0.35
+       ],
+       "max": [
+        4.35,
+        6.6,
+        7.95
+       ]
+      },
+      "triangulos": 64,
+      "materiales": [
+       "plaster"
+      ]
+     },
+     {
+      "id": "pilastras-altas",
+      "nombre": "Pilastras_fajon_altas",
+      "categoria": "Arquitectura",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": null,
+      "bbox": {
+       "min": [
+        -3.4,
+        3.6,
+        3.6
+       ],
+       "max": [
+        3.4,
+        4.18,
+        4.4
+       ]
+      },
+      "triangulos": 24,
+      "materiales": [
+       "ashlar"
+      ]
+     },
+     {
+      "id": "cornisa",
+      "nombre": "Cornisa",
+      "categoria": "Arquitectura",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Cornisa/imposta de granito corrida; cara superior a ≈4,5 m (medida con la rejilla de la fotoesfera 1, altura de cámara 1,22 m).",
+      "bbox": {
+       "min": [
+        -3.4,
+        4.18,
+        -0.35
+       ],
+       "max": [
+        3.4,
+        4.55,
+        7.95
+       ]
+      },
+      "triangulos": 416,
+      "materiales": [
+       "granite"
+      ]
+     },
+     {
+      "id": "muro-fachada-alto",
+      "nombre": "Muro_fachada_alto",
+      "categoria": "Arquitectura",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": null,
+      "bbox": {
+       "min": [
+        -4.35,
+        3.6,
+        7.95
+       ],
+       "max": [
+        4.35,
+        7.87,
+        9.58
+       ]
+      },
+      "triangulos": 112,
+      "materiales": [
+       "plaster"
+      ]
+     },
+     {
+      "id": "muros-presbiterio-altos",
+      "nombre": "Muros_presbiterio_altos",
+      "categoria": "Arquitectura",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Ventana de medio punto abocinada (lado izquierdo) y vano alto rectangular (lado derecho, función no documentada).",
+      "bbox": {
+       "min": [
+        -4.35,
+        2.2,
+        -5.3
+       ],
+       "max": [
+        4.35,
+        7.2,
+        -1.35
+       ]
+      },
+      "triangulos": 656,
+      "materiales": [
+       "ashlar",
+       "granite"
+      ]
+     },
+     {
+      "id": "muro-testero-alto",
+      "nombre": "Muro_testero_alto",
+      "categoria": "Arquitectura",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": null,
+      "bbox": {
+       "min": [
+        -4.35,
+        3.6,
+        -6.3
+       ],
+       "max": [
+        4.35,
+        8,
+        -5.3
+       ]
+      },
+      "triangulos": 12,
+      "materiales": [
+       "ashlar"
+      ]
+     }
+    ],
+    "ArcoFajon": [
+     {
+      "id": "arco-fajon",
+      "nombre": "Arco_fajon",
+      "categoria": "Arquitectura",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Arco fajón de sillería de granito, ligeramente rebajado.",
+      "bbox": {
+       "min": [
+        -3.65,
+        4.5,
+        3.6
+       ],
+       "max": [
+        3.65,
+        7.8,
+        4.4
+       ]
+      },
+      "triangulos": 244,
+      "materiales": [
+       "ashlar"
+      ]
+     }
+    ],
+    "ArcoTriunfal": [
+     {
+      "id": "arco-triunfal",
+      "nombre": "Arco_triunfal",
+      "categoria": "Arquitectura",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Arco de medio punto, luz ≈5,0 m, imposta ≈4,5 m, clave ≈7,0 m. Tímpano de sillería hasta la bóveda.",
+      "bbox": {
+       "min": [
+        -4.35,
+        3.6,
+        -1.4
+       ],
+       "max": [
+        4.35,
+        7.87,
+        -0.23
+       ]
+      },
+      "triangulos": 560,
+      "materiales": [
+       "ashlar",
+       "granite"
+      ]
+     }
+    ],
+    "Vanos": [
+     {
+      "id": "vanos-presbiterio",
+      "nombre": "Vanos_presbiterio",
+      "categoria": "Vanos",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": null,
+      "bbox": {
+       "min": [
+        -4.07,
+        4.54,
+        -3.06
+       ],
+       "max": [
+        3.92,
+        6,
+        -2.04
+       ]
+      },
+      "triangulos": 88,
+      "materiales": [
+       "glass",
+       "granite",
+       "woodDark"
+      ]
+     },
+     {
+      "id": "vanos-nave",
+      "nombre": "Vanos_nave",
+      "categoria": "Vanos",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": null,
+      "bbox": {
+       "min": [
+        -4.065,
+        4.94,
+        1.3
+       ],
+       "max": [
+        -3.99,
+        6.19,
+        7.025
+       ]
+      },
+      "triangulos": 72,
+      "materiales": [
+       "glass",
+       "woodDark"
+      ]
+     }
+    ],
+    "CortesSeccion": [
+     {
+      "id": "corte",
+      "nombre": "Corte_seccion",
+      "categoria": "Ayuda",
+      "estado": "estimado",
+      "seleccionable": false,
+      "nota": null,
+      "bbox": {
+       "min": [
+        -4.35,
+        3.6,
+        -0.35
+       ],
+       "max": [
+        4.35,
+        3.612,
+        7.95
+       ]
+      },
+      "triangulos": 24,
+      "materiales": [
+       "section"
+      ]
+     }
+    ],
+    "ZonaNoDocumentada": [
+     {
+      "id": "zona-no-documentada",
+      "nombre": "Zona_no_documentada",
+      "categoria": "Pendiente",
+      "estado": "pendiente",
+      "seleccionable": true,
+      "nota": "Entre el muro del retablo (grosor supuesto 1,0 m) y el testero de la envolvente exterior (19,1 m) quedan ≈3,3 m sin documentación visual. Probable dependencia tras el retablo (¿camarín?); la sacristía del juego está en el edificio anexo del lado +X. No se modela.",
+      "bbox": {
+       "min": [
+        -4.35,
+        0,
+        -9.57
+       ],
+       "max": [
+        4.35,
+        3.6,
+        -6.3
+       ]
+      },
+      "triangulos": 12,
+      "materiales": [
+       "undocumented"
+      ]
+     }
+    ]
+   },
+   "Pavimento": {
+    "Pavimento": [
+     {
+      "id": "pavimento-nave",
+      "nombre": "Pavimento_nave",
+      "categoria": "Pavimento",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Grandes losas irregulares de granito, con una losa alargada rosácea en el pasillo central. Despiece procedimental basado en las fotos: no reproduce losa a losa.",
+      "bbox": {
+       "min": [
+        -3.4,
+        -0.3,
+        -0.6
+       ],
+       "max": [
+        3.4,
+        0,
+        7.95
+       ]
+      },
+      "triangulos": 24,
+      "materiales": [
+       "floor"
+      ]
+     },
+     {
+      "id": "pavimento-presbiterio",
+      "nombre": "Pavimento_presbiterio",
+      "categoria": "Pavimento",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Presbiterio elevado un peldaño (≈0,15 m) desde la línea de la reja; tarima del altar estimada.",
+      "bbox": {
+       "min": [
+        -3.15,
+        0,
+        -5.3
+       ],
+       "max": [
+        3.15,
+        0.313,
+        -0.3
+       ]
+      },
+      "triangulos": 80,
+      "materiales": [
+       "floorPresb",
+       "graniteWorn"
+      ]
+     }
+    ]
+   },
+   "Bovedas": {
+    "Bovedas": [
+     {
+      "id": "boveda-front",
+      "nombre": "Boveda_tramo_1_presbiterio",
+      "categoria": "Bóvedas",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Cañón con lunetos (forma deducida de las claves estimadas: ≈7,55 m en el eje y ≈6,4 m en los formeros). Decoración pintada de despiece en blanco y ocre-gris; el monograma del medallón no se reproduce (pendiente de lectura).",
+      "bbox": {
+       "min": [
+        -3.4,
+        4.5,
+        -0.35
+       ],
+       "max": [
+        3.4,
+        7.83,
+        4
+       ]
+      },
+      "triangulos": 8640,
+      "materiales": [
+       "vaultFront",
+       "section"
+      ]
+     },
+     {
+      "id": "formeros-front",
+      "nombre": "Formeros_tramo_front",
+      "categoria": "Bóvedas",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": null,
+      "bbox": {
+       "min": [
+        -3.4,
+        4.5,
+        -0.55
+       ],
+       "max": [
+        3.4,
+        6.6,
+        3.8
+       ]
+      },
+      "triangulos": 328,
+      "materiales": [
+       "granite"
+      ]
+     },
+     {
+      "id": "boveda-rear",
+      "nombre": "Boveda_tramo_2_coro",
+      "categoria": "Bóvedas",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Cañón con lunetos (forma deducida de las claves estimadas: ≈7,55 m en el eje y ≈6,4 m en los formeros). Decoración pintada de despiece en blanco y ocre-gris; el monograma del medallón no se reproduce (pendiente de lectura).",
+      "bbox": {
+       "min": [
+        -3.4,
+        4.5,
+        4
+       ],
+       "max": [
+        3.4,
+        7.83,
+        7.95
+       ]
+      },
+      "triangulos": 8640,
+      "materiales": [
+       "vaultRear",
+       "section"
+      ]
+     },
+     {
+      "id": "formeros-rear",
+      "nombre": "Formeros_tramo_rear",
+      "categoria": "Bóvedas",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": null,
+      "bbox": {
+       "min": [
+        -3.4,
+        4.5,
+        4.2
+       ],
+       "max": [
+        3.4,
+        6.6,
+        8.15
+       ]
+      },
+      "triangulos": 328,
+      "materiales": [
+       "granite"
+      ]
+     },
+     {
+      "id": "banda-fachada",
+      "nombre": "Banda_muro_fachada",
+      "categoria": "Bóvedas",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": null,
+      "bbox": {
+       "min": [
+        -3.6,
+        4.5,
+        7.85
+       ],
+       "max": [
+        3.6,
+        7.75,
+        7.95
+       ]
+      },
+      "triangulos": 228,
+      "materiales": [
+       "granite"
+      ]
+     },
+     {
+      "id": "boveda-presbiterio",
+      "nombre": "Boveda_vaida_presbiterio",
+      "categoria": "Bóvedas",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Bóveda vaída de sillería con hiladas concéntricas (clave ≈7,6 m).",
+      "bbox": {
+       "min": [
+        -2.87,
+        4.3,
+        -5.5
+       ],
+       "max": [
+        2.87,
+        7.885,
+        -1.15
+       ]
+      },
+      "triangulos": 4484,
+      "materiales": [
+       "vaultStone",
+       "section",
+       "granite"
+      ]
+     },
+     {
+      "id": "plafon",
+      "nombre": "Plafon_pintado",
+      "categoria": "Patrimonio pictórico",
+      "estado": "pendiente",
+      "seleccionable": true,
+      "nota": "Plafón circular (Ø≈2,5 m) con ocho escenas pintadas entre nervios verde agua, medallón central y anillo epigráfico latino. Se reproduce la estructura; las escenas y la inscripción quedan PENDIENTES de fotografía con derechos y transcripción.",
+      "bbox": {
+       "min": [
+        -1.28,
+        7.314,
+        -4.605
+       ],
+       "max": [
+        1.28,
+        7.593,
+        -2.045
+       ]
+      },
+      "triangulos": 3072,
+      "materiales": [
+       "plafond",
+       "polyGreen"
+      ]
+     }
+    ]
+   },
+   "Coro": {
+    "Coro": [
+     {
+      "id": "coro-estructura",
+      "nombre": "Coro_estructura",
+      "categoria": "Coro",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Coro alto de madera oscura, piso a ≈4,25 m (cielo raso a ≈3,8 m). Planta en L con cuerpo volado junto al muro de la sacristía.",
+      "bbox": {
+       "min": [
+        -3.4,
+        3.78,
+        4.32
+       ],
+       "max": [
+        3.4,
+        4.25,
+        7.95
+       ]
+      },
+      "triangulos": 360,
+      "materiales": [
+       "woodDark",
+       "woodCarved"
+      ]
+     },
+     {
+      "id": "coro-canecillos",
+      "nombre": "Coro_canecillos",
+      "categoria": "Coro",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Canecillos escalonados de madera bajo la jácena y el cuerpo volado.",
+      "bbox": {
+       "min": [
+        -3.4,
+        3.4,
+        4.47
+       ],
+       "max": [
+        3.4,
+        3.95,
+        7.45
+       ]
+      },
+      "triangulos": 144,
+      "materiales": [
+       "woodCarved"
+      ]
+     },
+     {
+      "id": "coro-balaustrada",
+      "nombre": "Coro_balaustrada",
+      "categoria": "Coro",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Antepecho de balaustres torneados con pasamanos moldurado, separación ≈0,13 m.",
+      "bbox": {
+       "min": [
+        -3.445,
+        4.25,
+        4.455
+       ],
+       "max": [
+        3.445,
+        5.17,
+        6.235
+       ]
+      },
+      "triangulos": 14068,
+      "materiales": [
+       "woodDark",
+       "woodCarved"
+      ]
+     }
+    ]
+   },
+   "Rejeria": {
+    "Reja": [
+     {
+      "id": "reja",
+      "nombre": "Reja_hierro",
+      "categoria": "Rejería",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Reja de hierro forjado: balaustres torneados con nudos, pasamanos y remates de lanza y bola. Cotas estimadas sobre el peldaño del presbiterio (parapeto ≈0,58 m, pasamanos ≈2,1 m, remates ≈2,4 m; desde la nave ≈0,7 / 2,25 / 2,55 m).",
+      "bbox": {
+       "min": [
+        -2.536,
+        0.15,
+        -0.383
+       ],
+       "max": [
+        2.536,
+        2.91,
+        -0.25
+       ]
+      },
+      "triangulos": 11568,
+      "materiales": [
+       "iron"
+      ]
+     },
+     {
+      "id": "reja-antepechos",
+      "nombre": "Reja_antepechos",
+      "categoria": "Rejería",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Antepechos de granito con lápidas inscritas flanqueadas por ménsulas de voluta. Los textos se leen parcialmente en las panorámicas y no se reproducen.",
+      "bbox": {
+       "min": [
+        -2.69,
+        0.15,
+        -0.51
+       ],
+       "max": [
+        2.69,
+        0.79,
+        -0.065
+       ]
+      },
+      "triangulos": 1240,
+      "materiales": [
+       "granite",
+       "plaqueReja"
+      ]
+     },
+     {
+      "id": "reja-cancela",
+      "nombre": "Reja_cancela",
+      "categoria": "Rejería",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Cancela de dos hojas con paneles inferiores de círculos concéntricos, cruz y roleos; crestería con medallón central.",
+      "bbox": {
+       "min": [
+        -0.64,
+        0.19,
+        -0.35
+       ],
+       "max": [
+        0.64,
+        3.16,
+        -0.25
+       ]
+      },
+      "triangulos": 10048,
+      "materiales": [
+       "iron",
+       "ironLight"
+      ]
+     }
+    ]
+   },
+   "Retablo": {
+    "Retablo": [
+     {
+      "id": "retablo",
+      "nombre": "Retablo_estructura",
+      "categoria": "Retablo",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Retablo mayor policromado y dorado de tres calles y ático. Advocación de la imagen titular no identificada en las fuentes consultadas.",
+      "bbox": {
+       "min": [
+        -2.05,
+        0.15,
+        -5.3
+       ],
+       "max": [
+        2.05,
+        4.64,
+        -4.5
+       ]
+      },
+      "triangulos": 2080,
+      "materiales": [
+       "woodCarved",
+       "polyCream",
+       "jaspe",
+       "gold",
+       "polyWhite",
+       "polyGreen",
+       "proxySkin"
+      ]
+     },
+     {
+      "id": "retablo-columnas",
+      "nombre": "Retablo_columnas",
+      "categoria": "Retablo",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Cuatro columnas de fuste liso jaspeado rojo con tercio inferior tallado y capitel corintio dorados.",
+      "bbox": {
+       "min": [
+        -1.691,
+        2.15,
+        -4.882
+       ],
+       "max": [
+        1.691,
+        4.15,
+        -4.558
+       ]
+      },
+      "triangulos": 5488,
+      "materiales": [
+       "gold",
+       "jaspe"
+      ]
+     },
+     {
+      "id": "retablo-talla",
+      "nombre": "Retablo_talla",
+      "categoria": "Retablo",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Talla dorada: orejeras de roleos, cartelas del banco (con escudos sin identificar), peanas de las imágenes laterales.",
+      "bbox": {
+       "min": [
+        -2.07,
+        1.42,
+        -4.99
+       ],
+       "max": [
+        2.07,
+        4.402,
+        -4.77
+       ]
+      },
+      "triangulos": 4288,
+      "materiales": [
+       "gold",
+       "polyBlue",
+       "polyCream"
+      ]
+     },
+     {
+      "id": "sagrario",
+      "nombre": "Retablo_sagrario",
+      "categoria": "Retablo",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Sagrario central del banco con portezuela y pequeña hornacina de exposición. Detalle de la portezuela no legible en las panorámicas.",
+      "bbox": {
+       "min": [
+        -0.31,
+        1.15,
+        -4.91
+       ],
+       "max": [
+        0.31,
+        2.13,
+        -4.565
+       ]
+      },
+      "triangulos": 344,
+      "materiales": [
+       "polyCream",
+       "gold",
+       "goldDull",
+       "polyRed"
+      ]
+     },
+     {
+      "id": "retablo-atico",
+      "nombre": "Retablo_atico",
+      "categoria": "Retablo",
+      "estado": "pendiente",
+      "seleccionable": true,
+      "nota": "Ático semicircular con nubes azuladas, querubines y grupo central (posible Coronación), rematado por resplandor dorado con paloma. Figuras como volúmenes provisionales.",
+      "bbox": {
+       "min": [
+        -1.84,
+        2.86,
+        -5.24
+       ],
+       "max": [
+        1.84,
+        6.53,
+        -4.76
+       ]
+      },
+      "triangulos": 7928,
+      "materiales": [
+       "polyCream",
+       "gold",
+       "polyBlue",
+       "proxySkin",
+       "cloud",
+       "polyRed",
+       "polyWhite"
+      ]
+     }
+    ]
+   },
+   "Altar": {
+    "Altar": [
+     {
+      "id": "altar-mayor",
+      "nombre": "Altar_mayor",
+      "categoria": "Altar",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Altar adosado al retablo, cubierto con mantel blanco. Frontal no visible.",
+      "bbox": {
+       "min": [
+        -1.22,
+        0.3,
+        -4.9
+       ],
+       "max": [
+        1.22,
+        1.4,
+        -4.05
+       ]
+      },
+      "triangulos": 72,
+      "materiales": [
+       "polyCream",
+       "cloth"
+      ]
+     },
+     {
+      "id": "mesa-celebracion",
+      "nombre": "Altar_mesa_celebracion",
+      "categoria": "Altar",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Mesa de altar exenta, cara a la nave, con mantel y frontal de encaje.",
+      "bbox": {
+       "min": [
+        -1.008,
+        0.3,
+        -3.7
+       ],
+       "max": [
+        1.008,
+        1.247,
+        -2.787
+       ]
+      },
+      "triangulos": 60,
+      "materiales": [
+       "woodDark",
+       "cloth",
+       "lace"
+      ]
+     },
+     {
+      "id": "candeleros",
+      "nombre": "Altar_candeleros",
+      "categoria": "Altar",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Candeleros dorados con velas y cruz de altar.",
+      "bbox": {
+       "min": [
+        -0.82,
+        1.25,
+        -4.75
+       ],
+       "max": [
+        0.82,
+        2,
+        -3.18
+       ]
+      },
+      "triangulos": 1600,
+      "materiales": [
+       "gold",
+       "candle"
+      ]
+     },
+     {
+      "id": "sillas-presbiterio",
+      "nombre": "Altar_sillas",
+      "categoria": "Mobiliario",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Sillas de madera oscura con respaldo de silueta recortada (tallado). Posición y orientación estimadas.",
+      "bbox": {
+       "min": [
+        -1.585,
+        0.3,
+        -3.01
+       ],
+       "max": [
+        1.585,
+        1.495,
+        -2.49
+       ]
+      },
+      "triangulos": 544,
+      "materiales": [
+       "woodCarved"
+      ]
+     },
+     {
+      "id": "altares-laterales",
+      "nombre": "Altares_arcosolios",
+      "categoria": "Altar",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Mesas de altar con mantel blanco dentro de los dos arcosolios.",
+      "bbox": {
+       "min": [
+        -2.99,
+        0.15,
+        -4.225
+       ],
+       "max": [
+        2.99,
+        1.097,
+        -2.425
+       ]
+      },
+      "triangulos": 72,
+      "materiales": [
+       "polyCream",
+       "cloth"
+      ]
+     },
+     {
+      "id": "consola-santo",
+      "nombre": "Consola_santo",
+      "categoria": "Altar",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Ménsula de talla blanca y dorada con querubines y guirnaldas, soporte de la imagen del arcosolio izquierdo.",
+      "bbox": {
+       "min": [
+        -3.166,
+        1.295,
+        -3.6
+       ],
+       "max": [
+        -2.77,
+        1.9,
+        -3.05
+       ]
+      },
+      "triangulos": 636,
+      "materiales": [
+       "gold",
+       "polyWhite",
+       "proxySkin"
+      ]
+     },
+     {
+      "id": "peana-eccehomo",
+      "nombre": "Peana_eccehomo",
+      "categoria": "Altar",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Peana de madera oscura sobre el altar del arcosolio derecho.",
+      "bbox": {
+       "min": [
+        2.53,
+        1.1,
+        -3.805
+       ],
+       "max": [
+        3.13,
+        1.52,
+        -2.745
+       ]
+      },
+      "triangulos": 24,
+      "materiales": [
+       "woodDark",
+       "woodCarved"
+      ]
+     },
+     {
+      "id": "peana-dolorosa",
+      "nombre": "Peana_dolorosa",
+      "categoria": "Altar",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Peana troncocónica clara (aspecto de mármol) bajo la Dolorosa, a la derecha del retablo.",
+      "bbox": {
+       "min": [
+        1.86,
+        0.15,
+        -4.81
+       ],
+       "max": [
+        2.38,
+        0.77,
+        -4.29
+       ]
+      },
+      "triangulos": 424,
+      "materiales": [
+       "polyCream",
+       "gold"
+      ]
+     },
+     {
+      "id": "ovalos",
+      "nombre": "Ovalos_presbiterio",
+      "categoria": "Decoración",
+      "estado": "pendiente",
+      "seleccionable": true,
+      "nota": "Dos lienzos ovalados (Sagrado Corazón de Jesús a la izquierda; figura femenina con corazón, probable Inmaculado Corazón de María, a la derecha) en marcos rococó dorados y blancos. El lienzo se representa con un marcador cromático, no es una reproducción.",
+      "bbox": {
+       "min": [
+        -2.65,
+        1.97,
+        -5.22
+       ],
+       "max": [
+        2.65,
+        3.46,
+        -5.04
+       ]
+      },
+      "triangulos": 1680,
+      "materiales": [
+       "paintOval",
+       "gold",
+       "polyWhite"
+      ]
+     },
+     {
+      "id": "lampadarios",
+      "nombre": "Lampadarios",
+      "categoria": "Decoración",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Lampadarios votivos: vasos rojos en urna transparente sobre base de madera (arcosolio izquierdo) y velas eléctricas blancas en gradas (ambos arcosolios). Elemento de uso devocional cambiante.",
+      "bbox": {
+       "min": [
+        -2.325,
+        0.15,
+        -4.425
+       ],
+       "max": [
+        2.36,
+        0.8,
+        -2.525
+       ]
+      },
+      "triangulos": 2580,
+      "materiales": [
+       "woodCarved",
+       "candleRed",
+       "candle"
+      ]
+     },
+     {
+      "id": "flores",
+      "nombre": "Flores_presbiterio",
+      "categoria": "Decoración",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Ramos de flores naturales (variables según el culto). Marcador simplificado.",
+      "bbox": {
+       "min": [
+        1.721,
+        0.15,
+        -4.277
+       ],
+       "max": [
+        2.48,
+        0.62,
+        -2.252
+       ]
+      },
+      "triangulos": 2432,
+      "materiales": [
+       "polyCream",
+       "polyWhite",
+       "polyRed"
+      ]
+     }
+    ]
+   },
+   "Imagineria": {
+    "Imagineria": [
+     {
+      "id": "img-eccehomo",
+      "nombre": "Imagen_Ecce_Homo",
+      "categoria": "Imaginería",
+      "estado": "pendiente",
+      "seleccionable": true,
+      "nota": "Figura de Cristo sentado, con manto pardo rojizo, en el arcosolio derecho. Identificación probable con el Santísimo Ecce-Homo de la Misericordia (talla anónima del siglo XVII según la web de la cofradía) por su iconografía y su lugar preferente; pendiente de confirmación por la cofradía. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría.",
+      "bbox": {
+       "min": [
+        2.42,
+        1.52,
+        -3.485
+       ],
+       "max": [
+        3.156,
+        2.691,
+        -3.065
+       ]
+      },
+      "triangulos": 588,
+      "materiales": [
+       "proxyBrown",
+       "proxySkin",
+       "proxyDark"
+      ]
+     },
+     {
+      "id": "img-clemencia",
+      "nombre": "Imagen_Clemencia",
+      "categoria": "Imaginería",
+      "estado": "pendiente",
+      "seleccionable": true,
+      "nota": "Dolorosa con manto oscuro de galón claro, saya roja y toca blanca, a la derecha del retablo. Identificación probable con Nuestra Señora de la Clemencia (titular desde 2010 según la cofradía); pendiente de confirmación. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría.",
+      "bbox": {
+       "min": [
+        1.814,
+        0.77,
+        -4.804
+       ],
+       "max": [
+        2.426,
+        2.31,
+        -4.296
+       ]
+      },
+      "triangulos": 672,
+      "materiales": [
+       "proxyDark",
+       "proxyRed",
+       "polyWhite",
+       "proxySkin"
+      ]
+     },
+     {
+      "id": "img-arcosolio-izq",
+      "nombre": "Imagen_arcosolio_izquierdo",
+      "categoria": "Imaginería",
+      "estado": "pendiente",
+      "seleccionable": true,
+      "nota": "Imagen de santo con hábito oscuro sobre ménsula dorada en el arcosolio izquierdo. Advocación no identificada en las fuentes consultadas. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría.",
+      "bbox": {
+       "min": [
+        -3.069,
+        1.9,
+        -3.501
+       ],
+       "max": [
+        -2.791,
+        2.993,
+        -3.149
+       ]
+      },
+      "triangulos": 456,
+      "materiales": [
+       "proxyDark",
+       "proxySkin"
+      ]
+     },
+     {
+      "id": "img-titular",
+      "nombre": "Imagen_titular_retablo",
+      "categoria": "Imaginería",
+      "estado": "pendiente",
+      "seleccionable": true,
+      "nota": "Imagen mariana de túnica blanca sobre trono de nubes con querubines en la hornacina central. Advocación no confirmada en las fuentes consultadas. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría.",
+      "bbox": {
+       "min": [
+        -0.421,
+        2.166,
+        -5.16
+       ],
+       "max": [
+        0.439,
+        3.523,
+        -4.806
+       ]
+      },
+      "triangulos": 2424,
+      "materiales": [
+       "cloud",
+       "proxySkin",
+       "polyWhite",
+       "polyCream"
+      ]
+     },
+     {
+      "id": "img-ret-ib",
+      "nombre": "Imagen_retablo_izq_baja",
+      "categoria": "Imaginería",
+      "estado": "pendiente",
+      "seleccionable": true,
+      "nota": "Imagen de la calle izquierda, nivel inferior (policromía azul y dorada). Advocación no identificada. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría.",
+      "bbox": {
+       "min": [
+        -1.289,
+        2.36,
+        -4.979
+       ],
+       "max": [
+        -1.091,
+        2.976,
+        -4.795
+       ]
+      },
+      "triangulos": 504,
+      "materiales": [
+       "polyBlue",
+       "polyCream",
+       "proxySkin"
+      ]
+     },
+     {
+      "id": "img-ret-ia",
+      "nombre": "Imagen_retablo_izq_alta",
+      "categoria": "Imaginería",
+      "estado": "pendiente",
+      "seleccionable": true,
+      "nota": "Imagen de la calle izquierda, nivel superior. Advocación no identificada. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría.",
+      "bbox": {
+       "min": [
+        -1.289,
+        3.43,
+        -4.979
+       ],
+       "max": [
+        -1.091,
+        4.046,
+        -4.795
+       ]
+      },
+      "triangulos": 504,
+      "materiales": [
+       "polyCream",
+       "polyBlue",
+       "proxySkin"
+      ]
+     },
+     {
+      "id": "img-ret-db",
+      "nombre": "Imagen_retablo_der_baja",
+      "categoria": "Imaginería",
+      "estado": "pendiente",
+      "seleccionable": true,
+      "nota": "Imagen de la calle derecha, nivel inferior (figura con palma). Advocación no identificada. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría.",
+      "bbox": {
+       "min": [
+        1.091,
+        2.36,
+        -4.979
+       ],
+       "max": [
+        1.289,
+        2.976,
+        -4.795
+       ]
+      },
+      "triangulos": 504,
+      "materiales": [
+       "polyCream",
+       "goldDull",
+       "proxySkin"
+      ]
+     },
+     {
+      "id": "img-ret-da",
+      "nombre": "Imagen_retablo_der_alta",
+      "categoria": "Imaginería",
+      "estado": "pendiente",
+      "seleccionable": true,
+      "nota": "Imagen de la calle derecha, nivel superior. Advocación no identificada. Volumen provisional abstracto (silueta, escala y colores dominantes); no es una reproducción de la talla. Pendiente de fotogrametría.",
+      "bbox": {
+       "min": [
+        1.091,
+        3.43,
+        -4.979
+       ],
+       "max": [
+        1.289,
+        4.046,
+        -4.795
+       ]
+      },
+      "triangulos": 504,
+      "materiales": [
+       "polyCream",
+       "polyGreen",
+       "proxySkin"
+      ]
+     }
+    ]
+   },
+   "Mobiliario": {
+    "Mobiliario": [
+     {
+      "id": "bancos",
+      "nombre": "Bancos_nave",
+      "categoria": "Mobiliario",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "16 bancos de caoba barnizada en dos filas de ocho; pasillo central de ≈1 m. Las tres primeras filas tienen respaldo de listones; las demás, arquería de arcos lobulados. Geometría instanciada.",
+      "bbox": {
+       "min": [
+        -2.745,
+        0,
+        0.78
+       ],
+       "max": [
+        3.045,
+        0.95,
+        7.71
+       ]
+      },
+      "triangulos": 11052,
+      "materiales": [
+       "pew"
+      ]
+     },
+     {
+      "id": "escanos",
+      "nombre": "Escanos_barrocos",
+      "categoria": "Mobiliario",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Dos escaños de respaldo alto con copete de perfil sinuoso y venera central, madera oscura, contra el muro izquierdo. Talla simplificada.",
+      "bbox": {
+       "min": [
+        -3.33,
+        0,
+        0.424
+       ],
+       "max": [
+        -2.78,
+        1.45,
+        7.128
+       ]
+      },
+      "triangulos": 1056,
+      "materiales": [
+       "woodCarved"
+      ]
+     },
+     {
+      "id": "sillon",
+      "nombre": "Sillon_tallado",
+      "categoria": "Mobiliario",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Sillón de brazos con respaldo de copete calado, madera oscura, junto al muro derecho cerca de la reja.",
+      "bbox": {
+       "min": [
+        2.695,
+        0,
+        -0.17
+       ],
+       "max": [
+        3.24,
+        1.35,
+        0.47
+       ]
+      },
+      "triangulos": 192,
+      "materiales": [
+       "woodCarved"
+      ]
+     },
+     {
+      "id": "puerta-sacristia",
+      "nombre": "Puerta_sacristia",
+      "categoria": "Mobiliario",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Puerta de la sacristía: marco adintelado de granito y hoja de cuarterones (2×4) pintada en verde muy oscuro. La sacristía no está documentada y no se modela.",
+      "bbox": {
+       "min": [
+        3.3,
+        0,
+        0.98
+       ],
+       "max": [
+        3.415,
+        2.53,
+        2.76
+       ]
+      },
+      "triangulos": 168,
+      "materiales": [
+       "granite",
+       "graniteWorn",
+       "doorPaint",
+       "iron"
+      ]
+     },
+     {
+      "id": "entablado",
+      "nombre": "Entablado_portada_derecha",
+      "categoria": "Mobiliario",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Gran cierre de madera de cuarterones (dos hojas de 2×6 tableros) que cubre por dentro la portada derecha (eje x = 1,49 según model.js), bajo el coro.",
+      "bbox": {
+       "min": [
+        0.005,
+        0,
+        7.76
+       ],
+       "max": [
+        3.445,
+        4,
+        7.93
+       ]
+      },
+      "triangulos": 456,
+      "materiales": [
+       "woodDark",
+       "woodCarved",
+       "iron"
+      ]
+     },
+     {
+      "id": "tirante",
+      "nombre": "Tirante_forja",
+      "categoria": "Mobiliario",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Varilla de hierro entre el muro derecho y el entablado (función de retenida; estimada).",
+      "bbox": {
+       "min": [
+        2.395,
+        1.842,
+        6.845
+       ],
+       "max": [
+        3.395,
+        1.858,
+        7.855
+       ]
+      },
+      "triangulos": 24,
+      "materiales": [
+       "iron"
+      ]
+     },
+     {
+      "id": "puerta-portada",
+      "nombre": "Puerta_portada_izquierda",
+      "categoria": "Mobiliario",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Puerta de la portada izquierda (eje x = −1,49 según model.js), dos hojas oscuras con herrajes, en hueco adintelado con peldaños.",
+      "bbox": {
+       "min": [
+        -2.205,
+        0.42,
+        8.525
+       ],
+       "max": [
+        -0.775,
+        3.1,
+        8.645
+       ]
+      },
+      "triangulos": 108,
+      "materiales": [
+       "doorPaint",
+       "iron"
+      ]
+     },
+     {
+      "id": "altavoces",
+      "nombre": "Altavoces",
+      "categoria": "Mobiliario",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Altavoces de columna blancos (megafonía) junto al arco triunfal y en la pilastra intermedia izquierda.",
+      "bbox": {
+       "min": [
+        -3.4,
+        1.125,
+        -0.31
+       ],
+       "max": [
+        3.4,
+        1.98,
+        4.46
+       ]
+      },
+      "triangulos": 36,
+      "materiales": [
+       "speaker"
+      ]
+     }
+    ]
+   },
+   "Decoracion": {
+    "Decoracion": [
+     {
+      "id": "lapidas",
+      "nombre": "Lapidas",
+      "categoria": "Decoración",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Lápida a la izquierda de la puerta de la sacristía: texto conmemorativo de una reedificación y adorno del templo en 1824 bajo el patronato de la familia Bermúdez de Castro (lectura parcial). Lápida a la derecha de la puerta: relación de títulos y jurisdicciones del patrono (lectura parcial). Lápida del muro izquierdo: restauraciones del templo en el siglo XX bajo el patronato de los Bermúdez de Castro (lectura parcial). Los textos se señalan con trazos neutros ilegibles.",
+      "bbox": {
+       "min": [
+        -3.405,
+        1.41,
+        -0.025
+       ],
+       "max": [
+        3.405,
+        2.35,
+        3.585
+       ]
+      },
+      "triangulos": 72,
+      "materiales": [
+       "plaqueA",
+       "graniteWorn",
+       "plaqueB",
+       "plaqueC"
+      ]
+     },
+     {
+      "id": "cruces",
+      "nombre": "Cruces_forja",
+      "categoria": "Decoración",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Catorce cruces potenzadas de forja dispuestas en hilera a ≈2,8 m (8 en el muro derecho, 6 en el izquierdo): probable Vía Crucis. Dibujo de los brazos simplificado.",
+      "bbox": {
+       "min": [
+        -3.41,
+        2.672,
+        0.272
+       ],
+       "max": [
+        3.41,
+        2.968,
+        7.648
+       ]
+      },
+      "triangulos": 1176,
+      "materiales": [
+       "iron"
+      ]
+     },
+     {
+      "id": "cuadro-misericordia",
+      "nombre": "Cuadro_Divina_Misericordia",
+      "categoria": "Decoración",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Lienzo devocional moderno de Jesús de la Divina Misericordia con la leyenda «Jesús en ti confío», con marco dorado fino. Marcador cromático, no reproducción.",
+      "bbox": {
+       "min": [
+        -3.37,
+        1.25,
+        5.795
+       ],
+       "max": [
+        -3.33,
+        3.36,
+        6.905
+       ]
+      },
+      "triangulos": 60,
+      "materiales": [
+       "paintMercy",
+       "gold"
+      ]
+     }
+    ]
+   },
+   "Iluminacion": {
+    "Iluminacion": [
+     {
+      "id": "aplique-1",
+      "nombre": "Aplique_forja_1",
+      "categoria": "Iluminación",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Aplique de forja con brazos y portavelas eléctricos, sobre la pilastra del arco fajón.",
+      "bbox": {
+       "min": [
+        -3.14,
+        1.82,
+        3.8
+       ],
+       "max": [
+        -3.001,
+        2.83,
+        4.2
+       ]
+      },
+      "triangulos": 996,
+      "materiales": [
+       "iron",
+       "candle",
+       "bulb"
+      ]
+     },
+     {
+      "id": "aplique-2",
+      "nombre": "Aplique_forja_2",
+      "categoria": "Iluminación",
+      "estado": "estimado",
+      "seleccionable": true,
+      "nota": "Aplique de forja con brazos y portavelas eléctricos, sobre la pilastra del arco fajón.",
+      "bbox": {
+       "min": [
+        3.001,
+        1.82,
+        3.8
+       ],
+       "max": [
+        3.14,
+        2.83,
+        4.2
+       ]
+      },
+      "triangulos": 996,
+      "materiales": [
+       "iron",
+       "candle",
+       "bulb"
+      ]
+     }
+    ]
+   },
+   "ElementosInteractivos": {
+    "Interactivos": [
+     {
+      "id": "punto-sacristia",
+      "nombre": "Punto_sacristia",
+      "estado": "preparado",
+      "seleccionable": false,
+      "nota": "Acceso a la sacristía (inventario, ornamentos) — pendiente de documentación.",
+      "bbox": null,
+      "triangulos": 0,
+      "materiales": []
+     },
+     {
+      "id": "punto-portada",
+      "nombre": "Punto_portada",
+      "estado": "preparado",
+      "seleccionable": false,
+      "nota": "Entrada de fieles y salida procesional.",
+      "bbox": null,
+      "triangulos": 0,
+      "materiales": []
+     },
+     {
+      "id": "punto-culto-altar",
+      "nombre": "Punto_culto-altar",
+      "estado": "preparado",
+      "seleccionable": false,
+      "nota": "Celebrante ante la mesa de altar (cultos).",
+      "bbox": null,
+      "triangulos": 0,
+      "materiales": []
+     },
+     {
+      "id": "punto-flores-altar",
+      "nombre": "Punto_flores-altar",
+      "estado": "preparado",
+      "seleccionable": false,
+      "nota": "Ofrendas florales sobre el altar.",
+      "bbox": null,
+      "triangulos": 0,
+      "materiales": []
+     },
+     {
+      "id": "punto-flores-dolorosa",
+      "nombre": "Punto_flores-dolorosa",
+      "estado": "preparado",
+      "seleccionable": false,
+      "nota": "Flores ante la Dolorosa (probable Nuestra Señora de la Clemencia).",
+      "bbox": null,
+      "triangulos": 0,
+      "materiales": []
+     },
+     {
+      "id": "punto-velas-izq",
+      "nombre": "Punto_velas-izq",
+      "estado": "preparado",
+      "seleccionable": false,
+      "nota": "Lampadario de vasos rojos (velas votivas).",
+      "bbox": null,
+      "triangulos": 0,
+      "materiales": []
+     },
+     {
+      "id": "punto-velas-der",
+      "nombre": "Punto_velas-der",
+      "estado": "preparado",
+      "seleccionable": false,
+      "nota": "Lampadario de velas eléctricas.",
+      "bbox": null,
+      "triangulos": 0,
+      "materiales": []
+     },
+     {
+      "id": "punto-iluminacion",
+      "nombre": "Punto_iluminacion",
+      "estado": "preparado",
+      "seleccionable": false,
+      "nota": "Cuadro de luces (posición supuesta, no documentada).",
+      "bbox": null,
+      "triangulos": 0,
+      "materiales": []
+     },
+     {
+      "id": "punto-cancela-reja",
+      "nombre": "Punto_cancela-reja",
+      "estado": "preparado",
+      "seleccionable": false,
+      "nota": "Apertura de la cancela de la reja.",
+      "bbox": null,
+      "triangulos": 0,
+      "materiales": []
+     },
+     {
+      "id": "punto-coro",
+      "nombre": "Punto_coro",
+      "estado": "preparado",
+      "seleccionable": false,
+      "nota": "Coro alto (cantores, música). Acceso no documentado.",
+      "bbox": null,
+      "triangulos": 0,
+      "materiales": []
+     }
+    ]
+   }
+  }
+ },
+ "seleccionables": [
+  "muros-nave",
+  "pilastras",
+  "arco-triunfal-machones",
+  "muro-fachada",
+  "muros-presbiterio",
+  "muro-testero",
+  "muros-nave-altos",
+  "pilastras-altas",
+  "cornisa",
+  "muro-fachada-alto",
+  "muros-presbiterio-altos",
+  "muro-testero-alto",
+  "arco-fajon",
+  "arco-triunfal",
+  "vanos-presbiterio",
+  "vanos-nave",
+  "zona-no-documentada",
+  "pavimento-nave",
+  "pavimento-presbiterio",
+  "boveda-front",
+  "formeros-front",
+  "boveda-rear",
+  "formeros-rear",
+  "banda-fachada",
+  "boveda-presbiterio",
+  "plafon",
+  "coro-estructura",
+  "coro-canecillos",
+  "coro-balaustrada",
+  "reja",
+  "reja-antepechos",
+  "reja-cancela",
+  "retablo",
+  "retablo-columnas",
+  "retablo-talla",
+  "sagrario",
+  "retablo-atico",
+  "altar-mayor",
+  "mesa-celebracion",
+  "candeleros",
+  "sillas-presbiterio",
+  "altares-laterales",
+  "consola-santo",
+  "peana-eccehomo",
+  "peana-dolorosa",
+  "ovalos",
+  "lampadarios",
+  "flores",
+  "img-eccehomo",
+  "img-clemencia",
+  "img-arcosolio-izq",
+  "img-titular",
+  "img-ret-ib",
+  "img-ret-ia",
+  "img-ret-db",
+  "img-ret-da",
+  "bancos",
+  "escanos",
+  "sillon",
+  "puerta-sacristia",
+  "entablado",
+  "tirante",
+  "puerta-portada",
+  "altavoces",
+  "lapidas",
+  "cruces",
+  "cuadro-misericordia",
+  "aplique-1",
+  "aplique-2"
+ ],
+ "luces": [
+  {
+   "nombre": "Luz_aplique_1",
+   "tipo": "PointLight",
+   "posicion": [
+    -2.88,
+    2.65,
+    4
+   ],
+   "color": "#ffc98c",
+   "distancia": 11,
+   "intensidad": {
+    "dia": 9,
+    "noche": 11.25
+   }
+  },
+  {
+   "nombre": "Luz_aplique_2",
+   "tipo": "PointLight",
+   "posicion": [
+    2.88,
+    2.65,
+    4
+   ],
+   "color": "#ffc98c",
+   "distancia": 11,
+   "intensidad": {
+    "dia": 9,
+    "noche": 11.25
+   }
+  },
+  {
+   "nombre": "Foco_retablo_izq",
+   "tipo": "SpotLight",
+   "posicion": [
+    -2.1,
+    5.2,
+    -0.65
+   ],
+   "color": "#ffd7a6",
+   "distancia": 14,
+   "intensidad": {
+    "dia": 38,
+    "noche": 47.5
+   }
+  },
+  {
+   "nombre": "Foco_retablo_der",
+   "tipo": "SpotLight",
+   "posicion": [
+    2.1,
+    5.2,
+    -0.65
+   ],
+   "color": "#ffd7a6",
+   "distancia": 14,
+   "intensidad": {
+    "dia": 38,
+    "noche": 47.5
+   }
+  },
+  {
+   "nombre": "Luz_bajo_coro",
+   "tipo": "PointLight",
+   "posicion": [
+    1.4,
+    4,
+    6.75
+   ],
+   "color": "#fff0dc",
+   "distancia": 6,
+   "intensidad": {
+    "dia": 8,
+    "noche": 10
+   }
+  },
+  {
+   "nombre": "Luz_velas_izq",
+   "tipo": "PointLight",
+   "posicion": [
+    -2.05,
+    0.75,
+    -3.325
+   ],
+   "color": "#ff4a30",
+   "distancia": 3.5,
+   "intensidad": {
+    "dia": 2.2,
+    "noche": 2.2
+   }
+  },
+  {
+   "nombre": "Luz_velas_der",
+   "tipo": "PointLight",
+   "posicion": [
+    2,
+    0.75,
+    -3.325
+   ],
+   "color": "#ffb46a",
+   "distancia": 3.5,
+   "intensidad": {
+    "dia": 2.2,
+    "noche": 2.2
+   }
+  },
+  {
+   "nombre": "Sol_lunetos",
+   "tipo": "DirectionalLight",
+   "posicion": [
+    -14,
+    13,
+    3.5
+   ],
+   "color": "#fff1dc",
+   "distancia": null,
+   "intensidad": {
+    "dia": 3.2,
+    "noche": 0
+   }
+  },
+  {
+   "nombre": "Rebote_interior",
+   "tipo": "HemisphereLight",
+   "posicion": [
+    0,
+    1,
+    0
+   ],
+   "color": "#fff6ea",
+   "distancia": null,
+   "intensidad": {
+    "dia": 0.55,
+    "noche": 0.04
+   }
+  },
+  {
+   "nombre": "Luz_luneto_z1.9",
+   "tipo": "SpotLight",
+   "posicion": [
+    -3.7,
+    5.565,
+    1.9
+   ],
+   "color": "#fff3e2",
+   "distancia": 12,
+   "intensidad": {
+    "dia": 26,
+    "noche": 0
+   }
+  },
+  {
+   "nombre": "Luz_luneto_z6.5",
+   "tipo": "SpotLight",
+   "posicion": [
+    -3.7,
+    5.55,
+    6.5
+   ],
+   "color": "#fff3e2",
+   "distancia": 12,
+   "intensidad": {
+    "dia": 26,
+    "noche": 0
+   }
+  }
+ ],
+ "puntosInteractivos": [
+  {
+   "id": "punto-sacristia",
+   "nombre": "Punto_sacristia",
+   "posicion": [
+    3,
+    0,
+    1.87
+   ],
+   "nota": "Acceso a la sacristía (inventario, ornamentos) — pendiente de documentación."
+  },
+  {
+   "id": "punto-portada",
+   "nombre": "Punto_portada",
+   "posicion": [
+    -1.49,
+    0,
+    7.35
+   ],
+   "nota": "Entrada de fieles y salida procesional."
+  },
+  {
+   "id": "punto-culto-altar",
+   "nombre": "Punto_culto-altar",
+   "posicion": [
+    0,
+    0.3,
+    -2.55
+   ],
+   "nota": "Celebrante ante la mesa de altar (cultos)."
+  },
+  {
+   "id": "punto-flores-altar",
+   "nombre": "Punto_flores-altar",
+   "posicion": [
+    0,
+    1.3,
+    -3.25
+   ],
+   "nota": "Ofrendas florales sobre el altar."
+  },
+  {
+   "id": "punto-flores-dolorosa",
+   "nombre": "Punto_flores-dolorosa",
+   "posicion": [
+    2.12,
+    0.15,
+    -4.35
+   ],
+   "nota": "Flores ante la Dolorosa (probable Nuestra Señora de la Clemencia)."
+  },
+  {
+   "id": "punto-velas-izq",
+   "nombre": "Punto_velas-izq",
+   "posicion": [
+    -2.05,
+    0.15,
+    -3.3
+   ],
+   "nota": "Lampadario de vasos rojos (velas votivas)."
+  },
+  {
+   "id": "punto-velas-der",
+   "nombre": "Punto_velas-der",
+   "posicion": [
+    2.05,
+    0.15,
+    -3.3
+   ],
+   "nota": "Lampadario de velas eléctricas."
+  },
+  {
+   "id": "punto-iluminacion",
+   "nombre": "Punto_iluminacion",
+   "posicion": [
+    3.1,
+    1.3,
+    0.9
+   ],
+   "nota": "Cuadro de luces (posición supuesta, no documentada)."
+  },
+  {
+   "id": "punto-cancela-reja",
+   "nombre": "Punto_cancela-reja",
+   "posicion": [
+    0,
+    0.15,
+    -0.3
+   ],
+   "nota": "Apertura de la cancela de la reja."
+  },
+  {
+   "id": "punto-coro",
+   "nombre": "Punto_coro",
+   "posicion": [
+    2.4,
+    4.25,
+    7.05
+   ],
+   "nota": "Coro alto (cantores, música). Acceso no documentado."
+  }
+ ],
+ "asientos": [
+  {
+   "x": 1.625,
+   "z": 1,
+   "longitud": 2.75
+  },
+  {
+   "x": 1.625,
+   "z": 1.9,
+   "longitud": 2.75
+  },
+  {
+   "x": 1.625,
+   "z": 2.8,
+   "longitud": 2.75
+  },
+  {
+   "x": 1.625,
+   "z": 3.7,
+   "longitud": 2.75
+  },
+  {
+   "x": 1.625,
+   "z": 4.6,
+   "longitud": 2.75
+  },
+  {
+   "x": 1.625,
+   "z": 5.5,
+   "longitud": 2.75
+  },
+  {
+   "x": 1.625,
+   "z": 6.4,
+   "longitud": 2.75
+  },
+  {
+   "x": 1.625,
+   "z": 7.3,
+   "longitud": 2.75
+  },
+  {
+   "x": -1.725,
+   "z": 1,
+   "longitud": 1.95
+  },
+  {
+   "x": -1.725,
+   "z": 1.9,
+   "longitud": 1.95
+  },
+  {
+   "x": -1.725,
+   "z": 2.8,
+   "longitud": 1.95
+  },
+  {
+   "x": -1.725,
+   "z": 3.7,
+   "longitud": 1.95
+  },
+  {
+   "x": -1.725,
+   "z": 4.6,
+   "longitud": 1.95
+  },
+  {
+   "x": -1.725,
+   "z": 5.5,
+   "longitud": 1.95
+  },
+  {
+   "x": -1.725,
+   "z": 6.4,
+   "longitud": 1.95
+  },
+  {
+   "x": -1.725,
+   "z": 7.3,
+   "longitud": 1.95
+  }
+ ],
+ "visibilidad": {
+  "modos": {
+   "completo": "todo visible (vista interior técnica)",
+   "sinBovedas": "oculta la colección Bovedas (vista desde arriba con el tejado oculto)",
+   "seccion": "oculta Bovedas, Coro, MurosAltos, ArcoFajon, ArcoTriunfal y vanos altos; muestra los cortes de sección a 3.6 m (vista isométrica de gestión)"
+  },
+  "api": "root.userData.api.setCutaway('completo'|'sinBovedas'|'seccion'), setLighting('dia'|'noche'), setWalls(bool)",
+  "alturaCorte": 3.6
+ },
+ "compatibilidadOcultarTejado": {
+  "juego": "world.js view(i): con i = true se ocultan groups.shell y se muestran groups.inside, groups.ribs y groups.grille (model.js).",
+  "propuesta": "Al entrar en la vista interior: añadir el módulo, ocultar groups.inside, groups.ribs, groups.grille, groups.ArcoEntrada, groups.ArcoAltar y groups.ceiling, y también groups.base (el módulo trae su propio pavimento a la misma cota y evitaría parpadeo por coplanaridad). Llamar a setCutaway('seccion') para la cámara isométrica y 'sinBovedas' para cámaras más bajas. Al salir, restaurar los grupos y retirar el módulo."
+ },
+ "estadisticas": {
+  "triangles": 119292,
+  "meshes": 158,
+  "vertices": 80456,
+  "materials": 44,
+  "pieces": 69
+ },
+ "dependencias": {
+  "three": "^0.180.0 (la misma del proyecto)",
+  "esbuild": "solo para compilar el visor",
+  "navegador": "WebGL 2"
+ },
+ "ficheros": {
+  "codigo": "src/index.js (buildCapillaInterior)",
+  "glb": "dist/capilla-interior.glb (maestro, texturas hasta 2048 px)",
+  "glbOptimizado": "dist/capilla-interior-optimizado.glb (texturas 512 px)",
+  "blend": "dist/capilla-interior.blend",
+  "visor": "dist/capilla-preview.html"
+ },
+ "estados": {
+  "verificado": "forma y posición visibles con claridad en ambas panorámicas",
+  "estimado": "presente con seguridad; dimensiones o detalles estimados",
+  "pendiente": "volumen provisional; requiere fotogrametría o documentación"
+ }
+}
