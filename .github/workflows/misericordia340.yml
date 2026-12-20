@@ -87,29 +87,3 @@ jobs:
           git diff --exit-code --stat -- anchos34.json banda33.json pasos32.json Atlas-0320.csv Movilidad-0320.json Barrido-0320.json Validacion-0320.csv Itinerario4-0320.csv carriles34.json
           npm run glb && python audit/juntas30.py Viveiro-0.34.0.glb
           node audit/capillaGLB.mjs
-  entrega:
-    needs: [validar,modelo]
-    if: github.ref == 'refs/heads/astra/0340-viveiro-vivo' && github.event_name == 'push' && github.event.head_commit.message == 'Valida Viveiro Vivo 0340 y conserva la compilación'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: astra/0340-viveiro-vivo
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /Misericordia.html
-      - uses: actions/download-artifact@v4
-        with:
-          name: WebGL-Viveiro-0340
-          path: compiled
-      - run: |
-          set -eu
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          cp compiled/Misericordia.html Misericordia.html
-          sha256sum Misericordia.html
-          git add -- Misericordia.html
-          git diff --cached --quiet && exit 0
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Conserva el HTML 0.34.0 verificado en Chrome' -- Misericordia.html
-          git push origin HEAD:refs/heads/astra/0340-viveiro-vivo

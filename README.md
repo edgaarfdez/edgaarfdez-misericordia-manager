@@ -1,4 +1,12 @@
-# Misericordia Manager 0.33.0 · Salto generacional
+# Misericordia Manager 0.34.0 · Viveiro Vivo
+
+Descarga `Misericordia.html` y ábrelo en Chrome con WebGL 2. El reloj abre las opciones de clima, lugares y diagnóstico del tráfico. En **Cofradías** puedes seguir el ensayo autónomo del Rosario. En **Presidente** puedes caminar o correr por la red de Viveiro.
+
+Con Node 24, ejecuta `npm ci`, `npm test` y `npm run build`. Consulta el [informe 0.34.0](Informe-0340.md) para ver pruebas, controles, límites y recuperación de la entrega anterior.
+
+---
+
+## Referencia histórica de la versión 0.33.0
 
 Descarga `Misericordia.html` y ábrelo con WebGL 2. La partida se guarda en el navegador. Desde **Presidente** puedes moverte por Viveiro. Entra por **Instalaciones → Casa de Hermandad** o por **Junta** para convocar, votar y firmar. El [informe de la versión](Informe-0330.md) explica la migración de partidas, las pruebas, el rendimiento y los límites de esta entrega.
 
