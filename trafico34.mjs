@@ -10,7 +10,7 @@ export function regular(tipo,distancia,v,prioritario,luz,detenido=false){
  if(tipo==='semáforo')return luz==='ámbar'?distancia>=v*v/6+.25*v:luz!=='verde'
  return false
 }
-export function motorVial(vias){
+export function motorVial(vias,controles=[]){
  const autos=[],dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
  let serial=0,reloj=0,turno=0,salidas=0
  const lineas=vias.slice(0,2).map(v=>v.puntos.reduce((a,b)=>Math.abs(a.z-302.62)<Math.abs(b.z-302.62)?a:b).s-4)
@@ -48,7 +48,18 @@ export function motorVial(vias){
     if(!a.previo||b.s<a.previo.s)a.previo=b
     limite(b.s-s-6-Math.max(0,a.v-b.v)*.55,'cola #'+b.id)
    }
+   let aproximacion=Infinity
    if(!parking){
+    // Solo se instancian controles que tengan una posición de referencia.
+    for(const ctrl of controles){
+     const x=ctrl.s-s
+     if(ctrl.via!==i||x<-.001||x>36)continue
+     const prioridad=ctrl.ocupado?.(a,autos)??false
+     a.prioridad=ctrl.tipo
+     if(ctrl.tipo==='stop'&&x<=.04&&a.v<.05)a.stop=ctrl
+     if(ctrl.tipo!=='stop')aproximacion=Math.min(aproximacion,Math.sqrt(9+3.8*x))
+     if(regular(ctrl.tipo,x,a.v,prioridad,luz,a.stop===ctrl))limite(x,ctrl.tipo)
+    }
     const l=lineas[i]-s
     if(l>=0&&l<45){
      a.prioridad=luz
@@ -70,7 +81,7 @@ export function motorVial(vias){
    const u=via.en(s+signo*8),w=via.en(s-signo*2)
    const curva=dist(u,w)<Math.min(9.83,s+7.86,resto+1.86)
    const vmax=parking?1.55:curva?3.4:p.z<48||p.z>485?4.7:8.1
-   const objetivo=Math.min(vmax*(1-.23*(m.lluvia||0)),Math.sqrt(Math.max(0,5.4*libre)))
+   const objetivo=Math.min(aproximacion,vmax*(1-.23*(m.lluvia||0)),Math.sqrt(Math.max(0,5.4*libre)))
    a.objetivo=objetivo
    a.v+=Math.min(1.95*dt,Math.max(-3.85*dt,objetivo-a.v))
    const avance=Math.min(Math.max(0,libre),a.v*dt,resto),pos=via.en(s+signo*avance)

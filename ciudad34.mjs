@@ -18,6 +18,9 @@ export const sedes=[
  ['sf','San Francisco','San Francisco',74,605,13],
  ['plaza','Praza Maior','Praza Maior',-51,575,5],
  ['jardin','Xardíns de Noriega Varela','Xardíns de Noriega Varela',-179,499,3],
+ ['mercado','Mercado','Mercado',67,542,6],
+ ['biblioteca','Biblioteca','Biblioteca',-19,576,9],
+ ['concello','Concello','Concello',-55,598,10],
  ['puente','Ponte da Misericordia','Ponte da Misericordia',-65,400,4]
 ]
 export const climas=[['Despejado','Despexado','☀'],['Nubes','Nubes','☁'],['Bruma','Brétema','≋'],['Llovizna','Orballo','☂'],['Lluvia','Choiva','☂'],['Lluvia intensa','Choiva intensa','☂'],['Tormenta','Treboada','ϟ']]
@@ -27,16 +30,17 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
 export const formato=n=>[Math.floor(n/60)%24,Math.floor(n%60)].map(v=>String(v).padStart(2,'0')).join(':')
 export function dias(s){return s.week===52?(Date.UTC(s.year+1,0,1)-Date.UTC(s.year,0,1))/86400000-357:7}
 function inicial(s){
- return {min:720,vel:1,clima:-1,semana:s.year*100+s.week,ensayo:null,ultimo:-1,
+ return {min:720,vel:1,clima:-1,semana:s.year*100+s.week,ensayo:null,ultimo:-1,ejecutadas:[],
   grupos:entidades.map((_,i)=>({socios:85+(i*37)%120,caja:2300+130*i,estado:92,reputacion:52+i,relacion:50,actos:0,turno:0}))}
 }
 export function migrar(s){
  const c=s.ciudad??=inicial(s)
  if(c.semana!==s.year*100+s.week){
-  c.min=540;c.ensayo=null;c.ultimo=-1;c.semana=s.year*100+s.week;c.vel=1
+  c.min=540;c.ejecutadas=[];c.ensayo=null;c.ultimo=-1;c.semana=s.year*100+s.week;c.vel=1
  }
+ c.ejecutadas??=[]
  const entero=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max
- if(!(Number.isFinite(c.min)&&c.min>=0&&c.min<dias(s)*1440&&[0,1,4,12].includes(c.vel)&&entero(c.clima+1,7)
+ if(!(Array.isArray(c.ejecutadas)&&c.ejecutadas.length<=63&&c.ejecutadas.every(n=>entero(n,62))&&Number.isFinite(c.min)&&c.min>=0&&c.min<dias(s)*1440&&[0,1,4,12].includes(c.vel)&&entero(c.clima+1,7)
  &&(c.ensayo===null||entero(c.ensayo,12960))&&entero(c.ultimo+1,9)&&Array.isArray(c.grupos)&&c.grupos.length===7
  &&c.grupos.every(g=>['socios','caja','estado','reputacion','relacion','actos','turno'].every(k=>entero(g[k],k==='turno'?3:1e9)))))throw Error('Ciudad inválida')
  return c
@@ -82,7 +86,10 @@ export function avanzar(s,delta){
  if(j.d!==Math.floor(prev/1440)&&c.ensayo!==null&&c.min-c.ensayo>400)c.ensayo=null
  j.agenda.forEach((a,i)=>{
   const h=j.d*1440+a.inicio+60
-  if(prev<h&&c.min>=h)reunion(c.grupos[i],i,j.d,j.conjunta)
+  const id=j.d*7+i
+  if(prev<h&&c.min>=h&&!c.ejecutadas.includes(id)){
+   reunion(c.grupos[i],i,j.d,j.conjunta);c.ejecutadas.push(id)
+  }
  })
  return j
 }
@@ -111,6 +118,8 @@ export function recorrido(red){
   while(i<puntos.length-1&&puntos[i].s<s)i++
   const a=puntos[i-1],b=puntos[i],u=(s-a.s)/(b.s-a.s)
   const giro=Math.atan2(b.x-a.x,b.z-a.z)
+  // Separarse de la fábrica de Carlos V en el giro hacia la Travesía.
+  lado-=.91*clamp((s-196.65)/1.8,0,1)*clamp((204.8-s)/2.8,0,1)
   return {x:a.x+(b.x-a.x)*u+lado*Math.cos(giro),y:a.y+(b.y-a.y)*u,z:a.z+(b.z-a.z)*u-lado*Math.sin(giro),giro}
  }
  return {en,largo,plaza,puntos}
@@ -123,6 +132,14 @@ export function procesion(s,j,ruta){
  const metros=18+Math.max(0,t-22-clamp(t-alto,0,pausa))*vel
  const etapa=t<5?0:t<12?1:t<22?2:metros<32?3:t>=alto&&t<alto+pausa?5:metros<ruta.largo?4:metros<ruta.largo+25?6:7
  const activa=etapa<7
- return {etapa,metros,t,activa,parada:etapa===5,corte:activa&&metros>ruta.plaza-45,
+ return {etapa,metros,plaza:ruta.plaza,t,activa,parada:etapa===5,corte:activa&&metros>ruta.plaza-45,
   foco:ruta.en(metros-9),fraccion:clamp(metros/ruta.largo,0,1)}
+}
+
+export function abierto(id,j){
+ const h=j.hora,d=j.fecha.getUTCDay()
+ if(id==='mercado')return d!==0&&h>=8&&h<15
+ if(id==='biblioteca')return d!==0&&h>=10&&h<20
+ if(id==='concello')return d>0&&d<6&&h>=9&&h<14
+ return h>=8&&h<21
 }

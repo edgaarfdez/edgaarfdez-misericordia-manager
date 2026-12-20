@@ -130,7 +130,8 @@ export function persona(indice=0){
   }
   silueta.geometry=moldes.get(key);silueta.visible=true
  }
- function animar(dt,ritmo,giro,reloj,lejos=false){
+ function animar(dt=0,ritmo=0,giro=0,reloj=0,lejos=false){
+  if(!Number.isFinite(dt+ritmo+giro+reloj))throw Error('Pose inválida '+[dt,ritmo,giro,reloj].join('/'))
   peso+=((ritmo>.04?1:0)-peso)*(1-Math.exp(-dt*9))
   paso+=dt*Math.min(11,ritmo*5.45)
   root.rotation.y+=Math.atan2(Math.sin(giro-root.rotation.y),Math.cos(giro-root.rotation.y))*(1-Math.exp(-dt*10))

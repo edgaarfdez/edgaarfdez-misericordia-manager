@@ -8,7 +8,7 @@ export function textos(t){
   ensayo:t('Local de ensayos','Local de ensaios'),junta:t('Junta de Gobierno','Xunta de Goberno'),
   actas:'Actas',persona:t('Encuentro','Encontro'),presidencia:'Presidencia',secretaria:'Secretaría',
   tesoreria:t('Tesorería','Tesouraría'),vocalia:'Vocalía',vecino:t('Vecino','Veciño'),
-  visitante:'Visitante',turista:'Turista',cofrade:'Cofrade',
+  comerciante:'Comerciante',visitante:'Visitante',turista:'Turista',cofrade:'Cofrade',
   campana:t('Campaña de captación','Campaña de captación'),cruz:t('Conservar la cruz de guía','Conservar a cruz de guía'),
   culto:t('Preparar el próximo acto','Preparar o próximo acto')
  }
@@ -56,7 +56,7 @@ export function gestionar(id,{s,t,txt,title,el,panel,h,p,row,action,go,field,val
    ficha(t('Personaje de la partida','Personaxe da partida'),L[rol],persona.v?t('De paseo','De paseo'):t('En pausa','En pausa'))
    if(persona.edad)row(t('Edad','Idade'),persona.edad)
    if(persona.plan)row(t('Actividad','Actividade'),persona.social?t('Conversando','Conversando'):t(persona.plan,({paseo:'paseo',regreso:'volta',reunión:'reunión'})[persona.plan]||persona.plan))
-   if(persona.sitio)row('Visita',({cap:t('Capilla','Capela'),sm:'Santa María',sf:'San Francisco'})[persona.sitio])
+   if(persona.sitio)row('Visita',({cap:t('Capilla','Capela'),sm:'Santa María',sf:'San Francisco',mercado:'Mercado'})[persona.sitio])
    if(rol==='secretaria'){
     p(a?t('El orden del día está listo para revisar.','A orde do día está lista para revisar.'):t('Podemos preparar la próxima convocatoria.','Podemos preparar a próxima convocatoria.'))
     junta();go('actas')

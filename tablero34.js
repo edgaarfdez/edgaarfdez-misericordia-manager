@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {sedes,climas,etapas,tareas,formato,entidades,jornada} from './ciudad34.mjs'
+import {abierto,sedes,climas,etapas,tareas,formato,entidades,jornada} from './ciudad34.mjs'
 import {vias} from './movilidad33.mjs'
 import mapa from './city.json' with {type:'json'}
 const estaciones=[['Invierno','Inverno'],['Primavera','Primavera'],['Verano','Verán'],['Otoño','Outono']]
@@ -13,10 +13,12 @@ function estadoLugar(id,j,s,e,t){
  if(id==='casa'&&h>=17&&h<20)return t('Ensayo','Ensaio')
  if(id==='casa'&&h>=11&&h<14)return t('Preparativos','Preparativos')
  if(id==='jardin')return j.lluvia<.5&&h>=9&&h<20?t('Paseo','Paseo'):''
- if(id==='plaza')return j.navidad?t('Navidad','Nadal'):j.verano?'Verano':j.festivo?t('Encuentro','Encontro'):t('Paso peatonal','Paso peonil')
+ if(id==='plaza')return j.navidad?t('Navidad','Nadal'):j.verano?t('Verano','Verán'):j.festivo?t('Encuentro','Encontro'):t('Paso peatonal','Paso peonil')
  if(id==='puente')return ''
  if(j.agenda.some(a=>a.sitio===id&&a.inicio>j.min&&a.inicio<j.min+90))return t('Programado','Programado')
- return h>=8&&h<21?t('Abierto','Aberto'):t('Cerrado','Pechado')
+ if(id==='biblioteca'&&abierto(id,j)&&j.hora>=17&&j.hora<18)return t('Lectura','Lectura')
+ if(id==='mercado'&&h>=7&&h<8&&j.fecha.getUTCDay()!==0)return t('Preparativos','Preparativos')
+ return abierto(id,j)?t('Abierto','Aberto'):t('Cerrado','Pechado')
 }
 export function tablero({t,estado,abrir,config,trafico,noticia,localizar,goal,wake,persistir}){
  const el=(p,tag,cls)=>{const a=document.createElement(tag);a.className=cls||'';p.append(a);return a}
@@ -81,16 +83,17 @@ export function tablero({t,estado,abrir,config,trafico,noticia,localizar,goal,wa
  }
  function lugar(id){
   const [,,,x,z,y]=sedes.find(a=>a[0]===id)
-  localizar(x,z,id==='puente'?48:24,id==='casa');goal.y=y-3
+  localizar(x,z,id==='puente'?48:24,id==='casa');goal.y=id==='sm'?15:id==='sf'?6:id==='mercado'?1:y-3
+  if(['mercado','sm','sf','biblioteca','concello'].includes(id))goal.a=id==='mercado'?-2.02:3.13
  }
  function actualizar(j,e,v,camera,cam,gente,actor){
   evento=e;visita=v
   const s=estado(),c=s.ciudad
   if(seguir&&e?.activa){
    const {x,y,z}=e.foco
-   Object.assign(goal,{x,y:y+1,z,v:22,elev:.9,a:-.59})
+   Object.assign(goal,{x,y:y+1,z,v:24,elev:1.32-.33*Math.max(0,1-Math.abs(e.metros-9-e.plaza)/16),a:-.59})
   }else seguir=false
-  const k=[s.year,s.week,j.d,Math.floor(j.min),j.clima,c.vel,config.gl].join('/')
+  const k=[s.year,s.week,j.d,Math.floor(j.min),j.clima,c.vel,config.gl,e?.etapa].join('/')
   if(ultimaFecha!==k){
    ultimaFecha=k
    fecha.textContent=j.fecha.toLocaleDateString(t('es-ES','gl-ES'),{timeZone:'UTC',weekday:'short',day:'numeric',month:'short',year:'numeric'})
@@ -144,6 +147,9 @@ export function tablero({t,estado,abrir,config,trafico,noticia,localizar,goal,wa
    dato.textContent=estadoLugar(k,j,s,evento,t)
    p(t('Horarios y ocupación simulados.','Horarios e ocupación simulados.'))
    if(k==='cap')go('place')
+   if(k==='mercado')row(t('Horario de juego','Horario de xogo'),t('Lun–Sáb · 8–15 h','Lun–Sáb · 8–15 h'))
+   if(k==='biblioteca')row('Lectura','17–18 h')
+   if(k==='concello')row(t('Horario de juego','Horario de xogo'),t('Lun–Vie · 9–14 h','Lun–Ven · 9–14 h'))
    if(k==='casa'){go('junta');go('ensayo')}
    if(['sf','sm','plaza'].includes(k))go('cofradias')
    action(t('Centrar mapa','Centrar mapa'),()=>ubicar(k),'sitio34')
@@ -182,6 +188,7 @@ export function tablero({t,estado,abrir,config,trafico,noticia,localizar,goal,wa
    el(det,'b').textContent=formato(a.inicio)+' · '+t(...tareas[a.tarea])+' · '+(a.activa?t('En curso','En curso'):j.min<a.inicio?t('Previsto','Previsto'):t('Finalizado','Rematado'))
    el(det,'p').textContent=g.socios+' cofrades · '+g.caja+' € · '+g.actos+' actos'
    el(det,'p').textContent='Patrimonio '+g.estado+' % · '+t('Reputación','Reputación')+' '+g.reputacion+' · '+t('Relación','Relación')+' '+g.relacion
+   el(det,'p').textContent=t('Coordinación de turno','Coordinación de quenda')+' · '+(g.turno+1)+' / 4'
    const sitio=sedes.find(b=>b[0]===a.sitio)
    boton(det,'localizar34-'+i,'Mapa',()=>ubicar(a.sitio)).textContent='⌖  '+t(sitio[1],sitio[2])
   }

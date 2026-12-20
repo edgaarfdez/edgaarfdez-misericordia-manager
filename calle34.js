@@ -1,3 +1,4 @@
+import {abierto} from './ciudad34.mjs'
 import * as T from 'three'
 import {persona} from './figuras33.mjs'
 import anchos from './anchos34.json' with {type:'json'}
@@ -7,22 +8,25 @@ const puertas=[
  ['cap',-1.49,13.55,10,[-1.15,-1.16,-1.18,-1.18,-1.18,-1.18,-1.18,-1.18,-.98]],
  ['cap',1.49,12.25,10,[-1.13,-1.13,-1.12,-1.12,-1.12,-.98]],
  ['sm',-87.75,673.18,680.18,[13.51,13.69,13.85,13.94,14.13,14.51,14.7,14.89,15.08,15.46,15.65,15.65]],
- ['sf',74.1,605.55,615.15,[5.6,5.6,5.6,5.6,5.6,5.6,5.6,5.8,6.1,6.4,6.52]]
+ ['sf',74.1,605.55,616.32,[5.6,5.6,5.6,5.6,5.6,5.6,5.68,6,6.3,6.51,6.43]],
+ ['mercado',63.544,540.165,541.74,[-.38,-.37,-.36,-.32,-.31,-.3,-.28],66.673],
+ ['mercado',83.52,536.755,539.87,[-.56,-.56,-.54,-.54,-.52,-.51,-.5],81.928]
 ]
 export function visitas(j,tiempo){
- const lista=[],ocupacion={cap:0,sm:0,sf:0}
- for(const [k,[sitio,x,z,fin,ys]] of puertas.entries()){
+ const lista=[],ocupacion={cap:0,sm:0,sf:0,mercado:0}
+ for(const [k,[sitio,x,z,fin,ys,xf=x]] of puertas.entries()){
   const culto=j.agenda.some(a=>a.sitio===sitio&&a.activa)
-  const n=culto||j.santa?3:2,rec=Math.abs(fin-z)/1.04,ciclo=2*rec+32
+  const n=culto||j.santa?3:2,rec=Math.hypot(fin-z,xf-x)/1.04,ciclo=2*rec+32
   for(let i=0;i<n;i++){
    const fase=(tiempo+11*k+i*ciclo/n)%ciclo
-   const cerrado=j.hora<8||j.hora>=21
+   const cerrado=!abierto(sitio,j)
    const dentro=fase>=rec&&fase<rec+14
    if(dentro&&!cerrado)ocupacion[sitio]++
    const vuelve=fase>=rec+14
    const u=acotar(vuelve?1-(fase-rec-14)/rec:fase/rec),h=u*(ys.length-1)
    const q=Math.floor(h),y=ys[q]+((ys[q+1]??ys[q])-ys[q])*(h-q)
-   const p={x,y,z:z+u*(fin-z)},giro=(fin>z)!==vuelve?0:Math.PI
+   const ang=Math.atan2(xf-x,fin-z),lateral=(i-(n-1)/2)*.61
+   const p={x:x+(xf-x)*u+Math.cos(ang)*lateral,y,z:z+u*(fin-z)-Math.sin(ang)*lateral},giro=ang+(vuelve?Math.PI:0)
    const alpha=acotar((1-u)*rec/.68)
    lista.push({id:k*3+i,sitio,p,giro,alpha:cerrado?0:alpha,estado:cerrado?'ausente':dentro?'dentro':!vuelve?'entrada':u>0?'salida':'espera'})
   }
@@ -108,7 +112,7 @@ export function calle(grupo,ruta){
    if(!a.alpha||!visible(a.p,2)||cam.v>135){if(m)m.root.visible=false;continue}
    if(!m){
     m=persona(1+(a.id+3)%11);m.fundido=fundir(m.root);grupo.add(m.root)
-    m.root.userData.visita={rol:a.id%2?'cofrade':'visitante',sitio:a.sitio}
+    m.root.userData.visita={rol:a.sitio==='mercado'?'comerciante':a.id%2?'cofrade':'visitante',sitio:a.sitio}
     visitantes.set(a.id,m)
    }
    m.root.visible=true;m.fundido(a.alpha);m.root.position.copy(a.p)

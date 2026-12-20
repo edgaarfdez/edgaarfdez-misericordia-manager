@@ -239,6 +239,7 @@ const asset = (a) =>
     "cruz-guia": "Cruz de guía",
   })[a.id] || txt(a.name);
 function mark() {
+  pin.classList.toggle('assets34',prefs.markers==='assets')
   pin.replaceChildren();
   pin.hidden =
     (game.inside && prefs.markers === "auto") ||

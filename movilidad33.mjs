@@ -42,7 +42,7 @@ export function poblacion(base){
   // La gente ambiental admite componentes locales, incluso si el presidente
   // no puede llegar desde el atrio. Comparte las mismas aristas y validación.
   const a=caminante(red,{origen:q.id,extremo:q.id,t:0},q.id)
-  const n={a,rol,aspecto,clase:rol==='secretaria'?'secundario':'ambiental',espera:0,giro:0,bloqueo:0,
+  const n={a,rol,aspecto,v:0,clase:rol==='secretaria'?'secundario':'ambiental',espera:0,giro:0,bloqueo:0,
    ritmo:aspecto===3||aspecto===8?.83:1.04+azar()*.45}
   n.casa=q;n.id=++ronda;n.edad=aspecto===3||aspecto===8?68:20+(n.id*13)%43;gente.push(n);siguiente(n)
  }

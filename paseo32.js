@@ -203,7 +203,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
  }
  function elegir(ray){
   const visibles=[]
-  scene.traverseVisible(o=>{if(o.isMesh&&o.name!=='Contacto'&&!o.material.transparent)visibles.push(o)})
+  scene.traverseVisible(o=>{if(o.isMesh&&o.name!=='Contacto'&&(!o.material.transparent||o.material.opacity>.45&&o.material.userData.base!=null))visibles.push(o)})
   const hit=ray.intersectObjects(visibles,false)[0]
   if(!hit)return false
   let root=hit.object

@@ -17,6 +17,7 @@ def ejercicio(b,version,movil=False):
         print('ERROR',str(msg)[:550],flush=True)
     p.on('console',lambda msg:err(msg.text) if msg.type=='error' else None)
     p.on('pageerror',err)
+    p.add_init_script("""{const orig=console.error; console.error=(...args)=>{orig(...args,String(new Error().stack).slice(0,470))}}""")
     start=time.monotonic()
     p.goto(url)
     def click(k):p.locator('[data-id="'+k+'"]').first.evaluate('b=>b.click()')
@@ -94,7 +95,9 @@ def ejercicio(b,version,movil=False):
     p.reload();click('continue');pausa()
 
     assert carrera()['members']==600
+    p.wait_for_function("__viveiro().visita?.lista.some(a=>a.sitio==='cap'&&a.estado==='entrada'&&a.alpha>.5)")
     click('pausa34')
+    snap('entrada')
     info=lambda:p.evaluate('__viveiro()')
     v=info()['min'];pausa();assert info()['min']==v
     click('pausa34')
@@ -108,12 +111,17 @@ def ejercicio(b,version,movil=False):
     p.wait_for_function('__viveiro().evento?.corte')
     print("CORTE",info()['evento'])
     snap('procesion')
+    p.wait_for_function('__viveiro().evento?.metros>=__viveiro().evento?.plaza+6')
+    snap('plaza-cortejo')
     p.wait_for_function('__viveiro().evento?.etapa===7',timeout=90000)
     print("LLEGADA",info()['evento'])
     assert not info()['evento']['corte']
     click('vel34')
     click('ciudad34');click('viaje-puente');pausa()
     click('ciudad34');click('debug34')
+    click('vel34')
+    p.wait_for_function('__viveiro().autos.some(a=>a[1]===0&&a[2]>457&&a[2]<510&&a[3]>2)',timeout=65000)
+    click('vel34');click('vel34')
     snap('carriles')
     serie=[]
     for i in range(10):
@@ -125,8 +133,8 @@ def ejercicio(b,version,movil=False):
     assert any(a[2]!=b[2] for a in serie[0] for b in serie[-1] if a[0]==b[0])
     click('ciudad34');click('debug34')
     click('ciudad34');click('semaforo34');snap('semaforo')
-    click('layers');click('rain31');p.wait_for_timeout(1700);snap('lluvia')
-    click('layers');click('night');p.wait_for_timeout(2000);snap('noche')
+    click('ciudad34');dato('clima34').select_option('5');click('close');p.wait_for_timeout(3100);snap('lluvia')
+    click('layers');click('night');p.wait_for_timeout(3300);snap('noche')
     click('layers');click('night');click('ciudad34');click('viaje-cap')
     click('hud-presidente');click('caminar');click('correr34');destino(7)
     click('velocidad32');click('velocidad32')
