@@ -87,3 +87,34 @@ test('Figuras articuladas y coches con posiciones finitas y geometrías comparti
   assert.equal(m.root.children[0].children[0].geometry,persona(i).root.children[0].children[0].geometry)
  }
 })
+
+for(const speed of [1,40])test('Recorrido entre peatones y turismos a ×'+speed,()=>{
+const actor=caminante(red),gente=poblacion(red),trafico=circulacion()
+actor.ir('calle:-51000:575000')
+let min=Infinity,crit=0,minauto=100,mins=99,sp=0,stops=0
+for(let i=0;i<13000&&actor.cola.length;i++){
+ const h=.05,p=actor.punto
+ const visible=b=>Math.hypot(p.x-b.x,p.z-b.z)<12
+ gente.paso(h,{...p,v:10},12,18,visible,actor,trafico.autos)
+ trafico.paso(h,12,[actor,...gente.gente.map(n=>n.a)],visible)
+ const q=actor.cola[0],giro=Math.atan2(q.x-p.x,q.z-p.z)
+ const ocupado=trafico.autos.some(c=>{
+   if(Math.abs(c.p.y-p.y)>1.9)return false
+   const a=Math.sin(giro),b=Math.cos(giro),x=c.p.x-p.x,z=c.p.z-p.z
+   return x*a+z*b>0&&x*a+z*b<3.12&&Math.abs(x*b-z*a)<1.25
+ })
+ for(const [k,n] of gente.gente.entries()){
+  let r=n.a.punto
+  const d=Math.hypot(p.x-r.x,p.z-r.z)
+  if(d<.48)crit++
+  min=Math.min(min,d)
+  for(const u of gente.gente.slice(k+1))mins=Math.min(mins,Math.hypot(u.a.punto.x-r.x,u.a.punto.z-r.z))
+  for(const c of trafico.autos)minauto=Math.min(minauto,Math.hypot(c.p.x-r.x,c.p.z-r.z))
+ }
+ if(!ocupado){actor.avanzar(1.42*h*speed);sp=0}
+ else {sp++;stops++;if(sp>=80)break}
+}
+console.log({speed,nodo:actor.nodo.id,min,crit,minauto,mins,stops})
+assert.equal(actor.nodo.id,'calle:-51000:575000')
+assert.equal(crit,0);assert(minauto>1.5&&mins>.52)
+})

@@ -1,4 +1,5 @@
-import {caminante,inicio} from './rutas32.mjs'
+import banda from './banda33.json' with {type:'json'}
+import {caminante,inicio,validar} from './rutas32.mjs'
 import carriles from './carriles33.json' with {type:'json'}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 export const roles=['secretaria','vecino','turista','cofrade','visitante']
@@ -50,21 +51,31 @@ export function circulacion(){
     const p=b.punto,dx=p.x-a.p.x,dz=p.z-a.p.z
     if(Math.abs(p.y-a.p.y)>1.9||Math.abs(dx)+Math.abs(dz)>27)continue
     const delante=(dx*(q.x-a.p.x)+dz*(q.z-a.p.z))/d
-    if(delante>0&&Math.abs(dx*(q.z-a.p.z)-dz*(q.x-a.p.x))/d<1.46)libre=Math.min(libre,delante-3.1)
+    if(delante>0&&Math.abs(dx*(q.z-a.p.z)-dz*(q.x-a.p.x))/d<1.25)libre=Math.min(libre,delante-3.1)
    }
    const limite=parking?1.55:a.p.z<48?4.7:8.1
    const objetivo=Math.min(limite,Math.sqrt(Math.max(0,5.6*libre)))
    a.v+=Math.min(1.9*dt,Math.max(-4*dt,objetivo-a.v))
    const next=a.s+signo*Math.min(Math.max(0,libre),a.v*dt)
    const pos=a.via.en(next)
-   if(autos.some(b=>a!==b&&b.via!==a.via&&dist(pos,b.p)<2.06)||personas.some(b=>dist(pos,b.punto)<1.52&&Math.abs(pos.y-b.punto.y)<1.85)){a.v=0;continue}
+   if(autos.some(b=>a!==b&&b.via!==a.via&&dist(pos,b.p)<2.06)||personas.some(b=>dist(pos,b.punto)<1.27&&Math.abs(pos.y-b.punto.y)<1.85)){a.v=0;continue}
    a.s=next;a.p=pos
   }
   for(let i=autos.length-1;i>=0;i--)if(autos[i].fin)autos.splice(i,1)
  }
  return {autos,paso}
 }
-export function poblacion(red){
+let auxiliar
+export function bandaPeatonal(base){
+ if(auxiliar)return auxiliar
+ const nodos=new Map([...base.nodos].map(([id,q],i)=>{
+  const [x,y,z]=banda.puntos[i]||[0,0,0]
+  return [id,{...q,grupo:undefined,x:q.x+x/1000,y:q.y+y/1000,z:q.z+z/1000}]
+ }))
+ return auxiliar=validar({nodos,aristas:base.aristas},{n:nodos.size,e:base.aristas.length,errores:banda.excluir,desvíos:{},cotas:{}})
+}
+export function poblacion(base){
+ const red=bandaPeatonal(base)
  const gente=[],nodos=[...red.nodos.values()]
  let ronda=0,reloj=0,semilla=37
  const azar=()=>((semilla=Math.imul(1664525,semilla)+1013904223>>>0)/4294967296)
@@ -88,7 +99,7 @@ export function poblacion(red){
   n.a.ir(q.id);n.anterior=anterior
  }
  for(const [x,z,r,i] of [[-6.26,15,'secretaria',5],[-13.7,15,'vecino',1],[1.11,12.18,'cofrade',4],[7.4,10.76,'visitante',7],[11.8,19,'turista',2],[5,25,'vecino',3],[-21,13,'turista',6],[-32,11,'visitante',9]]){
-  const q=red.cerca(x,z);if(q)crear(q,r,i)
+  const q=red.cerca(x,z);if(q&&red.componentes[q.grupo]>1)crear(q,r,i)
  }
  const semillaInicial=gente.length
  function ajustar(cam,hora,limite,visible,presidente){
@@ -107,8 +118,8 @@ export function poblacion(red){
    crear(q,roles[1+j%4],1+j%11)
   }
  }
- function paso(dt,cam,hora,limite,visible,presidente,autos){
-  if((reloj-=dt)<=0){reloj=.65;ajustar(cam,hora,limite,visible,presidente)}
+ function paso(dt,cam,hora,limite,visible,presidente,autos,salto=false){
+  if(salto||(reloj-=dt)<=0){reloj=.65;ajustar(cam,hora,limite,salto?()=>false:visible,presidente)}
   for(const n of gente){
    const a=n.a,p=a.punto
    n.v=0

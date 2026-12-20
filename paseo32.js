@@ -84,6 +84,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   }
   return activos.get(a).modelo
  }
+ let anterior
  function actualizar(ahora,cam,noche,level,camera){
   const dt=ultimo?Math.max(0,Math.min(.45,(ahora-ultimo)/1000)):0
   ultimo=ahora
@@ -92,6 +93,8 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    proy.set(q.x,q.y+.8,q.z).project(camera)
    return Math.abs(proy.x)<1+(m+1)/camera.right&&Math.abs(proy.y)<1+(m+1)/camera.top
   }
+  const salto=anterior&&Math.hypot(anterior.x-cam.x,anterior.z-cam.z)>Math.max(28,cam.v*.7)
+  anterior={x:cam.x,z:cam.z}
   const acceso=actor.cola.length>0,traficoActivo=config.trafico!==false
   const coches=traficoActivo?trafico.autos:[]
   const limite=Math.min([10,17,26,34][level],Number(config.densidad)||18)
@@ -99,7 +102,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   let avanzo=false
   for(let i=0;i<pasos;i++){
    const h=dt/pasos
-   gente.paso(h,cam,hora,limite,visible,actor,coches)
+   gente.paso(h,cam,hora,limite,visible,actor,coches,salto&&i===0)
    trafico.paso(h,hora,[actor,...gente.gente.map(n=>n.a)],visible,traficoActivo)
    const q=actor.cola[0],p=actor.punto
    if(!q)continue
@@ -107,7 +110,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    const bloqueado=coches.some(c=>{
     if(Math.abs(c.p.y-p.y)>1.9)return false
     const a=Math.sin(giro),b=Math.cos(giro),x=c.p.x-p.x,z=c.p.z-p.z
-    return x*a+z*b>0&&x*a+z*b<3.12&&Math.abs(x*b-z*a)<1.55
+    return x*a+z*b>0&&x*a+z*b<3.12&&Math.abs(x*b-z*a)<1.25
    })
    if(bloqueado){
     if((espera+=h)>4){
@@ -186,7 +189,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    const p=o.position,uv=new T.Vector3(p.x,p.y+.97,p.z).project(camera)
    return {tipo,x:p.x,z:p.z,u:(uv.x+1)*innerWidth/2,v:(1-uv.y)*innerHeight/2}
   }
-  return [dato(cuerpo,'presidente'),...[...activos].map(([n,m])=>dato(m.root,n.rol||'auto'))]
+  return [dato(cuerpo,'presidente'),...[...activos].map(([n,m])=>dato(m.modelo.root,n.rol||'auto'))]
  }
  fijar();cuerpo.position.copy(actor.punto);wake()
  return {actualizar,elegir,destruir,soltar,seleccionar,salir,guardarPos,localizar,inspeccion,

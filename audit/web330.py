@@ -100,6 +100,19 @@ def ejercicio(b,version,movil=False):
     def cambio(autos):
         return any(a['tipo']==b['tipo'] and (a['tipo']=='auto')==autos and a['tipo']!='presidente' and abs(b['x']-a['x'])>.01 for a in inicio for b in fin)
     assert cambio(False)
+    # Puntero real sobre el presidente disponible en la escena.
+    pos=fin[0]
+    p.mouse.click(pos['u'],pos['v']);pausa()
+    print('SELECCION PRESIDENTE',dato('caminar').is_visible(),flush=True)
+    if p.locator('aside').is_visible():click('close')
+    for actor in fin[1:]:
+        if actor['tipo']=='auto' or not (120<actor['u']<1200 and 160<actor['v']<650):continue
+        p.mouse.click(actor['u'],actor['v'])
+        if p.locator('aside').is_visible():
+            if 'Encuentro' in p.locator('aside').inner_text():
+                snap('encuentro');click('close');break
+            click('close')
+
     click('hud-presidente');dato('nombre33').fill('Alex');click('perfil33');click('caminar');estado('listo')
     snap('presidente')
     destino(11);estado('bloqueado');destino(3);estado('andando')
@@ -112,6 +125,10 @@ def ejercicio(b,version,movil=False):
     click('hud-presidente');click('caminar');pausa()
     print('COMPATIBILIDAD 0320, perfil y posición',guardado['presidente'],flush=True)
     click('seguir32');click('seguir32');click('salir32')
+    from video33 import Grabacion
+    grabacion=Grabacion(p)
+    click('hud-presidente');click('caminar');destino(2);p.wait_for_timeout(3300)
+    click('cancelar32');click('salir32')
     click('hud-instalaciones');click('go-casa');click('edificio-mapa');pausa()
     p.mouse.click(640,350);pausa()
     print('PULSACION',p.locator('aside').inner_text()[:100] if p.locator('aside').is_visible() else 'sin panel',flush=True)
@@ -121,6 +138,7 @@ def ejercicio(b,version,movil=False):
     click('convocar33');click('aprobar33')
     p.reload();click('continue');click('agenda');click('go-junta')
     click('aprobar33');click('aplazar33');snap('acuerdos');click('firmar33');snap('acta')
+    grabacion.cerrar(out/'Partida-0330.mp4')
     a=carrera()
     assert a['members']==602 and a['xp']==5 and a['week']==1 and sum(v['amount'] for v in a['ledger'])==485000
     assert len(a['junta']['actas'])==1 and not a['junta']['pendiente']
@@ -162,7 +180,8 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROME','/usr/bin/google-chrome'),
         args=['--enable-unsafe-swiftshader','--use-angle=swiftshader','--enable-precise-memory-info'])
     print('CHROME',b.version,flush=True)
-    for v in ['0320','0330']:ejercicio(b,v)
-    ejercicio(b,'0330',True)
+    ejercicio(b,'0320')
+    try:ejercicio(b,'0330')
+    finally:ejercicio(b,'0330',True)
     b.close()
 assert not errors,errors

@@ -11,7 +11,7 @@ const este=eje(72230576).slice(0,5)
 function carril(line,w){
  return line.map(([x,z],i)=>{
   const [u,v]=line[Math.max(0,i-1)], [a,b]=line[Math.min(line.length-1,i+1)]
-  const k=w/Math.hypot(a-u,b-v)
+  const k=(w===1.65&&b>v&&z>100&&z<291?.92:w)/Math.hypot(a-u,b-v)
   return [x-(b-v)*k,z+(a-u)*k]
  })
 }

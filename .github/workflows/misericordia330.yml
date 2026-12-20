@@ -55,7 +55,8 @@ jobs:
           node audit/cierre292.mjs && node audit/viario291.mjs ejes.csv --comprobar
           npm run test:viario && npm run atlas && node audit/procesion32.mjs
           node --max-old-space-size=5500 audit/carriles33.mjs
-          git diff --exit-code --stat -- pasos32.json Atlas-0320.csv Movilidad-0320.json Barrido-0320.json Validacion-0320.csv Itinerario4-0320.csv carriles33.json
+          node --max-old-space-size=5500 audit/peatones33.mjs
+          git diff --exit-code --stat -- banda33.json pasos32.json Atlas-0320.csv Movilidad-0320.json Barrido-0320.json Validacion-0320.csv Itinerario4-0320.csv carriles33.json
           npm run glb && python audit/juntas30.py Viveiro-0.33.0.glb
       - uses: actions/upload-artifact@v7
         if: always()
