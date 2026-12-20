@@ -111,7 +111,8 @@ for(let i=0;i<13000&&actor.cola.length;i++){
   if(d<.48)crit++
   min=Math.min(min,d)
   for(const u of gente.gente.slice(k+1))mins=Math.min(mins,Math.hypot(u.a.punto.x-r.x,u.a.punto.z-r.z))
-  for(const c of trafico.autos)minauto=Math.min(minauto,Math.hypot(c.p.x-r.x,c.p.z-r.z))
+  // La prolongación sobre el paso inferior requiere distinguir alturas.
+  for(const c of trafico.autos)if(Math.abs(c.p.y-r.y)<1.9)minauto=Math.min(minauto,Math.hypot(c.p.x-r.x,c.p.z-r.z))
  }
  if(!ocupado){actor.avanzar(1.42*h*speed);sp=0}
  else {sp++;stops++;if(sp>=80)break}

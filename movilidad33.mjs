@@ -1,6 +1,7 @@
 import banda from './banda33.json' with {type:'json'}
 import {caminante,inicio,validar} from './rutas32.mjs'
-import carriles from './carriles33.json' with {type:'json'}
+import {motorVial} from './trafico34.mjs'
+import carriles from './carriles34.json' with {type:'json'}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 export const roles=['secretaria','vecino','turista','cofrade','visitante']
 export const vias=carriles.map((pts,i)=>{
@@ -17,54 +18,7 @@ export const vias=carriles.map((pts,i)=>{
  }
  return {id:['hacia-centro','hacia-capilla','plaza-2'][i],largo,en,puntos}
 })
-export function circulacion(){
- const autos=[]
- let turno=0
- function entrada(i,s,color){
-  const via=vias[i],p=via.en(s)
-  if(autos.some(a=>dist(a.p,p)<7))return
-  autos.push({via,p,s,color,v:i===2?1.5:4.7,espera:0,atras:false})
- }
- for(const i of [0,1])for(let s=i===0?16:vias[i].largo-41;s>=0&&s<vias[i].largo;s+=i?-59:62)entrada(i,s,autos.length%6)
- entrada(2,2,2)
- let reloj=0
- function paso(dt,hora,personas,visible,activo=true){
-  if(!activo)return
-  reloj-=dt
-  if(reloj<=0){
-   const i=turno++%2
-   if(!visible(vias[i].en(0),4))entrada(i,0,turno%6)
-   reloj=hora<7||hora>=21?8:3.85
-  }
-  for(const a of autos){
-   const parking=a.via===vias[2],signo=a.atras?-1:1,resto=a.atras?a.s:a.via.largo-a.s
-   if(resto<.01){
-    a.v=0
-    if(parking){if((a.espera+=dt)> (a.atras?4:14)){a.atras=!a.atras;a.espera=0}}
-    else if(!visible(a.p,3))a.fin=true
-    continue
-   }
-   const q=a.via.en(a.s+signo*2.7),d=dist(q,a.p)||1
-   let libre=resto
-   for(const b of autos)if(a!==b&&a.via===b.via&&b.s>a.s)libre=Math.min(libre,b.s-a.s-6)
-   for(const b of personas){
-    const p=b.punto,dx=p.x-a.p.x,dz=p.z-a.p.z
-    if(Math.abs(p.y-a.p.y)>1.9||Math.abs(dx)+Math.abs(dz)>27)continue
-    const delante=(dx*(q.x-a.p.x)+dz*(q.z-a.p.z))/d
-    if(delante>0&&Math.abs(dx*(q.z-a.p.z)-dz*(q.x-a.p.x))/d<1.25)libre=Math.min(libre,delante-3.1)
-   }
-   const limite=parking?1.55:a.p.z<48?4.7:8.1
-   const objetivo=Math.min(limite,Math.sqrt(Math.max(0,5.6*libre)))
-   a.v+=Math.min(1.9*dt,Math.max(-4*dt,objetivo-a.v))
-   const next=a.s+signo*Math.min(Math.max(0,libre),a.v*dt)
-   const pos=a.via.en(next)
-   if(autos.some(b=>a!==b&&b.via!==a.via&&dist(pos,b.p)<2.06)||personas.some(b=>dist(pos,b.punto)<1.27&&Math.abs(pos.y-b.punto.y)<1.85)){a.v=0;continue}
-   a.s=next;a.p=pos
-  }
-  for(let i=autos.length-1;i>=0;i--)if(autos[i].fin)autos.splice(i,1)
- }
- return {autos,paso}
-}
+export function circulacion(){return motorVial(vias)}
 let auxiliar
 export function bandaPeatonal(base){
  if(auxiliar)return auxiliar

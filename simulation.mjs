@@ -1,3 +1,4 @@
+import {migrar,cerrarSemana} from './ciudad34.mjs'
 import {sesion,validarCarrera} from './junta33.mjs'
 import { newCareer, dispatch, validate, balance, calendar } from "./engine.mjs";
 export function fresh() {
@@ -19,6 +20,7 @@ export function fresh() {
     conservacion: 75000,
     comunicacion: 40000,
   });
+  migrar(s);
   validarCarrera(s);
   return s;
 }
@@ -67,6 +69,7 @@ export function verify(s) {
     s.ledger.filter((m) => m.category === "cuotas").length ===
       s.collections.length,
   );
+  migrar(s);
   validarCarrera(s);
   return s;
 }
@@ -85,6 +88,10 @@ export function play(prev, c) {
     check(e && week <= e.week && !prev.prepared.includes(e.id));
     s = dispatch(prev, { type: "expense", amount: e.cost, category: "cultos" });
     s.prepared.push(e.id);
+  } else if(c.type==='advance'){
+    const copia=structuredClone(prev)
+    cerrarSemana(copia)
+    s=dispatch(copia,c)
   } else s = dispatch(prev, c);
   if (c.type === "advance") {
     function pay(category, due) {
