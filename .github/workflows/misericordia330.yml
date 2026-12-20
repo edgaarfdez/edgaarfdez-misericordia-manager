@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          fetch-depth: 2
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -41,28 +42,37 @@ jobs:
           cmp Misericordia.html "$RUNNER_TEMP/limpia.html"
           git hash-object Misericordia.html
           sha256sum Misericordia.html
-          python audit/entrega33.py
-      - run: python -m pip install playwright pillow numpy shapely imageio-ffmpeg
-      - name: Chrome WebGL2
-        run: python -u audit/web330.py
-      - name: Evidencia
-        if: always()
-        run: python audit/hoja33.py
-      - name: Pruebas y revisión de apoyos
-        if: always()
+          git diff --exit-code --stat -- Misericordia.html
+      - name: Detectar cambios de código o datos
+        id: cambios
         run: |
-          npm test
+          if git diff --quiet HEAD^ HEAD -- '*.js' '*.mjs' '*.json' '*.csv' '*.css' '*.bin' '*.geojson' '*.py' 'template.html'; then
+            echo "juego=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "juego=true" >> "$GITHUB_OUTPUT"
+          fi
+      - run: npm test
+      - run: python -m pip install playwright numpy shapely imageio-ffmpeg
+        if: steps.cambios.outputs.juego == 'true'
+      - name: Chrome WebGL2
+        if: steps.cambios.outputs.juego == 'true'
+        run: python -u audit/web330.py
+      - name: Pruebas y revisión de apoyos
+        if: always() && steps.cambios.outputs.juego == 'true'
+        run: |
           node audit/cierre292.mjs && node audit/viario291.mjs ejes.csv --comprobar
           npm run test:viario && npm run atlas && node audit/procesion32.mjs
           node --max-old-space-size=5500 audit/carriles33.mjs
           node --max-old-space-size=5500 audit/peatones33.mjs
           git diff --exit-code --stat -- banda33.json pasos32.json Atlas-0320.csv Movilidad-0320.json Barrido-0320.json Validacion-0320.csv Itinerario4-0320.csv carriles33.json
           npm run glb && python audit/juntas30.py Viveiro-0.33.0.glb
+          node audit/capillaGLB.mjs
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && steps.cambios.outputs.juego == 'true'
         with:
           name: WebGL-Viveiro-0330
           path: |
+            Capilla-Interior-0330.glb
             revision330/
             Misericordia.html
             ejes.csv

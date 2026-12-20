@@ -1,4 +1,14 @@
-# Misericordia Manager 0.29.0 · Candidata de integración
+# Misericordia Manager 0.33.0 · Salto generacional
+
+Descarga `Misericordia.html` y ábrelo con WebGL 2. La partida se guarda en el navegador. Desde **Presidente** puedes moverte por Viveiro. Entra por **Instalaciones → Casa de Hermandad** o por **Junta** para convocar, votar y firmar. El [informe de la versión](Informe-0330.md) explica la migración de partidas, las pruebas, el rendimiento y los límites de esta entrega.
+
+Con Node 24, ejecuta `npm ci`, `npm run build` y `npm test`. Para exportar los modelos de inspección, ejecuta `npm run glb` y `node audit/capillaGLB.mjs`. Las fotos y los archivos maestros de versiones anteriores se conservan en el repositorio. La referencia de recuperación inmediata es el [commit 0.32.0](https://github.com/edgaarfdez/edgaarfdez-misericordia-manager/commit/78aee24ed9d5ea38a31b7af427a531c84941191e).
+
+---
+
+## Referencia histórica de la integración
+
+### Misericordia Manager 0.29.0 · Candidata de integración
 
 Astra `6ccb98a8572dbb821c12144c6e56ee38973ee147` y Claude `4655b6672105e49496cf795f9d697394dc08b6ca`. Ancestro `2a32335b73707e07a1a549b4873fb10748bfabf7`. Sin promoción a develop ni main.
 
