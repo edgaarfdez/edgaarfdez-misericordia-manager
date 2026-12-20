@@ -59,7 +59,7 @@ def ejercicio(b,version,movil=False):
         snap('acta');click('close')
         click('home');click('prefs');p.locator('aside select').first.select_option('gl')
         click('close');click('continue');tap('hud-junta')
-        assert 'Xunta' in p.locator('aside').inner_text()
+        assert 'Xunta' in p.locator('aside').inner_text() and 'xan' in p.locator('header').inner_text()
         snap('galego')
         p.close();return
     snap('inicio')
@@ -117,6 +117,14 @@ def ejercicio(b,version,movil=False):
 
     click('hud-presidente');dato('nombre33').fill('Alex');click('perfil33');click('caminar');estado('listo')
     snap('presidente')
+    for x,y in [(420,590),(529,523),(755,425)]:
+        p.mouse.click(x,y)
+        if p.locator('aside').is_visible():click('close');pausa()
+        if p.locator('#paseo32').get_attribute('data-estado') in ('andando','fin'):break
+    estadoP=p.locator('#paseo32').get_attribute('data-estado')
+    print('SENDA',x,y,estadoP,flush=True)
+    assert estadoP in ('andando','fin')
+    click('cancelar32')
     destino(11);estado('bloqueado');destino(3);estado('andando')
     pausa();click('cancelar32');estado('parado')
     guardado=carrera()
@@ -180,7 +188,24 @@ def ejercicio(b,version,movil=False):
             assert (out/(name+'-'+a+'.jpg')).read_bytes()!=(out/(name+'-'+c+'.jpg')).read_bytes()
         click('layers');click('night');snap('noche')
         assert (out/(name+'-dia.jpg')).read_bytes()!=(out/(name+'-noche.jpg')).read_bytes()
-    p.close()
+    final=carrera()
+    click('home');click('saves')
+    with p.expect_download() as save:click('export')
+    copia=save.value.path()
+    assert json.loads(copia.read_text())==final
+    respaldo=copia.read_bytes()
+    p.context.close()
+    # Segundo perfil, sin almacenamiento previo.
+    p=b.new_page(viewport=dict(width=970,height=680),reduced_motion='reduce')
+    p.on('pageerror',err)
+    p.goto(url);click('saves')
+    p.locator('input[type=file]').set_input_files(dict(name='respaldo.json',mimeType='application/json',buffer=respaldo))
+    click('resume');pausa()
+    assert carrera()==final
+    click('hud-junta');click('go-actas')
+    assert 'Aprobado' in p.locator('aside').inner_text()
+    print('RECUPERACION JSON en perfil limpio OK',flush=True)
+    p.context.close()
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROME','/usr/bin/google-chrome'),
         args=['--enable-unsafe-swiftshader','--use-angle=swiftshader','--enable-precise-memory-info'])

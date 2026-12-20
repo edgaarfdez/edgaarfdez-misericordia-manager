@@ -81,7 +81,7 @@ function settings() {
   }
 }
 const t = (es, gl) => (prefs.gl ? gl : es),
-  loc = () => t("es-ES", "gl-ES");
+  loc = () => prefs.gl ? ["gl-ES","es-ES"] : "es-ES";
 const value = (n) =>
   new Intl.NumberFormat(loc(), {
     style: "currency",
@@ -90,8 +90,10 @@ const value = (n) =>
   })
     .format(n / 100)
     .replace(/^(\d)(\d{3})(?=\D|$)/, "$1.$2");
-const date = (d) =>
-  new Date(d).toLocaleDateString(loc(), {
+const mesesGL = "xan feb mar abr maio xuño xul ago set out nov dec".split(" ");
+const date = (d) => prefs.gl
+  ? new Date(d).getUTCDate() + " " + mesesGL[new Date(d).getUTCMonth()]
+  : new Date(d).toLocaleDateString(loc(), {
     day: "numeric",
     month: "short",
     timeZone: "UTC",

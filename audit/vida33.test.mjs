@@ -120,3 +120,23 @@ console.log({speed,nodo:actor.nodo.id,min,crit,minauto,mins,stops})
 assert.equal(actor.nodo.id,'calle:-51000:575000')
 assert.equal(crit,0);assert(minauto>1.5&&mins>.52)
 })
+
+test('La silueta lejana comparte geometría y devuelve las articulaciones al acercar',()=>{
+ for(let i=1;i<12;i++){
+  const a=persona(i),b=persona(i),vistas=new Set()
+  const ver=n=>{const m=[];n.root.traverseVisible(o=>{if(o.isMesh&&o.name!=='Contacto')m.push(o.geometry)});return m}
+  const cerca=ver(a),cuenta=cerca.reduce((n,g)=>n+g.index.count,0)
+  assert(cerca.length>=8)
+  a.root.position.set(42,1,396);a.root.updateMatrixWorld(true)
+  for(let k=0;k<28;k++){
+   for(const p of [a,b])p.animar(.13,k<2?0:1.04,1,k/10,true)
+   const m=ver(a)
+   assert.equal(m.length,1);assert.equal(m[0],ver(b)[0]);vistas.add(m[0])
+   assert.equal(m[0].index.count,cuenta)
+   assert(m[0].boundingSphere.radius<1.6&&Math.abs(m[0].boundingSphere.center.z)<.65)
+  }
+  assert.equal(vistas.size,5)
+  a.animar(.12,1,0,8,false)
+  assert.deepEqual(ver(a),cerca)
+ }
+})

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 // Secciones transversales en metros. Se agrupan las superficies por articulación,
 // con un único material y colores por vértice, sin texturas externas.
 const material=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
@@ -106,21 +107,50 @@ export function persona(indice=0){
   ext.push({s,muslo,pierna,brazo,mano})
  }
  let paso=i*1.6,peso=0
- function animar(dt,ritmo,giro,reloj){
+ // En vista de conjunto la silueta ocupa menos de unos 30 píxeles.
+ // Una malla compartida por fase conserva la forma y el color del modelo.
+ let silueta
+ function compacto(fase){
+  const key='Silueta_'+i+'_'+fase
+  if(!moldes.has(key)){
+   const piezas=[]
+   function incluir(o,padre){
+    o.updateMatrix()
+    const m=new T.Matrix4().multiplyMatrices(padre,o.matrix)
+    if(o.isMesh)piezas.push(o.geometry.clone().applyMatrix4(m))
+    for(const hijo of o.children)incluir(hijo,m)
+   }
+   incluir(cadera,new T.Matrix4())
+   const g=mergeGeometries(piezas)
+   g.computeBoundingSphere()
+   moldes.set(key,g)
+  }
+  if(!silueta){
+   silueta=new T.Mesh(moldes.get(key),material);silueta.name='Silueta';root.add(silueta)
+  }
+  silueta.geometry=moldes.get(key);silueta.visible=true
+ }
+ function animar(dt,ritmo,giro,reloj,lejos=false){
   peso+=((ritmo>.04?1:0)-peso)*(1-Math.exp(-dt*9))
   paso+=dt*Math.min(11,ritmo*5.45)
   root.rotation.y+=Math.atan2(Math.sin(giro-root.rotation.y),Math.cos(giro-root.rotation.y))*(1-Math.exp(-dt*10))
-  cadera.position.y=.008+.006*Math.sin(reloj*2+i)+peso*(.019-.017*Math.cos(2*paso))
-  cuerpo.rotation.x=mayor?.064:.024*peso
-  cuerpo.rotation.y=.071*Math.sin(paso)*peso
-  cara.rotation.y=.13*Math.sin(reloj*1.1+i)*(1-peso)
+  const fase=lejos&&peso>.42?Math.round(paso*2/Math.PI)%4:-1
+  cadera.visible=!lejos
+  if(silueta)silueta.visible=lejos
+  if(lejos&&moldes.has('Silueta_'+i+'_'+fase)){compacto(fase);return}
+  const ang=lejos?fase*Math.PI/2:paso,w=lejos?Number(fase>=0):peso
+  cadera.position.y=.008+(lejos?0:.006*Math.sin(reloj*2+i))+w*(.019-.017*Math.cos(2*ang))
+  cuerpo.rotation.x=mayor?.064:.024*w
+  cuerpo.rotation.y=.071*Math.sin(ang)*w
+  cara.rotation.y=lejos?0:.13*Math.sin(reloj*1.1+i)*(1-w)
   for(const {s,muslo,pierna,brazo,mano} of ext){
-   let swing=Math.sin(paso)*s*peso, flex=Math.max(0,Math.cos(paso)*s)*peso
+   let swing=Math.sin(ang)*s*w, flex=Math.max(0,Math.cos(ang)*s)*w
    muslo.rotation.x=-.415*swing-.16*flex
    pierna.rotation.x=.034+.63*flex
    brazo.rotation.x=.32*swing+.07
    mano.rotation.x=-.15-.18*flex
   }
+  if(lejos)compacto(fase)
  }
  return {root,animar}
 }

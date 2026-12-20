@@ -142,7 +142,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    if(!visible(n.a.punto,2)||cam.v>240)continue
    const m=mostrar(n,'p'+n.aspecto,()=>persona(n.aspecto))
    m.root.position.copy(n.a.punto)
-   m.animar(dt,n.v,n.giro,ahora/1000)
+   m.animar(dt,n.v,n.giro,ahora/1000,cam.v>47)
   }
   for(const a of coches){
    if(!visible(a.p,3)||cam.v>350)continue
