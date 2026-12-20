@@ -1,3 +1,4 @@
+import {adaptarCapilla} from './interior33'
 import {paseo32} from './paseo32'
 import {ambiente,atmosfera} from './ambiente31'
 import {recorrido29} from './recorrido29.mjs'
@@ -88,7 +89,7 @@ export function world(canvas, onSelect, marker) {
   }
 
   let peaton
-  function salir32(){peaton?.destruir();peaton=null;wake()}
+  function salir32(){peaton?.salir()}
   let probeStart = null;
   function stop() {
     if(peaton)salir32()
@@ -116,6 +117,7 @@ export function world(canvas, onSelect, marker) {
     cortar: () => [groups.base, groups.shell, groups.nave, groups.ribs, groups.ArcoEntrada, groups.ArcoAltar, groups.grille],
     mostrar: () => [groups.inside, groups.nave, groups.ribs, groups.grille, groups.ArcoEntrada, groups.ArcoAltar, groups.EcceHomo],
   });
+  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY)
   let consecutive = false,
     raf = 0,
     lost = false;
@@ -451,7 +453,7 @@ export function world(canvas, onSelect, marker) {
       );
     }
     dirty = false;
-    peaton?.actualizar(t)
+    if(!menu)peaton?.actualizar(t,now,night,level,camera)
     if (travel !== null) {
       let f = Math.min(1, (t - travel) / 108000),
         p = path.getPoint(f),
@@ -533,6 +535,8 @@ export function world(canvas, onSelect, marker) {
     if(city.update(f.x,f.z,v,level,f.radius))
       renderer.shadowMap.needsUpdate = true;
     if(roofs.update(dt,{a,elev:e})){renderer.shadowMap.needsUpdate=true;wake()}
+    const detalle=sincronizarCapilla(roofs.activo('capilla'),night,level)
+    canvas.dataset.interior=detalle?'modulo':'base'
     const extent=v>60?94:v>29?55:32
     if(sun.shadow.camera.right!==extent){
       Object.assign(sun.shadow.camera,{left:-extent,right:extent,bottom:-extent,top:extent,near:-100,far:170})
@@ -548,7 +552,7 @@ export function world(canvas, onSelect, marker) {
     }
     motionLOD(interactive);
     if (interactive) {
-      interactive = dirty && !reduce;
+      interactive = dirty && !reduce && !peaton?.enRuta;
       wake();
       groups.detail.visible = false;
     }
@@ -625,7 +629,7 @@ export function world(canvas, onSelect, marker) {
             new Blob(
               [
                 JSON.stringify({
-                  version: "0.32.0",
+                  version: "0.33.0",
                   gpuName,
                   mean,
                   mode,
@@ -635,7 +639,7 @@ export function world(canvas, onSelect, marker) {
               { type: "application/json" },
             ),
           );
-          a.download = "Viveiro-0320.json";
+          a.download = "Viveiro-0330.json";
           a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 30000);
           run = null;
@@ -761,7 +765,7 @@ export function world(canvas, onSelect, marker) {
         { x: (e.clientX / width) * 2 - 1, y: 1 - (2 * e.clientY) / height },
         camera,
       );
-      if(peaton){peaton.elegir(ray);start=null;return}
+      if(peaton?.elegir(ray)){start=null;return}
       if (!inside) {
         let i = city.select(ray);
         if (i > 0) {
@@ -867,10 +871,18 @@ export function world(canvas, onSelect, marker) {
     get touring() {
       return car.visible;
     },
-    iniciarPaseo(t){
-      view(false)
-      peaton=paseo32({city,scene,goal,wake,t,salir:salir32})
+    carrera(opciones){
+      if(peaton?.id!==opciones.perfil.id){
+        peaton?.destruir()
+        peaton=paseo32({city,scene,goal,wake,groups,...opciones})
+      }
+      window.__movilidad=()=>peaton.inspeccion(camera)
+      peaton.localizar(-1,12.5,16)
     },
+    iniciarPaseo(t,destino){
+      stop();peaton.seleccionar(destino)
+    },
+    get vida(){return peaton},
     diagnostics() {
       diag.hidden = !diag.hidden;
       summary = "";

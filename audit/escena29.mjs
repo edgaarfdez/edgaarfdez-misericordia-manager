@@ -27,7 +27,7 @@ import {lodeiro} from './lodeiro28'
 function crear(){
  const scene=new T.Scene(),city=urban(scene)
  ${tramo('const groups = build(scene);','const applyProfile =')}
- ${tramo('const roofs = tejados();','let consecutive =')}
+ ${tramo('const roofs = tejados();','const sincronizarCapilla=')}
  let smGroup
  ${tramo('const smH=','smC=')}smC=0
  ${tramo('function smInterior(){','function enterSM(')}

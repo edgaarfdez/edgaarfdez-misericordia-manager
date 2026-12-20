@@ -1,3 +1,4 @@
+import {sesion,validarCarrera} from './junta33.mjs'
 import { newCareer, dispatch, validate, balance, calendar } from "./engine.mjs";
 export function fresh() {
   let s = newCareer();
@@ -18,6 +19,7 @@ export function fresh() {
     conservacion: 75000,
     comunicacion: 40000,
   });
+  validarCarrera(s);
   return s;
 }
 const check = (b) => {
@@ -65,12 +67,14 @@ export function verify(s) {
     s.ledger.filter((m) => m.category === "cuotas").length ===
       s.collections.length,
   );
+  validarCarrera(s);
   return s;
 }
 export const events = (y) =>
   calendar(y).map((e, i) => ({ ...e, cost: [35000, 85000, 30000][i] }));
 export function play(prev, c) {
   verify(prev);
+  if(["convocar","votar","desconvocar","firmar"].includes(c.type))return sesion(prev,c,play,verify);
   const { year, week } = prev;
   if (c.type === "buy" && prev.inventory.length >= 24) throw Error("capacity");
   if (c.type === "buy" && prev.arrears) throw Error("debt");

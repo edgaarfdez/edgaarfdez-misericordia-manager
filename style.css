@@ -613,3 +613,29 @@ aside h2{background:#102a37}
 body:has(#paseo32) #pin{display:none}
 @media(max-width:600px){#paseo32{bottom:76px;padding:8px;font-size:12px}#paseo32 button{font-size:12px}}
 @media(max-height:500px){#paseo32{left:auto;right:5px;bottom:72px;transform:none;width:320px;padding:6px}}
+/* Mandos de carrera y actas, independientes de Capas. */
+#acciones33{display:flex;position:fixed;top:88px;left:16px;gap:3px;padding:4px;background:linear-gradient(120deg,#191a22fa,#0a1823f5);border:1px solid #d5b37088;border-radius:14px;box-shadow:0 6px 24px #15111a33}
+#acciones33 button{color:#f7ecdb;font-size:13px;font-weight:600;gap:8px;padding:8px 12px}
+#acciones33 svg{color:#eac588;width:18px}
+#acciones33 .active,#acciones33 button:hover{background:#713342}
+#acciones33 .pendiente:after{content:'';border-radius:100%;width:7px;height:7px;background:#ffcd75}
+.ficha33{background:linear-gradient(120deg,#572434,#321e2d);border-left:3px solid #dab372;padding:16px;margin:12px 0 16px;border-radius:3px 12px 12px 3px;color:#ffebe1}
+.ficha33 small{display:block;color:#ffdc95;text-transform:uppercase;letter-spacing:.11em;font-size:11px}
+.ficha33 strong{display:block;font:600 23px/1.2 Georgia,serif;margin:6px 0;overflow-wrap:anywhere}
+.ficha33 div,.tema33 small{font-size:13px;font-weight:400}
+aside button.tema33{display:grid;grid-template-columns:1fr auto;gap:3px 8px;justify-items:start;text-align:left;border:1px solid #cbad7438;background:#ffffff07;margin:6px 0;padding:10px}
+.tema33 small{color:#d7e1e4;grid-column:1}
+.tema33:after{content:'+';grid-column:2;grid-row:1/3;font-size:19px;color:var(--gold)}
+aside .tema33[aria-pressed=true]{background:#7040565c;border-color:#e2c385}
+.tema33[aria-pressed=true]:after{content:'✓'}
+#paseo32[hidden],body:has(aside:not([hidden])) #paseo32{display:none}
+body:has(#paseo32[hidden]) #pin:not([hidden]){display:flex}
+#paseo32 strong{overflow-wrap:anywhere}
+#paseo32 button{padding:5px}
+@media(max-width:850px){#acciones33{top:68px;left:8px}#acciones33 button{padding:6px 9px;font-size:12px;gap:5px}}
+@media(max-width:680px){
+ #acciones33{left:50%;transform:translateX(-50%);white-space:nowrap;top:62px}
+ body:has(aside:not([hidden])) #acciones33{display:none}
+ #paseo32{bottom:74px}
+}
+@media(max-height:500px){#acciones33{top:60px;left:6px;transform:none}#acciones33 button{min-height:36px}}

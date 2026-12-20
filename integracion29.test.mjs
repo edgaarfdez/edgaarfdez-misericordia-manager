@@ -9,6 +9,18 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
  // Exclusiones explícitas de 0310. Se conserva la firma histórica de todos los demás bytes.
  const fuente=fs.readFileSync('world.js','utf8')
  const anterior=[
+   // Revertir únicamente las conexiones de 0.33 antes de comprobar la huella histórica.
+   ["Viveiro-0330.json", "Viveiro-0320.json"],
+   ["version: \"0.33.0\"", "version: \"0.32.0\""],
+   ["    carrera(opciones){\n      if(peaton?.id!==opciones.perfil.id){\n        peaton?.destruir()\n        peaton=paseo32({city,scene,goal,wake,groups,...opciones})\n      }\n      window.__movilidad=()=>peaton.inspeccion(camera)\n      peaton.localizar(-1,12.5,16)\n    },\n    iniciarPaseo(t,destino){\n      stop();peaton.seleccionar(destino)\n    },\n    get vida(){return peaton},", "    iniciarPaseo(t){\n      view(false)\n      peaton=paseo32({city,scene,goal,wake,t,salir:salir32})\n    },"],
+   ["      if(peaton?.elegir(ray)){start=null;return}", "      if(peaton){peaton.elegir(ray);start=null;return}"],
+   ["      interactive = dirty && !reduce && !peaton?.enRuta;", "      interactive = dirty && !reduce;"],
+   ["    const detalle=sincronizarCapilla(roofs.activo('capilla'),night,level)\n    canvas.dataset.interior=detalle?'modulo':'base'\n    const extent=v>60", "    const extent=v>60"],
+   ["    if(!menu)peaton?.actualizar(t,now,night,level,camera)", "    peaton?.actualizar(t)"],
+   ["  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY)\n  let consecutive = false,", "  let consecutive = false,"],
+   ["function salir32(){peaton?.salir()}", "function salir32(){peaton?.destruir();peaton=null;wake()}"],
+   ["import {adaptarCapilla} from './interior33'\nimport {paseo32}", "import {paseo32}"],
+
    ["import {paseo32} from './paseo32'\nimport {ambiente,atmosfera}", "import {ambiente,atmosfera}"],
    ["  let peaton\n  function salir32(){peaton?.destruir();peaton=null;wake()}\n  let probeStart = null;", "  let probeStart = null;"],
    ["  function stop() {\n    if(peaton)salir32()", "  function stop() {"],

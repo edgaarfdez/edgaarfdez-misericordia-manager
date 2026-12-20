@@ -1,0 +1,71 @@
+name: Viveiro 0330
+on:
+  push:
+    branches: ['astra/0330-salto-generacional']
+    paths-ignore: ['**.md','**.csv','**.log']
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/entrega-0290/
+            !/blender-0280/
+            !/originales/
+      - uses: actions/checkout@v6
+        with:
+          ref: 78aee24ed9d5ea38a31b7af427a531c84941191e
+          path: base320
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Misericordia.html
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Compilación y entrega reproducibles
+        run: |
+          node --version && npm --version
+          npm ci && npm ls --depth=0
+          npm run build
+          cp Misericordia.html "$RUNNER_TEMP/limpia.html"
+          npm run build
+          cmp Misericordia.html "$RUNNER_TEMP/limpia.html"
+          git hash-object Misericordia.html
+          sha256sum Misericordia.html
+          python audit/entrega33.py
+      - run: python -m pip install playwright pillow numpy shapely imageio-ffmpeg
+      - name: Chrome WebGL2
+        run: python -u audit/web330.py
+      - name: Evidencia
+        if: always()
+        run: python audit/hoja33.py
+      - name: Pruebas y revisión de apoyos
+        if: always()
+        run: |
+          npm test
+          node audit/cierre292.mjs && node audit/viario291.mjs ejes.csv --comprobar
+          npm run test:viario && npm run atlas && node audit/procesion32.mjs
+          node --max-old-space-size=5500 audit/carriles33.mjs
+          git diff --exit-code --stat -- pasos32.json Atlas-0320.csv Movilidad-0320.json Barrido-0320.json Validacion-0320.csv Itinerario4-0320.csv carriles33.json
+          npm run glb && python audit/juntas30.py Viveiro-0.33.0.glb
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: WebGL-Viveiro-0330
+          path: |
+            revision330/
+            Misericordia.html
+            ejes.csv
+            Movilidad-0320.json
+            Validacion-0320.csv
+            Itinerario4-0320.csv
+            Atlas-0320.csv

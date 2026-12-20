@@ -7,7 +7,7 @@ globalThis.FileReader=class {
  async readAsArrayBuffer(blob){this.result=await blob.arrayBuffer();this.onloadend?.()}
 }
 const out=new T.Scene()
-out.name='Viveiro 0.32.0'
+out.name='Viveiro 0.33.0'
 out.userData={crs:'ETRS89 / UTM 29N',altitud:'Y + 4.37 m',fuentes:'IGN MDT50cm-cob3 y MDT02-cob2 CC BY 4.0 scne.es, © OpenStreetMap ODbL, DGC'}
 const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:1})
 // Colores base de materials.js y model.js cuando la textura procede de Canvas.
@@ -68,6 +68,23 @@ for(const original of [...mapData.buildings,...extra.models,['r2588568',[],294,5
  const g=owners.get(id)||out
  guardar(district([row],true),g,(g.name||'Urbano')+'_'+id)
 }
+// Instantánea editable de los agentes. El mapa base permanece intacto.
+const {persona,turismo}=await import('../figuras33.mjs')
+const {validar,caminante}=await import('../rutas32.mjs')
+const {poblacion,circulacion}=await import('../movilidad33.mjs')
+const red=validar(city.redPeatonal(),JSON.parse((await import('node:fs')).readFileSync('pasos32.json')))
+const vida=new T.Group();vida.name='Vida_urbana_0330';out.add(vida)
+function incluir(g,p,nombre,a=0){
+ const r=new T.Group();r.name=nombre;vida.add(r)
+ g.position.copy(p);g.rotation.y=a;g.updateMatrixWorld(true)
+ g.traverse(o=>guardar(o,r,o.name))
+}
+incluir(persona().root,caminante(red).punto,'Presidente',-.45)
+for(const n of poblacion(red).gente)incluir(persona(n.aspecto).root,n.a.punto,n.rol)
+for(const a of circulacion().autos){
+ const q=a.via.en(a.s+1)
+ incluir(turismo(a.color),a.p,'Turismo_'+a.via.id,Math.atan2(q.x-a.p.x,q.z-a.p.z))
+}
 const data=await new GLTFExporter().parseAsync(out,{binary:true,onlyVisible:false})
-writeFileSync(process.argv[2]||'Viveiro-0.32.0.glb',Buffer.from(data))
+writeFileSync(process.argv[2]||'Viveiro-0.33.0.glb',Buffer.from(data))
 console.log(count,'mallas',ntri,'triángulos',data.byteLength,'bytes')

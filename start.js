@@ -1,3 +1,5 @@
+import {gestionar,textos} from './gestion33'
+let personaActual
 import {ambiente} from './ambiente31'
 import { places } from "./urban";
 let landmark = 0;
@@ -42,6 +44,7 @@ const $ = (q) => document.querySelector(q),
   menu = $("#menu");
 let prefs = {
   gl: false,
+  densidad:18,trafico:true,hora:12,
   q: "auto",
   reduce: matchMedia("(prefers-reduced-motion: reduce)").matches,
   markers: "auto",
@@ -168,6 +171,7 @@ function field(title, v, type = "number", options = []) {
 }
 function title(id) {
   return {
+    ...textos(t),
     continue: "Continuar",
     new: t("Nueva partida", "Nova partida"),
     saves: "Partidas guardadas",
@@ -250,6 +254,22 @@ function mark() {
   );
   pin.onclick = () => open(prefs.markers === "assets" ? "assets" : "place");
 }
+function actualizarPerfil(cambio){
+  const next={...state,presidente:{...state.presidente,...cambio}}
+  try{commit(next,state);state=next;return true}catch{saveError();return false}
+}
+function guardarPosicion(id,xyz){
+  if(!state||id!==state.presidente.id||Object.keys(xyz).every(k=>state.presidente[k]===xyz[k]))return
+  actualizarPerfil(xyz)
+}
+function editar(nombre,edad){
+  if(!Number.isInteger(edad)||edad<18||edad>100)return notify(t('Edad de 18 a 100','Idade de 18 a 100'))
+  if(actualizarPerfil({nombre,edad})){
+    game.vida.nombre(nombre);open('presidente');notify(t('Perfil guardado','Perfil gardado'))
+  }
+}
+addEventListener('pagehide',()=>game?.vida?.guardarPos())
+document.addEventListener('visibilitychange',()=>{if(document.hidden)game?.vida?.guardarPos()})
 function enter(m) {
   home = m;
   active = "";
@@ -258,7 +278,11 @@ function enter(m) {
   menu.hidden = !m;
   $("#play").hidden = m;
   document.body.classList.toggle("home", m);
+  if(m&&game.vida?.id===state?.presidente.id)game.vida?.guardarPos()
   game.menu(m);
+  if(!m)game.carrera({t,perfil:state.presidente,config:prefs,guardar:guardarPosicion,contacto(id,n){
+    personaActual=n;open(id)
+  }})
   draw();
 }
 function offset() {
@@ -387,6 +411,13 @@ function draw() {
         "",
         true,
       );
+    const quick=$('#acciones33')
+    quick.replaceChildren()
+    const elegir=k=>active===k?close():open(k)
+    for(const [k,icon,label] of [['presidente',LocateFixed,title('presidente')],['instalaciones',House,title('instalaciones')],['junta',ScrollText,t('Junta','Xunta')]]){
+      const b=button(quick,label,icon,()=>elegir(k),'hud-'+k,k===active?'active':'')
+      if(k==='junta'&&state.junta.pendiente)b.classList.add('pendiente')
+    }
     mark();
   }
 }
@@ -466,11 +497,15 @@ function command(c) {
         " · " +
         value(state.arrears);
   }
-  notify(message);
+  if(c.type==='firmar'){
+    active='actas';message=t('Acta guardada','Acta gardada')+' · '+value(delta)
+  }
+  if(c.type==='convocar')message=t('Reunión convocada','Reunión convocada')
+  if(c.type!=='votar')notify(message)
   let y = panel.scrollTop;
   if (active) open(active);
   else draw();
-  panel.scrollTop = y;
+  panel.scrollTop = ['convocar','firmar','votar'].includes(c.type)?0:y;
 }
 function close() {
   active = "";
@@ -491,6 +526,9 @@ function open(id) {
     action(label, () => open(k), "go-" + k, false, dept[k]);
   const s = state;
   switch (id) {
+    case 'presidente':case 'instalaciones':case 'persona':case 'junta':case 'actas':case 'sacristia':case 'casa':case 'ensayo':
+      gestionar(id,{s,t,txt,title,el,panel,h,p,row,action,go,field,value,game,open,persona:personaActual,command,close,editar})
+      break
     case "reset":
       p(
         t(
@@ -666,7 +704,7 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.32.0");
+      h("Misericordia Manager · 0.33.0");
       p(
         "Relieve / Relevo · MDT50cm-cob3 y MDT02-cob2 · IGN/CNIG · CC BY 4.0 scne.es",
       );
@@ -755,6 +793,8 @@ function open(id) {
       break;
     }
     case "place":
+      action(t('Ir al atrio','Ir ao adro'),()=>{close();game.iniciarPaseo(t,0)},'ir-atrio')
+      go('casa');go('sacristia');go('ensayo')
       p(
         t(
           "Sede de la Cofradía. El interior es una interpretación provisional con estudios de las tallas.",
@@ -844,10 +884,16 @@ function open(id) {
         ],
       );
       nav.id = "town";
-      action(t("Caminar · experimental","Camiñar · experimental"),()=>{
+      action(t("Caminar con el presidente","Camiñar co presidente"),()=>{
         close()
         game.iniciarPaseo(t)
       },"paseo32",true,LocateFixed)
+      const densidad=field(t("Población","Poboación"),prefs.densidad,"select",[[8,t("Reducida","Reducida")],[18,"Normal"],[32,"Alta"]])
+      densidad.onchange=()=>{prefs.densidad=Number(densidad.value);settings()}
+      const hora=field(t("Actividad de la calle","Actividade da rúa"),prefs.hora,"select",[[8,"08:00"],[12,"12:00"],[18,"18:00"]])
+      hora.onchange=()=>{prefs.hora=Number(hora.value);game.illuminate(false);settings()}
+      action((prefs.trafico?t("Desactivar","Desactivar"):"Activar")+" tráfico",()=>{prefs.trafico=!prefs.trafico;settings();open("layers")},"trafico33")
+      action(t("Ver aparcamiento","Ver aparcadoiro"),()=>{close();game.vida.localizar(34,-16,16)},"parking33")
       for (const r of game.tejados)
         action(
           (r.abierto ? t("Mostrar tejado · ", "Amosar tellado · ") : t("Quitar tejado · ", "Quitar tellado · ")) + r.nombre,
@@ -1134,6 +1180,8 @@ function open(id) {
       go("assets");
       break;
     case "agenda":
+      go('junta',s.junta.pendiente?t('Reanudar la Junta','Retomar a Xunta'):title('junta'))
+      go('actas')
       h(t("Año simulado", "Ano simulado") + " · " + s.year);
       if (step === 3)
         p(

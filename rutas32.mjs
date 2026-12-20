@@ -107,13 +107,23 @@ export const destinos=[
  ['Porta de Carlos V',-70.68,519.365],['Praza Maior',-51,575],['Santa María · entorno',-91,674],
  ['San Francisco · Alfolíes',57.45,619.03],['Porta do Valado · entorno',-67,791],['Paso inferior',-64,488.45]
 ]
-export function caminante(red){
- let nodo=red.nodos.get(inicio),pos={x:nodo.x,y:nodo.y,z:nodo.z},cola=[],destino=null
+export function caminante(red,perfil={},origen=inicio){
+ let nodo=red.nodos.get(origen),pos={x:nodo.x,y:nodo.y,z:nodo.z},cola=[],destino=null
+ let extremo=nodo
+ const a=red.nodos.get(perfil.origen),b=red.nodos.get(perfil.extremo)
+ if(a&&b&&a.grupo===nodo.grupo&&(a===b||a.salidas.some(([id])=>id===b.id))&&perfil.t>=0&&perfil.t<=1){
+  nodo=a;extremo=b
+  for(const k of ['x','y','z'])pos[k]=a[k]+(b[k]-a[k])*perfil.t
+ }
+ function guardar(){
+  const l=dist(nodo,extremo)
+  return {origen:nodo.id,extremo:extremo.id,t:l?Math.min(1,dist(nodo,pos)/l):0}
+ }
  function ir(id){
   const ruta=red.ruta(nodo.id,id)
   if(!ruta)return false
   cola=ruta.camino.map(k=>red.nodos.get(k))
-  if(dist(pos,nodo)<1e-8)cola.shift()
+  if(dist(pos,nodo)<1e-8||cola[1]===extremo)cola.shift()
   destino=id
   return true
  }
@@ -121,14 +131,15 @@ export function caminante(red){
   while(m>0&&cola.length){
    const q=cola[0],d=dist(pos,q)
    if(m>=d){
-    nodo=q;cola.shift();m-=d
+    nodo=extremo=q;cola.shift();m-=d
     pos={x:q.x,y:q.y,z:q.z}
    }else{
+    if(q!==nodo)extremo=q
     for(const k of ['x','y','z'])pos[k]+=(q[k]-pos[k])*m/d
     break
    }
   }
   return pos
  }
- return {ir,avanzar,cancelar(){cola=[];destino=null},get punto(){return pos},get cola(){return cola},get destino(){return destino},get nodo(){return nodo}}
+ return {ir,avanzar,guardar,cancelar(){cola=[];destino=null},get punto(){return pos},get cola(){return cola},get destino(){return destino},get nodo(){return nodo}}
 }

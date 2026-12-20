@@ -75,7 +75,7 @@ const rgb = (c) => `rgb(${c.map((v) => Math.max(0, Math.min(255, Math.round(v)))
 
 // --- Generadores -----------------------------------------------------------
 
-export function plaster(n = 512) {
+export function plaster(n = 512) { n = Math.min(n, 512);
   const [c, x] = cv(n), [hc, h] = cv(n);
   const f = fbm(n, 77, [[3, 0.6], [9, 0.25], [27, 0.15]]);
   const img = x.createImageData(n, n), hi = h.createImageData(n, n);
@@ -90,7 +90,7 @@ export function plaster(n = 512) {
 }
 
 // Sillería de granito: hiladas de 0,30–0,45 m, piezas de 0,45–1,05 m. La textura cubre 2 m.
-export function ashlar(n = 1024, seed = 11, base = [178, 165, 142], span = 2) {
+export function ashlar(n = 1024, seed = 11, base = [178, 165, 142], span = 2) { n = Math.min(n, 512);
   const r = rng(seed), [c, x] = cv(n), [hc, h] = cv(n), px = n / span;
   x.fillStyle = rgb(base.map((v) => v + 12)); x.fillRect(0, 0, n, n);
   h.fillStyle = "#202020"; h.fillRect(0, 0, n, n);
@@ -121,7 +121,7 @@ export function ashlar(n = 1024, seed = 11, base = [178, 165, 142], span = 2) {
   return { map: tex(c), normalMap: normalFrom(hc, 3.2) };
 }
 
-export function graniteFine(n = 512, seed = 21, base = [176, 164, 143]) {
+export function graniteFine(n = 512, seed = 21, base = [176, 164, 143]) { n = Math.min(n, 512);
   const [c, x] = cv(n), [hc, h] = cv(n), f = fbm(n, seed);
   const img = x.createImageData(n, n), hi = h.createImageData(n, n);
   for (let i = 0; i < n * n; i++) {
@@ -136,7 +136,7 @@ export function graniteFine(n = 512, seed = 21, base = [176, 164, 143]) {
 }
 
 // Pavimento de grandes losas irregulares de granito. Cubre 6 × 6 m (repetición suave).
-export function slabs(n = 2048, seed = 31, span = 6) {
+export function slabs(n = 2048, seed = 31, span = 6) { n = Math.min(n, 512);
   const r = rng(seed), [c, x] = cv(n), [hc, h] = cv(n), px = n / span;
   x.fillStyle = "#4b4842"; x.fillRect(0, 0, n, n);
   h.fillStyle = "#1a1a1a"; h.fillRect(0, 0, n, n);
@@ -182,7 +182,7 @@ export function slabs(n = 2048, seed = 31, span = 6) {
   return { map: tex(c), normalMap: normalFrom(hc, 2.6), roughnessMap: tex(rc, false) };
 }
 
-export function wood(n = 512, seed = 41, base = [92, 42, 30], stripe = 0.18) {
+export function wood(n = 512, seed = 41, base = [92, 42, 30], stripe = 0.18) { n = Math.min(n, 512);
   const [c, x] = cv(n), f = fbm(n, seed, [[2, 0.5], [6, 0.3], [24, 0.2]]);
   const img = x.createImageData(n, n);
   for (let yy = 0; yy < n; yy++)
@@ -197,7 +197,7 @@ export function wood(n = 512, seed = 41, base = [92, 42, 30], stripe = 0.18) {
   return { map: tex(c) };
 }
 
-export function jaspe(n = 512, seed = 51) { // fuste jaspeado rojizo (pintura de imitación)
+export function jaspe(n = 512, seed = 51) { n = Math.min(n, 512); // fuste jaspeado rojizo (pintura de imitación)
   const [c, x] = cv(n), f = fbm(n, seed, [[3, 0.5], [7, 0.3], [19, 0.2]]);
   const img = x.createImageData(n, n);
   for (let i = 0; i < n * n; i++) {
@@ -210,7 +210,7 @@ export function jaspe(n = 512, seed = 51) { // fuste jaspeado rojizo (pintura de
   return { map: tex(c) };
 }
 
-export function gilt(n = 256, seed = 61) { // variación de rugosidad para dorados
+export function gilt(n = 256, seed = 61) { n = Math.min(n, 512); // variación de rugosidad para dorados
   const [c, x] = cv(n), f = fbm(n, seed, [[8, 0.6], [32, 0.4]]);
   const img = x.createImageData(n, n);
   for (let i = 0; i < n * n; i++) { const v = 95 + f[i] * 80; img.data.set([v, v, v, 255], i * 4); }
@@ -221,7 +221,7 @@ export function gilt(n = 256, seed = 61) { // variación de rugosidad para dorad
 // Pintura de despiece de las bóvedas de la nave (blanco con bandas y figuras ocre-gris).
 // UV: u en [0,1] a lo ancho de la nave (−X→+X), v en [0,1] a lo largo del tramo (altar→fachada).
 // Diseño reconstruido a partir de las vistas cenitales de ambas panorámicas.
-export function vaultPaint(kind, n = 1024, aspect = 0.66) {
+export function vaultPaint(kind, n = 1024, aspect = 0.66) { n = Math.min(n, 512);
   const [c, x] = cv(n), W = n, H = n;
   const ochre = "#a59478", line = "#8c7d66", white = "#f1ede4";
   x.fillStyle = white; x.fillRect(0, 0, W, H);
@@ -272,7 +272,7 @@ export function vaultPaint(kind, n = 1024, aspect = 0.66) {
 // Plafón circular pintado de la bóveda del presbiterio. Se reproduce su estructura
 // (anillo epigráfico, ocho nervios verde agua, medallón central) pero NO las ocho escenas,
 // que se sustituyen por campos cromáticos neutros hasta disponer de fotografías con derechos.
-export function plafond(n = 1024) {
+export function plafond(n = 1024) { n = Math.min(n, 512);
   const [c, x] = cv(n), C = n / 2, r = rng(81);
   x.fillStyle = "#6f675a"; x.fillRect(0, 0, n, n);
   const R = C * 0.98;
@@ -309,7 +309,7 @@ export function plafond(n = 1024) {
 }
 
 // Lápida con inscripción: se marca la presencia del texto con trazos neutros (no legible).
-export function plaque(lines = 8, n = 512, base = [204, 198, 186]) {
+export function plaque(lines = 8, n = 512, base = [204, 198, 186]) { n = Math.min(n, 512);
   const [c, x] = cv(n, Math.round(n * 0.72)), r = rng(lines * 13), H = c.height;
   x.fillStyle = rgb(base); x.fillRect(0, 0, n, H);
   grain(x, n, lines, 10);
@@ -323,7 +323,7 @@ export function plaque(lines = 8, n = 512, base = [204, 198, 186]) {
 }
 
 // Marcador de cuadro: composición cromática simplificada, NO una reproducción de la obra.
-export function paintingPlaceholder(kind, n = 512) {
+export function paintingPlaceholder(kind, n = 512) { n = Math.min(n, 512);
   const [c, x] = cv(Math.round(n / 2), n), W = c.width, H = c.height;
   if (kind === "misericordia") { // lienzo devocional moderno: fondo oscuro, rayos rojo y azul pálido
     x.fillStyle = "#2b2c35"; x.fillRect(0, 0, W, H);

@@ -1,38 +1,28 @@
 import * as T from 'three'
-import {validar,caminante,destinos} from './rutas32.mjs'
+import {validar,caminante,destinos,inicio} from './rutas32.mjs'
 import datos from './pasos32.json'
+import {poblacion,circulacion} from './movilidad33.mjs'
+import {persona,turismo} from './figuras33.mjs'
 let red
-export function paseo32({city,scene,goal,wake,t,salir}){
+export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,groups}){
  red??=validar(city.redPeatonal(),datos)
- const actor=caminante(red),grupo=new T.Group(),cuerpo=new T.Group()
- grupo.name='Prueba de movilidad';scene.add(grupo);grupo.add(cuerpo)
- function pieza(geo,color,x,y,z,lum=false){
-  const mesh=new T.Mesh(geo,lum?new T.MeshBasicMaterial({color}):new T.MeshLambertMaterial({color}))
-  cuerpo.add(mesh);mesh.position.set(x,y,z)
-  return mesh
- }
- // Maniquí de 1,78 m. Su posición no forma parte del guardado de carrera.
- pieza(new T.SphereGeometry(.144,12,10),0xd6ac87,0,1.636,0)
- pieza(new T.CylinderGeometry(.206,.16,.68,10),0x782637,0,1.16,0)
- const piernas=[]
- for(const s of [-1,1]){
-  pieza(new T.CapsuleGeometry(.064,.51,3,7),0x632438,s*.209,1.15,0)
-  const p=pieza(new T.CylinderGeometry(.067,.081,.81,8),0x242632,s*.098,.425,0)
-  piernas.push(p)
-  pieza(new T.BoxGeometry(.145,.097,.238),0x292321,s*.098,.054,.03)
- }
- const aro=pieza(new T.TorusGeometry(.44,.035,6,36),0xffd382,0,.07,0,true)
- aro.rotation.x=Math.PI/2
- pieza(new T.ConeGeometry(.15,.26,6),0xffd382,0,2.1,0,true).rotation.x=Math.PI
- const via=new T.Line(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x00ebd1}))
+ const actor=caminante(red,perfil),grupo=new T.Group(),principal=persona(),gente=poblacion(red),trafico=circulacion()
+ const cuerpo=principal.root
+ grupo.name='Vida urbana';scene.add(grupo);grupo.add(cuerpo)
+ const dorado=new T.MeshBasicMaterial({color:0xffd382})
+ const aro=new T.Mesh(new T.TorusGeometry(.446,.026,6,40),dorado)
+ aro.rotation.x=Math.PI/2;aro.position.y=.055;cuerpo.add(aro)
+ const marca=new T.Mesh(new T.OctahedronGeometry(.124),dorado)
+ marca.position.y=2.12;marca.scale.y=1.48;cuerpo.add(marca)
+ const via=new T.Line(new T.BufferGeometry(),new T.LineBasicMaterial({color:0xffd279}))
  grupo.add(via);via.visible=false
  const bar=document.createElement('section')
- bar.id='paseo32';bar.setAttribute('aria-label',t('Movilidad experimental','Mobilidade experimental'))
- document.body.append(bar)
+ bar.id='paseo32';bar.setAttribute('aria-label',t('Presidencia','Presidencia'))
+ document.body.append(bar);bar.hidden=true
  const crear=(tag,txt,id)=>{
   const o=document.createElement(tag);o.textContent=txt;o.dataset.id=id;bar.append(o);return o
  }
- crear('strong',t('Movilidad experimental','Mobilidade experimental'),'titulo32')
+ const nombre=crear('strong',perfil.nombre||t('Presidente','Presidente'),'titulo32')
  const mensaje=crear('output','','estado32')
  mensaje.setAttribute('aria-live','polite')
  const select=crear('select','','destino32')
@@ -41,14 +31,14 @@ export function paseo32({city,scene,goal,wake,t,salir}){
  opcion(t('Toca una senda o elige destino','Toca unha senda ou escolle destino'),'')
  const puntos=destinos.map(([name,x,z],i)=>{
   const n=red.cerca(x,z,3)
-  opcion(name+(n?.grupo!==actor.nodo.grupo?t(' · sin paso',' · sen paso'):''),i)
+  opcion((({0:t('Atrio de la capilla','Adro da capela'),2:t('Acceso al puente','Acceso á ponte'),8:t('Santa María · entorno','Santa María · contorna'),10:t('Porta do Valado · entorno','Porta do Valado · contorna')})[i]||name)+(n?.grupo!==actor.nodo.grupo?t(' · sin paso',' · sen paso'):''),i)
   return n
  })
- let siguiendo=true,marcha=1,ultimo=0,fase=0
- const follow=crear('button','','seguir32'),speed=crear('button','×1','velocidad32'),cancel=crear('button',t('Cancelar','Cancelar'),'cancelar32'),close=crear('button',t('Salir','Saír'),'salir32')
+ let siguiendo=false,marcha=1,ultimo=0,giro=-.45,ultimoGuardado=0,timer,espera=0
+ const follow=crear('button','','seguir32'),speed=crear('button','×1','velocidad32'),cancel=crear('button','Cancelar','cancelar32'),close=crear('button',t('Salir','Saír'),'salir32')
  const aviso=(msg,estado)=>{mensaje.textContent=msg;bar.dataset.estado=estado}
  const fijar=()=>{
-  follow.textContent=siguiendo?t('Soltar cámara','Soltar cámara'):t('Seguir','Seguir')
+  follow.textContent=siguiendo?t('Soltar cámara','Soltar cámara'):'Seguir'
   follow.setAttribute('aria-pressed',String(siguiendo))
  }
  function centrar(){
@@ -65,54 +55,142 @@ export function paseo32({city,scene,goal,wake,t,salir}){
    aviso(t('Destino sin conexión segura','Destino sen conexión segura'),'bloqueado')
    return
   }
-  traza();ultimo=0
+  traza();espera=0
   aviso(actor.cola.length?t('En camino','En camiño'):t('Destino alcanzado','Destino acadado'),actor.cola.length?'andando':'fin')
   wake()
  }
+ function seleccionar(destino){
+  bar.hidden=false;siguiendo=true;fijar();centrar()
+  Object.assign(goal,{v:10,elev:.71,a:-.42})
+  if(destino!==undefined)ir(puntos[destino])
+  else if(!actor.cola.length)aviso(t('Elige un destino','Escolle un destino'),'listo')
+  wake()
+ }
+ function soltar(){siguiendo=false;fijar()}
+ function salir(){bar.hidden=true;soltar();wake()}
+ function guardarPos(){guardar(perfil.id,actor.guardar())}
  select.onchange=()=>{if(select.value!=='')ir(puntos[+select.value]);select.value=''}
  follow.onclick=()=>{siguiendo=!siguiendo;fijar();if(siguiendo)centrar();wake()}
  speed.onclick=()=>{marcha=marcha===1?10:marcha===10?40:1;speed.textContent='×'+marcha}
- cancel.onclick=()=>{actor.cancelar();traza();aviso(t('Recorrido cancelado','Percorrido cancelado'),'parado');wake()}
+ cancel.onclick=()=>{actor.cancelar();traza();guardarPos();aviso(t('Recorrido cancelado','Percorrido cancelado'),'parado');wake()}
  close.onclick=salir
- function actualizar(ahora){
-  const dt=ultimo?Math.min(.5,(ahora-ultimo)/1000):0
+ const activos=new Map(),reserva=new Map(),vistos=new Set(),proy=new T.Vector3()
+ function mostrar(a,k,crear){
+  vistos.add(a)
+  if(!activos.has(a)){
+   const modelo=reserva.get(k)?.pop()||crear()
+   activos.set(a,{modelo,k})
+   grupo.add(modelo.root)
+  }
+  return activos.get(a).modelo
+ }
+ function actualizar(ahora,cam,noche,level,camera){
+  const dt=ultimo?Math.max(0,Math.min(.45,(ahora-ultimo)/1000)):0
   ultimo=ahora
-  const moviendo=actor.cola.length>0
-  const pos=actor.avanzar(dt*1.42*marcha)
-  cuerpo.position.copy(pos)
+  const hora=noche?22:config.hora||12
+  const visible=(q,m=0)=>{
+   proy.set(q.x,q.y+.8,q.z).project(camera)
+   return Math.abs(proy.x)<1+(m+1)/camera.right&&Math.abs(proy.y)<1+(m+1)/camera.top
+  }
+  const acceso=actor.cola.length>0,traficoActivo=config.trafico!==false
+  const coches=traficoActivo?trafico.autos:[]
+  const limite=Math.min([10,17,26,34][level],Number(config.densidad)||18)
+  const pasos=Math.max(1,Math.ceil(dt/.065))
+  let avanzo=false
+  for(let i=0;i<pasos;i++){
+   const h=dt/pasos
+   gente.paso(h,cam,hora,limite,visible,actor,coches)
+   trafico.paso(h,hora,[actor,...gente.gente.map(n=>n.a)],visible,traficoActivo)
+   const q=actor.cola[0],p=actor.punto
+   if(!q)continue
+   giro=Math.atan2(q.x-p.x,q.z-p.z)
+   const bloqueado=coches.some(c=>{
+    if(Math.abs(c.p.y-p.y)>1.9)return false
+    const a=Math.sin(giro),b=Math.cos(giro),x=c.p.x-p.x,z=c.p.z-p.z
+    return x*a+z*b>0&&x*a+z*b<3.12&&Math.abs(x*b-z*a)<1.55
+   })
+   if(bloqueado){
+    if((espera+=h)>4){
+     const fin=actor.destino
+     red.cerrar(q.id);const ok=actor.ir(fin);red.cerrar(q.id,false)
+     if(!ok){actor.cancelar();aviso(t('Paso ocupado · elige destino','Paso ocupado · escolle destino'),'bloqueado')}
+     traza();espera=0
+    }
+    continue
+   }
+   espera=0;actor.avanzar(h*1.42*marcha);avanzo=true
+  }
+  const pos=actor.punto
+  cuerpo.position.copy(pos);principal.animar(dt,avanzo?1.42:0,giro,ahora/1000)
   bar.dataset.nodo=actor.nodo.id
-  if(moviendo){
+  if(acceso){
    if(actor.cola.length){
-    const q=actor.cola[0]
-    cuerpo.rotation.y=Math.atan2(q.x-pos.x,q.z-pos.z)
-    fase+=dt*8
-    for(const [i,p] of piernas.entries())p.rotation.x=(i?1:-1)*.12*Math.sin(fase)
     const attr=via.geometry.attributes.position,k=attr.count-1-actor.cola.length
     attr.setXYZ(k,pos.x,pos.y+.075,pos.z);attr.needsUpdate=true
     via.geometry.setDrawRange(k,actor.cola.length+1)
-    wake()
-   }else{
-    via.visible=false
-    aviso(t('Destino alcanzado','Destino acadado'),'fin')
+   }else if(bar.dataset.estado!=='bloqueado'){
+    via.visible=false;aviso(t('Destino alcanzado','Destino acadado'),'fin')
    }
+   if(!actor.cola.length||ahora-ultimoGuardado>2500){guardarPos();ultimoGuardado=ahora}
   }
-  if(!actor.cola.length)for(const p of piernas)p.rotation.x=0
   if(siguiendo)centrar()
+  vistos.clear()
+  for(const n of gente.gente){
+   if(!visible(n.a.punto,2)||cam.v>240)continue
+   const m=mostrar(n,'p'+n.aspecto,()=>persona(n.aspecto))
+   m.root.position.copy(n.a.punto)
+   m.animar(dt,n.v,n.giro,ahora/1000)
+  }
+  for(const a of coches){
+   if(!visible(a.p,3)||cam.v>350)continue
+   const m=mostrar(a,'v'+a.color,()=>({root:turismo(a.color)})).root
+   const u=a.via.en(a.s-1.28),v=a.via.en(a.s+1.28)
+   m.position.set(a.p.x,(u.y+v.y)/2+.012,a.p.z)
+   m.rotation.set(-Math.atan2(v.y-u.y,Math.hypot(v.x-u.x,v.z-u.z)),Math.atan2(v.x-u.x,v.z-u.z),0,'YXZ')
+  }
+  for(const [a,{modelo,k}] of activos)if(!vistos.has(a)){
+   grupo.remove(modelo.root);activos.delete(a)
+   if(!reserva.has(k))reserva.set(k,[])
+   reserva.get(k).push(modelo)
+  }
+  if(!timer)timer=setTimeout(()=>{timer=0;wake()},cam.v>240?280:level?32:55)
  }
  function elegir(ray){
-  const hit=ray.intersectObjects(scene.children,true).find(h=>{
-   for(let p=h.object;p;p=p.parent)if(!p.visible||p===grupo)return false
-   return h.object.isMesh&&!h.object.material.transparent
-  })
-  if(!hit||hit.object.name==='Landro')return ir(null)
+  const visibles=[]
+  scene.traverseVisible(o=>{if(o.isMesh&&o.name!=='Contacto'&&!o.material.transparent)visibles.push(o)})
+  const hit=ray.intersectObjects(visibles,false)[0]
+  if(!hit)return false
+  let root=hit.object
+  while(root&&root!==scene){
+   if(root===cuerpo){contacto('presidente');return true}
+   if(root===groups.Sacristia){contacto('sacristia');return true}
+   if(root===groups.Casa_Hermandad_y_ensayo){contacto('casa');return true}
+   if([groups.cubierta,groups.base,groups.shell,groups.inside].includes(root)||root.name==='Capilla_Interior'){contacto('place');return true}
+   for(const [n,{modelo}] of activos)if(root===modelo.root&&n.rol){contacto('persona',n);return true}
+   root=root.parent
+  }
+  if(bar.hidden)return false
   const {x,y,z}=hit.point
-  ir(red.cerca(x,z,1.6,y))
+  ir(hit.object.name==='Landro'?null:red.cerca(x,z,1.6,y,actor.nodo.grupo))
+  return true
  }
  function destruir(){
-  bar.remove();scene.remove(grupo)
-  grupo.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})
+  clearTimeout(timer);bar.remove();scene.remove(grupo)
+  for(const o of [aro,marca,via])o.geometry.dispose()
+  dorado.dispose();via.material.dispose()
  }
- Object.assign(goal,{v:14,elev:.86,a:-.42});fijar();actualizar(0)
- aviso(t('En la Misericordia','Na Misericordia'),'listo');wake()
- return {actualizar,elegir,destruir,soltar(){siguiendo=false;fijar()}}
+ function localizar(x,z,v=17){salir();Object.assign(goal,{x,z,v,y:1.55,elev:.74,a:-.57});wake()}
+ // Coordenadas proyectadas para comprobar por puntero la interacción con objetos visibles.
+ function inspeccion(camera){
+  const dato=(o,tipo)=>{
+   const p=o.position,uv=new T.Vector3(p.x,p.y+.97,p.z).project(camera)
+   return {tipo,x:p.x,z:p.z,u:(uv.x+1)*innerWidth/2,v:(1-uv.y)*innerHeight/2}
+  }
+  return [dato(cuerpo,'presidente'),...[...activos].map(([n,m])=>dato(m.root,n.rol||'auto'))]
+ }
+ fijar();cuerpo.position.copy(actor.punto);wake()
+ return {actualizar,elegir,destruir,soltar,seleccionar,salir,guardarPos,localizar,inspeccion,
+  get enRuta(){return !!actor.cola.length},get id(){return perfil.id},
+  get sitio(){return actor.nodo.id===inicio?'inicio':actor.nodo.celda},
+  nombre(v){nombre.textContent=v||'Presidente'}}
 }
