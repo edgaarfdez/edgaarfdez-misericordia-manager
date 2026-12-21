@@ -22,7 +22,7 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
    ["  // 0.35.0: la cubierta de los claustros de San Francisco permanece fija.\n", "  // 0.25.0: claustros del convento de San Francisco (galerías y patios desde la cámara isométrica).\n  {\n    roofs.register({\n      id: \"claustros-sf\", nombre: \"Claustros de San Francisco\", landmark: 11,\n      marco: SF, rect: [5.6, 68.6, -.8, 43.6],\n      suelo: cotaConvento(suelo), luz: 21, factor: 0.34, minCorte: 2.9, maxCorte: 7.4, poche: 0xe8e3d6,\n      ocultar: () => [city.part(\"r3394133\", \"cubierta\")],\n      cortar: () => [city.part(\"r3394133\", \"estructura\")],\n      mostrar: () => [],\n    });\n  }\n"],
    ["import { build } from \"./model\";", "import { SF } from \"./sanfrancisco\";\nimport { cotaConvento } from \"./convento\";\nimport { build } from \"./model\";"],
    ['import {ambiente34} from "./ambiente31"\n',''],
-   ['    if(!menu&&!inside)ambiente34(scene,sky,sun,dt,range,f.radius,reduce)\n',''],
+   ['    if(!menu&&!inside)ambiente34(scene,sky,sun,dt,range,f.radius,reduce,level)\n',''],
    // Revertir únicamente las conexiones de 0.33 antes de comprobar la huella histórica.
    ["Viveiro-0350.json", "Viveiro-0320.json"],
    ["version: \"0.35.0\"", "version: \"0.32.0\""],
