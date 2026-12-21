@@ -1,0 +1,428 @@
+// Un segundo de marcha equivale a un minuto de calendario, como en la procesión.
+// Los domicilios y empleos son destinos de simulación asociados a nodos transitables.
+// Ningún plan ni identificador depende de la posición de cámara.
+import {abierto} from './ciudad34.mjs'
+import {inicio} from './rutas32.mjs'
+export const accesos=[
+ ['cap',-1.49,13.55,9.72,[-1.15,-1.16,-1.18,-1.18,-1.18,-1.18,-1.18,-1.18,-.98]],
+ ['cap',1.49,12.25,9.72,[-1.13,-1.13,-1.12,-1.12,-1.12,-.98]],
+ ['sm',-87.75,673.18,680.35,[13.51,13.69,13.85,13.94,14.13,14.51,14.7,14.89,15.08,15.46,15.65,15.65],-87.88],
+ ['sf',74.1,605.55,616.72,[5.6,5.6,5.6,5.6,5.6,5.6,5.68,6,6.3,6.51,6.6],74.2],
+ ['mercado',63.544,540.165,541.833,[-.38,-.37,-.36,-.32,-.31,-.3,-.28],66.858],
+ ['mercado',83.52,536.755,540.056,[-.56,-.56,-.54,-.54,-.52,-.51,-.5],81.835]
+]
+const nombres='Aroa Antón Mara Luís Sabela Brais Elba Joel Candela Miguel Carme Mateo Uxía Iago Clara Lois Alma Roi Lara Diego Olalla Saúl Alba Teo Xiana Xoán Eva Dani Cora Andrés Sara André'.split(' ')
+const apellidos='Lago Vieito Carballo Ponte Braña Lousa Soutelo Casal Río Pazo Vila Freixo Castro Paz Solís Graña Varela Fraga Amado Rama Outeiro Doval Gándara Vidal Eiroa Vidal Ríos Prados'.split(' ')
+const titulos={cap:'Misericordia',sm:'Santa María',sf:'San Francisco',mercado:'Mercado',plaza:'Praza Maior',jardin:'Noriega Varela',arco:'Porta de Carlos V',casa:'Casa',puente:'Ponte da Misericordia',terraza:'Terraza',banco:'Banco',laboral:'Trabajo',estudio:'Estudios',compra:'Compras',paseo:'Paseo',evento:'Cortejo',p2:'Calexón · P2'}
+const punto=q=>({x:q.x,y:q.y,z:q.z}),d2=(p,q)=>(p.x-q.x)**2+(p.z-q.z)**2
+const dist=(p,q)=>Math.sqrt(d2(p,q))
+const par=(a,b)=>Math.atan2(b.x-a.x,b.z-a.z)
+const perfiles=['vecino','turista','visitante','cofrade','vecino']
+const celda=p=>Math.floor(p.x/3)+4096*Math.floor(p.z/3)
+const offsets=[0,-1,1,-4096,4096,4095,4097,-4095,-4097]
+const tope=n=>Math.max(1,Math.min(600,Math.floor(n)||150))
+const colocacion=(q,giro,lado,frente)=>({x:q.x+Math.cos(giro)*lado+Math.sin(giro)*frente,y:q.y,z:q.z-Math.sin(giro)*lado+Math.cos(giro)*frente})
+export function vecinos(red,guardado,limite=150,bloqueo){
+ const gente=[],asientos=[],nodos=red.nodos,barrios=new Map(),index=new Map(),ocupados=new Set()
+ const inicioRed=nodos.get(inicio),principal=inicioRed.grupo
+ const lugares={plaza:[-51,575],arco:[-70.68,519.36],jardin:[-179,499],puente:[-69,404]}
+ const sitios=Object.fromEntries(Object.entries(lugares).map(([k,[x,z]])=>[k,red.cerca(x,z,3,null,principal)]))
+ const portales=accesos.map(([tipo,x,z,fin,ys,xf=x],i)=>{
+  const q=red.cerca(x,z,10),dest={x:xf,z:fin,y:ys.at(-1)}
+  return {tipo,q,dest,i,ys,x,z,usuario:null,apertura:0}
+ })
+ const parking=red.cerca(30.69,-12.4,1),trabajoP2=red.cerca(85.4,-5.62,1)
+ for(const q of nodos.values()){
+  if(!barrios.has(q.grupo))barrios.set(q.grupo,[])
+  barrios.get(q.grupo).push(q)
+ }
+ function mobiliario(tipo,x,z,giro){
+  const q=red.cerca(x,z,1.5,null,principal)
+  if(!q)return
+  const mesa=asientos.length/2
+  for(const s of [-1,1]){
+   const banco=tipo==='banco',pos=colocacion(q,giro,s*(banco?.325:.66),banco?-1.35:-1.85)
+   asientos.push({...pos,id:asientos.length,tipo,mesa,giro:banco?giro:giro-s*Math.PI/2,nodo:q.id,ocupante:null})
+  }
+ }
+ // Mobiliario de simulación, exento de las líneas principales del grafo.
+ mobiliario('terraza',-55.71,578,Math.PI+.56)
+ mobiliario('terraza',-60.43,581,Math.PI+.56)
+ mobiliario('terraza',-46.5,577.5,-.51)
+ mobiliario('banco',-179,499,Math.PI)
+ mobiliario('banco',-185.75,499,Math.PI)
+ let tiempo=0,semilla=351993,objetivo=tope(limite)
+ const azar=()=>((semilla=Math.imul(1664525,semilla)+1013904223>>>0)/4294967296)
+ const elegir=a=>a[Math.floor(azar()*a.length)]
+ const metricas={entradas:0,salidas:0,conversaciones:0,viajes:0,capilla:0,bucles:0,regresos:0,desvios:0,fallos:0,esperasLargas:0,recogidas:0,asientos:0}
+ const vecindario=q=>barrios.get(q.grupo)
+ function local(q,min=55,max=220){
+  const b=vecindario(q)
+  let mejor=q
+  for(let i=0;i<42;i++){
+   const p=elegir(b),d=dist(q,p)
+   if(p.nivel!=='calle'||d>max)continue
+   if(d>=min)return p
+   if(d>dist(q,mejor))mejor=p
+  }
+  return mejor
+ }
+ function crear(q,grupo=null,pariente=null,edad=null){
+  const id=gente.length+1,compa=pariente?gente[pariente-1]:null
+  edad??=id%11===0?66+id%20:id%9===0?14+id%4:20+(id*19)%45
+  const rol=id===1?'secretaria':grupo==='turistas'?'turista':perfiles[id%5]
+  const ocupacion=edad<19?'Estudiante':edad>=66?'Jubilación':rol==='secretaria'?'Secretaría':rol==='turista'?'Turismo':['Docencia','Comercio','Hostelería','Transporte','Administración'][id%5]
+  const casa=compa?.casa??q.id
+  const n={id,rol,grupo,pareja:pariente,edad,ocupacion,aspecto:1+(id*7)%11,clase:id===1?'secundario':'ambiental',
+   nombre:nombres[(id*13)%nombres.length]+' '+apellidos[(id*7+Math.floor(id/32))%apellidos.length]+' '+apellidos[Math.floor(id/28)%apellidos.length],
+   ritmo:grupo==='deporte'?2.52:grupo==='familia'?1.1:grupo?1.32:edad>=66?.89:1.16+azar()*.37,
+   casa,centro:local(q,65,194).id,turno:compa?.turno??360+id*31%152,amigos:pariente?[pariente]:[],
+   a:{punto:punto(q)},nodo:q.id,ruta:[],meta:null,indice:0,actividad:null,estado:'En camino',plan:'Paseo',destino:'Paseo',proxima:'Casa',medio:'A pie',
+   v:0,giro:0,social:false,sentado:false,corre:grupo==='deporte',dentro:null,espera:0,puerta:null,asiento:null,
+   fase:'libre',bloqueo:0,cita:0,reserva:0,ultimo:null,visita:-999,metros:0,recorrido:0,viajes:0}
+  if(compa){compa.amigos.push(id);compa.pareja=id}
+  gente.push(n);ocupados.add(q.id)
+  return n
+ }
+ function viaje(n,q,tipo,puerta=null){
+  const r=q&&red.ruta(n.nodo,q.id)
+  if(!r){metricas.fallos++;n.espera=7;return false}
+  n.meta=q.id;n.ruta=r.camino;n.indice=r.camino.length>1?1:0;n.fase='viaje';n.puerta=puerta
+  n.actividad=tipo;n.destino=titulos[tipo]||tipo;n.estado='En camino';n.plan=n.corre?'Carrera':tipo==='casa'?'Regreso':puerta!==null&&tipo!=='mercado'?'Visita':n.destino
+  n.proxima=tipo==='casa'?'Descanso':tipo==='laboral'?'Regreso':tipo==='terraza'?'Encuentro':tipo==='p2'?'Conducir':'Paseo'
+  n.espera=0;n.bloqueo=0;n.recorrido=0;n.viajes++
+  return true
+ }
+ function buscarAsiento(n,tipo){
+  const pareja=gente[n.pareja-1]
+  const a=asientos.find(a=>a.tipo===tipo&&!a.ocupante&&a.mesa===asientos[pareja?.asiento]?.mesa)
+   ||asientos.find(a=>a.tipo===tipo&&!a.ocupante)
+  if(!a||nodos.get(a.nodo).grupo!==nodos.get(n.nodo).grupo)return false
+  if(!viaje(n,nodos.get(a.nodo),tipo))return false
+  a.ocupante=n.id;n.asiento=a.id;return true
+ }
+ function liberar(n){
+  if(n.asiento!==null){asientos[n.asiento].ocupante=null;n.asiento=null}
+  n.sentado=false;n.social=false
+ }
+ function visitar(n,i){return viaje(n,portales[i].q,portales[i].tipo,i)}
+ function arranque(){
+  // Distribución de partida. Las parejas conservan relación y horarios tras el primer viaje.
+  const cerca=(x,z)=>red.cerca(x,z,3)
+  const duo=(a,b,tipo,edad=33,edad2=29)=>{
+   const u=crear(cerca(...a),tipo,null,edad),v=crear(cerca(...b),tipo,u.id,edad2)
+   return [u,v]
+  }
+  viaje(crear(cerca(-3.1,14.09)),sitios.plaza,'plaza')
+  visitar(crear(cerca(2.15,12.43)),1)
+  for(const n of duo([-6.27,15],[-7.67,15.44],'amigos'))viaje(n,sitios.jardin,'jardin')
+  for(const n of duo([-13.71,15.16],[-15.62,14.73],'familia',42,8))viaje(n,cerca(-210,32),'paseo')
+  for(const n of duo([-25.18,12.56],[-27.09,12.12],'deporte'))viaje(n,sitios.arco,'arco')
+  visitar(crear(cerca(-11.8,15.6)),0)
+  for(const n of duo([-51,575],[-49.5,575.83],'amigos',28,25))buscarAsiento(n,'terraza')
+  for(const n of duo([-174.1,500.46],[-175.73,498.61],'amigos',72,70))buscarAsiento(n,'banco')
+  for(const n of duo([-54,570],[-53,571.67],'estudiantes',15,17))viaje(n,sitios.arco,'arco')
+  for(const n of duo([-69.545,648.719],[-69.293,650.597],'turistas'))viaje(n,sitios.plaza,'plaza')
+  for(const i of [2,3,4,5])visitar(crear(portales[i].q),i)
+  const conductor=crear(parking,null,null,44)
+  conductor.conductor=true;conductor.dentro='coche';conductor.medio='Coche';conductor.estado='Conduciendo';conductor.ocupacion='Comercio'
+  conductor.destino=titulos.p2;conductor.centro=trabajoP2.id
+ }
+ function ampliar(){
+  const focos=[inicioRed,sitios.plaza,sitios.arco,sitios.jardin,sitios.puente,portales[2].q,portales[5].q,parking]
+  let intentos=0
+  while(gente.length<objetivo&&intentos++<3000){
+   const f=focos[gente.length%focos.length]
+   const q=local(f,2,34+objetivo*.34+intentos*.14)
+   if(ocupados.has(q.id)||gente.some(n=>!n.dentro&&d2(q,n.a.punto)<1))continue
+   const n=crear(q)
+   if(tiempo>0){n.dentro='casa';n.espera=azar()*30}
+  }
+ }
+ function charla(n,b){
+  n.social=b.social=true;n.espera=b.espera=3+azar()*6;n.cita=b.cita=tiempo+58+azar()*60
+  n.giro=par(n.a.punto,b.a.punto);b.giro=n.giro+Math.PI
+  n.estado=b.estado='Conversando';n.v=b.v=0
+  for(const [a,c] of [[n,b],[b,n]])if(!a.amigos.includes(c.id)){a.amigos.push(c.id);if(a.amigos.length>10)a.amigos.splice(a.pareja?1:0,1)}
+  metricas.conversaciones++
+ }
+ function decidir(n,j,vial){
+  const q=nodos.get(n.nodo),h=j.hora,i=n.id,b=gente[n.pareja-1]
+  const localAbierto=portales.filter(p=>p.q.grupo===q.grupo&&p.tipo!==n.ultimo&&gente.filter(b=>b.puerta===p.i&&!b.dentro).length<2&&abierto(p.tipo,j)&&dist(q,p.q)<220&&tiempo-n.visita>130)
+  if(i>objetivo||h>20.3+i%11*.12||h<n.turno/60){
+   if(q.id!==n.casa)return viaje(n,nodos.get(n.casa),'casa')
+   if(i%27||i>objetivo){n.dentro='casa';n.estado='Descanso';n.plan='Descanso';n.espera=10;n.proxima='Paseo';return}
+  }
+  if(b&&b.fase==='viaje'&&b.asiento===null&&b.puerta===null&&n.nodo!==b.meta&&tiempo>=n.reserva&&b.actividad!=='casa')return viaje(n,nodos.get(b.meta),b.actividad)
+  if(vial?.evento&&n.rol==='cofrade'&&q.grupo===principal&&n.actividad!=='evento'){
+   const f=vial.evento.foco
+   const a=red.cerca(f.x,f.z,10,null,q.grupo)
+   if(a&&dist(q,a)<230)return viaje(n,a,'evento')
+  }
+  if(!j.festivo&&h>=n.turno/60&&h<11&&n.edad<66&&n.rol!=='turista'&&n.centro!==q.id&&(!j.verano||n.edad>=19)&&n.actividad!=='laboral'&&n.actividad!=='estudio')return viaje(n,nodos.get(n.centro),n.edad<19?'estudio':'laboral')
+  if(j.lluvia>.7&&i%4&&q.id!==n.casa)return viaje(n,nodos.get(n.casa),'casa')
+  if(localAbierto.length&&(azar()<.3+(j.santa?.24:0)||n.rol==='cofrade'))return visitar(n,elegir(localAbierto).i)
+  if(q.grupo===principal&&q.z>450&&j.lluvia<.5&&h>8&&h<21&&n.ultimo!=='terraza'&&n.ultimo!=='banco'&&(azar()<(j.verano?.44:.23)||b?.asiento!=null)){
+   if(buscarAsiento(n,b?.asiento!=null?asientos[b.asiento].tipo:n.edad>=66?'banco':'terraza'))return
+  }
+  if(q.grupo===principal&&q.z>490&&n.rol==='turista'&&n.actividad!=='plaza'&&azar()<.5)return viaje(n,sitios.plaza,'plaza')
+  const target=local(q,n.corre?175:55,n.corre?385:j.lluvia>.5?113:187)
+  if(target===q){n.espera=8;return}
+  viaje(n,target,h>=10&&h<19&&i%4===0&&!n.grupo?'compra':'paseo')
+ }
+ function finViaje(n,j,auto){
+  metricas.viajes++;n.ultimo=n.actividad;n.v=0
+  if(n.actividad==='p2'){
+   if(auto){auto.pendiente=false;metricas.recogidas++}
+   n.dentro='coche';n.estado='Conduciendo';n.medio='Coche';n.fase='libre';return
+  }
+  if(n.puerta!==null){
+   const p=portales[n.puerta]
+   if(!abierto(p.tipo,j)||gente.filter(b=>b.dentro===p.tipo).length>=12){
+    n.puerta=null;n.fase='libre';n.espera=1;return
+   }
+   n.fase='cola';n.estado='Esperando';return
+  }
+  if(n.asiento!==null){n.fase='acercarse';return}
+  n.fase='libre'
+  if(['laboral','estudio','casa','compra'].includes(n.actividad)){
+   n.dentro=n.actividad;n.estado=n.actividad==='casa'?'Descanso':n.destino
+   n.espera=n.actividad==='compra'?22+azar()*31:n.actividad==='casa'?25+azar()*47:n.conductor?128:Math.max(58,805+n.id%62-j.min)
+   if(n.actividad==='casa')metricas.regresos++
+  }else{
+   n.espera=4+azar()*11;n.estado='Descanso';n.reserva=tiempo+10
+  }
+ }
+ function actualizarAcceso(n,p,dt){
+  const pos=n.a.punto
+  const salida=n.fase==='salida',dest=salida?p.q:p.dest
+  if(n.fase==='cola'){
+   if(p.usuario!==null)return
+   p.usuario=n.id;n.fase='entrada';n.estado='Entrada'
+  }
+  if(p.apertura<.88){n.v=0;return}
+  const d=dist(pos,dest)
+  if(d<.025){
+   p.usuario=null;n.v=0;n.fase='libre'
+   if(salida){
+    n.puerta=null;n.estado='Paseo';metricas.salidas++
+   }else{
+    n.dentro=p.tipo;n.estado=p.tipo==='mercado'?'Compras':n.rol==='cofrade'?'Preparativos':'Visita'
+    n.espera=32+azar()*52+(n.rol==='cofrade'?24:0)
+    if(tiempo-n.visita<30)metricas.bucles++
+    n.visita=tiempo;metricas.entradas++
+    if(p.tipo==='cap')metricas.capilla++
+   }
+   return
+  }
+  if(salida&&d<1.6){
+   const siguiente={x:pos.x+(dest.x-pos.x)*Math.min(1,dt*1.08/d),z:pos.z+(dest.z-pos.z)*Math.min(1,dt*1.08/d)}
+   if(proximos(pos).some(b=>b!==n&&!b.dentro&&d2(siguiente,b.a.punto)<.57**2&&d2(siguiente,b.a.punto)<d2(pos,b.a.punto))){
+    p.usuario=null;n.v=0;n.fase='libre';n.puerta=null;n.estado='Paseo';metricas.salidas++;return
+   }
+  }
+  n.v=1.08;n.giro=par(pos,dest)
+  const k=Math.min(1,dt*n.v/d)
+  pos.x+=(dest.x-pos.x)*k;pos.z+=(dest.z-pos.z)*k
+  const t=Math.max(0,1-dist(pos,p.dest)/dist(p.q,p.dest))*(p.ys.length-1)
+  const a=Math.floor(t)
+  pos.y=p.ys[a]+((p.ys[a+1]??p.ys[a])-p.ys[a])*(t-a)
+ }
+ function direccion(n,q,dt){
+  const p=n.a.punto,d=dist(p,q)
+  if(d<.012)return true
+  const t=Math.min(1,dt*.95/d)
+  n.v=.95;n.giro=par(p,q)
+  for(const k of ['x','y','z'])p[k]+=(q[k]-p[k])*t
+  return false
+ }
+ function sentarse(n,dt){
+  const a=asientos[n.asiento],salida=n.fase==='levantarse'
+  if(!direccion(n,salida?nodos.get(a.nodo):a,dt))return
+  if(salida){liberar(n);n.fase='libre';return}
+  n.fase='sentado';n.estado=a.tipo==='banco'?'Descanso':'Terraza';n.v=0;n.sentado=true;n.giro=a.giro
+  n.espera=28+azar()*47;metricas.asientos++
+  const b=gente[asientos[n.asiento^1].ocupante-1]
+  if(b?.sentado){
+   n.espera=b.espera=Math.max(n.espera,b.espera);n.social=b.social=true;n.estado=b.estado='Conversando'
+   metricas.conversaciones++
+  }
+ }
+ const cercanos=[],activos=[]
+ function proximos(pos){
+  cercanos.length=0
+  const k=celda(pos)
+  for(const off of offsets){
+   const grupo=index.get(k+off)
+   if(grupo)for(const b of grupo)if(Math.abs(pos.y-b.a.punto.y)<1.5&&d2(pos,b.a.punto)<4.84)cercanos.push(b)
+  }
+  return cercanos
+ }
+ function peaton(n,dt,j,auto){
+  const pos=n.a.punto
+  let q=nodos.get(n.ruta[n.indice])
+  while(q&&dist(q,pos)<(n.indice===n.ruta.length-1?.55:.82)){
+   n.nodo=q.id;q=nodos.get(n.ruta[++n.indice])
+  }
+  if(!q){if(n.actividad==='p2'){n.fase="hastaP2";return}finViaje(n,j,auto);return}
+  const socio=gente[n.pareja-1]
+  let velocidad=n.ritmo
+  if(socio&&!socio.dentro&&socio.fase==='viaje'&&socio.meta===n.meta){
+   const sep=dist(socio.a.punto,pos)
+   if(sep>2.4&&sep<12&&socio.ruta.length-socio.indice>n.ruta.length-n.indice)velocidad*=.52
+   else if(sep>2.3)velocidad*=1.08
+  }
+  const origen=nodos.get(n.nodo),l=dist(q,origen)||1
+  const ancho=origen.nivel==='tablero'?.47:.79
+  const margen=n.indice===n.ruta.length-1?.21:.36
+  const tx=q.x+margen*(q.z-origen.z)/l,tz=q.z-margen*(q.x-origen.x)/l
+  const d=Math.hypot(tx-pos.x,tz-pos.z)||1,dx=(tx-pos.x)/d,dz=(tz-pos.z)/d
+  let lado=0
+  const cerca=proximos(pos)
+  for(const b of cerca){
+   if(b===n||b.dentro)continue
+   const c=b.a.punto,x=c.x-pos.x,z=c.z-pos.z,frente=x*dx+z*dz,lateral=x*dz-z*dx
+   if(frente>-.1&&frente<1.27&&Math.abs(lateral)<.56){
+    lado=lateral>.15?-1:1
+    if(frente<1)velocidad*=.75
+   }
+   if(b.id&&n.cita<=tiempo&&b.cita<=tiempo&&!b.espera&&b.fase==='viaje'&&!n.corre&&!b.corre&&j.lluvia<.6&&
+    x*x+z*z>=.76&&x*x+z*z<2.31&&(n.amigos.includes(b.id)||((n.id+b.id)%13===0&&n.rol===b.rol))){
+    charla(n,b);return
+   }
+  }
+  const v=Math.min(velocidad,n.v+dt*3.4),paso=Math.min(d,v*dt)
+  let ox=0,oz=0
+  // Preferencia por la derecha y giro progresivo. El segundo lado se prueba sólo si el primero no cabe.
+  const opciones=lado?[lado*.53,0,lado*1.14,-lado*1.12,lado*1.55,-lado*1.55]:[0,.62,-.62,1.3,-1.3,1.55,-1.55]
+  for(const ang of opciones){
+   const c=paso*Math.cos(ang),s=paso*Math.sin(ang)
+   const x=pos.x+c*dx+s*dz,z=pos.z+c*dz-s*dx
+   const l2=d2(q,origen)||1
+   const k=Math.max(0,Math.min(1,((x-origen.x)*(q.x-origen.x)+(z-origen.z)*(q.z-origen.z))/l2))
+   if((x-origen.x-k*(q.x-origen.x))**2+(z-origen.z-k*(q.z-origen.z))**2>ancho**2&&c<.95*paso)continue
+   if(bloqueo&&ang!==0&&bloqueo(x,z,q.nivel))continue
+   let libre=true
+   for(const b of cerca){
+    if(b===n||b.dentro)continue
+    const a=b.a.punto,ll=(a.x-x)**2+(a.z-z)**2
+    if(ll<.57**2&&ll<=d2(a,pos)){libre=false;break}
+   }
+   if(!libre)continue
+   for(const car of activos){
+    const p=car.p
+    if(Math.abs(x-p.x)>3||Math.abs(z-p.z)>3||Math.abs(pos.y-p.y)>1.65)continue
+    if(n.conductor&&car===auto)continue
+    const l=(x-p.x)**2+(z-p.z)**2
+    if(l<2.36**2&&l<=d2(pos,p)){libre=false;break}
+   }
+   if(libre){ox=x-pos.x;oz=z-pos.z;break}
+  }
+  if(ox||oz){
+   if(ox*dx+oz*dz>paso*.4)n.bloqueo=0
+   else n.bloqueo+=dt
+   pos.x+=ox;pos.z+=oz;pos.y+=(q.y-pos.y)*Math.min(1,paso/d)
+   n.v=v;n.estado='En camino';n.metros+=paso;n.recorrido+=paso
+   const giro=Math.atan2(ox,oz)-n.giro
+   n.giro+=Math.atan2(Math.sin(giro),Math.cos(giro))*Math.min(1,dt*7)
+  }else{
+   n.v=0;n.bloqueo+=dt;n.estado='Esperando'
+  }
+  if(n.bloqueo>8+n.id%4){
+   metricas.esperasLargas++
+   red.cerrar(q.id)
+   const otra=red.ruta(n.nodo,n.meta)
+   red.cerrar(q.id,false)
+   if(otra){n.ruta=otra.camino;n.indice=0;metricas.desvios++}
+   else if(!n.conductor&&n.actividad!=='casa'){
+    liberar(n);n.puerta=null;n.fase='libre';n.espera=azar()*2
+   }
+   n.bloqueo=0
+  }
+ }
+ function paso(dt,j,actor,coches=[],cantidad=objetivo,vial={}){
+  if(!(dt>0))return
+  tiempo+=dt
+  if(tope(cantidad)!==objetivo){objetivo=tope(cantidad);if(objetivo>gente.length)ampliar()}
+  for(const p of portales)p.apertura=Math.max(0,Math.min(1,p.apertura+(p.usuario===null?-1:1)*dt*1.65))
+  index.clear();activos.length=0
+  let auto
+  for(const c of coches){
+   if(c.plaza==='P2'&&c.estado==='aparcado')auto=c
+   if(c.p)activos.push(c)
+  }
+  function registrar(n){
+   const k=celda(n.a.punto)
+   if(!index.has(k))index.set(k,[])
+   index.get(k).push(n)
+  }
+  if(actor?.punto)registrar({a:actor})
+  for(const n of gente)if(!n.dentro)registrar(n)
+  for(const n of gente){
+   const p=portales[n.puerta]
+   if(n.dentro==='coche'){
+    if(auto&&auto.pendiente!==false){
+     n.dentro=null;n.medio='A pie';n.a.punto={x:30.3,y:-.15,z:-16.25}
+     auto.conductor=n.nombre;auto.pendiente=true
+     n.fase='desdeP2';registrar(n)
+    }
+    continue
+   }
+   if(n.espera>0){n.espera-=dt;n.v=0;continue}
+   if(n.fase==='desdeP2'){
+    if(direccion(n,parking,dt))viaje(n,trabajoP2,'laboral')
+    continue
+   }
+   if(n.fase==='hastaP2'){
+    if(direccion(n,{x:30.3,y:-.15,z:-16.25},dt))finViaje(n,j,auto)
+    continue
+   }
+   if(n.dentro){
+    if(p&&p.usuario!==null)continue
+    if(proximos(n.a.punto).some(b=>!b.dentro&&d2(b.a.punto,n.a.punto)<.8))continue
+    n.dentro=null;registrar(n)
+    if(p){p.usuario=n.id;n.fase='salida';n.estado='Salida'}
+    else if(n.conductor)viaje(n,parking,'p2')
+   }
+   if(n.fase==='sentado'){n.sentado=false;n.fase='levantarse'}
+   n.social=false
+   if(n.fase==='entrada'||n.fase==='salida'||n.fase==='cola'){actualizarAcceso(n,p,dt);continue}
+   if(n.fase==='acercarse'||n.fase==='levantarse'){sentarse(n,dt);continue}
+   if(n.fase==='libre'){decidir(n,j,vial);continue}
+   if(n.fase==='viaje')peaton(n,dt,j,auto)
+  }
+  
+ }
+ function visitas(){
+  const ocupacion={cap:0,sm:0,sf:0,mercado:0}
+  for(const n of gente)if(Object.hasOwn(ocupacion,n.dentro))ocupacion[n.dentro]++
+  return {lista:[],ocupacion,puertas:portales.map(p=>p.apertura)}
+ }
+ function datos(){
+  const activos=gente.filter(n=>!n.dentro),sinDestino=activos.filter(n=>n.fase==='viaje'&&!n.meta).length
+  let proximidad=0,maximo=0
+  for(const b of index.values()){
+   if(b.length>maximo)maximo=b.length
+   for(const n of b)if(n.id)for(const a of proximos(n.a.punto))if(n.id<a.id&&d2(a.a.punto,n.a.punto)<.52**2)proximidad++
+  }
+  return {...metricas,total:gente.length,activos:activos.length,enCasa:gente.filter(n=>n.dentro==='casa').length,
+   bloqueados:activos.filter(n=>n.bloqueo>3).length,sinDestino,proximidad,maximo,tiempo}
+ }
+ function guardar(){
+  const resultado={version:1,tiempo,semilla,objetivo,metricas:{...metricas},puertas:portales.map(p=>[p.usuario,p.apertura]),
+   gente:gente.map(({ruta,indice,...n})=>({...n,a:{punto:punto(n.a.punto)},amigos:[...n.amigos],siguiente:ruta[indice]}))}
+  return resultado
+ }
+ if(guardado?.version===1&&Array.isArray(guardado.gente)&&guardado.gente.length<=600&&guardado.gente.every(n=>nodos.has(n.nodo)&&nodos.has(n.casa)&&nodos.has(n.centro)&&(!n.meta||nodos.has(n.meta)))){
+  tiempo=guardado.tiempo;semilla=guardado.semilla;objetivo=guardado.objetivo
+  Object.assign(metricas,guardado.metricas)
+  portales.forEach((p,i)=>{[p.usuario,p.apertura]=guardado.puertas[i]})
+  for(const {siguiente,...dato} of guardado.gente){
+   const n={...dato,a:{punto:punto(dato.a.punto)},amigos:[...dato.amigos],ruta:[],indice:0}
+   if(n.fase==='viaje')n.ruta=red.ruta(siguiente??n.nodo,n.meta)?.camino??[]
+   if(n.asiento!==null)asientos[n.asiento].ocupante=n.id
+   gente.push(n);ocupados.add(n.casa)
+  }
+ }else{arranque();ampliar()}
+ return {gente,paso,guardar,visitas,datos,asientos}
+}

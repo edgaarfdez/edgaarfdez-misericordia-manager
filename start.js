@@ -1,3 +1,4 @@
+import {opciones35} from './opciones35.js'
 import {gestionar,textos} from './gestion33'
 let personaActual
 import {ambiente} from './ambiente31'
@@ -44,7 +45,7 @@ const $ = (q) => document.querySelector(q),
   menu = $("#menu");
 let prefs = {
   gl: false,
-  densidad:18,trafico:true,hora:12,
+  densidad:150,traficoMeta:60,trafico:true,hora:12,
   q: "auto",
   reduce: matchMedia("(prefers-reduced-motion: reduce)").matches,
   markers: "auto",
@@ -67,6 +68,7 @@ try {
 } catch {
   blocked = true;
 }
+prefs.densidad=({8:50,18:150,32:300})[prefs.densidad]||prefs.densidad
 prefs.vol.forEach((v, i) => adjust(i, v));
 function settings() {
   try {
@@ -140,7 +142,7 @@ const h = (str) => el(panel, "h3", str),
 function row(a, b) {
   let r = el(panel, "div", null, "row");
   el(r, "span", a);
-  el(r, "b", b);
+  return el(r, "b", b);
 }
 const action = (title, fn, id, primary = false, icon) =>
   button(panel, title, icon, fn, id, primary ? "cta" : "");
@@ -174,7 +176,7 @@ function field(title, v, type = "number", options = []) {
 function title(id) {
   return {
     ...textos(t),
-    cofradias:t('Otras cofradías','Outras confrarías'),ciudad:t('Viveiro vivo','Viveiro vivo'),ficha34:t('Actividad','Actividade'),
+    vehiculo:t('Vehículo','Vehículo'),cofradias:t('Otras cofradías','Outras confrarías'),ciudad:t('Viveiro vivo','Viveiro vivo'),ficha34:t('Actividad','Actividade'),
     continue: "Continuar",
     new: t("Nueva partida", "Nova partida"),
     saves: "Partidas guardadas",
@@ -273,10 +275,10 @@ function editar(nombre,edad){
   }
 }
 addEventListener('pagehide',()=>{game?.vida?.guardarPos();persistir()})
-document.addEventListener('visibilitychange',()=>{if(document.hidden)game?.vida?.guardarPos()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){game?.vida?.guardarPos();persistir()}})
 function persistir(){
  if(!state||home)return
- try{commit(state,recoverCopia())}catch{saveError()}
+ try{game?.vida?.instantanea();commit(state,recoverCopia())}catch{saveError()}
 }
 function recoverCopia(){
  const raw=localStorage.getItem('mm.v02.career')
@@ -317,7 +319,7 @@ function draw() {
     menu.replaceChildren();
     let brand = el(menu, "div", null, "brand");
     el(brand,'i',null,'escudo34');
-    el(brand, "span", "Viveiro    /    Galicia    ·    0.34.0");
+    el(brand, "span", "Viveiro    /    Galicia    ·    0.35.0");
     let logo = el(menu, "h1", "Misericordia");
     el(logo, "span", "Manager");
     const options = {
@@ -432,6 +434,7 @@ function draw() {
       if(k==='junta'&&state.junta.pendiente)b.classList.add('pendiente')
     }
     mark();
+    window.__ciudad35=()=>game.vida.datos35()
     window.__viveiro=()=>({...game.vida.ui.datos(),min:state.ciudad.min,vel:state.ciudad.vel})
   }
 }
@@ -463,7 +466,7 @@ function saveError() {
 function command(c) {
   let next;
   try {
-    next = play(state, c);
+    game.vida?.instantanea();next = play(state, c);
   } catch (e) {
     return notify(
       e.message === "capacity"
@@ -540,6 +543,8 @@ function open(id) {
     action(label, () => open(k), "go-" + k, false, dept[k]);
   const s = state;
   switch (id) {
+    case 'vehiculo':
+      game.vida.visor.ficha(personaActual,{h,row,action,close});break
     case 'ciudad':case 'cofradias':case 'ficha34':
       game.vida.ui.panel(id,{h,p,row,action,field,close,open,go});break
     case 'presidente':case 'instalaciones':case 'persona':case 'junta':case 'actas':case 'sacristia':case 'casa':case 'ensayo':
@@ -720,7 +725,7 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.34.0");
+      h("Misericordia Manager · 0.35.0");
       p(
         "Relieve / Relevo · MDT50cm-cob3 y MDT02-cob2 · IGN/CNIG · CC BY 4.0 scne.es",
       );
@@ -779,7 +784,7 @@ function open(id) {
       );
       q.onchange = () => {
         prefs.q = q.value;
-        game.quality(q.value);
+        prefs.perfil35="custom";game.quality(q.value,prefs);
         settings();
       };
       action(
@@ -905,10 +910,12 @@ function open(id) {
         game.iniciarPaseo(t)
       },"paseo32",true,LocateFixed)
       go('ciudad')
-      const densidad=field(t("Población","Poboación"),prefs.densidad,"select",[[8,t("Reducida","Reducida")],[18,"Normal"],[32,"Alta"]])
-      densidad.onchange=()=>{prefs.densidad=Number(densidad.value);settings()}
-      const hora=field(t("Actividad de la calle","Actividade da rúa"),prefs.hora,"select",[[8,"08:00"],[12,"12:00"],[18,"18:00"]])
-      hora.onchange=()=>{prefs.hora=Number(hora.value);s.ciudad.min=Math.floor(s.ciudad.min/1440)*1440+prefs.hora*60;game.illuminate(false);settings();persistir()}
+      action(t('Retablo e imágenes','Retablo e imaxes'),()=>{game.pose('altar');close()},'altar35')
+      action('Ecce-Homo',()=>{game.pose('titular-ecce');close()},'ecce35')
+      action(t('Nuestra Señora de la Clemencia','Nosa Señora da Clemencia'),()=>{game.pose('titular-clemencia');close()},'clemencia35')
+      opciones35({prefs,field,game,settings,open,t})
+      const hora=field(t("Actividad de la calle","Actividade da rúa"),prefs.hora,"select",[[3,"03:00"],[8,"08:00"],[12,"12:00"],[18,"18:00"],[22,"22:00"]])
+      hora.dataset.id="hora35";hora.onchange=()=>{prefs.hora=Number(hora.value);s.ciudad.min=Math.floor(s.ciudad.min/1440)*1440+prefs.hora*60;game.illuminate(prefs.hora<7||prefs.hora>=21);settings();persistir()}
       action((prefs.trafico?t("Desactivar","Desactivar"):"Activar")+" tráfico",()=>{prefs.trafico=!prefs.trafico;settings();open("layers")},"trafico33")
       action(t("Ver aparcamiento","Ver aparcadoiro"),()=>{close();game.vida.localizar(34,-16,16)},"parking33")
       for (const r of game.tejados)
@@ -1031,6 +1038,7 @@ function open(id) {
         prefs.markers = layer.value;
         settings();
         mark();
+    window.__ciudad35=()=>game.vida.datos35()
     window.__viveiro=()=>({...game.vida.ui.datos(),min:state.ciudad.min,vel:state.ciudad.vel})
       };
       p(
@@ -1257,7 +1265,7 @@ try {
     },
     pin,
   );
-  game.quality(prefs.q);
+  game.quality(prefs.q,prefs);
   game.reduce(prefs.reduce);
   enter(true);
 } catch (e) {

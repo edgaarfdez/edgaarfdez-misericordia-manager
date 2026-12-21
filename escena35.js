@@ -1,0 +1,159 @@
+// Instancias por forma, no por individuo. Las matrices están en coordenadas
+// del mundo y el índice de selección se renueva en cada fotograma.
+import * as T from 'three'
+import {personaje35,vehiculo35} from './figuras35.js'
+import {equipamiento35} from './mobiliario35.js'
+
+const unidad=new T.Vector3(1,1,1),vertical=new T.Vector3(0,1,0)
+const pi=Math.PI
+function mallaDeSecciones(filas,n){
+ const vertices=[],indices=[]
+ for(const [y,x,z,d=0] of filas)for(let k=0;k<n;k++){
+  const a=2*pi*k/n
+  vertices.push(x*Math.sin(a),y,d+z*Math.cos(a))
+ }
+ const fin=(filas.length-1)*n
+ for(let b=0;b<fin;b+=n)for(let k=0;k<n;k++){
+  let i=b+k,j=b+(k+1)%n
+  indices.push(i,j,i+n,j,j+n,i+n)
+ }
+ for(let k=1;k<n-1;k++)indices.push(0,k+1,k,fin,fin+k,fin+k+1)
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+ g.setIndex(indices);g.computeVertexNormals()
+ return g
+}
+// Coche con perfiles octogonales de capó, parabrisas y techo.
+// Las caras planas independientes evitan interpolar las normales entre aristas.
+function volumen(w,h,a,b){
+ const fila=(y,x,u,v)=>[[-x+.075,y,u],[x-.075,y,u],[x,y,u+.047],[x,y,v-.047],[x-.075,y,v],[-x+.075,y,v],[-x,y,v-.047],[-x,y,u+.047]]
+ const A=fila(-.5,w,-.5,.5),B=fila(.5,h,a,b),v=[]
+ for(let i=0;i<8;i++){
+  const j=(i+1)%8
+  v.push(...A[i],...B[i],...A[j],...A[j],...B[i],...B[j])
+ }
+ for(let i=1;i<7;i++)v.push(...B[0],...B[i+1],...B[i],...A[0],...A[i],...A[i+1])
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.computeVertexNormals()
+ return g
+}
+
+export function escena35(grupo,config={}){
+ const opaco=new T.MeshLambertMaterial(),luz=new T.MeshBasicMaterial({toneMapped:false})
+ const contacto=new T.MeshBasicMaterial({color:0x171820,transparent:true,opacity:.27,depthWrite:false})
+ // Las formas se crean al primer uso. Todas tienen dimensiones unitarias.
+ const formas={
+  caja:()=>new T.BoxGeometry(),faro:()=>new T.BoxGeometry(),
+  sombra:()=>new T.CircleGeometry(.5,12).rotateX(-pi/2),
+  torso:()=>mallaDeSecciones([[-.5,.45,.46],[-.34,.425,.43],[-.1,.38,.42],[.32,.5,.5],[.42,.49,.42],[.5,.22,.33]],9),
+  cabeza:()=>mallaDeSecciones([[-.5,.24,.24,.18],[-.34,.42,.39,.09],[-.04,.49,.49,.04],[.27,.49,.5],[.44,.37,.38],[.5,.2,.24]],10),
+  ovo:()=>new T.SphereGeometry(.5,8,6),
+  tubo:()=>new T.CylinderGeometry(.50,.50,1,8),
+  miembro:()=>new T.CylinderGeometry(.48,.39,1,7),
+  rueda:()=>new T.CylinderGeometry(.5,.5,1,14).rotateZ(pi/2),
+  aro:()=>new T.TorusGeometry(.458,.042,5,16).rotateY(pi/2),
+  paraguas:()=>mallaDeSecciones([[0,.5,.5],[.55,.406,.406],[.89,.2,.2],[1,.01,.01]],12),
+  chasis:()=>volumen(.49,.50,-.49,.47),
+  cabina:()=>volumen(.50,.422,-.394,.28),
+  cabinaAlta:()=>volumen(.50,.455,-.486,.30),
+  techo:()=>volumen(.5,.452,-.48,.46)
+ }
+ const lotes=new Map(),activos=new Map(),visto=new WeakMap(),colores=new Map()
+ const base=new T.Matrix4(),local=new T.Matrix4(),mundo=new T.Matrix4()
+ const q=new T.Quaternion(),e=new T.Euler(),t=new T.Vector3(),s=new T.Vector3(),eje=new T.Vector3()
+ const paleta=c=>{
+  if(!colores.has(c))colores.set(c,new T.Color(c))
+  return colores.get(c)
+ }
+ function crear(k,g,capacidad){
+  const m=new T.InstancedMesh(g,k==='faro'?luz:k==='sombra'?contacto:opaco,capacidad)
+  m.name=k==='sombra'?'Contacto':'Cidade · '+k
+  m.count=0;m.frustumCulled=false // filtrado por entidad antes de rellenar los lotes
+  m.instanceMatrix.setUsage(T.DynamicDrawUsage)
+  m.userData.ids35=[]
+  grupo.add(m);lotes.set(k,m);return m
+ }
+ let sujeto
+ function emitir(k,c){
+  let m=lotes.get(k)
+  if(!m)m=crear(k,formas[k](),32)
+  else if(m.count===m.instanceMatrix.count){
+   const viejo=m
+   m=crear(k,m.geometry,2*m.count)
+   m.count=viejo.count;m.instanceMatrix.array.set(viejo.instanceMatrix.array)
+   if(viejo.instanceColor){
+    m.setColorAt(0,paleta(0));m.instanceColor.array.set(viejo.instanceColor.array)
+   }
+   m.userData.ids35=viejo.userData.ids35
+   grupo.remove(viejo);viejo.dispose()
+  }
+  const i=m.count++
+  m.setMatrixAt(i,mundo.multiplyMatrices(base,local))
+  if(k!=='sombra')m.setColorAt(i,paleta(c))
+  m.userData.ids35[i]=sujeto
+ }
+ const api={
+  situar(n,x,y,z,giro,rx=0,rz=0,w=1,h=1,d=1){
+   sujeto=n
+   q.setFromEuler(e.set(rx,giro,rz,'YXZ'))
+   base.compose(t.set(x,y,z),q,w===1&&h===1&&d===1?unidad:s.set(w,h,d))
+  },
+  poner(k,c,x,y,z,w,h,d,rx=0,ry=0,rz=0){
+   if(rx||ry||rz)q.setFromEuler(e.set(rx,ry,rz,'YXZ'))
+   else q.identity()
+   local.compose(t.set(x,y,z),q,s.set(w,h,d))
+   emitir(k,c)
+  },
+  unir(c,x,y,z,u,v,w,r,forma='miembro',margen=.012){
+   eje.set(u-x,v-y,w-z)
+   const l=eje.length()
+   if(l<1e-5)return
+   q.setFromUnitVectors(vertical,eje.multiplyScalar(-1/l))
+   local.compose(t.set((x+u)/2,(y+v)/2,(z+w)/2),q,s.set(r,l+margen,r))
+   emitir(forma,c)
+  }
+ }
+ function exponer(a,p){
+  let dato=visto.get(a)
+  if(!dato){dato={modelo:{root:{position:p}},anim:{}};visto.set(a,dato)}
+  dato.modelo.root.position=p
+  activos.set(a,dato)
+  return dato.anim
+ }
+ function dibujar(j,visitas,gente,coches,dt,visible,cam,reloj,level=1){
+  for(const m of lotes.values())m.count=0
+  activos.clear()
+  const detalleP=Number(config.detalle35)||45,detalleV=Number(config.vehiculos35)||70
+  const lejos=cam.v>(Number(config.distancia35)||260)
+  const calidad=[.73,.91,1,1.22][level]||1
+  const lod=(p,d)=>lejos?2:cam.v<d*calidad&&Math.abs(p.x-cam.x)+Math.abs(p.z-cam.z)<2.6*d?0:1
+  for(const n of gente.gente){
+   const p=n.a.punto
+   if(n.dentro||!visible(p,2))continue
+   personaje35(api,n,p,j,dt,reloj,lod(p,detalleP),exponer(n,p))
+  }
+  for(const a of coches){
+   if(!visible(a.p,3))continue
+   vehiculo35(api,a,j,reloj,lod(a.p,detalleV),exponer(a,a.p))
+  }
+  if(!lejos)equipamiento35(api,gente.asientos,visitas.puertas,visible,cam.v<detalleV)
+  for(const m of lotes.values()){
+   m.visible=!!m.count
+   m.userData.ids35.length=m.count
+   if(!m.count)continue
+   for(const a of [m.instanceMatrix,m.instanceColor])if(a){
+    a.clearUpdateRanges();a.addUpdateRange(0,m.count*a.itemSize);a.needsUpdate=true
+   }
+   // Los lotes se desplazan, su esfera anterior invalidaría la selección por rayo.
+   m.boundingSphere=null
+  }
+ }
+ function destruir(){
+  for(const m of lotes.values()){
+   grupo.remove(m);m.dispose();m.geometry.dispose()
+  }
+  opaco.dispose();luz.dispose();contacto.dispose()
+  lotes.clear();activos.clear()
+ }
+ return {dibujar,activos,destruir,entidad:hit=>hit.object.userData.ids35?.[hit.instanceId]}
+}

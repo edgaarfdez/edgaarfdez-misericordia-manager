@@ -53,9 +53,8 @@ export function gestionar(id,{s,t,txt,title,el,panel,h,p,row,action,go,field,val
   case 'persona':{
    if(!persona)break
    const rol=persona.rol
-   ficha(t('Personaje de la partida','Personaxe da partida'),L[rol],persona.v?t('De paseo','De paseo'):t('En pausa','En pausa'))
-   if(persona.edad)row(t('Edad','Idade'),persona.edad)
-   if(persona.plan)row(t('Actividad','Actividade'),persona.social?t('Conversando','Conversando'):t(persona.plan,({paseo:'paseo',regreso:'volta',reunión:'reunión'})[persona.plan]||persona.plan))
+   if(persona.a)game.vida.visor.ficha(persona,{h,row,action,close})
+   else ficha(t('Personaje de la partida','Personaxe da partida'),L[rol],persona.v?t('De paseo','De paseo'):t('En pausa','En pausa'))
    if(persona.sitio)row('Visita',({cap:t('Capilla','Capela'),sm:'Santa María',sf:'San Francisco',mercado:'Mercado'})[persona.sitio])
    if(rol==='secretaria'){
     p(a?t('El orden del día está listo para revisar.','A orde do día está lista para revisar.'):t('Podemos preparar la próxima convocatoria.','Podemos preparar a próxima convocatoria.'))

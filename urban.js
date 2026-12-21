@@ -163,7 +163,7 @@ export function batch(opciones = {}) {
     g.computeVertexNormals();
     let m = new T.Mesh(
       g,
-      superficie34(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })),
+      superficie34(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), g),
     );
     m.castShadow = m.receiveShadow = true;
     m.userData.altimetria = true;

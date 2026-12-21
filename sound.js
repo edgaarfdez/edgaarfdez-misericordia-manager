@@ -64,3 +64,17 @@ export function audio() {
   ctx.resume();
   note(620, ctx.currentTime, 0.13, 0.14, 2);
 }
+
+let avisoVial=0
+export function sirena35(autos,cam){
+ if(!ctx||ctx.state!=='running'||ctx.currentTime<avisoVial||document.hidden)return
+ for(const a of autos){
+  if(!a.urgente||a.v<.1)continue
+  const d=Math.hypot(a.p.x-cam.x,a.p.z-cam.z)
+  if(d>56)continue
+  const v=.12*(1-d/56),pan=Math.max(-1,Math.min(1,(a.p.x-cam.x)/25))
+  note(660,ctx.currentTime,.36,v,2,pan)
+  note(880,ctx.currentTime+.35,.36,v,2,pan)
+  avisoVial=ctx.currentTime+.77;break
+ }
+}

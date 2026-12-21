@@ -81,7 +81,18 @@ export function parcela(b,id,H,fine){
  }
  return true
 }
+// Los dos ramales de Canosa se solapan cerca del enlace. No dibujar los
+// bordillos longitudinales que atraviesan la otra calzada o la glorieta.
+function invadeEnlace(x,z,id,ramales){
+ return ramales.some(([otro,,w,p])=>id!==otro&&p.some(([u,v],k)=>{
+  if(!k)return false
+  const [a,c]=p[k-1],dx=u-a,dz=v-c
+  const t=Math.max(0,Math.min(1,((x-a)*dx+(z-c)*dz)/(dx*dx+dz*dz)))
+  return Math.hypot(x-a-dx*t,z-c-dz*t)<w*.5+.35
+ }))
+}
 export function paseo(b,H,data,arb=b){
+ const ramales=data.roads.filter(([id])=>['129208825','129208826','1545396436','192004810','91248178','219033930','219033924'].includes(id))
  for(const [id,type,w,p,name] of data.roads){
   if(!/Escalinata|Alfolies|Cervantes|Fonte de Area|Galcerán|Canosa|Díaz Freijo|Constanza|Calexón|Pedro Farto/.test(name))continue
   for(let i=1;i<p.length;i++){
@@ -110,6 +121,7 @@ export function paseo(b,H,data,arb=b){
       if(m%3===0)b.block(X-S*d,H(Z)+.49,Z+C*d,.06,.54,.06,hierro,a)
       b.block(X-S*d,H(Z)+1,Z+C*d,L/N+.04,.063,.07,hierro,a)
      }else{
+      if(/Galcerán|Canosa/.test(name)&&X<235&&invadeEnlace(X-S*d,Z+C*d,id,ramales))continue
       b.block(X-S*d,H(Z)-.12,Z+C*d,L/N-.016,.22,.53,m%2?0xbcb2a3:0xccc1b2,a)
       if(w>5&&side===1&&m%3===0)b.block(X,H(Z)+.05,Z,1.05,.014,.1,blanco,a)
      }

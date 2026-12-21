@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {abierto,sedes,climas,etapas,tareas,formato,entidades,jornada} from './ciudad34.mjs'
-import {vias} from './movilidad33.mjs'
+import {vias35 as vias} from './trafico35.mjs'
 import mapa from './city.json' with {type:'json'}
 const estaciones=[['Invierno','Inverno'],['Primavera','Primavera'],['Verano','Verán'],['Otoño','Outono']]
 function estadoLugar(id,j,s,e,t){
@@ -20,7 +20,7 @@ function estadoLugar(id,j,s,e,t){
  if(id==='mercado'&&h>=7&&h<8&&j.fecha.getUTCDay()!==0)return t('Preparativos','Preparativos')
  return abierto(id,j)?t('Abierto','Aberto'):t('Cerrado','Pechado')
 }
-export function tablero({t,estado,abrir,config,trafico,noticia,localizar,goal,wake,persistir}){
+export function tablero({visor,t,estado,abrir,config,trafico,noticia,localizar,goal,wake,persistir}){
  const el=(p,tag,cls)=>{const a=document.createElement(tag);a.className=cls||'';p.append(a);return a}
  const root=el(document.querySelector('#play'),'div','vivo34')
  function boton(p,id,label,fn){
@@ -126,6 +126,10 @@ export function tablero({t,estado,abrir,config,trafico,noticia,localizar,goal,wa
   ctx.drawImage(base,0,0)
   function punto(p,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(...xy(p.x,p.z),r,0,Math.PI*2);ctx.fill()}
   for(const [,,,x,z] of sedes)punto({x,z},4,'#eed3a1')
+  ctx.fillStyle='#a8e1de'
+  for(const n of gente)if(!n.dentro)ctx.fillRect(...xy(n.a.punto.x,n.a.punto.z),2,2)
+  ctx.fillStyle='#e7a688'
+  for(const a of trafico.autos)if(config.trafico)ctx.fillRect(...xy(a.p.x,a.p.z),2,2)
   punto(actor.punto,6,'#ffe389')
   if(e?.activa)punto(e.foco,7,'#ff616c')
   const [x,z]=xy(cam.x,cam.z),l=Math.max(16,cam.v*.45)
@@ -163,6 +167,7 @@ export function tablero({t,estado,abrir,config,trafico,noticia,localizar,goal,wa
    f.onchange=()=>{config.filtro34=f.value;wake()}
    action(t('Diagnóstico vial','Diagnóstico viario')+' · '+(dep.hidden?'OFF':'ON'),()=>{dep.hidden=!dep.hidden;close();wake()},'debug34')
    action(t('Ver semáforo','Ver semáforo'),()=>{close();localizar(-58,302,26)},'semaforo34')
+   visor.panel({h,row,action,field,p})
    h(t('Actividad simulada','Actividade simulada'))
    for(const [k,es,gl] of sedes)action(t(es,gl)+'   ·   '+(estadoLugar(k,j,s,evento,t)||'Mapa'),()=>ubicar(k),'viaje-'+k)
    go('cofradias');go('layers');return

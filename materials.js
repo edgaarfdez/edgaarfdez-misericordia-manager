@@ -42,6 +42,11 @@ export function finishes(mats, random) {
     }
     let pix = ctx.getImageData(0, 0, N, N),
       dep = h.getImageData(0, 0, N, N);
+    // Three.js lee la altura en R y la rugosidad en G. Una misma textura
+    // conserva el relieve y añade variación de brillo sin duplicar imágenes.
+    const rugoso = id !== "floor";
+    const pizarra = id === "roof";
+    const granito = id === "stone" || id === "walk";
     for (let i = 0; i < N * N; i++) {
       let x = i % N,
         y = (i / N) | 0,
@@ -50,9 +55,20 @@ export function finishes(mats, random) {
           (random() < 0.032 ? -42 : 0) +
           4 * Math.sin(x * 0.14 + Math.cos(y * 0.18)) * Math.sin(y * 0.08) +
           3 * Math.sin(0.05 * x + 0.07 * y);
+      const junta = dep.data[i * 4] < 145;
+      // Fracciones de mica oscuras y cristales claros en piedra; veta
+      // estratificada en la pizarra. La secuencia de azar original no varía.
+      const mica = granito && !junta && k < -29;
+      const cuarzo = granito && !junta && k > 21;
+      const estria = pizarra ? Math.sin(.56*y + .5*Math.sin(.11*x)) : 0;
+      const mineral = mica ? -11 : cuarzo ? 17 : 3.8*estria;
       for (let j = 0; j < 3; j++) {
-        pix.data[i * 4 + j] += k;
+        pix.data[i * 4 + j] += k + mineral;
         dep.data[i * 4 + j] += k * 0.28;
+      }
+      if (rugoso) {
+        dep.data[i * 4 + 1] = junta ? 255 : mica ? 165 : cuarzo ? 193 :
+          pizarra ? 211 + estria * 20 + k * .36 : 232 + k * .46;
       }
     }
     ctx.putImageData(pix, 0, 0);
@@ -68,6 +84,7 @@ export function finishes(mats, random) {
       map,
       bumpMap,
       bumpScale: strength,
+      roughnessMap: rugoso ? bumpMap : null,
       roughness: 0.89,
     });
   };

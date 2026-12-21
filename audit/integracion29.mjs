@@ -50,10 +50,10 @@ test('Túnel sin obstáculos en seis trayectorias y con dos niveles transitables
    assert(!hit,hit?.object.name)
  }
 })
-test('Cada cubierta se abre y recupera su cota original',()=>{
+test('Cada cubierta desmontable recupera su cota sin mover los claustros',()=>{
  const targets=[groups.cubierta,city.part('151228821','cubierta'),city.part('r3394133','cubierta')]
  const y=targets.map(o=>o.position.y)
- for(const [i,id] of ['capilla','santa-maria','claustros-sf'].entries()){
+ for(const [i,id] of ['capilla','santa-maria'].entries()){
    for(const on of [true,false,true,false]){
     roofs.toggle(id,on)
     roofs.update(.21,{a:1,elev:.8})
@@ -63,6 +63,7 @@ test('Cada cubierta se abre y recupera su cota original',()=>{
     targets.forEach((o,j)=>assert.equal(o.visible,!on||j!==i,id))
    }
    assert.equal(targets[i].position.y,y[i],id)
+   assert.equal(targets[2].position.y,y[2],'claustros fijos')
  }
 })
 

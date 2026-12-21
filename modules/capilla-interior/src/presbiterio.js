@@ -103,8 +103,9 @@ export function buildPresbiterio(lib, meta) {
   const pe = mk("Peana_eccehomo", "peana-eccehomo", "Peana de madera oscura sobre el altar del arcosolio derecho.");
   {
     const [, , ez] = PRESB_ANCHORS.eccehomo;
-    pe.box(0.55, 0.42, 1.0, "woodDark", ax + 0.18, y0 + 0.95 + 0.21, ez);
-    pe.box(0.6, 0.04, 1.06, "woodCarved", ax + 0.18, y0 + 0.95 + 0.4, ez);
+    // 2.0: ampliada para recibir la imagen completa (figura sentada, peña y columna)
+    pe.box(0.85, 0.42, 1.15, "woodDark", ax + 0.05, y0 + 0.95 + 0.21, ez);
+    pe.box(0.9, 0.04, 1.21, "woodCarved", ax + 0.05, y0 + 0.95 + 0.4, ez);
   }
   g.add(pe.build());
 

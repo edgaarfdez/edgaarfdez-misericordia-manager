@@ -14,8 +14,6 @@ import { suelo, transitable, adaptarEscena, rigidoHuella, prepararTopografia, mo
 import * as T from "three";
 import { IN as SMI, SM_FIGURES } from "./santamaria_interior";
 import { SM } from "./santamaria";
-import { SF } from "./sanfrancisco";
-import { cotaConvento } from "./convento";
 import { build } from "./model";
 import { tejados } from "./tejados";
 import { PRIMERA_PERSONA } from "./config";
@@ -130,7 +128,7 @@ export function world(canvas, onSelect, marker) {
   const glow = new T.PointLight(0xffbb60, 0, 15, 2),
     altarLight = new T.PointLight(0xffe6c6, 0, 10, 2);
   glow.position.set(-2, 3.8 + capillaY, 12.85);
-  altarLight.position.set(0.5, 4.52 + capillaY, -5.7);
+  altarLight.position.set(.25, 4.52 + capillaY, -1.55);
   scene.add(glow, altarLight);
   let night = false,
     mode = "auto",
@@ -224,7 +222,9 @@ export function world(canvas, onSelect, marker) {
     renderer.shadowMap.needsUpdate = true;
     wake();
   });
-  function quality(q) {
+  let opciones35={}
+  function quality(q,opciones=opciones35) {
+    opciones35=opciones
     mode = q;
     level =
       q === "auto"
@@ -239,8 +239,9 @@ export function world(canvas, onSelect, marker) {
         [630000, 1100000, 2200000, 3600000][level] / innerWidth / innerHeight,
       ),
     );
+    ratio*=opciones.resolucion35??1
     renderer.setPixelRatio(ratio);
-    renderer.shadowMap.enabled = level > 0;
+    renderer.shadowMap.enabled = opciones.sombras35==null ? level>0 : !!opciones.sombras35;
     applyProfile(level);
     const size = [512, 1024, 2048, 3072][level];
     sun.shadow.map?.dispose();
@@ -296,17 +297,7 @@ export function world(canvas, onSelect, marker) {
     cortar: () => [city.part("151228821", "estructura"), smGroup?.userData.muros, smGroup?.userData.vanos],
     mostrar: () => [smGroup],
   });
-  // 0.25.0: claustros del convento de San Francisco (galerías y patios desde la cámara isométrica).
-  {
-    roofs.register({
-      id: "claustros-sf", nombre: "Claustros de San Francisco", landmark: 11,
-      marco: SF, rect: [5.6, 68.6, -.8, 43.6],
-      suelo: cotaConvento(suelo), luz: 21, factor: 0.34, minCorte: 2.9, maxCorte: 7.4, poche: 0xe8e3d6,
-      ocultar: () => [city.part("r3394133", "cubierta")],
-      cortar: () => [city.part("r3394133", "estructura")],
-      mostrar: () => [],
-    });
-  }
+  // 0.35.0: la cubierta de los claustros de San Francisco permanece fija.
   function enterSM(id='sm-entrada'){
     if(!PRIMERA_PERSONA)return
     roofs.cerrarTodo()
@@ -447,7 +438,7 @@ export function world(canvas, onSelect, marker) {
     ) {
       level--;
       applyProfile(level);
-      renderer.shadowMap.enabled = level > 0;
+      renderer.shadowMap.enabled = opciones35.sombras35==null ? level>0 : !!opciones35.sombras35;
       slow = 0;
       renderer.setPixelRatio(
         Math.min(renderer.getPixelRatio() * 0.81, level ? 0.93 : 0.74),
@@ -631,7 +622,7 @@ export function world(canvas, onSelect, marker) {
             new Blob(
               [
                 JSON.stringify({
-                  version: "0.34.0",
+                  version: "0.35.0",
                   gpuName,
                   mean,
                   mode,
@@ -641,7 +632,7 @@ export function world(canvas, onSelect, marker) {
               { type: "application/json" },
             ),
           );
-          a.download = "Viveiro-0340.json";
+          a.download = "Viveiro-0350.json";
           a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 30000);
           run = null;
@@ -879,7 +870,7 @@ export function world(canvas, onSelect, marker) {
         peaton=paseo32({city,scene,goal,wake,groups,...opciones})
       }
       window.__movilidad=()=>peaton.inspeccion(camera)
-      peaton.localizar(-1,12.5,16)
+      peaton.restaurar()
     },
     iniciarPaseo(t,destino){
       stop();peaton.seleccionar(destino)
@@ -922,9 +913,14 @@ export function world(canvas, onSelect, marker) {
         // Vistas heredadas del recorrido interior: se sustituyen por el tejado quitado.
         if(id==='sm-planta'){view(false);roofs.toggle('santa-maria',true);locate(4);wake();return}
         if(id.startsWith('sm-')||['entrada','regreso','retablo','ecce','clemencia','cupula'].includes(id))return
+        if(id==='titular-ecce'||id==='titular-clemencia'){
+          view(false);roofs.toggle('capilla',true)
+          Object.assign(goal,id==='titular-ecce'?{x:2,z:-3.35,y:capillaY+1.9,a:-.79,elev:.42,v:3.3}:{x:1.55,z:-4.38,y:capillaY+1.9,a:-.19,elev:.38,v:3.5})
+          wake();return
+        }
         if(id==='interior'||id==='altar'){
           view(false);roofs.toggle('capilla',true)
-          Object.assign(goal,id==='altar'?{x:0,z:-4.6,y:2.4,a:0.06,elev:0.62,v:11}:{x:0,z:0,y:2.2,a:-0.6,elev:0.86,v:27})
+          Object.assign(goal,id==='altar'?{x:0,z:-4.2,y:capillaY+3.45,a:-.08,elev:.44,v:8.6}:{x:0,z:0,y:2.2,a:-0.6,elev:0.86,v:27})
           wake();return
         }
       }

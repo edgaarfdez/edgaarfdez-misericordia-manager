@@ -86,10 +86,8 @@ export function profiles(groups) {
         mesh.material = alt;
       } else {
         mesh.material = m;
-        if (bump) {
-          m.bumpMap = bump;
-          m.bumpScale = 0.082;
-        }
+        // Mantener la escala de relieve definida para cada acabado en finishes().
+        if (bump) m.bumpMap = bump;
       }
     }
     if (level >= 2) {

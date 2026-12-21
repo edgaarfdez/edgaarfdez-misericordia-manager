@@ -1,6 +1,7 @@
 import * as T from 'three'
+import {actividad35,superficieLote,acabados35,entorno35,estacion35} from './fachadas35.js'
 // Controles de inspección visual. Sin efecto sobre calendario ni carrera.
-export const ambiente={lluvia:false,marea:'auto'}
+export const ambiente={lluvia:false,marea:'auto',vegetacion:1,reflejos:1}
 let gotas,tiempo={value:0}
 export function atmosfera(scene,x,y,z,v,t,level,visible){
  if(!ambiente.lluvia||!visible){if(gotas)gotas.visible=false;return}
@@ -39,34 +40,15 @@ export function atmosfera(scene,x,y,z,v,t,level,visible){
 
 // Estado compartido por los materiales territoriales y la ría.
 const meteo={value:new T.Vector4(0,0,0,0)}
-export function superficie34(mat){
- mat.onBeforeCompile=s=>{
-  s.uniforms.meteo34=meteo
-  s.vertexShader='varying vec3 lugar34; varying vec3 normal34; uniform vec4 meteo34;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-   lugar34=position;normal34=normal;
-   #ifdef USE_COLOR
-    if(color.g>color.r*1.14 && color.g>color.b*1.32 && position.y>1.){
-     transformed.x+=.048*meteo34.z*sin(meteo34.w*2.+position.x*.42+position.z*.24);
-    }
-   #endif`)
-  s.fragmentShader='varying vec3 lugar34; varying vec3 normal34; uniform vec4 meteo34;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
-   vec3 base34=diffuseColor.rgb;
-   float gris34=1.-smoothstep(.032,.16,max(abs(base34.r-base34.g),abs(base34.g-base34.b)));
-   float piso34=smoothstep(.88,.995,abs(normal34.y))*gris34;
-   vec2 p34=lugar34.xz;
-   float grano34=sin(19.*p34.x+cos(p34.y*13.))*sin(17.*p34.y+sin(p34.x*12.));
-   float huella34=sin(.96*p34.x+sin(2.1*p34.y))+cos(p34.y*1.74+cos(p34.x*1.9))+.16*grano34;
-   float agua34=smoothstep(1.7-meteo34.x,2.1-meteo34.x,huella34)*meteo34.x*piso34;
-   outgoingLight*=1.+piso34*(.034*grano34-.17*meteo34.x);
-   outgoingLight=mix(outgoingLight,vec3(.39,.5,.61)*(1.-.81*meteo34.y),.46*agua34);
-   float luz34=step(base34.r,.085)*step(base34.r*1.04,base34.b)*step(.88,1.-abs(normal34.y));
-   float zona34=fract(sin(dot(floor(lugar34.xz*.26),vec2(16.2,32.4)))*626.11);
-   outgoingLight+=vec3(.71,.34,.087)*luz34*step(.61,zona34)*meteo34.y;
-   #include <opaque_fragment>`)
- }
- mat.customProgramCacheKey=()=>'viveiro34'
+export function superficie34(mat,g){
+ if(!g)return mat
+ superficieLote(g)
+ mat.onBeforeCompile=s=>acabados35(s,meteo)
+ mat.customProgramCacheKey=()=>'viveiro35'
  return mat
 }
+const hojas=[[.94,.83,.76],[1.06,1.12,.93],[.96,1.03,.96],[1.43,.85,.58]]
+const intensidad=v=>T.MathUtils.clamp(Number(v??1),0,1)
 let brillo=1,cubierto=.1,niebla=0,tiempo34=0
 ambiente.humedad=0
 const tono=new T.Color()
@@ -89,6 +71,9 @@ export function ambiente34(scene,sky,sun,dt,range,radius,reduce){
  scene.fog.color.copy(scene.background)
  scene.fog.near=range+radius*(.75-niebla*1.14)
  scene.fog.far=range+radius*(2.5-niebla*.94)
- meteo.value.set(ambiente.humedad,1-brillo,j.viento,tiempo34)
+ meteo.value.set(ambiente.humedad,1-brillo,reduce?0:j.viento,tiempo34)
+ entorno35.value.set(j.hora??12,intensidad(ambiente.vegetacion),intensidad(ambiente.reflejos),1-T.MathUtils.smoothstep(radius,20,60))
+ actividad35(ambiente.vecinos,ambiente.min??j.min??0)
+ estacion35.value.fromArray(hojas[j.estacion]??hojas[2])
  ambiente.oscuridad=1-brillo
 }

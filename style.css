@@ -706,3 +706,12 @@ body:has(aside:not([hidden])) :is(.mini34,.marca34),body:has(#paseo32:not([hidde
  .home #shade{background:linear-gradient(90deg,#100c10fc,#26111bbb 66%,#16131a68)}
 }
 @media(max-height:520px){.mini34,.evento34{display:none}#acciones33{top:62px}#acciones33 button{min-height:32px}.reloj34{max-height:50px}#paseo32{bottom:68px}#paseo32 button{min-height:34px}}
+
+#observatorio35{position:fixed;top:82px;right:16px;z-index:5;display:flex;align-items:center;background:#19191ef7;border:1px solid #d1ab7099;box-shadow:0 6px 24px #15101440;border-radius:12px;max-width:min(330px,90vw);overflow:hidden}
+#observatorio35[hidden],body:has(aside:not([hidden])) #observatorio35{display:none}
+#observatorio35 button{min-height:44px;font-size:14px;color:#f5dcad;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#observatorio35 button:last-child{font-size:23px;min-width:44px;border-left:1px solid #d1ab705e;border-radius:0}
+aside .row b[data-dato35]{text-align:right;overflow-wrap:anywhere;max-width:62%}
+aside select{max-width:100%;min-width:0}
+@media(max-width:850px){#observatorio35{top:162px;right:50%;transform:translateX(50%)}}
+@media(max-height:520px){#observatorio35{right:7px;top:auto;bottom:65px;transform:none}}
