@@ -297,6 +297,14 @@ export function world(canvas, onSelect, marker) {
     cortar: () => [city.part("151228821", "estructura"), smGroup?.userData.muros, smGroup?.userData.vanos],
     mostrar: () => [smGroup],
   });
+  roofs.register({
+    id:"san-francisco",nombre:"San Francisco",landmark:5,
+    marco:{X0:74.22,Z0:616.82,A:-.23},rect:[-14.2,15.7,-2.4,57.7],
+    suelo:6.60,luz:12,factor:.33,minCorte:2.9,maxCorte:8,poche:null,
+    ocultar:()=>[city.part("151229065","cubierta")],
+    cortar:()=>[city.part("151229065","estructura")],
+    mostrar:()=>[]
+  })
   // 0.36.0: la cubierta de los claustros de San Francisco permanece fija.
   function enterSM(id='sm-entrada'){
     if(!PRIMERA_PERSONA)return
@@ -632,7 +640,7 @@ export function world(canvas, onSelect, marker) {
               { type: "application/json" },
             ),
           );
-          a.download = "Viveiro-0350.json";
+          a.download = "Viveiro-0360.json";
           a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 30000);
           run = null;

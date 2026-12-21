@@ -914,10 +914,11 @@ function open(id) {
       action('Ecce-Homo',()=>{game.pose('titular-ecce');close()},'ecce35')
       action(t('Nuestra Señora de la Clemencia','Nosa Señora da Clemencia'),()=>{game.pose('titular-clemencia');close()},'clemencia35')
       opciones35({prefs,field,game,settings,open,t})
-      const hora=field(t("Actividad de la calle","Actividade da rúa"),prefs.hora,"select",[[3,"03:00"],[8,"08:00"],[12,"12:00"],[18,"18:00"],[22,"22:00"]])
+      const hora=field(t("Actividad de la calle","Actividade da rúa"),prefs.hora,"select",[[0,"00:00"],[3,"03:00"],[8,"08:00"],[12,"12:00"],[18,"18:00"],[22,"22:00"]])
       hora.dataset.id="hora35";hora.onchange=()=>{prefs.hora=Number(hora.value);s.ciudad.min=Math.floor(s.ciudad.min/1440)*1440+prefs.hora*60;game.illuminate(prefs.hora<7||prefs.hora>=21);settings();persistir()}
       action((prefs.trafico?t("Desactivar","Desactivar"):"Activar")+" tráfico",()=>{prefs.trafico=!prefs.trafico;settings();open("layers")},"trafico33")
       action(t("Ver aparcamiento","Ver aparcadoiro"),()=>{close();game.vida.localizar(34,-16,16)},"parking33")
+      action(t("Aparcamiento de la estación","Aparcadoiro da estación"),()=>{close();game.vida.localizar(43,476,52)},"estacion36")
       for (const r of game.tejados)
         action(
           (r.abierto ? t("Mostrar tejado · ", "Amosar tellado · ") : t("Quitar tejado · ", "Quitar tellado · ")) + r.nombre,

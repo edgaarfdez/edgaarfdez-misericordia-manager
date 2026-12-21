@@ -146,7 +146,7 @@ export function batch(opciones = {}) {
        const x=fuera.pos[i]-74.22,z=fuera.pos[i+2]-616.82
        if(Math.abs(x)>11||Math.abs(z)>10)continue
        const u=x*Math.cos(.23)-z*Math.sin(.23),v=x*Math.sin(.23)+z*Math.cos(.23)
-       if(Math.abs(u)<9.7&&v>=-8&&v<=3.9)fuera.pos[i+1]=Math.min(5.40,fuera.pos[i+1])
+       if(Math.abs(u)<9.7&&v>=-8&&v<=1.8)fuera.pos[i+1]=Math.min(5.40,fuera.pos[i+1])
       }
       const P=fuera.pos,C=fuera.rgb,N=P.length
       const emite={tri:(a,b,c,k)=>{

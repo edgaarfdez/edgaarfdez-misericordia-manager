@@ -9,6 +9,7 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
  // Exclusiones explícitas de 0310. Se conserva la firma histórica de todos los demás bytes.
  const fuente=fs.readFileSync('world.js','utf8')
  const anterior=[
+   ["  roofs.register({\n    id:\"san-francisco\",nombre:\"San Francisco\",landmark:5,\n    marco:{X0:74.22,Z0:616.82,A:-.23},rect:[-14.2,15.7,-2.4,57.7],\n    suelo:6.60,luz:12,factor:.33,minCorte:2.9,maxCorte:8,poche:null,\n    ocultar:()=>[city.part(\"151229065\",\"cubierta\")],\n    cortar:()=>[city.part(\"151229065\",\"estructura\")],\n    mostrar:()=>[]\n  })\n",""],
    // Revertir solo los cambios previstos de calidad, cámara y luces para comprobar la base.
    ["  let opciones35={}\n  function quality(q,opciones=opciones35) {\n    opciones35=opciones", "  function quality(q) {"],
    ["    ratio*=opciones.resolucion35??1\n    renderer.setPixelRatio(ratio);\n    renderer.shadowMap.enabled = opciones.sombras35==null ? level>0 : !!opciones.sombras35;", "    renderer.setPixelRatio(ratio);\n    renderer.shadowMap.enabled = level > 0;"],
@@ -24,7 +25,7 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
    ['import {ambiente34} from "./ambiente31"\n',''],
    ['    if(!menu&&!inside)ambiente34(scene,sky,sun,dt,range,f.radius,reduce,level)\n',''],
    // Revertir únicamente las conexiones de 0.33 antes de comprobar la huella histórica.
-   ["Viveiro-0350.json", "Viveiro-0320.json"],
+   ["Viveiro-0360.json", "Viveiro-0320.json"],
    ["version: \"0.36.0\"", "version: \"0.32.0\""],
    ["    carrera(opciones){\n      if(peaton?.id!==opciones.perfil.id){\n        peaton?.destruir()\n        peaton=paseo32({city,scene,goal,wake,groups,...opciones})\n      }\n      window.__movilidad=()=>peaton.inspeccion(camera)\n      peaton.localizar(-1,12.5,16)\n    },\n    iniciarPaseo(t,destino){\n      stop();peaton.seleccionar(destino)\n    },\n    get vida(){return peaton},", "    iniciarPaseo(t){\n      view(false)\n      peaton=paseo32({city,scene,goal,wake,t,salir:salir32})\n    },"],
    ["      if(peaton?.elegir(ray)){start=null;return}", "      if(peaton){peaton.elegir(ray);start=null;return}"],

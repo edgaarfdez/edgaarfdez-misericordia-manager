@@ -53,7 +53,7 @@ export function observatorio({t,goal,wake,contacto,soltar,trafico,gente,config})
  function actualizar(ahora){
   if(sujeto){
    const p=sujeto.a?.punto||sujeto.p
-   if(!p||(!sujeto.a&&!trafico.autos.includes(sujeto)))parar()
+   if(!p||(!sujeto.a&&!trafico.autos.includes(sujeto)&&!trafico.parking?.lista.includes(sujeto)))parar()
    else Object.assign(goal,{x:p.x,y:p.y+.92,z:p.z})
   }
   if(ahora<proximo)return

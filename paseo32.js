@@ -6,6 +6,7 @@ import * as T from 'three'
 import {validar,caminante,destinos,inicio} from './rutas32.mjs'
 import datos from './pasos32.json'
 import {suelo} from './altimetria'
+import {escalinata} from './portales36.mjs'
 import {vecinos} from './vecinos35.mjs'
 import {circulacion35} from './trafico35.mjs'
 import {escena35} from './escena35.js'
@@ -15,6 +16,7 @@ import {persona} from './figuras33.mjs'
 let red
 export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,groups,estado,noticia,persistir,abrir,iluminar}){
  red??=validar(city.redPeatonal(),datos)
+ const portalSF=escalinata(red,suelo)
  const actor=caminante(red,perfil),grupo=new T.Group(),principal=persona(),gente=vecinos(red,estado().ciudad.vecinos,config.densidad,city.redPeatonal().bloqueo),trafico=circulacion35(estado().ciudad.trafico35,config.traficoMeta,[],suelo)
  // Un lote para todos los portales, con dintel y tirador.
  const puertas=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial(),gente.viviendas.length*4)
@@ -74,6 +76,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   opcion((({0:t('Atrio de la capilla','Adro da capela'),2:t('Acceso al puente','Acceso á ponte'),8:t('Santa María · entorno','Santa María · contorna'),10:t('Porta do Valado · entorno','Porta do Valado · contorna')})[i]||name)+(n?.grupo!==actor.nodo.grupo?t(' · sin paso',' · sen paso'):''),i)
   return n
  })
+ opcion(t('San Francisco · puerta principal','San Francisco · porta principal'),puntos.length);puntos.push(portalSF)
  let siguiendo=false,marcha=1,ultimo=0,giro=-.45,ultimoGuardado=0,timer,espera=0
  const correr=crear('button',t('Correr','Correr'),'correr34')
  let carrera=false

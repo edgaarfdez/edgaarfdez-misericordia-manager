@@ -51,9 +51,9 @@ test('Túnel sin obstáculos en seis trayectorias y con dos niveles transitables
  }
 })
 test('Cada cubierta desmontable recupera su cota sin mover los claustros',()=>{
- const targets=[groups.cubierta,city.part('151228821','cubierta'),city.part('r3394133','cubierta')]
+ const targets=[groups.cubierta,city.part('151228821','cubierta'),city.part('151229065','cubierta'),city.part('r3394133','cubierta')]
  const y=targets.map(o=>o.position.y)
- for(const [i,id] of ['capilla','santa-maria'].entries()){
+ for(const [i,id] of ['capilla','santa-maria','san-francisco'].entries()){
    for(const on of [true,false,true,false]){
     roofs.toggle(id,on)
     roofs.update(.21,{a:1,elev:.8})
@@ -63,7 +63,7 @@ test('Cada cubierta desmontable recupera su cota sin mover los claustros',()=>{
     targets.forEach((o,j)=>assert.equal(o.visible,!on||j!==i,id))
    }
    assert.equal(targets[i].position.y,y[i],id)
-   assert.equal(targets[2].position.y,y[2],'claustros fijos')
+   assert.equal(targets[3].position.y,y[3],'claustros fijos')
  }
 })
 
@@ -102,6 +102,12 @@ test('Control de la superficie integrada en 367 puntos del archivo altimétrico'
  for(const [i,d] of dif.entries()){
    const f=filas[i],id=f[0],[x,z]=puntos[id]
    assert(Math.abs(transitable(x,z).y+4.37-Number(f[15]))<.001,id)
+   // M251 antes intersectaba el techo de una plaza estática a 5,716 m.
+   if(id==="M251"){
+    assert.equal(m[i][1],'base')
+    assert(Math.abs(m[i][0]-suelo(x,z)-.061)<.001,id)
+    continue
+   }
    if(d<.001)continue
    const espesores=modelos.flatMap(o=>o.green).filter(([,h,vs])=>{
      const signos=vs.map(([a,b],k)=>{const [u,v]=vs[(k+1)%3];return (u-a)*(z-b)-(v-b)*(x-a)})

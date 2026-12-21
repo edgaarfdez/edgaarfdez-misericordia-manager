@@ -12,7 +12,7 @@ test('Los claustros conservan fachada, cubierta y selección sin aceptar el desm
  assert.equal(city.select(seleccion),11)
  const y=cubierta.position.y
  assert.ok(estructura?.isMesh&&cubierta?.isMesh&&cubierta.visible)
- assert.deepEqual(roofs.lista().map(e=>[e.id,e.landmark]),[['capilla',0],['santa-maria',4]])
+ assert.deepEqual(roofs.lista().map(e=>[e.id,e.landmark]),[['capilla',0],['santa-maria',4],['san-francisco',5]])
  for(const on of [true,false,undefined]){
   assert.equal(roofs.toggle('claustros-sf',on),false)
   roofs.update(.7,{a:.3,elev:1})

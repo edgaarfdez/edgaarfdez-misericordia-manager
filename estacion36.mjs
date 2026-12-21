@@ -5,7 +5,7 @@ export function estacion(via,suelo,copia){
  const punto=(x,z)=>({x,z,y:suelo(x,z)+.07})
  const calle=(u,v)=>punto(.92*u+.39*v,470-.39*u+.92*v)
  const cruce=via.puntos.reduce((a,b)=>distancia(a,{x:46,z:516})<distancia(b,{x:46,z:516})?a:b)
- const union=via.en(cruce.s+12)
+ const union={...via.en(cruce.s+12),s:cruce.s+12}
  function tramo(ps){
   let largo=0
   const p=ps.map((a,i)=>({...a,s:i?largo+=distancia(a,ps[i-1]):0}))
@@ -24,7 +24,8 @@ export function estacion(via,suelo,copia){
   const ruta=tramo([cruce,medio,acceso,boca,punto(pasillo.x+.85,pasillo.z+2),punto(pasillo.x+.45*u+.22,pasillo.z+.45*v+.5),fin])
   const salida=tramo([ruta.en(ruta.largo-4.6),boca,acceso,medio,union])
   const puerta=punto(x-v*1.14,z+u*1.14)
-  const pie=tramo([punto(x-v*.38,z+u*.38),puerta,punto(puerta.x-4.6*u,puerta.z-4.6*v),boca,calle(eje,37),punto(39.14,503.77)])
+  const llegada=calle(5+i%10*3.1,38+Math.floor(i/10)*1.12)
+  const pie=tramo([punto(x-v*.38,z+u*.38),puerta,punto(puerta.x-4.6*u,puerta.z-4.6*v),boca,calle(eje,37),llegada])
   return {id:'E'+(i+1),ruta,salida,pie,estado:'libre',auto:null}
  })
  const lista=copia?.lista??[],plaza=a=>plazas[a.indice]
@@ -36,15 +37,16 @@ export function estacion(via,suelo,copia){
  }
  function colocar(a){
   const p=plaza(a)
+  if(a.estado==='aparcado'&&a.p&&a.motivo===a.estado)return
   a.via=a.estado==='incorporación'?p.salida:p.ruta
-  a.p=a.via.en(a.s)
+  a.p=a.via.en(a.s);a.plaza=p.id;a.destino="Estación";a.viaje="Estacionamiento";a.motivo=a.estado;a.peaton.nombre=a.conductor
   p.auto=a.id;p.estado=a.estado
   a.peaton.a.punto=p.pie.en(a.pie)
  }
  function crear(i,c){
   const p=plazas[i],id=c?.id??100000+i
   const a={indice:i,id,color:c?.color??i%6,tipo:c?.tipo??'turismo',v:0,s:c?0:p.ruta.largo,pie:c?0:p.pie.largo,espera:0,
-   estado:c?'entrada':'aparcado',hasta:reloj+75+i*17,puerta:0,conductor:c?.conductor??'Viajero '+id,
+   estado:c?'entrada':'aparcado',hasta:reloj+75+i*86,puerta:0,conductor:c?.conductor??'Viajero '+id,
    peaton:{id:'E'+id,edad:24+i%48,aspecto:1+i%10,a:{},giro:0,v:0,estado:'Paseo'}}
   colocar(a);lista.push(a)
  }
@@ -79,9 +81,9 @@ export function estacion(via,suelo,copia){
     n.v=1.28;a.pie=Math.max(.8,Math.min(p.pie.largo,a.pie+signo*n.v*dt))
     const b=p.pie.en(a.pie+signo*.3),d=p.pie.en(a.pie-signo*.3)
     n.giro=Math.atan2(b.x-d.x,b.z-d.z)
-    if(signo>0&&a.pie===p.pie.largo){fase(a,'aparcado');a.hasta=reloj+170+a.id%310}
+    if(signo>0&&a.pie===p.pie.largo){fase(a,'aparcado');a.hasta=reloj+240+a.id%430}
     if(signo<0&&a.pie===.8)fase(a,'subir')
-   }else if(a.estado==='aparcado'&&reloj>a.hasta&&(dia||a.id%13===0))fase(a,'regreso')
+   }else if(a.estado==='aparcado'&&reloj>a.hasta&&!lista.some(b=>b.estado==='regreso'||b.estado==='espera'||b.estado==='subir')&&(dia||a.id%13===0))fase(a,'regreso')
    else if(a.estado==='espera'&&!ocupado){ocupado=true;fase(a,'retroceso')}
    else if(a.estado==='retroceso'){
     a.v=1.1;a.s=Math.max(p.ruta.largo-4.6,a.s-dt*a.v)

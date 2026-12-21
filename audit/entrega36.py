@@ -1,4 +1,4 @@
-"""Parche de transporte del HTML compilado respecto a la versión 0340 ya distribuida."""
+"""Parche de transporte del HTML compilado respecto a la versión 0350 ya distribuida."""
 import base64,zlib,sys,struct,hashlib
 from pathlib import Path
 src=Path('base350/Misericordia.html').read_bytes()

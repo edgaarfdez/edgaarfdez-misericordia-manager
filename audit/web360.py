@@ -70,6 +70,10 @@ def ejercicio(b,version,movil=False):
     ver(1,'puente')
     if not base:
         for i,k in [(16,'escalera'),(5,'templo'),(31,'valla'),(36,'jardines'),(40,'estacion'),(41,'abside'),(3,'plaza'),(1,'puente2')]:ver(i,k)
+        ver(5,'francisco')
+        click('layers');click('roof-list-san-francisco');click('close');p.wait_for_timeout(800);snap('nave')
+        click('layers');click('roof-list-san-francisco');click('close')
+        ver(1,'finalpuente')
     # El diagnóstico propio fuerza 60 dibujos, descarta el salto de cámara en cada destino.
     click('layers')
     with p.expect_download(timeout=190000) as down:click('bench')
@@ -140,7 +144,7 @@ def ejercicio(b,version,movil=False):
     serie('trafico',4)
     click('ciudad34');dato('auto35').select_option('0');snap('vehiculo');click('seguir35');serie('coche',3)
     click('soltar35')
-    for hour in [8,18,22,12]:
+    for hour in [8,18,22,0,3,12]:
         click('layers');dato('hora35').select_option(str(hour));click('close');pausa();snap('hora'+str(hour))
     click('layers');dato('perfil35').select_option('custom');dato('densidad').select_option('300');click('close')
     p.wait_for_function('__ciudad35().vecinos.total===300')

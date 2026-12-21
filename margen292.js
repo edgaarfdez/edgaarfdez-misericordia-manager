@@ -40,6 +40,15 @@ export function margen(b,p){
    b.quad(a[j],a[k],c[k],c[j],j<2?0x928977:j===6?0xc2baa9:j===5?0x837668:0xc6bda8)
   }
  }
+ // Remate en cuña hasta el primer poste de la balaustrada del tablero.
+ const final=secciones.at(-1),pie=final[5],borde=final[4]
+ const ax=-64.6359,az=309.2701
+ if(Math.hypot(ax-pie[0],az-pie[2])<2.8){
+  const c=[ax,.518,az],d=[ax-.47,.518,az-.06],abajo=q=>[q[0],.198,q[2]]
+  b.quad(pie,borde,d,c,0xc6bda8)
+  b.quad(abajo(pie),pie,c,abajo(c),0x928977)
+  b.quad(abajo(borde),borde,d,abajo(d),0x928977)
+ }
  for(const s of [secciones[0],secciones[arranque],secciones.at(-1)]){
   if(s.length===8){
    b.quad(s[0],s[1],s[2],s[7],0x928977)
