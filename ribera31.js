@@ -7,9 +7,9 @@ export function talud31(b,p,i,suelo){
  const [x,z]=p[i-1],[u,v]=p[i]
  const oeste=p[0][0]===-508.6&&i<=7
  const este=p[0][0]===380&&i<=10
- if(!oeste&&!este)return false
+ if(x===u&&z===v)return true
  const cortes=new Set([0,1]),l=Math.hypot(u-x,v-z)
- for(let j=1;j<Math.ceil(l/2.6);j++)cortes.add(j/Math.ceil(l/2.6))
+ for(let j=1;j<Math.ceil(l/1.35);j++)cortes.add(j/Math.ceil(l/1.35))
  for(const [a,c] of [[x,u],[z,v],[x+z,u+v]]){
   for(let k=3*Math.ceil(Math.min(a,c)/3);k<Math.max(a,c);k+=3){
    const f=(k-a)/(c-a)
@@ -19,7 +19,7 @@ export function talud31(b,p,i,suelo){
  const ts=[...cortes].sort((a,c)=>a-c)
  b.anchor(0)
  const pos=(t,f)=>{
-  const X=x+t*(u-x),Z=z+t*(v-z),top=suelo(X,Z)-.16
+  const X=x+t*(u-x),Z=z+t*(v-z),top=suelo(X,Z)-.10
   return [X,-4.62+(top+4.62)*f,Z]
  }
  for(let j=1;j<ts.length;j++){

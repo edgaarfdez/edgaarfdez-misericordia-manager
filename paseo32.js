@@ -5,6 +5,7 @@ import {ambiente} from './ambiente31.js'
 import * as T from 'three'
 import {validar,caminante,destinos,inicio} from './rutas32.mjs'
 import datos from './pasos32.json'
+import {suelo} from './altimetria'
 import {vecinos} from './vecinos35.mjs'
 import {circulacion35} from './trafico35.mjs'
 import {escena35} from './escena35.js'
@@ -14,7 +15,19 @@ import {persona} from './figuras33.mjs'
 let red
 export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,groups,estado,noticia,persistir,abrir,iluminar}){
  red??=validar(city.redPeatonal(),datos)
- const actor=caminante(red,perfil),grupo=new T.Group(),principal=persona(),gente=vecinos(red,estado().ciudad.vecinos,config.densidad,city.redPeatonal().bloqueo),trafico=circulacion35(estado().ciudad.trafico35,config.traficoMeta)
+ const actor=caminante(red,perfil),grupo=new T.Group(),principal=persona(),gente=vecinos(red,estado().ciudad.vecinos,config.densidad,city.redPeatonal().bloqueo),trafico=circulacion35(estado().ciudad.trafico35,config.traficoMeta,[],suelo)
+ // Un lote para todos los portales, con dintel y tirador.
+ const puertas=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial(),gente.viviendas.length*4)
+ const pieza=new T.Object3D()
+ let indice=0
+ for(const {a,x,z,q,signo} of gente.viviendas){
+  for(const [u,y,d,w,h,l,color] of [[0,1.08,.09,1.33,2.28,.21,0xc3b9a2],[0,1.03,.21,1.06,2.08,.075,0x56372b],[0,1.68,.255,.81,.45,.04,0x2d4149],[.36,.98,.29,.045,.34,.06,0xcaa565]]){
+   pieza.position.set(x+u*Math.cos(a)-signo*d*Math.sin(a),q.y+y,z+u*Math.sin(a)+signo*d*Math.cos(a))
+   pieza.rotation.y=-a;pieza.scale.set(w,h,l);pieza.updateMatrix()
+   puertas.setMatrixAt(indice,pieza.matrix);puertas.setColorAt(indice++,new T.Color(color))
+  }
+ }
+ grupo.add(puertas)
  const visual=escena35(grupo,config)
  const visor=observatorio({t,goal,wake,contacto,soltar:salir,trafico,gente,config})
  function restaurar(){
@@ -196,6 +209,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   if(siguiendo)centrar()
   vida.dibujar(j,visitasHoy,event?.activa?event:null,dt,visible,cam,c.min)
   ui.actualizar(j,event,visitasHoy,camera,cam,gente.gente,actor)
+  gente.estacion=traficoActivo?trafico.parking.lista:[]
   visual.dibujar(j,visitasHoy,gente,coches,dt,visible,cam,c.min,level)
   visor.actualizar(ahora)
   if(dt)sirena35(coches,cam)
@@ -229,6 +243,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   visor.destruir();visual.destruir()
   removeEventListener('keydown',tecla);ui.destruir();clearTimeout(timer);bar.remove();scene.remove(grupo)
   for(const o of [aro,marca,via])o.geometry.dispose()
+  puertas.material.dispose();puertas.geometry.dispose();puertas.dispose()
   dorado.dispose();via.material.dispose()
  }
  function localizar(x,z,v=17,posterior=false){
@@ -245,7 +260,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
  }
  fijar();cuerpo.position.copy(actor.punto);wake()
  function datos35(){
-  return {simMs:coste,pasos:iteraciones,seguido:visor.sigue,trafico:trafico.diagnostico,vecinos:gente.datos(),
+  return {estacion:trafico.parking.plazas.map(p=>[p.id,p.estado,p.auto]),simMs:coste,pasos:iteraciones,seguido:visor.sigue,trafico:trafico.diagnostico,vecinos:gente.datos(),
    personas:gente.gente.map(n=>({id:n.id,estado:n.estado,nombre:n.nombre,edad:n.edad,ocupacion:n.ocupacion,plan:n.plan,destino:n.destino,grupo:n.grupo,social:!!n.social,dentro:n.dentro,corre:n.corre,sentado:n.sentado,p:n.a.punto})),
    vehiculos:trafico.autos.map(a=>({id:a.id,tipo:a.tipo,estado:a.estado,destino:a.destino,motivo:a.motivo,vel:a.v,urgente:a.urgente,p:a.p,s:a.s,i:a.i})),
    camara:{...goal}}

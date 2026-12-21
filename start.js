@@ -45,7 +45,7 @@ const $ = (q) => document.querySelector(q),
   menu = $("#menu");
 let prefs = {
   gl: false,
-  densidad:150,traficoMeta:60,trafico:true,hora:12,
+  densidad:172,traficoMeta:60,trafico:true,hora:12,
   q: "auto",
   reduce: matchMedia("(prefers-reduced-motion: reduce)").matches,
   markers: "auto",
@@ -319,7 +319,7 @@ function draw() {
     menu.replaceChildren();
     let brand = el(menu, "div", null, "brand");
     el(brand,'i',null,'escudo34');
-    el(brand, "span", "Viveiro    /    Galicia    ·    0.35.0");
+    el(brand, "span", "Viveiro    /    Galicia    ·    0.36.0");
     let logo = el(menu, "h1", "Misericordia");
     el(logo, "span", "Manager");
     const options = {
@@ -725,7 +725,7 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.35.0");
+      h("Misericordia Manager · 0.36.0");
       p(
         "Relieve / Relevo · MDT50cm-cob3 y MDT02-cob2 · IGN/CNIG · CC BY 4.0 scne.es",
       );

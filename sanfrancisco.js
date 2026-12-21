@@ -88,6 +88,9 @@ function structure(b, F) {
   }
   // Cabecera: ábside pentagonal alto con contrafuertes escalonados y cinco ventanales apuntados.
   prism(APSE, null, AC.eave, granite, false)
+  // Segunda hoja interior de la cabecera con orientación inversa.
+  prism(APSE.map(([u,v])=>[u+(AC.u-u)*.024,v+(AC.v-v)*.024]).reverse(),null,AC.eave,granite,false)
+  B(0,-.16,16,11.98,.16,32,0xa59c8d)
   const faces = []
   for (let i = 1; i < APSE.length - 2; i++) faces.push([APSE[i], APSE[i + 1]])
   for (const [[u0, v0], [u1, v1]] of faces) {
@@ -110,7 +113,7 @@ function structure(b, F) {
   }
   for (let i = 0; i < APSE.length - 1; i++) {                                    // cornisa y zócalo
     const [u0, v0] = APSE[i], [u1, v1] = APSE[i + 1]
-    if (i === APSE.length - 2) continue
+
     const L = Math.hypot(u1 - u0, v1 - v0), f = face((u0 + u1) / 2, (v0 + v1) / 2, (u1 - u0) / L, (v1 - v0) / L, (v1 - v0) / L, -(u1 - u0) / L)
     f.box(0, AC.eave - .45, 0, L + .3, .45, .4, light); f.box(0, Math.min(0, G(u0, v0)) - .4, 0, L, Math.max(G(u0, v0), G(u1, v1)) + 1.5 - Math.min(0, G(u0, v0)), .25, plinth)
   }
@@ -166,8 +169,8 @@ function roofs(b, F) {
   Q([-12.6, 8.4, 8.0], [S, 10.2, 8.0], [S, 10.2, 14.2], [-12.6, 8.4, 14.2], slate)
   // ábside: faldones al vértice
   const n = APSE.length
-  for (let i = 0; i < n - 1; i++) { const [u0, v0] = APSE[i], [u1, v1] = APSE[i + 1]; const out = (u, v) => { const t = Math.atan2(v - AC.v, u - AC.u); return [u + .35 * Math.cos(t), AC.eave - .05, v + .35 * Math.sin(t)] }; if (i === n - 2) continue; T(out(u0, v0), out(u1, v1), [AC.u, AC.top, AC.v], slateDark) }
-  T([8.35, AC.eave - .05, CROSS], [-7.25, AC.eave - .05, CROSS], [AC.u, AC.top, AC.v], slateDark)
+  for (let i = 0; i < n; i++) { const [u0, v0] = APSE[i], [u1, v1] = APSE[(i + 1)%n]; const out = (u, v) => { const t = Math.atan2(v - AC.v, u - AC.u); return [u + .35 * Math.cos(t), AC.eave - .05, v + .35 * Math.sin(t)] }; T(out(u0, v0), out(u1, v1), [AC.u, AC.top, AC.v], slateDark) }
+
 }
 
 export function sanFrancisco(batch, row, H, part) {

@@ -23,7 +23,13 @@ function seg(b, H, ax, az, bx, bz, gate, verde = false, enlace = false) {
   const L = Math.hypot(bx - ax, bz - az), a = Math.atan2(bz - az, bx - ax), dx = (bx - ax) / L, dz = (bz - az) / L
   const at = s => [ax + dx * s, az + dz * s]
   const y = s => H(at(s)[1])
-  const n = Math.max(1, Math.round(L / 2.6)), step = L / n
+  // Ajustar las juntas al hueco exacto del portón.
+  if(gate){
+    const l=at(gate[0]),r=at(gate[1])
+    seg(b,H,ax,az,...l,null,verde,enlace)
+    seg(b,H,...r,bx,bz,null,verde,true)
+  }
+  const n = gate?0:Math.max(1, Math.round(L / 2.6)), step = L / (n||1)
   for (let i = 0; i < n; i++) {
     const s0 = i * step, s1 = s0 + step, sm = (s0 + s1) / 2
     if (gate && sm > gate[0] - .2 && sm < gate[1] + .2) continue
@@ -46,7 +52,7 @@ function seg(b, H, ax, az, bx, bz, gate, verde = false, enlace = false) {
   // pilares de ladrillo en cada junta (también en los extremos)
   for (let i = 0; i <= n; i++) {
     const s = i * step
-    if (enlace && i === 0) continue
+    if (gate || enlace && i === 0) continue
     if (gate && s > gate[0] + .1 && s < gate[1] - .1) continue
     const [x, z] = at(s)
     if (verde) { b.block(x, y(s) + .5, z, .07, 1.45, .07, 0x3e6a4c, a); continue }

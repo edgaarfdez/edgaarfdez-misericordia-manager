@@ -1,7 +1,7 @@
 // Posición del cruce OSM 1227767482. El plan de fases es de juego.
 export function fase(segundos){
- const t=segundos%48
- return t<32?'verde':t<35?'ámbar':t<37?'despeje':t<46?'peatones':'rojo'
+ const t=segundos%41
+ return t<26?'verde':t<29?'ámbar':t<31?'despeje':t<39?'peatones':'rojo'
 }
 export function regular(tipo,distancia,v,prioritario,luz,detenido=false){
  if(distancia<-.01)return false

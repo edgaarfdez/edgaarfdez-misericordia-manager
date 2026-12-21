@@ -1,6 +1,6 @@
 const perfiles={
  low:[50,25,24,36,180,0,0,.8,0],
- medium:[150,60,45,70,260,1,1,1,1],
+ medium:[172,60,45,70,260,1,1,1,1],
  high:[300,120,67,92,350,1,1,1,1],
  ultra:[600,240,94,125,510,1,1,1,1]
 }
@@ -23,7 +23,7 @@ export function opciones35({prefs,field,game,settings,open,t}){
  const si=[[1,t('Sí','Si')],[0,'No']]
  const metros=arr=>arr.map(n=>[n,n+' m'])
  const lista=[
-  [t('Población','Poboación'),[50,150,300,600].map(n=>[n,n])],
+  [t('Población','Poboación'),[50,150,172,300,600].map(n=>[n,n])],
   [t('Objetivo de tráfico','Obxectivo de tráfico'),[25,60,120,240].map(n=>[n,n])],
   [t('Detalle peatonal','Detalle peonil'),metros([24,45,67,94])],
   ['Detalle vial',metros([36,70,92,125])],

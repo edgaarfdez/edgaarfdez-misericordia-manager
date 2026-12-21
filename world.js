@@ -297,7 +297,7 @@ export function world(canvas, onSelect, marker) {
     cortar: () => [city.part("151228821", "estructura"), smGroup?.userData.muros, smGroup?.userData.vanos],
     mostrar: () => [smGroup],
   });
-  // 0.35.0: la cubierta de los claustros de San Francisco permanece fija.
+  // 0.36.0: la cubierta de los claustros de San Francisco permanece fija.
   function enterSM(id='sm-entrada'){
     if(!PRIMERA_PERSONA)return
     roofs.cerrarTodo()
@@ -622,7 +622,7 @@ export function world(canvas, onSelect, marker) {
             new Blob(
               [
                 JSON.stringify({
-                  version: "0.35.0",
+                  version: "0.36.0",
                   gpuName,
                   mean,
                   mode,

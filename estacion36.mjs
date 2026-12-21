@@ -1,0 +1,103 @@
+import gis from './ribeira14.json' with {type:'json'}
+// Plazas de la batería cartografiada. Una reserva de maniobra en el vial común.
+export function estacion(via,suelo,copia){
+ const distancia=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
+ const punto=(x,z)=>({x,z,y:suelo(x,z)+.07})
+ const calle=(u,v)=>punto(.92*u+.39*v,470-.39*u+.92*v)
+ const cruce=via.puntos.reduce((a,b)=>distancia(a,{x:46,z:516})<distancia(b,{x:46,z:516})?a:b)
+ const union=via.en(cruce.s+12)
+ function tramo(ps){
+  let largo=0
+  const p=ps.map((a,i)=>({...a,s:i?largo+=distancia(a,ps[i-1]):0}))
+  function en(s){
+   if(s<=0)return p[0]
+   if(s>=largo)return p.at(-1)
+   const i=p.findIndex(a=>a.s>=s),a=p[i-1],b=p[i],k=(s-a.s)/(b.s-a.s)
+   return {x:a.x+k*(b.x-a.x),z:a.z+k*(b.z-a.z),y:a.y+k*(b.y-a.y)}
+  }
+  return {largo,en}
+ }
+ const plazas=gis.cars.map(([x,z,a],i)=>{
+  const u=Math.cos(a),v=Math.sin(a),fin=punto(x,z),pasillo=punto(x-4.65*u,z-4.65*v)
+  const eje=.92*pasillo.x-.39*(pasillo.z-470),boca=calle(eje,33)
+  const medio=calle(24,41),acceso=calle(24,34)
+  const ruta=tramo([cruce,medio,acceso,boca,punto(pasillo.x+.85,pasillo.z+2),punto(pasillo.x+.45*u+.22,pasillo.z+.45*v+.5),fin])
+  const salida=tramo([ruta.en(ruta.largo-4.6),boca,acceso,medio,union])
+  const puerta=punto(x-v*1.14,z+u*1.14)
+  const pie=tramo([punto(x-v*.38,z+u*.38),puerta,punto(puerta.x-4.6*u,puerta.z-4.6*v),boca,calle(eje,37),punto(39.14,503.77)])
+  return {id:'E'+(i+1),ruta,salida,pie,estado:'libre',auto:null}
+ })
+ const lista=copia?.lista??[],plaza=a=>plazas[a.indice]
+ let reloj=copia?.reloj??0,turno=copia?.turno??0,proxima=copia?.proxima??8
+ function fase(a,estado){
+  a.estado=estado;a.espera=0
+  const p=plaza(a)
+  p.estado=estado;p.auto=a.id
+ }
+ function colocar(a){
+  const p=plaza(a)
+  a.via=a.estado==='incorporación'?p.salida:p.ruta
+  a.p=a.via.en(a.s)
+  p.auto=a.id;p.estado=a.estado
+  a.peaton.a.punto=p.pie.en(a.pie)
+ }
+ function crear(i,c){
+  const p=plazas[i],id=c?.id??100000+i
+  const a={indice:i,id,color:c?.color??i%6,tipo:c?.tipo??'turismo',v:0,s:c?0:p.ruta.largo,pie:c?0:p.pie.largo,espera:0,
+   estado:c?'entrada':'aparcado',hasta:reloj+75+i*17,puerta:0,conductor:c?.conductor??'Viajero '+id,
+   peaton:{id:'E'+id,edad:24+i%48,aspecto:1+i%10,a:{},giro:0,v:0,estado:'Paseo'}}
+  colocar(a);lista.push(a)
+ }
+ if(!copia)for(let i=0;i<plazas.length;i++)if(i%4!==1)crear(i)
+ for(const a of lista)colocar(a)
+ function paso(dt,h,autos,corte){
+  reloj+=dt
+  const dia=h>=7&&h<22
+  let ocupado=lista.some(a=>['entrada','retroceso','incorporación'].includes(a.estado))
+  if(!ocupado&&!corte&&reloj>=proxima){
+   const c=autos.find(a=>a.i===0&&!a.plaza&&['turismo','utilitario','familiar'].includes(a.tipo)&&a.s>=cruce.s&&a.s<cruce.s+1)
+   const p=plazas.find((_,i)=>!plazas[(i+turno)%plazas.length].auto)
+   if(c&&p){
+    const i=(plazas.indexOf(p)+turno)%plazas.length
+    crear(i,c);autos.splice(autos.indexOf(c),1);ocupado=true;turno=(i+11)%plazas.length;proxima=reloj+(dia?48:420)
+   }
+  }
+  for(const a of lista){
+   const p=plaza(a),n=a.peaton
+   a.espera+=dt;n.v=0;a.puerta=0
+   if(a.estado==='entrada'){
+    a.v=Math.min(3.2,a.v+dt*1.6,Math.sqrt(Math.max(.12,2*(p.ruta.largo-a.s))))
+    a.s=Math.min(p.ruta.largo,a.s+a.v*dt)
+    if(a.s>=p.ruta.largo){a.v=0;fase(a,'bajar')}
+   }else if(a.estado==='bajar'||a.estado==='subir'){
+    const signo=a.estado==='bajar'?1:-1
+    a.puerta=Math.min(1,Math.max(0,1.8-Math.abs(a.espera-1.25)*1.45))
+    if(a.espera>.55&&a.espera<1.95)a.pie=Math.max(0,Math.min(.8,a.pie+signo*dt*.61))
+    if(a.espera>2.5)fase(a,signo>0?'paseo':'espera')
+   }else if(a.estado==='paseo'||a.estado==='regreso'){
+    const signo=a.estado==='paseo'?1:-1
+    n.v=1.28;a.pie=Math.max(.8,Math.min(p.pie.largo,a.pie+signo*n.v*dt))
+    const b=p.pie.en(a.pie+signo*.3),d=p.pie.en(a.pie-signo*.3)
+    n.giro=Math.atan2(b.x-d.x,b.z-d.z)
+    if(signo>0&&a.pie===p.pie.largo){fase(a,'aparcado');a.hasta=reloj+170+a.id%310}
+    if(signo<0&&a.pie===.8)fase(a,'subir')
+   }else if(a.estado==='aparcado'&&reloj>a.hasta&&(dia||a.id%13===0))fase(a,'regreso')
+   else if(a.estado==='espera'&&!ocupado){ocupado=true;fase(a,'retroceso')}
+   else if(a.estado==='retroceso'){
+    a.v=1.1;a.s=Math.max(p.ruta.largo-4.6,a.s-dt*a.v)
+    if(a.s<=p.ruta.largo-4.6){a.s=0;fase(a,'incorporación')}
+   }else if(a.estado==='incorporación'){
+    const ceder=autos.some(b=>b.i===0&&Math.abs(b.s-union.s)<15)
+    a.v=ceder&&a.s>p.salida.largo-6?0:Math.min(3.5,a.v+dt*1.4)
+    a.s=Math.min(p.salida.largo,a.s+dt*a.v)
+    if(a.s>=p.salida.largo&&!ceder){
+     autos.push({id:a.id,conductor:a.conductor,tipo:a.tipo,color:a.color,i:0,s:union.s,via,p:via.en(union.s),v:3,objetivo:4,quieto:0,estado:'circulando',origen:'Estación',destino:'Ramón Canosa',siguiente:'continuar',motivo:'marcha',viaje:'regreso',prioridad:'carril'})
+     a.fin=true;p.auto=null;p.estado='libre';continue
+    }
+   }
+   colocar(a)
+  }
+  for(let i=lista.length-1;i>=0;i--)if(lista[i].fin)lista.splice(i,1)
+ }
+ return {lista,plazas,paso,guardar:()=>({reloj,turno,proxima,lista:lista.map(({via,p,...a})=>({...a,peaton:{...a.peaton,a:{}}}))})}
+}

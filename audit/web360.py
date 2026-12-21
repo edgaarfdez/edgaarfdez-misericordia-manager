@@ -68,6 +68,8 @@ def ejercicio(b,version,movil=False):
         print('DENSIDAD',p.evaluate('[__ciudad35().vecinos.total,__ciudad35().vehiculos.length]'))
     ver(0,'capilla')
     ver(1,'puente')
+    if not base:
+        for i,k in [(16,'escalera'),(5,'templo'),(31,'valla'),(36,'jardines'),(40,'estacion'),(41,'abside'),(3,'plaza'),(1,'puente2')]:ver(i,k)
     # El diagnóstico propio fuerza 60 dibujos, descarta el salto de cámara en cada destino.
     click('layers')
     with p.expect_download(timeout=190000) as down:click('bench')

@@ -92,13 +92,6 @@ export function paseo14(b,fine){
   const n=Math.ceil(L/2.5)
   if(fine)for(let k=0;k<n;k++)B(x+(u-x)*k/n,.2,z+(v-z)*k/n,.03,.008,.53,0x72695d,a)
  }
- for(const [i,[x,z,a]] of gis.cars.entries()){
-  const body=[0x495e70,0xc2c5c6,0xe8e5e0,0x943935,0x41444b,0x637981][i%6]
-  B(x,.12,z,4.16,.71,1.77,body,a);B(x,.83,z,2.72,.55,1.58,blue,a)
-  B(x,1.38,z,2.51,.1,1.6,body,a)
-  if(fine)for(let d of [-1,1])for(let t of [-1,1])
-   B(x+Math.cos(a)*d*1.35-Math.sin(a)*t*.82,-.06,z+Math.sin(a)*d*1.35+Math.cos(a)*t*.82,.51,.51,.21,0x272d2e,a)
- }
 }
 export function coronacion(b){
  const B=b.block

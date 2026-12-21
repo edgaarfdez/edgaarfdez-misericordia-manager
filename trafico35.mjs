@@ -1,5 +1,6 @@
 // Motor continuo de circulación. Las coordenadas de las prolongaciones se
 // obtienen en audit/carriles35.mjs. Horarios y prioridades son de juego.
+import {estacion} from './estacion36.mjs'
 import {vias} from './movilidad33.mjs'
 import {regular,fase} from './trafico34.mjs'
 import datos from './carriles35.json' with {type:'json'}
@@ -9,7 +10,11 @@ function via(id,...tramos){
  const puntos=[]
  let largo=0
  for(const tramo of tramos)for(const p of tramo){
-  const [x,y,z]=Array.isArray(p)?p.map(v=>v/1000):[p.x,p.y,p.z]
+  let [x,y,z]=Array.isArray(p)?p.map(v=>v/1000):[p.x,p.y,p.z]
+  if(z>310&&z<490&&x< -48&&x> -80){
+   const w=Math.min(1,(z-310)/12,(490-z)/12)
+   x+=(id==='Ramón Canosa'?-.415:.415)*w
+  }
   if(puntos.length){
    const d=dist({x,z},puntos.at(-1))
    if(d<.003)continue
@@ -47,8 +52,10 @@ const dosRuedas=t=>['bicicleta','moto','ciclomotor'].includes(t)
 function situar(a,i,s){
  a.i=i;a.via=vias35[i];a.s=s;a.p=a.via.en(s)
 }
-export function circulacion35(copia,metaInicial=60,controles=[]){
+export function circulacion35(copia,metaInicial=60,controles=[],suelo){
  const autos=[],plazas=[{id:'P2',estado:'libre',auto:null}],plaza=plazas[0]
+ const parking=suelo?estacion(ida,suelo,copia?.estacion):null
+ if(parking)plazas.push(...parking.plazas)
  const diagnostico={entradas:0,perdidos:0,aparcamientos:0,recogidas:0,bucles:0,alertas:0,servicios:0,reacciones:0,maxCola:0,atasco:0,huérfanos:0}
  let serial=0,t=0,proxima=0,turno=0,salidas=0,servicio=0,previoParking=-Infinity,regreso=null
  const calles=vias35.map(()=>[])
@@ -72,7 +79,7 @@ export function circulacion35(copia,metaInicial=60,controles=[]){
  }
  function guardar(){
   const lista=autos.map(({p,via,previo,...a})=>({...a}))
-  return {version:1,lista,serial,t,proxima,turno,salidas,servicio,previoParking:Number.isFinite(previoParking)?previoParking:null,
+  return {version:1,estacion:parking?.guardar(),lista,serial,t,proxima,turno,salidas,servicio,previoParking:Number.isFinite(previoParking)?previoParking:null,
    regreso:regreso&&{...regreso},plaza:{...plaza},diagnostico:{...diagnostico}}
  }
  if(copia?.version===1&&Array.isArray(copia.lista)&&copia.lista.length<=256&&copia.lista.every(a=>
@@ -95,7 +102,7 @@ export function circulacion35(copia,metaInicial=60,controles=[]){
   t+=dt
   const luz=m.luz||fase(t)
   const punta=!m.festivo&&(hora>=8&&hora<10||hora>=17&&hora<20)
-  const meta=Math.max(2,Math.min(240,Math.round((m.traficoMeta||60)*(hora<7||hora>=22?.28:punta?1.18:m.festivo?.86:1)*
+  const meta=Math.max(2,Math.min(240,Math.round((m.traficoMeta||60)*(hora<5?.055:hora<7?.055+.32*(hora-5):hora>=23?.11:hora>=21?.64-.265*(hora-21):punta?1.18:m.festivo?.86:1)*
    (m.verano?1.09:1)*(m.evento?.87:1)*(1-.13*(m.lluvia||0)))))
   if(regreso&&t>=regreso.t&&hora>=7&&hora<15&&!m.corte&&entrar(0,0,'utilitario',true,regreso))regreso=null
   if(t>=proxima&&autos.length<meta&&!m.corte){
@@ -149,7 +156,7 @@ export function circulacion35(copia,metaInicial=60,controles=[]){
    a.intermitente=maniobra?(i===2?1:-1):Math.abs(ang)>.32?Math.sign(ang):0
    const local=p.z<50&&p.x<110||p.z>485&&p.x<235
    const pequena=dosRuedas(a.tipo),bici=a.tipo==='bicicleta'
-   let vmax=maniobra?(i===4?1.12:1.66):curva?(pequena?3.8:3.37):local?5.42:8.64
+   let vmax=maniobra?(i===4?1.12:1.66):curva?(pequena?3.8:3.37):local?5.98:9.48
    const ta=lista[k+1]
    const abrir=ta?.urgente&&s-ta.s<38&&!maniobra
    if(abrir&&!a.abriendo)diagnostico.reacciones++
@@ -243,8 +250,14 @@ export function circulacion35(copia,metaInicial=60,controles=[]){
    }
   }
   for(let i=autos.length-1;i>=0;i--)if(autos[i].fin)autos.splice(i,1)
+  if(parking){
+   const antes=autos.length
+   parking.paso(dt,hora,autos,m.corte)
+   if(autos.length>antes)diagnostico.entradas+=autos.length-antes
+   else salidas+=antes-autos.length
+  }
   if(diagnostico.entradas-salidas!==autos.length)diagnostico.perdidos++
   if(plaza.auto!=null&&!autos.some(a=>a.id===plaza.auto))diagnostico.huérfanos++
  }
- return {autos,paso,lineas,guardar,diagnostico,plazas,vias:vias35,get salidas(){return salidas}}
+ return {parking,autos,paso,lineas,guardar,diagnostico,plazas,vias:vias35,get salidas(){return salidas}}
 }

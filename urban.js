@@ -78,6 +78,8 @@ export const places = [
   ["Bifurcación da Misericordia",-81,6,36,.28,.53],
   ["Ponte · acceso oeste", -59,310,38,-1.35,.49],
   ["Ponte · paso inferior", -71,488,39,-2.0,.38],
+  ["Estación · aparcamiento",44,475,62,1.3,.96],
+  ["San Francisco · ábside",86,668,45,.4,.7],
   ["Paseo · extremo sur", -452,99,111,-.1,.78],
 ];
 const colors = new Map(),
@@ -139,6 +141,13 @@ export function batch(opciones = {}) {
     const fuera = opciones.modelo || soloModelo ? { pos, rgb } : opciones.puente ? puente29(pos,rgb,anc,PASO,PASO_ANCLA) : desplazar(pos, rgb, anc, ALT, opciones.huecos);
     // Cortar las losas después de desplazar la cara para no rectificar el MDT.
     if(opciones.jardin){
+      // Adaptación del soporte, sin alterar los controles IGN ni la cota del templo.
+      for(let i=0;i<fuera.pos.length;i+=3){
+       const x=fuera.pos[i]-74.22,z=fuera.pos[i+2]-616.82
+       if(Math.abs(x)>11||Math.abs(z)>10)continue
+       const u=x*Math.cos(.23)-z*Math.sin(.23),v=x*Math.sin(.23)+z*Math.cos(.23)
+       if(Math.abs(u)<9.7&&v>=-8&&v<=3.9)fuera.pos[i+1]=Math.min(5.40,fuera.pos[i+1])
+      }
       const P=fuera.pos,C=fuera.rgb,N=P.length
       const emite={tri:(a,b,c,k)=>{
         if(!colors.has(k))colors.set(k,new T.Color(k).toArray())
@@ -405,7 +414,15 @@ function district(rows, fine) {
         pt(inner[i], ridge),
         roof,
       );
-      if (!fine || d < 2.1) continue;
+      if(d<2.1)continue
+      if(!fine){
+        const a=Math.atan2(s-v,r-u),N=Math.max(1,Math.floor(d/3.2))
+        for(let m=0;m<N;m++)for(let k=0;k<f;k++){
+          const l=(m+.5)/N
+          B(u+l*(r-u),top-(k+1)*h/f+.62,v+l*(s-v),1.08,1.57,.14,iron,a)
+        }
+        continue
+      }
       if (t <= 2 || church)
         B(
           (u + r) / 2,
@@ -432,7 +449,7 @@ function district(rows, fine) {
           if (t <= 2 || church) {
             B(X, y - 0.14, Z, 1.4, 0.15, 0.41, 0xeee7d9, a);
             B(X, y, Z, 0.069, church ? 4 : 1.55, 0.18, 0xe6d7bd, a);
-            if (n === f - 1 && !church)
+            if (n === f - 1 && !church && m===0)
               B(X, y - 0.68, Z, 1.16, 2.19, 0.18, 0x5b453a, a);
             if (!church && n === 1 && id % 2 === 0) {
               B(X, y - 0.2, Z, 1.89, 0.16, 1.22, 0xe6d7bd, a);

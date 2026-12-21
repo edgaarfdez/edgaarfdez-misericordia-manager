@@ -18,14 +18,14 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
    ["          Object.assign(goal,id==='altar'?{x:0,z:-4.2,y:capillaY+3.45,a:-.08,elev:.44,v:8.6}", "          Object.assign(goal,id==='altar'?{x:0,z:-4.6,y:2.4,a:0.06,elev:0.62,v:11}"],
    ["        if(id==='titular-ecce'||id==='titular-clemencia'){\n          view(false);roofs.toggle('capilla',true)\n          Object.assign(goal,id==='titular-ecce'?{x:2,z:-3.35,y:capillaY+1.9,a:-.79,elev:.42,v:3.3}:{x:1.55,z:-4.38,y:capillaY+1.9,a:-.19,elev:.38,v:3.5})\n          wake();return\n        }\n        if(id==='interior'||id==='altar'){", "        if(id==='interior'||id==='altar'){"],
 
-   // 0.35.0. Reconstruir para esta comparación la inscripción antigua de los claustros.
-   ["  // 0.35.0: la cubierta de los claustros de San Francisco permanece fija.\n", "  // 0.25.0: claustros del convento de San Francisco (galerías y patios desde la cámara isométrica).\n  {\n    roofs.register({\n      id: \"claustros-sf\", nombre: \"Claustros de San Francisco\", landmark: 11,\n      marco: SF, rect: [5.6, 68.6, -.8, 43.6],\n      suelo: cotaConvento(suelo), luz: 21, factor: 0.34, minCorte: 2.9, maxCorte: 7.4, poche: 0xe8e3d6,\n      ocultar: () => [city.part(\"r3394133\", \"cubierta\")],\n      cortar: () => [city.part(\"r3394133\", \"estructura\")],\n      mostrar: () => [],\n    });\n  }\n"],
+   // 0.36.0. Reconstruir para esta comparación la inscripción antigua de los claustros.
+   ["  // 0.36.0: la cubierta de los claustros de San Francisco permanece fija.\n", "  // 0.25.0: claustros del convento de San Francisco (galerías y patios desde la cámara isométrica).\n  {\n    roofs.register({\n      id: \"claustros-sf\", nombre: \"Claustros de San Francisco\", landmark: 11,\n      marco: SF, rect: [5.6, 68.6, -.8, 43.6],\n      suelo: cotaConvento(suelo), luz: 21, factor: 0.34, minCorte: 2.9, maxCorte: 7.4, poche: 0xe8e3d6,\n      ocultar: () => [city.part(\"r3394133\", \"cubierta\")],\n      cortar: () => [city.part(\"r3394133\", \"estructura\")],\n      mostrar: () => [],\n    });\n  }\n"],
    ["import { build } from \"./model\";", "import { SF } from \"./sanfrancisco\";\nimport { cotaConvento } from \"./convento\";\nimport { build } from \"./model\";"],
    ['import {ambiente34} from "./ambiente31"\n',''],
    ['    if(!menu&&!inside)ambiente34(scene,sky,sun,dt,range,f.radius,reduce,level)\n',''],
    // Revertir únicamente las conexiones de 0.33 antes de comprobar la huella histórica.
    ["Viveiro-0350.json", "Viveiro-0320.json"],
-   ["version: \"0.35.0\"", "version: \"0.32.0\""],
+   ["version: \"0.36.0\"", "version: \"0.32.0\""],
    ["    carrera(opciones){\n      if(peaton?.id!==opciones.perfil.id){\n        peaton?.destruir()\n        peaton=paseo32({city,scene,goal,wake,groups,...opciones})\n      }\n      window.__movilidad=()=>peaton.inspeccion(camera)\n      peaton.localizar(-1,12.5,16)\n    },\n    iniciarPaseo(t,destino){\n      stop();peaton.seleccionar(destino)\n    },\n    get vida(){return peaton},", "    iniciarPaseo(t){\n      view(false)\n      peaton=paseo32({city,scene,goal,wake,t,salir:salir32})\n    },"],
    ["      if(peaton?.elegir(ray)){start=null;return}", "      if(peaton){peaton.elegir(ray);start=null;return}"],
    ["      interactive = dirty && !reduce && !peaton?.enRuta;", "      interactive = dirty && !reduce;"],

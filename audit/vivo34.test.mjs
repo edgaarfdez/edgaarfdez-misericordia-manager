@@ -75,7 +75,7 @@ test('STOP, ceda, glorieta y fases con despeje peatonal',()=>{
  for(const tipo of ['ceda','glorieta']){
   assert(regular(tipo,2,2,true));assert(!regular(tipo,2,2,false))
  }
- assert.deepEqual([0,32,35,37,46,48].map(fase),['verde','ámbar','despeje','peatones','rojo','verde'])
+ assert.deepEqual([0,26,29,31,39,41].map(fase),['verde','ámbar','despeje','peatones','rojo','verde'])
  assert(!regular('semáforo',1,7,false,'ámbar'));assert(regular('semáforo',15,7,false,'ámbar'))
 })
 test('Sobre el puente, dos sentidos sin detenerse aunque se vea el final del tramo',()=>{

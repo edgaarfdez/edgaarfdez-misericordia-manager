@@ -22,7 +22,7 @@ export function personaje35({situar,poner,unir},n,p,j,dt,reloj,lod,anim){
  const correr=n.corre||(n.v>2.1&&!n.sentado),visita=/entrada|salida|acceso/.test(n.estado)
  const abrigo=abrigos[(i*3+(n.aspecto||0))%abrigos.length],pantalon=vaqueros[(i*4)%7]
  const suela=correr||juvenil||i%4===0?marfil:i%2?0x44332e:carbon
- const hablar=!!n.social,mesa=!!n.sentado,rapidez=Math.max(0,n.v||0)
+ const hablar=!!n.social,mesa=!!(n.sentado||n.banco36),rapidez=Math.max(0,n.v||0)
  const giro=n.giro||0
  // Tras salir del campo visual no se interpola desde la pose obsoleta.
  const nuevo=anim.t==null||Math.abs(reloj-anim.t)>dt+.25
@@ -136,6 +136,11 @@ export function vehiculo35(api,a,j,reloj,lod,anim){
  if(dosRuedas){moto(api,a,id,noche,bici,base,lod);return}
  const [ancho,largo,alto,c=base]=cotas[tipo]||cotas.turismo
  const w=ancho/2,d=largo/2,altoChasis=alto>1.8?.946:alto*.56
+ if(a.puerta){
+  const ang=a.puerta*1.12,x=-w-.49*sin(ang),z=.81-.49*cos(ang)
+  poner('caja',c,x,.62,z,.072,.63,.98,0,ang)
+  poner('caja',0x385563,x,1.12,z,.051,.37,.98,0,ang)
+ }
  const especial=tipo==='policía'||tipo==='ambulancia'||tipo==='bomberos'
  const caja=alto>1.8,trasera=caja||['suv','familiar','utilitario','policía'].includes(tipo)
  const franja=tipo==='policía'?marfil:tipo==='ambulancia'?0xbee637:tipo==='bomberos'?0xf1dca0:null
