@@ -102,7 +102,7 @@ El ensayo de referencia simula tres días desde el mediodía con 150 residentes,
 | Césped dentro de la capilla | La planta del módulo presupone muros interiores más gruesos. La nueva solera ocupa la huella original, con las coordenadas de las losas ajustadas y una única superficie activa. | Completada y verificada. 4.085 rayos, holgura mínima de 9,4 cm respecto al terreno, comprobación al abrir y cerrar y vistas de día y noche. |
 | Cubierta desmontable de los claustros | El control permitía separar una cubierta sin interior jugable. Se retiró la acción del panel y se bloqueó también en la API. | Completada y verificada. Se mantiene la selección del edificio. Capilla y Santa María siguen admitiendo desmontaje. |
 
-#La captura de la Xunta de Goberno en gallego muestra la fecha abreviada del reloj en inglés en Chrome Linux, aunque la cabecera y el acta se muestran en gallego. Falta asegurar un formato de fecha propio cuando el navegador no resuelve el idioma solicitado.
+La captura de la Xunta de Goberno en gallego muestra la fecha abreviada del reloj en inglés en Chrome Linux, aunque la cabecera y el acta se muestran en gallego. Falta asegurar un formato de fecha propio cuando el navegador no resuelve el idioma solicitado.
 
 ### Límites de la validación
 
