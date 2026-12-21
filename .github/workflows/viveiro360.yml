@@ -1,0 +1,44 @@
+name: Viveiro 0360
+on:
+  push:
+    branches: ['astra/0360-viveiro']
+    paths-ignore: ['**.md','**.csv','**.log']
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/entrega-0290/
+            !/blender-0280/
+            !/originales/
+      - uses: actions/checkout@v6
+        with:
+          ref: 6929e3a98cf9d6f4ad0ca472c52574b41cf79a44
+          path: base350
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Misericordia.html
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci && npm run build
+      - run: python -m pip install playwright pillow
+      - run: python -u audit/web360.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Viveiro-0360
+          path: |
+            revision360/
+            Misericordia.html
