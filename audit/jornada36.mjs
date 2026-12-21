@@ -8,7 +8,7 @@ import {circulacion35} from '../trafico35.mjs'
 import assert from 'node:assert/strict'
 const base=city.redPeatonal(),red=validar(base,json('pasos32.json')),s=fresh(),actor=caminante(red,s.presidente),ruta=recorrido(red)
 escalinata(red,suelo)
-let g=vecinos(red,null,172,base.bloqueo),c=circulacion35(null,60,[],suelo)
+let g=vecinos(red,null,172,base.bloqueo),c=circulacion35(null,60,[],suelo,red)
 const estados=new Set(),tipos=new Set(),h=.05
 let maxima=0,paradas=0,bloqueados=0,cola=0,llegada=null,noche=0,apertura=0,solapes=0,parado=0
 const muestra=()=>[g.gente.map(n=>[n.id,n.a.punto,n.estado,n.dentro,n.destino,n.amigos]),c.autos.map(a=>[a.id,a.i,a.s,a.v,a.estado]),g.visitas(),c.plazas.map(p=>[p.id,p.estado,p.auto]),c.parking.guardar()]
@@ -20,7 +20,7 @@ for(let i=1;i<=4320*20;i++){
  c.paso(h,j.hora,[actor,...g.gente.filter(n=>!n.dentro).map(n=>n.a)],()=>true,true,v)
  if(i===2400){
   const previo=muestra(),snap=JSON.stringify([g.guardar(),c.guardar()]),[p,q]=JSON.parse(snap)
-  g=vecinos(red,p,172,base.bloqueo);c=circulacion35(q,60,[],suelo)
+  g=vecinos(red,p,172,base.bloqueo);c=circulacion35(q,60,[],suelo,red)
   assert.deepEqual(muestra(),previo);console.log('RECUPERACIÓN',snap.length)
  }
  if(i%20)continue

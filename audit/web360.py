@@ -70,6 +70,9 @@ def ejercicio(b,version,movil=False):
     ver(1,'puente')
     if not base:
         for i,k in [(16,'escalera'),(5,'templo'),(31,'valla'),(36,'jardines'),(40,'estacion'),(41,'abside'),(3,'plaza'),(1,'puente2')]:ver(i,k)
+        ver(4,'santamaria')
+        click('layers');click('roof-list-santa-maria');click('close');p.wait_for_timeout(900);snap('bancos')
+        click('layers');click('roof-list-santa-maria');click('close')
         ver(5,'francisco')
         click('layers');click('roof-list-san-francisco');click('close');p.wait_for_timeout(800);snap('nave')
         click('layers');click('roof-list-san-francisco');click('close')

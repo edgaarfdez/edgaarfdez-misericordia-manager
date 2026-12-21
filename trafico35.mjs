@@ -52,9 +52,9 @@ const dosRuedas=t=>['bicicleta','moto','ciclomotor'].includes(t)
 function situar(a,i,s){
  a.i=i;a.via=vias35[i];a.s=s;a.p=a.via.en(s)
 }
-export function circulacion35(copia,metaInicial=60,controles=[],suelo){
+export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
  const autos=[],plazas=[{id:'P2',estado:'libre',auto:null}],plaza=plazas[0]
- const parking=suelo?estacion(ida,suelo,copia?.estacion):null
+ const parking=suelo?estacion(ida,suelo,copia?.estacion,red):null
  if(parking)plazas.push(...parking.plazas)
  const diagnostico={entradas:0,perdidos:0,aparcamientos:0,recogidas:0,bucles:0,alertas:0,servicios:0,reacciones:0,maxCola:0,atasco:0,huérfanos:0}
  let serial=0,t=0,proxima=0,turno=0,salidas=0,servicio=0,previoParking=-Infinity,regreso=null

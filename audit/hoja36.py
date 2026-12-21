@@ -4,7 +4,7 @@ from pathlib import Path
 import base64,io
 root=Path('revision360')
 for file in root.glob('*.jpg'):
-    if file.stem not in ["0360-"+k for k in "escalera templo valla jardines estacion abside nave plaza puente2 capilla".split()]:continue
+    if file.stem not in ["0360-"+k for k in "escalera templo valla jardines estacion abside nave bancos plaza hora0 hora3 puente2 capilla".split()]:continue
     im=Image.open(file)
     im.thumbnail((960,844))
     buf=io.BytesIO()

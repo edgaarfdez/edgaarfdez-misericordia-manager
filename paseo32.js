@@ -17,8 +17,8 @@ let red
 export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,groups,estado,noticia,persistir,abrir,iluminar}){
  red??=validar(city.redPeatonal(),datos)
  const portalSF=escalinata(red,suelo)
- const actor=caminante(red,perfil),grupo=new T.Group(),principal=persona(),gente=vecinos(red,estado().ciudad.vecinos,config.densidad,city.redPeatonal().bloqueo),trafico=circulacion35(estado().ciudad.trafico35,config.traficoMeta,[],suelo)
- // Un lote para todos los portales, con dintel y tirador.
+ const actor=caminante(red,perfil),grupo=new T.Group(),principal=persona(),gente=vecinos(red,estado().ciudad.vecinos,config.densidad,city.redPeatonal().bloqueo),trafico=circulacion35(estado().ciudad.trafico35,config.traficoMeta,[],suelo,red)
+ // Un lote dinámico para los portales del encuadre.
  const puertas=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial(),gente.viviendas.length*4)
  const pieza=new T.Object3D()
  let indice=0
@@ -30,6 +30,25 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   }
  }
  grupo.add(puertas)
+ const matrices=puertas.instanceMatrix.array.slice(),tintas=puertas.instanceColor.array.slice()
+ puertas.frustumCulled=false
+ function encuadrar(visible){
+  let j=0,k=0
+  for(const p of gente.viviendas){
+   if(visible({x:p.x,z:p.z,y:p.q.y+1},3)){
+    puertas.instanceMatrix.array.set(matrices.subarray(k*64,k*64+64),j*64)
+    puertas.instanceColor.array.set(tintas.subarray(k*12,k*12+12),j*12)
+    j++
+   }
+   k++
+  }
+  puertas.count=j*4
+  for(const attr of [puertas.instanceMatrix,puertas.instanceColor]){
+   attr.clearUpdateRanges()
+   if(j)attr.addUpdateRange(0,j*4*attr.itemSize)
+   attr.needsUpdate=true
+  }
+ }
  const visual=escena35(grupo,config)
  const visor=observatorio({t,goal,wake,contacto,soltar:salir,trafico,gente,config})
  function restaurar(){
@@ -212,6 +231,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   if(siguiendo)centrar()
   vida.dibujar(j,visitasHoy,event?.activa?event:null,dt,visible,cam,c.min)
   ui.actualizar(j,event,visitasHoy,camera,cam,gente.gente,actor)
+  encuadrar(visible)
   gente.estacion=traficoActivo?trafico.parking.lista:[]
   visual.dibujar(j,visitasHoy,gente,coches,dt,visible,cam,c.min,level)
   visor.actualizar(ahora)

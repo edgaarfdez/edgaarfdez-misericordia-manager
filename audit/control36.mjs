@@ -16,7 +16,7 @@ const {lista,atlas}=entradas(red,base.bloqueo)
 console.log('Atlas',JSON.stringify(atlas))
 const g=vecinos(red,null,172,base.bloqueo)
 console.log('Portales, residentes con portal, nombres únicos',lista.length,g.gente.filter(n=>n.hogar).length,new Set(g.gente.map(n=>n.nombre)).size)
-const c=circulacion35(null,60,[],suelo),estados=new Set(),activas=new Set()
+const c=circulacion35(null,60,[],suelo,red),estados=new Set(),activas=new Set()
 let puertas=0,min=Infinity
 for(let i=0;i<24000;i++){
  c.paso(.05,12)

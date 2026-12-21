@@ -1,6 +1,10 @@
 import gis from './ribeira14.json' with {type:'json'}
 // Plazas de la batería cartografiada. Una reserva de maniobra en el vial común.
-export function estacion(via,suelo,copia){
+export function estacion(via,suelo,copia,red){
+ const origen=red?.cerca(39.14,503.77,2)
+ const destinos=origen?[...red.nodos.values()].filter(q=>q.grupo===origen.grupo&&q.nivel==='calle'&&Math.hypot(q.x-origen.x,q.z-origen.z)>24):[]
+
+
  const distancia=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
  const punto=(x,z)=>({x,z,y:suelo(x,z)+.07})
  const calle=(u,v)=>punto(.92*u+.39*v,470-.39*u+.92*v)
@@ -24,8 +28,11 @@ export function estacion(via,suelo,copia){
   const ruta=tramo([cruce,medio,acceso,boca,punto(pasillo.x+.85,pasillo.z+2),punto(pasillo.x+.45*u+.22,pasillo.z+.45*v+.5),fin])
   const salida=tramo([ruta.en(ruta.largo-4.6),boca,acceso,medio,union])
   const puerta=punto(x-v*1.14,z+u*1.14)
-  const llegada=calle(5+i%10*3.1,38+Math.floor(i/10)*1.12)
-  const pie=tramo([punto(x-v*.38,z+u*.38),puerta,punto(puerta.x-4.6*u,puerta.z-4.6*v),boca,calle(eje,37),llegada])
+  // Repartir a los viajeros por destinos diferentes de la red de la estación.
+  const final=destinos.length?destinos[Math.floor(i*destinos.length/gis.cars.length)]:null
+  const salidaPie=final&&red.ruta(origen.id,final.id)
+  const recorrido=salidaPie?salidaPie.camino.map(id=>red.nodos.get(id)):[calle(5+i%10*3.1,38+Math.floor(i/10)*1.12)]
+  const pie=tramo([punto(x-v*.38,z+u*.38),puerta,punto(puerta.x-4.6*u,puerta.z-4.6*v),boca,calle(eje,37),...recorrido])
   return {id:'E'+(i+1),ruta,salida,pie,estado:'libre',auto:null}
  })
  const lista=copia?.lista??[],plaza=a=>plazas[a.indice]

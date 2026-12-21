@@ -235,6 +235,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    }
    return
   }
+  if(!salida&&cederAcceso(n,dest,dt*1.08)){n.v=0;return}
   if(salida&&d<1.6){
    const siguiente={x:pos.x+(dest.x-pos.x)*Math.min(1,dt*1.08/d),z:pos.z+(dest.z-pos.z)*Math.min(1,dt*1.08/d)}
    if(proximos(pos).some(b=>b!==n&&!b.dentro&&d2(siguiente,b.a.punto)<.57**2&&d2(siguiente,b.a.punto)<d2(pos,b.a.punto))){
@@ -247,6 +248,12 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   const t=Math.max(0,1-dist(pos,p.dest)/dist(p.q,p.dest))*(p.ys.length-1)
   const a=Math.floor(t)
   pos.y=p.ys[a]+((p.ys[a+1]??p.ys[a])-p.ys[a])*(t-a)
+ }
+ function cederAcceso(n,fin,paso){
+  const pos=n.a.punto,k=Math.min(1,paso/(dist(pos,fin)||1))
+  const siguiente={x:pos.x+k*(fin.x-pos.x),z:pos.z+k*(fin.z-pos.z)}
+  return proximos(pos).some(b=>b!==n&&!b.dentro&&Math.abs(b.a.punto.y-pos.y)<1.5&&
+   d2(siguiente,b.a.punto)<.59**2&&d2(siguiente,b.a.punto)<d2(pos,b.a.punto))
  }
  function direccion(n,q,dt){
   const p=n.a.punto,d=dist(p,q)
@@ -435,6 +442,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    if(casa&&(n.fase==='portal'||n.fase==='calle')){
     const entrando=n.fase==='portal',fin=entrando?{x:casa.x,z:casa.z,y:casa.q.y}:casa.q
     n.estado=entrando?'Entrada':'Salida'
+    if(cederAcceso(n,fin,dt*.95)){n.v=0;continue}
     if(!entrando&&dist(n.a.punto,fin)<1.6&&proximos(fin).some(b=>b!==n&&!b.dentro&&d2(fin,b.a.punto)<.55)){n.v=0;continue}
     if(direccion(n,fin,dt)){
      n.v=0;n.fase='libre'
