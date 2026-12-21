@@ -22,7 +22,7 @@ def ejercicio(b,version,movil=False):
     p.goto(url)
     def click(k):p.locator('[data-id="'+k+'"]').first.evaluate('b=>b.click()')
     def pausa():
-        p.evaluate('async()=>{for(let i=0;i<3;i++)await new Promise(requestAnimationFrame)}')
+        p.evaluate('async()=>{for(let i=0;i<2;i++)await new Promise(requestAnimationFrame)}')
     def snap(k):
         pausa()
         p.screenshot(path=str(out/(name+'-'+k+'.jpg')),quality=91)

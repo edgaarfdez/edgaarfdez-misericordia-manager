@@ -519,7 +519,7 @@ export function world(canvas, onSelect, marker) {
     groups.detail.visible = groups.detail.visible && level >= 1 && !chapelOpen;
     scene.fog.near=range+f.radius*.84
     scene.fog.far=range+f.radius*2.7
-    if(!menu&&!inside)ambiente34(scene,sky,sun,dt,range,f.radius,reduce)
+    if(!menu&&!inside)ambiente34(scene,sky,sun,dt,range,f.radius,reduce,level)
     setTide(reduce?0:t,night,level)
     atmosfera(scene,f.x,now.y,f.z,v,reduce?0:t,level,!menu&&!inside)
     if(!menu&&!reduce&&!inside&&(ambiente.lluvia||Math.abs(now.z-314)<256&&now.x>-585&&now.x<420)&&!tideTimer){

@@ -38,3 +38,4 @@ for(let i=1;i<=4320*20;i++){
 }
 console.log('72 h',JSON.stringify({segundos:(performance.now()-t)/1000,estados:[...estados],tipos:[...tipos],maxima,cola,paradas,bloqueados,solapes,llegada,noche,apertura,parado,peatones:g.datos(),vial:c.diagnostico,salidas:c.salidas}))
 assert.equal(c.diagnostico.perdidos+c.diagnostico.bucles+c.diagnostico.huérfanos+g.datos().bucles,0)
+assert.ok(llegada&&noche>100&&parado>100&&c.diagnostico.recogidas>0&&c.diagnostico.atasco===0&&paradas===0&&c.salidas>400)

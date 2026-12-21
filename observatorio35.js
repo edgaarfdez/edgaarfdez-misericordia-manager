@@ -1,5 +1,10 @@
 // La ficha se alimenta de las mismas entidades que recorre la cámara.
 const glosario={
+ jubilación:'xubilación',encuentro:'encontro',camino:'camiño',cortejo:'cortexo',estudios:'estudos',
+ transporte:'transporte',hostelería:'hostalaría',terraza:'terraza',conduciendo:'conducindo',
+ esperando:'agardando',estacionar:'estacionar',saliendo:'saíndo',aparcando:'aparcando',detenido:'detido',
+ servicio:'servizo',urgente:'urxente',incorporación:'incorporación',maniobra:'manobra',esperar:'agardar',
+ al:'ao',dejar:'deixar',paso:'paso',fuera:'fóra',del:'do',coche:'coche',
  niño:'neno',niña:'nena',adulto:'adulto',mayor:'maior',jubilado:'xubilado',jubilada:'xubilada',
  vecino:'veciño',vecina:'veciña',deportista:'deportista',estudiante:'estudante',escolar:'escolar',
  comercio:'comercio',trabajo:'traballo',regreso:'volta',compras:'compras',descanso:'descanso',
@@ -75,7 +80,12 @@ export function observatorio({t,goal,wake,contacto,soltar,trafico,gente,config})
   const calle=gente.gente.filter(n=>!n.dentro)
   h(t('En la calle','Na rúa'))
   row(t('Peatones · residentes','Peóns · residentes'),calle.length+' / '+gente.gente.length)
+  const d=gente.datos()
+  row(t('En casa','Na casa'),d.enCasa)
+  row(t('Conversaciones iniciadas','Conversas iniciadas'),d.conversaciones)
   row(t('Vehículos en marcha','Vehículos en marcha'),trafico.autos.filter(a=>a.v>.05).length)
+  row(t('En espera más de 3 s','En espera máis de 3 s'),d.bloqueados)
+  row(t('Salidas del mapa','Saídas do mapa'),trafico.salidas)
   p(t('Toca una persona o un vehículo en el mapa, o elige aquí a quién seguir.','Toca unha persoa ou un vehículo no mapa, ou escolle aquí a quen seguir.'))
   function selector(label,lista,id){
    if(!lista.length)return

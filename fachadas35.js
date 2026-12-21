@@ -145,6 +145,7 @@ export function actividad35(vecinos,min){
  }
 }
 
+export const simple35={value:0}
 export const entorno35={value:new T.Vector4(12,1,1,1)}
 export const estacion35={value:new T.Vector3(1,1,1)}
 const comun=`
@@ -152,9 +153,10 @@ const comun=`
  varying vec4 tipo35;
  uniform vec4 meteo34, entorno35;
  uniform vec3 estacion35;
+ uniform float simple35;
 `
 export function acabados35(shader,meteo){
- Object.assign(shader.uniforms,{meteo34:meteo,entorno35,estacion35,actividad35:{value:texturaActividad()},suelo35:{value:texturaLuz()},detalle35:{value:detalle()}})
+ Object.assign(shader.uniforms,{meteo34:meteo,simple35,entorno35,estacion35,actividad35:{value:texturaActividad()},suelo35:{value:texturaLuz()},detalle35:{value:detalle()}})
  shader.vertexShader=comun+'attribute vec2 acabado35;\n'+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
   lugar35=position;normal35=normal;
   tipo35=vec4(floor(acabado35.x*.25),acabado35.y/255.,mod(acabado35.x,2.),mod(floor(acabado35.x*.5),2.));
@@ -165,6 +167,15 @@ export function acabados35(shader,meteo){
  shader.fragmentShader=comun+'uniform sampler2D suelo35, detalle35, actividad35;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
  {
   float tipo=floor(tipo35.x+.5),noche=meteo34.y,lluvia=meteo34.x;
+  // En vista amplia y calidad baja solo se conservan iluminación, color estacional y humedad.
+  if(simple35>.5){
+   float turno=tipo35.y, hora=entorno35.x;
+   float luz=tipo==3.?1.6:tipo==1.?step(.33,turno)*step(5.5+3.2*turno,hora)*step(hora,21.4+3.8*turno)*.65:
+     tipo==2.?step(8.1+1.6*turno,hora)*step(hora,20.+turno*2.)*.93:0.;
+   outgoingLight+=vec3(.98,.61,.27)*luz*noche;
+   if(tipo==4.)outgoingLight*=mix(vec3(1.),estacion35,entorno35.y);
+   outgoingLight*=1.-.2*lluvia*abs(normal35.y);
+  }else{
   vec3 N=abs(normal35);
   vec2 uv=N.y>.6?lugar35.xz:vec2(N.x>N.z?lugar35.z:lugar35.x,lugar35.y);
   vec4 tejido=texture2D(detalle35,uv*.27);
@@ -223,6 +234,7 @@ export function acabados35(shader,meteo){
    outgoingLight+=vec3(.59,.34,.12)*suelo.r*smoothstep(.27,.65,noche)*(.48+charco*entorno35.z);
   }else{
    outgoingLight*=1.+.13*grano+.048*(tejido.g-.5);
+  }
   }
  }
  #include <opaque_fragment>`)

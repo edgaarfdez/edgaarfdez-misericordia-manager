@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {actividad35,superficieLote,acabados35,entorno35,estacion35} from './fachadas35.js'
+import {simple35,actividad35,superficieLote,acabados35,entorno35,estacion35} from './fachadas35.js'
 // Controles de inspección visual. Sin efecto sobre calendario ni carrera.
 export const ambiente={lluvia:false,marea:'auto',vegetacion:1,reflejos:1}
 let gotas,tiempo={value:0}
@@ -52,7 +52,8 @@ const intensidad=v=>T.MathUtils.clamp(Number(v??1),0,1)
 let brillo=1,cubierto=.1,niebla=0,tiempo34=0
 ambiente.humedad=0
 const tono=new T.Color()
-export function ambiente34(scene,sky,sun,dt,range,radius,reduce){
+export function ambiente34(scene,sky,sun,dt,range,radius,reduce,level){
+ simple35.value=level===0&&radius>28?1:0
  const j=ambiente.objetivo
  if(!j)return
  const k=1-Math.exp(-dt*3.1)

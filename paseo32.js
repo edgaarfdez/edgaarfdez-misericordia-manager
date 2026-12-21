@@ -14,11 +14,11 @@ import {persona} from './figuras33.mjs'
 let red
 export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,groups,estado,noticia,persistir,abrir,iluminar}){
  red??=validar(city.redPeatonal(),datos)
- const actor=caminante(red,perfil),grupo=new T.Group(),principal=persona(),gente=vecinos(red,estado().ciudad.vecinos,config.densidad,city.redPeatonal().bloqueo),trafico=circulacion35(estado().ciudad.trafico35)
+ const actor=caminante(red,perfil),grupo=new T.Group(),principal=persona(),gente=vecinos(red,estado().ciudad.vecinos,config.densidad,city.redPeatonal().bloqueo),trafico=circulacion35(estado().ciudad.trafico35,config.traficoMeta)
  const visual=escena35(grupo,config)
  const visor=observatorio({t,goal,wake,contacto,soltar:salir,trafico,gente,config})
- const camara=estado().ciudad.camara
  function restaurar(){
+  const camara=estado().ciudad.camara
   localizar(-1,12.5,16)
   if(camara&&['x','y','z','v','a','elev'].every(k=>Number.isFinite(camara[k]))&&camara.v>0&&camara.v<=800)
     for(const k of ['x','y','z','v','a','elev'])goal[k]=camara[k]
@@ -119,22 +119,9 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
  function actualizar(ahora,cam,noche,level,camera){
   const bruto=ultimo?Math.max(0,Math.min(3,(ahora-ultimo)/1000)):0
   ultimo=ahora
-  const s=estado(),c=s.ciudad,dt=bruto*c.vel,j=avanzar(s,bruto)
-  const hora=j.hora,event=procesion(s,j,ruta),activo=event?.activa?event:null
+  const s=estado(),c=s.ciudad,dt=bruto*c.vel
+  let j=jornada(s),event=procesion(s,j,ruta)
 
-  const etapa=event?.etapa??-1
-  if(etapa!==anteriorEtapa){
-   anteriorEtapa=etapa
-   if(event)ui.anunciar(event)
-   if(etapa===7&&c.ultimo!==j.d){
-    const g=c.grupos[0];g.actos++;g.reputacion=Math.min(100,g.reputacion+2);c.ultimo=j.d
-   }
-  }
-
-  if((j.luz<.31)!==noche)iluminar(j.luz<.31)
-  ambiente.vegetacion=config.vegetacion35??1;ambiente.reflejos=config.reflejos35??1
-  ambiente.vecinos=gente.gente;ambiente.objetivo=j;ambiente.min=c.min;ambiente.lluvia=j.lluvia>.01||ambiente.humedad>.04
-  const vial={vecinos:gente.gente,traficoMeta:config.traficoMeta,luz:j.luzVial,lluvia:j.lluvia,corte:activo?.corte,evento:activo,festivo:j.festivo,verano:j.verano}
   const visible=(q,m=0)=>{
    proy.set(q.x,q.y+.8,q.z).project(camera)
    return Math.abs(proy.x)<1+(m+1)/camera.right&&Math.abs(proy.y)<1+(m+1)/camera.top
@@ -147,10 +134,15 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   const pasos=Math.floor((acumulado+1e-8)/.05)
   acumulado-=pasos*.05
   let avanzo=false
-  for(let i=0;i<pasos;i++){
+  const vial={vecinos:gente.gente,traficoMeta:config.traficoMeta}
+  for(let i=0;i<pasos&&c.vel;i++){
    const h=.05
+   j=avanzar(s,h/c.vel)
+   event=procesion(s,j,ruta)
+   vial.evento=event?.activa?event:null
+   vial.corte=vial.evento?.corte;vial.luz=j.luzVial;vial.lluvia=j.lluvia;vial.festivo=j.festivo;vial.verano=j.verano
    gente.paso(h,j,actor,coches,limite,vial)
-   trafico.paso(h,hora,[actor,...gente.gente.filter(n=>!n.dentro).map(n=>n.a)],visible,traficoActivo,vial)
+   trafico.paso(h,j.hora,[actor,...gente.gente.filter(n=>!n.dentro).map(n=>n.a)],visible,traficoActivo,vial)
    const q=actor.cola[0],p=actor.punto
    if(!q){velocidad=0;continue}
    giro=Math.atan2(q.x-p.x,q.z-p.z)
@@ -173,6 +165,18 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    velocidad=Math.min(meta,velocidad+h*4.8)
    actor.avanzar(h*velocidad*marcha);avanzo=true
   }
+  const etapa=event?.etapa??-1
+  if(etapa!==anteriorEtapa){
+   anteriorEtapa=etapa
+   if(event)ui.anunciar(event)
+   if(etapa===7&&c.ultimo!==j.d){
+    const g=c.grupos[0];g.actos++;g.reputacion=Math.min(100,g.reputacion+2);c.ultimo=j.d
+   }
+  }
+
+  if((j.luz<.31)!==noche)iluminar(j.luz<.31)
+  ambiente.vegetacion=config.vegetacion35??1;ambiente.reflejos=config.reflejos35??1
+  ambiente.vecinos=gente.gente;ambiente.objetivo=j;ambiente.min=c.min;ambiente.lluvia=j.lluvia>.01||ambiente.humedad>.04
   coste+=performance.now()-inicioPaso;iteraciones+=pasos
   if(ahora>proximo&&dt){persistir();proximo=ahora+12000}
   const visitasHoy=gente.visitas()
@@ -190,12 +194,12 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    if(!actor.cola.length||ahora-ultimoGuardado>2500){guardarPos();ultimoGuardado=ahora}
   }
   if(siguiendo)centrar()
-  vida.dibujar(j,visitasHoy,activo,dt,visible,cam,c.min)
+  vida.dibujar(j,visitasHoy,event?.activa?event:null,dt,visible,cam,c.min)
   ui.actualizar(j,event,visitasHoy,camera,cam,gente.gente,actor)
   visual.dibujar(j,visitasHoy,gente,coches,dt,visible,cam,c.min,level)
   visor.actualizar(ahora)
   if(dt)sirena35(coches,cam)
-  if(!timer)timer=setTimeout(()=>{timer=0;wake()},cam.v>240?280:level?32:55)
+  if(!timer)timer=setTimeout(()=>{timer=0;wake()},cam.v>240?120:level?16:32)
  }
  function elegir(ray){
   const visibles=[]

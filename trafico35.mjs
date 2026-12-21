@@ -37,6 +37,7 @@ const [ida,vuelta,acceso,salida,reversa]=vias35
 const giro=cercania(ida,42,3.2),union=cercania(vuelta,43.9,5.13)
 const cruce=cercania(ida,36.8,4.23),ceder=cercania(salida,35.65,-.3)
 const lineas=[ida,vuelta].map(v=>cercania(v,-58.37,302.62)-4)
+const pasoP2=[cercania(ida,108.62,-19.22),cercania(vuelta,108.947,-17.363)]
 const cierre=[lineas[0],cercania(vuelta,-37,515)]
 const portales=['Rúa da Misericordia','Ramón Canosa']
 const servicios=['policía','ambulancia','bomberos']
@@ -109,14 +110,19 @@ export function circulacion35(copia,metaInicial=60,controles=[]){
   for(const a of autos)calles[a.i].push(a)
   for(const lista of calles)lista.sort((a,b)=>b.s-a.s)
   celdas.clear()
+  let pasoOcupado=false
   for(const b of personas){
    if(b.dentro)continue
    const r=b.punto??b.a?.punto
    if(!r)continue
+   if(b.pasoP2)pasoOcupado=true
    const k=clave(r)
    let celda=celdas.get(k)
    if(!celda)celdas.set(k,celda=[])
    celda.push(r)
+   // El paso se reserva al aproximarse al bordillo, antes de que el
+   // peatón entre en la calzada. Si ya está encima el coche despeja.
+   if(b.cruce)celda.push({x:b.cruce.x,y:b.cruce.y,z:b.cruce.z,reserva:true})
   }
   // Cuadrícula para proximidad peatonal y precedente por carril. El coste no
   // depende del producto del número de peatones y el número de vehículos.
@@ -168,6 +174,8 @@ export function circulacion35(copia,metaInicial=60,controles=[]){
      if(ctrl.tipo==='stop'&&x<=.04&&a.v<.05)a.stop=n
      if(regular(ctrl.tipo,x,a.v,ctrl.ocupado?.(a,autos)??false,luz,a.stop===n))limite(x,ctrl.tipo)
     }
+    const alPaso=pasoP2[i]-s
+    if(pasoOcupado&&alPaso>4&&alPaso<34)limite(alPaso-5.3,'peatón')
     const l=lineas[i]-s
     if(l>=0&&l<45){
      a.prioridad=luz
@@ -201,7 +209,7 @@ export function circulacion35(copia,metaInicial=60,controles=[]){
      const X=r.x-p.x,Z=r.z-p.z
      if(Math.abs(r.y-p.y)>1.9||Math.abs(X)+Math.abs(Z)>33)continue
      const delante=(X*(q.x-p.x)+Z*(q.z-p.z))/d
-     if(delante>0&&dist(via.en(s+signo*delante),r)<radio)limite(delante-(pequena?2.16:3.53),'peatón')
+     if(delante>(r.reserva?(pequena?1.85:3.25):0)&&dist(via.en(s+signo*delante),r)<(r.reserva?1.48:radio))limite(delante-(pequena?3.15:4.45),'peatón')
     }
    }
    a.objetivo=Math.min(vmax,Math.sqrt(Math.max(0,5.4*libre)))

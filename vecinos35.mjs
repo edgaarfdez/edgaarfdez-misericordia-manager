@@ -238,8 +238,14 @@ export function vecinos(red,guardado,limite=150,bloqueo){
  }
  function sentarse(n,dt){
   const a=asientos[n.asiento],salida=n.fase==='levantarse'
-  if(!direccion(n,salida?nodos.get(a.nodo):a,dt))return
-  if(salida){liberar(n);n.fase='libre';return}
+  // Salir por el lado propio de la mesa, sin converger en el centro.
+  const base=nodos.get(a.nodo)
+  const destino=salida?{x:a.x*.38+base.x*.62,y:base.y,z:a.z*.38+base.z*.62}:a
+  if(salida&&dist(n.a.punto,base)<1.22&&proximos(n.a.punto).some(b=>b!==n&&d2(destino,b.a.punto)<.6**2)){
+   liberar(n);n.fase='libre';n.estado='Paseo';return
+  }
+  if(!direccion(n,destino,dt))return
+  if(salida){liberar(n);n.estado='Paseo';n.fase='libre';return}
   n.fase='sentado';n.estado=a.tipo==='banco'?'Descanso':'Terraza';n.v=0;n.sentado=true;n.giro=a.giro
   n.espera=28+azar()*47;metricas.asientos++
   const b=gente[asientos[n.asiento^1].ocupante-1]
@@ -261,7 +267,8 @@ export function vecinos(red,guardado,limite=150,bloqueo){
  function peaton(n,dt,j,auto){
   const pos=n.a.punto
   let q=nodos.get(n.ruta[n.indice])
-  while(q&&dist(q,pos)<(n.indice===n.ruta.length-1?.55:.82)){
+  const atrio=Math.abs(pos.x)<6&&pos.z>11&&pos.z<16
+  while(q&&dist(q,pos)<(atrio&&n.bloqueo>.8?1.18:n.indice===n.ruta.length-1?.55:.82)){
    n.nodo=q.id;q=nodos.get(n.ruta[++n.indice])
   }
   if(!q){if(n.actividad==='p2'){n.fase="hastaP2";return}finViaje(n,j,auto);return}
@@ -273,9 +280,14 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    else if(sep>2.3)velocidad*=1.08
   }
   const origen=nodos.get(n.nodo),l=dist(q,origen)||1
-  const ancho=origen.nivel==='tablero'?.47:.79
+  const ceder=n.bloqueo>.65&&n.bloqueo<3.6&&cercaPrioritario()
+  function cercaPrioritario(){return proximos(pos).some(b=>b!==n&&!b.dentro&&(b.id??0)<n.id&&d2(pos,b.a.punto)<1.02)}
+  const ancho=origen.nivel==='tablero'?.47:atrio||ceder?1.12:.79
   const margen=n.indice===n.ruta.length-1?.21:.36
   const tx=q.x+margen*(q.z-origen.z)/l,tz=q.z-margen*(q.x-origen.x)/l
+  n.a.cruce=q
+  // La travesía de la senda OSM 396237308 abarca los dos sentidos.
+  n.a.pasoP2=Math.abs(q.x-108.7)<1.55&&Math.abs(q.z+18.28)<3.15
   const d=Math.hypot(tx-pos.x,tz-pos.z)||1,dx=(tx-pos.x)/d,dz=(tz-pos.z)/d
   let lado=0
   const cerca=proximos(pos)
@@ -294,14 +306,14 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   const v=Math.min(velocidad,n.v+dt*3.4),paso=Math.min(d,v*dt)
   let ox=0,oz=0
   // Preferencia por la derecha y giro progresivo. El segundo lado se prueba sólo si el primero no cabe.
-  const opciones=lado?[lado*.53,0,lado*1.14,-lado*1.12,lado*1.55,-lado*1.55]:[0,.62,-.62,1.3,-1.3,1.55,-1.55]
+  const opciones=ceder?[0,.65,-.65,1.3,-1.3,1.65,-1.65,2.1,-2.1,2.65,-2.65,3.14]:atrio&&n.bloqueo>.5?[0,.65,-.65,1.3,-1.3,1.59,-1.59,2,-2]:lado?[lado*.53,0,lado*1.14,-lado*1.12,lado*1.55,-lado*1.55]:[0,.62,-.62,1.3,-1.3,1.55,-1.55]
   for(const ang of opciones){
    const c=paso*Math.cos(ang),s=paso*Math.sin(ang)
    const x=pos.x+c*dx+s*dz,z=pos.z+c*dz-s*dx
    const l2=d2(q,origen)||1
    const k=Math.max(0,Math.min(1,((x-origen.x)*(q.x-origen.x)+(z-origen.z)*(q.z-origen.z))/l2))
    if((x-origen.x-k*(q.x-origen.x))**2+(z-origen.z-k*(q.z-origen.z))**2>ancho**2&&c<.95*paso)continue
-   if(bloqueo&&ang!==0&&bloqueo(x,z,q.nivel))continue
+   if(bloqueo&&ang!==0&&bloqueo(x,z,q.nivel)&&!bloqueo(pos.x,pos.z,q.nivel))continue
    let libre=true
    for(const b of cerca){
     if(b===n||b.dentro)continue
@@ -309,12 +321,16 @@ export function vecinos(red,guardado,limite=150,bloqueo){
     if(ll<.57**2&&ll<=d2(a,pos)){libre=false;break}
    }
    if(!libre)continue
-   for(const car of activos){
+   for(const b of activos){
+    const car=b.car
     const p=car.p
     if(Math.abs(x-p.x)>3||Math.abs(z-p.z)>3||Math.abs(pos.y-p.y)>1.65)continue
     if(n.conductor&&car===auto)continue
-    const l=(x-p.x)**2+(z-p.z)**2
-    if(l<2.36**2&&l<=d2(pos,p)){libre=false;break}
+    // Distancia al rectángulo orientado del vehículo. La rueda de una
+    // bicicleta no debe bloquear a quien cruza delante de su manillar.
+    const huella=(u,v)=>Math.max(Math.abs((u-p.x)*b.x+(v-p.z)*b.z)/b.largo,Math.abs((u-p.x)*b.z-(v-p.z)*b.x)/b.ancho)
+    const l=huella(x,z)
+    if(l<1&&l<=huella(pos.x,pos.z)){libre=false;break}
    }
    if(libre){ox=x-pos.x;oz=z-pos.z;break}
   }
@@ -333,8 +349,8 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    red.cerrar(q.id)
    const otra=red.ruta(n.nodo,n.meta)
    red.cerrar(q.id,false)
-   if(otra){n.ruta=otra.camino;n.indice=0;metricas.desvios++}
-   else if(!n.conductor&&n.actividad!=='casa'){
+   if(otra){n.ruta=otra.camino;n.indice=otra.camino.length>1?1:0;metricas.desvios++}
+   else if(!n.conductor&&!['casa','plaza','arco'].includes(n.actividad)){
     liberar(n);n.puerta=null;n.fase='libre';n.espera=azar()*2
    }
    n.bloqueo=0
@@ -349,7 +365,11 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   let auto
   for(const c of coches){
    if(c.plaza==='P2'&&c.estado==='aparcado')auto=c
-   if(c.p)activos.push(c)
+   if(c.p){
+    const u=c.via.en(c.s-.75),v=c.via.en(c.s+.75),d=dist(u,v)||1
+    const ligera=['moto','bicicleta','ciclomotor'].includes(c.tipo)
+    activos.push({car:c,x:(v.x-u.x)/d,z:(v.z-u.z)/d,largo:ligera?1.44:2.79,ancho:ligera?.7:1.2})
+   }
   }
   function registrar(n){
    const k=celda(n.a.punto)
@@ -359,6 +379,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   if(actor?.punto)registrar({a:actor})
   for(const n of gente)if(!n.dentro)registrar(n)
   for(const n of gente){
+   n.a.cruce=null;n.a.pasoP2=false
    const p=portales[n.puerta]
    if(n.dentro==='coche'){
     if(auto&&auto.pendiente!==false){
