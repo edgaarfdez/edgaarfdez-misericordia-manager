@@ -62,8 +62,11 @@ export function estacion(via,suelo,copia,red){
  function paso(dt,h,autos,corte){
   reloj+=dt
   const dia=h>=7&&h<22
+  const esperando=lista.filter(a=>a.estado==='espera').sort((a,b)=>b.espera-a.espera)[0]
+  const pendientes=lista.filter(a=>a.estado==='aparcado'&&reloj>a.hasta&&(dia||a.id%13===0))
+  const salidaPendiente=pendientes.sort((a,b)=>a.hasta-b.hasta)[0]
   let ocupado=lista.some(a=>['entrada','retroceso','incorporación'].includes(a.estado))
-  if(!ocupado&&!corte&&reloj>=proxima){
+  if(!ocupado&&!corte&&reloj>=proxima&&(!esperando||esperando.espera<15&&reloj-proxima>60)){
    const c=autos.find(a=>a.i===0&&!a.plaza&&['turismo','utilitario','familiar'].includes(a.tipo)&&a.s>=cruce.s&&a.s<cruce.s+1)
    const p=plazas.find((_,i)=>!plazas[(i+turno)%plazas.length].auto)
    if(c&&p){
@@ -90,8 +93,8 @@ export function estacion(via,suelo,copia,red){
     n.giro=Math.atan2(b.x-d.x,b.z-d.z)
     if(signo>0&&a.pie===p.pie.largo){fase(a,'aparcado');a.hasta=reloj+240+a.id%430}
     if(signo<0&&a.pie===.8)fase(a,'subir')
-   }else if(a.estado==='aparcado'&&reloj>a.hasta&&!lista.some(b=>b.estado==='regreso'||b.estado==='espera'||b.estado==='subir')&&(dia||a.id%13===0))fase(a,'regreso')
-   else if(a.estado==='espera'&&!ocupado){ocupado=true;fase(a,'retroceso')}
+   }else if(a===salidaPendiente&&lista.filter(b=>b.estado==='regreso'||b.estado==='espera'||b.estado==='subir').length<3&&!lista.some(b=>b.estado==='regreso'&&b.espera<23))fase(a,'regreso')
+   else if(a===esperando&&!ocupado){ocupado=true;fase(a,'retroceso')}
    else if(a.estado==='retroceso'){
     a.v=1.1;a.s=Math.max(p.ruta.largo-4.6,a.s-dt*a.v)
     if(a.s<=p.ruta.largo-4.6){a.s=0;fase(a,'incorporación')}
