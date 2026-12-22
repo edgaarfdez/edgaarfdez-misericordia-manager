@@ -7,12 +7,12 @@ alta -3.3350000000000004 vértices expuestos 0
 media -3.8075 vértices expuestos 1125
 baja -4.28 vértices expuestos 5757
 Muestras en planta 73304 conflictos 0 []
-calle:-484630:101900 545.6 m, búsqueda 12.75 ms
-calle:271120:84980 1092.6 m, búsqueda 3.25 ms
-tablero:-54017:310512 415.5 m, búsqueda 0.81 ms
-tablero:-61000:490689 180.6 m, búsqueda 0.34 ms
-inferior:-31360:488450 652.6 m, búsqueda 9.97 ms
-calle:-409200:572130 445 m, búsqueda 2.74 ms
-calle:-1355:13533 1031.4 m, búsqueda 10.47 ms
+calle:-484630:101900 545.6 m, búsqueda 2.74 ms
+calle:271120:84980 1092.6 m, búsqueda 2.60 ms
+tablero:-54017:310512 415.5 m, búsqueda 0.50 ms
+tablero:-61000:490689 180.6 m, búsqueda 0.13 ms
+inferior:-31360:488450 652.6 m, búsqueda 3.41 ms
+calle:-409200:572130 445 m, búsqueda 1.33 ms
+calle:-1355:13533 1031.4 m, búsqueda 4.55 ms
 NPC calle:-166270:481920 inferior:-31360:488450 inferior:-31360:488450 2121
 NPC inferior:-31360:488450 calle:-166270:481920 calle:-166270:481920 2121

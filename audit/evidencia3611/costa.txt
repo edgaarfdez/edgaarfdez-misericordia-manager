@@ -1,0 +1,17 @@
+n
+Ameixoá · paseo
+Ría · Landro
+Lodeiro · beira
+Xardíns de Noriega Varela
+Bifurcación da Misericordia
+Ponte · acceso oeste
+Ponte · paso inferior
+Estación · aparcamiento
+San Francisco · ábside
+Paseo · extremo sur
+fotogramas ms [3216.5, 3449.899999999994, 2616.600000000006, 3549.7999999999884]
+-costa {'x': 87.7, 'z': 466.4, 'a': -2.347, 'v': 111.52, 'elev': 0.575, 'y': 3.4653336448188674}
+fotogramas ms [1249.8999999999942, 1200, 1233.3000000000175, 1216.5999999999767]
+-baja {'x': 87.7, 'z': 466.4, 'a': -2.347, 'v': 111.52, 'elev': 0.575, 'y': 3.4653336448188674}
+fotogramas ms [1033.3000000000175, 1049.8999999999942, 1050, 1083.1999999999825]
+-alta {'x': 87.7, 'z': 466.4, 'a': -2.347, 'v': 111.52, 'elev': 0.575, 'y': 3.4653336448188674}

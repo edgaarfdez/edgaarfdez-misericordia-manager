@@ -1,0 +1,2 @@
+Mismo presidente, reloj, identidades y posiciones, vehículos y clima [True, True, True, True, True]
+Censo 172 172
