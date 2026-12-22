@@ -353,6 +353,15 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   if(salida&&dist(n.a.punto,base)<1.22&&proximos(n.a.punto).some(b=>b!==n&&d2(destino,b.a.punto)<.6**2)){
    liberar(n);n.fase='libre';n.estado='Paseo';return
   }
+  // El acceso al asiento también atraviesa la banda de circulación.
+  const pos=n.a.punto,k=Math.min(1,dt*.95/(dist(pos,destino)||1))
+  const siguiente={x:pos.x+k*(destino.x-pos.x),z:pos.z+k*(destino.z-pos.z)}
+  if(proximos(pos).some(b=>b!==n&&!b.dentro&&d2(siguiente,b.a.punto)<.59**2&&d2(siguiente,b.a.punto)<d2(pos,b.a.punto))){
+   n.v=0;n.esperaMesa=(n.esperaMesa||0)+dt
+   if(n.esperaMesa>3){liberar(n);n.fase='libre';n.esperaMesa=0;n.estado='Cambio de plan'}
+   return
+  }
+  n.esperaMesa=0
   if(!direccion(n,destino,dt))return
   if(salida){liberar(n);n.estado='Paseo';n.fase='libre';return}
   n.fase='sentado';n.estado=a.tipo==='banco'?'Descanso':'Terraza';n.v=0;n.sentado=true;n.giro=a.giro
@@ -386,6 +395,15 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    return
   }
   if(!q){if(n.actividad==='p2'){n.fase="hastaP2";return}finViaje(n,j,auto);return}
+  const enCruce=n.nodo.startsWith('costa368:cruce:')
+  // Reservar el tramo angosto antes de entrar. Evitar esperar dentro de la calzada.
+  if(!enCruce&&q.id.startsWith('costa368:cruce:')){
+   const ocupado=gente.some(b=>b!==n&&(b.nodo.startsWith('costa368:cruce:')||b.cruzandoHasta>tiempo))
+   if(ocupado||activos.some(({car})=>Math.abs(car.p.z-302.45)<3.45&&Math.abs(car.p.x+58)<4.4)){
+    n.estado='Paso de peatones';n.v=0;n.control=null;return
+   }
+   if(j.luzVial==='peatones')n.cruzandoHasta=tiempo+1.6
+  }
   // Entrar sólo en fase peatonal. Quien ya cruza termina de hacerlo.
   if(q.id.startsWith('costa368:cruce:')&&!n.nodo.startsWith('costa368:cruce:')&&j.luzVial&&j.luzVial!=='peatones'){
    if(n.estado!=='Semáforo')metricas.semaforos++
@@ -404,10 +422,10 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    else if(sep>2.3)velocidad*=1.08
   }
   const origen=nodos.get(n.nodo),l=dist(q,origen)||1
-  const ceder=(n.bloqueo>.65&&n.bloqueo<3.6||estancado>2)&&cercaPrioritario()
+  const ceder=estancado>2.65||(n.bloqueo>.65&&n.bloqueo<3.6||estancado>2)&&cercaPrioritario()
   function cercaPrioritario(){return proximos(pos).some(b=>b!==n&&!b.dentro&&(b.id??0)<n.id&&d2(pos,b.a.punto)<1.02)}
   const ancho=origen.nivel==='tablero'?.47:atrio||ceder?1.12:.79
-  const margen=n.indice===n.ruta.length-1?.21:.36
+  const margen=enCruce?.14:n.indice===n.ruta.length-1?.21:.36
   const tx=q.x+margen*(q.z-origen.z)/l,tz=q.z-margen*(q.x-origen.x)/l
   n.a.cruce=q
   // La travesía de la senda OSM 396237308 abarca los dos sentidos.
@@ -427,6 +445,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
     charla(n,b);return
    }
   }
+  if(enCruce)velocidad=Math.max(1.28,velocidad)
   const v=Math.min(velocidad,n.v+dt*3.4),paso=Math.min(d,v*dt)
   let ox=0,oz=0
   // Preferencia por la derecha y giro progresivo. El segundo lado se prueba sólo si el primero no cabe.
@@ -481,14 +500,14 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   }else{
    n.v=0;n.bloqueo+=dt;n.estado='Esperando'
   }
-  if(Math.max(n.bloqueo,estancado)>5+n.id%3){
+  if(Math.max(n.bloqueo,estancado)>6+n.id%3){
    n.control=null
    metricas.esperasLargas++
    const otra=red.ruta(n.nodo,n.meta,false,'desvio',q.id)
-   if(otra&&n.ultimoDesvio!==q.id){
+   if(otra&&n.ultimoDesvio!==q.id&&!enCruce){
     n.ultimoDesvio=q.id;n.ruta=otra.camino;n.indice=0;metricas.desvios++
    }
-   else if(!n.conductor){
+   else if(!n.conductor&&!enCruce){
     const salida=origen.salidas.find(([id])=>id!==q.id&&id!==n.atascoAnterior)
       ??origen.salidas.find(([id])=>id!==q.id)
     if(salida){
