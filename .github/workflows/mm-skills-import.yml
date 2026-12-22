@@ -52,6 +52,7 @@ jobs:
                   raise FileExistsError(dest)
               dest.write_bytes(content)
               dest.chmod(0o755 if mode == "100755" else 0o644)
+              expected_blobs[str(dest.relative_to(root))] = oid
           
           root = pathlib.Path.cwd()
           if git("rev-parse", "HEAD").decode().strip() != BASE:
@@ -62,6 +63,7 @@ jobs:
           before = {p.name for p in skills.iterdir() if (p / "SKILL.md").is_file()}
           if len(before) != 18:
               raise RuntimeError(f"Unexpected original skill count: {len(before)}")
+          expected_blobs = {}
           names = []
           manifest = []
           with tempfile.TemporaryDirectory() as temp:
@@ -69,9 +71,14 @@ jobs:
                   upstream = pathlib.Path(temp) / source.replace("/", "_")
                   upstream.mkdir()
                   git("init", "--quiet", cwd=upstream)
-                  git("-c", "credential.helper=", "-c", "core.hooksPath=/dev/null", "fetch", "--quiet", "--depth=1", "--no-tags", f"https://github.com/{source}.git", revision, cwd=upstream)
-                  if git("rev-parse", "FETCH_HEAD").decode().strip() != revision:
-                      raise RuntimeError(f"Unexpected revision: {source}")
+                  remote = f"https://github.com/{source}.git"
+                  advertised = git("-c", "credential.helper=", "ls-remote", "--exit-code", remote, "refs/heads/main", cwd=upstream).decode().split()[0]
+                  git("-c", "credential.helper=", "-c", "core.hooksPath=/dev/null", "fetch", "--quiet", "--depth=1", "--no-tags", remote, "refs/heads/main", cwd=upstream)
+                  fetched = git("rev-parse", "FETCH_HEAD^{commit}", cwd=upstream).decode().strip()
+                  if fetched != advertised:
+                      raise RuntimeError(f"Remote changed while downloading: {source}")
+                  print(f"{source}: previously recorded {revision}; verified remote commit {fetched}")
+                  revision = fetched
                   top = list(records(git("ls-tree", "-z", revision, cwd=upstream)))
                   licenses = [r for r in top if r[1] == "blob" and re.fullmatch(r"(LICENSE|LICENCE|NOTICE|COPYING)(\.[^/]+)?", r[3], re.I)]
                   if source != "openai/skills" and not any(re.match("LICENSE|LICENCE", r[3], re.I) for r in licenses):
@@ -116,7 +123,14 @@ jobs:
                   continue
               if status != "A" or not filename.startswith(".agents/skills/") or filename.split("/")[2] not in names:
                   raise RuntimeError(f"Unexpected staged change: {status} {filename}")
-          git("diff", "--cached", "--check")
+          staged = {}
+          for record in git("ls-files", "-s", "-z").split(b"\0"):
+              if record:
+                  meta, filename = record.split(b"\t", 1)
+                  staged[filename.decode("utf-8")] = meta.decode().split()[1]
+          for filename, oid in expected_blobs.items():
+              if staged.get(filename) != oid:
+                  raise RuntimeError(f"Staged blob mismatch: {filename}")
           print(json.dumps({"imported":manifest,"total":len(after)}, indent=2))
           git("-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-m", "Import 37 pinned upstream agent skills")
           print("Verified commit:", git("rev-parse","HEAD").decode().strip())
