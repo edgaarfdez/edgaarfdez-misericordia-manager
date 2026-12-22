@@ -32,12 +32,22 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
  grupo.add(puertas)
  const matrices=puertas.instanceMatrix.array.slice(),tintas=puertas.instanceColor.array.slice()
  puertas.frustumCulled=false
- function encuadrar(visible){
+ const bisagra=new T.Matrix4(),giroPuerta=new T.Matrix4(),hoja=new T.Matrix4()
+ function encuadrar(visible,delta){
+  const usando=new Set(gente.gente.filter(n=>n.fase==='portal'||n.fase==='calle').map(n=>n.hogar))
   let j=0,k=0
   for(const p of gente.viviendas){
+   p.abierta=Math.min(1,Math.max(0,(p.abierta||0)+(usando.has(p.id)?1:-1)*delta*1.9))
    if(visible({x:p.x,z:p.z,y:p.q.y+1},3)){
     puertas.instanceMatrix.array.set(matrices.subarray(k*64,k*64+64),j*64)
     puertas.instanceColor.array.set(tintas.subarray(k*12,k*12+12),j*12)
+    if(p.abierta){
+     const x=p.x-.53*Math.cos(p.a)-p.signo*.21*Math.sin(p.a)
+     const z=p.z-.53*Math.sin(p.a)+p.signo*.21*Math.cos(p.a)
+     bisagra.makeTranslation(x,0,z).multiply(giroPuerta.makeRotationY(p.signo*p.abierta*1.4))
+     bisagra.multiply(giroPuerta.makeTranslation(-x,0,-z))
+     for(let i=1;i<=3;i++)puertas.setMatrixAt(j*4+i,hoja.fromArray(matrices,k*64+i*16).premultiply(bisagra))
+    }
     j++
    }
    k++
@@ -231,7 +241,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   if(siguiendo)centrar()
   vida.dibujar(j,visitasHoy,event?.activa?event:null,dt,visible,cam,c.min)
   ui.actualizar(j,event,visitasHoy,camera,cam,gente.gente,actor)
-  encuadrar(visible)
+  encuadrar(visible,c.vel?pasos*.05:0)
   gente.estacion=traficoActivo?trafico.parking.lista:[]
   visual.dibujar(j,visitasHoy,gente,coches,dt,visible,cam,c.min,level)
   visor.actualizar(ahora)

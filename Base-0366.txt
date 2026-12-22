@@ -1,0 +1,13 @@
+1 12.02 En camino 14.7 171 0 0 0 60 0 reservada 186
+2 12.03 En camino 14.9 171 0 0 0 60 0 reservada 164
+3 12.05 En camino 15.7 169 0 0 0 60 1 reservada 212
+RECUPERACIÓN 185372
+180 15.00 En camino 95.0 167 0 0 0 36 47 ocupada 328
+360 18.00 En camino 314.4 165 0 1 0 47 57 libre 495
+540 21.00 En camino 523.4 167 0 1 0 58 91 libre 343
+720 24.00 En camino 448.8 94 77 0 0 7 145 libre 159
+900 3.00 En camino 198.2 20 151 0 0 3 153 libre 223
+1080 6.00 En camino 16.8 11 160 0 0 15 155 libre 302
+1260 9.00 En camino 90.0 169 2 0 0 52 167 reservada 436
+1440 12.00 Descanso 18.9 168 0 0 0 46 210 ocupada 296
+{"segundos":32.532693232,"nodos":6901,"tipos":["utilitario","turismo","suv","reparto","bicicleta","moto","taxi","ciclomotor","furgoneta","familiar","mantenimiento","policía","ambulancia","bomberos"],"inmovil":13,"contactos":0,"solapes":0,"bloqueados":4,"enHuella":283,"fuera":4,"pendientes":[1,3,4,5,6,25,33,81,89,145,153],"repetidos":[3,113],"noche":154,"apertura":436,"paradas":0,"ciclos":3,"peatones":{"entradas":43,"salidas":40,"conversaciones":102,"viajes":1061,"capilla":14,"bucles":0,"regresos":171,"desvios":3,"fallos":0,"esperasLargas":11,"recogidas":1,"asientos":31,"total":172,"activos":168,"enCasa":0,"bloqueados":0,"sinDestino":0,"proximidad":0,"maximo":2,"tiempo":1439.999999999238},"vial":{"entradas":256,"perdidos":0,"aparcamientos":2,"recogidas":1,"bucles":0,"alertas":0,"servicios":4,"reacciones":3,"maxCola":215.2500000000147,"atasco":0,"huérfanos":0},"salidas":210}

@@ -630,7 +630,7 @@ export function world(canvas, onSelect, marker) {
             new Blob(
               [
                 JSON.stringify({
-                  version: "0.36.0",
+                  version: "0.36.6",
                   gpuName,
                   mean,
                   mode,
@@ -640,7 +640,7 @@ export function world(canvas, onSelect, marker) {
               { type: "application/json" },
             ),
           );
-          a.download = "Viveiro-0360.json";
+          a.download = "Viveiro-0366.json";
           a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 30000);
           run = null;

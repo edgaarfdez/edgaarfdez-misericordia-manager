@@ -319,7 +319,7 @@ function draw() {
     menu.replaceChildren();
     let brand = el(menu, "div", null, "brand");
     el(brand,'i',null,'escudo34');
-    el(brand, "span", "Viveiro    /    Galicia    ·    0.36.0");
+    el(brand, "span", "Viveiro    /    Galicia    ·    0.36.6");
     let logo = el(menu, "h1", "Misericordia");
     el(logo, "span", "Manager");
     const options = {
@@ -725,7 +725,7 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.36.0");
+      h("Misericordia Manager · 0.36.6");
       p(
         "Relieve / Relevo · MDT50cm-cob3 y MDT02-cob2 · IGN/CNIG · CC BY 4.0 scne.es",
       );

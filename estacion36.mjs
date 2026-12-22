@@ -100,7 +100,9 @@ export function estacion(via,suelo,copia,red){
     if(a.s<=p.ruta.largo-4.6){a.s=0;fase(a,'incorporación')}
    }else if(a.estado==='incorporación'){
     const ceder=autos.some(b=>b.i===0&&Math.abs(b.s-union.s)<15)
-    a.v=ceder&&a.s>p.salida.largo-6?0:Math.min(3.5,a.v+dt*1.4)
+    const margen=p.salida.largo-a.s-6
+    const objetivo=ceder?Math.sqrt(4*Math.max(0,margen)):3.5
+    a.v=Math.min(3.5,a.v+dt*1.4,objetivo)
     a.s=Math.min(p.salida.largo,a.s+dt*a.v)
     if(a.s>=p.salida.largo&&!ceder){
      autos.push({id:a.id,conductor:a.conductor,tipo:a.tipo,color:a.color,i:0,s:union.s,via,p:via.en(union.s),v:3,objetivo:4,quieto:0,estado:'circulando',origen:'Estación',destino:'Ramón Canosa',siguiente:'continuar',motivo:'marcha',viaje:'regreso',prioridad:'carril'})

@@ -25,8 +25,8 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
    ['import {ambiente34} from "./ambiente31"\n',''],
    ['    if(!menu&&!inside)ambiente34(scene,sky,sun,dt,range,f.radius,reduce,level)\n',''],
    // Revertir únicamente las conexiones de 0.33 antes de comprobar la huella histórica.
-   ["Viveiro-0360.json", "Viveiro-0320.json"],
-   ["version: \"0.36.0\"", "version: \"0.32.0\""],
+   ["Viveiro-0366.json", "Viveiro-0320.json"],
+   ["version: \"0.36.6\"", "version: \"0.32.0\""],
    ["    carrera(opciones){\n      if(peaton?.id!==opciones.perfil.id){\n        peaton?.destruir()\n        peaton=paseo32({city,scene,goal,wake,groups,...opciones})\n      }\n      window.__movilidad=()=>peaton.inspeccion(camera)\n      peaton.localizar(-1,12.5,16)\n    },\n    iniciarPaseo(t,destino){\n      stop();peaton.seleccionar(destino)\n    },\n    get vida(){return peaton},", "    iniciarPaseo(t){\n      view(false)\n      peaton=paseo32({city,scene,goal,wake,t,salir:salir32})\n    },"],
    ["      if(peaton?.elegir(ray)){start=null;return}", "      if(peaton){peaton.elegir(ray);start=null;return}"],
    ["      interactive = dirty && !reduce && !peaton?.enRuta;", "      interactive = dirty && !reduce;"],

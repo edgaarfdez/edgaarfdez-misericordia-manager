@@ -129,7 +129,11 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
    celda.push(r)
    // El paso se reserva al aproximarse al bordillo, antes de que el
    // peatón entre en la calzada. Si ya está encima el coche despeja.
-   if(b.cruce)celda.push({x:b.cruce.x,y:b.cruce.y,z:b.cruce.z,reserva:true})
+   if(b.cruce){
+    const destino=clave(b.cruce)
+    if(!celdas.has(destino))celdas.set(destino,[])
+    celdas.get(destino).push({x:b.cruce.x,y:b.cruce.y,z:b.cruce.z,reserva:true})
+   }
   }
   // Cuadrícula para proximidad peatonal y precedente por carril. El coste no
   // depende del producto del número de peatones y el número de vehículos.

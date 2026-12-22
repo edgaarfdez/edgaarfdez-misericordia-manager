@@ -54,7 +54,8 @@ export function validar(red,datos){
   if(valor)cerrados.add(id);else cerrados.delete(id)
   cache.clear()
  }
- function ruta(a,b,sinEscaleras=false,modo='cache'){
+ function ruta(a,b,sinEscaleras=false,modo='cache',evitar=null){
+  if(evitar!==null)modo='desvio'
   const ori=nodos.get(a),fin=nodos.get(b),clave=[a,b,+sinEscaleras].join('|')
   if(!ori||!fin||ori.grupo!==fin.grupo||cerrados.has(b))return null
   if(modo==='cache'&&cache.has(clave))return cache.get(clave)
@@ -92,7 +93,7 @@ export function validar(red,datos){
     return result
    }
    for(const [v,l,t] of nodos.get(id).salidas){
-    if(cerrados.has(v)||sinEscaleras&&t==='steps'||(d.get(v)??Infinity)<=g+l)continue
+    if(v===evitar||cerrados.has(v)||sinEscaleras&&t==='steps'||(d.get(v)??Infinity)<=g+l)continue
     d.set(v,g+l);prev.set(v,id);push(v,g+l)
    }
   }
