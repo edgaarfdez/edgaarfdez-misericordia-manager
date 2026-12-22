@@ -1,3 +1,4 @@
+import {iniciales,rutina} from './necesidades3611.mjs'
 import {personalidad,anotar,encuentro,vinculo} from './relaciones3611.mjs'
 import {preparar,ocupar} from './propiedades3611.mjs'
 // Un segundo de marcha equivale a un minuto de calendario, como en la procesión.
@@ -44,7 +45,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   const candidatos=viviendas.filter(p=>p.q.grupo===q.grupo&&p.residentes.length+plazas<=p.capacidad).sort((a,b)=>d2(q,a.q)-d2(q,b.q))
   return candidatos[id%Math.min(7,candidatos.length)]
  }
- const descanso=(n,j,vial)=>!n.conductor&&(n.id>objetivo||!(vial?.evento&&n.rol==='cofrade')&&(j.hora>=22||j.hora<n.turno/60))
+ const descanso=(n,j,vial)=>!n.conductor&&(n.id>objetivo||!(vial?.evento&&n.rol==='cofrade')&&(j.min>=1320+n.id*17%47||j.min<n.turno))
  const parking=red.cerca(30.69,-12.4,1),trabajoP2=red.cerca(85.4,-5.62,1)
  for(const q of nodos.values()){
   if(!barrios.has(q.grupo))barrios.set(q.grupo,[])
@@ -82,7 +83,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   return mejor
  }
  function perfil(n){
-  personalidad(n)
+  personalidad(n);n.necesidades??=iniciales(n.id);n.animo??='Tranquilo'
   if(!n.trabajo&&n.edad<66&&n.rol!=='turista'){
    const q=nodos.get(n.centro)
    const p=viviendas.filter(v=>v.q.grupo===q.grupo&&v.uso==='vivienda'&&v.id!==n.hogar&&v.area>=65).sort((a,b)=>d2(a,q)-d2(b,q))[0]
@@ -103,7 +104,8 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    a:{punto:punto(q)},nodo:q.id,ruta:[],meta:null,indice:0,actividad:null,estado:'En camino',plan:'Paseo',destino:'Paseo',proxima:'Casa',medio:'A pie',
    v:0,giro:0,social:false,sentado:false,corre:grupo==='deporte',dentro:null,espera:0,puerta:null,asiento:null,
    fase:'libre',bloqueo:0,cita:0,reserva:0,ultimo:null,visita:-999,metros:0,recorrido:0,viajes:0}
-  ocupar(hogar,n)
+  if(hogar)ocupar(hogar,n)
+  else n.familia="F-"+id
   if(familiar&&compa)n.familia=compa.familia
   if(compa){compa.amigos.push(id);compa.pareja=id}
   perfil(n);gente.push(n);ocupados.add(q.id)
@@ -167,7 +169,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    const f=focos[gente.length%focos.length]
    const q=local(f,2,34+objetivo*.34+intentos*.14)
    if(ocupados.has(q.id)||gente.some(n=>!n.dentro&&d2(q,n.a.punto)<1))continue
-   const par=gente.at(-1),juntos=gente.length%19===0&&par?.edad>=21&&!par.pareja&&porId.get(par.hogar)?.capacidad>porId.get(par.hogar)?.residentes.length&&nodos.get(par.nodo).grupo===q.grupo
+   const par=gente.at(-1),juntos=gente.length%19===0&&par?.edad>=21&&!par.pareja&&par.hogar&&porId.get(par.hogar)?.capacidad>porId.get(par.hogar)?.residentes.length&&nodos.get(par.nodo).grupo===q.grupo
    if(juntos)par.grupo='pareja'
    const n=juntos?crear(q,'pareja',par.id,Math.max(21,par.edad+2)):crear(q)
    if(tiempo>0&&n.hogar){const p=porId.get(n.hogar);n.nodo=n.casa;n.a.punto={x:p.x,z:p.z,y:p.q.y};n.dentro='casa';n.espera=azar()*30}
@@ -200,7 +202,12 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    n.invitacion=0
    return viaje(n,porId.get(n.anfitrion).q,'visita')
   }
-  if(n.hogar&&j.lluvia>.7&&i%4&&q.id!==n.casa)return viaje(n,nodos.get(n.casa),'casa')
+  if(n.hogar&&!n.conductor&&q.id!==n.casa&&!(n.domestico>tiempo)&&Math.min(n.necesidades.Energía,n.necesidades.Higiene,n.necesidades.Saciedad)<26){
+   const mercado=localAbierto.find(p=>p.tipo==='mercado')
+   if(mercado&&n.necesidades.Saciedad<26)return visitar(n,mercado.i)
+   n.domestico=tiempo+170;return viaje(n,nodos.get(n.casa),'casa')
+  }
+  if(n.hogar&&j.lluvia>.7&&i%4&&q.id!==n.casa&&!(n.domestico>tiempo))return viaje(n,nodos.get(n.casa),'casa')
   if(h>15&&h<19&&!(n.proximaVisita>tiempo)&&n.amigos.length){
    const amigo=n.amigos.map(id=>gente[id-1]).find(a=>a?.dentro==='casa'&&a.hogar!==n.hogar&&dist(q,a.a.punto)<90)
    if(amigo){n.anfitrion=amigo.hogar;n.proximaVisita=tiempo+380;return viaje(n,porId.get(n.anfitrion).q,'visita')}
@@ -214,7 +221,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   // Visitas diurnas por el grafo existente, sin crear ciudadanos adicionales.
   if(q.grupo===principal&&sitios.jardin&&q.z>405&&dist(q,sitios.jardin)>28&&dist(q,sitios.jardin)<260&&
      j.lluvia<.32&&j.luz>.46&&h>8&&h<21&&n.ultimo!=='jardin'&&
-     (n.corre||n.grupo||n.rol==='turista')&&azar()<(j.verano?.38:.22))return viaje(n,sitios.jardin,'jardin')
+     (n.corre||n.grupo||n.rol==='turista')&&azar()<(j.verano?.38:.22)+(n.preferencia==='Jardines'?.2:0))return viaje(n,sitios.jardin,'jardin')
   if(q.grupo===principal&&q.z>490&&n.rol==='turista'&&n.actividad!=='plaza'&&azar()<.5)return viaje(n,sitios.plaza,'plaza')
   const target=local(q,n.corre?175:55,n.corre?385:j.lluvia>.5?113:245,n.recientes)
   if(target===q){
@@ -383,7 +390,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    n.control={id:q.id,mejor:restante,t:tiempo}
   const estancado=tiempo-n.control.t
   const socio=gente[n.pareja-1]
-  let velocidad=n.ritmo
+  let velocidad=n.ritmo*(n.animo==='Cansado'?.84:n.animo==='Motivado'?1.04:1)
   if(socio&&!socio.dentro&&socio.fase==='viaje'&&socio.meta===n.meta){
    const sep=dist(socio.a.punto,pos)
    if(sep>2.4&&sep<12&&socio.ruta.length-socio.indice>n.ruta.length-n.indice)velocidad*=.52
@@ -507,6 +514,11 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   if(actor?.punto)registrar({a:actor})
   for(const n of gente)if(!n.dentro)registrar(n)
   for(const n of gente){
+   // Ritmo por entidad, independiente del encuadre. En el interior basta un minuto.
+   n.deltaVital=(n.deltaVital||0)+dt
+   if(n.deltaVital+1e-8>=(n.dentro?1:.5)){
+    rutina(n,j,tiempo,n.deltaVital);n.deltaVital=0
+   }
    n.a.cruce=null;n.a.pasoP2=false
    const p=portales[n.puerta]
    if(n.dentro==='coche'){
@@ -533,7 +545,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    const lejos=casa&&!n.conductor&&!n.dentro&&j.hora>=19&&j.hora<22&&
     !(vial.evento&&n.rol==='cofrade')&&dist(n.a.punto,casa.q)>n.ritmo*(26-j.hora)*60
    if(casa&&n.dentro==='casa'){
-    if(noche||n.espera>0){n.espera=Math.max(0,n.espera-dt);continue}
+    if(noche||n.espera>0||j.min<n.turno+32&&j.hora<11&&n.necesidades.Saciedad<78){n.espera=Math.max(0,n.espera-dt);continue}
     if(proximos(n.a.punto).some(b=>b!==n&&!b.dentro&&d2(n.a.punto,b.a.punto)<1.2))continue
     n.dentro=null;n.fase='calle';registrar(n)
    }
@@ -561,7 +573,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
        n.espera=Math.max(45,Math.min(430,(n.edad<19?820:940)+n.id%65-j.min))
       }
       anotar(n,tiempo,n.estado)
-     }else{anotar(n,tiempo,'Llegada a casa');n.dentro='casa';n.estado='Descanso';n.espera=12+n.id%23;metricas.regresos++}
+     }else{anotar(n,tiempo,'Llegada a casa');n.dentro='casa';n.estado='Descanso';n.espera=48+n.id%31;n.domestico=tiempo+180;metricas.regresos++}
     }
     continue
    }
