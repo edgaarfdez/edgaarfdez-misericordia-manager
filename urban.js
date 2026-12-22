@@ -208,7 +208,7 @@ function base() {
     const inicio=p.indexOf(secciones[0][0].q),fin=p.indexOf(secciones[1].at(-1).q)
     const conservatorio=cantilConservatorio(muros,p,suelo)
     const jardin=p.findIndex(([x])=>x===-188.78)
-    const construido=i=>(inicio>=0&&i>inicio&&i<=fin)||(jardin>=0&&i>jardin&&i<=jardin+3)
+    const construido=i=>(p[0][0]===380&&i>11&&i<=21)||(inicio>=0&&i>inicio&&i<=fin)||(jardin>=0&&i>jardin&&i<=jardin+3)
     for (let i = 1; i < p.length; i++) {
       if(construido(i)||conservatorio(i)||talud31(b,p,i,suelo))continue
       let [x, z] = p[i - 1],

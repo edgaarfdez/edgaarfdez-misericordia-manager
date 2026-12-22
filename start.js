@@ -319,7 +319,7 @@ function draw() {
     menu.replaceChildren();
     let brand = el(menu, "div", null, "brand");
     el(brand,'i',null,'escudo34');
-    el(brand, "span", "Viveiro    /    Galicia    ·    0.36.8");
+    el(brand, "span", "Viveiro    /    Galicia    ·    0.36.9-h1");
     let logo = el(menu, "h1", "Misericordia");
     el(logo, "span", "Manager");
     const options = {
@@ -725,7 +725,7 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.36.8");
+      h("Misericordia Manager · 0.36.9-h1");
       p(
         "Relieve / Relevo · MDT50cm-cob3 y MDT02-cob2 · IGN/CNIG · CC BY 4.0 scne.es",
       );
@@ -993,10 +993,6 @@ function open(id) {
         s.ciudad.clima=ambiente.lluvia?0:5;persistir()
         game.illuminate(game.night);close()
       },"rain31")
-      action(t("Marea visual · ","Marea visual · ")+({auto:t("automática","automática"),alta:"alta",baja:t("baja","baixa")})[ambiente.marea],()=>{
-        ambiente.marea=({auto:"alta",alta:"baja",baja:"auto"})[ambiente.marea]
-        game.illuminate(game.night);close()
-      },"tide31")
       const preset = field(
         t("Punto de vista", "Punto de vista"),
         "",

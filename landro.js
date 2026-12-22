@@ -79,11 +79,9 @@ export function ponte(batch,fine){
  const m=masonry(b.mesh(),true);m.name='Ponte_Misericordia';return m
 }
 const dark={value:0},clock={value:0}
-const oleaje={value:0},marea={value:0},calidad={value:1}
-// Ciclo visual comprimido. No se usa para navegación, calados ni previsiones reales.
+const oleaje={value:0},marea={value:nivel368()+.03},calidad={value:1}
 export function setTide(time,night,level=1){
  clock.value=time*.001;dark.value=ambiente.oscuridad??(night?1:0);oleaje.value=ambiente.humedad||0
- marea.value=nivel368(ambiente.marea,ambiente.min??time*.001)+.03
  calidad.value=level>0?1:0
 }
 export function ria31(data){

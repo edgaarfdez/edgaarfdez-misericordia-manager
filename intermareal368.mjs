@@ -25,5 +25,4 @@ export function sedimento(x,z,altitud){
  }
  return -.18
 }
-// Escenarios visuales en metros REDNAP. No son un pronóstico de mareas.
-export const nivel368=(modo,min)=>modo==='alta'?1.15:modo==='baja'?-.025:.5625+.5875*Math.sin(min*Math.PI/372.5)
+export const nivel368=()=>.5625 // Nivel visual fijo, punto medio del intervalo anterior.

@@ -1,3 +1,4 @@
+import {ajustarMuelle,zonaMuelle} from './muelle369.mjs'
 // Ejes de city.json. Sección común en los nodos de la red, sin modificar el MDT.
 export function construir(A){
  const clamp=t=>Math.max(0,Math.min(1,t))
@@ -93,6 +94,7 @@ export function construir(A){
   const nivel=fin+(z-490)*pendiente
   cambios.set(clave(x,z),a+(nivel-a)*w)
  }
+ ajustarMuelle(A,(x,z,h)=>cambios.set(clave(x,z),h))
  const y=(x,z)=>cambios.get(clave(x,z))??A.suelo(x,z)
  function suelo(x,z){
   if(!zona(x,z))return A.suelo(x,z)
@@ -100,7 +102,7 @@ export function construir(A){
   return u+v<=1?(1-u-v)*y(i,j)+u*y(i+3,j)+v*y(i,j+3):
    (u+v-1)*y(i+3,j+3)+(1-u)*y(i,j+3)+(1-v)*y(i+3,j)
  }
- function zona(x,z){return x>=-81&&x<=-51&&z>=483&&z<=501||x>=-168&&x<=-36&&z>=-54&&z<=48||x>=-90&&x<=0&&z>=102&&z<=333}
+ function zona(x,z){return zonaMuelle(x,z)||x>=-81&&x<=-51&&z>=483&&z<=501||x>=-168&&x<=-36&&z>=-54&&z<=48||x>=-90&&x<=0&&z>=102&&z<=333}
  return {...A,suelo,correccion:(x,z)=>zona(x,z)?suelo(x,z):A.correccion(x,z),
   esLlano:(x,z)=>!zona(x,z)&&A.esLlano(x,z)}
 }

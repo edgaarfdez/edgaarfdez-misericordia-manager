@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {simple35,actividad35,superficieLote,acabados35,entorno35,estacion35} from './fachadas35.js'
 // Controles de inspección visual. Sin efecto sobre calendario ni carrera.
-export const ambiente={lluvia:false,marea:'auto',vegetacion:1,reflejos:1}
+export const ambiente={lluvia:false,vegetacion:1,reflejos:1}
 let gotas,tiempo={value:0}
 export function atmosfera(scene,x,y,z,v,t,level,visible){
  if(!ambiente.lluvia||!visible){if(gotas)gotas.visible=false;return}

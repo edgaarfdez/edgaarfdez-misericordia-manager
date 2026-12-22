@@ -32,8 +32,7 @@ const fondo=scene.getObjectByName('Landro').geometry.attributes.fondo.array
 for(const modo of ['alta','auto','baja']){
  const h=nivel368(modo,0)+.03,expuestos=fondo.filter(y=>y>h).length
  console.log(modo,h-4.4,'vértices expuestos',expuestos)
- if(modo==='alta')assert.equal(expuestos,0)
- if(modo==='baja')assert(expuestos>0)
+ assert.equal(h,.5925)
 }
 let puntos=0,choques=[]
 for(const e of red.aristas){
