@@ -328,221 +328,635 @@
    ],
    "giro_y_grados": 0.0
   },
-  "ANCLA_Portador_V1_1": {
+  "ANCLA_Portador_V1_01": {
    "posicion_xyz_gltf": [
     -1.135,
     0.448,
     2.71
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V1_2": {
+  "ANCLA_Portador_V1_02": {
    "posicion_xyz_gltf": [
     -1.135,
     0.448,
-    1.54
+    2.391
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V1_3": {
+  "ANCLA_Portador_V1_03": {
    "posicion_xyz_gltf": [
     -1.135,
     0.448,
-    0.49
+    2.072
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V1_4": {
+  "ANCLA_Portador_V1_04": {
    "posicion_xyz_gltf": [
     -1.135,
     0.448,
-    -0.51
+    1.754
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V1_5": {
+  "ANCLA_Portador_V1_05": {
    "posicion_xyz_gltf": [
     -1.135,
     0.448,
-    -1.51
+    1.435
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V1_6": {
+  "ANCLA_Portador_V1_06": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    1.116
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V1_07": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    0.797
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V1_08": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    0.478
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V1_09": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    0.159
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V1_10": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    -0.159
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V1_11": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    -0.478
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V1_12": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    -0.797
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V1_13": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    -1.116
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V1_14": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    -1.435
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V1_15": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    -1.754
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V1_16": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    -2.072
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V1_17": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    -2.391
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V1_18": {
    "posicion_xyz_gltf": [
     -1.135,
     0.448,
     -2.71
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V2_1": {
+  "ANCLA_Portador_V2_01": {
    "posicion_xyz_gltf": [
     -0.36,
     0.448,
     2.71
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V2_2": {
+  "ANCLA_Portador_V2_02": {
    "posicion_xyz_gltf": [
     -0.36,
     0.448,
-    1.54
+    2.371
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V2_3": {
+  "ANCLA_Portador_V2_03": {
    "posicion_xyz_gltf": [
     -0.36,
     0.448,
-    0.49
+    2.033
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V2_4": {
+  "ANCLA_Portador_V2_04": {
    "posicion_xyz_gltf": [
     -0.36,
     0.448,
-    -0.51
+    1.694
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V2_5": {
+  "ANCLA_Portador_V2_05": {
    "posicion_xyz_gltf": [
     -0.36,
     0.448,
-    -1.51
+    1.355
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V2_6": {
+  "ANCLA_Portador_V2_06": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    1.016
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V2_07": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    0.677
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V2_08": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    0.339
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V2_09": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    -0.0
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V2_10": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    -0.339
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V2_11": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    -0.678
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V2_12": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    -1.016
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V2_13": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    -1.355
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V2_14": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    -1.694
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V2_15": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    -2.033
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V2_16": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    -2.371
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V2_17": {
    "posicion_xyz_gltf": [
     -0.36,
     0.448,
     -2.71
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V3_1": {
+  "ANCLA_Portador_V3_01": {
    "posicion_xyz_gltf": [
     0.36,
     0.448,
     2.71
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V3_2": {
+  "ANCLA_Portador_V3_02": {
    "posicion_xyz_gltf": [
     0.36,
     0.448,
-    1.54
+    2.391
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V3_3": {
+  "ANCLA_Portador_V3_03": {
    "posicion_xyz_gltf": [
     0.36,
     0.448,
-    0.49
+    2.072
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V3_4": {
+  "ANCLA_Portador_V3_04": {
    "posicion_xyz_gltf": [
     0.36,
     0.448,
-    -0.51
+    1.754
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V3_5": {
+  "ANCLA_Portador_V3_05": {
    "posicion_xyz_gltf": [
     0.36,
     0.448,
-    -1.51
+    1.435
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V3_6": {
+  "ANCLA_Portador_V3_06": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    1.116
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V3_07": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    0.797
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V3_08": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    0.478
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V3_09": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    0.159
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V3_10": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    -0.159
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V3_11": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    -0.478
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V3_12": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    -0.797
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V3_13": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    -1.116
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V3_14": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    -1.435
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V3_15": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    -1.754
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V3_16": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    -2.072
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V3_17": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    -2.391
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V3_18": {
    "posicion_xyz_gltf": [
     0.36,
     0.448,
     -2.71
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V4_1": {
+  "ANCLA_Portador_V4_01": {
    "posicion_xyz_gltf": [
     1.135,
     0.448,
     2.71
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V4_2": {
+  "ANCLA_Portador_V4_02": {
    "posicion_xyz_gltf": [
     1.135,
     0.448,
-    1.54
+    2.371
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V4_3": {
+  "ANCLA_Portador_V4_03": {
    "posicion_xyz_gltf": [
     1.135,
     0.448,
-    0.49
+    2.033
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V4_4": {
+  "ANCLA_Portador_V4_04": {
    "posicion_xyz_gltf": [
     1.135,
     0.448,
-    -0.51
+    1.694
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V4_5": {
+  "ANCLA_Portador_V4_05": {
    "posicion_xyz_gltf": [
     1.135,
     0.448,
-    -1.51
+    1.355
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   },
-  "ANCLA_Portador_V4_6": {
+  "ANCLA_Portador_V4_06": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    1.016
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V4_07": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    0.677
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V4_08": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    0.339
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V4_09": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    -0.0
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V4_10": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    -0.339
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V4_11": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    -0.678
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V4_12": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    -1.016
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V4_13": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    -1.355
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V4_14": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    -1.694
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V4_15": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    -2.033
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V4_16": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    -2.371
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
+  },
+  "ANCLA_Portador_V4_17": {
    "posicion_xyz_gltf": [
     1.135,
     0.448,
     -2.71
    ],
    "giro_y_grados": 0.0,
-   "uso": "hombro del portador, bajo el varal"
+   "uso": "hombro del portador, bajo el varal; posicion en la fila estimada"
   }
  },
  "piezas_desmontables": {

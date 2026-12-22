@@ -44,7 +44,7 @@ Son nodos vacíos `ANCLA_*` dentro de cada LOD y también en `modelos/anclajes.j
 
 - `ANCLA_Imagen_Ecce_Homo`: (0; 1,672; 0,64): eje de la columna baja en la que se apoya la imagen, sobre el tablero. Posición estimada con una foto de costado; la x no está medida. La imagen y esa columna son del otro equipo y **no están en este paquete**. Coincide con el origen del `ecce-homo` de `claude/patrimonio-01-altar-mayor`.
 - `ANCLA_Fanal_*`, `ANCLA_Candelabro_*`, `ANCLA_Flores_*`, `ANCLA_Columna_*`, `ANCLA_Llamador`: montaje y retirada.
-- `ANCLA_Portador_V1_1` a `V4_6`: 24 puntos de hombro. El número real de portadores no está documentado aquí.
+- `ANCLA_Portador_V1_01` a `V4_17`: 70 puntos de hombro en 4 filas de 18-17-18-17, según el responsable (4 filas de 17 o 18 personas). La separación a lo largo de cada fila es una estimación; la fuente documental de la cifra queda pendiente.
 - `ANCLA_Luz_*`: 18 llamas.
 
 ## Iluminación

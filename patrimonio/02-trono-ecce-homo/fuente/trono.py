@@ -27,8 +27,9 @@ def anclajes(r):
         v("Candelabro_" + n, (s * .865, CY, .798), 90 * s)
         for i, (a, o, z) in enumerate(E.LUCES): v(f"Luz_Candelabro_{n}_{i+1}", (s * (.865 + o), CY + a * s, .798 + z + .035), tipo="punto", kelvin=2000, lumen=15, radio_m=.008)
     for n, l in (("Flores_Frontal", (0, .40, .84)), ("Flores_Trasera", (0, LL - .40, .84)), ("Columna_Mayor", (.44, 2.28, E.ZT)), ("Columna_Rota", (-.46, 3.20, E.ZT))): v(n, l)
-    for i, x in enumerate((-1.135, -.36, .36, 1.135)):
-        for j, y in enumerate((-.62, .55, 1.6, 2.6, 3.6, LL + .62)): v(f"Portador_V{i+1}_{j+1}", (x, y, -.352), uso="hombro del portador, bajo el varal")
+    # 4 filas de 18-17-18-17 portadores = 70 (dato del responsable: 4 filas de 17 o 18). Separacion repartida a lo largo del trono: estimacion.
+    for i, (x, n) in enumerate(zip((-1.135, -.36, .36, 1.135), (18, 17, 18, 17))):
+        for j, y in enumerate(np.linspace(-.62, LL + .62, n)): v(f"Portador_V{i+1}_{j+1:02d}", (x, y, -.352), uso="hombro del portador, bajo el varal; posicion en la fila estimada")
 def construir(flores=True):
     M = materiales(); r = L.coll("Trono_Ecce_Homo"); canasto.construir(M, r); moldu.construir_moldu(M, r); T = L.coll("Cartelas", r)
     for n, (S, sx, sy, tx, es) in E.CARTELAS.items(): E.lamina(M, T, n, S, sx, sy, tx, es)
