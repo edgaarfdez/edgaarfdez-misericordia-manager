@@ -63,12 +63,12 @@ No disponibles: Blender MCP, Blender Anything, Meshroom, GPU.
 ## Archivos
 | Archivo | Triángulos | Tamaño | Mapas de la cabeza |
 |---|---|---|---|
-| `ecce-homo-LOD0.glb` | 131.988 | 7,9 MB | 2048 |
-| `ecce-homo-LOD1.glb` | 45.487 | 2,6 MB | 1024 |
-| `ecce-homo-LOD2.glb` | 13.459 | 0,8 MB | 512 |
+| `ecce-homo-LOD0.glb` | 131.986 | 7,9 MB | 2048 |
+| `ecce-homo-LOD1.glb` | 45.472 | 2,6 MB | 1024 |
+| `ecce-homo-LOD2.glb` | 13.455 | 0,8 MB | 512 |
 | `ecce-homo-cabeza-primer-plano.glb (solo cabeza)` | 145.111 | 15,0 MB | 4096 |
-| `ecce-homo-maestro.glb (Draco)` | 873.651 | 17,5 MB | 4096 |
+| `ecce-homo-maestro.glb (Draco)` | 886.831 | 17,5 MB | 4096 |
 | `ecce-homo-cabeza-maestra.glb` (Draco, sin textura) | 5.655.374 | 10,3 MB | — |
 | `ecce-homo.blend` | editable | — | 8192, enlazados en `texturas/8192` |
 
-Caja del conjunto (m, ejes de Blender): mínimo [-0.382999986410141, -0.17499999701976776, -0.029999999329447746], máximo [0.2590000033378601, 0.8679999709129333, 1.5920000076293945].
+Caja del conjunto (m, ejes de Blender): mínimo [-0.384, -0.175, 0.0], máximo [0.259, 0.851, 1.592]. Altura con potencias: 1.59 m (antes 1,57 m).
