@@ -1,3 +1,5 @@
+import {sedimento,nivel368} from './intermareal368.mjs'
+import {altitud} from './altimetria'
 import {ambiente} from './ambiente31'
 import * as T from 'three'
 import {sectoresAgua,distanciaTramo} from './atlas31.mjs'
@@ -81,11 +83,11 @@ const oleaje={value:0},marea={value:0},calidad={value:1}
 // Ciclo visual comprimido. No se usa para navegación, calados ni previsiones reales.
 export function setTide(time,night,level=1){
  clock.value=time*.001;dark.value=ambiente.oscuridad??(night?1:0);oleaje.value=ambiente.humedad||0
- marea.value=ambiente.marea==="alta"?.235:ambiente.marea==="baja"?-.055:.09+.145*Math.sin((ambiente.min??time*.001)*Math.PI/372.5)
+ marea.value=nivel368(ambiente.marea,ambiente.min??time*.001)+.03
  calidad.value=level>0?1:0
 }
 export function ria31(data){
- const pos=[],rgb=[],dist=[],rangos=[],orilla=new Map()
+ const pos=[],rgb=[],dist=[],lecho=[],rangos=[],orilla=new Map()
  const bordes=data.shore.flatMap(p=>p.slice(1).map((b,i)=>[p[i],b]))
  for(const {id,area,tri} of sectoresAgua(data.tide)){
   const start=pos.length/3
@@ -94,27 +96,28 @@ export function ria31(data){
    if(!orilla.has(key)){
     let d=300
     for(const [a,b] of bordes)d=Math.min(d,distanciaTramo(x,z,a,b))
-    orilla.set(key,d)
+    orilla.set(key,[d,sedimento(x,z,altitud)+.03])
    }
-   const d=orilla.get(key),bank=Math.exp(-d/18)
-   dist.push(d)
+   const [d,h]=orilla.get(key),bank=Math.exp(-d/18)
+   dist.push(d);lecho.push(h)
    pos.push(x,-4.4,z)
    rgb.push(.017+.050*k+.078*bank,.125+.081*k+.121*bank,.158+.05*k+.041*bank)
   }
   rangos.push({id,start,count:pos.length/3-start,area})
  }
  const g=new T.BufferGeometry()
- for(const [name,v,n] of [['position',pos,3],['color',rgb,3],['ribera',dist,1]])g.setAttribute(name,new T.Float32BufferAttribute(v,n))
+ for(const [name,v,n] of [['position',pos,3],['color',rgb,3],['ribera',dist,1],['fondo',lecho,1]])g.setAttribute(name,new T.Float32BufferAttribute(v,n))
  g.computeVertexNormals()
  const m=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
+ g.computeBoundingSphere();g.boundingSphere.radius+=1.2
  m.name='Landro';m.userData={altimetria:true,rangos}
  const noise=waves()
  m.material.onBeforeCompile=s=>{
   s.uniforms.ruido={value:noise}
   s.uniforms.mar=clock;s.uniforms.noche=dark
   s.uniforms.oleaje=oleaje;s.uniforms.nivelMar=marea;s.uniforms.calidadMar=calidad
-  s.vertexShader='attribute float ribera; varying float costa; varying vec3 localPos; uniform float nivelMar;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y+=nivelMar;localPos=transformed;costa=ribera;')
-  s.fragmentShader='varying vec3 localPos; varying float costa; uniform sampler2D ruido; uniform float mar,noche,calidadMar,oleaje;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+  s.vertexShader='attribute float fondo; varying float calado; attribute float ribera; varying float costa; varying vec3 localPos; uniform float nivelMar;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ncalado=nivelMar-fondo; transformed.y+=max(nivelMar,fondo);localPos=transformed;costa=ribera;')
+  s.fragmentShader='varying float calado; varying vec3 localPos; varying float costa; uniform sampler2D ruido; uniform float mar,noche,calidadMar,oleaje;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
   {
    vec2 p=localPos.xz;
     vec3 eye=isOrthographic?vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(cameraPosition-localPos);
@@ -149,11 +152,18 @@ export function ria31(data){
     water+=vec3(.26,.32,.32)*(glint+.2*caustic)*(1.-noche*.88);
     water+=noche*vec3(.89,.43,.105)*pow(max(0.,cos((z-411.)*.2094)),95.)*solid*step(.4,h)*step(h,6.)*(.25+.12*ripple);
     float orla=(1.-smoothstep(.0,1.35,costa+.2*w))*(.36+.19*cos(costa*10.-mar+big));
-    outgoingLight=water+vec3(.15,.23,.21)*orla*(1.-.91*noche);
+    float wet=smoothstep(-.05,.08,calado+.018*w+.044*big);
+    float edge=1.-smoothstep(.0,.13,abs(calado+.012*w));
+    float bars=sin(dot(flow,vec2(.38,.13))+big*4.+mid.r*3.+.16*flow.x*n.g);
+    vec3 sand=mix(vec3(.169,.146,.103),vec3(.40,.352,.251),smoothstep(.0,.48,-calado));
+    sand*=clamp(.97+.13*big+.042*bars+.16*hi.g,.62,1.31)*(1.-.88*noche)*(1.-shadow*.6);
+    vec3 shallow=mix(water,vec3(.093,.195,.16)*(1.-.8*noche),.42);
+    water=mix(shallow,water,smoothstep(.03,.20,calado));
+    outgoingLight=mix(sand,water,wet)+vec3(.15,.23,.21)*(orla*wet+.22*edge)*(1.-.91*noche);
   }
   #include <opaque_fragment>`)
  }
- m.material.customProgramCacheKey=()=>'landro31'
+ m.material.customProgramCacheKey=()=>'landro368'
  return m
 }
 // Orden espacial estático. No descartar triángulos largos que atraviesan la zona.

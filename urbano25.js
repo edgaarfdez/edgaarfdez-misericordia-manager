@@ -6,6 +6,7 @@
 //  · Muro de la Porta do Valado: lienzo de mampostería adosado a la torre, con plataforma y
 //    barandilla de acceso a la puerta alta (foto de Fernando Patacona, marzo de 2026). Sustituye a la
 //    casita genérica que el generador levantaba sobre la huella OSM 187975700.
+import {ingletes} from './litoral368.mjs'
 import { correccion, anclaPuente, registrarPlataforma } from './altimetria'
 const brick = 0x8f4b38, brick2 = 0x9c5641, coping = 0xb9b2a6, zinc = 0x9aa2a4, zinc2 = 0x838b8e,
   gateRed = 0xb3262a, rubble = [0x8d8272, 0x9a8e7c, 0x7f7465, 0xa49884, 0x877b6b], rail = 0x7d8386
@@ -575,14 +576,21 @@ export function noriega(b, H) {
     if (nx * (mx - cx) + nz * (mz - cz) < 0) { nx = -nx; nz = -nz }
     if (best > 4) b.block(mx + nx * 1.0, 0, mz + nz * 1.0, 2.2, .46, .6, 0xd0c9ba, Math.atan2(dz, dx))
   }
-  const M = N.muelle
+  const M = N.muelle, juntas=ingletes(M)
   // pretil de granito del muelle con bolas (Street View de Lamas 2018 en la plaza del puente)
   for (let i = 0; i < M.length - 1; i++) {
     const [ax, az] = M[i], [bx, bz] = M[i + 1], L = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / L, dz = (bz - az) / L, a = Math.atan2(dz, dx)
-    const ox = dz * .35, oz = -dx * .35
     // El MDT cae al agua en el borde. Leer la altura 6 m tierra adentro.
-    const n=Math.ceil(L/2), h=t=>1.5+correccion(ax+dx*t+dz*6,az+dz*t-dx*6)
-    const punto=(t,w,y)=>[ax+dx*t+ox-dz*w,h(t)+y,az+dz*t+oz+dx*w]
+    const n=Math.ceil(L/2)
+    const planta=(t,w)=>{
+      const m=juntas[i],s=juntas[i+1],k=t/L
+      return [ax+dx*t+(m[0]+k*(s[0]-m[0]))*w,az+dz*t+(m[1]+k*(s[1]-m[1]))*w]
+    }
+    const h=t=>1.5+correccion(...planta(t,-6))
+    const punto=(t,w,y)=>{
+      const [x,z]=planta(t,w-.35)
+      return [x,y===null?-3.22:h(t)+y,z]
+    }
     b.anchor(-1.5)
     for(let j=0;j<n;j++){
       const u=j*L/n,v=(j+1)*L/n
@@ -591,13 +599,16 @@ export function noriega(b, H) {
         const losa=(t,w)=>punto(t,-w,.078*(5.65-w)/5.45)
         b.quad(losa(u,a0),losa(v,a0),losa(v,a1),losa(u,a1),j%2?0xbdb6a8:0xb7b0a2)
       }
-      for(const d of [-1,1]){
-        b.quad(punto(u,d*.225,-3.3),punto(v,d*.225,-3.3),punto(v,d*.225,.8),punto(u,d*.225,.8),j%2?0xb4ab99:0xafa692)
-        b.quad(punto(u,d*.29,.8),punto(v,d*.29,.8),punto(v,d*.29,.92),punto(u,d*.29,.92),0xc9c1b1)
+      // Cara exterior en el cantil cartográfico. La albardilla sobresale
+      // 6,5 cm a cada lado. El pie del paño alcanza la cota -4,72 m.
+      for(const [w,c] of [[-.225,-.29],[.35,.415]]){
+        b.quad(punto(u,w,null),punto(v,w,null),punto(v,w,.8),punto(u,w,.8),j%2?0xb4ab99:0xafa692)
+        b.quad(punto(u,c,.8),punto(v,c,.8),punto(v,c,.92),punto(u,c,.92),0xc9c1b1)
+        b.quad(punto(u,w,.8),punto(v,w,.8),punto(v,c,.8),punto(u,c,.8),0x897f71)
       }
-      b.quad(punto(u,-.29,.92),punto(v,-.29,.92),punto(v,.29,.92),punto(u,.29,.92),0xd2cabb)
+      b.quad(punto(u,-.29,.92),punto(v,-.29,.92),punto(v,.415,.92),punto(u,.415,.92),0xd2cabb)
     }
-    for(let t=1;t<L;t+=4.5)bolaGranito(b,ax+dx*t+ox,h(t)+.92,az+dz*t+oz,.14,0xc9c1b1)
+    for(let t=1;t<L;t+=4.5)bolaGranito(b,...punto(t,.0625,.92),.14,0xc9c1b1)
     // La normal interior es (-dz,dx) solo para el recorrido creciente en X.
     for(let t=6;t<L;t+=14)farolMuelle(b,ax+dx*t+dz*1.6,h(t),az+dz*t-dx*1.6,iron)
     b.anchor()

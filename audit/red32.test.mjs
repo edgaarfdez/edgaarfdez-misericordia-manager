@@ -13,7 +13,7 @@ test('La zona alta de la casa granate conserva su apoyo y reduce la pendiente',(
 })
 test('Separación del tablero, la rampa y el arco. Cuatro enlaces comprobados',()=>{
  assert.equal(v.aristas.filter(q=>q.tipo==='enlace').length,4)
- assert(!v.ruta(inicio,'inferior:-64760:488450'))
+ assert(v.ruta(inicio,'inferior:-64760:488450').camino.some(id=>id.startsWith('costa368:rampa:')))
  assert(v.ruta(inicio,plaza).camino.includes(puerta))
  assert(v.ruta(inicio,plaza).camino.filter(k=>k.startsWith('tablero:')).length>90)
  assert.equal(red.bloqueo(-73.6,519.36,'calle'),'obstáculo')
@@ -51,7 +51,7 @@ test('Grafo simétrico, pasos validados y ninguna conexión vertical con el tún
  for(const e of v.aristas){
   const a=v.nodos.get(e.a),b=v.nodos.get(e.b)
   assert(a.salidas.some(t=>t[0]===e.b)&&b.salidas.some(t=>t[0]===e.a))
-  assert.equal(a.nivel==='inferior',b.nivel==='inferior')
+  if((a.nivel==='inferior')!==(b.nivel==='inferior')){assert.equal(e.id,'litoral:rampa');assert(Math.abs(a.y-b.y)<.2);assert(Math.max(a.x,b.x)<-130)}
   assert(e.longitud>0&&Number.isFinite(e.longitud))
   assert(e.pendiente<=.25||e.tipo==='steps')
  }

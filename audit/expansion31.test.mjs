@@ -16,7 +16,7 @@ test('Polígonos de agua en las 19 celdas, área por sector con tolerancia de un
    assert.equal(celda(...centro),id)
   }
  }
- assert(Math.abs(g.reduce((s,r)=>s+r.area,0)-305587.55745)<.01)
+ assert(Math.abs(g.reduce((s,r)=>s+r.area,0)-306449.8323425)<.01)
 })
 test('E1 conserva su huella y dos niveles de detalle finitos con cumbrera común',()=>{
  const row=mapData.buildings.find(o=>o[0]==='219485064')

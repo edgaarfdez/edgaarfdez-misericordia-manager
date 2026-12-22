@@ -1,3 +1,4 @@
+import {cerrarPaseos} from "./enlaces368.mjs"
 import {celda} from './atlas31.mjs'
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)
 const caja=(x,z)=>Math.floor(x/8)+2048*Math.floor(z/8)
@@ -24,6 +25,7 @@ export function validar(red,datos){
    if([a,b].every(q=>Math.abs(q.y-c.y)<=.25*Math.hypot(q.x-x,q.z-z))){incluir(a,c,e);incluir(c,b,e)}
   }
  }
+ cerrarPaseos(red,nodos,incluir)
  const componentes=[]
  for(const n of nodos.values()){
   const k=caja(n.x,n.z)

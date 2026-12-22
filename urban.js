@@ -3,7 +3,7 @@ import {zocalo,pizarra} from './apoyo32'
 import {redPeatonal} from './movilidadJuego31'
 import {talud31,ameixoa,paseo31} from './ribera31'
 import {fuente30,estacion30} from './fuente30'
-import {margen} from './margen292'
+import {secciones368,pared368,cantilConservatorio} from './litoral368.mjs'
 import {puente29} from './puente29.mjs'
 import {lodeiro,espacios28} from './lodeiro28'
 import zona28 from './lodeiro28.json'
@@ -13,7 +13,7 @@ import {especiales,templos} from './registro26'
 import {norte,espacios} from './norte22'
 import {campo21} from './chamorro'
 import {viario,sectorizar} from './viarioP0'
-import {casa14,paseo14,coronacion} from './marina14'
+import {casa14,coronacion} from './marina14'
 import {radial} from './landro'
 import {ria31,ponte,masonry} from './landro'
 import {manzana,paseo12,copas,furniture,treeSites} from './tramos'
@@ -33,7 +33,7 @@ import {sanFrancisco,SF,ATRIO} from "./sanfrancisco";
 import grades from "./categorias.json";
 import extra from "./volumes.json";
 import * as T from "three";
-import data from "./city.json";
+import data from "./mapa368.mjs";
 import { ALT, desplazar, rigido, rigidoHuella, rigidoEdificio, anclaPuente, suelo } from "./altimetria";
 export const H = (z) => Math.max(0, z - 540) * 0.08;
 export function contains(x, z, p = data.edge) {
@@ -191,10 +191,26 @@ function base() {
   b.flat(data.hill, (z) => H(z) - 0.12, 0xb7ac94);
   fuente30(b)
 
+  const secciones=secciones368(data.shore[0])
+  const muros=batch({modelo:true})
+  const [sur,acceso]=secciones.map(tramo=>pared368(muros,tramo,suelo))
+  // Testero entre la coronación de la Misericordia y el paseo ensanchado.
+  const a=sur.at(-1),c=acceso[0],ultimo=acceso.at(-1)
+  muros.quad(a.P(0,a.cima),a.P(.56,a.cima),c.P(c.r+.56,c.cima),c.P(c.r,c.cima),0xc4bba8)
+  const puente=[-64.6359,309.2701],h=suelo(...puente)+.518
+  const p1=ultimo.P(ultimo.r,ultimo.cima),p2=ultimo.P(ultimo.r+.56,ultimo.cima)
+  const q1=[puente[0],h,puente[1]],q2=[puente[0]-.47,h,puente[1]-.06]
+  const baja=([x,y,z])=>[x,y-.32,z]
+  muros.quad(p1,p2,q2,q1,0xc6bda8)
+  muros.quad(baja(p1),p1,q1,baja(q1),0x928977)
+  muros.quad(baja(p2),p2,q2,baja(q2),0x928977)
   for (let p of data.shore){
-    const construido=margen(b,p)
+    const inicio=p.indexOf(secciones[0][0].q),fin=p.indexOf(secciones[1].at(-1).q)
+    const conservatorio=cantilConservatorio(muros,p,suelo)
+    const jardin=p.findIndex(([x])=>x===-188.78)
+    const construido=i=>(inicio>=0&&i>inicio&&i<=fin)||(jardin>=0&&i>jardin&&i<=jardin+3)
     for (let i = 1; i < p.length; i++) {
-      if(construido(i)||talud31(b,p,i,suelo))continue
+      if(construido(i)||conservatorio(i)||talud31(b,p,i,suelo))continue
       let [x, z] = p[i - 1],
         [u, v] = p[i];
       b.quad(
@@ -226,6 +242,9 @@ function base() {
   const bloques=corrales.mesh();bloques.name='Patios_de_manzana';surface.add(sectorizar(bloques,22));
   const sueltos=objetos.mesh();sueltos.name='Arbolado_y_mobiliario';surface.add(sectorizar(sueltos,18));
   const m = sectorizar(surface,18);
+  const cantil=muros.mesh()
+  cantil.name='Ribeira';cantil.userData.suelo='ribeira'
+  m.add(sectorizar(cantil,24))
   m.add(sectorizar(ria31(data),82))
   huecoSuelo(m.material);   // 0.25.0: plaza baja y túnel del estribo del puente
   return m;
@@ -482,7 +501,7 @@ function district(rows, fine) {
 }
 export const ANCLAS = new Map();
 export function urban(scene) {
-  let zoomBridge,wharf;const coast=new Map()
+  let zoomBridge;const coast=new Map()
   const zona=barrio(scene,batch);
   const tiles = new Map(),
     fixed = [],
@@ -565,9 +584,7 @@ export function urban(scene) {
       scene.add(...fixed);
     }
 
-    const atPort=Math.hypot(x+30,z-380)<radius+224
-    if(!wharf&&atPort){const q=batch({huecos:HUECOS});paseo14(q,true);wharf=radial(q.mesh());huecoSuelo(wharf.material);wharf.name="Ribeira";wharf.userData.suelo='ribeira';wharf.castShadow=false;scene.add(wharf)}
-    if(wharf)wharf.visible=atPort
+
     const visible=Math.hypot(x+64,Math.max(0,Math.abs(z-400)-91))<radius+22
     const high=visible&&v<125&&level>0
     if(high&&!zoomBridge){zoomBridge=ponte(()=>batch({ancla:anclaPuente(),puente:true}),true);scene.add(sectorizar(zoomBridge,16))}

@@ -5,7 +5,7 @@ import {recorta,area2} from './atlas31.mjs'
 // y llevar el encuentro con el terreno a cada corte de la red de altimetría.
 export function talud31(b,p,i,suelo){
  const [x,z]=p[i-1],[u,v]=p[i]
- const oeste=p[0][0]===-508.6&&i<=7
+ const oeste=p[0][0]===-508.6&&p[i][0]<=-164.94
  const este=p[0][0]===380&&i<=10
  if(x===u&&z===v)return true
  const cortes=new Set([0,1]),l=Math.hypot(u-x,v-z)
@@ -26,8 +26,8 @@ export function talud31(b,p,i,suelo){
   const a=ts[j-1],c=ts[j]
   if(c-a<1e-8)continue
   // Franja húmeda, roca y coronación. Despiece interpretativo sin acceso nuevo.
-  const pal=[0x8e8879,0x948c7b,0x88847b,0x969184]
-  for(const [y0,y1,color] of [[0,.35,0x586558],[.35,.86,pal[(j+i)%4]],[.86,1,0x9a9880]]){
+  const pal=oeste||este?[0x766f59,0x716d5c,0x837c68,0x88836e]:[0x8e8879,0x948c7b,0x88847b,0x969184]
+  for(const [y0,y1,color] of [[0,.35,0x586558],[.35,.86,pal[(j*31+i*17+(j>>2))%4]],[.86,1,oeste||este?0x85836c:0x9a9880]]){
    b.quad(pos(a,y0),pos(c,y0),pos(c,y1),pos(a,y1),color)
   }
  }

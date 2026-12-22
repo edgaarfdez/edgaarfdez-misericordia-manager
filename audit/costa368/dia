@@ -1,0 +1,7 @@
+Muestra 0.05 12.00 171 0 60 30
+Muestra 360 18.00 167 0 46 32
+Muestra 600 22.00 170 0 45 35
+Muestra 720 24.00 114 57 6 36
+Muestra 900 3.00 32 139 4 34
+Muestra 1440 12.00 167 0 43 37
+{"peatones":[4.527369863373977,5.417209112590044],"coches":[1.9266965574950774,2.1930054345254177],"sentidos":[45962,53500],"cruces":0,"proximidad":1,"interior":{"cap":14877,"sm":10636,"sf":11755},"sentados":9119,"regresos":171,"salidas":171,"llegadas":10,"ciclos":0,"maxPaso":0.1750000000000477}

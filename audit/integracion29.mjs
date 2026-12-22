@@ -111,6 +111,14 @@ test('Control de la superficie integrada en 367 puntos del archivo altimétrico'
     assert(Math.abs(m[i][0]+4.37-Number(f[12]))<.35,id)
     continue
    }
+   // El control M231 cae en la albardilla del puerto. Exigir acuerdo
+   // con el MDT50cm independiente y apoyo por encima del terreno local.
+   if(id==='M231'){
+    assert.equal(m[i][1],'ribeira')
+    assert(Math.abs(m[i][0]+4.37-Number(f[12]))<.075,id)
+    assert(m[i][0]>suelo(x,z)&&m[i][0]-suelo(x,z)<.40,id)
+    continue
+   }
    // M251 antes intersectaba el techo de una plaza estática a 5,716 m.
    if(id==="M251"){
     assert.equal(m[i][1],'base')
