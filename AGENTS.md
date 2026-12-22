@@ -59,3 +59,51 @@ Las carpetas copiadas conservan su procedencia y sus licencias en UPSTREAM.md y 
 - `speech`: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/speech
 - `transcribe`: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/transcribe
 - `gh-fix-ci`: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-fix-ci
+
+
+## Ampliación: 28 skills externas y 10 del proyecto
+
+Las carpetas copiadas conservan su procedencia y sus licencias en UPSTREAM.md y los archivos originales. Leer y revisar las instrucciones y scripts antes de usarlos; no ejecutar instaladores ni instalar dependencias automáticamente. Las reglas anteriores del proyecto tienen prioridad. El reconocimiento por Codex web requiere una prueba en ese entorno.
+
+- `dialogue-systems`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/disciplines/dialogue-systems
+- `game-feel`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/disciplines/game-feel
+- `game-visuals`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/disciplines/game-visuals
+- `input-systems`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/disciplines/input-systems
+- `level-design`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/disciplines/level-design
+- `physics-tuning`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/disciplines/physics-tuning
+- `shader-programming`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/disciplines/shader-programming
+- `godot-3d-essentials`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-3d-essentials
+- `godot-animation`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-animation
+- `godot-audio`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-audio
+- `godot-export`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-export
+- `godot-gdscript-headless-testing`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-gdscript-headless-testing
+- `godot-gdscript`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-gdscript
+- `godot-nodes-scenes`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-nodes-scenes
+- `godot-physics`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-physics
+- `godot-resources`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-resources
+- `godot-shaders`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-shaders
+- `godot-signals-groups`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-signals-groups
+- `godot-ui-control`: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/godot/godot-ui-control
+- `cartography`: https://github.com/TerraLabAI/geoai-skills/tree/fa3d4f7a7dfd02f7b0324ddd6098811ccafff408/skills/cartography
+- `geoprocessing-checklist`: https://github.com/TerraLabAI/geoai-skills/tree/fa3d4f7a7dfd02f7b0324ddd6098811ccafff408/skills/geoprocessing-checklist
+- `open-imagery-finder`: https://github.com/TerraLabAI/geoai-skills/tree/fa3d4f7a7dfd02f7b0324ddd6098811ccafff408/skills/open-imagery-finder
+- `spatial-analysis`: https://github.com/TerraLabAI/geoai-skills/tree/fa3d4f7a7dfd02f7b0324ddd6098811ccafff408/skills/spatial-analysis
+- `spatial-sql`: https://github.com/TerraLabAI/geoai-skills/tree/fa3d4f7a7dfd02f7b0324ddd6098811ccafff408/skills/spatial-sql
+- `define-goal`: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/define-goal
+- `jupyter-notebook`: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/jupyter-notebook
+- `security-best-practices`: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices
+- `gh-address-comments`: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-address-comments
+
+Guías propias de la ampliación (prioritarias cuando corresponda):
+- `mm-simulation-regression`
+- `mm-npc-routines`
+- `mm-traffic-integration`
+- `mm-terrain-building-qa`
+- `mm-procession-simulation`
+- `mm-cofradia-economy`
+- `mm-web-save-migrations`
+- `mm-worker-ecs-simulation`
+- `mm-asset-streaming`
+- `mm-heritage-provenance`
+
+Seleccionar solamente las skills relevantes. Para una versión jugable priorizar pruebas reproducibles, NPC, tráfico y altimetría. No asumir migración a Godot ni instalar bibliotecas, servidores o conectores por defecto. Los recursos de terceros deben revisarse antes de ejecutarlos.
