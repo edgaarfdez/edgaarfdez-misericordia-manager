@@ -1,3 +1,4 @@
+import {espejo} from './espejo3610'
 import {adaptarCapilla} from './interior33'
 import {paseo32} from './paseo32'
 import {ambiente34} from "./ambiente31"
@@ -528,7 +529,8 @@ export function world(canvas, onSelect, marker) {
     scene.fog.near=range+f.radius*.84
     scene.fog.far=range+f.radius*2.7
     if(!menu&&!inside)ambiente34(scene,sky,sun,dt,range,f.radius,reduce,level)
-    setTide(reduce?0:t,night,level)
+    const alturaMar=setTide(reduce?0:t,night,level,dt)
+    if(ambiente.transicionMar&&!menu&&!inside)wake()
     atmosfera(scene,f.x,now.y,f.z,v,reduce?0:t,level,!menu&&!inside)
     if(!menu&&!reduce&&!inside&&(ambiente.lluvia||Math.abs(now.z-314)<256&&now.x>-585&&now.x<420)&&!tideTimer){
       tideTimer=setTimeout(()=>{tideTimer=0;wake()},level>1?80:level?145:240)
@@ -595,7 +597,10 @@ export function world(canvas, onSelect, marker) {
       scene.background=bg
       for(const o of hidden)o.visible=true
       if(smGroup)smGroup.visible=false
-    }else renderer.render(scene, camera);
+    }else {
+      espejo(renderer,scene,camera,alturaMar,menu||inside?0:level,t,ambiente.reflejos)
+      renderer.render(scene,camera)
+    }
     if(!smWalk&&(smMode==='near')!==smNear())smUI()
     let dtMs = t - prev;
     prev = t;

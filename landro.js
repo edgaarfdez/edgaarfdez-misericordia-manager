@@ -1,3 +1,5 @@
+import {nivel,transicion} from './marea3610.mjs'
+import {reflejo} from './espejo3610'
 import {sedimento,nivel368} from './intermareal368.mjs'
 import {altitud} from './altimetria'
 import {ambiente} from './ambiente31'
@@ -80,9 +82,16 @@ export function ponte(batch,fine){
 }
 const dark={value:0},clock={value:0}
 const oleaje={value:0},marea={value:nivel368()+.03},calidad={value:1}
-export function setTide(time,night,level=1){
+const clima={value:new T.Vector4()}
+export function setTide(time,night,level=1,dt=.016){
+ const j=ambiente.objetivo||{},target=nivel(ambiente.min??720,ambiente.marea)+.03
+ marea.value=transicion(marea.value,target,dt)
+ ambiente.transicionMar=Math.abs(target-marea.value)>.002
+ clima.value.set(j.viento??.15,j.nubes??0,(j.hora??12)*Math.PI/12,marea.value)
+
  clock.value=time*.001;dark.value=ambiente.oscuridad??(night?1:0);oleaje.value=ambiente.humedad||0
  calidad.value=level>0?1:0
+ return marea.value-4.4
 }
 export function ria31(data){
  const pos=[],rgb=[],dist=[],lecho=[],rangos=[],orilla=new Map()
@@ -111,15 +120,16 @@ export function ria31(data){
  m.name='Landro';m.userData={altimetria:true,rangos}
  const noise=waves()
  m.material.onBeforeCompile=s=>{
+  Object.assign(s.uniforms,reflejo,{climaRia:clima})
   s.uniforms.ruido={value:noise}
   s.uniforms.mar=clock;s.uniforms.noche=dark
   s.uniforms.oleaje=oleaje;s.uniforms.nivelMar=marea;s.uniforms.calidadMar=calidad
   s.vertexShader='attribute float fondo; varying float calado; attribute float ribera; varying float costa; varying vec3 localPos; uniform float nivelMar;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ncalado=nivelMar-fondo; transformed.y+=max(nivelMar,fondo);localPos=transformed;costa=ribera;')
-  s.fragmentShader='varying float calado; varying vec3 localPos; varying float costa; uniform sampler2D ruido; uniform float mar,noche,calidadMar,oleaje;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+  s.fragmentShader='varying float calado; varying vec3 localPos; varying float costa; uniform vec4 climaRia; uniform sampler2D mapaRia; uniform mat4 matRia; uniform float pesoRia; uniform sampler2D ruido; uniform float mar,noche,calidadMar,oleaje;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
   {
    vec2 p=localPos.xz;
     vec3 eye=isOrthographic?vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(cameraPosition-localPos);
-    float t=mar*(.55+.36*oleaje);
+    float t=mar*(.38+.35*climaRia.x+.36*oleaje);
     vec2 flow=vec2(p.x*.92+p.y*.38,p.y*.92-p.x*.38);
     vec3 n=texture2D(ruido,flow/vec2(690.,1230.)+vec2(.0003*t,0.)).rgb-.5;
     float big=2.*n.r+n.g;
@@ -128,7 +138,11 @@ export function ria31(data){
     float w=mid.g*2.7+n.r*.55;
     float ripple=hi.r*3.1+hi.b+mid.b*.55+.25*sin(p.x*3.+p.y*7.+t*4.)*(.25+oleaje);
     float glint=pow(max(0.,.39*ripple+.32*w),6.);
-    float f=pow(1.-clamp(abs(eye.y),0.,1.),3.);
+    float brisa=.32+.68*climaRia.x;
+    vec2 onda=(mid.rb+.62*hi.gr+.26*n.bg)*brisa;
+    onda+=.09*sin(p.yx*vec2(1.7,.8)+p.xy*.6-t*vec2(1.3,-1.7));
+    vec3 normalAgua=normalize(vec3(onda.x*.24,1.,onda.y*.24));
+    float f=pow(1.-clamp(dot(eye,normalAgua),0.,1.),5.);
     float channel=smoothstep(1.,82.,costa+big*3.);
     vec3 deep=mix(outgoingLight,vec3(.017,.106,.147),.48*channel);
     vec3 sky=mix(vec3(.48,.68,.77),vec3(.026,.05,.106),noche);
@@ -149,15 +163,33 @@ export function ria31(data){
     float caustic=(1.-smoothstep(.0,.13,abs(abs(dx)-5.66+.07*w)))*step(localZ,1.95)*step(385.,p.y)*step(p.y,478.);
     water+=vec3(.26,.32,.32)*(glint+.2*caustic)*(1.-noche*.88);
     water+=noche*vec3(.89,.43,.105)*pow(max(0.,cos((z-411.)*.2094)),95.)*solid*step(.4,h)*step(h,6.)*(.25+.12*ripple);
+    vec3 rayo=reflect(-eye,normalAgua);
+    float nub=climaRia.y;
+    float nube=smoothstep(.15,.7,n.r+big*.22+nub);
+    vec3 astro=normalize(vec3(sin(climaRia.z),.43,cos(climaRia.z)));
+    float brillo=pow(max(0.,dot(rayo,astro)),65.)*(1.-nub);
+    water=mix(water,sky*(.78+.45*nube),.1+.19*f);
+    water+=mix(vec3(1.,.79,.45),vec3(.18,.27,.39),noche)*brillo;
+    if(pesoRia>.01){
+      vec4 clipRia=matRia*vec4(localPos.x,climaRia.w-4.4,localPos.z,1.);
+      vec2 uvRia=.5+.5*clipRia.xy/clipRia.w+onda*vec2(.012,.036);
+      vec2 limite=min(uvRia,1.-uvRia);
+      float margen=smoothstep(.0,.045,min(limite.x,limite.y));
+      vec3 imagen=texture2D(mapaRia,uvRia).rgb;
+      float reflejada=clamp(.24+.54*f+.17*noche-.09*oleaje,0.,.86);
+      water=mix(water,imagen,margen*pesoRia*reflejada);
+      water+=max(imagen-vec3(.38),vec3(0.))*noche*.62*margen*pesoRia;
+    }
     float orla=(1.-smoothstep(.0,1.35,costa+.2*w))*(.36+.19*cos(costa*10.-mar+big));
     float wet=smoothstep(-.05,.08,calado+.018*w+.044*big);
     float edge=1.-smoothstep(.0,.13,abs(calado+.012*w));
     float bars=sin(dot(flow,vec2(.38,.13))+big*4.+mid.r*3.+.16*flow.x*n.g);
     vec3 sand=mix(vec3(.169,.146,.103),vec3(.40,.352,.251),smoothstep(.0,.48,-calado));
+    sand*=mix(.62,1.,smoothstep(.0,.33,-calado));
     sand*=clamp(.97+.13*big+.042*bars+.16*hi.g,.62,1.31)*(1.-.88*noche)*(1.-shadow*.6);
     vec3 shallow=mix(water,vec3(.093,.195,.16)*(1.-.8*noche),.42);
     water=mix(shallow,water,smoothstep(.03,.20,calado));
-    outgoingLight=mix(sand,water,wet)+vec3(.15,.23,.21)*(orla*wet+.22*edge)*(1.-.91*noche);
+    outgoingLight=mix(sand,water,wet)+vec3(.15,.23,.21)*(orla*wet*(.21+.72*oleaje)+.095*edge)*(1.-.91*noche);
   }
   #include <opaque_fragment>`)
  }

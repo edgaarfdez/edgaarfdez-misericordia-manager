@@ -319,7 +319,7 @@ function draw() {
     menu.replaceChildren();
     let brand = el(menu, "div", null, "brand");
     el(brand,'i',null,'escudo34');
-    el(brand, "span", "Viveiro    /    Galicia    ·    0.36.9-h1");
+    el(brand, "span", "Viveiro    /    Galicia    ·    0.36.10");
     let logo = el(menu, "h1", "Misericordia");
     el(logo, "span", "Manager");
     const options = {
@@ -725,7 +725,7 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.36.9-h1");
+      h("Misericordia Manager · 0.36.10");
       p(
         "Relieve / Relevo · MDT50cm-cob3 y MDT02-cob2 · IGN/CNIG · CC BY 4.0 scne.es",
       );
@@ -914,6 +914,8 @@ function open(id) {
       action('Ecce-Homo',()=>{game.pose('titular-ecce');close()},'ecce35')
       action(t('Nuestra Señora de la Clemencia','Nosa Señora da Clemencia'),()=>{game.pose('titular-clemencia');close()},'clemencia35')
       opciones35({prefs,field,game,settings,open,t})
+      const marea=field(t("Marea simulada","Marea simulada"),ambiente.marea??"auto","select",[["auto","Ciclo semidiurno"],["alta","Pleamar"],["media","Media"],["baja","Bajamar"]])
+      marea.dataset.id="marea3610";marea.onchange=()=>{ambiente.marea=marea.value;game.illuminate(game.night)}
       const hora=field(t("Actividad de la calle","Actividade da rúa"),prefs.hora,"select",[[0,"00:00"],[3,"03:00"],[8,"08:00"],[12,"12:00"],[18,"18:00"],[22,"22:00"]])
       hora.dataset.id="hora35";hora.onchange=()=>{prefs.hora=Number(hora.value);s.ciudad.min=Math.floor(s.ciudad.min/1440)*1440+prefs.hora*60;game.illuminate(prefs.hora<7||prefs.hora>=21);settings();persistir()}
       action((prefs.trafico?t("Desactivar","Desactivar"):"Activar")+" tráfico",()=>{prefs.trafico=!prefs.trafico;settings();open("layers")},"trafico33")
