@@ -42,6 +42,7 @@ export function gestionar(id,{s,t,txt,title,el,panel,h,p,row,action,go,field,val
   case 'presidente':{
    ficha(semana,P.nombre||L.presidente,game.vida.enRuta?t('En camino','En camiño'):t('Disponible','Dispoñible'))
    action(t('Localizar y caminar','Localizar e camiñar'),()=>{close();game.iniciarPaseo(t)},'caminar',true)
+   action(t('Mi vida y vivienda','A miña vida e vivenda'),()=>{close();game.vida.personal.abrir()},'personal11',true)
    junta();go('agenda');go('actas')
    h(t('Perfil de la partida','Perfil da partida'))
    const nombre=field(t('Nombre del personaje','Nome do personaxe'),P.nombre,'text')

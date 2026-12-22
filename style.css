@@ -715,3 +715,25 @@ aside .row b[data-dato35]{text-align:right;overflow-wrap:anywhere;max-width:62%}
 aside select{max-width:100%;min-width:0}
 @media(max-width:850px){#observatorio35{top:162px;right:50%;transform:translateX(50%)}}
 @media(max-height:520px){#observatorio35{right:7px;top:auto;bottom:65px;transform:none}}
+
+#vida11{position:fixed;right:14px;top:118px;bottom:auto;width:min(380px,calc(100vw - 28px));max-height:calc(100dvh - 200px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;z-index:61;background:#201b20f7;color:#fff4e3;border:1px solid #aa885d;border-radius:17px;padding:16px;box-shadow:0 12px 44px #15061155;font:14px/1.35 system-ui}
+.home #vida11,body:has(aside:not([hidden])) #vida11,#vida11[hidden]{display:none}
+.cab11{display:flex;align-items:center;gap:12px}
+.cab11 strong{font:600 21px Georgia;overflow-wrap:anywhere}
+#vida11 small{display:block;color:#ecd1aa;padding:3px 0}
+#vida11 button{font:600 13px system-ui;min-height:42px;padding:7px 10px;background:#423238;border:1px solid #e8be802b;color:#fff3dd;border-radius:9px;justify-content:center}
+#vida11 button:hover,#vida11 button:focus-visible{background:#79374a}
+#vida11 .cab11 button{margin-left:auto;font-size:22px;width:42px}
+.retrato11{border:1px solid #e9c791;border-radius:50%;width:46px;height:46px;flex-shrink:0;text-align:center;background:#722c40;font:24px/46px Georgia}
+.barras11,.act11{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px}
+.barras11{margin:14px 0;font-size:12px}
+.barras11 b{float:right;color:#e9cea6}
+.barras11 meter{display:block;width:100%;height:13px}
+.barras11 meter::-webkit-meter-bar{background:#4b3938;border:none}
+.barras11 meter::-webkit-meter-optimum-value{background:#70c8ad}
+#vida11 .act11 button:first-child{background:#822d46}
+#vida11 p{margin:10px 0;font-size:13px}
+#vida11 output{display:block;color:#f5c990;margin:10px 0}
+#vida11 summary{padding:10px 0;border-top:1px solid #dfa86144;cursor:pointer}
+.casa11 canvas{position:static!important;width:100%!important;height:auto!important;cursor:pointer;display:block;background:radial-gradient(ellipse,#614941,#32252e);border-radius:11px;pointer-events:auto}
+@media(max-height:540px){#vida11{top:12px;max-height:calc(100dvh - 24px)}}
