@@ -39,7 +39,7 @@ function texturaLuz(){
  return atlas
 }
 function proyectar(x,z,luz){
- const t=texturaLuz(),a=t.image.data,r=luz?5.4:1.55
+ const t=texturaLuz(),a=t.image.data,r=luz?7.2:1.55
  const u=(x+640)*.8-.5,v=(z+240)*.8-.5
  let nuevo=false
  for(let y=Math.max(0,Math.ceil(v-r));y<=Math.min(v+r,1023);y++)
@@ -47,7 +47,7 @@ function proyectar(x,z,luz){
    const k=2*(y*1024+i)+(luz?0:1)
    const f=1-((u-i)**2+(v-y)**2)/(r*r)
    if(f<=0)continue
-   const c=Math.round(255*f*f)
+   const c=Math.round(255*f*f/(luz?1+2.4*(1-f):1))
    if(c>a[k]){a[k]=c;nuevo=true}
   }
  if(nuevo)t.needsUpdate=true
@@ -167,12 +167,16 @@ export function acabados35(shader,meteo){
  shader.fragmentShader=comun+'uniform sampler2D suelo35, detalle35, actividad35;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
  {
   float tipo=floor(tipo35.x+.5),noche=meteo34.y,lluvia=meteo34.x;
+  float zona=sin(lugar35.x*.073+lugar35.z*.045);
+  float umbral=.34+.085*zona-.08*lluvia;
+  float red=smoothstep(umbral,umbral+.27,noche);
+  vec3 sodio=mix(vec3(1.,.52,.19),vec3(1.,.81,.55),.5+.45*zona);
   // En vista amplia y calidad baja solo se conservan iluminación, color estacional y humedad.
   if(simple35>.5){
    float turno=tipo35.y, hora=entorno35.x;
    float luz=tipo==3.?1.6:tipo==1.?step(.33,turno)*step(5.5+3.2*turno,hora)*step(hora,21.4+3.8*turno)*.65:
      tipo==2.?step(8.1+1.6*turno,hora)*step(hora,20.+turno*2.)*.93:0.;
-   outgoingLight+=vec3(.98,.61,.27)*luz*noche;
+   outgoingLight+=sodio*luz*(tipo==3.?red:noche);
    if(tipo==4.)outgoingLight*=mix(vec3(1.),estacion35,entorno35.y);
    outgoingLight*=1.-.2*lluvia*abs(normal35.y);
   }else{
@@ -185,7 +189,7 @@ export function acabados35(shader,meteo){
   vec3 cielo=mix(vec3(.43,.64,.85),vec3(.04,.08,.2),noche);
   if(tipo==1.||tipo==2.){
    float turno=tipo35.y, hora=entorno35.x;
-   float fin=21.4+3.8*turno;
+   float fin=21.1+4.35*turno;
    float ocupado=smoothstep(5.5+3.2*turno,6.+3.2*turno,hora)*(1.-smoothstep(fin,fin+.25,hora));
    ocupado+=1.-smoothstep(fin,fin+.25,hora+24.);
    float tienda=smoothstep(8.1+1.6*turno,8.35+1.6*turno,hora)*(1.-smoothstep(20.+turno*2.,20.3+turno*2.,hora));
@@ -196,7 +200,7 @@ export function acabados35(shader,meteo){
    float clientes=smoothstep(.04,.44,barrio.g);
    tienda=max(tienda,clientes);
    float luz=tipo==2.?tienda*(.15+.85*noche+.24*clientes):
-     ocupado*noche*mix(step(.33,turno)*.76,1.,paso);
+     ocupado*noche*mix(step(.42,turno)*.69,.55+.54*turno,paso);
    float u=tipo35.z,v=tipo35.w;
    float borde=smoothstep(0.,.09,min(min(u,1.-u),min(v,1.-v)));
    vec3 reflejo=cielo*(.35+.5*v+.15*tejido.g);
@@ -210,7 +214,7 @@ export function acabados35(shader,meteo){
    outgoingLight=mix(outgoingLight,vec3(.35,.34,.31)*lama*(1.-noche*.8),persiana);
    outgoingLight*=.73+.27*borde;
   }else if(tipo==3.){
-   outgoingLight+=vec3(1.,.67,.24)*smoothstep(.27,.65,noche)*1.87;
+   outgoingLight+=sodio*red*2.35;
   }else if(tipo==4.){
    outgoingLight*=mix(vec3(1.),estacion35,entorno35.y)*(1.+.16*grano-.11*lluvia);
   }else if(tipo==5.){
@@ -231,8 +235,12 @@ export function acabados35(shader,meteo){
    }
    outgoingLight*=(1.+grano*.29-.22*lluvia*neutro)*(1.-.43*suelo.g);
    outgoingLight=mix(outgoingLight,cielo,(.21+.53*fresnel)*charco*entorno35.z);
-   outgoingLight+=vec3(.59,.34,.12)*suelo.r*smoothstep(.27,.65,noche)*(.48+charco*entorno35.z);
+   outgoingLight+=sodio*suelo.r*red*(.39+charco*entorno35.z*.78);
   }else{
+   if(noche>.18&&abs(N.y)<.45){
+     float rebote=texture2D(suelo35,(lugar35.xz+vec2(640.,240.))/1280.).r;
+     outgoingLight+=sodio*rebote*red*diffuseColor.rgb*.34;
+   }
    outgoingLight*=1.+.13*grano+.048*(tejido.g-.5);
   }
   }
