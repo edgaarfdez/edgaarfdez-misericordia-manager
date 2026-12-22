@@ -256,7 +256,7 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
   for(let i=autos.length-1;i>=0;i--)if(autos[i].fin)autos.splice(i,1)
   if(parking){
    const antes=autos.length
-   parking.paso(dt,hora,autos,m.corte)
+   parking.paso(dt,hora,autos,m.corte,m.festivo)
    if(autos.length>antes)diagnostico.entradas+=autos.length-antes
    else salidas+=antes-autos.length
   }

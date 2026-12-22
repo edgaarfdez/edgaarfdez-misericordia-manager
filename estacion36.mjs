@@ -21,7 +21,15 @@ export function estacion(via,suelo,copia,red){
   }
   return {largo,en}
  }
- const plazas=gis.cars.map(([x,z,a],i)=>{
+ // Mantener E1–E40 para las partidas previas. Invertir el desplazamiento
+ // de la marca lateral de ribeira14.py para las restantes posiciones.
+ const cercanos=destinos.filter(q=>Math.hypot(q.x-origen.x,q.z-origen.z)<160)
+ const sitios=gis.cars.slice()
+ for(const [u,v,a] of gis.lines){
+  const x=u+1.24*Math.sin(a),z=v-1.24*Math.cos(a)
+  if(!sitios.some(([r,s])=>Math.hypot(x-r,z-s)<.2))sitios.push([x,z,a])
+ }
+ const plazas=sitios.map(([x,z,a],i)=>{
   const u=Math.cos(a),v=Math.sin(a),fin=punto(x,z),pasillo=punto(x-4.65*u,z-4.65*v)
   const eje=.92*pasillo.x-.39*(pasillo.z-470),boca=calle(eje,33)
   const medio=calle(24,41),acceso=calle(24,34)
@@ -29,7 +37,8 @@ export function estacion(via,suelo,copia,red){
   const salida=tramo([ruta.en(ruta.largo-4.6),boca,acceso,medio,union])
   const puerta=punto(x-v*1.14,z+u*1.14)
   // Repartir a los viajeros por destinos diferentes de la red de la estación.
-  const final=destinos.length?destinos[Math.floor(i*destinos.length/gis.cars.length)]:null
+  const final=i>=gis.cars.length&&cercanos.length?cercanos[(i*97)%cercanos.length]:
+   destinos.length?destinos[Math.floor((i<gis.cars.length?i/gis.cars.length:i/sitios.length)*destinos.length)]:null
   const salidaPie=final&&red.ruta(origen.id,final.id)
   const recorrido=salidaPie?salidaPie.camino.map(id=>red.nodos.get(id)):[calle(5+i%10*3.1,38+Math.floor(i/10)*1.12)]
   const pie=tramo([punto(x-v*.38,z+u*.38),puerta,punto(puerta.x-4.6*u,puerta.z-4.6*v),boca,calle(eje,37),...recorrido])
@@ -53,25 +62,33 @@ export function estacion(via,suelo,copia,red){
  function crear(i,c){
   const p=plazas[i],id=c?.id??100000+i
   const a={indice:i,id,color:c?.color??i%6,tipo:c?.tipo??'turismo',v:0,s:c?0:p.ruta.largo,pie:c?0:p.pie.largo,espera:0,
-   estado:c?'entrada':'aparcado',hasta:reloj+75+i*86,puerta:0,conductor:c?.conductor??'Viajero '+id,
+   estado:c?'entrada':'aparcado',hasta:reloj+75+i*35,puerta:0,conductor:c?.conductor??'Viajero '+id,
    peaton:{id:'E'+id,edad:24+i%48,aspecto:1+i%10,a:{},giro:0,v:0,estado:'Paseo'}}
   colocar(a);lista.push(a)
  }
- if(!copia)for(let i=0;i<plazas.length;i++)if(i%4!==1)crear(i)
+ if(!copia)for(let i=0;i<plazas.length;i++)if(i%5<3)crear(i)
  for(const a of lista)colocar(a)
- function paso(dt,h,autos,corte){
+ function paso(dt,h,autos,corte,festivo=false){
   reloj+=dt
   const dia=h>=7&&h<22
+  const punta=h>=8&&h<10||h>=12&&h<15||h>=18&&h<21
+  const intervalo=!dia?420:festivo?40:punta?48:85
   const esperando=lista.filter(a=>a.estado==='espera').sort((a,b)=>b.espera-a.espera)[0]
   const pendientes=lista.filter(a=>a.estado==='aparcado'&&reloj>a.hasta&&(dia||a.id%13===0))
   const salidaPendiente=pendientes.sort((a,b)=>a.hasta-b.hasta)[0]
   let ocupado=lista.some(a=>['entrada','retroceso','incorporación'].includes(a.estado))
   if(!ocupado&&!corte&&reloj>=proxima&&(!esperando||esperando.espera<15&&reloj-proxima>60)){
    const c=autos.find(a=>a.i===0&&!a.plaza&&['turismo','utilitario','familiar'].includes(a.tipo)&&a.s>=cruce.s&&a.s<cruce.s+1)
-   const p=plazas.find((_,i)=>!plazas[(i+turno)%plazas.length].auto)
-   if(c&&p){
-    const i=(plazas.indexOf(p)+turno)%plazas.length
-    crear(i,c);autos.splice(autos.indexOf(c),1);ocupado=true;turno=(i+11)%plazas.length;proxima=reloj+(dia?48:420)
+   let libre=-1,coste=Infinity
+   if(c)for(let k=0;k<plazas.length;k++){
+    const j=(turno+k)%plazas.length,q=plazas[j]
+    if(q.auto!=null)continue
+    const valor=q.ruta.largo+.14*q.pie.largo+18*k/plazas.length
+    if(valor<coste){coste=valor;libre=j}
+   }
+   if(c&&libre>=0){
+    const i=libre
+    crear(i,c);autos.splice(autos.indexOf(c),1);ocupado=true;turno=(i+11)%plazas.length;proxima=reloj+intervalo
    }
   }
   for(const a of lista){
