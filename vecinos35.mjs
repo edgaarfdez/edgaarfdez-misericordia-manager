@@ -37,7 +37,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   const candidatos=viviendas.filter(p=>p.q.grupo===q.grupo).sort((a,b)=>d2(q,a.q)-d2(q,b.q))
   return candidatos[id%Math.min(7,candidatos.length)]
  }
- const descanso=(n,j,vial)=>!n.conductor&&(n.id>objetivo||n.id%21!==0&&!(vial?.evento&&n.rol==='cofrade')&&(j.hora>=22+(n.id*43%78)/60||j.hora<n.turno/60))
+ const descanso=(n,j,vial)=>!n.conductor&&(n.id>objetivo||!(vial?.evento&&n.rol==='cofrade')&&(j.hora>=22||j.hora<n.turno/60))
  const parking=red.cerca(30.69,-12.4,1),trabajoP2=red.cerca(85.4,-5.62,1)
  for(const q of nodos.values()){
   if(!barrios.has(q.grupo))barrios.set(q.grupo,[])
