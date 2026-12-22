@@ -5,7 +5,7 @@ name=sys.argv[1]
 src=Path(sys.argv[2] if len(sys.argv)>2 else 'Misericordia.html').read_text()
 key='aparcamiento",44,475,62,1.3,.96'
 assert src.count(key)==1
-file=Path('vista-temp.html')
+file=Path('vista-'+name+'.html')
 file.write_text(src.replace(key,'aparcamiento",87.7,466.4,111.52,-2.347,.575'))
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM','/tmp/chromium'),args=['--no-sandbox','--enable-unsafe-swiftshader'])
@@ -18,6 +18,9 @@ with sync_playwright() as pw:
  click('layers')
  print(p.locator('#town').inner_text()[-210:],flush=True)
  p.locator('#town').select_option(label='Estación · aparcamiento')
+ if name=='noche':
+  click('layers');click('night')
+  click('layers');p.locator('#town').select_option(label='Ponte · paso inferior')
  for mode in ['-costa']:
   p.add_style_tag(content='body *:not(:has(canvas)):not(canvas){visibility:hidden!important} canvas{visibility:visible!important} #mini34,[data-id=mini34]{display:none!important}')
   p.evaluate("document.querySelectorAll('canvas').forEach(c=>{if(c.width<500)c.style.display='none'})")

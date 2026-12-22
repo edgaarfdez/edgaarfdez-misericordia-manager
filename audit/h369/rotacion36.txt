@@ -1,0 +1,1 @@
+Estación aislada con tráfico, 72 h de simulación. Incorporaciones 21 ciclos completos con nueve estados e incorporación 5

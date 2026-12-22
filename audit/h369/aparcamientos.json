@@ -1,0 +1,139 @@
+[
+  {
+    "id": "192053761",
+    "verticesEn": [
+      "B6",
+      "C6",
+      "C7",
+      "B7"
+    ],
+    "area": 3169,
+    "estado": "Geometría inventariada. Contraste y simulación pendientes"
+  },
+  {
+    "id": "192615325",
+    "verticesEn": [
+      "A7",
+      "A8"
+    ],
+    "area": 1137,
+    "estado": "Geometría inventariada. Contraste y simulación pendientes"
+  },
+  {
+    "id": "194614640",
+    "verticesEn": [
+      "C3",
+      "D3"
+    ],
+    "area": 747,
+    "estado": "Geometría inventariada. Contraste y simulación pendientes"
+  },
+  {
+    "id": "204245898",
+    "verticesEn": [
+      "B2"
+    ],
+    "area": 519,
+    "estado": "Geometría inventariada. Contraste y simulación pendientes"
+  },
+  {
+    "id": "206371438",
+    "verticesEn": [
+      "D6",
+      "C6",
+      "D5",
+      "E5",
+      "E6"
+    ],
+    "area": 8108,
+    "estado": "75 posiciones del modelo, capacidad real pendiente"
+  },
+  {
+    "id": "206563151",
+    "verticesEn": [
+      "A7",
+      "A6",
+      "B7"
+    ],
+    "area": 2285,
+    "estado": "Geometría inventariada. Contraste y simulación pendientes"
+  },
+  {
+    "id": "232570240",
+    "verticesEn": [
+      "C7",
+      "B7"
+    ],
+    "area": 425,
+    "estado": "Geometría inventariada. Contraste y simulación pendientes"
+  },
+  {
+    "id": "327308948",
+    "verticesEn": [
+      "B7"
+    ],
+    "area": 447,
+    "estado": "Geometría inventariada. Contraste y simulación pendientes"
+  },
+  {
+    "id": "342765630",
+    "verticesEn": [
+      "G5",
+      "H5"
+    ],
+    "area": 229,
+    "estado": "Geometría inventariada. Contraste y simulación pendientes"
+  },
+  {
+    "id": "342767757",
+    "verticesEn": [
+      "G5",
+      "F5",
+      "E5"
+    ],
+    "area": 528,
+    "estado": "Geometría inventariada. Contraste y simulación pendientes"
+  },
+  {
+    "id": "447197246",
+    "verticesEn": [
+      "G7"
+    ],
+    "area": 241,
+    "estado": "Geometría inventariada. Contraste y simulación pendientes"
+  },
+  {
+    "id": "568786773",
+    "verticesEn": [
+      "B8",
+      "A8"
+    ],
+    "area": 363,
+    "estado": "Geometría inventariada. Contraste y simulación pendientes"
+  },
+  {
+    "id": "572585159",
+    "verticesEn": [
+      "A7"
+    ],
+    "area": 79,
+    "estado": "Geometría inventariada. Contraste y simulación pendientes"
+  },
+  {
+    "id": "858092749",
+    "verticesEn": [
+      "A7"
+    ],
+    "area": 460,
+    "estado": "Geometría inventariada. Contraste y simulación pendientes"
+  },
+  {
+    "id": "1090300274",
+    "verticesEn": [
+      "H6",
+      "H5"
+    ],
+    "area": 417,
+    "estado": "Geometría inventariada. Contraste y simulación pendientes"
+  }
+]
