@@ -1,0 +1,126 @@
+name: One-shot Misericordia skills import
+on:
+  push:
+    branches:
+      - chore/mm-skills-import-run
+    paths:
+      - '.github/workflows/mm-skills-import.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout skills branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: chore/portable-mm-skills
+          fetch-depth: 1
+      - name: Import and verify pinned source files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import pathlib
+          import re
+          import subprocess
+          import tempfile
+          
+          PLAN = [["nextlevelbuilder/ui-ux-pro-max-skill","80b938ed4c823726fc5bc43bd69fb4c2e7b5ef14",[".claude/skills/ui-ux-pro-max"]],["majidmanzarpour/threejs-game-skills","def2d5b2525bde4cfc1a4f4be33049f7a09c60c9",["skills/threejs-game-director","skills/threejs-gameplay-systems","skills/threejs-aaa-graphics-builder","skills/threejs-aaa-vfx-builder","skills/threejs-game-ui-designer","skills/threejs-debug-profiler","skills/threejs-qa-release","skills/threejs-audio-generator","skills/threejs-3d-generator","skills/threejs-image-generator"]],["TerraLabAI/geoai-skills","fa3d4f7a7dfd02f7b0324ddd6098811ccafff408",["skills/qgis","skills/pyqgis-qgis4","skills/crs-and-measurements","skills/gis-data","skills/open-map-data","skills/map-export-qa"]],["gamedev-skills/awesome-gamedev-agent-skills","2edd54a2af7234030770e862b155057df79988be",["skills/disciplines/ai-behavior-trees-utility-ai","skills/disciplines/game-ai","skills/disciplines/audio-design","skills/disciplines/save-systems","skills/disciplines/performance-optimization","skills/disciplines/game-ui-ux","skills/disciplines/camera-systems","skills/disciplines/create-game-assets","skills/web-engines/web-game-playtest","skills/web-engines/threejs-gltf-loading","skills/web-engines/threejs-materials-lighting","skills/web-engines/threejs-scene-setup","skills/workflows/game-loop","skills/workflows/game-docs"]],["openai/skills","49f948faa9258a0c61caceaf225e179651397431",["skills/.curated/playwright","skills/.curated/playwright-interactive","skills/.curated/screenshot","skills/.curated/speech","skills/.curated/transcribe","skills/.curated/gh-fix-ci"]]]
+          BASE = "bedb9c6a8c907b10e3d7eba27480c77e15699b10"
+          
+          def git(*args, cwd=None):
+              return subprocess.check_output(["git", *args], cwd=cwd)
+          
+          def records(raw):
+              for line in raw.split(b"\0"):
+                  if line:
+                      meta, path = line.split(b"\t", 1)
+                      mode, kind, oid = meta.decode("ascii").split()
+                      yield mode, kind, oid, path.decode("utf-8")
+          
+          def write_original(dest, mode, oid, content):
+              if mode not in ("100644", "100755"):
+                  raise ValueError(f"Unsupported mode {mode}: {dest}")
+              if hashlib.sha1(b"blob " + str(len(content)).encode() + b"\0" + content).hexdigest() != oid:
+                  raise ValueError(f"Hash mismatch: {dest}")
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              if dest.exists():
+                  raise FileExistsError(dest)
+              dest.write_bytes(content)
+              dest.chmod(0o755 if mode == "100755" else 0o644)
+          
+          root = pathlib.Path.cwd()
+          if git("rev-parse", "HEAD").decode().strip() != BASE:
+              raise RuntimeError("Branch has changed; abort rather than overwrite")
+          if git("status", "--porcelain"):
+              raise RuntimeError("Working directory must be clean")
+          skills = root / ".agents" / "skills"
+          before = {p.name for p in skills.iterdir() if (p / "SKILL.md").is_file()}
+          if len(before) != 18:
+              raise RuntimeError(f"Unexpected original skill count: {len(before)}")
+          names = []
+          manifest = []
+          with tempfile.TemporaryDirectory() as temp:
+              for source, revision, directories in PLAN:
+                  upstream = pathlib.Path(temp) / source.replace("/", "_")
+                  upstream.mkdir()
+                  git("init", "--quiet", cwd=upstream)
+                  git("-c", "credential.helper=", "-c", "core.hooksPath=/dev/null", "fetch", "--quiet", "--depth=1", "--no-tags", f"https://github.com/{source}.git", revision, cwd=upstream)
+                  if git("rev-parse", "FETCH_HEAD").decode().strip() != revision:
+                      raise RuntimeError(f"Unexpected revision: {source}")
+                  top = list(records(git("ls-tree", "-z", revision, cwd=upstream)))
+                  licenses = [r for r in top if r[1] == "blob" and re.fullmatch(r"(LICENSE|LICENCE|NOTICE|COPYING)(\.[^/]+)?", r[3], re.I)]
+                  if source != "openai/skills" and not any(re.match("LICENSE|LICENCE", r[3], re.I) for r in licenses):
+                      raise RuntimeError(f"Missing upstream license: {source}")
+                  for folder in directories:
+                      name = folder.rsplit("/", 1)[-1]
+                      dest = skills / name
+                      if dest.exists() or name in names:
+                          raise RuntimeError(f"Duplicate skill: {name}")
+                      originals = list(records(git("ls-tree", "-rz", revision, "--", folder + "/", cwd=upstream)))
+                      if not any(r[3] == folder + "/SKILL.md" for r in originals):
+                          raise RuntimeError(f"Missing SKILL.md: {source}/{folder}")
+                      if source == "openai/skills" and not any(re.match("LICENSE|LICENCE", r[3][len(folder)+1:], re.I) for r in originals):
+                          raise RuntimeError(f"Missing per-skill license: {folder}")
+                      for mode, kind, oid, filename in originals:
+                          if kind != "blob" or not filename.startswith(folder + "/"):
+                              raise RuntimeError(f"Unsupported tree entry: {filename}")
+                          rel = pathlib.PurePosixPath(filename[len(folder)+1:])
+                          if rel.is_absolute() or ".." in rel.parts or ".git" in rel.parts:
+                              raise RuntimeError(f"Unsafe path: {filename}")
+                          write_original(dest.joinpath(*rel.parts), mode, oid, git("cat-file", "blob", oid, cwd=upstream))
+                      for mode, kind, oid, filename in licenses:
+                          write_original(dest / ("UPSTREAM-" + filename), mode, oid, git("cat-file", "blob", oid, cwd=upstream))
+                      (dest / "UPSTREAM.md").write_text(f"# Upstream provenance\n\nSource: https://github.com/{source}/tree/{revision}/{folder}\n\nOriginal files copied at the pinned revision; original license and notices included. Review third-party instructions and scripts before use. External dependencies and tools are not installed. Project AGENTS.md rules take precedence.\n", encoding="utf-8")
+                      names.append(name)
+                      manifest.append({"name":name, "source":source, "revision":revision, "folder":folder, "original_files":len(originals)})
+          if len(names) != 37 or len(set(names)) != 37:
+              raise RuntimeError("Expected 37 unique imports")
+          after = {p.name for p in skills.iterdir() if (p / "SKILL.md").is_file()}
+          if after != before | set(names) or len(after) != 55:
+              raise RuntimeError("Expected 55 total skills")
+          agent = root / "AGENTS.md"
+          with agent.open("a", encoding="utf-8") as f:
+              f.write("\n\n## Biblioteca externa: 37 skills adicionales\n\nLas carpetas copiadas conservan su procedencia y sus licencias en UPSTREAM.md y los archivos originales. Leer y revisar las instrucciones y scripts antes de usarlos; no ejecutar instaladores ni instalar dependencias automáticamente. Las reglas anteriores del proyecto tienen prioridad. El reconocimiento por Codex web requiere una prueba en ese entorno.\n\n")
+              for item in manifest:
+                  f.write("- `" + item["name"] + "`: https://github.com/" + item["source"] + "/tree/" + item["revision"] + "/" + item["folder"] + "\n")
+          git("add", "--", ".agents/skills", "AGENTS.md")
+          changes = git("diff", "--cached", "--name-status", "-z").decode().split("\0")
+          for i in range(0, len(changes)-1, 2):
+              status, filename = changes[i:i+2]
+              if filename == "AGENTS.md" and status == "M":
+                  continue
+              if status != "A" or not filename.startswith(".agents/skills/") or filename.split("/")[2] not in names:
+                  raise RuntimeError(f"Unexpected staged change: {status} {filename}")
+          git("diff", "--cached", "--check")
+          print(json.dumps({"imported":manifest,"total":len(after)}, indent=2))
+          git("-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-m", "Import 37 pinned upstream agent skills")
+          print("Verified commit:", git("rev-parse","HEAD").decode().strip())
+          
+          PY
+      - name: Push verified commit without force
+        run: git push origin HEAD:refs/heads/chore/portable-mm-skills
