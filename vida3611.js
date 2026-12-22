@@ -4,7 +4,20 @@ import {anotar,vinculo,encuentro} from './relaciones3611.mjs'
 import {estancia} from './hogar3611.js'
 import {abierto,formato} from './ciudad34.mjs'
 
+const rutas=[
+ ['mercado','Mercado',63.544,540.165,'compra'],['cap','Misericordia',-1.49,13.55,'culto'],
+ ['sm','Santa María',-87.75,673.18,'culto'],['sf','San Francisco',74.1,605.55,'culto'],
+ ['jardin','Noriega Varela',-179,499,'deporte'],['plaza','Praza Maior',-51,575,'plaza']
+]
 const tareas={
+ compra:['Comprar provisiones',12,{'Diversión':8},'Organización'],
+ culto:['Visita y oración',20,{Comodidad:22,'Diversión':12},'Organización'],
+ deporte:['Hacer ejercicio',24,{'Energía':-14,Higiene:-12,'Diversión':38},'Atletismo'],
+ plaza:['Contemplar la plaza',15,{'Diversión':22,Comodidad:7}],
+ acto:['Participar en el acto',25,{Social:30,'Diversión':19},'Organización'],
+ merienda:['Tomar una ración',7,{Saciedad:37}],
+ charla:['Conversar',9,{Social:18,'Diversión':8},'Oratoria'],
+ visita:['Visitar a una amistad',24,{Social:27,'Diversión':17},'Oratoria'],
  dormir:['Dormir',360,{'Energía':95,Comodidad:55}],
  descanso:['Descansar',26,{'Energía':27,Comodidad:32,'Diversión':9}],
  comer:['Comer',18,{Saciedad:54,Comodidad:9},'Cocina'],
@@ -16,6 +29,9 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
  const u=estado().ciudad.personal??={id:0,hogar:domicilio,familia:'P',necesidades:iniciales(),animo:'Tranquilo',
   historial:[],relaciones:{},rasgo:'Sociable',preferencia:'Paseo',habilidades:{Atletismo:0,Cocina:0,Oratoria:0,Organización:0},
   nombre:estado().presidente.nombre||'Presidente',provisiones:3,bolsa:1,enCasa:false,ropa:0,pelo:0}
+ const lugares=rutas.map(([id,nombre,x,z,accion])=>({id,nombre,accion,q:red.cerca(x,z,4,null,actor.nodo.grupo)})).filter(l=>l.q)
+ const ubicar=()=>lugares.find(l=>d(actor.punto,l.q)<4)
+ const social=()=>gente.gente.filter(n=>!n.dentro&&!n.espera&&n.fase==='viaje'&&!(n.citaJugador>gente.reloj)&&d(n.a.punto,actor.punto)<3.8)
  const panel=document.createElement('section')
  panel.id='vida11';panel.hidden=true;panel.setAttribute('aria-label','Vida personal')
  document.body.append(panel)
@@ -34,6 +50,11 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
  })
  const casaUI=el(panel,'div','','casa11'),info=el(panel,'p'),acciones=el(panel,'div','','act11')
  const nota=el(panel,'output');nota.setAttribute('aria-live','polite')
+ const ciudad=el(panel,'details'),resumen=el(ciudad,'summary','Destinos y agenda')
+ const targets=el(ciudad,'div','','act11'),agenda=el(ciudad,'div')
+ for(const l of lugares)boton(targets,'ruta-'+l.id,l.nombre,()=>{if(!actor.cola.length&&!u.enCasa&&!u.tarea&&!u.puerta){ciudad.open=false;viajar(l.q)}})
+ const circulo=el(panel,'details');el(circulo,'summary','Relaciones y visitas')
+ const amistades=el(circulo,'div')
  const extra=el(panel,'details');el(extra,'summary','Habilidades y diario')
  const lista=el(extra,'div')
  let interior=null,ultima=-1,actual,clave='',ultimaNota=0
@@ -48,7 +69,9 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
    else if(u.provisiones){u.bolsa++;u.provisiones--;decir('Llevas una ración.')}
    else decir('No hay provisiones.')
   }else{
-   if(!u.enCasa)return
+   if(['dormir','comer','descanso','aseo'].includes(id)!==u.enCasa)return
+   if(id==='merienda'&&!u.bolsa)return
+   if(id==='compra'&&u.bolsa>5){decir('No queda espacio en la mochila.');return}
    if(id==='comer'&&!u.provisiones){decir('Guarda tu compra o visita el mercado.');return}
    const [nombre,min]=tareas[id]
    u.tarea={id,nombre,resto:min,total:min}
@@ -69,6 +92,11 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
  function completar(){
   const {id,nombre}=u.tarea,[,,efecto,habilidad]=tareas[id]
   if(id==='comer')u.provisiones--
+  if(id==='compra')u.bolsa+=3
+  if(id==='merienda')u.bolsa--
+  if(u.preferencia===id)sumar(u,{'Diversión':12})
+  if(id==='charla'&&u.rasgo==='Sociable')sumar(u,{Social:9})
+  if(id==='deporte'&&u.rasgo==='Deportista')sumar(u,{'Energía':9})
   if(habilidad)u.habilidades[habilidad]+=u.animo==='Motivado'?12:10
   sumar(u,efecto);anotar(u,gente.reloj,nombre)
   u.tarea=null;decir(nombre+' · completado');u.animo=animo(u,gente.reloj)
@@ -85,17 +113,58 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
   const enPortal=actor.nodo===casa.q&&!actor.cola.length
   info.textContent=u.enCasa?'Despensa · '+u.provisiones+'   /   Mochila · '+u.bolsa:enPortal?'Portal de tu vivienda':('Tu casa · '+Math.round(d(actor.punto,casa.q))+' m en línea recta')
   if(gente.reloj-ultimaNota>40)nota.textContent=''
-  const key=[act,enPortal,u.bolsa,u.provisiones].join()
+  const lugar=ubicar(),interlocutor=social()[0]
+  const hoy=j?.agenda?.find(a=>a.activa&&a.sitio===lugar?.id)
+  const disponible=lugar&&(!['mercado','cap','sf','sm'].includes(lugar.id)||j&&abierto(lugar.id,j))
+  ciudad.hidden=!!(u.enCasa||u.tarea||actor.cola.length||u.puerta)
+  if(!ciudad.hidden&&j){
+   agenda.replaceChildren()
+   for(const a of j.agenda.filter(a=>a.inicio+60>=j.min).slice(0,3))el(agenda,'p',formato(a.inicio)+' · '+a.acto+' · '+(lugares.find(l=>l.id===a.sitio)?.nombre||a.sitio))
+  }
+  const key=[act,enPortal,u.bolsa,u.provisiones,lugar?.id,interlocutor?.id,hoy?.acto,disponible,Math.floor(gente.reloj/12)].join()
   if(key===clave&&!force)return
   clave=key;acciones.replaceChildren();lista.replaceChildren()
   if(u.tarea)acc('cancelar','Interrumpir',()=>{u.tarea=null;decir('Actividad interrumpida.');guardar()})
   else if(u.enCasa){
-   for(const [id,[nombre,min]] of Object.entries(tareas))acc(id,nombre+' · '+min+' min',()=>hacer(id))
+   for(const id of ['comer','descanso','aseo','dormir']){const [nombre,min]=tareas[id];acc(id,nombre+' · '+min+' min',()=>hacer(id))}
    acc('guardar',u.bolsa?'Guardar compra':'Coger ración',()=>hacer('guardar'))
    acc('salir','Salir de casa',()=>puerta(false))
   }else if(!u.puerta&&!actor.cola.length){
    if(enPortal)acc('entrar','Entrar en casa',()=>puerta(true))
    else acc('casa','Ir a casa',()=>viajar(casa.q))
+   if(lugar){
+    if(disponible)acc(lugar.accion,tareas[lugar.accion][0],()=>hacer(lugar.accion))
+    else el(acciones,'small',lugar.nombre+' · cerrado')
+    if(hoy)acc('acto','Participar en el acto',()=>hacer('acto'))
+   }
+   if(u.bolsa)acc('merienda','Comer una ración',()=>hacer('merienda'))
+   if(interlocutor)acc('charla','Hablar con '+interlocutor.nombre.split(' ')[0],()=>{
+    if(d(actor.punto,interlocutor.a.punto)<4&&gente.conversar(interlocutor,u))hacer('charla')
+    else decir('Ya se ha alejado.')
+   })
+  }else if(actor.cola.length){
+   acc('ocultar','Ver recorrido',()=>panel.hidden=true)
+  }
+  amistades.replaceChildren()
+  const contactos=gente.gente.filter(n=>u.relaciones[n.id])
+  if(!contactos.length)el(amistades,'p','Acércate a alguien en la calle para hablar.')
+  for(const n of contactos){
+   el(amistades,'p',n.nombre+' · '+vinculo(u,n)+' · '+u.relaciones[n.id].valor)
+   if(u.tarea||u.puerta||actor.cola.length)continue
+   if(u.enCasa){
+    if(n.dentro==='visita'&&n.acceso===u.hogar)el(amistades,'small','En tu vivienda')
+    else if(n.actividad==='visita'&&n.anfitrion===u.hogar&&n.fase==='viaje')el(amistades,'small','De camino')
+    else if(n.edad>=18)boton(amistades,'invitar-'+n.id,'Invitar a casa',()=>{
+     const ok=j&&j.hora>=9&&j.hora<21&&gente.invitar(n,u.hogar)
+     decir(ok?'Invitación aceptada. Viene a pie.':'Ahora no puede venir.');guardar()
+    })
+   }else if(n.dentro==='casa'&&n.hogar&&u.relaciones[n.id].valor>=32){
+    const q=red.nodos.get(n.casa)
+    boton(amistades,'visitar-'+n.id,actor.nodo===q?'Visitar':'Ir al portal',()=>{
+     if(actor.nodo!==q)viajar(q)
+     else if(n.dentro==='casa'){encuentro(u,n,gente.reloj,13);hacer('visita')}
+    })
+   }
   }
   for(const [k,v] of Object.entries(u.habilidades))el(lista,'p',k+' · '+Math.floor(v)+' XP')
   for(const [,s] of [...u.historial].reverse())el(lista,'small',s)
@@ -112,6 +181,12 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
    u.fraccion=Math.min(1,Math.max(0,(u.fraccion||0)+(u.puerta==='Entrada'?1:-1)*h/casa.d))
    if(u.fraccion===1||u.fraccion===0){
     u.enCasa=u.fraccion===1;u.puerta=null;anotar(u,gente.reloj,u.enCasa?'Entrada en casa':'Salida a la calle')
+   }
+  }
+  for(const n of gente.gente){
+   if(n.dentro==='visita'&&n.acceso===u.hogar){
+    if(u.enCasa&&n.recibido!==n.viajes){encuentro(u,n,gente.reloj,19);n.recibido=n.viajes;decir(n.nombre+' ha llegado.')}
+    if(!u.enCasa)n.espera=0
    }
   }
   if(!actor.cola.length)u.destino=null
