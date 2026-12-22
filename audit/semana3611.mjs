@@ -72,11 +72,12 @@ for(let i=1;i<=201600;i++){
  }
  if(i%28800===0){
   assert.deepEqual(g.gente.map(n=>[n.id,n.nombre,n.hogar,n.familia]),ids)
-  const dia={dia:i/28800,residentesAntesDeLasCinco:turnos.size,maxNoche:nocturnos,contactos,maxParado:maxParado*dt,segundos:Math.round((performance.now()-t)/1000),...d}
+  const dia={dia:i/28800,esperaMaximaPaso:maxPaso*dt,atascos:c.diagnostico.atasco,residentesAntesDeLasCinco:turnos.size,maxNoche:nocturnos,contactos,maxParado:maxParado*dt,segundos:Math.round((performance.now()-t)/1000),...d}
   dias.push(dia);console.log(dia,alarmas.slice(-3));turnos.clear();nocturnos=0
  }
 }
 pares=g.gente.reduce((a,n)=>a+Object.keys(n.relaciones).length,0)/2
 const informe={dias,esperaPaso,maxPaso:maxPaso*dt,dt,recargas,bytes,animos,actividades,pares,vuelven:vistos.size,salto,maxPasos,contactos,muestra,maxParado:maxParado*dt,alarmas,trafico:c.diagnostico,salidas:c.salidas,segundos:(performance.now()-t)/1000}
 console.log(JSON.stringify(informe));writeFileSync('audit/semana3611-verificada.json',JSON.stringify(informe,null,2))
+assert(maxPaso*dt<85&&c.diagnostico.atasco===0,'Revisar espera en cruce o retenciones de tráfico')
 assert(!salto&&recargas===7&&pares>0&&g.datos().bucles===0)

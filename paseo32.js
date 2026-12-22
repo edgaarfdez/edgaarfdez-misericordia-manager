@@ -1,3 +1,4 @@
+import {sentido} from './cruce3611.mjs'
 import {vidaPersonal} from './vida3611.js'
 import {pisadaSF} from "./accesoSF.mjs"
 import {avanzar,recorrido,procesion,jornada} from './ciudad34.mjs'
@@ -219,7 +220,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    const q=actor.cola[0],p=actor.punto
    if(!q){velocidad=0;continue}
    giro=Math.atan2(q.x-p.x,q.z-p.z)
-   if(q.id.startsWith('costa368:cruce:')&&!actor.nodo.id.startsWith('costa368:cruce:')&&j.luzVial!=='peatones'){
+   if(sentido(actor.nodo.id,q.id)&&j.luzVial!=='peatones'){
     velocidad=0;continue
    }
    const bloqueado=coches.some(c=>{

@@ -1,3 +1,4 @@
+import {sentido,calzada} from './cruce3611.mjs'
 import {iniciales,rutina} from './necesidades3611.mjs'
 import {personalidad,anotar,encuentro,vinculo} from './relaciones3611.mjs'
 import {preparar,ocupar} from './propiedades3611.mjs'
@@ -395,20 +396,28 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    return
   }
   if(!q){if(n.actividad==='p2'){n.fase="hastaP2";return}finViaje(n,j,auto);return}
-  const enCruce=n.nodo.startsWith('costa368:cruce:')
-  // Reservar el tramo angosto antes de entrar. Evitar esperar dentro de la calzada.
-  if(!enCruce&&q.id.startsWith('costa368:cruce:')){
-   const ocupado=gente.some(b=>b!==n&&(b.nodo.startsWith('costa368:cruce:')||b.cruzandoHasta>tiempo))
-   if(ocupado||activos.some(({car})=>Math.abs(car.p.z-302.45)<3.45&&Math.abs(car.p.x+58)<4.4)){
-    n.estado='Paso de peatones';n.v=0;n.control=null;return
+  const enCruce=calzada(n.nodo),sent=sentido(n.nodo,q.id)
+  if(sent){
+   const rojo=j.luzVial&&j.luzVial!=='peatones'
+   const contrario=!rojo&&gente.some(b=>b!==n&&!b.dentro&&b.sentidoPaso===-sent&&
+    (calzada(b.nodo)||b.cruzandoHasta>tiempo))
+   if(rojo||contrario){
+    if(n.esperaPasoDesde==null){n.esperaPasoDesde=tiempo;metricas.semaforos++}
+    n.estado=rojo?'Semáforo':'Paso de peatones';n.v=0;n.control=null
+    if(tiempo-n.esperaPasoDesde>43){
+     const otra=red.ruta(n.nodo,n.meta,false,'desvio',q.id)
+     n.esperaPasoDesde=null
+     if(otra){n.ruta=otra.camino;n.indice=1;metricas.desvios++}
+     else{
+      const alternativa=nodos.get(n.nodo).salidas.find(([id])=>id!==q.id)
+      if(alternativa){liberar(n);viaje(n,nodos.get(alternativa[0]),'paseo');n.rodeoHasta=tiempo+5;metricas.alternativas++}
+     }
+    }
+    return
    }
-   if(j.luzVial==='peatones')n.cruzandoHasta=tiempo+1.6
-  }
-  // Entrar sólo en fase peatonal. Quien ya cruza termina de hacerlo.
-  if(q.id.startsWith('costa368:cruce:')&&!n.nodo.startsWith('costa368:cruce:')&&j.luzVial&&j.luzVial!=='peatones'){
-   if(n.estado!=='Semáforo')metricas.semaforos++
-   n.estado='Semáforo';n.v=0;n.control=null;return
-  }
+   n.sentidoPaso=sent;n.cruzandoHasta=tiempo+1.4
+  }else if(!enCruce)n.sentidoPaso=0
+  n.esperaPasoDesde=null
   // Un giro lateral puede sumar metros sin acercarse al siguiente nodo.
   const restante=dist(pos,q)
   if(n.control?.id!==q.id||restante<n.control.mejor-.12)
@@ -445,7 +454,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
     charla(n,b);return
    }
   }
-  if(enCruce)velocidad=Math.max(1.28,velocidad)
+  if(enCruce||sent)velocidad=Math.max(1.33,velocidad)
   const v=Math.min(velocidad,n.v+dt*3.4),paso=Math.min(d,v*dt)
   let ox=0,oz=0
   // Preferencia por la derecha y giro progresivo. El segundo lado se prueba sólo si el primero no cabe.
