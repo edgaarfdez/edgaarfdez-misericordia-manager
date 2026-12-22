@@ -40,6 +40,10 @@ function volumen(w,h,a,b){
 
 export function escena35(grupo,config={}){
  const opaco=new T.MeshLambertMaterial(),luz=new T.MeshBasicMaterial({toneMapped:false})
+ const chapa=new T.MeshStandardMaterial({roughness:.36,metalness:.29})
+ const vidrio=new T.MeshStandardMaterial({roughness:.23,metalness:.13})
+ const tejido=new T.MeshStandardMaterial({roughness:.92})
+ const acabado={torso:tejido,paraguas:tejido,chasis:chapa,techo:chapa,cabina:vidrio,cabinaAlta:vidrio}
  const contacto=new T.MeshBasicMaterial({color:0x171820,transparent:true,opacity:.27,depthWrite:false})
  // Las formas se crean al primer uso. Todas tienen dimensiones unitarias.
  const formas={
@@ -122,6 +126,9 @@ export function escena35(grupo,config={}){
  }
  function dibujar(j,visitas,gente,coches,dt,visible,cam,reloj,level=1){
   for(const m of lotes.values())m.count=0
+  chapa.roughness=.38-.115*j.lluvia
+  tejido.roughness=.92-.09*j.lluvia
+  vidrio.emissive.setRGB(.016*j.luz,.033*j.luz,.045*j.luz)
   activos.clear()
   const detalleP=Number(config.detalle35)||45,detalleV=Number(config.vehiculos35)||70
   const lejos=cam.v>(Number(config.distancia35)||260)
@@ -143,6 +150,8 @@ export function escena35(grupo,config={}){
   }
   if(!lejos)equipamiento35(api,gente.asientos,visitas.puertas,visible,cam.v<detalleV)
   for(const m of lotes.values()){
+   const acabadoCerca=acabado[m.name.slice('Cidade · '.length)]
+   if(acabadoCerca)m.material=level>0&&!lejos?acabadoCerca:opaco
    m.visible=!!m.count
    m.userData.ids35.length=m.count
    if(!m.count)continue
@@ -157,7 +166,7 @@ export function escena35(grupo,config={}){
   for(const m of lotes.values()){
    grupo.remove(m);m.dispose();m.geometry.dispose()
   }
-  opaco.dispose();luz.dispose();contacto.dispose()
+  vidrio.dispose();tejido.dispose();chapa.dispose();opaco.dispose();luz.dispose();contacto.dispose()
   lotes.clear();activos.clear()
  }
  return {dibujar,activos,destruir,entidad:hit=>hit.object.userData.ids35?.[hit.instanceId]}

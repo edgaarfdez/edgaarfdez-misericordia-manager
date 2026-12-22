@@ -1,13 +1,7 @@
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 // Corte interior ilustrativo independiente de la envolvente cartográfica.
-export function estancia(host,elegir){
- const renderer=new T.WebGLRenderer({antialias:true,alpha:true})
- renderer.setSize(800,445,false)
- renderer.shadowMap.enabled=true
- renderer.shadowMap.type=T.PCFSoftShadowMap
- const canvas=renderer.domElement
- host.append(canvas)
+export function estancia(host,elegir,exportar){
  const scene=new T.Scene(),camera=new T.OrthographicCamera(-6,6,3.35,-3.35,.1,60)
  camera.position.set(6,10,14);camera.lookAt(0,.92,0)
  const sol=new T.DirectionalLight(0xffe6c1,2.4)
@@ -62,6 +56,48 @@ export function estancia(host,elegir){
   caja(0x805034,3.46,1.01,z,.9,2.02,.87,'guardar')
   caja(0xeec786,2.98,1.01,z,.07,.13,.09,'guardar')
  }
+ // Lámpara, rodapié, láminas y libros a escala de la estancia.
+ caja(0xb6753d,-3.82,1.67,-.17,.08,.92,1.23)
+ caja(0xfaf1d9,-3.76,1.67,-.17,.05,.80,1.11)
+ caja(0x448089,-3.72,1.57,-.17,.03,.43,.98)
+ caja(0xd79c55,-3.72,1.93,-.33,.03,.16,.17)
+ caja(0x84512c,-1.34,.32,-1.87,.56,.64,.58)
+ caja(0xcc9b5b,-1.34,.81,-1.87,.064,.43,.064)
+ caja(0xffcb82,-1.34,1.08,-1.87,.4,.32,.4,null,.09)
+ const luz=new T.PointLight(0xffac66,2.1,3)
+ luz.position.set(-1.34,1.17,-1.55);scene.add(luz)
+ for(let i=0;i<6;i++)caja(i%2?0xa64c40:0x32465a,3.18+i*.105,2.18,.4,.09,.3+i*.012,.39)
+ // La exportación utiliza las mismas piezas y la misma escala que el juego.
+ if(exportar)return exportar(scene)
+ const renderer=new T.WebGLRenderer({antialias:true,alpha:true})
+ renderer.setSize(800,445,false)
+ renderer.shadowMap.enabled=true
+ renderer.shadowMap.type=T.PCFSoftShadowMap
+ const canvas=renderer.domElement
+ host.append(canvas)
+
+ const texturas=[]
+ function veta(tela){
+  const n=128,bytes=new Uint8Array(4*n*n)
+  for(let i=0;i<n*n;i++){
+   const x=i%n,y=Math.floor(i/n)
+   const f=tela?Math.cos(x*Math.PI)*Math.cos(y*Math.PI):Math.sin(y*.98+.86*Math.sin(x*.098)+.44*Math.sin(y*.2945))
+   const v=224+Math.floor(f*(tela?7:15)+7*Math.cos(x*3+y*17))
+   bytes.set([v,v,v,255],i*4)
+  }
+  const m=new T.DataTexture(bytes,n,n)
+  m.wrapS=m.wrapT=T.RepeatWrapping;m.repeat.set(tela?3:2,tela?3:1)
+  m.generateMipmaps=true;m.minFilter=T.LinearMipmapLinearFilter;m.magFilter=T.LinearFilter;m.needsUpdate=true
+  texturas.push(m);return m
+ }
+ const maderaMapa=veta(false),paño=veta(true)
+ for(const [color,m] of mats){
+  const tela=[0x215061,0x28645b,0x256156,0xe7a857,0xb05943].includes(color)
+  const tabla=[madera,0xc89260,0xc18959,0xcf9864,0x805034].includes(color)
+  if(tela||tabla){m.map=m.bumpMap=tela?paño:maderaMapa;m.bumpScale=tela?.009:.016;m.roughness=tela?.94:.61}
+  if([0xbcc9c0,0x627b7c,0xeec786].includes(color)){m.metalness=.57;m.roughness=.29}
+  if(color===0x83bac9){m.emissive.setHex(0x225876);m.roughness=.18}
+ }
  const ray=new T.Raycaster()
  canvas.onclick=e=>{
   const r=canvas.getBoundingClientRect()
@@ -70,5 +106,5 @@ export function estancia(host,elegir){
   if(hit)elegir(hit.object.name)
  }
  renderer.render(scene,camera)
- return ()=>{for(const a of [...geos.values(),...mats.values()])a.dispose();sol.shadow.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove()}
+ return ()=>{for(const a of [...geos.values(),...mats.values(),...texturas])a.dispose();sol.shadow.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove()}
 }
