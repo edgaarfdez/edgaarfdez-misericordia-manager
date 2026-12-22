@@ -66,7 +66,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
  let tiempo=0,semilla=351993,objetivo=tope(limite)
  const azar=()=>((semilla=Math.imul(1664525,semilla)+1013904223>>>0)/4294967296)
  const elegir=a=>a[Math.floor(azar()*a.length)]
- const metricas={entradas:0,salidas:0,conversaciones:0,viajes:0,capilla:0,bucles:0,regresos:0,desvios:0,fallos:0,esperasLargas:0,recogidas:0,asientos:0}
+ const metricas={agotadas:0,alternativas:0,semaforos:0,entradas:0,salidas:0,conversaciones:0,viajes:0,capilla:0,bucles:0,regresos:0,desvios:0,fallos:0,esperasLargas:0,recogidas:0,asientos:0}
  const vecindario=q=>barrios.get(q.grupo)
  function local(q,min=55,max=220,recientes=[]){
   const b=vecindario(q)
@@ -98,7 +98,14 @@ export function vecinos(red,guardado,limite=150,bloqueo){
  }
  function viaje(n,q,tipo,puerta=null){
   const r=q&&red.ruta(n.nodo,q.id)
-  if(!r){metricas.fallos++;n.espera=7;return false}
+  if(!r){
+   metricas.fallos++
+   const origen=nodos.get(n.nodo)
+   const opcion=origen.salidas.find(([id])=>id!==q?.id&&red.ruta(n.nodo,id))
+   liberar(n);n.puerta=null;n.fase='libre';n.espera=0
+   if(opcion){metricas.alternativas++;viaje(n,nodos.get(opcion[0]),'paseo')}
+   return false
+  }
   n.control=null;n.meta=q.id;n.ruta=r.camino;n.indice=r.camino.length>1?1:0;n.fase='viaje';n.puerta=puerta
   n.actividad=tipo;n.destino=titulos[tipo]||tipo;n.estado='En camino';n.plan=n.corre?'Carrera':tipo==='casa'?'Regreso':puerta!==null&&tipo!=='mercado'?'Visita':n.destino
   n.proxima=tipo==='casa'?'Descanso':tipo==='laboral'?'Regreso':tipo==='terraza'?'Encuentro':tipo==='p2'?'Conducir':'Paseo'
@@ -185,7 +192,12 @@ export function vecinos(red,guardado,limite=150,bloqueo){
      (n.corre||n.grupo||n.rol==='turista')&&azar()<(j.verano?.38:.22))return viaje(n,sitios.jardin,'jardin')
   if(q.grupo===principal&&q.z>490&&n.rol==='turista'&&n.actividad!=='plaza'&&azar()<.5)return viaje(n,sitios.plaza,'plaza')
   const target=local(q,n.corre?175:55,n.corre?385:j.lluvia>.5?113:245,n.recientes)
-  if(target===q){n.recientes=[];n.espera=2;return}
+  if(target===q){
+   n.recientes=[]
+   const prox=q.salidas.find(([id])=>id!==n.anterior)??q.salidas[0]
+   if(prox)viaje(n,nodos.get(prox[0]),'paseo')
+   return
+  }
   viaje(n,target,h>=10&&h<19&&i%4===0&&!n.grupo&&n.ultimo!=='compra'?'compra':'paseo')
  }
  function finViaje(n,j,auto){
@@ -215,7 +227,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    n.espera=n.actividad==='compra'?22+azar()*31:n.actividad==='casa'?25+azar()*47:n.conductor?128:Math.max(58,805+n.id%62-j.min)
    if(n.actividad==='casa')metricas.regresos++
   }else{
-   n.espera=4+azar()*11;n.estado='Descanso';n.reserva=tiempo+10
+   n.espera=0;n.estado='En camino';n.reserva=tiempo+10
   }
  }
  function actualizarAcceso(n,p,dt){
@@ -323,9 +335,19 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   let q=nodos.get(n.ruta[n.indice])
   const atrio=Math.abs(pos.x)<6&&pos.z>11&&pos.z<16
   while(q&&dist(q,pos)<(atrio&&n.bloqueo>.8?1.18:n.indice===n.ruta.length-1?.66:.83)){
-   n.nodo=q.id;q=nodos.get(n.ruta[++n.indice])
+   n.anterior=n.nodo;n.nodo=q.id;q=nodos.get(n.ruta[++n.indice])
+  }
+  if(!q&&(!n.meta||n.nodo!==n.meta||dist(pos,nodos.get(n.nodo))>1.3)){
+   metricas.agotadas++
+   viaje(n,nodos.get(n.meta),n.actividad,n.puerta)
+   return
   }
   if(!q){if(n.actividad==='p2'){n.fase="hastaP2";return}finViaje(n,j,auto);return}
+  // Entrar sólo en fase peatonal. Quien ya cruza termina de hacerlo.
+  if(q.id.startsWith('costa368:cruce:')&&!n.nodo.startsWith('costa368:cruce:')&&j.luzVial&&j.luzVial!=='peatones'){
+   if(n.estado!=='Semáforo')metricas.semaforos++
+   n.estado='Semáforo';n.v=0;n.control=null;return
+  }
   // Un giro lateral puede sumar metros sin acercarse al siguiente nodo.
   const restante=dist(pos,q)
   if(n.control?.id!==q.id||restante<n.control.mejor-.12)
@@ -421,8 +443,14 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    metricas.esperasLargas++
    const otra=red.ruta(n.nodo,n.meta,false,'desvio',q.id)
    if(otra){n.ruta=otra.camino;n.indice=0;metricas.desvios++}
-   else if(!n.conductor&&!['casa','plaza','arco'].includes(n.actividad)){
-    liberar(n);n.puerta=null;n.fase='libre';n.espera=azar()*2
+   else if(!n.conductor){
+    const salida=origen.salidas.find(([id])=>id!==q.id&&id!==n.atascoAnterior)
+      ??origen.salidas.find(([id])=>id!==q.id)
+    if(salida){
+     liberar(n);n.puerta=null;n.atascoAnterior=q.id;metricas.alternativas++
+     viaje(n,nodos.get(salida[0]),'paseo')
+     n.rodeoHasta=tiempo+5
+    }
    }
    n.bloqueo=0
   }
@@ -491,7 +519,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
     }
     continue
    }
-   if((noche||lejos)&&casa&&!n.dentro&&n.fase==='viaje'&&n.actividad!=='casa'){
+   if((noche||lejos)&&!(n.rodeoHasta>tiempo)&&casa&&!n.dentro&&n.fase==='viaje'&&n.actividad!=='casa'){
     liberar(n);n.puerta=null;viaje(n,casa.q,'casa')
    }
    if(noche&&!n.dentro&&n.fase==='libre')n.espera=0
@@ -550,7 +578,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
     const c=asignar(nodos.get(n.nodo),n.id)
     if(c){n.hogar=c.id;n.casa=c.q.id;if(n.dentro==='casa')n.a.punto={x:c.x,y:c.q.y,z:c.z}}
    }
-   if(n.fase==='viaje')n.ruta=red.ruta(siguiente??n.nodo,n.meta)?.camino??[]
+   if(n.fase==='viaje')n.ruta=red.ruta(siguiente??n.nodo,n.meta)?.camino??red.ruta(n.nodo,n.meta)?.camino??[]
    if(n.asiento!==null)asientos[n.asiento].ocupante=n.id
    gente.push(n);ocupados.add(n.casa)
   }
