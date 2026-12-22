@@ -1,0 +1,153 @@
+{
+ "exorno-clemencia-LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "triangulos": 62508,
+  "llamadas": 10,
+  "extensiones": [
+   "KHR_mesh_quantization"
+  ],
+  "materiales": {
+   "Exorno_Floral": "OPAQUE"
+  },
+  "codigos": [
+   "2:UNUSED_OBJECT"
+  ]
+ },
+ "exorno-clemencia-LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "triangulos": 22588,
+  "llamadas": 10,
+  "extensiones": [
+   "KHR_mesh_quantization"
+  ],
+  "materiales": {
+   "Exorno_Floral": "OPAQUE"
+  },
+  "codigos": [
+   "2:UNUSED_OBJECT"
+  ]
+ },
+ "exorno-clemencia-LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "triangulos": 5482,
+  "llamadas": 10,
+  "extensiones": [
+   "KHR_mesh_quantization"
+  ],
+  "materiales": {
+   "Exorno_Floral": "OPAQUE"
+  },
+  "codigos": [
+   "2:UNUSED_OBJECT"
+  ]
+ },
+ "trono-clemencia-LOD0.glb": {
+  "errores": 0,
+  "avisos": 24,
+  "triangulos": 136466,
+  "llamadas": 40,
+  "extensiones": [
+   "KHR_materials_emissive_strength",
+   "KHR_mesh_quantization"
+  ],
+  "materiales": {
+   "Plata_Lisa": "OPAQUE",
+   "Orfebreria_Repujada": "MASK",
+   "Forro_Negro": "OPAQUE",
+   "Cera": "OPAQUE",
+   "Vidrio_Grabado": "BLEND",
+   "Llama_Guardabrisa": "OPAQUE",
+   "Llama": "OPAQUE",
+   "Interior_Oscuro": "OPAQUE",
+   "Madera_Peana": "OPAQUE"
+  },
+  "imagenes": 7,
+  "codigos": [
+   "1:MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+   "2:UNUSED_OBJECT"
+  ]
+ },
+ "trono-clemencia-LOD1.glb": {
+  "errores": 0,
+  "avisos": 24,
+  "triangulos": 36096,
+  "llamadas": 40,
+  "extensiones": [
+   "KHR_materials_emissive_strength",
+   "KHR_mesh_quantization"
+  ],
+  "materiales": {
+   "Plata_Lisa": "OPAQUE",
+   "Orfebreria_Repujada": "MASK",
+   "Forro_Negro": "OPAQUE",
+   "Cera": "OPAQUE",
+   "Vidrio_Grabado": "BLEND",
+   "Llama_Guardabrisa": "OPAQUE",
+   "Llama": "OPAQUE",
+   "Interior_Oscuro": "OPAQUE",
+   "Madera_Peana": "OPAQUE"
+  },
+  "imagenes": 7,
+  "codigos": [
+   "1:MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+   "2:UNUSED_OBJECT"
+  ]
+ },
+ "trono-clemencia-LOD2.glb": {
+  "errores": 0,
+  "avisos": 23,
+  "triangulos": 11238,
+  "llamadas": 39,
+  "extensiones": [
+   "KHR_materials_emissive_strength",
+   "KHR_mesh_quantization"
+  ],
+  "materiales": {
+   "Plata_Lisa": "OPAQUE",
+   "Orfebreria_Repujada": "MASK",
+   "Forro_Negro": "OPAQUE",
+   "Cera": "OPAQUE",
+   "Vidrio_Grabado": "BLEND",
+   "Llama_Guardabrisa": "OPAQUE",
+   "Llama": "OPAQUE",
+   "Interior_Oscuro": "OPAQUE",
+   "Madera_Peana": "OPAQUE"
+  },
+  "imagenes": 7,
+  "codigos": [
+   "1:MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+   "2:UNUSED_OBJECT"
+  ]
+ },
+ "trono-clemencia-maestro.glb": {
+  "errores": 0,
+  "avisos": 22,
+  "triangulos": 1744336,
+  "llamadas": 94,
+  "extensiones": [
+   "KHR_draco_mesh_compression",
+   "KHR_materials_emissive_strength"
+  ],
+  "materiales": {
+   "Plata_Lisa": "OPAQUE",
+   "Cera": "OPAQUE",
+   "Vidrio_Grabado": "BLEND",
+   "Llama_Guardabrisa": "OPAQUE",
+   "Exorno_Floral": "OPAQUE",
+   "Orfebreria_Repujada": "MASK",
+   "Llama": "OPAQUE",
+   "Interior_Oscuro": "OPAQUE",
+   "Madera_Peana": "OPAQUE",
+   "Forro_Negro": "OPAQUE"
+  },
+  "imagenes": 7,
+  "codigos": [
+   "2:UNSUPPORTED_EXTENSION",
+   "1:MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+   "2:UNUSED_OBJECT"
+  ]
+ }
+}
