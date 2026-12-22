@@ -1,3 +1,4 @@
+import {perfilSF,medianaSF,mundoSF,eje,huella} from './accesoSF.mjs'
 import data from './city.json' with {type:'json'}
 import extra from './volumes.json' with {type:'json'}
 import {celda} from './atlas31.mjs'
@@ -35,6 +36,8 @@ export function escalinata(red,suelo){
  if(red.nodos.has('sf:6'))return red.nodos.get('sf:6')
  const atrio=red.cerca(74.1,605.55,10)
  let a=red.cerca(41.85,590.11,1)
+ const p=red.perfilSF=perfilSF(medianaSF(suelo),(u,v)=>suelo(...mundoSF(u,v)))
+ atrio.y=p.y
  const anterior=atrio.grupo
  for(const n of red.nodos.values())if(n.grupo===anterior)n.grupo=a.grupo
  function unir(b){
@@ -46,16 +49,16 @@ export function escalinata(red,suelo){
  function paso(x,z,y){
   unir({x,z,y,id:'atrio36:'+k++,grupo:a.grupo,celda:celda(x,z),nivel:'acceso',salidas:[]})
  }
- for(const [x,z] of [[45,589.6],[50,589.6],[54,590],[55,593],[55,597],[55,601],[55,605],[55.2,608],[55.24,610.17]])
+ for(const [x,z] of [[45,589.6],[50,589.6],[54,590],[55,593],[55,597],[55,601],[55,605],mundoSF(p.pie-1.6,eje-2.8),mundoSF(p.pie-1.6,eje)])
   paso(x,z,suelo(x,z)+.078)
- for(let i=0;i<=19;i++){
-  const u=-10.5-(19-i)*.34
-  paso(74.22+u*Math.cos(.23)-10.8*Math.sin(.23),616.82-u*Math.sin(.23)-10.8*Math.cos(.23),2.40+3.20*i/19)
+ for(let i=0;i<=p.n;i++){
+  const u=p.pie+i*huella
+  paso(...mundoSF(u,eje),p.calle+p.rise*i)
  }
  unir(atrio)
  for(let i=0;i<=6;i++){
-  const v=-2.6+i*.4
-  const b={id:'sf:'+i,x:74.22+v*Math.sin(.23),z:616.82+v*Math.cos(.23),y:5.60+i/6,grupo:a.grupo,celda:a.celda,nivel:'calle',salidas:[]}
+  const v=-2.6+i*.4,[x,z]=mundoSF(0,v)
+  const b={id:'sf:'+i,x,z,y:p.y+i/6,grupo:a.grupo,celda:a.celda,nivel:'calle',salidas:[]}
   const d=Math.hypot(a.x-b.x,a.z-b.z,a.y-b.y)
   a.salidas.push([b.id,d,'steps']);b.salidas.push([a.id,d,'steps'])
   red.nodos.set(b.id,b);a=b

@@ -28,6 +28,7 @@ import {colegio,pasoInferior,parque,huecoSuelo,PASO,noriega,huerta,PASO_ANCLA,HU
 import {santaMaria,SM_TREES,SM} from "./santamaria";
 import {santaMariaInterior} from "./santamaria_interior";
 import {convento,cotaConvento} from "./convento";
+import {medianaSF} from './accesoSF.mjs'
 import {sanFrancisco,SF,ATRIO} from "./sanfrancisco";
 import grades from "./categorias.json";
 import extra from "./volumes.json";
@@ -542,7 +543,7 @@ export function urban(scene) {
         fixed.push(body,roof)
         if(sm){const floor=dress(santaMaria(batch,row,H,'pavimento'),9);floor.castShadow=false;floor.userData.suelo='atrio';fixed.push(floor,santaMaria(batch,row,H,'arbolado'))}
         if(sf){
-          const floor=dress(sanFrancisco(fijo,row,H,'pavimento'),9);floor.castShadow=false;floor.userData.suelo='atrio';fixed.push(floor)
+          const floor=dress(sanFrancisco(batch,row,H,'pavimento'),9);floor.castShadow=false;floor.userData.suelo='atrio';fixed.push(floor)
           // Convento de San Francisco (0.24.0): sustituye al bloque genérico del patio r3394133.
           const cota=cotaConvento(suelo), lote=()=>batch({ancla:0})
           const pieza=part=>convento(lote,row,H,part,cota,suelo)
@@ -653,10 +654,7 @@ export function anclaTemplo(row){
   if(sf){
     // San Francisco: el atrio enlosado (ATRIO, 1 m bajo el pavimento interior) se asienta en la cota
     // mediana del MDT sobre su superficie; la escalinata baja después hasta la Avenida de Cervantes.
-    const c=Math.cos(SF.A),s=Math.sin(SF.A),v=[]
-    for(let u=ATRIO.u0;u<=ATRIO.u1;u+=1.5)for(let w=ATRIO.v0;w<=-.5;w+=1.5)v.push(suelo(SF.X0+c*u-s*w,SF.Z0+s*u+c*w))
-    v.sort((a,b)=>a-b)
-    return v[v.length>>1]-(H(row[3])+ATRIO.y)
+    return medianaSF(suelo)-(H(row[3])+ATRIO.y)
   }
   // Santa María se asienta en la cota más alta de su huella (pavimento interior a la altura de la puerta;
   // la escalinata de la fachada baja hasta la calle). Los demás templos, en la cota media.

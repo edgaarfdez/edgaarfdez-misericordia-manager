@@ -94,6 +94,9 @@ function invadeEnlace(x,z,id,ramales){
 export function paseo(b,H,data,arb=b){
  const ramales=data.roads.filter(([id])=>['129208825','129208826','1545396436','192004810','91248178','219033930','219033924'].includes(id))
  for(const [id,type,w,p,name] of data.roads){
+  // Los tramos OSM pertenecen al acceso ya construido por atrio(F).
+  // Mantener sus ejes de referencia y el enlace peatonal 860663487.
+  if(type==='steps' && (id==='183122002'||id==='183975371'))continue
   if(!/Escalinata|Alfolies|Cervantes|Fonte de Area|Galcerán|Canosa|Díaz Freijo|Constanza|Calexón|Pedro Farto/.test(name))continue
   for(let i=1;i<p.length;i++){
    const [x,z]=p[i-1],[u,v]=p[i],L=Math.hypot(u-x,v-z),a=Math.atan2(v-z,u-x),C=Math.cos(a),S=Math.sin(a)

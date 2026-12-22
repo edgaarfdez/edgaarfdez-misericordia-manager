@@ -5,7 +5,8 @@
 import * as T3 from 'three'
 import { frame } from './santamaria'
 const pi = Math.PI
-export const SF = { X0: 74.22, Z0: 616.82, A: -.23 }
+import {marcoSF,plazaSF,perfilSF,huella,eje,losa} from './accesoSF.mjs'
+export const SF = {...marcoSF}
 // Entrada preparada para una futura fase interior (no hay interior modelado).
 export const SF_ENTRY = { u: 0, v: -.8, dirU: 0, dirV: 1 }
 const granite = 0xaa9a80, light = 0xc6b593, warm = 0xa08a6b, plinth = 0x8a7f6c, dark = 0x222326,
@@ -19,7 +20,7 @@ const APSE = [[8, CROSS], [8, 51.8], [6.3, 55.4], [3.2, 57.3], [-1.8, 57.7], [-3
 // Ábside: más alto que la nave (foto Nemio 2026 y sombra en PNOA-MA); su zócalo arranca de la plaza este.
 const AC = { u: .55, v: 50.6, eave: 17.0, top: 20.0 }
 // Atrio occidental elevado sobre la calle (fotos Patacona 2026): 6 peldaños hasta la portada.
-export const ATRIO = { y: -1.0, u0: -10.5, u1: 17.0, v0: -14.0 }
+export const ATRIO = plazaSF
 const rubble = 0x8f8572, balus = 0xc9bb9c
 
 function pointed(f, s, y0, w, hgt, o, k) {      // vano apuntado (arco de tercio-punto aproximado)
@@ -70,7 +71,7 @@ function structure(b, F) {
   for (const s of [-1.05, 1.05]) ff.box(s, 7.9, .14, .3, 3.3, .12, warm)
   ff.box(0, 11.5, .1, 2.8, .25, .3, light); ff.box(0, 11.75, .1, 1.0, .55, .22, warm)
   // Seis peldaños corridos del atrio a la portada (foto Patacona 2026).
-  for (let i = 0; i < 6; i++) B(0, ATRIO.y - .25, -.2 - i * .4, 12.6, .25 + (6 - i) / 6, .42, i % 2 ? plinth : 0x998d78)
+  for (let i = 0; i < 6; i++) B(0, ATRIO.y - .25, -.2 - i * .4, 12.6, .25 + (6 - i) / 6, .4, i % 2 ? plinth : 0x998d78)
   atrio(F)
   // Torre-campanario al sur de la fachada (huella; remate aproximado).
   { const { u0, u1, v0, v1, shaft, bell } = TOWER, cu = (u0 + u1) / 2, cv = (v0 + v1) / 2, w = u1 - u0, d = v1 - v0
@@ -138,7 +139,7 @@ function atrio(F) {
   grid(u0, u1, v0, v1); grid(u0, -6.0, v1, 3.5)      // y franja entre la torre y el atrio
   const wall = (a, e, c, d) => { const n = Math.ceil(Math.hypot(c - a, d - e) / 2); for (let i = 0; i < n; i++) { const p = t => [a + (c - a) * t, e + (d - e) * t], [pa, pe] = p(i / n), [qa, qe] = p((i + 1) / n); Q([pa, Math.min(y, G(pa, pe)) - .3, pe], [qa, Math.min(y, G(qa, qe)) - .3, qe], [qa, y, qe], [pa, y, pe], rubble) } }
   wall(u0, v0, u1, v0); wall(u0, 3.5, u0, v0); wall(u1, v0, u1, v1); wall(-9.8, 3.5, u0, 3.5)
-  const STAIR = [-12.4, -9.2]                         // tramo de la escalinata en el frente sur (v)
+  const STAIR = [eje-1.6,eje+1.6]                         // tramo de la escalinata en el frente sur (v)
   const rail = (a, e, c, d) => {
     const L = Math.hypot(c - a, d - e), du = (c - a) / L, dv = (d - e) / L, alongU = Math.abs(du) > .5
     B((a + c) / 2, y + .78, (e + d) / 2, alongU ? L : .32, .14, alongU ? .32 : L, balus)
@@ -149,8 +150,8 @@ function atrio(F) {
   rail(u0 + .2, v0 + .2, u0 + .2, STAIR[0]); rail(u0 + .2, STAIR[1], u0 + .2, 3.3)          // balaustrada a la avenida
   par(u0 + .2, v0 + .2, u1 - .2, v0 + .2); par(u1 - .2, v0 + .2, u1 - .2, v1 - .3)           // pretil al oeste y al norte
   // escalinata hacia la Avenida de Cervantes (baja hacia el sur), balaustres a ambos lados
-  const g = G(u0 - 2, (STAIR[0] + STAIR[1]) / 2), n = Math.max(2, Math.round((y - g) / .17)), rise = (y - g) / n, run = n * .34
-  for (let i = 0; i < n; i++) B(u0 - .17 - i * .34, g - .3, (STAIR[0] + STAIR[1]) / 2, .34, y - rise * (i + 1) - g + .3, STAIR[1] - STAIR[0], i % 2 ? plinth : 0x998d78)
+  const {calle:g,n,rise}=perfilSF(y,G), run=n*huella
+  for (let i = 0; i < n; i++) B(u0 - (i+.5)*huella, g - .3, eje, huella, y - rise * i - g + .3, STAIR[1] - STAIR[0], i % 2 ? plinth : 0x998d78)
   for (const v of STAIR) {
     for (let t = .2; t < run; t += .34) { const yy = y - (t / run) * (y - g); B(u0 - t, yy - .1, v, .13, .7, .13, balus) }
     Q([u0, y + .92, v - .16], [u0, y + .92, v + .16], [u0 - run, g + .92, v + .16], [u0 - run, g + .92, v - .16], balus)
@@ -184,7 +185,7 @@ export function sanFrancisco(batch, row, H, part) {
       const nu = Math.ceil((u1 - u0) / 4), nv = Math.ceil((v1 - v0) / 4)
       for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
         const a = u0 + (u1 - u0) * i / nu, c = u0 + (u1 - u0) * (i + 1) / nu, e = v0 + (v1 - v0) * j / nv, d = v0 + (v1 - v0) * (j + 1) / nv
-        const pt = (u, v) => { const [x, z] = F.xz(u, v); return [x, H(z) + .05, z] }
+        const pt = (u, v) => { const [x, z] = F.xz(u, v); return [x, H(z) + losa, z] }
         b.quad(pt(a, e), pt(c, e), pt(c, d), pt(a, d), 0xa29d92)
       }
     }

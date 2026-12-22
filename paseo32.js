@@ -1,3 +1,4 @@
+import {pisadaSF} from "./accesoSF.mjs"
 import {avanzar,recorrido,procesion,jornada} from './ciudad34.mjs'
 import {calle} from './calle34.js'
 import {tablero} from './tablero34.js'
@@ -124,9 +125,20 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   follow.textContent=siguiendo?t('Soltar cámara','Soltar cámara'):'Seguir'
   follow.setAttribute('aria-pressed',String(siguiendo))
  }
+ let previaSF=null
  function centrar(){
   const {x,y,z}=actor.punto
-  Object.assign(goal,{x,y:y+1,z})
+  // Vista desde el frente de la portada. Elevar el encuadre sobre los
+  // tejados y dejar libre el espacio del panel inferior durante el paseo.
+  const enSF=/^(atrio36:|sf:|calle:74109:605556$)/.test(actor.nodo.id)
+  if(enSF&&!previaSF){
+   previaSF={v:goal.v,a:goal.a,elev:goal.elev}
+   Object.assign(goal,{v:17,a:-2.91,elev:1.28})
+  }else if(!enSF&&previaSF){
+   Object.assign(goal,previaSF);previaSF=null
+  }
+  const margen=enSF?goal.v*.17:0
+  Object.assign(goal,{x:x+margen*Math.sin(goal.a),y:y+1,z:z+margen*Math.cos(goal.a)})
  }
  function traza(){
   via.geometry.dispose()
@@ -143,13 +155,13 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   wake()
  }
  function seleccionar(destino){
-  visor.parar();ui.soltar();bar.hidden=false;siguiendo=true;fijar();centrar()
-  Object.assign(goal,{v:10,elev:.71,a:-.42})
+  visor.parar();ui.soltar();bar.hidden=false;siguiendo=true;fijar();previaSF=null
+  Object.assign(goal,{v:10,elev:.71,a:-.42});centrar()
   if(destino!==undefined)ir(puntos[destino])
   else if(!actor.cola.length)aviso(t('Elige un destino','Escolle un destino'),'listo')
   wake()
  }
- function soltar(){visor.parar();ui.soltar();siguiendo=false;fijar()}
+ function soltar(){visor.parar();ui.soltar();siguiendo=false;previaSF=null;fijar()}
  function salir(){bar.hidden=true;soltar();wake()}
  function guardarPos(){guardar(perfil.id,actor.guardar())}
  select.onchange=()=>{if(select.value!=='')ir(puntos[+select.value]);select.value=''}
@@ -226,7 +238,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   if(ahora>proximo&&dt){persistir();proximo=ahora+12000}
   const visitasHoy=gente.visitas()
   const pos=actor.punto
-  cuerpo.position.copy(pos);principal.animar(dt,avanzo?velocidad:0,giro,c.min)
+  cuerpo.position.copy(pos);cuerpo.position.y=pisadaSF(red.perfilSF,pos.x,pos.z)??pos.y;principal.animar(dt,avanzo?velocidad:0,giro,c.min)
   bar.dataset.nodo=actor.nodo.id
   if(acceso){
    if(actor.cola.length){

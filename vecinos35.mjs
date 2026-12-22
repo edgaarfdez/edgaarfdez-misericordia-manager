@@ -2,6 +2,7 @@
 // Los domicilios y empleos son destinos de simulación asociados a nodos transitables.
 // Ningún plan ni identificador depende de la posición de cámara.
 import {abierto} from './ciudad34.mjs'
+import {pisadaSF,barreraSF,mundoSF} from './accesoSF.mjs'
 import {entradas} from './portales36.mjs'
 import {inicio} from './rutas32.mjs'
 export const accesos=[
@@ -30,6 +31,10 @@ export function vecinos(red,guardado,limite=150,bloqueo){
  const sitios=Object.fromEntries(Object.entries(lugares).map(([k,[x,z]])=>[k,red.cerca(x,z,3,null,principal)]))
  const portales=accesos.map(([tipo,x,z,fin,ys,xf=x],i)=>{
   const q=red.cerca(x,z,10),dest={x:xf,z:fin,y:ys.at(-1)}
+  if(tipo==='sf'&&red.perfilSF){
+   ;[dest.x,dest.z]=mundoSF(0,-.2)
+   dest.y=red.perfilSF.y+1
+  }
   return {tipo,q,dest,i,ys,x,z,usuario:null,apertura:0}
  })
  const viviendas=entradas(red,bloqueo).lista,porId=new Map(viviendas.map(p=>[p.id,p]))
@@ -230,7 +235,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
      n.sitio36=i
      const u=i%2?1.48:-1.18,v=5.2+.98*Math.floor(i/2)
      n.interior=p.tipo==='sm'?{x:-87.86+u*Math.cos(.15)+v*Math.sin(.15),z:680.5-u*Math.sin(.15)+v*Math.cos(.15),y:15.65}:
-      p.tipo==='sf'?{x:74.22+u+.23*v,z:616.82+v-.23*u,y:6.60}:
+      p.tipo==='sf'?{x:74.22+u+.23*v,z:616.82+v-.23*u,y:p.dest.y}:
       {x:p.x+(i%2?.34:-.34),z:8.95-.73*Math.floor(i/2),y:-.98}
     }
     n.estado=p.tipo==='mercado'?'Compras':n.rol==='cofrade'?'Preparativos':'Visita'
@@ -253,7 +258,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   pos.x+=(dest.x-pos.x)*k;pos.z+=(dest.z-pos.z)*k
   const t=Math.max(0,1-dist(pos,p.dest)/dist(p.q,p.dest))*(p.ys.length-1)
   const a=Math.floor(t)
-  pos.y=p.ys[a]+((p.ys[a+1]??p.ys[a])-p.ys[a])*(t-a)
+  pos.y=(p.tipo==="sf"&&red.perfilSF?pisadaSF(red.perfilSF,pos.x,pos.z):undefined)??p.ys[a]+((p.ys[a+1]??p.ys[a])-p.ys[a])*(t-a)
  }
  function cederAcceso(n,fin,paso){
   const pos=n.a.punto,k=Math.min(1,paso/(dist(pos,fin)||1))
@@ -370,6 +375,10 @@ export function vecinos(red,guardado,limite=150,bloqueo){
     x=pos.x+(ajuste-pos.x)*factor
     z=pos.z+(z-pos.z)*factor
    }
+   if(red.perfilSF&&x>52&&x<94&&z>596&&z<624){
+    if(barreraSF(red.perfilSF,x,z)&&!barreraSF(red.perfilSF,pos.x,pos.z))continue
+    if((q.nivel==='acceso'||origen.nivel==='acceso')&&bloqueo?.(x,z,'calle')&&!bloqueo(pos.x,pos.z,'calle'))continue
+   }
    if(bloqueo&&q.nivel==='calle'&&origen.nivel==='calle'&&bloqueo(x,z,q.nivel)&&!bloqueo(pos.x,pos.z,q.nivel))continue
    let libre=true
    for(const b of cerca){
@@ -395,7 +404,8 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    if(ox*dx+oz*dz>paso*.4)n.bloqueo=0
    else n.bloqueo+=dt
    pos.x+=ox;pos.z+=oz;
-   pos.y+=(q.y-pos.y)*Math.min(1,paso/d)
+   const apoyo=red.perfilSF&&(q.nivel==='acceso'||origen.nivel==='acceso')?pisadaSF(red.perfilSF,pos.x,pos.z):undefined
+   pos.y=apoyo??pos.y+(q.y-pos.y)*Math.min(1,paso/d)
    n.v=v;n.estado='En camino';n.metros+=Math.hypot(ox,oz);n.recorrido+=Math.hypot(ox,oz)
    const giro=Math.atan2(ox,oz)-n.giro
    n.giro+=Math.atan2(Math.sin(giro),Math.cos(giro))*Math.min(1,dt*7)

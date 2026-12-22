@@ -102,6 +102,15 @@ test('Control de la superficie integrada en 367 puntos del archivo altimétrico'
  for(const [i,d] of dif.entries()){
    const f=filas[i],id=f[0],[x,z]=puntos[id]
    assert(Math.abs(transitable(x,z).y+4.37-Number(f[15]))<.001,id)
+   // San Francisco 0.36.7. Comprobar la capa expuesta y su espesor
+   // respecto al MDT sin cambiar la medición histórica ni la red de control.
+   const sf={M330:['atrio',.05],Z473:['base',.052],Z474:['base',.064]}[id]
+   if(sf){
+    assert.equal(m[i][1],sf[0])
+    assert(Math.abs(m[i][0]-suelo(x,z)-sf[1])<.001,id)
+    assert(Math.abs(m[i][0]+4.37-Number(f[12]))<.35,id)
+    continue
+   }
    // M251 antes intersectaba el techo de una plaza estática a 5,716 m.
    if(id==="M251"){
     assert.equal(m[i][1],'base')
