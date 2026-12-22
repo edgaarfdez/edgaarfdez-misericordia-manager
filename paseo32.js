@@ -75,6 +75,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   const c=estado().ciudad
   personal.guardar();Object.assign(estado().presidente,actor.guardar())
   c.vecinos=gente.guardar()
+  c.personal.destino=actor.cola.length?actor.destino:null
   c.trafico35=trafico.guardar()
   const {x,y,z,v,a,elev}=goal
   c.camara={x,y,z,v,a,elev}
@@ -167,13 +168,14 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
  }
  function soltar(){visor.parar();ui.soltar();siguiendo=false;previaSF=null;fijar()}
  function salir(){bar.hidden=true;soltar();wake()}
- function guardarPos(){guardar(perfil.id,actor.guardar())}
+ function guardarPos(){persistir()}
  select.onchange=()=>{if(select.value!=='')ir(puntos[+select.value]);select.value=''}
  follow.onclick=()=>{siguiendo=!siguiendo;fijar();if(siguiendo)centrar();wake()}
  speed.onclick=()=>{marcha=marcha===1?10:marcha===10?40:1;speed.textContent='×'+marcha}
  cancel.onclick=()=>{actor.cancelar();traza();guardarPos();aviso(t('Recorrido cancelado','Percorrido cancelado'),'parado');wake()}
  close.onclick=salir
  const personal=vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wake,noticia})
+ if(personal.libre&&personal.u.destino&&red.nodos.has(personal.u.destino))ir(red.nodos.get(personal.u.destino))
  const activos=visual.activos,proy=new T.Vector3()
  let acumulado=0,coste=0,iteraciones=0
  function reanudar(){ultimo=0}
@@ -209,6 +211,9 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    const q=actor.cola[0],p=actor.punto
    if(!q){velocidad=0;continue}
    giro=Math.atan2(q.x-p.x,q.z-p.z)
+   if(q.id.startsWith('costa368:cruce:')&&!actor.nodo.id.startsWith('costa368:cruce:')&&j.luzVial!=='peatones'){
+    velocidad=0;continue
+   }
    const bloqueado=coches.some(c=>{
     if(Math.abs(c.p.y-p.y)>1.9)return false
     const a=Math.sin(giro),b=Math.cos(giro),x=c.p.x-p.x,z=c.p.z-p.z

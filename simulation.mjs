@@ -1,3 +1,4 @@
+import {validarVida} from './validar3611.mjs'
 import {migrar,cerrarSemana} from './ciudad34.mjs'
 import {sesion,validarCarrera} from './junta33.mjs'
 import { newCareer, dispatch, validate, balance, calendar } from "./engine.mjs";
@@ -21,7 +22,7 @@ export function fresh() {
     comunicacion: 40000,
   });
   migrar(s);
-  validarCarrera(s);
+  validarCarrera(s);validarVida(s.ciudad);
   return s;
 }
 const check = (b) => {
@@ -70,7 +71,7 @@ export function verify(s) {
       s.collections.length,
   );
   migrar(s);
-  validarCarrera(s);
+  validarCarrera(s);validarVida(s.ciudad);
   return s;
 }
 export const events = (y) =>

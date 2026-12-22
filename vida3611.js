@@ -29,6 +29,8 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
  const u=estado().ciudad.personal??={id:0,hogar:domicilio,familia:'P',necesidades:iniciales(),animo:'Tranquilo',
   historial:[],relaciones:{},rasgo:'Sociable',preferencia:'Paseo',habilidades:{Atletismo:0,Cocina:0,Oratoria:0,Organización:0},
   nombre:estado().presidente.nombre||'Presidente',provisiones:3,bolsa:1,enCasa:false,ropa:0,pelo:0}
+ // Las entregas intermedias usaban otro edificio. Conservar progreso y posición de calle.
+ if(u.hogar!==domicilio){u.hogar=domicilio;u.enCasa=false;u.fraccion=0;u.puerta=null;u.tarea=null}
  const lugares=rutas.map(([id,nombre,x,z,accion])=>({id,nombre,accion,q:red.cerca(x,z,4,null,actor.nodo.grupo)})).filter(l=>l.q)
  const ubicar=()=>lugares.find(l=>d(actor.punto,l.q)<4)
  const social=()=>gente.gente.filter(n=>!n.dentro&&!n.espera&&n.fase==='viaje'&&!(n.citaJugador>gente.reloj)&&d(n.a.punto,actor.punto)<3.8)
@@ -156,6 +158,7 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
     else if(n.actividad==='visita'&&n.anfitrion===u.hogar&&n.fase==='viaje')el(amistades,'small','De camino')
     else if(n.edad>=18)boton(amistades,'invitar-'+n.id,'Invitar a casa',()=>{
      const ok=j&&j.hora>=9&&j.hora<21&&gente.invitar(n,u.hogar)
+     if(ok)u.invitado=n.id
      decir(ok?'Invitación aceptada. Viene a pie.':'Ahora no puede venir.');guardar()
     })
    }else if(n.dentro==='casa'&&n.hogar&&u.relaciones[n.id].valor>=32){
@@ -183,15 +186,16 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
     u.enCasa=u.fraccion===1;u.puerta=null;anotar(u,gente.reloj,u.enCasa?'Entrada en casa':'Salida a la calle')
    }
   }
-  for(const n of gente.gente){
+  if(u.enCasa||u.invitado)for(const n of gente.gente){
    if(n.dentro==='visita'&&n.acceso===u.hogar){
     if(u.enCasa&&n.recibido!==n.viajes){encuentro(u,n,gente.reloj,19);n.recibido=n.viajes;decir(n.nombre+' ha llegado.')}
     if(!u.enCasa)n.espera=0
+    if(n.id===u.invitado)u.invitado=null
    }
   }
   if(!actor.cola.length)u.destino=null
  }
- return {u,abrir(){panel.hidden=false;refrescar(true)},paso,refrescar,
+ return {u,abrir(){panel.hidden=false;panel.scrollTop=0;refrescar(true)},paso,refrescar,
   get libre(){return !u.puerta&&!u.enCasa&&!u.tarea},
   get posicion(){const t=u.fraccion||0,p=actor.punto;return {x:p.x+(casa.x-p.x)*t,y:p.y,z:p.z+(casa.z-p.z)*t}},
   guardar(){estado().ciudad.personal=u},
