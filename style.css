@@ -737,3 +737,16 @@ aside select{max-width:100%;min-width:0}
 #vida11 summary{padding:10px 0;border-top:1px solid #dfa86144;cursor:pointer}
 .casa11 canvas{position:static!important;width:100%!important;height:auto!important;cursor:pointer;display:block;background:radial-gradient(ellipse,#614941,#32252e);border-radius:11px;pointer-events:auto}
 @media(max-height:540px){#vida11{top:12px;max-height:calc(100dvh - 24px)}}
+.retrato11{overflow:hidden}
+.retrato11 canvas{display:block;position:static!important;width:100%!important;height:100%!important}
+#vida11 details label{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+#vida11 select{max-width:60%;min-height:40px;padding:6px;background:#433239;color:#fff4df}
+body:has(#vida11:not([hidden])) :is(#paseo32,.mini34,#observatorio35){display:none}
+#vida11 .cab11{position:sticky;top:-16px;z-index:2;background:#211c21;margin:-16px -16px 0;padding:13px 15px 9px;border-bottom:1px solid #ceac7842}
+#vida11 .barras11{gap:4px 14px;margin:9px 0}
+#vida11 .act11{gap:6px}
+#vida11 .act11 button{font-size:12px;padding:5px}
+#vida11 .act11 button:only-child{grid-column:1/-1}
+#vida11 details button{width:100%}
+@media(min-width:875px){#vida11{max-height:calc(100dvh - 181px);top:86px}}
+@media(max-height:540px){#vida11{top:12px;max-height:calc(100dvh - 24px)}}

@@ -1,3 +1,4 @@
+import {vinculo} from './relaciones3611.mjs'
 // La ficha se alimenta de las mismas entidades que recorre la cámara.
 const glosario={
  jubilación:'xubilación',encuentro:'encontro',camino:'camiño',cortejo:'cortexo',estudios:'estudos',
@@ -27,7 +28,12 @@ export function perfil35(n,t){
   datos:[[t('Edad','Idade'),n.edad],[t('Ocupación','Ocupación'),trad(n.ocupacion)],
    [t('Actividad','Actividade'),n.social?'Conversando':trad(n.plan)],
    ['Destino',trad(n.destino)],['Transporte',trad(n.medio||'a pie')],['Estado',trad(n.estado)],
-   [t('Después','Despois'),trad(n.proxima)]]}
+   [t('Después','Despois'),trad(n.proxima)],
+   ...(n.necesidades?[
+    ['Carácter',n.rasgo+' · '+n.preferencia],['Ánimo',n.animo],
+    ['Hogar',n.hogar+' · '+n.familia],['Energía',Math.round(n.necesidades.Energía)+' / 100'],
+    ['Relaciones',Object.keys(n.relaciones).length],['Último recuerdo',n.historial.at(-1)?.[1]||'—']
+   ]:[])]}
  return {nombre:trad(n.tipo),id:'V'+n.id,datos:[
   ['Estado',trad(n.estado)],['Destino',trad(n.destino)],[t('Velocidad','Velocidade'),(n.v*3.6).toFixed(1)+' km/h'],
   [t('Viaje','Viaxe'),trad(n.viaje)],[t('Estacionamiento','Estacionamento'),n.plaza?.id??n.plaza??'—'],
@@ -74,6 +80,14 @@ export function observatorio({t,goal,wake,contacto,soltar,trafico,gente,config})
   const f=perfil35(n,t)
   h(f.nombre+' · '+f.id)
   for(const [k,v] of f.datos)row(k,v).dataset.dato35=''
+  if(n.necesidades){
+   const b=gente.gente[n.pareja-1]
+   if(b)row(vinculo(n,b),b.nombre)
+   for(const id of Object.keys(n.relaciones).slice(-3)){
+    const persona=gente.gente[id-1]
+    row(persona?vinculo(n,persona):'Presidencia', (persona?.nombre??'Tú')+' · '+n.relaciones[id].valor)
+   }
+  }
   action(t('Seguir con la cámara','Seguir coa cámara'),()=>{close();enfocar(n)},'seguir35',true)
  }
  function panel({h,row,action,field,p}){

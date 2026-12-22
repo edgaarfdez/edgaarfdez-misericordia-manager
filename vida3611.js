@@ -45,6 +45,23 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
  }
  const cab=el(panel,'div','','cab11'),retrato=el(cab,'div','','retrato11'),texto=el(cab,'div'),titulo=el(texto,'strong'),detalle=el(texto,'small')
  boton(cab,'cerrar','×',()=>panel.hidden=true).setAttribute('aria-label','Cerrar vida personal')
+ const avatar=el(retrato,'canvas');avatar.width=avatar.height=112
+ function dibujar(){
+  const c=avatar.getContext('2d')
+  const forma=(color,x,y,a,b)=>{c.fillStyle=color;c.beginPath();c.ellipse(x,y,a,b,0,0,Math.PI*2);c.fill()}
+  const piel=['#e2ac86','#c68a6b','#a56951','#e0b496','#db9768'][u.ropa%5]
+  const pelo=['#302423','#533529','#241e1b','#7e553c','#342820'][u.ropa%5]
+  c.fillStyle='#c9ac80';c.fillRect(0,0,112,112)
+  forma(pelo,56,48,31,u.pelo===1?46:37)
+  if(u.pelo===1)forma(pelo,56,68,33,36)
+  forma(['#202637','#99394a','#d19332','#c0ad99','#356057'][u.ropa],56,117,54,34)
+  forma(piel,56,79,12,11)
+  forma(piel,56,53,27,32)
+  forma(pelo,52,24,27,u.pelo===2?24:12)
+  for(const x of [45,67])forma('#382426',x,53,3,3.8)
+  c.strokeStyle='#944f40';c.lineWidth=2.7;c.beginPath();c.moveTo(48,68)
+  c.quadraticCurveTo(56,['Feliz','Motivado'].includes(u.animo)?76:67,64,68);c.stroke()
+ }
  const necesidades=el(panel,'div','','barras11')
  const barras=claves.map(k=>{
   const label=el(necesidades,'label',k),v=el(label,'b'),barra=el(label,'meter')
@@ -59,6 +76,22 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
  const amistades=el(circulo,'div')
  const extra=el(panel,'details');el(extra,'summary','Habilidades y diario')
  const lista=el(extra,'div')
+ const estilo=el(panel,'details');el(estilo,'summary','Aspecto y personalidad')
+ for(const [k,nombre,opciones] of [
+  ['ropa','Conjunto',['Traje azul','Granate','Mostaza','Arena','Verde']],
+  ['pelo','Peinado',['Natural','Largo','Con volumen']],
+  ['rasgo','Carácter',['Sociable','Deportista','Reservado']],
+  ['preferencia','Afición',[['paseo','Pasear'],['deporte','Ejercicio'],['culto','Culto'],['comer','Cocina'],['charla','Charlar']]]
+ ]){
+  const label=el(estilo,'label',nombre),select=el(label,'select');select.dataset.id='vida-'+k
+  opciones.forEach((v,i)=>{const o=el(select,'option',Array.isArray(v)?v[1]:v)
+   o.value=Array.isArray(v)?v[0]:k==='rasgo'?v:i})
+  if(u.preferencia==='Paseo')u.preferencia='paseo'
+  select.value=String(u[k])
+  select.onchange=()=>{u[k]=['pelo','ropa'].includes(k)?Number(select.value):select.value;dibujar();guardar();wake()}
+ }
+ panel.onkeydown=e=>{if(e.key==='Escape'){panel.hidden=true;e.stopPropagation()}}
+
  let interior=null,ultima=-1,actual,clave='',ultimaNota=0
  function decir(s){nota.textContent=s;ultimaNota=gente.reloj}
  function guardar(){estado().ciudad.personal=u;persistir()}
@@ -108,9 +141,12 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
   const j=actual
   const act=u.tarea?u.tarea.nombre+' · '+Math.ceil(u.tarea.resto)+' min':u.puerta||(actor.cola.length?'En camino':u.enCasa?'En casa':'En Viveiro')
   titulo.textContent=u.nombre;detalle.textContent=u.animo+' · '+act
-  retrato.textContent=u.nombre[0].toUpperCase()
+  dibujar()
   for(const {k,v,barra} of barras){const x=Math.round(u.necesidades[k]);v.textContent=x;barra.value=x}
-  if(u.enCasa&&!interior)interior=estancia(casaUI,hacer)
+  if(u.enCasa&&!interior){
+   try{interior=estancia(casaUI,hacer)}
+   catch{decir('No se pudo abrir la vista 3D. Las actividades siguen disponibles.');interior=()=>casaUI.replaceChildren()}
+  }
   if(!u.enCasa&&interior){interior();interior=null}
   const enPortal=actor.nodo===casa.q&&!actor.cola.length
   info.textContent=u.enCasa?'Despensa · '+u.provisiones+'   /   Mochila · '+u.bolsa:enPortal?'Portal de tu vivienda':('Tu casa · '+Math.round(d(actor.punto,casa.q))+' m en línea recta')
@@ -123,7 +159,7 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
    agenda.replaceChildren()
    for(const a of j.agenda.filter(a=>a.inicio+60>=j.min).slice(0,3))el(agenda,'p',formato(a.inicio)+' · '+a.acto+' · '+(lugares.find(l=>l.id===a.sitio)?.nombre||a.sitio))
   }
-  const key=[act,enPortal,u.bolsa,u.provisiones,lugar?.id,interlocutor?.id,hoy?.acto,disponible,Math.floor(gente.reloj/12)].join()
+  const key=[u.tarea?.id||act,enPortal,u.bolsa,u.provisiones,lugar?.id,u.enCasa?0:interlocutor?.id,hoy?.acto,disponible,Math.floor(gente.reloj/12)].join()
   if(key===clave&&!force)return
   clave=key;acciones.replaceChildren();lista.replaceChildren()
   if(u.tarea)acc('cancelar','Interrumpir',()=>{u.tarea=null;decir('Actividad interrumpida.');guardar()})
@@ -178,6 +214,7 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
   u.v=v;u.corre=corre;u.actividad=v?'paseo':null
   u.delta=(u.delta??0)+h
   if(u.delta>=.5){evolucion(u,u.delta,gente.reloj,u.enCasa?0:j.lluvia);u.delta=0}
+  if(v&&u.preferencia==='paseo')u.necesidades.Diversión=Math.min(100,u.necesidades.Diversión+h*.035)
   if(v)u.habilidades.Atletismo+=h*v*(corre?.09:.025)
   if(u.tarea&&(u.tarea.resto-=h)<=0)completar()
   if(u.puerta){
@@ -186,7 +223,7 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
     u.enCasa=u.fraccion===1;u.puerta=null;anotar(u,gente.reloj,u.enCasa?'Entrada en casa':'Salida a la calle')
    }
   }
-  if(u.enCasa||u.invitado)for(const n of gente.gente){
+  if(u.invitado||u.enCasa&&u.delta===0)for(const n of gente.gente){
    if(n.dentro==='visita'&&n.acceso===u.hogar){
     if(u.enCasa&&n.recibido!==n.viajes){encuentro(u,n,gente.reloj,19);n.recibido=n.viajes;decir(n.nombre+' ha llegado.')}
     if(!u.enCasa)n.espera=0
