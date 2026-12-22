@@ -22,3 +22,12 @@ La consulta de ramas por 36 y las búsquedas de commits por versión no identifi
 - estacion36.mjs incluye entrada, subida, bajada y rotación. Ejecutar aparte audit/rotacion36.mjs y observar salidas y animaciones. Los estados lógicos no acreditan el resultado visual.
 
 Prioridades de Edgar en orden. Pulido de Viveiro, gráficos, NPC, simulación de vida abierta, consolidación e interiores, tronos, patrimonio y Semana Santa. No integrar sin revisión.
+
+
+## Evidencia nueva: HTML 0.36.5 recibido el 22-12-2026
+
+Se inspeccionó el HTML local `Misericordia-0.36.5.html` (21,855,417 bytes; SHA-256 `d1f32e117868580327adcb0bf5514b04f83559452eef178f94a0405f16324c70`). Contiene un único bundle JavaScript integrado y no incluye source map. El bundle pasa `node --check`. Esto confirma que existe una entrega HTML rotulada 0.36.5, pero no recupera sus fuentes ni prueba la validación jugable.
+
+La rutina minificada de decisión de NPC en el bundle contiene la condición equivalente a: ciudadano no conductor y (ID por encima del objetivo poblacional, o no estar en evento cofrade y hora >= 22:00 / antes del turno). En `vecinos35.mjs` se reconstruyó esa diferencia: se quitó el retraso nocturno escalonado de hasta 23:17 y la excepción periódica de uno de cada 21 ciudadanos. Se conserva la excepción de cofrades durante un evento y el comportamiento ya existente para ciudadanos sobre el objetivo. Es una reconstrucción de una condición observada en el bundle, no el fuente recuperado de 0.36.5.
+
+No se revisó visualmente ni se ejecutó el juego; no se afirma que todas las rutinas NPC estén corregidas. Continúa pendiente recuperar o reconstruir y validar altimetría, circulación, fachadas, integración y el resto de la lógica NPC. El HTML recibido no se añade al repositorio en este cambio.
