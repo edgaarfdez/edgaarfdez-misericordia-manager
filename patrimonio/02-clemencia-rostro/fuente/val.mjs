@@ -1,0 +1,2 @@
+import v from 'gltf-validator';import fs from 'fs';
+for(const f of process.argv.slice(2)){const r=await v.validateBytes(new Uint8Array(fs.readFileSync(f)));const c={};r.issues.messages.forEach(m=>c[m.code]=(c[m.code]||0)+1);console.log(f.split('/').pop(),'err',r.issues.numErrors,'warn',r.issues.numWarnings,JSON.stringify(c),(r.info.extensionsUsed||[]).join(','),'draw',r.info.drawCallCount,'tri',r.info.totalTriangleCount)}

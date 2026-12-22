@@ -1,0 +1,3 @@
+# Orden de ejecución
+`pts.py`, `curves.py` (medidas a mano) → `ba.py`, `orient.py`, `geo.py` (cámaras) → `ext.py`, `fit1.py`, `clean.py` (rasgos y óvalo) → `uvs.py` → `eyes2.py`, `eyes.py`, `lids.py`, `lidmesh.py` (ojos y párpados) → `lipmesh.py`, `lipbuild.py`, `nostril.py` → `sculpt.py` (con `prof.py`, `joint.py`) → `tex0.py`, `tex1.py`, `tex2.py`, `iris.py` (policromía) → `borde.py`, `toca1.py` → `final.py m 0 1 2` → `comps.py`, `sheets.py`, `pack.py`, `resid.py`.
+Rutas de trabajo originales: `/home/claude/w`. Hacen falta las fotos de referencia, que no se publican. Python 3.13, bpy 5.3.1, numpy, scipy, opencv, pypardiso; `ras.c` se compila con `gcc -O3 -march=native -shared -fPIC`.
