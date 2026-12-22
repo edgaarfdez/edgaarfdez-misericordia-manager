@@ -1,0 +1,1144 @@
+{
+ "unidades": "metros",
+ "ejes": "glTF: X derecha visto de frente, Y arriba, Z hacia el frente",
+ "origen": "suelo, bajo el centro del trono, en reposo sobre ruedas",
+ "altura_en_carga_m": {
+  "desplazamiento_y": 1.0,
+  "nota": "estimación: varal al hombro a 1,45 m"
+ },
+ "anclajes": {
+  "ANCLA_Candelabro_Derecho": {
+   "posicion_xyz_gltf": [
+    -0.865,
+    1.598,
+    -0.0
+   ],
+   "giro_y_grados": -90.0
+  },
+  "ANCLA_Candelabro_Izquierdo": {
+   "posicion_xyz_gltf": [
+    0.865,
+    1.598,
+    -0.0
+   ],
+   "giro_y_grados": 90.0
+  },
+  "ANCLA_Columna_Mayor": {
+   "posicion_xyz_gltf": [
+    0.44,
+    1.672,
+    -0.19
+   ],
+   "giro_y_grados": 0.0
+  },
+  "ANCLA_Columna_Rota": {
+   "posicion_xyz_gltf": [
+    -0.46,
+    1.672,
+    -1.11
+   ],
+   "giro_y_grados": 0.0
+  },
+  "ANCLA_Fanal_Del_Der": {
+   "posicion_xyz_gltf": [
+    -0.885,
+    1.466,
+    1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "ANCLA_Fanal_Del_Izq": {
+   "posicion_xyz_gltf": [
+    0.885,
+    1.466,
+    1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "ANCLA_Fanal_Tras_Der": {
+   "posicion_xyz_gltf": [
+    -0.885,
+    1.466,
+    -1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "ANCLA_Fanal_Tras_Izq": {
+   "posicion_xyz_gltf": [
+    0.885,
+    1.466,
+    -1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "ANCLA_Flores_Frontal": {
+   "posicion_xyz_gltf": [
+    0.0,
+    1.64,
+    1.69
+   ],
+   "giro_y_grados": 0.0
+  },
+  "ANCLA_Flores_Trasera": {
+   "posicion_xyz_gltf": [
+    0.0,
+    1.64,
+    -1.69
+   ],
+   "giro_y_grados": 0.0
+  },
+  "ANCLA_Imagen_Ecce_Homo": {
+   "posicion_xyz_gltf": [
+    0.0,
+    1.672,
+    0.64
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "Imagen titular del otro equipo: eje de la columna baja en la que se apoya"
+  },
+  "ANCLA_Llamador": {
+   "posicion_xyz_gltf": [
+    0.325,
+    0.802,
+    1.965
+   ],
+   "giro_y_grados": 0.0
+  },
+  "ANCLA_Luz_Candelabro_Derecho_1": {
+   "posicion_xyz_gltf": [
+    -0.965,
+    2.478,
+    -0.0
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 2000,
+   "lumen": 15,
+   "radio_m": 0.008
+  },
+  "ANCLA_Luz_Candelabro_Derecho_2": {
+   "posicion_xyz_gltf": [
+    -0.915,
+    2.138,
+    0.23
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 2000,
+   "lumen": 15,
+   "radio_m": 0.008
+  },
+  "ANCLA_Luz_Candelabro_Derecho_3": {
+   "posicion_xyz_gltf": [
+    -0.915,
+    2.138,
+    -0.23
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 2000,
+   "lumen": 15,
+   "radio_m": 0.008
+  },
+  "ANCLA_Luz_Candelabro_Derecho_4": {
+   "posicion_xyz_gltf": [
+    -0.805,
+    2.018,
+    0.43
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 2000,
+   "lumen": 15,
+   "radio_m": 0.008
+  },
+  "ANCLA_Luz_Candelabro_Derecho_5": {
+   "posicion_xyz_gltf": [
+    -0.805,
+    2.018,
+    -0.43
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 2000,
+   "lumen": 15,
+   "radio_m": 0.008
+  },
+  "ANCLA_Luz_Candelabro_Derecho_6": {
+   "posicion_xyz_gltf": [
+    -0.925,
+    1.868,
+    0.655
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 2000,
+   "lumen": 15,
+   "radio_m": 0.008
+  },
+  "ANCLA_Luz_Candelabro_Derecho_7": {
+   "posicion_xyz_gltf": [
+    -0.925,
+    1.868,
+    -0.655
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 2000,
+   "lumen": 15,
+   "radio_m": 0.008
+  },
+  "ANCLA_Luz_Candelabro_Izquierdo_1": {
+   "posicion_xyz_gltf": [
+    0.965,
+    2.478,
+    -0.0
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 2000,
+   "lumen": 15,
+   "radio_m": 0.008
+  },
+  "ANCLA_Luz_Candelabro_Izquierdo_2": {
+   "posicion_xyz_gltf": [
+    0.915,
+    2.138,
+    -0.23
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 2000,
+   "lumen": 15,
+   "radio_m": 0.008
+  },
+  "ANCLA_Luz_Candelabro_Izquierdo_3": {
+   "posicion_xyz_gltf": [
+    0.915,
+    2.138,
+    0.23
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 2000,
+   "lumen": 15,
+   "radio_m": 0.008
+  },
+  "ANCLA_Luz_Candelabro_Izquierdo_4": {
+   "posicion_xyz_gltf": [
+    0.805,
+    2.018,
+    -0.43
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 2000,
+   "lumen": 15,
+   "radio_m": 0.008
+  },
+  "ANCLA_Luz_Candelabro_Izquierdo_5": {
+   "posicion_xyz_gltf": [
+    0.805,
+    2.018,
+    0.43
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 2000,
+   "lumen": 15,
+   "radio_m": 0.008
+  },
+  "ANCLA_Luz_Candelabro_Izquierdo_6": {
+   "posicion_xyz_gltf": [
+    0.925,
+    1.868,
+    -0.655
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 2000,
+   "lumen": 15,
+   "radio_m": 0.008
+  },
+  "ANCLA_Luz_Candelabro_Izquierdo_7": {
+   "posicion_xyz_gltf": [
+    0.925,
+    1.868,
+    0.655
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 2000,
+   "lumen": 15,
+   "radio_m": 0.008
+  },
+  "ANCLA_Luz_Fanal_Del_Der": {
+   "posicion_xyz_gltf": [
+    -0.885,
+    1.98,
+    1.79
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 1900,
+   "lumen": 35,
+   "radio_m": 0.012
+  },
+  "ANCLA_Luz_Fanal_Del_Izq": {
+   "posicion_xyz_gltf": [
+    0.885,
+    1.98,
+    1.79
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 1900,
+   "lumen": 35,
+   "radio_m": 0.012
+  },
+  "ANCLA_Luz_Fanal_Tras_Der": {
+   "posicion_xyz_gltf": [
+    -0.885,
+    1.98,
+    -1.79
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 1900,
+   "lumen": 35,
+   "radio_m": 0.012
+  },
+  "ANCLA_Luz_Fanal_Tras_Izq": {
+   "posicion_xyz_gltf": [
+    0.885,
+    1.98,
+    -1.79
+   ],
+   "giro_y_grados": 0.0,
+   "tipo": "punto",
+   "kelvin": 1900,
+   "lumen": 35,
+   "radio_m": 0.012
+  },
+  "ANCLA_Origen_Trono": {
+   "posicion_xyz_gltf": [
+    0.0,
+    0.8,
+    2.09
+   ],
+   "giro_y_grados": 0.0
+  },
+  "ANCLA_Portador_V1_1": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    2.71
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V1_2": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    1.54
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V1_3": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    0.49
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V1_4": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    -0.51
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V1_5": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    -1.51
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V1_6": {
+   "posicion_xyz_gltf": [
+    -1.135,
+    0.448,
+    -2.71
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V2_1": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    2.71
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V2_2": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    1.54
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V2_3": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    0.49
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V2_4": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    -0.51
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V2_5": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    -1.51
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V2_6": {
+   "posicion_xyz_gltf": [
+    -0.36,
+    0.448,
+    -2.71
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V3_1": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    2.71
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V3_2": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    1.54
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V3_3": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    0.49
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V3_4": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    -0.51
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V3_5": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    -1.51
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V3_6": {
+   "posicion_xyz_gltf": [
+    0.36,
+    0.448,
+    -2.71
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V4_1": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    2.71
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V4_2": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    1.54
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V4_3": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    0.49
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V4_4": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    -0.51
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V4_5": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    -1.51
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  },
+  "ANCLA_Portador_V4_6": {
+   "posicion_xyz_gltf": [
+    1.135,
+    0.448,
+    -2.71
+   ],
+   "giro_y_grados": 0.0,
+   "uso": "hombro del portador, bajo el varal"
+  }
+ },
+ "piezas_desmontables": {
+  "Llamador": {
+   "modulo": "Accesorios",
+   "pivote_xyz_gltf": [
+    0.325,
+    0.802,
+    1.965
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Angel_Frontal_Der": {
+   "modulo": "Angeles",
+   "pivote_xyz_gltf": [
+    -0.549,
+    1.122,
+    1.903
+   ],
+   "giro_y_grados": 25.1
+  },
+  "Angel_Frontal_Izq": {
+   "modulo": "Angeles",
+   "pivote_xyz_gltf": [
+    0.549,
+    1.122,
+    1.903
+   ],
+   "giro_y_grados": 14.9
+  },
+  "Angel_Lateral_Der_1": {
+   "modulo": "Angeles",
+   "pivote_xyz_gltf": [
+    -1.029,
+    1.118,
+    1.459
+   ],
+   "giro_y_grados": -129.7
+  },
+  "Angel_Lateral_Der_2": {
+   "modulo": "Angeles",
+   "pivote_xyz_gltf": [
+    -1.114,
+    1.118,
+    0.389
+   ],
+   "giro_y_grados": -95.9
+  },
+  "Angel_Lateral_Der_3": {
+   "modulo": "Angeles",
+   "pivote_xyz_gltf": [
+    -1.114,
+    1.118,
+    -0.389
+   ],
+   "giro_y_grados": -74.1
+  },
+  "Angel_Lateral_Der_4": {
+   "modulo": "Angeles",
+   "pivote_xyz_gltf": [
+    -1.029,
+    1.118,
+    -1.459
+   ],
+   "giro_y_grados": -60.3
+  },
+  "Angel_Lateral_Izq_1": {
+   "modulo": "Angeles",
+   "pivote_xyz_gltf": [
+    1.029,
+    1.118,
+    1.459
+   ],
+   "giro_y_grados": 89.7
+  },
+  "Angel_Lateral_Izq_2": {
+   "modulo": "Angeles",
+   "pivote_xyz_gltf": [
+    1.114,
+    1.118,
+    0.389
+   ],
+   "giro_y_grados": 75.9
+  },
+  "Angel_Lateral_Izq_3": {
+   "modulo": "Angeles",
+   "pivote_xyz_gltf": [
+    1.114,
+    1.118,
+    -0.389
+   ],
+   "giro_y_grados": 114.1
+  },
+  "Angel_Lateral_Izq_4": {
+   "modulo": "Angeles",
+   "pivote_xyz_gltf": [
+    1.029,
+    1.118,
+    -1.459
+   ],
+   "giro_y_grados": 80.3
+  },
+  "Angel_Trasero_Der": {
+   "modulo": "Angeles",
+   "pivote_xyz_gltf": [
+    -0.549,
+    1.122,
+    -1.903
+   ],
+   "giro_y_grados": -165.1
+  },
+  "Angel_Trasero_Izq": {
+   "modulo": "Angeles",
+   "pivote_xyz_gltf": [
+    0.549,
+    1.122,
+    -1.903
+   ],
+   "giro_y_grados": -154.9
+  },
+  "Columna_Mayor": {
+   "modulo": "Columnas",
+   "pivote_xyz_gltf": [
+    0.44,
+    1.672,
+    -0.19
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Columna_Mayor_Abrazadera_Bronce": {
+   "modulo": "Columnas",
+   "pivote_xyz_gltf": [
+    0.44,
+    1.672,
+    -0.19
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Columna_Rota": {
+   "modulo": "Columnas",
+   "pivote_xyz_gltf": [
+    -0.46,
+    1.672,
+    -1.11
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Flores_Costado_Derecha": {
+   "modulo": "Flores",
+   "pivote_xyz_gltf": [
+    0.0,
+    0.8,
+    2.09
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Flores_Costado_Izquierda": {
+   "modulo": "Flores",
+   "pivote_xyz_gltf": [
+    0.0,
+    0.8,
+    2.09
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Flores_Esquina_Del_Der": {
+   "modulo": "Flores",
+   "pivote_xyz_gltf": [
+    0.0,
+    0.8,
+    2.09
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Flores_Esquina_Del_Izq": {
+   "modulo": "Flores",
+   "pivote_xyz_gltf": [
+    0.0,
+    0.8,
+    2.09
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Flores_Esquina_Tras_Der": {
+   "modulo": "Flores",
+   "pivote_xyz_gltf": [
+    0.0,
+    0.8,
+    2.09
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Flores_Esquina_Tras_Izq": {
+   "modulo": "Flores",
+   "pivote_xyz_gltf": [
+    0.0,
+    0.8,
+    2.09
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Flores_Frontal": {
+   "modulo": "Flores",
+   "pivote_xyz_gltf": [
+    0.0,
+    0.8,
+    2.09
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Flores_Trasera": {
+   "modulo": "Flores",
+   "pivote_xyz_gltf": [
+    0.0,
+    0.8,
+    2.09
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Candelabro_Derecho_Cirios": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    -0.865,
+    1.598,
+    -0.0
+   ],
+   "giro_y_grados": -90.0
+  },
+  "Candelabro_Derecho_Coronas": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    -0.865,
+    1.598,
+    -0.0
+   ],
+   "giro_y_grados": -90.0
+  },
+  "Candelabro_Derecho_Llamas": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    -0.865,
+    1.598,
+    -0.0
+   ],
+   "giro_y_grados": -90.0
+  },
+  "Candelabro_Derecho_Metal": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    -0.865,
+    1.598,
+    -0.0
+   ],
+   "giro_y_grados": -90.0
+  },
+  "Candelabro_Derecho_Tulipas": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    -0.865,
+    1.598,
+    -0.0
+   ],
+   "giro_y_grados": -90.0
+  },
+  "Candelabro_Izquierdo_Cirios": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    0.865,
+    1.598,
+    -0.0
+   ],
+   "giro_y_grados": 90.0
+  },
+  "Candelabro_Izquierdo_Coronas": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    0.865,
+    1.598,
+    -0.0
+   ],
+   "giro_y_grados": 90.0
+  },
+  "Candelabro_Izquierdo_Llamas": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    0.865,
+    1.598,
+    -0.0
+   ],
+   "giro_y_grados": 90.0
+  },
+  "Candelabro_Izquierdo_Metal": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    0.865,
+    1.598,
+    -0.0
+   ],
+   "giro_y_grados": 90.0
+  },
+  "Candelabro_Izquierdo_Tulipas": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    0.865,
+    1.598,
+    -0.0
+   ],
+   "giro_y_grados": 90.0
+  },
+  "Fanal_Del_Der_Base": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    -0.885,
+    1.466,
+    1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Del_Der_Corona": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    -0.885,
+    1.466,
+    1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Del_Der_Llama": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    -0.885,
+    1.466,
+    1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Del_Der_Tulipa": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    -0.885,
+    1.466,
+    1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Del_Der_Velon": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    -0.885,
+    1.466,
+    1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Del_Izq_Base": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    0.885,
+    1.466,
+    1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Del_Izq_Corona": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    0.885,
+    1.466,
+    1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Del_Izq_Llama": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    0.885,
+    1.466,
+    1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Del_Izq_Tulipa": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    0.885,
+    1.466,
+    1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Del_Izq_Velon": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    0.885,
+    1.466,
+    1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Tras_Der_Base": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    -0.885,
+    1.466,
+    -1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Tras_Der_Corona": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    -0.885,
+    1.466,
+    -1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Tras_Der_Llama": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    -0.885,
+    1.466,
+    -1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Tras_Der_Tulipa": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    -0.885,
+    1.466,
+    -1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Tras_Der_Velon": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    -0.885,
+    1.466,
+    -1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Tras_Izq_Base": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    0.885,
+    1.466,
+    -1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Tras_Izq_Corona": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    0.885,
+    1.466,
+    -1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Tras_Izq_Llama": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    0.885,
+    1.466,
+    -1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Tras_Izq_Tulipa": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    0.885,
+    1.466,
+    -1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Fanal_Tras_Izq_Velon": {
+   "modulo": "Iluminacion",
+   "pivote_xyz_gltf": [
+    0.885,
+    1.466,
+    -1.79
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Incensario_Frontal_Der": {
+   "modulo": "Incensarios",
+   "pivote_xyz_gltf": [
+    -0.713,
+    1.301,
+    2.022
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Incensario_Frontal_Izq": {
+   "modulo": "Incensarios",
+   "pivote_xyz_gltf": [
+    0.751,
+    1.301,
+    1.888
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Incensario_Lateral_Der_1": {
+   "modulo": "Incensarios",
+   "pivote_xyz_gltf": [
+    -1.186,
+    1.297,
+    1.588
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Incensario_Lateral_Der_2": {
+   "modulo": "Incensarios",
+   "pivote_xyz_gltf": [
+    -1.24,
+    1.241,
+    0.272
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Incensario_Lateral_Der_3": {
+   "modulo": "Incensarios",
+   "pivote_xyz_gltf": [
+    -1.096,
+    1.297,
+    -0.186
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Incensario_Lateral_Der_4": {
+   "modulo": "Incensarios",
+   "pivote_xyz_gltf": [
+    -1.199,
+    1.241,
+    -1.48
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Incensario_Lateral_Izq_1": {
+   "modulo": "Incensarios",
+   "pivote_xyz_gltf": [
+    1.066,
+    1.297,
+    1.659
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Incensario_Lateral_Izq_2": {
+   "modulo": "Incensarios",
+   "pivote_xyz_gltf": [
+    1.273,
+    1.241,
+    0.323
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Incensario_Lateral_Izq_3": {
+   "modulo": "Incensarios",
+   "pivote_xyz_gltf": [
+    1.23,
+    1.297,
+    -0.222
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Incensario_Lateral_Izq_4": {
+   "modulo": "Incensarios",
+   "pivote_xyz_gltf": [
+    1.182,
+    1.241,
+    -1.537
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Incensario_Trasero_Der": {
+   "modulo": "Incensarios",
+   "pivote_xyz_gltf": [
+    -0.751,
+    1.301,
+    -1.888
+   ],
+   "giro_y_grados": 0.0
+  },
+  "Incensario_Trasero_Izq": {
+   "modulo": "Incensarios",
+   "pivote_xyz_gltf": [
+    0.713,
+    1.301,
+    -2.022
+   ],
+   "giro_y_grados": 0.0
+  }
+ }
+}

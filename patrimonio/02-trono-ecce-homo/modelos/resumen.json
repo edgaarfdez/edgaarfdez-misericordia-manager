@@ -1,0 +1,169 @@
+{
+ "hornear": {
+  "fre": [
+   995,
+   941,
+   0.14671990275382996
+  ],
+  "lat": [
+   2047,
+   941,
+   0.14671990275382996
+  ],
+  "esq": [
+   517,
+   941,
+   0.18356919288635254
+  ]
+ },
+ "lod0": {
+  "triangulos_origen": 588274,
+  "triangulos": 398288,
+  "mallas": 53,
+  "primitivas": 141,
+  "bytes": 15862360,
+  "por_modulo": {
+   "Canasto": 201947,
+   "Molduron": 23764,
+   "Cartelas": 10681,
+   "Angeles": 71834,
+   "Incensarios": 4956,
+   "Tablero_y_Cajas": 914,
+   "Columnas": 2388,
+   "Iluminacion": 31040,
+   "Flores": 47700,
+   "Andas": 2016,
+   "Accesorios": 1048,
+   "Anclajes": 0
+  }
+ },
+ "lod1": {
+  "triangulos_origen": 543489,
+  "triangulos": 128485,
+  "mallas": 24,
+  "primitivas": 72,
+  "bytes": 7352932,
+  "por_modulo": {
+   "Canasto": 61068,
+   "Molduron": 8775,
+   "Cartelas": 4798,
+   "Angeles": 25925,
+   "Incensarios": 1392,
+   "Tablero_y_Cajas": 914,
+   "Columnas": 2388,
+   "Iluminacion": 15126,
+   "Flores": 5035,
+   "Andas": 2016,
+   "Accesorios": 1048,
+   "Anclajes": 0
+  }
+ },
+ "lod2": {
+  "triangulos_origen": 80049,
+  "triangulos": 40450,
+  "mallas": 24,
+  "primitivas": 71,
+  "bytes": 4362092,
+  "por_modulo": {
+   "Canasto": 15418,
+   "Molduron": 2767,
+   "Cartelas": 845,
+   "Angeles": 8323,
+   "Incensarios": 264,
+   "Tablero_y_Cajas": 866,
+   "Columnas": 968,
+   "Iluminacion": 3940,
+   "Flores": 5035,
+   "Andas": 1760,
+   "Accesorios": 264,
+   "Anclajes": 0
+  }
+ },
+ "colisiones": {
+  "cuerpos": 19,
+  "triangulos": 340,
+  "bytes": 21944
+ },
+ "anclajes": {
+  "anclajes": 55,
+  "piezas": 66
+ },
+ "edicion": {
+  "triangulos": 588274,
+  "bytes": 13161893
+ },
+ "blend": {
+  "triangulos": 3523820,
+  "bytes": 84791083
+ },
+ "maestro": {
+  "Canasto": {
+   "triangulos": 2964184,
+   "piezas": 13,
+   "bytes": 19091884
+  },
+  "Molduron": {
+   "triangulos": 298268,
+   "piezas": 7,
+   "bytes": 4196384
+  },
+  "Cartelas": {
+   "triangulos": 307336,
+   "piezas": 8,
+   "bytes": 1858448
+  },
+  "Angeles": {
+   "triangulos": 2069136,
+   "piezas": 12,
+   "bytes": 11440784
+  },
+  "Incensarios": {
+   "triangulos": 93120,
+   "piezas": 12,
+   "bytes": 481252
+  },
+  "Tablero_y_Cajas": {
+   "triangulos": 1698,
+   "piezas": 6,
+   "bytes": 399508
+  },
+  "Columnas": {
+   "triangulos": 23624,
+   "piezas": 3,
+   "bytes": 1208068
+  },
+  "Iluminacion": {
+   "triangulos": 1621140,
+   "piezas": 30,
+   "bytes": 8181472
+  },
+  "Flores": {
+   "triangulos": 1017600,
+   "piezas": 8,
+   "bytes": 5304804
+  },
+  "Andas": {
+   "triangulos": 5088,
+   "piezas": 9,
+   "bytes": 42568
+  },
+  "Accesorios": {
+   "triangulos": 12976,
+   "piezas": 1,
+   "bytes": 71060
+  },
+  "total": 8414170,
+  "caja_blender_m": [
+   [
+    -1.284,
+    -3.324,
+    -0.0
+   ],
+   [
+    1.321,
+    3.324,
+    3.822
+   ]
+  ]
+ }
+}
