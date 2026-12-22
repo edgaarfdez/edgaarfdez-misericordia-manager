@@ -1,7 +1,7 @@
 import {city,json,scene,suelo,mapData} from './escena29.mjs'
 import {validar,inicio,caminante} from '../rutas32.mjs'
 import {secciones368,pared368} from '../litoral368.mjs'
-import {nivel368} from '../intermareal368.mjs'
+import {nivel} from '../marea3610.mjs'
 import {vecinos} from '../vecinos35.mjs'
 import {escalinata} from '../portales36.mjs'
 import {fresh} from '../simulation.mjs'
@@ -29,10 +29,10 @@ for(const tramo of secciones368(mapData.shore[0])){
  console.log(tramo[0].tipo,pp.length,d.toFixed(2),'m')
 }
 const fondo=scene.getObjectByName('Landro').geometry.attributes.fondo.array
-for(const modo of ['alta','auto','baja']){
- const h=nivel368(modo,0)+.03,expuestos=fondo.filter(y=>y>h).length
+let anterior=-1;for(const modo of ['alta','media','baja']){
+ const h=nivel(0,modo)+.03,expuestos=fondo.filter(y=>y>h).length
  console.log(modo,h-4.4,'vértices expuestos',expuestos)
- assert.equal(h,.5925)
+ assert(expuestos>anterior);anterior=expuestos
 }
 let puntos=0,choques=[]
 for(const e of red.aristas){

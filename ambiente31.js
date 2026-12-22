@@ -57,7 +57,7 @@ export function ambiente34(scene,sky,sun,dt,range,radius,reduce,level){
  const j=ambiente.objetivo
  if(!j)return
  const k=1-Math.exp(-dt*3.1)
- brillo+=(j.luz*(1-.14*j.nubes)-brillo)*k;cubierto+=(j.nubes-cubierto)*k
+ brillo+=(j.luz-brillo)*k;cubierto+=(j.nubes-cubierto)*k
  niebla+=((j.clima===2?1:j.lluvia*.51)-niebla)*k
  ambiente.humedad+=(j.lluvia-ambiente.humedad)*k
  if(!reduce)tiempo34+=dt

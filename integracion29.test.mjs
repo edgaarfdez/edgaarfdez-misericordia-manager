@@ -9,6 +9,11 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
  // Exclusiones explícitas de 0310. Se conserva la firma histórica de todos los demás bytes.
  const fuente=fs.readFileSync('world.js','utf8')
  const anterior=[
+   // 0.36.10. Comprobar y descontar solo las tres conexiones ambientales.
+   ["import {espejo} from './espejo3610'\n", ""],
+   ["    const alturaMar=setTide(reduce?0:t,night,level,dt)\n    if(ambiente.transicionMar&&!menu&&!inside)wake()\n", "    setTide(reduce?0:t,night,level)\n"],
+   ["    }else {\n      espejo(renderer,scene,camera,alturaMar,menu||inside?0:level,t,ambiente.reflejos)\n      renderer.render(scene,camera)\n    }\n", "    }else renderer.render(scene, camera);\n"],
+
    ["  roofs.register({\n    id:\"san-francisco\",nombre:\"San Francisco\",landmark:5,\n    marco:{X0:74.22,Z0:616.82,A:-.23},rect:[-14.2,15.7,-2.4,57.7],\n    suelo:6.60,luz:12,factor:.33,minCorte:2.9,maxCorte:8,poche:null,\n    ocultar:()=>[city.part(\"151229065\",\"cubierta\")],\n    cortar:()=>[city.part(\"151229065\",\"estructura\")],\n    mostrar:()=>[]\n  })\n",""],
    // Revertir solo los cambios previstos de calidad, cámara y luces para comprobar la base.
    ["  let opciones35={}\n  function quality(q,opciones=opciones35) {\n    opciones35=opciones", "  function quality(q) {"],
