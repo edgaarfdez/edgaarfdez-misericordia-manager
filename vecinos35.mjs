@@ -179,6 +179,10 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   if(q.grupo===principal&&q.z>450&&j.lluvia<.5&&h>8&&h<21&&n.ultimo!=='terraza'&&n.ultimo!=='banco'&&(azar()<(j.verano?.44:.23)||b?.asiento!=null)){
    if(buscarAsiento(n,b?.asiento!=null?asientos[b.asiento].tipo:n.edad>=66?'banco':'terraza'))return
   }
+  // Visitas diurnas por el grafo existente, sin crear ciudadanos adicionales.
+  if(q.grupo===principal&&sitios.jardin&&q.z>405&&dist(q,sitios.jardin)>28&&dist(q,sitios.jardin)<260&&
+     j.lluvia<.32&&j.luz>.46&&h>8&&h<21&&n.ultimo!=='jardin'&&
+     (n.corre||n.grupo||n.rol==='turista')&&azar()<(j.verano?.38:.22))return viaje(n,sitios.jardin,'jardin')
   if(q.grupo===principal&&q.z>490&&n.rol==='turista'&&n.actividad!=='plaza'&&azar()<.5)return viaje(n,sitios.plaza,'plaza')
   const target=local(q,n.corre?175:55,n.corre?385:j.lluvia>.5?113:245,n.recientes)
   if(target===q){n.recientes=[];n.espera=2;return}

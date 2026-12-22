@@ -24,7 +24,7 @@ import {dress} from "./canteria";
 import pitches from "./cubiertas.json";
 import {temple,courtyard,gallery} from "./patrimonio";
 import {conventoConcepcion} from "./concepcionistas";
-import {colegio,pasoInferior,parque,huecoSuelo,PASO,noriega,huerta,PASO_ANCLA,HUECOS} from "./urbano25";
+import {colegio,pasoInferior,parque,huecoSuelo,PASO,dentroNoriega,noriega,huerta,PASO_ANCLA,HUECOS} from "./urbano25";
 import {santaMaria,SM_TREES,SM} from "./santamaria";
 import {santaMariaInterior} from "./santamaria_interior";
 import {convento,cotaConvento} from "./convento";
@@ -757,6 +757,27 @@ export function arboles26(b){
     let y = H(z);
     b.block(x, y - 0.2, z, 0.24, 3.8, 0.24, 0x765741);
     const seed=x*.53+z*.91,scale=1+.14*Math.sin(seed)
+    if(dentroNoriega(x,z)){
+      // Mantener el pie inventariado. Cada rama lleva su volumen de hojas.
+      for(let k=0;k<8;k++){
+        const a=seed+k*2.39996,r=k===7?.13:scale*(1.17+.28*Math.sin(a*3))
+        const u=x+r*Math.cos(a),v=z+r*Math.sin(a),h=y+3.45+k*.32
+        const base=[x,y+1.82+k*.14,z],fin=[u,h,v]
+        const pt=(j,q)=>[base[0]+Math.cos(j)*q,base[1],base[2]+Math.sin(j)*q]
+        for(let l=0;l<5;l++)b.tri(pt(l*1.257,.13),pt((l+1)*1.257,.13),fin,0x765741)
+        const point=(i,j)=>{
+          const t=i*Math.PI/4+a,f=j*Math.PI/4
+          const d=scale*Math.sin(f)*(1.32+.19*Math.sin(t*3+k+j))
+          return [u+d*Math.cos(t),h-1.42*scale*Math.cos(f),v+d*Math.sin(t)]
+        }
+        for(let i=0;i<8;i++)for(let j=0;j<4;j++){
+          const color=[0x344a30,0x476547,0x547743,0x659050,0x749451][j+Number((i+k)%3===0)]
+          if(j)b.tri(point(i,j),point(i+1,j),point(i+1,j+1),color)
+          if(j<3)b.tri(point(i,j),point(i+1,j+1),point(i,j+1),color)
+        }
+      }
+      continue
+    }
     function crown(i,k){
       const theta=i*Math.PI/4,phi=k*Math.PI/4
       const r=scale*Math.sin(phi)*(1.79+.26*Math.cos(theta*3+seed+k))

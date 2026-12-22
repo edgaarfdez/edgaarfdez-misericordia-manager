@@ -541,6 +541,16 @@ export function noriega(b, H) {
   // franjas de césped con bordillo de granito
   for (const p of N.cesped) {
     b.flat(p, () => .098, lawn)
+    // Matas bajas en el interior de cada polígono, sin ocupar el paso.
+    const centro=[0,1].map(k=>p.reduce((t,v)=>t+v[k],0)/p.length)
+    for(let i=0;i<p.length;i++){
+      const a=p[i],d=p[(i+1)%p.length],L=Math.hypot(d[0]-a[0],d[1]-a[1])
+      for(let k=0;k<L*4;k++){
+        const f=(k+.5)/Math.ceil(L*4)
+        const [u,v]=a.map((x,j)=>.84*(x+f*(d[j]-x))+.16*centro[j])
+        b.tri([u-.09,.102,v],[u+.04,.19+.045*Math.sin(u),v+.03],[u+.09,.102,v+.06],k%2?0x659050:0x749451)
+      }
+    }
     for (let i = 0; i < p.length; i++) {
       const [ax, az] = p[i], [bx, bz] = p[(i + 1) % p.length], L = Math.hypot(bx - ax, bz - az)
       b.block((ax + bx) / 2, 0, (az + bz) / 2, L, .13, .14, kerb, Math.atan2(bz - az, bx - ax))
@@ -556,6 +566,12 @@ export function noriega(b, H) {
       b.quad(P(r, .55, t0), P(r, .55, t1), P(r - .35, .55, t1), P(r - .35, .55, t0), 0xd5cfc2)
       b.quad(P(r-.35,.55,t0),P(r-.35,.55,t1),P(r-.35,.38,t1),P(r-.35,.38,t0),0xb2a693)
       b.tri([x, .38, z], P(r - .35, .38, t0), P(r - .35, .38, t1), 0x5e8a93)
+    }
+    // Lámina y cuatro arcos de agua simulados, dentro del vaso.
+    for(let i=0;i<4;i++){
+      const t=i*Math.PI/2+.24
+      const arco=(u,v)=>[x+(.17+1.43*u)*Math.cos(t)-v*Math.sin(t),1.46+.76*u-1.83*u*u,z+(.17+1.43*u)*Math.sin(t)+v*Math.cos(t)]
+      for(let k=0;k<15;k++)b.quad(arco(k/15,-.025),arco(k/15,.025),arco((k+1)/15,.025),arco((k+1)/15,-.025),0xb9d8db)
     }
     // Despiece de las losas de coronación y vaso, manteniendo el radio de inventario.
     for(let i=0;i<16;i++){
