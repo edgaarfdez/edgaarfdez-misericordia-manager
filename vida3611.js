@@ -197,6 +197,7 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
  }
  return {u,abrir(){panel.hidden=false;panel.scrollTop=0;refrescar(true)},paso,refrescar,
   get libre(){return !u.puerta&&!u.enCasa&&!u.tarea},
+  get orientacion(){return Math.atan2(casa.x-casa.q.x,casa.z-casa.q.z)+(u.puerta==='Salida'?Math.PI:0)},
   get posicion(){const t=u.fraccion||0,p=actor.punto;return {x:p.x+(casa.x-p.x)*t,y:p.y,z:p.z+(casa.z-p.z)*t}},
   guardar(){estado().ciudad.personal=u},
   actualizar(ms){if(ms-ultima>350||ultima<0){refrescar();ultima=ms}},

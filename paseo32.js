@@ -19,7 +19,7 @@ let red
 export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,groups,estado,noticia,persistir,abrir,iluminar}){
  red??=validar(city.redPeatonal(),datos)
  const portalSF=escalinata(red,suelo)
- const actor=caminante(red,perfil),grupo=new T.Group(),principal=persona(),gente=vecinos(red,estado().ciudad.vecinos,config.densidad,city.redPeatonal().bloqueo),trafico=circulacion35(estado().ciudad.trafico35,config.traficoMeta,[],suelo,red)
+ const actor=caminante(red,perfil),grupo=new T.Group(),gente=vecinos(red,estado().ciudad.vecinos,config.densidad,city.redPeatonal().bloqueo),trafico=circulacion35(estado().ciudad.trafico35,config.traficoMeta,[],suelo,red)
  // Un lote dinámico para los portales del encuadre.
  const puertas=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial(),gente.viviendas.length*4)
  const pieza=new T.Object3D()
@@ -83,7 +83,15 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
  const ruta=recorrido(red),vida=calle(grupo,ruta)
  const ui=tablero({visor,t,estado,abrir,config,trafico,noticia,localizar,goal,wake,persistir})
  let velocidad=0,proximo=0,anteriorEtapa=-1
- const cuerpo=principal.root
+ let principal=persona(),modelo=''
+ const cuerpo=new T.Group()
+ cuerpo.add(principal.root)
+ function vestir(u){
+  const k=[u.ropa,u.pelo].join()
+  if(k===modelo)return
+  cuerpo.remove(principal.root)
+  principal=persona(u.ropa,u.pelo);cuerpo.add(principal.root);modelo=k
+ }
  grupo.name='Vida urbana';scene.add(grupo);grupo.add(cuerpo)
  const dorado=new T.MeshBasicMaterial({color:0xffd382})
  const aro=new T.Mesh(new T.TorusGeometry(.446,.026,6,40),dorado)
@@ -250,7 +258,8 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   const visitasHoy=gente.visitas()
   personal.actualizar(ahora);cuerpo.visible=!personal.u.enCasa
   const pos=personal.posicion
-  cuerpo.position.copy(pos);cuerpo.position.y=pisadaSF(red.perfilSF,pos.x,pos.z)??pos.y;principal.animar(dt,avanzo?velocidad:0,giro,c.min)
+  vestir(personal.u)
+  cuerpo.position.copy(pos);cuerpo.position.y=pisadaSF(red.perfilSF,pos.x,pos.z)??pos.y;principal.animar(dt,personal.u.puerta?1:avanzo?velocidad:0,personal.u.puerta?personal.orientacion:giro,c.min,false,personal.u.tarea?.id==='charla')
   bar.dataset.nodo=actor.nodo.id
   if(acceso){
    if(actor.cola.length){

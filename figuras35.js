@@ -19,7 +19,7 @@ export function personaje35({situar,poner,unir},n,p,j,dt,reloj,lod,anim){
  const talla=peque?Math.max(.57,.49+n.edad*.027):juvenil?.88:mayor?.932:.998
  const estatura=talla*(.944+.016*(i%7)),ancho=(.86+.044*(i%8))*(peque?talla+.13:talla)
  const tez=pieles[(i*5)%pieles.length],pelo=mayor?(i%2?0xb7b2ac:0x81766b):cabellos[i%6]
- const correr=n.corre||(n.v>2.1&&!n.sentado),visita=/entrada|salida|acceso/.test(n.estado)
+ const correr=n.corre||(n.v>2.1&&!n.sentado),visita=/entrada|salida|acceso/i.test(n.estado)
  const abrigo=abrigos[(i*3+(n.aspecto||0))%abrigos.length],pantalon=vaqueros[(i*4)%7]
  const suela=correr||juvenil||i%4===0?marfil:i%2?0x44332e:carbon
  const hablar=!!n.social,mesa=!!(n.sentado||n.banco36),rapidez=Math.max(0,n.v||0)
@@ -34,7 +34,14 @@ export function personaje35({situar,poner,unir},n,p,j,dt,reloj,lod,anim){
  const diff=giro-(anim.a||0)
  anim.a=nuevo?giro:anim.a+Math.atan2(sin(diff),cos(diff))*k
  const sent=anim.sentado,gesto=anim.social
- const paso=anim.paso=((anim.paso??i)+dt*Math.min(correr?12.4:8.6,rapidez*5.2/estatura))%(2*pi)
+ // La distancia real evita que los pasos continúen al ceder o frenar.
+ const avanceReal=nuevo?rapidez*dt:Math.min(Math.hypot(p.x-anim.x,p.z-anim.z),dt*3.6)
+ const desnivel=nuevo?0:Math.min(.18,Math.max(-.18,p.y-anim.y))
+ const peldaño=Math.min(1,Math.abs(desnivel)/(avanceReal+.001)*2.1)
+ anim.x=p.x;anim.y=p.y;anim.z=p.z
+ anim.escalera=(anim.escalera||0)+(peldaño-(anim.escalera||0))*k
+ anim.puerta=(anim.puerta||0)+(Number(visita)-(anim.puerta||0))*k2
+ const paso=anim.paso=((anim.paso??i)+avanceReal*(correr?4.1:4.85)/estatura)%(2*pi)
  const fase=reloj*1.72+i*3.1,peso=anim.peso*(1-sent)
  const cadera=.901+(0.52/estatura-.901)*sent+.008*sin(fase)+peso*(correr?.089:.043)*sin(paso)**2
  const hombro=cadera+.46,inclinacion=.025+Number(mayor)*.055+Number(correr)*.136*peso+.049*sent
@@ -87,8 +94,8 @@ export function personaje35({situar,poner,unir},n,p,j,dt,reloj,lod,anim){
  for(const l of dos){
   // Fase de apoyo y flexión independiente de la rodilla libre.
   const balance=sin(paso)*l*peso,pie=Math.max(0,cos(paso)*l)*peso
-  const muslo=(.405+Number(correr)*.24)*balance+.21*pie+sent*1.47
-  const tibia=muslo-(.71+Number(correr)*.64)*pie-.04-sent*1.52
+  const muslo=(.405+Number(correr)*.24)*balance+(.21+anim.escalera*.34)*pie+sent*1.47
+  const tibia=muslo-(.71+Number(correr)*.64)*pie-.04-sent*1.52-anim.escalera*.28*pie
   const x=.09*l,b=cadera-.402*cos(muslo),z=.402*sin(muslo)
   const talon=Math.max(.083,b-.412*cos(tibia)),punta=z+.412*sin(tibia)
   unir(pantalon,x,b,z,x,cadera,0,.175)
@@ -96,7 +103,7 @@ export function personaje35({situar,poner,unir},n,p,j,dt,reloj,lod,anim){
   poner('ovo',suela,x,talon-.023,punta+.059,.155,.13,.286,-tibia*.27)
   const saluda=l===1?gesto*(.8+.28*cos(fase*1.7)):gesto*(.4+.22*sin(fase*2.7))
   const sostener=paraguas&&l===1
-  const alzar=sostener?.67:saluda*.59+sent*.28+(visita&&l===1?.58:0)
+  const alzar=sostener?.67:saluda*.59+sent*.28+(l===1?.58*anim.puerta:0)
   const brazo=alzar-balance*(correr?.57:.36)-.06
   const mano=sostener?1.25:brazo+.16+pie*.18+(correr?1.20:.0)+saluda*.93+.8*sent
   const ax=l*.206,ex=ax+.052*l,ey=hombro-.302*cos(brazo),ez=avance+.30*sin(brazo)

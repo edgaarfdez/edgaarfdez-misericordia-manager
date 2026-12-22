@@ -43,7 +43,7 @@ function sombra(grupo,w,d){
  const m=new T.Mesh(base,sombraMat);m.name='Contacto';m.scale.set(w,1,d);m.position.y=.024;grupo.add(m)
 }
 const ropa=[0x202637,0x99394a,0xd19332,0xc0ad99,0x356057,0x344760,0x71899e,0x984e31,0xb7b0a1,0x536576,0x20697c,0x765573]
-export function persona(indice=0){
+export function persona(indice=0,estilo=0){
  const i=indice%ropa.length,formal=i===0||i===5,mayor=i===3||i===8
  const piel=[0xe2ac86,0xc68a6b,0xa56951,0xe0b496,0xdb9768][i%5]
  const pelo=mayor?0xb7b2ac:[0x302423,0x533529,0x241e1b,0x7e553c,0x342820][i%5]
@@ -74,11 +74,12 @@ export function persona(indice=0){
   }
  })
  cadera.add(cuerpo)
- const cara=pieza('Rostro_'+i,(f,p)=>{
+ const cara=pieza('Rostro_'+i+'_'+estilo,(f,p)=>{
   f(piel,[[0,.047,.05,.044],[.033,.074,.081,.027],[.09,.094,.096,.018],[.165,.094,.106,.007],[.205,.078,.09],[.236,.031,.051]],12)
   f(pelo,[[.145,.097,.113,.004],[.194,.101,.109],[.239,.075,.074,-.005],[.259,.034,.039,-.013]],12)
   f(pelo,[[.052,.07,.031,-.052],[.14,.096,.068,-.045],[.189,.093,.059,-.05]])
-  if(i===1||i===4||i===7)f(pelo,[[-.113,.092,.049,-.08],[.1,.105,.079,-.04],[.18,.094,.062,-.05]])
+  if(estilo===1||!estilo&&(i===1||i===4||i===7))f(pelo,[[-.113,.092,.049,-.08],[.1,.105,.079,-.04],[.18,.094,.062,-.05]])
+  if(estilo===2)f(pelo,[[.19,.102,.116],[.253,.119,.124,-.01],[.296,.076,.087,-.025],[.307,.028,.034,-.04]])
   for(const s of [-1,1]){
    f(piel,[[.064,.014,.014,.007,s*.091],[.114,.016,.02,.004,s*.09]],6)
    p(0x3e3029,[s*.022,.106,.114],[s*.055,.104,.103],[s*.035,.098,.114])
@@ -130,7 +131,7 @@ export function persona(indice=0){
   }
   silueta.geometry=moldes.get(key);silueta.visible=true
  }
- function animar(dt=0,ritmo=0,giro=0,reloj=0,lejos=false){
+ function animar(dt=0,ritmo=0,giro=0,reloj=0,lejos=false,saludo=false){
   if(!Number.isFinite(dt+ritmo+giro+reloj))throw Error('Pose inválida '+[dt,ritmo,giro,reloj].join('/'))
   peso+=((ritmo>.04?1:0)-peso)*(1-Math.exp(-dt*9))
   paso+=dt*Math.min(11,ritmo*5.45)
@@ -151,6 +152,7 @@ export function persona(indice=0){
    pierna.rotation.x=.034+.63*flex
    brazo.rotation.x=.32*swing+.07
    mano.rotation.x=-.15-.18*flex-.81*correr
+   if(saludo&&s===1){brazo.rotation.x=-1.05;mano.rotation.x=-1.28+.22*Math.sin(reloj*3)}
   }
   if(lejos)compacto(fase)
  }
