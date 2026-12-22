@@ -1,0 +1,4 @@
+Portales candidatos 534 otro componente o desnivel superior al 20% 101
+Plazas 75 mínimo entre centros 2.5999281585370535
+Porta de Carlos V calle:-70680:519365 pasos de 10 cm 7174 tablero 1897 contactos fuera del tablero 0
+Misericordia calle:-1355:13533 pasos de 10 cm 7174 tablero 1956 contactos fuera del tablero 0

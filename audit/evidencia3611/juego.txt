@@ -1,0 +1,37 @@
+new
+skip
+hud-presidente
+personal11
+{"id":0,"hogar":"204520319","familia":"P","necesidades":{"Saciedad":83.30700000000002,"Energía":79.74837500000007,"Higiene":75.80612500000007,"Diversión":71.73599999999998,"Social":67.66999999999992,"Comodidad":63.92574999999999},"animo":"Feliz","historial":[],"relaciones":{},"rasgo":"Sociable","preferencia":"paseo","habilidades":{"Atletismo":0,"Cocina":0,"Oratoria":0,"Organización":0},"nombre":"Presidente","provisiones":3,"bolsa":1,"enCasa":false,"ropa":0,"pelo":0,"v":0,"corre":false,"actividad":null,"delta":0.49999999999999994,"destino":null}
+vida-culto
+vel34
+vida-casa
+vida-entrar
+vida-comer
+{"id":0,"hogar":"204520319","familia":"P","necesidades":{"Saciedad":100,"Energía":71.59572500000057,"Higiene":69.52457500000052,"Diversión":84.58275000000182,"Social":59.5519999999993,"Comodidad":90.7826000000016},"animo":"Tranquilo","historial":[[29,"Visita y oración"],[132,"Entrada en casa"],[211,"Comer"]],"relaciones":{},"rasgo":"Sociable","preferencia":"paseo","habilidades":{"Atletismo":2.2853750000000193,"Cocina":10,"Oratoria":0,"Organización":10},"nombre":"Presidente","provisiones":2,"bolsa":1,"enCasa":true,"ropa":1,"pelo":2,"v":0,"corre":false,"actividad":null,"delta":0.25,"destino":null,"tarea":null,"puerta":null,"fraccion":1}
+vida-guardar
+vida-aseo
+vida-descanso
+Fotogramas 72
+vida-dormir
+Guardado 298476
+VIVEIRO / GALICIA · 0.36.11
+Misericordia
+MANAGER
+Continuar
+Nueva partida
+Partidas guardadas
+Tutorial
+Logros y récords
+Enciclopedia cofrade
+Configuración
+Información y créditos
+Volver a la app oficial
+['continue', 'new', 'saves', 'tutorial', 'records', 'book', 'prefs', 'info', 'back']
+continue
+{"id":0,"hogar":"204520319","familia":"P","necesidades":{"Saciedad":92.42320000000018,"Energía":95.8446250000013,"Higiene":98.29390000000058,"Diversión":90.69635000000156,"Social":55.943999999999555,"Comodidad":99.64360000000045},"animo":"Motivado","historial":[[29,"Visita y oración"],[132,"Entrada en casa"],[211,"Comer"],[229,"Asearse"],[262,"Descansar"]],"relaciones":{},"rasgo":"Sociable","preferencia":"paseo","habilidades":{"Atletismo":2.2853750000000193,"Cocina":10,"Oratoria":0,"Organización":10},"nombre":"Presidente","provisiones":3,"bolsa":0,"enCasa":true,"ropa":1,"pelo":2,"v":0,"corre":false,"actividad":null,"delta":0.39999999999999997,"destino":null,"tarea":{"id":"dormir","nombre":"Dormir","resto":359.1499999999998,"total":360},"puerta":null,"fraccion":1}
+hud-presidente
+personal11
+vida-cancelar
+vida-salir
+{"id":0,"hogar":"204520319","familia":"P","necesidades":{"Saciedad":87.75700000000029,"Energía":94.15035000000175,"Higiene":96.98847500000102,"Diversión":88.9187500000014,"Social":53.72199999999971,"Comodidad":99.14365000000107},"animo":"Motivado","historial":[[29,"Visita y oración"],[132,"Entrada en casa"],[211,"Comer"],[229,"Asearse"],[262,"Descansar"],[355,"Salida a la calle"]],"relaciones":{},"rasgo":"Sociable","preferencia":"paseo","habilidades":{"Atletismo":2.2853750000000193,"Cocina":10,"Oratoria":0,"Organización":10},"nombre":"Presidente","provisiones":3,"bolsa":0,"enCasa":false,"ropa":1,"pelo":2,"v":0,"corre":false,"actividad":null,"delta":0.15000000000000002,"destino":null,"tarea":null,"puerta":null,"fraccion":0}

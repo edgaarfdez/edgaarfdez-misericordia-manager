@@ -1,0 +1,70 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import os,json,sys,base64
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM','/tmp/chromium'),args=['--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--no-sandbox','--enable-unsafe-swiftshader'])
+ p=b.new_page(viewport={'width':1050,'height':770},reduced_motion='reduce')
+ errors=[]
+ p.set_default_timeout(120000)
+ p.on('pageerror',lambda e: (print('ERROR',e,flush=True),errors.append(str(e))))
+ p.on('console',lambda m:print(m.text[:300],flush=True) if m.type=='error' else None)
+ p.goto(Path(sys.argv[1] if len(sys.argv)>1 else 'Misericordia.html').resolve().as_uri())
+ def click(k):
+  print(k,flush=True)
+  p.locator('[data-id="'+k+'"]').first.click(force=True)
+ def foto(k):
+  p.screenshot(path='../'+k+'.jpg',quality=92,timeout=90000)
+ def ver():
+  print(p.evaluate('JSON.stringify(__ciudad35().personal)'),flush=True)
+ def wait(cond):
+  p.wait_for_function('()=>{const u=__ciudad35().personal;return '+cond+'}',timeout=120000)
+ click('new');click('skip')
+ p.wait_for_timeout(1500)
+ clip=Path('../clip11')
+ clip.mkdir(exist_ok=True)
+ cdp=p.context.new_cdp_session(p)
+ def frame(e):
+  cdp.send('Page.screencastFrameAck',{'sessionId':e['sessionId']})
+  frame.n+=1
+  if frame.n<260:(clip/('%04d.jpg'%frame.n)).write_bytes(base64.b64decode(e['data']))
+ frame.n=0
+ cdp.on('Page.screencastFrame',frame)
+ cdp.send('Page.startScreencast',{'format':'jpeg','quality':86,'maxWidth':1050,'maxHeight':770})
+ click('hud-presidente');click('personal11')
+ foto('calle');ver()
+ p.locator('#vida11 summary').last.click(force=True)
+ p.locator('[data-id=vida-ropa]').select_option('1',force=True)
+ p.locator('[data-id=vida-pelo]').select_option('2',force=True)
+ p.locator('#vida11 summary').last.click(force=True)
+ p.locator('#vida11').evaluate("e=>e.scrollTop=0")
+ click('vida-culto');wait('!u.tarea&&u.habilidades.Organización>0')
+ foto('culto')
+ click('vel34')
+ click('vida-casa')
+ wait('!!document.querySelector("[data-id=vida-entrar]")')
+ foto('portal')
+ click('vida-entrar');wait('u.enCasa')
+ p.locator('#vida11 .casa11 canvas').wait_for()
+ foto('casa')
+ click('vida-comer')
+ wait('!u.tarea&&u.provisiones===2');ver()
+ click('vida-guardar');wait('u.provisiones===3&&u.bolsa===0')
+ click('vida-aseo');wait('!u.tarea&&u.necesidades.Higiene>85')
+ click('vida-descanso');wait('!u.tarea&&u.habilidades.Cocina>=10')
+ cdp.send('Page.stopScreencast')
+ print('Fotogramas',frame.n)
+ p.set_viewport_size({'width':390,'height':844});p.wait_for_timeout(1500);foto('movil')
+ click('vida-dormir');wait('!!u.tarea')
+ p.evaluate('window.dispatchEvent(new Event("pagehide"))')
+ print('Guardado',p.evaluate('localStorage.getItem("mm.v02.career").length'),flush=True)
+ p.reload();print(p.locator('#menu').inner_text(),flush=True)
+ print(p.locator('#menu button').evaluate_all('a=>a.map(b=>b.dataset.id)'),flush=True)
+ click('continue')
+ wait('u.enCasa&&u.provisiones===3&&u.ropa===1&&u.pelo===2')
+ ver()
+ click('hud-presidente');click('personal11')
+ if p.evaluate('!!__ciudad35().personal.tarea'):click('vida-cancelar')
+ click('vida-salir');wait('!u.enCasa&&!u.puerta')
+ ver()
+ assert not errors,errors
+ b.close()

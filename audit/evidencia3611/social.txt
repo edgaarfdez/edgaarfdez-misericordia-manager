@@ -1,0 +1,2 @@
+Conversación [[1, 'Charla con Iago Casal Pazos'], [10, 'Conversar']] {'1': {'valor': 12, 'veces': 1, 'ultimo': 0.7500000000000001}} {'Atletismo': 0, 'Cocina': 0, 'Oratoria': 10, 'Organización': 0}
+Relación recíproca guardada y recuperada 1 Iago Casal Pazos
