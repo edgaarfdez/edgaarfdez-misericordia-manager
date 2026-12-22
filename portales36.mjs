@@ -23,7 +23,7 @@ export function entradas(red,bloqueo){
     if(d<.85||Math.abs(normal)<.72*d||d>= (mejor?.d??10))continue
     let ok=true
     for(let b=.46;b<d;b+=.29)if(bloqueo?.(X+(q.x-X)*b/d,Z+(q.z-Z)*b/d,'calle')){ok=false;break}
-    if(ok)mejor={id,q,d,a,x:X,z:Z,signo:Math.sign(normal)}
+    if(ok)mejor={id,q,d,a,area:Math.abs(p.reduce((acc,[x,z],i)=>{const [u,v]=p[(i+1)%p.length];return acc+x*v-z*u},0))*.5,x:X,z:Z,signo:Math.sign(normal)}
    }
   }
   if(mejor){lista.push(mejor);zona.portales++}

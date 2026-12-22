@@ -1,3 +1,4 @@
+import {preparar,ocupar} from './propiedades3611.mjs'
 // Un segundo de marcha equivale a un minuto de calendario, como en la procesión.
 // Los domicilios y empleos son destinos de simulación asociados a nodos transitables.
 // Ningún plan ni identificador depende de la posición de cámara.
@@ -37,9 +38,9 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   }
   return {tipo,q,dest,i,ys,x,z,usuario:null,apertura:0}
  })
- const viviendas=entradas(red,bloqueo).lista,porId=new Map(viviendas.map(p=>[p.id,p]))
- function asignar(q,id){
-  const candidatos=viviendas.filter(p=>p.q.grupo===q.grupo).sort((a,b)=>d2(q,a.q)-d2(q,b.q))
+ const viviendas=entradas(red,bloqueo).lista.map(preparar),porId=new Map(viviendas.map(p=>[p.id,p]))
+ function asignar(q,id,plazas=1){
+  const candidatos=viviendas.filter(p=>p.q.grupo===q.grupo&&p.residentes.length+plazas<=p.capacidad).sort((a,b)=>d2(q,a.q)-d2(q,b.q))
   return candidatos[id%Math.min(7,candidatos.length)]
  }
  const descanso=(n,j,vial)=>!n.conductor&&(n.id>objetivo||!(vial?.evento&&n.rol==='cofrade')&&(j.hora>=22||j.hora<n.turno/60))
@@ -84,7 +85,8 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   edad??=id%11===0?66+id%20:id%9===0?14+id%4:20+(id*19)%45
   const rol=id===1?'secretaria':grupo==='turistas'?'turista':perfiles[id%5]
   const ocupacion=edad<19?'Estudiante':edad>=66?'Jubilación':rol==='secretaria'?'Secretaría':rol==='turista'?'Turismo':['Docencia','Comercio','Hostelería','Transporte','Administración'][id%5]
-  const hogar=porId.get(compa?.hogar)??asignar(q,id),casa=hogar?.q.id??q.id
+  const familiar=grupo==='familia'||grupo==='pareja'
+  const hogar=(familiar&&compa?porId.get(compa.hogar):null)??asignar(q,id,familiar&&!compa?2:1),casa=hogar?.q.id??q.id
   const n={id,rol,grupo,pareja:pariente,edad,ocupacion,aspecto:1+(id*7)%11,clase:id===1?'secundario':'ambiental',
    nombre:nombres[(id*13)%nombres.length]+' '+apellidos[(id*7+Math.floor(id/32))%apellidos.length]+' '+apellidos[(id*37+Math.floor(id/9)+11)%apellidos.length],
    ritmo:grupo==='deporte'?2.52:grupo==='familia'?1.1:grupo?1.32:edad>=66?.89:1.16+azar()*.37,
@@ -92,6 +94,8 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    a:{punto:punto(q)},nodo:q.id,ruta:[],meta:null,indice:0,actividad:null,estado:'En camino',plan:'Paseo',destino:'Paseo',proxima:'Casa',medio:'A pie',
    v:0,giro:0,social:false,sentado:false,corre:grupo==='deporte',dentro:null,espera:0,puerta:null,asiento:null,
    fase:'libre',bloqueo:0,cita:0,reserva:0,ultimo:null,visita:-999,metros:0,recorrido:0,viajes:0}
+  ocupar(hogar,n)
+  if(familiar&&compa)n.familia=compa.familia
   if(compa){compa.amigos.push(id);compa.pareja=id}
   gente.push(n);ocupados.add(q.id)
   return n
@@ -154,7 +158,9 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    const f=focos[gente.length%focos.length]
    const q=local(f,2,34+objetivo*.34+intentos*.14)
    if(ocupados.has(q.id)||gente.some(n=>!n.dentro&&d2(q,n.a.punto)<1))continue
-   const n=crear(q)
+   const par=gente.at(-1),juntos=gente.length%19===0&&par?.edad>=21&&!par.pareja&&porId.get(par.hogar)?.capacidad>porId.get(par.hogar)?.residentes.length&&nodos.get(par.nodo).grupo===q.grupo
+   if(juntos)par.grupo='pareja'
+   const n=juntos?crear(q,'pareja',par.id,Math.max(21,par.edad+2)):crear(q)
    if(tiempo>0&&n.hogar){const p=porId.get(n.hogar);n.nodo=n.casa;n.a.punto={x:p.x,z:p.z,y:p.q.y};n.dentro='casa';n.espera=azar()*30}
   }
  }
@@ -574,9 +580,11 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   portales.forEach((p,i)=>{[p.usuario,p.apertura]=guardado.puertas[i]})
   for(const {siguiente,...dato} of guardado.gente){
    const n={...dato,a:{punto:punto(dato.a.punto)},amigos:[...dato.amigos],ruta:[],indice:0}
-   if(!n.hogar&&!n.conductor){
+   const previo=porId.get(n.hogar)
+   if(previo&&previo.residentes.length<previo.capacidad)ocupar(previo,n)
+   else {
     const c=asignar(nodos.get(n.nodo),n.id)
-    if(c){n.hogar=c.id;n.casa=c.q.id;if(n.dentro==='casa')n.a.punto={x:c.x,y:c.q.y,z:c.z}}
+    if(c){ocupar(c,n);if(n.dentro==='casa')n.a.punto={x:c.x,y:c.q.y,z:c.z}}
    }
    if(n.fase==='viaje')n.ruta=red.ruta(siguiente??n.nodo,n.meta)?.camino??red.ruta(n.nodo,n.meta)?.camino??[]
    if(n.asiento!==null)asientos[n.asiento].ocupante=n.id
