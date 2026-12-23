@@ -1,0 +1,14 @@
+{
+  parking: 17596,
+  borde: 156,
+  cruce: 1439,
+  acera: 12,
+  'sin clasificar': 13
+}
+{
+  parking: 17596,
+  borde: 156,
+  cruce: 1439,
+  acera: 9114,
+  'sin clasificar': 13
+}

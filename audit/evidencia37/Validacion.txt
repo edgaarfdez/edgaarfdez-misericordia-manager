@@ -1,0 +1,22 @@
+{ saldo: 1097500, movimientos: 121, socios: 624, actos: 13 }
+✔ Migración, identificación, alta, baja y colocación (132.030587ms)
+✔ Culto y flores · el reloj y el cierre dan el mismo resultado (192.867552ms)
+✔ Junta, asamblea, portadores y cierre anual con 52 recargas (2361.830299ms)
+✔ Un vencimiento manipulado o sin su apunte no se cobra dos veces (15.496692ms)
+✔ Una amistad, las necesidades y una actividad sobreviven a la semana contable (86.678782ms)
+✔ El sueño repone energía y la conversación afecta al estado de ánimo (41.533137ms)
+✔ 52 semanas, cuotas exactas, cero duplicados, gastos y conservación (1005.936233ms)
+✔ centimos y cuotas tras campaña (171.44405ms)
+✔ cada acto solo una vez, recompensa al cierre de su semana (142.198109ms)
+✔ deuda y recuperación sin destitución (70.664036ms)
+✔ límite del almacén y protección (77.464937ms)
+✔ 12 temporadas, conciliación y 36 actos (16022.686878ms)
+✔ reserva, escritura concurrente e independencia del legado (140.72322ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18615.222515

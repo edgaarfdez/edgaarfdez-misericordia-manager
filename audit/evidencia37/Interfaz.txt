@@ -1,0 +1,8 @@
+menu37 {'frame': 2, 'calls': 46, 'triangles': 186571, 'points': 0, 'lines': 0, 'geometries': 57, 'textures': 19}
+centro37 {'frame': 10, 'calls': 63, 'triangles': 172494, 'points': 0, 'lines': 0, 'geometries': 80, 'textures': 37}
+registro37 {'frame': 14, 'calls': 62, 'triangles': 175162, 'points': 0, 'lines': 0, 'geometries': 80, 'textures': 46}
+citas37 {'frame': 24, 'calls': 62, 'triangles': 170746, 'points': 0, 'lines': 0, 'geometries': 80, 'textures': 46}
+cuentas37 {'frame': 32, 'calls': 62, 'triangles': 170822, 'points': 0, 'lines': 0, 'geometries': 81, 'textures': 46}
+[601, 2, [['flowers', True], ['culto', True]], 4]
+movil37 {'frame': 38, 'calls': 63, 'triangles': 167786, 'points': 0, 'lines': 0, 'geometries': 101, 'textures': 46}
+errores []

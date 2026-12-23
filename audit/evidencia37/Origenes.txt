@@ -1,0 +1,7 @@
+ruta fallida 1 calle:-3108:14086 calle:-51000:575000 plaza 30 0
+ruta fallida 3 calle:40023:-21636 calle:-179110:498818 jardin 305 65
+ruta fallida 4 calle:55578:4180 calle:-179110:498818 jardin 141 65
+ruta fallida 5 calle:96023:-34686 calle:-209842:31650 paseo 305 30
+ruta fallida 6 calle:101031:-45289 calle:-209842:31650 paseo 305 30
+ruta fallida 9 calle:86733:-81794 calle:-1355:13533 cap 309 30
+ruta fallida 20 calle:66523:555249 calle:66438:531455 mercado 14 167

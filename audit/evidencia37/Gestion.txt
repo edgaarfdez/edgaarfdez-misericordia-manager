@@ -1,0 +1,12 @@
+{ saldo: 1097500, movimientos: 121, socios: 624, actos: 13 }
+✔ Migración, identificación, alta, baja y colocación (350.109876ms)
+✔ Culto y flores · el reloj y el cierre dan el mismo resultado (695.809022ms)
+✔ Junta, asamblea, portadores y cierre anual con 52 recargas (5130.389383ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9287.217148

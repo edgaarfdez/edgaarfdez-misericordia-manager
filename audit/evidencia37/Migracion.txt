@@ -1,0 +1,2 @@
+0.36.11 45 maniobras sintéticas. Longitud relativa, identidad, plaza, doble carga, saldo y censo conservados.
+0.36.12 45 maniobras sintéticas. Longitud relativa, identidad, plaza, doble carga, saldo y censo conservados.

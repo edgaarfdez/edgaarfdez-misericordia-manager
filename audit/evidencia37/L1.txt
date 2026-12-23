@@ -1,0 +1,31 @@
+{ total: 48015, fuera: 0 } []
+{
+  id: 'L1',
+  tipo: 'autobús',
+  nombre: 'Circular · horario simulado',
+  s: 0,
+  v: 0,
+  puerta: 0,
+  estado: 'Cabecera',
+  destino: 'Estación',
+  tiempo: 2880.0000000017117,
+  vueltas: 8,
+  subidas: 48,
+  bajadas: 48,
+  espera: 0,
+  volante: 0.0002599108435339712
+}
+{
+  km: 3.840354685303972,
+  maxGiroGradosPorPaso: 2.3257633194612453,
+  minRadio: 3.2874064830483856,
+  maxFreno: 3.1137027293083577,
+  maxAcel: 0.9200000000000053,
+  puertas: 8656,
+  errores: 0,
+  acceso: 13056,
+  fuera: 0,
+  vueltas: 8,
+  subidas: 48,
+  bajadas: 48
+}
