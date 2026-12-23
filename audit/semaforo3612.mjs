@@ -30,4 +30,5 @@ for(const sentido of [1,-1]){
  while(n.nodo!==b.id&&pasos++<240)paso('peatones')
  console.log({segundos:pasos*.05,llega:n.nodo===b.id})
  assert.equal(n.nodo,b.id)
+ assert.equal(superficie(n.a.punto.x,n.a.punto.z),'acera')
 }
