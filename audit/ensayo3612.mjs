@@ -97,6 +97,6 @@ for(let i=1;i<=57600;i++){
 }
 pares=g.gente.reduce((a,n)=>a+Object.keys(n.relaciones).length,0)/2
 const informe={parados,asfalto,incidencias,noches,parking,bus:c.servicioBus.guardar().bus,dias,esperaPaso,maxPaso:maxPaso*dt,dt,recargas,bytes,animos,actividades,pares,vuelven:vistos.size,salto,maxPasos,contactos,muestra,maxParado:maxParado*dt,alarmas,trafico:c.diagnostico,salidas:c.salidas,segundos:(performance.now()-t)/1000}
-console.log(JSON.stringify(informe));writeFileSync('audit/validacion3612.json',JSON.stringify(informe,null,2))
+console.log(JSON.stringify(informe));writeFileSync('audit/final3612.json',JSON.stringify(informe,null,2))
 assert(maxPaso*dt<85&&c.diagnostico.atasco===0,'Revisar espera en cruce o retenciones de tráfico')
 assert(!salto&&recargas===2&&pares>0&&g.datos().bucles===0)
