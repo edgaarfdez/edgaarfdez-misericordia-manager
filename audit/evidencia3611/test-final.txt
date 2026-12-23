@@ -1,0 +1,170 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> vertical@0.36.11 test
+> node --test --test-concurrency=1 audit/cruce3611.test.mjs audit/guardado3611.test.mjs audit/recursos366.test.mjs audit/*35.test.mjs test.mjs vertical.test.mjs altimetria.test.mjs audit/integracion29.mjs integracion29.test.mjs audit/expansion31.test.mjs audit/red32.test.mjs audit/vida33.test.mjs audit/vivo34.test.mjs modules/capilla-interior/test/capilla.test.mjs
+
+✔ coordenadas: ida y vuelta UTM ↔ juego sin deriva (4.495635ms)
+✔ ejes: la rotación conserva distancias (escala 1:1, sin espejo) (0.187811ms)
+✔ escala vertical 1:1 y sin inversión: la ría es lo más bajo, el monte del este lo más alto (0.200299ms)
+✔ valores válidos en todo el perímetro aprobado (sin NaN, rango físico) (24.024232ms)
+✔ continuidad: sin escalones entre cuadrículas ni en la red del terreno (108.447189ms)
+✔ coincidencia con la rejilla fuente (MDT50cm a 1 m) en los nodos de la red (1.086689ms)
+✔ capas del suelo: dos capas superpuestas conservan su separación en todo punto (no se atraviesan) (67.895983ms)
+✔ agua: lo que está bajo y = -4.3 no se desplaza (1.483359ms)
+✔ cuerpos rígidos: los edificios no se inclinan ni flotan (asiento en la cota mínima de la huella) (21.319014ms)
+✔ puente: el tablero sigue el perfil del MDT, no el lecho de la ría (0.425681ms)
+✔ perfiles: pendiente media de la Rúa Pastor Díaz razonable y reproducible (0.804398ms)
+✔ Cada vano tiene un turno único para las dos caras y queda separado de barandillas y faroles (95.402835ms)
+✔ Iluminación del pavimento y contacto del arbolado compartidos entre lotes (19.939549ms)
+✔ Viento, lluvia, reflejos, estación y movimiento reducido responden al reloj y a los controles (16.093421ms)
+✔ Los perfiles conservan la intensidad del relieve específica de cada material (3.760378ms)
+✔ La piedra y pizarra aprovechan el mismo mapa para altura y rugosidad sin cambiar el pavimento interior (863.177911ms)
+✔ La influencia de hogares y compras responde a llegadas y salidas y no depende de la cámara (10.848665ms)
+✔ Cada sentido del paso se regula una única vez, desde fuera de la calzada (1.405332ms)
+✔ Lotes, LOD, selección por instancia, cámara y liberación de recursos (107.311808ms)
+✔ Seis accesos con giro reversible de las hojas y estados independientes del reloj (50.233867ms)
+✔ Polígonos de agua en las 19 celdas, área por sector con tolerancia de un metro cuadrado (7.475161ms)
+✔ E1 conserva su huella y dos niveles de detalle finitos con cumbrera común (2.184179ms)
+✔ La Travesía deja libre la rampa y la pista al sur del estribo (12.216512ms)
+✔ Bifurcación, menor salto entre nodos manteniendo el asiento de la casa (0.45435ms)
+✔ Paseo, pasos de peatones y calles enlazadas por sus vértices reales (3.526715ms)
+✔ Dos aceras y corredor inferior continuos, sin atajo vertical bajo el puente (3.45164ms)
+✔ Sin navegación sobre agua abierta ni a través de huellas bloqueadas (42.20294ms)
+✔ Una amistad, las necesidades y una actividad sobreviven a la semana contable (14.081368ms)
+✔ El sueño repone energía y la conversación afecta al estado de ánimo (5.326383ms)
+Puntos con superficie urbana añadida: 9
+Desviación máxima neumático/pavimento (m) 0.004391011590426062
+Pintura por paso en m² [ 9.680309302033715, 15.229499999999943 ]
+✔ 64 cuadrículas, 752 registros y seis zonas integradas sin duplicados (5.299216ms)
+✔ 48 edificios en dos niveles de detalle, desplazamiento y malla coincidentes (745.860967ms)
+✔ Patrimonio, huerta, colegio, parque y jardines conservados (33.090954ms)
+✔ Túnel sin obstáculos en seis trayectorias y con dos niveles transitables (1188.483469ms)
+✔ Cada cubierta desmontable recupera su cota sin mover los claustros (79.168785ms)
+✔ Control de la superficie integrada en 367 puntos del archivo altimétrico (1393.833614ms)
+✔ El terreno queda bajo el pavimento de los claustros de San Francisco (6.579308ms)
+✔ Batería de la capilla: 20 apoyos sobre aparcamiento y césped por debajo (2394.957459ms)
+✔ Cubiertas: pendientes positivas, sin caras duplicadas ni degeneradas (3.854342ms)
+✔ La sombra de perímetro no atraviesa el patio (1.35392ms)
+✔ Cierre escolar continuo con apoyos cada 25 cm de muestreo (275.022889ms)
+✔ Dos pasos en los nodos peatonales y caras horizontales sin degeneración (204.644373ms)
+Cruce 20 mínimo en metros 0.6782001606267704
+✔ Poblaciones, identidades y relaciones estables al guardar cuatro perfiles (1008.223502ms)
+✔ Conversación real, bancos, terrazas, carrera, acceso de capilla con cierre, ausencia de reentrada inmediata (5994.890151ms)
+✔ Las vías de paso continúan fuera del puente y la cámara no determina las salidas (1933.530957ms)
+✔ Cesión al peatón antes de ocupar el cruce, reanudación tras despejar y prioridad de STOP controlada (17.615863ms)
+✔ Veinte caminantes en sentidos opuestos por la misma acera del puente (578.095212ms)
+Rayos en la planta de la capilla 4085 · separación mínima del terreno (m) 0.09401792931587105
+✔ Los claustros conservan fachada, cubierta y selección sin aceptar el desmontaje (630.002981ms)
+✔ Losas continuas hasta los zócalos y umbrales, con el terreno bajo la piedra (1199.711412ms)
+✔ Sin doble suelo al abrir y cerrar, con el peldaño y la altura del altar originales (5.454948ms)
+✔ Sustitución reversible sin afectar a colisiones (3.206619ms)
+Extracciones A* y Dijkstra 6295 15811
+✔ La zona alta de la casa granate conserva su apoyo y reduce la pendiente (2.563562ms)
+✔ Separación del tablero, la rampa y el arco. Cuatro enlaces comprobados (7.033313ms)
+✔ A* con distancias 3D y Dijkstra dan la misma longitud. Ida y vuelta (30.451786ms)
+✔ No reutilizar el camino tras cerrar temporalmente el arco (1.1294ms)
+✔ Cancelar y cambiar el destino a mitad de tramo no teletransporta ni consume saldo (1.979201ms)
+✔ Grafo simétrico, pasos validados y ninguna conexión vertical con el túnel (7.42457ms)
+✔ Desmontar una cubierta no modifica el terreno ni el paso peatonal (33.107268ms)
+✔ Los muros cierran las dos caras laterales bajo las losas sin tapar la boca (22.537714ms)
+✔ Los cortes de cimentación corresponden a desvíos del apoyo superiores a 1 cm (2.494819ms)
+✔ Los tres GLB corresponden a los originales y no requieren texturas externas (48.562101ms)
+retablo 127011 [ -1.9642342329025269, 0.15, -5.337831339985132 ] [ 1.9642342329025269, 6.668232822418213, -4.294698643684387 ]
+eccehomo 72080 [ 2.12333953821998, 1.4977857897430655, -3.611929012717278 ] [ 3.1040244766341027, 2.9071123743057248, -2.7048835467973715 ]
+clemencia 51661 [ 1.4480598269960674, 0.7751400195807219, -5.210460918611043 ] [ 2.781233871782387, 2.651888747215271, -3.9712085126940235 ]
+✔ GLTFLoader en Node valida mallas, cotas y sustitución sin duplicar tallas al reabrir (905.99706ms)
+✔ Si falta una pieza el volumen previo se mantiene visible (661.577257ms)
+Separación mínima entre centros 2.328060327057448
+{
+  speed: 1,
+  nodo: 'calle:-51000:575000',
+  min: 0.5858715421649145,
+  crit: 0,
+  minauto: 1.6180073179275662,
+  mins: 0.8387620261619966,
+  stops: 0
+}
+{
+  speed: 40,
+  nodo: 'calle:-51000:575000',
+  min: 0.659755957701792,
+  crit: 0,
+  minauto: 2.548171155096923,
+  mins: 0.8694301554344556,
+  stops: 0
+}
+✔ Importar 0320, recuperar identidad y punto exacto en un tramo y rechazar un salto (9.106995ms)
+✔ Dos accesos, una única acta y gastos, sin tope semanal (24.683429ms)
+✔ Saldo insuficiente, cambio de voto, aplazar y cancelar sin doble aplicación (1.626938ms)
+✔ Nunca sustituir un acto votado ni repetir mantenimiento desde la gestión directa (1.300767ms)
+✔ Tráfico durante 120 s, separación, parada, arranque y estacionamiento (216.185661ms)
+✔ Tráfico y población autónomos sin escribir la carrera, con actividad nocturna reducida (37.793728ms)
+✔ Figuras articuladas y coches con posiciones finitas y geometrías compartidas (26.254297ms)
+✔ Recorrido entre peatones y turismos a ×1 (1617.42679ms)
+✔ Recorrido entre peatones y turismos a ×40 (72.695011ms)
+✔ La silueta lejana comparte geometría y devuelve las articulaciones al acercar (33.981549ms)
+Itinerario de juego 259.21662545078647 m. Corte 224 min de reloj
+180 s, salidas 44 inmóviles de paso 0
+30 min 428 salidas 6 m longitudinal 136.34999999999675 s cola máxima Set(5) { 'aparcado', 'semáforo', 'maniobra', 'cola', 'corte' } muestras detenidas sobre tablero 0
+✔ Migrar 0330, pausar, recuperar y cerrar semana sin duplicar decisiones (23.346735ms)
+✔ Fin de año y Semana Santa, clima y luz independientes de la hora del dispositivo (0.423643ms)
+✔ Calendario compartido, 7 actividades, evolución y junta de coordinación (0.40605ms)
+✔ Entrada y salida de dos puertas de capilla y dos iglesias con ocupación (32.813692ms)
+✔ Recorrido completo del Rosario, corte temporal, llegada y reanudación (26.744738ms)
+✔ STOP, ceda, glorieta y fases con despeje peatonal (0.330742ms)
+✔ Sobre el puente, dos sentidos sin detenerse aunque se vea el final del tramo (222.491045ms)
+✔ Hora punta, noche, lluvia, cruces peatonales, estacionamiento y cortes durante 30 minutos (2570.519969ms)
+✔ Cambian destinos y rutinas en el entorno de la capilla sin abandonar la red (45.716641ms)
+✔ Los vehículos frenan y vuelven a salir ante prioridades del circuito de prueba (91.529467ms)
+✔ Adelantar y atrasar la iluminación no vuelve a pagar una actividad (0.483557ms)
+✔ Separación lateral en Carlos V tras apartar el eje de la fábrica (0.329543ms)
+✔ El mercado abre en horario de simulación y cierra los domingos (0.675145ms)
+✔ Primer dibujo, pausa y cambios de distancia sin vértices inválidos (28.878581ms)
+✔ Fuentes originales por ID Git y contrato de perímetro, gestión, cámara y tejados (8.394189ms)
+✔ 64 celdas, 43 intervenidas incluidas 7 perfeccionadas y 752 IDs únicos (4.696865ms)
+Controles, máximo frente a alt_red (m) 367 0.0029362736543392387
+✔ 367 controles de la red utilizada por Claude y continuidad en los ejes de Astra (471.070429ms)
+48 lotes comprobados y 233245 vértices rígidos
+✔ 48 edificios específicos · cubiertas rígidas y apoyos en el lote del juego (1704.612624ms)
+Error máximo en el centro del vehículo, m 1.1102230246251565e-16
+✔ 5.401 muestras de la trayectoria, mismo recorrido en planta y vehículo sobre la rasante (174.172077ms)
+✔ Boca del paso inferior libre en las dos mallas del puente, sin descarte por shader (843.238918ms)
+✔ construye todas las colecciones del manifiesto (1.65727ms)
+✔ cada pieza seleccionable tiene id único, categoría y estado válido (0.237696ms)
+✔ la imaginería se declara pendiente y como volumen provisional (0.554845ms)
+✔ ninguna geometría sale de la envolvente de la planta (planta.json) (3.251943ms)
+✔ el anclaje coincide con el pavimento interior de model.js (y = 0,30) (0.993043ms)
+✔ geometría sin NaN y con índices válidos (21.167272ms)
+✔ el mobiliario apoya en el suelo y no flota (0.618966ms)
+✔ los bancos no se solapan entre sí ni invaden muros o pasillo (0.430668ms)
+✔ no hay piezas duplicadas (misma caja y mismo nombre) (1.238267ms)
+✔ modos de corte: el tejado/bóvedas se ocultan y aparece la sección (0.754399ms)
+✔ iluminación día/noche (0.284284ms)
+✔ presupuesto de rendimiento (0.554636ms)
+✔ no hay primera persona ni controles de juego en el módulo (1.068849ms)
+✔ inicio 5000 EUR, 600, 20 EUR (1.582609ms)
+✔ cuota única de 12000 y año de 52 semanas (5.96615ms)
+✔ cuota dentro del rango y cambio posterior al cobro para año siguiente (2.99364ms)
+✔ presupuesto no mueve efectivo (0.219443ms)
+✔ gasto real y rechazo sin mutar (0.305118ms)
+✔ campaña cambia saldo y cofrades, sin límite artificial de acciones (0.347813ms)
+✔ Jueves Santo 2027 y 2028 se calculan correctamente (0.391913ms)
+✔ guardado separado, recuperación exacta (0.909036ms)
+✔ rechazo estado dañado (0.29122ms)
+✔ una sola modificación anual de cuota (2.088559ms)
+✔ compra y mantenimiento del inventario (0.363125ms)
+✔ 52 semanas, cuotas exactas, cero duplicados, gastos y conservación (73.011372ms)
+✔ centimos y cuotas tras campaña (4.778941ms)
+✔ cada acto solo una vez, recompensa al cierre de su semana (7.348652ms)
+✔ deuda y recuperación sin destitución (2.687134ms)
+✔ límite del almacén y protección (2.092806ms)
+✔ 12 temporadas, conciliación y 36 actos (1590.61958ms)
+✔ reserva, escritura concurrente e independencia del legado (2.202115ms)
+ℹ tests 123
+ℹ suites 0
+ℹ pass 123
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106160.674996
