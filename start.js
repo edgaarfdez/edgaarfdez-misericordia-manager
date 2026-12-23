@@ -1,3 +1,4 @@
+import {centro,etiquetas} from './centro37'
 import {opciones35} from './opciones35.js'
 import {gestionar,textos} from './gestion33'
 let personaActual
@@ -175,7 +176,7 @@ function field(title, v, type = "number", options = []) {
 }
 function title(id) {
   return {
-    ...textos(t),
+    ...textos(t),...etiquetas(t),
     vehiculo:t('Vehículo','Vehículo'),cofradias:t('Otras cofradías','Outras confrarías'),ciudad:t('Viveiro vivo','Viveiro vivo'),ficha34:t('Actividad','Actividade'),
     continue: "Continuar",
     new: t("Nueva partida", "Nova partida"),
@@ -201,6 +202,7 @@ function title(id) {
   }[id];
 }
 const dept = {
+  centro: Church,
   money: Landmark,
   people: Users,
   agenda: CalendarDays,
@@ -319,7 +321,7 @@ function draw() {
     menu.replaceChildren();
     let brand = el(menu, "div", null, "brand");
     el(brand,'i',null,'escudo34');
-    el(brand, "span", "Viveiro    /    Galicia    ·    0.36.12");
+    el(brand, "span", "Viveiro    /    Galicia    ·    0.37.0 α");
     let logo = el(menu, "h1", "Misericordia");
     el(logo, "span", "Manager");
     const options = {
@@ -379,6 +381,8 @@ function draw() {
       el(r, "span", v);
       el(r, "small", label);
     }
+    const n=state.hermandad.avisos.filter(a=>!a.leido).length
+    if(n)button(head,'● '+n,undefined,()=>open('avisos'),'buzon37')
     for (let [k, i] of Object.entries(dept))
       button(
         nav,
@@ -537,11 +541,13 @@ function open(id) {
   offset();
   panel.replaceChildren();
   panel.scrollTop = 0;
+  panel.dataset.area=id;
   let top = el(panel, "h2", title(id));
   button(top, t("Cerrar", "Pechar"), X, close, "close", "", true);
   const go = (k, label = title(k)) =>
     action(label, () => open(k), "go-" + k, false, dept[k]);
   const s = state;
+  if(Object.hasOwn(etiquetas(t),id))return centro(id,{s,t,p,h,el,panel,field,row,action,command,value,open,go,txt,title})
   switch (id) {
     case 'vehiculo':
       game.vida.visor.ficha(personaActual,{h,row,action,close});break
@@ -725,7 +731,7 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.36.12");
+      h("Misericordia Manager · 0.37.0 α");
       p(
         "Relieve / Relevo · MDT50cm-cob3 y MDT02-cob2 · IGN/CNIG · CC BY 4.0 scne.es",
       );
@@ -814,6 +820,7 @@ function open(id) {
       break;
     }
     case "place":
+      go("centro");go("citas");
       action(t('Ir al atrio','Ir ao adro'),()=>{close();game.iniciarPaseo(t,0)},'ir-atrio')
       go('casa');go('sacristia');go('ensayo')
       p(
@@ -1050,6 +1057,7 @@ function open(id) {
       break;
     }
     case "money": {
+      go("cuentas");
       let moves = s.ledger.filter((m) => m.year === s.year),
         sum = (f) => moves.filter(f).reduce((a, m) => a + m.amount, 0);
       row(
@@ -1097,6 +1105,7 @@ function open(id) {
       break;
     }
     case "people": {
+      go("registro");
       row("Cofrades", s.members);
       row("Satisfacción", s.satisfaction + " %");
       const paid = s.collections.includes(s.year);
@@ -1151,6 +1160,7 @@ function open(id) {
       break;
     }
     case "assets":
+      go("plan");go("pedidos");
       row(
         t("Capacidad utilizada", "Capacidade utilizada"),
         s.inventory.length + " / 24",
@@ -1188,6 +1198,7 @@ function open(id) {
       go("shop");
       break;
     case "shop":
+      go("pedidos");
       row(t("Plazas libres", "Prazas libres"), 24 - s.inventory.length);
       p(
         t(
@@ -1207,6 +1218,7 @@ function open(id) {
       go("assets");
       break;
     case "agenda":
+      go("citas");
       go('junta',s.junta.pendiente?t('Reanudar la Junta','Retomar a Xunta'):title('junta'))
       go('actas')
       h(t("Año simulado", "Ano simulado") + " · " + s.year);

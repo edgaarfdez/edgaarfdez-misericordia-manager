@@ -750,3 +750,26 @@ body:has(#vida11:not([hidden])) :is(#paseo32,.mini34,#observatorio35){display:no
 #vida11 details button{width:100%}
 @media(min-width:875px){#vida11{max-height:calc(100dvh - 181px);top:86px}}
 @media(max-height:540px){#vida11{top:12px;max-height:calc(100dvh - 24px)}}
+
+/* Cuaderno de la presidencia */
+body.home #menu{padding-inline:16px;border-inline-start:1px solid #d5ab6959}
+.home #menu button{border-radius:4px;background:#160e1499;border:1px solid #edd3ab26;margin-block:1px}
+.home #menu button.cta,body nav button.cta,aside button.cta{background:linear-gradient(115deg,#982742,#68132b);color:#fff7e2;border-color:#daaf75}
+.home #menu button:hover,aside button:hover{background:#622137}
+header,nav,#acciones33,body aside{border-radius:9px;border:1px solid #cfa97266;background:linear-gradient(118deg,#231920fa,#141219fa)}
+body aside button:not(.cta){background:#392830;color:#fff4e2;border:1px solid #d3b68b42;border-radius:6px}
+body aside button:not(.cta):hover,body aside button.actual37{background:#742039;border-color:#d6ad70}
+body aside:has(.tabs37){width:min(490px,49vw);padding-bottom:32px}
+.tabs37,.datos37{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+body aside .tabs37 button{min-height:36px;font-size:13px;margin:0;padding:6px}
+.dato37{padding:13px;background:linear-gradient(125deg,#432332,#281e26);border:1px solid #bc94574f;border-radius:8px;overflow-wrap:anywhere;margin-bottom:5px}
+.dato37 small,.nota37{color:#d8b381;letter-spacing:.07em;font-size:11px;text-transform:uppercase}
+.dato37 strong{display:block;color:#ffefcf;font:23px Georgia,serif;margin:6px 0}
+.graf37{height:104px;display:flex;gap:2px;align-items:flex-end;background:linear-gradient(transparent 49%,#ac916b90 50%,transparent 51%);padding:0 6px}
+.graf37 i{flex:1;background:#e3c28b;position:relative;bottom:50%;max-width:28px}
+.graf37 i.debe37{transform:translateY(100%);background:#ed8293}
+:focus-visible{outline:3px solid #ffdc91;outline-offset:2px}
+@media(max-width:750px){body:not(.home) aside:has(.tabs37){width:calc(100vw - 24px);right:12px}nav{overflow-x:auto;max-width:98vw}body nav button{padding-inline:5px}body nav button span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header button[data-id=buzon37]{color:#ffdc95;padding:6px;min-width:32px}
+@media(min-width:751px){body:has(aside:not([hidden])) #acciones33{display:none}}

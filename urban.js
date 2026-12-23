@@ -614,7 +614,7 @@ export function urban(scene) {
     for (let [key, t] of tiles) {
       let dist = Math.hypot(t.x - x, t.z - z),
         old = active.get(key),
-        fine = dist < (level ? 118 : 85) + (old?.userData.fine ? 30 : 0) && v < (level ? 190 : 115) + (old?.userData.fine ? 25 : 0);
+        fine = dist < (level ? 118 : 85) + (old?.userData.fine ? 30 : 0) && v < (level ? 190 : 115) + (old?.userData.fine ? 25 : 0) + (level && dist<95 ? (95-dist)*.72 : 0);
       if (dist > 135 + radius + (old ? 26 : 0)) {
         if (old) {
           retirar(key,old)

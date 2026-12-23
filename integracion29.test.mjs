@@ -9,6 +9,8 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
  // Exclusiones explícitas de 0310. Se conserva la firma histórica de todos los demás bytes.
  const fuente=fs.readFileSync('world.js','utf8')
  const anterior=[
+   ["import {pintarPasos} from './luz37'\n", ""],
+   ["  pintarPasos(scene,suelo)\n  renderer.toneMapping=T.NeutralToneMapping\n  renderer.toneMappingExposure=1.09\n  if(location.hash==='#perfil37')window.perfil37=()=>({...renderer.info.render,...renderer.info.memory})\n", ""],
    // 0.36.12. Verificar los cambios precisos de visibilidad y precarga antes de reconstruir la firma histórica.
    ["  });\n  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY,renderer,wake)\n  let consecutive = false,\n", "  });\n  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY)\n  let consecutive = false,\n"],
    ["    fullRatio = 1;\n\n  const crowns = groups.town.children.filter((o) => o.isInstancedMesh);\n", "    fullRatio = 1;\n  const crowns = groups.town.children.filter((o) => o.isInstancedMesh);\n"],

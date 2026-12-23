@@ -1,3 +1,4 @@
+import {pintarPasos} from './luz37'
 import {espejo} from './espejo3610'
 import {adaptarCapilla} from './interior33'
 import {paseo32} from './paseo32'
@@ -126,6 +127,10 @@ export function world(canvas, onSelect, marker) {
     if (!raf && !lost && !document.hidden) raf = requestAnimationFrame(frame);
   }
   renderer.outputColorSpace = T.SRGBColorSpace;
+  pintarPasos(scene,suelo)
+  renderer.toneMapping=T.NeutralToneMapping
+  renderer.toneMappingExposure=1.09
+  if(location.hash==='#perfil37')window.perfil37=()=>({...renderer.info.render,...renderer.info.memory})
   const glow = new T.PointLight(0xffbb60, 0, 15, 2),
     altarLight = new T.PointLight(0xffe6c6, 0, 10, 2);
   glow.position.set(-2, 3.8 + capillaY, 12.85);

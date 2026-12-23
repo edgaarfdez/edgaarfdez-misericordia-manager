@@ -14,7 +14,7 @@ export function opciones35({prefs,field,game,settings,open,t}){
   const k=prefs.perfil35=perfil.value
   if(k!=='custom'){
    prefs.q=k
-   campos.forEach((v,i)=>{prefs[v]=(perfiles[k]||perfiles.medium)[i]})
+   campos.slice(2).forEach((v,i)=>{prefs[v]=(perfiles[k]||perfiles.medium)[i+2]})
    if(k==='auto')delete prefs.sombras35
   }
   aplicar();open('layers')

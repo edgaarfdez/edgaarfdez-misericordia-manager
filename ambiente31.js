@@ -62,12 +62,12 @@ export function ambiente34(scene,sky,sun,dt,range,radius,reduce,level){
  ambiente.humedad+=(j.lluvia-ambiente.humedad)*k
  if(!reduce)tiempo34+=dt
  const oro=4*brillo*(1-brillo)
- sky.intensity=.48+brillo*(1.0+cubierto*.18)
- sky.color.set(0x8ba9e8).lerp(tono.set(0xfffaf3),brillo)
- sky.groundColor.set(0x4c5076).lerp(tono.set(0xdac6af),brillo)
+ sky.intensity=.54+brillo*(.94+cubierto*.42)
+ sky.color.set(0x8ba9e8).lerp(tono.set(0xeaf4ff),brillo)
+ sky.groundColor.set(0x4c5076).lerp(tono.set(0xc8b6a4),brillo)
  sun.color.set(0xaac6ff).lerp(tono.set(0xffeccf),brillo).lerp(tono.set(0xffaa61),oro*.85)
- sun.intensity=.32+brillo*2.20*(1-cubierto*.75)
- scene.background.set(0x0e182d).lerp(tono.set(0xbad6e5),brillo).lerp(tono.set(0xf4bc8e),oro*.7)
+ sun.intensity=.37+brillo*2.62*(1-cubierto*.84)
+ scene.background.set(0x0e182d).lerp(tono.set(0x9ac9eb),brillo).lerp(tono.set(0xf4bc8e),oro*.7)
  scene.background.lerp(tono.set(0x92a6af),cubierto*.57*brillo)
  scene.fog.color.copy(scene.background)
  scene.fog.near=range+radius*(.75-niebla*1.14)
