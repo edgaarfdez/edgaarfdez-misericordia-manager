@@ -1,3 +1,4 @@
+import {vado,rebaje} from './rebajes3612.mjs'
 import {paseo31} from './ribera31'
 import {tableroUrbano,paseoD2,recortaEstribo} from './enlace30'
 import {ajustarEntorno} from './entorno291'
@@ -28,6 +29,7 @@ export function viario(b,part,salida){
   const park=name==='zona'||name==='jardin'||name==='acera'
   for(let i=0;i<v.length;i+=6){
    let k=c,hh=h
+   if(name==='borde'&&vado(v,i)){k=0x898983;hh=61}
    if(ajuste.trata(name,v,i))continue
    // 0.25.0b: huerta de las Concepcionistas sin el bucle de servicio (césped).
    if(name!=='zona'&&name!=='jardin'&&dentroHuerta((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000)){
@@ -50,6 +52,7 @@ export function viario(b,part,salida){
  const w=mesh.walls
  for(let i=0;i<w.length;i+=6){
   const [x,z,u,v,lo,hi]=w.slice(i,i+6)
+  if(rebaje((x+u)/2000,(z+v)/2000))continue
   if(ajuste.pared(x,z,u,v))continue
   if(dentroHuerta((x+u)/2000,(z+v)/2000))continue
   fuera([point(x,z,hi),point(x,z,lo),point(u,v,lo),point(u,v,hi)],q=>{
