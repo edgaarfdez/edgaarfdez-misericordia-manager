@@ -1,4 +1,4 @@
-import {completar} from './precarga3612'
+import {completar} from './precarga3612.js'
 import {buildCapillaInterior,ANCHOR} from './modules/capilla-interior/src/index.js'
 import {projectUV} from './modules/capilla-interior/src/kit.js'
 import {slabs} from './modules/capilla-interior/src/textures.js'
@@ -31,7 +31,7 @@ export function adaptarCapilla(scene,groups,cota,renderer,wake){
  let modulo,fallo=false,activo=false,noche
  const interior=['inside','nave','ribs','grille','ArcoEntrada','ArcoAltar','EcceHomo']
  const suelo=groups.base.children.filter(m=>m.material?.name==='floor')
- setTimeout(()=>{if(!modulo)actualizar(false,false,1,true)},1200)
+ if(renderer)setTimeout(()=>{if(!modulo)actualizar(false,false,1,true)},1200)
  return actualizar
  function actualizar(abierto,dark,nivel,precarga=false){
   if(!precarga&&!abierto&&!activo||fallo)return
