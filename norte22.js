@@ -57,7 +57,7 @@ export function norte(b,id,H,fine,part='todo'){
     B(L/2,top-.12,0,L,.14,.29,0x7d786b)
     if(i===13&&L>4){
      for(let l of [L*.26,L*.74]){
-      b.exacto(true);R(l,floor(l),.04,L*.35,Math.min(2.1,top-2.2-floor(l)),0x766c62);b.exacto(false)
+      const g=F.alta(l,L*.35)+.03;b.exacto(true);R(l,g,.04,L*.35,Math.min(2.1,top-2.2-g),0x766c62);b.exacto(false)
       R(l,top-2.1,.04,L*.32,1.77,0x71665d)
       B(l,top-2.24,.15,L*.37,.16,.34,stone)
      }

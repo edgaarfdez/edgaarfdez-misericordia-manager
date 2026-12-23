@@ -10,7 +10,7 @@ import {celda} from '../../atlas31.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 auditarTodo()
 const f=malla(),red=validar(city.redPeatonal(),JSON.parse(readFileSync('pasos32.json')))
-const out=[],c={puertas:0,plantado:0,umbral:0,conectada:0}
+const out=[],c={puertas:0,plantado:0,umbral:0,conectada:0,recta:0,rodeo:0}
 for(const [id,l] of portales)for(const p of l){
  if(protegido(p.x,p.z))continue
  c.puertas++
@@ -29,7 +29,22 @@ for(const [id,l] of portales)for(const p of l){
   for(const q of cand){
    const L=Math.hypot(q.x-base.x,q.z-base.z),n=Math.ceil(L/.2);let y=base.y,ok=true
    for(let i=1;i<=n&&ok;i++){const t=i/n,m=f(base.x+(q.x-base.x)*t,base.z+(q.z-base.z)*t,y+.05,.26);if(m.error||Math.abs(m.piso-y)>.2)ok=false;else y=m.piso}
-   if(ok){r.nodo=q.id;r.distancia=+L.toFixed(2);c.conectada++;break}
+   if(ok){r.nodo=q.id;r.distancia=+L.toFixed(2);c.conectada++;c.recta++;break}
+  }
+  // Sin línea recta libre: rodeo a pie sobre la malla en pasos de 25 cm, hasta 18 m de la puerta.
+  if(!r.nodo){
+   const P=.25,meta=[...red.nodos.values()].filter(q=>q.nivel!=='tablero'&&Math.hypot(q.x-base.x,q.z-base.z)<19),cola=[[0,0,base.y,0]],vis=new Map([['0,0',null]]);let fin=null
+   for(let h=0;h<cola.length&&!fin;h++){
+    const [i,j,y,d]=cola[h],X=base.x+i*P,Z=base.z+j*P,q=meta.find(q=>Math.hypot(q.x-X,q.z-Z)<.4&&Math.abs(q.y-y)<.35)
+    if(q){fin=[i,j];r.nodo=q.id;r.distancia=+d.toFixed(2);r.rodeo=true;break}
+    for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
+     const I=i+a,J=j+b,k=I+','+J;if(vis.has(k)||Math.hypot(I,J)*P>18)continue
+     const m=f(base.x+I*P,base.z+J*P,y+.05,.26);if(m.error||Math.abs(m.piso-y)>.2)continue
+     vis.set(k,[i,j]);cola.push([I,J,m.piso,d+P*Math.hypot(a,b)])
+    }
+   }
+   if(fin){const t=[];for(let q=fin;q;q=vis.get(q.join(',')))t.push([+(base.x+q[0]*P).toFixed(2),+(base.z+q[1]*P).toFixed(2)]);r.camino=t.reverse().filter((q,i,a)=>!i||i===a.length-1||(q[0]-a[i-1][0])*(a[i+1][1]-q[1])!==(q[1]-a[i-1][1])*(a[i+1][0]-q[0]));c.conectada++;c.rodeo++}
+   else r.recinto=+(vis.size*P*P).toFixed(1)
   }
  }
  out.push(r)

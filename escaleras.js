@@ -38,7 +38,12 @@ export function escalinatas(b){
    for(let k=1;k<cortes.length;k++){
     const A=cortes[k-1],C=cortes[k],medio=(A+C)/2,[,,e]=P(t.sube>0?medio:L-medio),pt=(s,d,h)=>{const r=(t.sube>0?s:L-s)-e.s;return [e.a+e.u*r-e.v*d,h,e.b+e.v*r+e.u*d]}
     const izq=t.izq,der=-t.der,base=y-t.contrahuella-.28,m=Math.max(1,Math.round(t.ancho/1.7))
-    for(let j=0;j<m;j++){const d0=der+(izq-der)*j/m+.006,d1=der+(izq-der)*(j+1)/m-.006;b.quad(pt(A,d0,y),pt(A,d1,y),pt(C,d1,y),pt(C,d0,y),huella[(i*5+j*3)%3])}
+    for(let j=0;j<m;j++){const d0=der+(izq-der)*j/m,d1=der+(izq-der)*(j+1)/m;b.quad(pt(A,d0,y),pt(A,d1,y),pt(C,d1,y),pt(C,d0,y),huella[(i*5+j*3)%3])}
+    // Cuña exterior del quiebro: sin ella quedaba un hueco triangular en la mesilla.
+    if(k>1){
+     const [,,v]=P(t.sube>0?A-.01:L-A+.01),x=e.a+e.u*((t.sube>0?A:L-A)-e.s),z=e.b+e.v*((t.sube>0?A:L-A)-e.s)
+     for(const d of [izq,der])b.quad([x,y,z],[x-v.v*d,y,z+v.u*d],[x-(v.v+e.v)/2*d*1.04,y,z+(v.u+e.u)/2*d*1.04],[x-e.v*d,y,z+e.u*d],huella[(i*5)%3])
+    }
     if(k===1)b.quad(pt(A,der,base),pt(A,izq,base),pt(A,izq,y),pt(A,der,y),frente)
     for(const d of [izq,der])b.quad(pt(A,d,base),pt(C,d,base),pt(C,d,y),pt(A,d,y),frente)
     if(i===t.e.length-1)b.quad(pt(C,der,base),pt(C,izq,base),pt(C,izq,y),pt(C,der,y),frente)
@@ -47,11 +52,13 @@ export function escalinatas(b){
   // Zanca lateral, barandilla y muro de mampostería, solo donde la foto o la falta de fachada los justifican.
   const alturas=s=>t.e.find(([a,c])=>s>=a-1e-6&&s<=c+1e-6)?.[2]??t.cotas[1]
   if(t.baranda){
-   const n=Math.max(2,Math.round(L/1.6)),lados=t.muro?[t.muro>0?t.izq-.12:.12-t.der]:[t.izq-.1,-t.der+.1]
+   const s00=t.e[0][0],n=Math.max(2,Math.round((L-s00)/1.6)),lados=t.muro?[t.muro>0?t.izq+.03:-t.der-.03]:[t.izq-.1,-t.der+.1]
    for(const d of lados)for(let i=0;i<n;i++){
-    const s0=L*i/n,s1=L*(i+1)/n,p=s=>{const [x,z,e]=P(t.sube>0?s:L-s);return [x-e.v*d,z+e.u*d]},h=s=>t.cotas[0]+(alturas(s)-t.cotas[0])
+    const s0=s00+(L-s00)*i/n,s1=s00+(L-s00)*(i+1)/n,p=s=>{const [x,z,e]=P(t.sube>0?s:L-s);return [x-e.v*d,z+e.u*d]},h=s=>t.cotas[0]+(alturas(s)-t.cotas[0])
     const [x,z]=p(s0),[u,v]=p(s1),y=h(s0),w=h(s1)
+    if(t.puerta&&Math.hypot((x+u)/2-t.puerta[0],(z+v)/2-t.puerta[1])<1.5)continue   // el pasamanos se interrumpe en la puerta
     for(const e of [.5,.94])b.quad([x,y+e,z],[u,w+e,v],[u,w+e+.05,v],[x,y+e+.05,z],hierro)
+    if(t.muro)continue   // pasamanos fijado a la medianera, sin montantes
     b.block(x,y-.02,z,.045,.98,.045,hierro);if(i===n-1)b.block(u,w-.02,v,.045,.98,.045,hierro)
    }
   }

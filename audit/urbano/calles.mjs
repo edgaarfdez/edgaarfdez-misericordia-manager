@@ -36,6 +36,19 @@ for(const [id,tipo,w,p] of mapa.roads){
   }
  }
 }
+// Refuerzo: puntos donde el resalte es de la red y no del MDT (audit/urbano/resaltes.mjs). Recta entre los apoyos sanos a ±6 m.
+const red=(x,z)=>{const n=(i,j)=>nodos.get(i+','+j)?.[0]??B.suelo(i,j),i=Math.floor(x/3)*3,j=Math.floor(z/3)*3,u=(x-i)/3,v=(z-j)/3
+ return u+v<=1?(1-u-v)*n(i,j)+u*n(i+3,j)+v*n(i,j+3):(u+v-1)*n(i+3,j+3)+(1-u)*n(i,j+3)+(1-v)*n(i+3,j)}
+for(let vuelta=0;vuelta<2;vuelta++){
+ const nuevos=new Map()
+ for(const {x,z,eje:[C,S]} of JSON.parse(readFileSync('audit/urbano/resaltes_red.json')))
+  for(let i=Math.floor(x/3)*3-3;i<=x+4;i+=3)for(let j=Math.floor(z/3)*3-3;j<=z+4;j+=3){
+   if(Math.hypot(i-x,j-z)>3.4||protegido(i,j)||controles.some(([u,v])=>Math.hypot(i-u,j-v)<4.3))continue
+   const a=red(i-C*6,j-S*6),b=red(i+C*6,j+S*6),y=red(i,j)
+   nuevos.set(i+','+j,y+((a+b)/2-y)*.75)
+  }
+ for(const [k,y] of nuevos)nodos.set(k,[+y.toFixed(3),0,0])
+}
 const l=[...nodos].map(([k,[y]])=>[...k.split(',').map(Number),y])
 writeFileSync('calles.json',JSON.stringify(l))
 console.log(l.length,'nodos; ajuste medio',[...nodos.values()].reduce((s,q)=>s+Math.abs(q[2]),0)/l.length,'máximo',Math.max(...[...nodos.values()].map(q=>Math.abs(q[2]))))

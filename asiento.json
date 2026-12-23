@@ -32,7 +32,9 @@
   "fuente": "Fachada principal a la Praza Maior (casaPraza)"
  },
  "321487274": {
-  "cota": 27.4,
-  "fuente": "Foto de fachada DGC 3655110PJ1335N: aulas de una planta a nivel del patio; la ladera sube por detrás"
+  "frente": 6,
+  "bajo": 0,
+  "cota": 28.25,
+  "fuente": "Patio llano a 28,1-28,2 m en el MDT del IGN (x -49, z 838-857) y foto DGC 3655110PJ1335N: aulas de una planta a nivel del patio; el extremo norte se encaja en la ladera"
  }
 }

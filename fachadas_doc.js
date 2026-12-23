@@ -80,6 +80,8 @@ export function documentada(b,id,n,j,g,fine){
    return
   }
   let ac=0;const tramo=[]
+  // Local sin portal: en la foto se entra por una hoja de vidrio dentro del propio escaparate.
+  const ff=documentado(id)?.frente,tienda=r===0&&ff&&ff[0]===n&&ff[1]===j&&!letras.some(c=>'PDA'.includes(c))?letras.indexOf('E',letras.filter(c=>c==='E').length>2?1:0):-1
   letras.forEach((c,k)=>{
    const w=L*pesos[k]/W,l=L-(ac+w/2);ac+=L*pesos[k]/W
    if(c==='.')return
@@ -97,10 +99,16 @@ export function documentada(b,id,n,j,g,fine){
     if(fine){rect(l,e-.06,.034,aw+(piedra?.46:.24),ht+(piedra?.3:.2),marco)}
     rect(l,e,.06,aw,ht,col)
     if(esPuerta){if(fine)umbral(b,box,pt,F,l,aw,e,id,granito);else entrada++}
+    if(!fine&&k===tienda)entrada++
     if(!fine)return
     if(c==='E'){
      for(let m=1,t=Math.max(2,Math.round(aw/1.1));m<t;m++)rect(l-aw/2+aw*m/t,e,.075,.06,ht,madera)
      rect(l,e,.078,aw,.34,marco);rect(l,e+ht-.42,.08,aw,.05,madera)
+     if(k===tienda){
+      const d=Math.min(1.05,aw-.1),x=l-aw/2+d/2+.05
+      rect(x,e,.082,d+.1,Math.min(ht,2.2),madera);rect(x,e+.02,.088,d-.04,Math.min(ht,2.2)-.1,0x253741)
+      rect(x+d*.36,e+.85,.095,.04,.45,0xb9bdbf);umbral(b,box,pt,F,x,d,e,id,granito)
+     }
     }else if(c==='K')for(let m=1;m<6;m++)rect(l,e+ht*m/6,.072,aw,.025,0x6b6660)
     else{
      const t=ht>2.25?ht-.42:ht

@@ -10,7 +10,7 @@ export const ESPECIALES=[['r2588568',[],294,560],['r8113888',[],-297.56,667.3],[
 export const APARTE={'151332587':'Porta de Carlos V','151229065':'San Francisco','151228821':'Santa María do Campo',r2531121:'Concepcionistas',r3394133:'Convento de San Francisco'}
 // Paños sin apoyo legítimos: arco de la Porta do Valado y marquesina de la estación (foto DGC 3353902PJ1335S y fuente30.js).
 // Casos que la geometría no puede decidir por sí sola: se separan como «Pendiente de comprobación manual».
-export const MANUAL={'321487274':'aulas encajadas en la ladera: falta la cota real del patio y del muro trasero'}
+export const MANUAL={}
 // Muro del Valado, dársenas, quiosco de música y casetas anexas: no llevan puertas ni ventanas.
 export const SIN_HUECOS=new Set(['187975700','151347026','206371442','90000000007','90000000008'])
 export const PASOS={'151332265':1,'768383852':1}
@@ -54,6 +54,7 @@ export function clasificar(h){
  if(f>.06)return ['Moderado','alféizar bajo rasante']
  return ['Correcto','']
 }
+export const todos=new Map()   // id → huecos exteriores medidos, para las comprobaciones por lado
 export function auditarInmueble(row,malla){
  const id=row[0],ps=huellas.get(id)||[]
  const tris=triangulos(malla),propio=(x,z)=>ps.some(p=>dentro(x,z,p))
@@ -88,6 +89,7 @@ export function auditarInmueble(row,malla){
  const [cx,cz]=ps[0]?ps[0].reduce(([a,b],[x,z])=>[a+x/ps[0].length,b+z/ps[0].length],[0,0]):[row[2],row[3]]
  for(const h of hs)if(h.tipo!=='puerta'&&(portales.get(id)||[]).some(q=>Math.hypot(q.x-h.x,q.z-h.z)<.75)&&h.y0-h.gmin<1.2){h.tipo='puerta';[h.grado,h.causa]=clasificar(h)}
  const visibles=hs.filter(h=>!h.vecino),puertas=visibles.filter(h=>h.tipo==='puerta')
+ todos.set(id,visibles)
  let grado='Correcto';for(const h of visibles)grado=peor(grado,h.grado)
  const inc={};for(const h of visibles)if(h.causa)inc[h.causa]=(inc[h.causa]||0)+1
  if(PASOS[id])vuelo=0
@@ -95,7 +97,9 @@ export function auditarInmueble(row,malla){
  const usable=puertas.some(h=>h.gmax-h.y0<=.4&&h.y0-h.gmax<=.35)
  if(puertas.length&&!usable){inc['sin puerta practicable']=1;grado=peor(grado,'Grave')}
  const altura=cima-Math.min(...per),emerge=cima-Math.max(...per)
- if(emerge<2.2&&altura>3.2&&id!=='321701241')   // 321701241: cierre vegetal, no es un edificio
+ // En ladera la trasera puede quedar contra el monte: está enterrado si no asoma una planta en la mitad de su perímetro.
+ const media=cima-per.slice().sort((a,b)=>a-b)[per.length>>1]
+ if(media<2.2&&altura>3.2&&id!=='321701241')   // 321701241: cierre vegetal, no es un edificio
  {inc['volumen casi enterrado']=1;grado=peor(grado,'Crítico')}
  const contra=hs.filter(h=>h.vecino).map(h=>[h.vecino,+h.x.toFixed(2),+h.z.toFixed(2),+h.y0.toFixed(2),+h.y1.toFixed(2),+h.fuera[0].toFixed(2),+h.fuera[1].toFixed(2)])
  const sinDocumentar=MANUAL[id]||(!visibles.length&&altura>6&&!PASOS[id]&&!SIN_HUECOS.has(id)?'sin huecos exteriores: medianeras a todos los lados o falta de referencia':'')
