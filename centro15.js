@@ -1,3 +1,4 @@
+import {asentar,frente,zocaloCalle,umbral,cuerpos as revisar,principal} from './asiento'
 import {fachadaCentro,retorno,lateralGaleria,losa} from './frentes30'
 import {rigido} from './altimetria'
 import {casa21,export21} from './chamorro'
@@ -16,20 +17,27 @@ export function centro(b,id,H,fine){
  if(id==='151332265'){valado(b,H,fine);return true}
  if(id==='187975700'){muroValado(b,H,fine);return true}   // 0.25.0: muro, no vivienda
  if(id==='206371442'){quiosco(b);return true}               // 0.25.0: quiosco de música, no torre
- if(south[id]){if(id==='r8113888')lannion(b,H);for(const r of south[id])cuerpo(b,id,H,fine,r);return true}
+ if(south[id]){if(id==='r8113888')lannion(b,H);const k=b.cota,filas=revisar(id,south[id]);for(const r of filas)cuerpo(b,id,H,fine,r,filas);b.anchor(k);return true}
  if(real[id]){
-  for(const row of real[id])cuerpo(b,id,H,fine,row)
+  const k=b.cota,filas=revisar(id,real[id])
+  for(const row of filas)cuerpo(b,id,H,fine,row,filas)
+  b.anchor(k)
   if(id==='90000000008')prado(b,H)
   return true
  }
  return cuerpo(b,id,H,fine)
 }
-function cuerpo(b,id,H,fine,part){
- const row=part||stock[id]||lotes[id]||fg[id]||casco[id]
- if(!row)return false
+const paso=(id,{t,h})=>t==="musica"?3.72:id==="195272502"?3.46:t==='mercado'?8.6:t==='concello'?3.46:t==='biblioteca'?3.43:h>=5?2.91:3.12
+const cima=(id,{p,t,h},H)=>(t==='mercado'?.8:t==='concello'||t==='biblioteca'?H((p[0][1]+p[1][1])/2):H(p.reduce((a,v)=>a+v[1],0)/p.length))+paso(id,{t,h})*h+.32
+// Cota de modelo del forjado de planta baja. Los perfiles de fg20, música y casco 31 lo dibujan 32 cm más alto.
+const forjado=(id,f,H)=>f.t==='mercado'?0:cima(id,f,H)-f.h*paso(id,f)-(south[id]||f.t==='musica'||casco[id]&&f.i===31?0:.32)
+function cuerpo(b,id,H,fine,part,cuerpos){
+ const propia=part||stock[id]||lotes[id]||fg[id]||casco[id]
+ if(!propia)return false
+ const row=part||revisar(id,[propia])[0]
  const {p,s,r,c,t,i,h}=row,market=t==='mercado',town=t==='concello',lib=t==='biblioteca'
- const step=t==="musica"?3.72:id==="195272502"?3.46:market?8.6:town?3.46:lib?3.43:h>=5?2.91:3.12
- const base=H((p[0][1]+p[1][1])/2),top=(market?.8:town||lib?base:H(p.reduce((a,v)=>a+v[1],0)/p.length))+step*h+.32
+ const step=paso(id,row),base=H((p[0][1]+p[1][1])/2),top=cima(id,row,H),suelo0=forjado(id,row,H)
+ if(t!=='muralla')asentar(b,id,row,cuerpos||[row],f=>forjado(id,f,H),step)
  // Cubiertas descompuestas en faldones según el esqueleto recto.
  for(const [j,face] of r.entries()){
   const vs=face.map(([x,z])=>new T.Vector2(x,z))
@@ -48,6 +56,7 @@ function cuerpo(b,id,H,fine,part){
   const rect=(l,y,d,w,hh,col)=>b.quad(pt(l-w/2,y,d),pt(l+w/2,y,d),pt(l+w/2,y+hh,d),pt(l-w/2,y+hh,d),col)
   const band=(y,d,hh,col)=>box(L/2,y,d/2,L,hh,d,col)
   const bottom=Math.min(H(z),H(v))-.27
+  const F=frente(b,x,z,u,v,suelo0,step,h)
   const body=market?0x96baba:lib?0xc1ac8e:c
   b.quad(pt(0,bottom,0),pt(L,bottom,0),pt(L,top,0),pt(0,top,0),body)
   if(market){
@@ -90,6 +99,12 @@ function cuerpo(b,id,H,fine,part){
      const l=(k+.5)*w,bal=f>0&&f<3&&k%3!==2
      const width=k===Math.floor(N/2)?w*.69:w*.47
      const low=f===3?.95:f&&!bal?.56:0
+     if(f<F.calle(l))continue
+     if(!F.vano(l,width,y+low,step-low-.72,0)||F.alta(l,width)>y+low-.02){
+      // Vano de la planta baja recortado por la calle en pendiente.
+      const q=F.vano(l,width,y+low,step-low-.72,.05);if(!q)continue
+      b.exacto(true);rect(l,q[0],.04,width+.36,q[1]+.3,ivory);rect(l,q[0],.07,width,q[1],0x382d35);if(fine)rect(l,q[0],.09,.08,q[1],ivory);b.exacto(false);continue
+     }
      rect(l,y+low-.2,.04,width+.36,step-low-.22,ivory)
      rect(l,y+low,.07,width,step-low-.72,0x382d35)
      if(fine){
@@ -110,12 +125,15 @@ function cuerpo(b,id,H,fine,part){
    const n=Math.round(L/3.3),w=L/n
    for(let f=0;f<h;f++){
     const y=top-(h-f)*step
-    rect(L/2,y,.035,L,.22,white)
+    b.exacto(true)
+    if(f>F.max)rect(L/2,y,.035,L,.22,white)
     for(let k=0;k<n;k++){
-     const l=(k+.5)*w
-     rect(l,y+.65,.06,w*.64,1.66,glass)
-     if(fine){rect(l,y+.65,.08,.08,1.66,white);rect(l,y+.48,.09,w*.73,.19,white)}
+     const l=(k+.5)*w,q=f<F.calle(l)||F.tapado(l,y)?null:F.vano(l,w*.64,y+.65,1.66)
+     if(!q)continue
+     rect(l,q[0],.06,w*.64,q[1],glass)
+     if(fine){rect(l,q[0],.08,.08,q[1],white);rect(l,q[0]-.17,.09,w*.73,.19,white)}
     }
+    b.exacto(false)
    }
    return
   }
@@ -125,24 +143,31 @@ function cuerpo(b,id,H,fine,part){
    if(!front&&!fine)return
    const wide=t==='franja',bay=t==='galeria',bal=t==='forja',high=fine&&front
    const N=Math.max(1,Math.round(L/(red?2.54:wide?3.23:bal?2.65:2.91))),w=L/N
-   const base=top-step*h,entry=j===s.indexOf(2)||court&&L>16
+   const base=top-step*h,entry=j===principal(p,s)||court&&L>16
    if(high){
     band(top-.22,.23,.19,trim)
-    rect(L/2,bottom,.018,L,Math.max(.22,base+.24-bottom),red?0x885143:stone)
+    zocaloCalle(b,pt,F,.018,red?0x885143:stone,.35,.24,1)
     if(red||court||[8,15,54,65].includes(i))for(const l of [.16,L-.16])box(l,bottom,.056,.29,top-bottom,.13,red?trim:stone)
    }
-   for(let f=0;f<h;f++){
+   b.exacto(true)
+   for(let f=Math.min(0,F.min);f<h;f++){
     const y=base+step*f
-    if(high&&(court||red||wide||bal&&f===1))band(y-.12,.105,.15,red?trim:court?iron:white)
-    if(t==='nave'&&h===1){if(front)rect(L/2,H((z+v)/2),.04,Math.min(L-.5,3.8),2.46,0x776a5d);break}
-    if(!high&&L>12&&wide&&f){rect(L/2,y+.68,.04,L-.93,1.48,glass);continue}
+    if(high&&f>F.max&&(court||red||wide||bal&&f===F.max+1))band(y-.12,.105,.15,red?trim:court?iron:white)
+    if(t==='nave'&&h===1){
+     if(front&&f===F.calle(L/2)){const W=Math.min(L-.5,3.8),Y=F.alta(L/2,W)+.04;rect(L/2,Y,.04,W,Math.min(2.6,top-.3-Y),0x776a5d);umbral(b,box,pt,F,L/2,W,Y,id)}
+     continue
+    }
+    if(!high&&L>12&&wide&&f>F.max){rect(L/2,y+.68,.04,L-.93,1.48,glass);continue}
     for(let k=0;k<N;k++){
-     const l=(k+.5)*w,ground=H(z+S*l),door=!f&&entry&&k===Math.floor(N/2)
-     const gal=front&&bay&&f>0&&(f===h-1||i===75||i===11&&k===0)
-     const rail=front&&f>0&&!gal&&(bal||bay&&f===1),shop=!f&&front&&[2,3,9,11,20,21,22,23,24,27,39,40,41,50,52,60,61,72,74,75,93,94,100,101,106,112,119].includes(i)
+     const l=(k+.5)*w,cal=F.calle(l),bajo=f===cal,door=bajo&&entry&&k===Math.floor(N/2)
+     if(f<cal||F.tapado(l,y))continue
+     const gal=front&&bay&&f>F.max&&f>0&&(f===h-1||i===75||i===11&&k===0)
+     const rail=front&&f>cal&&!gal&&(bal||bay&&f===cal+1),shop=bajo&&front&&[2,3,9,11,20,21,22,23,24,27,39,40,41,50,52,60,61,72,74,75,93,94,100,101,106,112,119].includes(i)
      const W=Math.min(w-.28,gal?w-.13:shop?w*.85:wide?w*.78:red?1.54:rail?1.29:1.16)
-     const Y=door?ground-.08:Math.max(ground+.18,y+(gal||rail||shop?.16:.77)),ht=y+step-.52-Y
-     if(ht<.38)continue
+     const G=F.alta(l,W),hueco=door?[G+.05,Math.min(2.75,y+step-.4-G-.05)]:F.vano(l,W,shop?G+.12:y+(gal||rail?.16:.77),shop?Math.min(2.8,y+step-.52-G-.12):step-.52-(gal||rail?.16:.77))
+     if(!hueco)continue
+     const [Y,ht]=hueco
+     if(door&&high)umbral(b,box,pt,F,l,W,Y,id)
      const D=high&&gal?.51:.09
      if(high){
       if(gal)box(l,Y-.13,.22,W+.1,ht+.26,.51,white)
@@ -161,30 +186,40 @@ function cuerpo(b,id,H,fine,part){
      }
     }
    }
+   b.exacto(false)
    return
   }
   if(part){
    if(t==='muralla'||t==='anexo'||!s[j]||L<2)return
    const front=s[j]===2,datum=top-h*step-.32
    if(t==='nave'&&h===1){
-    if(front&&L>4)rect(L/2,bottom,.04,Math.min(4,L-.4),top-bottom-.36,0x959b99)
+    if(front&&L>4){
+     const W=Math.min(4,L-.4),Y=F.alta(L/2,W)+.04
+     if(top-.36-Y>1.9){b.exacto(true);rect(L/2,Y,.04,W,Math.min(3.1,top-.36-Y),0x959b99);umbral(b,box,pt,F,L/2,W,Y,id);b.exacto(false)}
+    }
     return
    }
    if(!fine&&!front)return
    const N=Math.max(1,Math.round(L/(i===5?3.04:i===21?3.8:3.34))),w=L/N
    if(fine&&front)band(top-.19,.22,.19,white)
-   for(let f=0;f<h;f++){
+   if(fine&&L>1.6)zocaloCalle(b,pt,F,.014,stone,.35,.5,1.1)
+   b.exacto(true)
+   for(let f=Math.min(0,F.min);f<h;f++){
     const y=datum+f*step
-    if(!fine&&L>9&&f>0){
+    if(!fine&&L>9&&f>F.max){
      rect(L/2,y+.83,.025,L-.84,1.36,0x60717b)
      continue
     }
     for(let k=0;k<N;k++){
-     const l=(k+.5)*w,door=!f&&front&&k===Math.floor(N/2)
-     const bay=front&&f>0&&t==='galeria'&&(k===0||k===N-1||i===15&&k%3===0)
-     const bal=front&&f>0&&(t==='forja'||i===5&&!bay&&k%2===1)
+     const l=(k+.5)*w,cal=F.calle(l),door=f===cal&&front&&k===Math.floor(N/2)
+     if(f<cal||F.tapado(l,y))continue
+     const bay=front&&f>cal&&t==='galeria'&&(k===0||k===N-1||i===15&&k%3===0)
+     const bal=front&&f>cal&&(t==='forja'||i===5&&!bay&&k%2===1)
      const W=Math.min(w-.35,bay?w-.25:bal?1.38:i===21?2.16:1.55)
-     const Y=door?H(z+S*l)-.09:y+(bay?.33:bal?.12:.86),ht=Math.max(.6,y+step-.46-Y)
+     const G=F.alta(l,W),hueco=door?[G+.05,Math.min(2.75,y+step-.4-G-.05)]:F.vano(l,W,y+(bay?.33:bal?.12:.86),step-.46-(bay?.33:bal?.12:.86))
+     if(!hueco)continue
+     const [Y,ht]=hueco
+     if(door&&fine)umbral(b,box,pt,F,l,W,Y,id)
      const D=bay&&fine?.46:.048
      if(fine&&front){
       if(bay)box(l,Y-.13,.21,W+.18,ht+.27,.46,white)
@@ -201,6 +236,7 @@ function cuerpo(b,id,H,fine,part){
      }
     }
    }
+   b.exacto(false)
    return
   }
   if(!s[j]||L<1.3)return
@@ -210,8 +246,9 @@ function cuerpo(b,id,H,fine,part){
   if(!fine&&!hero&&!front)return
   if(!fine&&!hero&&(lotes[id]||fg[id]||casco[id])&&L<3.6)return
   if(!fine&&!hero){
-   if(front)for(let f=0;f<h;f++){
-    const gal=t==='galeria'&&(f===h-1||fg[id]&&f>=2)&&f>0
+   b.exacto(true)
+   if(front)for(let f=Math.min(0,F.min);f<h;f++){
+    const gal=t==='galeria'&&(f===h-1||fg[id]&&f>=2)&&f>0&&f>F.max
     const width=gal?L-.2:L*.69
     if(gal){
      const y=top-(h-f)*step+.25
@@ -222,8 +259,9 @@ function cuerpo(b,id,H,fine,part){
       rect(L/2,y+.92,.071,width,.079,wood)
      }
     }
-    else{const n=Math.max(1,Math.round(L/3));for(let k=0;k<n;k++)rect((k+.5)*L/n,top-(h-f)*step+.38,.047,Math.min(L/n-.18,1.22),1.6,0x47535d)}
+    else{const n=Math.max(1,Math.round(L/3));for(let k=0;k<n;k++){const l=(k+.5)*L/n,W=Math.min(L/n-.18,1.22),q=f<F.calle(l)||F.tapado(l,top-(h-f)*step)?null:F.vano(l,W,top-(h-f)*step+.38,1.6);if(q)rect(l,q[0],.047,W,q[1],0x47535d)}}
    }
+   b.exacto(false)
    return
   }
   band(top-.26,.21,.23,cornice);band(top-.03,.41,.095,slate)
@@ -292,13 +330,14 @@ function cuerpo(b,id,H,fine,part){
    b.tri(pt(L/2,top+.95,.42),pt(L/2,top+.95,.84),pt(L/2,top+.41,.42),iron)
    return
   }
-  const main=front&&L>2.7, n=Math.max(1,Math.round(L/(front?2.72:3.5))),w=L/n
+  const main=front&&(L>2.7||j===principal(p,s)&&L>1.4), n=Math.max(1,Math.round(L/(front?2.72:3.5))),w=L/n
   const y0=top-h*step-.32
-  rect(L/2,bottom,.012,L,Math.max(.15,y0+.72-bottom),stone)
-  for(let f=0;f<h;f++){
+  zocaloCalle(b,pt,F,.012,stone)
+  b.exacto(true)
+  for(let f=Math.min(0,F.min);f<h;f++){
    const y=y0+f*step
-   const gal=main&&t==='galeria'&&f>0&&(f===h-1||((casco[id]?[36,44,45,46,61,62,63,78,79,85]:fg[id]?[0,1,9,10,13,14,25,30,34,41,42,49,51,53]:lotes[id]?[1,2,3,7,8,21,36,47,53,56,58,79,87]:[12,17,32,33,34,35,41,42,45,46,49,54,104,105,106]).includes(i)&&f>=2))
-   const shop=main&&!f&&h>1&&L>4.1&&i!==2
+   const gal=main&&t==='galeria'&&f>0&&f>F.max&&(f===h-1||((casco[id]?[36,44,45,46,61,62,63,78,79,85]:fg[id]?[0,1,9,10,13,14,25,30,34,41,42,49,51,53]:lotes[id]?[1,2,3,7,8,21,36,47,53,56,58,79,87]:[12,17,32,33,34,35,41,42,45,46,49,54,104,105,106]).includes(i)&&f>=2))
+   if(gal&&F.tapado(L/2,y))continue
    if(gal){
     box(L/2,y+.08,.31,L-.1,step-.12,.66,wood)
     box(L/2,y,.29,L+.04,.14,.91,stone)
@@ -311,9 +350,15 @@ function cuerpo(b,id,H,fine,part){
     continue
    }
    for(let k=0;k<n;k++){
-    const l=(k+.5)*w,door=!f&&main&&k===i%n,bal=main&&f>0&&(t==='forja'||t==='canteria'&&f===1||t==='galeria'&&f===1)
+    const l=(k+.5)*w,cal=F.calle(l),door=f===cal&&main&&k===i%n
+    if(f<cal||F.tapado(l,y))continue
+    const shop=main&&f===cal&&h>1&&L>4.1&&i!==2
+    const bal=main&&f>cal&&(t==='forja'||t==='canteria'&&f===cal+1||t==='galeria'&&f===cal+1)
     const W=Math.min(w-.28,shop&&!door?w*.84:t==='franja'?1.87:bal?1.3:1.15)
-    const Y=door||shop?H(z+S*l)-.12:y+(bal?.14:.74),hh=Math.max(.56,y+step-.39-Y)
+    const G=F.alta(l,W),hueco=door||shop?[G+.05,Math.min(2.95,y+step-.39-G-.05)]:F.vano(l,W,y+(bal?.14:.74),step-.39-(bal?.14:.74))
+    if(!hueco||hueco[1]<.5)continue
+    const [Y,hh]=hueco
+    if(door&&fine)umbral(b,box,pt,F,l,W,Y,id)
     rect(l,Y-.11,.042,W+.24,hh+.26,t==='canteria'?0x92816d:stone)
     rect(l,Y,.079,W,hh,door?0x553928:[0x344651,0x556b77,0x45535d][(i+f+k)%3])
     if(!fine)continue
@@ -325,7 +370,7 @@ function cuerpo(b,id,H,fine,part){
      box(l,Y+hh+.067,.102,W+.24,.115,.16,marco)
      if(!door&&!bal)box(l,Y-.11,.103,W+.24,.102,.21,marco)
     }
-    if(shop)box(l,y+step-.32,.18,w-.08,.21,.43,[iron,0x743c32,0x345f57][i%3])
+    if(shop)box(l,Y+hh+.07,.18,w-.08,.21,.43,[iron,0x743c32,0x345f57][i%3])
     if(bal){
      const bw=Math.min(w-.08,W+.53)
      box(l,y+.02,.26,bw,.11,.69,stone)
@@ -333,9 +378,10 @@ function cuerpo(b,id,H,fine,part){
      for(let m=0;m<=8;m++)rect(l+bw*(m/8-.5),y+.12,.58,.041,.88,iron)
      if(calle)retorno(pt,b,l,bw,y+1,.58,iron)
      else for(const side of [-1,1])box(l+side*bw/2,y+1,.31,.05,.06,.55,iron)
-    }else if(!shop)rect(l,Y-.13,.113,W+.32,.105,white)
+    }else if(!shop&&!door)rect(l,Y-.13,.113,W+.32,.105,white)
    }
   }
+  b.exacto(false)
  })
  return true
 }

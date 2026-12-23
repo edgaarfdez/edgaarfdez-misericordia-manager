@@ -1,11 +1,14 @@
 import {superficie} from './superficies29'
 import {rigido} from './altimetria'
+import {asentar,frente,umbral} from './asiento'
 import D from './lodeiro28.json'
 const white=0xece9df,iron=0x46525b,stone=0xb6aea1,glass=0x50687a
 export function lodeiro(b,id,H,fine,part='todo'){
  const m=D.models[id];if(!m)return false
  const i=m.i,row=m.b[0],Y=row.y
  const base=[0x69716c,0xe5e4d9,0xcac1ae,0xe5e1d4,0xe7d2ab,0xe0d9ca,0xe0d9ca][i]
+ const previa=b.cota,altura=Y-H(row.s.reduce((a,e)=>a+e[1],0)/row.s.length)
+ asentar(b,id,{p:row.s.map(([x,z])=>[x,z]),s:row.s.map(e=>e[4]===1?2:e[4]),h:1},[{p:row.s.map(([x,z])=>[x,z]),s:row.s.map(e=>e[4]===1?2:e[4]),h:1}],()=>Y-altura,altura-.3)
  if(part!=='fachada'){
   for(const f of row.r)b.tri(...f.map(([x,z])=>[x,Y,z]),[0xa6a7a4,0x535f69,0xafa79b,0xb6b8af,0xe3dece,0xb1b5b0,0xb1b5b0][i])
   for(const [x,z,u,v,side] of row.s)if(side)b.block((x+u)/2,Y-.11,(z+v)/2,Math.hypot(u-x,v-z),.34,.19,i===4?0xcdc0a9:0x939a96,Math.atan2(v-z,u-x))
@@ -17,17 +20,18 @@ export function lodeiro(b,id,H,fine,part='todo'){
    }
   }
  }
- if(part==='cubierta')return true
+ if(part==='cubierta'){if(Number.isFinite(previa))b.anchor(previa);return true}
  if(i===0)b.flat(row.p,z=>H(z)-.2,0x959a98)
  for(const [x,z,u,v,side] of row.s){
   const L=Math.hypot(u-x,v-z),a=Math.atan2(v-z,u-x),C=Math.cos(a),S=Math.sin(a)
   const P=(l,y,d)=>[x+C*l+S*d,y,z+S*l-C*d]
   const B=(l,y,d,w,h,t,k)=>b.block(...P(l,y,d),w,h,t,k,a)
   const R=(l,y,d,w,h,k)=>b.quad(P(l-w/2,y,d),P(l+w/2,y,d),P(l+w/2,y+h,d),P(l-w/2,y+h,d),k)
-  const ground=Math.min(H(z),H(v))
+  const F=frente(b,x,z,u,v,Y-altura,altura,1),ground=Math.max(...[0,.25,.5,.75,1].map(t=>F.g(L*t)))
   b.quad([x,H(z)-.24,z],[u,H(v)-.24,v],[u,Y,v],[x,Y,z],base)
   if(!side||L<.46)continue
   const height=Y-ground
+  b.exacto(true)
   const pane=(l,y,d,w,h,n,k=white)=>{
    R(l,y-.07,d,w+.12,h+.14,k);R(l,y,d+.02,w,h,glass)
    for(let c=1;c<n;c++)R(l+w*(c/n-.5),y,d+.04,.05,h,k)
@@ -97,7 +101,9 @@ export function lodeiro(b,id,H,fine,part='todo'){
    }
    B(L/2,Y-.28,.21,L,.28,.62,white)
   }
+  b.exacto(false)
  }
+ if(Number.isFinite(previa))b.anchor(previa)
  return true
 }
 export function espacios28(b,H,objetos=b){

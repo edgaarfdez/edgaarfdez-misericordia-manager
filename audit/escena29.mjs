@@ -11,6 +11,7 @@ function tramo(inicio,fin){
 }
 const src=`
 import {apoyos} from './apoyo32'
+import {asientos,portales} from './asiento'
 import {replaced} from './barrio'
 import * as T from 'three'
 import {urban,district,batch,H,anclaTemplo} from './urban'
@@ -34,14 +35,14 @@ function crear(){
  city.update(-60,400,150,2,1300)
  return {scene,city,groups,roofs,capillaY}
 }
-export {apoyos,replaced,crear,T,district,batch,H,rigidoEdificio,niveles,transitable,suelo,mapData,extra,este,lodeiro}`
+export {asientos,portales,apoyos,replaced,crear,T,district,batch,H,rigidoEdificio,niveles,transitable,suelo,mapData,extra,este,lodeiro}`
 const result=await build({stdin:{contents:src,resolveDir:process.cwd()},loader:{'.bin':'binary'},format:'esm',platform:'node',bundle:true,write:false,plugins:[{name:'geometria',setup(api){
  api.onLoad({filter:/[/]urban\.js$/},args=>({contents:read(args.path,'utf8')+'\nexport {district}'}))
 }}]})
-const {apoyos,replaced,crear,T,district,batch,H,rigidoEdificio,niveles,transitable,suelo,mapData,extra,este,lodeiro}=await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64'))
+const {asientos,portales,apoyos,replaced,crear,T,district,batch,H,rigidoEdificio,niveles,transitable,suelo,mapData,extra,este,lodeiro}=await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64'))
 const cells=json('Atlas-0368.geojson').features.map(f=>f.properties)
 const modelos=[json('este27.json'),json('lodeiro28.json')]
 const stub=new Proxy({getImageData:()=>({data:new Uint8Array(0)}),createLinearGradient:()=>stub,createRadialGradient:()=>stub},{get:(obj,key)=>obj[key]??(()=>{})})
 globalThis.document={createElement:()=>({getContext:()=>stub})}
 const {scene,city,groups,roofs,capillaY}=crear()
-export {apoyos,replaced,scene,city,T,suelo,district,mapData,extra,groups,roofs,cells,modelos,json,batch,H,rigidoEdificio,niveles,transitable,este,lodeiro}
+export {asientos,portales,apoyos,replaced,scene,city,T,suelo,district,mapData,extra,groups,roofs,cells,modelos,json,batch,H,rigidoEdificio,niveles,transitable,este,lodeiro}

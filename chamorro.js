@@ -1,4 +1,5 @@
 import D from './chamorro.json'
+import {asentar,frente} from './asiento'
 import {ShapeUtils,Vector2} from 'three'
 const iron=0x424844,white=0xe6e1d6,stone=0xaf9e85,glass=0x465b62,clay=0xab5b3e
 function face(b,p,c){
@@ -7,6 +8,9 @@ function face(b,p,c){
 export function casa21(b,id,H,fine,part='todo'){
  const p=D.models[id];if(!p)return false
  const small=id==='90000000000',base=small?17.54:24.55,top=base+(small?2.82:5.82)
+ // Fachadas de acceso medidas en 0.21.0: 3 en la casa menor, 9 y 11 en la principal.
+ const fila={p,s:p.map((_,j)=>(small?[3]:[9,11]).includes(j)?2:1),h:small?1:2},paso=small?2.5:2.75
+ asentar(b,id,fila,[fila],()=>base,paso)
  if(part!=='muros'){
   D[id].forEach((f,i)=>face(b,f.map(([x,z,y])=>[x,top+y,z]),[clay,0xc37853,0xb86a49,0x99533c][i%4]))
   if(!small)face(b,D.upper.map(([x,z])=>[x,top+2.55,z]),0xb66845)
@@ -29,7 +33,9 @@ export function casa21(b,id,H,fine,part='todo'){
    for(let j=0;j<Math.floor(L/.23);j++)B(j*.23+.11,e+.01,.095,.105,.055,.23,0xcb805a)
    if(L>3)B(.12,-.28,.071,.074,e+.2,.08,iron)
   }
+  const F=frente(b,x,z,u,v,base,paso,fila.h)
   function window(l,y,w,h,n,col=white){
+   if(F.alta(l,w)>base+y+.02)return            // vano contra el terreno
    rect(l,y,.073,w+.18,h+.12,col)
    rect(l,y+.06,.09,w,h,glass)
    for(let j=1;j<n;j++)rect(l-w/2+j*w/n,y+.06,.104,.045,h,col)

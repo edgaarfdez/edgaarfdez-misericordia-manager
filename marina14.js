@@ -1,5 +1,6 @@
 import ground from './viario18.json'
 import * as T from 'three'
+import {asentar,frente,zocaloCalle,umbral} from './asiento'
 import gis from './ribeira14.json'
 const white=0xf2eee3,blue=0x304550,metal=0x33403e,stone=0xaf9e87
 export function casa14(b,id,fine){
@@ -8,6 +9,9 @@ export function casa14(b,id,fine){
  const {p,s,h,roof}=row,cruz=id==='151347627',muelle=id==='192763329',hall=cruz||muelle
  const c=({151347627:0xac6a51,192763329:0xe9e9dc,195272518:0xe6d6b8,196483977:0xeae3d5,196483981:0xb6a287,196484022:0xf2dcad,196484028:0xe7d8c6})[id]
  const H=cruz?4.7:muelle?6.6:h*3.08+.48
+ // La Cruz Roja (orilla de la Misericordia) conserva íntegra su geometría anterior.
+ const libre=!cruz,step=hall?H-.3:3.08
+ if(libre)asentar(b,id,{p,s,h:hall?1:h},[{p,s,h:hall?1:h}],()=>0,step)
  roof.forEach((face,i)=>{
   const t=T.ShapeUtils.triangulateShape(face.map(([x,z])=>new T.Vector2(x,z)),[])
   for(const f of t)b.tri(...f.map(k=>[face[k][0],H+face[k][2],face[k][1]]),cruz?0x924e39:muelle?0xabb1ac:0x454954+(i%3)*0x080808)
@@ -20,6 +24,7 @@ export function casa14(b,id,fine){
   panel(L/2,-.26,0,L,H+.26,c)
   if(!s[j])return
   const n=Math.max(1,Math.round(L/(hall?3.4:2.55))),w=L/n
+  const F=libre?frente(b,x,z,u,v,0,step,hall?1:h):null
   box(L/2,H-.24,.11,L,.23,.38,cruz?0x984f35:stone)
   if(hall){
    const y=cruz?2.45:4.84
@@ -30,7 +35,10 @@ export function casa14(b,id,fine){
     panel(l,y,.045,w-.17,1.08,0x546974)
     if(fine)for(let t=-2;t<=2;t++)panel(l+t*w/5,y,.074,.048,1.08,white)
     if((muelle&&j===0||cruz&&j===0)&&k>=Math.floor(n/2)-1){
-     panel(l,.07,.07,w-.08,y-.31,0x303a3e)
+     const Y0=F?Math.max(.07,F.alta(l,w)+.04):.07
+     if(F)b.exacto(true)
+     panel(l,Y0,.07,w-.08,y-.24-Y0,0x303a3e)
+     if(F){if(fine)umbral(b,box,pt,F,l,w-.1,Y0,id,stone);b.exacto(false)}
      box(l-w/2+.065,0,.25,.19,y-.16,.44,white)
     }
    }
@@ -38,9 +46,11 @@ export function casa14(b,id,fine){
    return
   }
   const main=s[j]===2
-  if(main)box(L/2,3.03,.17,L,.23,.42,stone)
-  for(let f=0;f<h;f++){
-   const Y=3.08*f+.18,bay=main&&f>0&&(f===h-1&&id!=='196483981'||id==='196484028'&&f===2)
+  if(fine)zocaloCalle(b,pt,F,.02,stone,.3,.4,.9)
+  b.exacto(true)
+  if(main&&F.max<1)box(L/2,3.03,.17,L,.23,.42,stone)
+  for(let f=Math.min(0,F.min);f<h;f++){
+   const Y=3.08*f+.18,bay=main&&f>0&&f>F.max&&(f===h-1&&id!=='196483981'||id==='196484028'&&f===2)
    if(bay){
     box(L/2,Y,.29,L-.06,3.03,.6,white)
     box(L/2,Y-.1,.317,L,.18,.76,stone)
@@ -65,20 +75,25 @@ export function casa14(b,id,fine){
      box(l-w*.5+.047,Y,.61,.09,2.98,.125,white)
      continue
     }
-    const W=f?Math.min(w*.62,1.28):w*.8,base=Y+(f?.42:0),height=f?2.08:2.58
-    panel(l,base,.04,W+.18,height+.1,f?stone:metal)
-    panel(l,base,.055,W,height,f?0x4c6069:k===0?0x564135:0x344954)
+    const cal=F.calle(l);if(f<cal||F.tapado(l,Y))continue
+    const f2=f-cal,W=f2?Math.min(w*.62,1.28):w*.8,hueco=f2?F.vano(l,W,Y+.42,2.08):[F.alta(l,W)+.04,Math.min(2.7,Y+2.76-F.alta(l,W)-.04)]
+    if(!hueco)continue
+    const [base,height]=hueco
+    if(!f2&&k===0&&fine)umbral(b,box,pt,F,l,W,base,id,stone)
+    panel(l,base,.04,W+.18,height+.1,f2?stone:metal)
+    panel(l,base,.055,W,height,f2?0x4c6069:k===0?0x564135:0x344954)
     panel(l,base,.076,.085,height,white)
     panel(l,base+height*.75,.078,W,.083,white)
     if(!main)continue
-    for(const dir of [-1,1])box(l+dir*(W*.5+.042),base,.092,.116,height,.21,f?white:stone)
-    if(!f){box(l,2.65,.17,w-.05,.34,.39,id==='196484028'?0x58433b:0x574e44);continue}
+    for(const dir of [-1,1])box(l+dir*(W*.5+.042),base,.092,.116,height,.21,f2?white:stone)
+    if(!f2){box(l,base+height-.02,.17,w-.05,.34,.39,id==='196484028'?0x58433b:0x574e44);continue}
     const len=Math.min(w-.1,W+.49)
     box(l,base-.17,.225,len,.15,.65,stone)
     box(l,base+.83,.53,len,.065,.06,metal)
     if(fine)for(let q=0;q<=8;q++)box(l+(q/8-.5)*(len-.05),base-.04,.53,.031,.89,.036,metal)
    }
   }
+  b.exacto(false)
  })
  return true
 }

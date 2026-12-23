@@ -1,13 +1,17 @@
 import lotes from './siete.json'
+import {asentar,frente,zocaloCalle,umbral,cuerpos} from './asiento'
 import * as T from 'three'
 import {dress} from './canteria'
 const blanco=0xf9f6ec, granito=0xb9a999, hierro=0x32353a, pizarra=0x505560
 export function parcela(b,id,H,fine){
  if(!lotes[id])return false
- for(const {p,h,s,r,c,t,i} of lotes[id]){
+ const previa=b.cota,filas=cuerpos(id,lotes[id])
+ for(const fila of filas){
+  const {p,h,s,r,c,t,i}=fila
   const torre=t==='torre',villa=t==='palacio', teatro=t==='teatro', arco=t==='canteria'
   const step=villa?4.2:torre?2.85:teatro?3.65:3.04
   const base=H(p.reduce((a,v)=>a+v[1],0)/p.length),top=base+h*step+.48
+  asentar(b,id,fila,filas,f=>H(f.p.reduce((a,v)=>a+v[1],0)/f.p.length),step)
   let peak=[0,0,-1]
   for(const [j,face] of r.entries()){
    for(const v of face)if(v[2]>peak[2])peak=v
@@ -30,33 +34,43 @@ export function parcela(b,id,H,fine){
    const front=s[j]===2,wood=[47,48,53,60,61,72].includes(i)?0x71433a:[52,80,81].includes(i)?0x426658:blanco
    const n=Math.max(1,Math.round(L/(villa?3.65:torre?3.24:t==='franja'?3.8:2.56))),w=L/n
    const g=t==='galeria'&&front
-   panel(L/2,base-2,.014,L,2.72,granito)
+   const F=frente(b,x,z,u,v,base,step,h),calleB=t==='torre'?.8:.72
+   zocaloCalle(b,pos,F,.014,granito,.45,calleB)
    if(fine){
     box(L/2,top-.24,.095,L,.21,.26,torre?granito:blanco)
     box(L/2,top-.07,.155,L,.115,.39,pizarra)
     box(.11,base-.5,.07,.08,top-base+.47,.08,0x676863)
     if(villa||arco||torre)for(let l of [.19,L-.19])box(l,base-.4,.04,.32,top-base+.2,.13,granito)
    }
-   for(let f=0;f<h;f++){
-    const y=base+step*f, gal=g&&(f===h-1||([128,129,130,131,133].includes(i)&&f>=2))&&f>0
+   b.exacto(true)
+   for(let f=Math.min(0,F.min);f<h;f++){
+    const y=base+step*f, gal=g&&(f===h-1||([128,129,130,131,133].includes(i)&&f>=2))&&f>0&&f>F.max
     if(gal)box(L/2,y+.05,.33,L-.12,step-.18,.7,wood)
-    if(villa||torre||gal)box(L/2,y,.1,L,.13,gal?1.38:.32,granito)
-    if(torre&&f===0)panel(L/2,y-.8,.03,L,step+.8,0xb6a18b)
+    if((villa||torre||gal)&&f>F.max)box(L/2,y,.1,L,.13,gal?1.38:.32,granito)
+    if(torre&&f===F.max){                       // zócalo de la torre: hasta el forjado sobre la calle alta
+     const m=Math.max(1,Math.ceil(L/2))
+     for(let q=0;q<m;q++){const a=L*q/m,d=L*(q+1)/m;b.quad(pos(a,F.g(a)-.5,.03),pos(d,F.g(d)-.5,.03),pos(d,y+step,.03),pos(a,y+step,.03),0xb6a18b)}
+    }
     for(let k=0;k<n;k++){
-     const l=(k+.5)*w,door=!f&&front&&k===0,shop=!f&&front&&(torre||t==='franja'||t==='oficina'||teatro)&&!door
-     const balcony=f>0&&front&&(t==='forja'||(torre&&k%4===1)||(arco&&i!==103&&f===1))
+     const l=(k+.5)*w,cal=F.calle(l),bajo=f===cal,door=bajo&&front&&k===0,shop=bajo&&front&&(torre||t==='franja'||t==='oficina'||teatro)&&!door
+     if(f<cal||F.tapado(l,y))continue
+     const balcony=f>cal&&front&&(t==='forja'||(torre&&k%4===1)||(arco&&i!==103&&f===cal+1))
      const wide=gal||shop||t==='franja',W=Math.min(w-.22,wide?w*(gal?.97:.81):villa?1.53:torre?1.48:1.04)
-     const Y=y+(door||shop?-.53:balcony?.14:gal?.32:.82),height=y+step-.46-Y,D=gal?.702:.09
+     const G=F.alta(l,W),alf=balcony?.14:gal?.32:.82
+     const hueco=door||shop?[G+.05,Math.min(2.95,y+step-.4-G-.05)]:F.vano(l,W,y+alf,step-.46-alf)
+     if(!hueco||hueco[1]<.5)continue
+     const [Y,height]=hueco,D=gal?.702:.09
+     if(door&&fine)umbral(b,box,pos,F,l,W,Y,id,granito)
      const glass=[0x33404a,0x53636b,0x435969,0x6a7981][(j+f+k+i+4)%4]
      panel(l,Y,D,W,height,door?0x503b31:glass)
      if(!fine)continue
-     if(front&&f===0&&k===0&&L>3.1&&h>1){
-      box(l+W*.5+.26,y+1.6,.18,.18,.32,.18,hierro)
-      box(l+W*.5+.26,y+1.66,.25,.13,.2,.11,0xf5ddb1)
+     if(door&&L>3.1&&h>1){
+      box(l+W*.5+.26,Y+2.05,.18,.18,.32,.18,hierro)
+      box(l+W*.5+.26,Y+2.11,.25,.13,.2,.11,0xf5ddb1)
      }
      if(!gal){
       panel(l,Y-.1,.055,W+.26,height+.28,villa||arco?0x968675:0xb5aea0)
-      box(l,Y-.09,.12,W+.22,.105,.27,blanco)
+      if(!door&&!shop)box(l,Y-.09,.12,W+.22,.105,.27,blanco)
       if(villa||arco||door)box(l,Y+height,.115,W+.35,.2,.26,granito)
      }
      const frame=door?0x74503a:wood
@@ -74,11 +88,13 @@ export function parcela(b,id,H,fine){
       for(let m=0;m<=9;m++)panel(l+bw*(m/9-.5),y+.15,.66,.032,.88,hierro)
       for(let m of [-1,1])box(l+m*bw/2,y+1,.35,.052,.065,.66,hierro)
      }
-     if(villa){box(l,Y+height+.2,.15,W+.55,.16,.42,blanco);box(l,Y-.32,.11,W+.26,.21,.28,blanco)}
+     if(villa){box(l,Y+height+.2,.15,W+.55,.16,.42,blanco);if(!door&&Y-.32>G)box(l,Y-.32,.11,W+.26,.21,.28,blanco)}
     }
    }
+   b.exacto(false)
   })
  }
+ b.anchor(previa)
  return true
 }
 // Los dos ramales de Canosa se solapan cerca del enlace. No dibujar los

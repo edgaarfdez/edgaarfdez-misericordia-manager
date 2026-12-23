@@ -1,5 +1,6 @@
 import {superficie} from './superficies29'
 import {rigido} from './altimetria'
+import {asentar,frente,umbral} from './asiento'
 import D from './este27.json'
 import {ShapeUtils,Vector2} from 'three'
 const glass=0x456175,white=0xf2eee3,iron=0x454947,stone=0xb3a99a
@@ -28,10 +29,13 @@ function roof(b,row,i,fine){
   }
  }
 }
+const plano=r=>({p:r.s.map(([x,z])=>[x,z]),s:r.s.map(e=>e[4]),h:r.h,y:r.y})
+const planta=f=>f.y-(f.h===1?3.1:3.02*f.h)
 export function este(b,id,H,fine,part='todo'){
  const m=D.models[id];if(!m)return false
- const {i,style}=m
- for(const row of m.b){
+ const {i,style}=m,previa=b.cota,filas=m.b.map(plano)
+ for(const [orden,row] of m.b.entries()){
+  asentar(b,id,filas[orden],filas,planta,3.02)
   if(part!=='fachada')roof(b,row,i,fine)
   if(part==='cubierta')continue
   const {s,h,y}=row
@@ -44,7 +48,7 @@ export function este(b,id,H,fine,part='todo'){
    const P=(l,Y,d)=>[x+C*l+S*d,Y,z+S*l-C*d]
    const B=(l,Y,d,w,H,t,k)=>b.block(...P(l,Y,d),w,H,t,k,a)
    const R=(l,Y,d,w,H,k)=>b.quad(P(l-w/2,Y,d),P(l+w/2,Y,d),P(l+w/2,Y+H,d),P(l-w/2,Y+H,d),k)
-   const ground=l=>H(z+l*S)
+   const y0=planta(row),F=frente(b,x,z,u,v,y0,3.02,h),ground=F.g
    const front=side===2, old=[26,27,29,30,31,37,38,42,43].includes(i),trim=old?0x80533b:i===35?0x982e28:white
    b.quad([x,H(z)-.23,z],[u,H(v)-.23,v],[u,y,v],[x,y,z],m.color)
    if(!side||L<.58)continue
@@ -52,29 +56,30 @@ export function este(b,id,H,fine,part='todo'){
    if(L<1.6)continue
    if(fine&&front&&L>4){
     const t=.14
-    B(t,ground(t),.077,.104,y-ground(t),.106,old?0x675342:0x777777)
-    if(i===32||i===33)for(let f=1;f<h;f++)B(L/2,y-f*3.02-.06,.09,L,.18,.24,0xf2e5d1)
+    b.exacto(true);B(t,ground(t),.077,.104,y-ground(t),.106,old?0x675342:0x777777);b.exacto(false)
+    if(i===32||i===33)for(let f=1;f<h-Math.max(0,F.max);f++)B(L/2,y-f*3.02-.06,.09,L,.18,.24,0xf2e5d1)
    }
    const bays=Math.max(1,Math.round(L/(old?2.45:[19,25,11,12].includes(i)?3.25:2.94))),w=L/bays
+   b.exacto(true)
    for(let c=0;c<bays;c++){
-    const l=w*(c+.5),bot=ground(l),base=h===1?y:y-3.02*(h-1),door=j===entry&&c===Math.floor((bays-1)/2)
+    const l=w*(c+.5),cal=F.calle(l),bot=F.alta(l,w*.88)+.04,base=cal>=h-1?y:y0+(h===1?.08:0)+3.02*(cal+1),door=j===entry&&c===Math.floor((bays-1)/2)
     const col=i===21&&front?[0xd69d91,0x75837a,0xd5a38b,0x90b0ba][Math.min(3,Math.floor(c*4/bays))]:i===33&&c>bays*.58?0xaa4737:i===24&&c<bays/2?0x858d92:m.color
     if(col!==m.color)R(l,base,.018,w,y-base,col)
-    const low=Math.min(ground(l-w*.5),ground(l+w*.5))-.04
-    R(l,low,.026,w,base-low-.1,old?0xd4c6ad:i===35?0xb33f39:style==='arco'?0xe0b669:0xaba69e)
+    const low=Math.min(ground(l-w*.5),ground(l+w*.5))-.3
+    if(base-low-.1>.2)R(l,low,.026,w,base-low-.1,old?0xd4c6ad:i===35?0xb33f39:style==='arco'?0xe0b669:0xaba69e)
     if(i===40||i===45||i===44){
-     if(door)R(l,bot,.052,w*.85,Math.min(2.35,base-bot-.1),i===40?0x345f51:0x6a7075)
+     if(door){R(l,bot,.052,w*.85,Math.min(2.35,base-bot-.1),i===40?0x345f51:0x6a7075);if(fine)umbral(b,B,P,F,l,w*.85,bot,id,stone)}
      continue
     }
     if(fine&&front&&i!==40){
-     R(l,low,.039,w,.34,i===3?0x696b72:0x837f76)
+     {const a=l-w/2,d=l+w/2;b.quad(P(a,F.g(a)-.3,.039),P(d,F.g(d)-.3,.039),P(d,F.g(d)+.3,.039),P(a,F.g(a)+.3,.039),i===3?0x696b72:0x837f76)}
      if(old||i===16)R(l-w/2+.065,low,.038,.12,base-low,0xcac0ad)
      if([2,3,10,11,12,14,20].includes(i))B(l,base-.25,.105,w,.22,.38,0xe1d9cc)
     }
     const shutter=front&&!old&&[1,2,4,10,14,18,19,20,22,25,32,34,41].includes(i)&&!door
     const width=door?Math.min(1.48,w*.68):shutter?w*.87:old?.91:w*.59
     const Y=door||shutter?bot:bot+.83,ht=Math.min(base-Y-.24,door||shutter?2.45:1.36)
-    if(ht>.3){
+    if(ht>.45){
      R(l,Y-.04,.041,width+.1,ht+.08,trim)
      R(l,Y,.063,width,ht,shutter?0x777b79:door&&old?0x70472e:0x344953)
      if(fine&&shutter)for(let r=.19;r<ht;r+=.21)R(l,Y+r,.07,width,.022,0x555751)
@@ -82,7 +87,7 @@ export function este(b,id,H,fine,part='todo'){
      if(fine&&door){
       R(l,bot+ht*.77,.099,width,.054,trim)
       R(l+width*.29,bot+.84,.112,.037,.31,0xc8bc97)
-      R(l,bot-.05,.14,width+.12,.105,stone)
+      umbral(b,B,P,F,l,width,bot,id,stone)
     }
     if(front&&[21,23,24].includes(i)){
       B(l-w/2+.17,low,.15,.29,base-low,.44,col)
@@ -90,8 +95,8 @@ export function este(b,id,H,fine,part='todo'){
        b.quad(f(k*Math.PI/8),f((k+1)*Math.PI/8),P(l+Math.cos((k+1)*Math.PI/8)*width*.5,Y+ht+.04,.1),P(l+Math.cos(k*Math.PI/8)*width*.5,Y+ht+.04,.1),col)}
      }
     }
-    for(let f=1;f<h;f++){
-     const y0=base+(f-1)*3.02,gal=front&&([2,3,35].includes(i)||[10,11,12,22,23,24,37,42].includes(i)&&(c===0||c===bays-1||c%4===2))
+    for(let f=cal+1;f<h;f++){
+     const y0=base+(f-cal-1)*3.02,gal=front&&([2,3,35].includes(i)||[10,11,12,22,23,24,37,42].includes(i)&&(c===0||c===bays-1||c%4===2))
      const balcony=front&&!gal&&([26,27,30,31,34,37,38].includes(i)||[12,21,23,24,32].includes(i)&&c%3===0)
      const W=gal?w*.96:old?.94:style==='banda'?w*.83:w*.59,hh=gal?2.35:balcony?2.13:i===25?1.12:1.47
      const yy=y0+(gal?.34:balcony?.14:.86),dep=gal?.35:.07
@@ -123,8 +128,10 @@ export function este(b,id,H,fine,part='todo'){
      }
     }
    }
+   b.exacto(false)
   }
  }
+ if(Number.isFinite(previa))b.anchor(previa)
  return true
 }
 export function espacios27(b,H,objetos=b){
