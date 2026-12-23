@@ -6,6 +6,8 @@ from pose import *; import blend, patron as pt
 from cuerpo import TALLAS
 AQUI = os.path.dirname(os.path.abspath(__file__)); MOD = os.path.join(AQUI, "..", "modelos"); JUE = os.path.join(MOD, "texturas-juego"); os.makedirs(JUE, exist_ok=True)
 
+SUELTOS = {"penitente": ("penitente_medalla", "parado_hachon_izq"), "portador": ("portador", "parado"), "cruz-de-guia": ("cruz_guia", "parado"), "capuz-negro": ("capuz_negro", "parado")}      # variante y pose en la que se abre
+
 
 def lee(p): b = open(p, "rb").read(); n = struct.unpack("<I", b[12:16])[0]; return json.loads(b[20:20 + n]), b[28 + n:]
 def escribe(p, j, bi):
@@ -19,6 +21,8 @@ def retoca(p, fuera=True):
     for m in j.get("materials", []):
         q = m.get("pbrMetallicRoughness", {}); n = m["name"].split("_LOD")[0][3:]
         if "metallicRoughnessTexture" in q and "orm" in blend.MATS.get(n, {}): m["occlusionTexture"] = dict(q["metallicRoughnessTexture"], strength=.9)
+        sh = m.get("extensions", {}).get("KHR_materials_sheen")
+        if sh and blend.MATS.get(n, {}).get("sheen", 1) < .5: sh["sheenColorFactor"] = [round(v * .12, 5) for v in sh["sheenColorFactor"]]      # el exportador ignora el peso y el negro salía azulado
         if blend.MATS.get(n, {}).get("alfa"):
             opaco = n.startswith("capuz") and "_LOD" in m["name"]; m["alphaMode"] = "OPAQUE" if opaco else "MASK"; m.pop("alphaCutoff", None); 
             if not opaco: m["alphaCutoff"] = .5
@@ -38,7 +42,7 @@ def retoca(p, fuera=True):
 
 def exporta(p, objs, anim=False, **k):
     bpy.ops.object.select_all(action="DESELECT"); [o.select_set(True) for o in objs]
-    bpy.ops.export_scene.gltf(filepath=p, export_format="GLB", use_selection=True, export_yup=True, export_apply=False, export_animations=anim, export_animation_mode="ACTIONS", export_force_sampling=False, export_optimize_animation_size=False, export_image_format="WEBP", export_image_quality=88, export_tangents=False, export_skins=True, export_influence_nb=4, export_def_bones=False, export_morph=False, export_extras=True, **k)
+    bpy.ops.export_scene.gltf(filepath=p, export_format="GLB", use_selection=True, export_yup=True, export_apply=False, export_animations=anim, export_animation_mode="ACTIONS", export_force_sampling=False, export_optimize_animation_size=False, export_image_quality=88, export_tangents=False, export_skins=True, export_influence_nb=4, export_def_bones=False, export_morph=False, export_extras=True, **{"export_image_format": "WEBP", **k})
 
 
 def escena_talla(talla, lods=(0, 1, 2), clips=True, ref=None):
@@ -62,10 +66,11 @@ if __name__ == "__main__":
             p = f"{MOD}/tunicas-{t}-LOD{l}.glb"; exporta(p, [arm] + objs); retoca(p); tr = {o["modulo"]: sum(len(q.vertices) - 2 for q in o.data.polygons) for o in objs}; tab[t]["LOD"][l] = dict(KB=os.path.getsize(p) // 1024, triangulos=tr, variantes={v: sum(tr.get(n, 0) for n in L) for v, L in VARIANTES.items()})
         exporta(f"{MOD}/animaciones-{t}.glb", [arm], True); retoca(f"{MOD}/animaciones-{t}.glb"); tab[t]["animaciones_KB"] = os.path.getsize(f"{MOD}/animaciones-{t}.glb") // 1024
         if t == "hombre":                                          # versión autónoma con texturas y animaciones dentro, y maestro editable
-            p = f"{MOD}/tunicas-hombre-LOD0-autonomo.glb"; exporta(p, [arm] + R[0], True); retoca(p, False)
+            for v, (L, pose) in SUELTOS.items(): arm.animation_data.action = bpy.data.actions[pose]; bpy.context.scene.frame_set(1); p = f"{MOD}/suelto-{v}.glb"; exporta(p, [arm] + [o for o in R[0] if o["modulo"] in VARIANTES[L]], True, export_image_format="AUTO", export_rest_position_armature=False); retoca(p, False)      # una sola variante por archivo, sin WebP: cualquier visor lo abre
             m = bpy.data.collections.new("MAESTRO_simulacion"); bpy.context.scene.collection.children.link(m); pr = prendas(c, ref)
             for n, (p_, x) in pr.items():
                 F = p_["F"]; u = uv_tunica(p_)(F) if n == "tunica" else uv_rejilla(F, (lambda i: ((i % (pt.NC + 1)) / pt.NC, i // (pt.NC + 1) / pt.MC)) if n == "capa" else (lambda i: (((i % pt.N + pt.N // 2) % pt.N) / pt.N, i // pt.N / pt.FC)), None if n == "capa" else 1.); V, F, _, _ = usados(x, F, np.zeros((len(x), 1))); blend.objeto("MAESTRO_" + n, dict(V=V, F=F, U=u, mat=n if n in ("tunica", "capa") else f"capuz_{n}_rojo"), 0, m)
+            arm.animation_data.action = bpy.data.actions["parado"]; bpy.context.scene.frame_set(1)
             vl = bpy.context.view_layer.layer_collection.children
             for n in ("LOD1", "LOD2", "MAESTRO_simulacion"): vl[n].hide_viewport = True; bpy.data.collections[n].hide_render = True
             ver = VARIANTES["penitente_medalla"]

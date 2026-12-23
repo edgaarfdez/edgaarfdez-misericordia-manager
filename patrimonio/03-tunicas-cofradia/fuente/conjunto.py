@@ -287,9 +287,9 @@ def monta(talla="hombre", lod=0, ref=None):
         if lod < 2: j = I2[pt.FC][:: {0: 2, 1: 4}[lod]]; v, g, u = tubo(x2[j] - N2[j] * .0002, .0034 * S ** .4, 6 if lod == 0 else 4, cerrado=True, N0=N2[j], rep=.012); w = np.repeat(W2[j], 6 if lod == 0 else 4, 0); pon("Cordon_" + nom[6:], v, g, u, w, "cordon_negro")
         if lod < 2 and tipo == "caido": pon("Cordon_Negro", v, g, u, w, "cordon_rojo")
         e = np.load(f"{SAL}ojos_{tipo}.npy").mean(0); es = S ** .5; nx, ny = {0: (8, 12), 1: (4, 6), 2: (2, 3)}[lod]; sep = {0: .0016, 1: .004, 2: .009}[lod]; cL = np.linalg.norm(np.diff(Q(np.arange(e[0], pt.FC, .5), np.full(len(np.arange(e[0], pt.FC, .5)), e[1])), axis=0), axis=1).cumsum()
-        if tipo == "capirote": al, an, ba = .180 * es, .180 * es * .5853, .060 * es
+        if tipo == "capirote": al, an, ba = .200 * es, .200 * es * 1356 / 2192, .056 * es      # mismo escudo que el portador: el dorado de 2026 sustituye al óvalo antiguo
         else: al, an, ba = .200 * es, .200 * es * 1356 / 2192, .046 * es
-        fa = e[0] + .5 * np.searchsorted(cL, ba); v, g, u, w = parche(Q, fa, e[1], an, al, nx, ny, sep); pon({"capirote": "Escudo_Capirote", "caido": "Escudo_Portador", "caido_largo": "Escudo_Portador_Capa"}[tipo], v, g, u, w, "escudo_rojo" if tipo == "capirote" else "escudo_dorado")
+        fa = e[0] + .5 * np.searchsorted(cL, ba); v, g, u, w = parche(Q, fa, e[1], an, al, nx, ny, sep); pon({"capirote": "Escudo_Capirote", "caido": "Escudo_Portador", "caido_largo": "Escudo_Portador_Capa"}[tipo], v, g, u, w, "escudo_dorado")
     p3, x3 = pr["capa"]; W3 = pesos_capa(P, p3, x3, x, W); F = p3["lod"](paso); pon("Capa", x3, F, uv_rejilla(F, lambda i: ((i % (pt.NC + 1)) / pt.NC, i // (pt.NC + 1) / pt.MC)), W3, "capa")
     # medalla colgada por debajo del capuz
     if lod < 2:

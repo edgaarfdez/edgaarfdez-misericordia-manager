@@ -62,17 +62,6 @@ def portador(rgb, al, C, sal):
     cord = np.exp(-((bd - 7) / 5.) ** 2); h += .9 * cord; col += 10 * cord[..., None]; guarda(sal, "escudo_dorado", col, alfa, h, rug, met, ao)
 
 
-def capirote(rgb, al, C, sal):
-    """Óvalo negro con el mismo emblema bordado solo en hilo rojo."""
-    H, W = al.shape; o = 1.07; H2 = int(H * o); W2 = int(H2 * .585); px = max(0, (W2 - W) // 2); W2 = max(W2, W + 20); y0, x0 = (H2 - H) // 2, (W2 - W) // 2
-    def mete(m): z = np.zeros((H2, W2), m.dtype); z[y0:y0 + H, x0:x0 + W] = m; return z
-    gris = rgb.max(-1) / 255; bor = lambda m, r: m & (distance_transform_edt(m) < r)
-    olas = (C["azul"] & (distance_transform_edt(C["azul"]) < 30)); col_ = bor(C["verde"], 7) | (C["verde"] & (gaussian_filter(gris, 1.2) - gaussian_filter(gris, 9) > .05)); L = mete(C["oro"] | bor(C["azul"], 8) | bor(C["blanco"], 6) | col_); lum = mete(gris.astype(np.float32)); a, f, d = puntadas(L, lum, 4.6, 8)
-    tw = sarga(H2, W2); col = lineal([17, 15, 17]) + 7 * tw[..., None]; h = .25 * tw; lo = np.clip(lum / (gaussian_filter(lum * L, 14) / (gaussian_filter(L.astype(float), 14) + 1e-3) + 1e-3), .5, 1.25)
-    m = L; col[m] = (lineal([176, 34, 26]) * (.55 + .45 * f[..., None]) * (.45 + .55 * lo[..., None]))[m]; h[m] = (.4 + 1.9 * a + .42 * f)[m]; so = gaussian_filter(m.astype(float), 5); ao = np.where(m, 1, 1 - .5 * so); rug = np.where(m, .46, .9)
-    y, x = np.mgrid[0:H2, 0:W2]; r = np.hypot((x - W2 / 2) / (W2 / 2 - 4), (y - H2 / 2) / (H2 / 2 - 4)); alfa = np.clip((1 - r) * W2 / 6, 0, 1); bd = (1 - r) * W2 / 2; h += .8 * np.exp(-((bd - 9) / 6.) ** 2); guarda(sal, "escudo_rojo", col, alfa, h, rug, np.zeros((H2, W2)), ao)
-
-
 def medalla(rgb, al, C, sal):
     """Medalla plateada: silueta y relieve del emblema (en las fotos se reconoce la silueta, no el detalle)."""
     lum = rgb.max(-1) / 255; d = distance_transform_edt(al > .5); h = gaussian_filter(np.where(C["oro"] | C["verde"], .5 + lum, .15) * (al > .5), 2.2) * 7 + 3 * np.sqrt(np.clip(d / 12, 0, 1)); v = np.clip(.45 + .5 * gaussian_filter(np.where(C["oro"] | C["verde"], lum, .1), 2), .3, 1)
@@ -80,4 +69,4 @@ def medalla(rgb, al, C, sal):
 
 
 if __name__ == "__main__":
-    rgb, al = cargar(sys.argv[1]); C = clases(rgb, al); s = sys.argv[2]; portador(rgb, al, C, s); capirote(rgb, al, C, s); medalla(rgb, al, C, s); print(al.shape, {k: round(float(v.mean()), 3) for k, v in C.items()})
+    rgb, al = cargar(sys.argv[1]); C = clases(rgb, al); s = sys.argv[2]; portador(rgb, al, C, s); medalla(rgb, al, C, s); print(al.shape, {k: round(float(v.mean()), 3) for k, v in C.items()})

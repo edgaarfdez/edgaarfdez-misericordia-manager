@@ -3,11 +3,11 @@
 | Campo | Valor |
 |---|---|
 | Identificador | `patrimonio-03-tunicas-cofradia` |
-| Versión | 1.0 (23-12-2026) |
+| Versión | 1.1 (23-12-2026) |
 | Estado | Modelado, optimizado, exportado y validado. **Pendiente de aprobación. No integrado** |
 | Unidades y ejes | Metros, escala 1. Origen en el suelo, entre los pies. GLB: Y arriba, frente hacia +Z |
 | Esqueleto | 67 huesos, igual en todas las tallas y niveles |
-| Dependencias | Ninguna. Texturas WebP externas en `modelos/texturas-juego/` (66 archivos, 5,2 MB), compartidas por todas las tallas |
+| Dependencias | Ninguna. Texturas WebP externas en `modelos/texturas-juego/` (57 archivos, 8,6 MB), compartidas por todas las tallas |
 
 ## Triángulos por figura (talla hombre)
 
@@ -48,7 +48,7 @@ Multitudes: unos 2.000 triángulos en LOD2 y 460 en LOD3, con una sola malla y u
 
 | Prueba | Resultado |
 |---|---|
-| Reimportación de los 25 GLB en Blender | Sin fallos de escala, huesos, pesos, imágenes ni animaciones |
+| Reimportación de los 28 GLB en Blender | Sin fallos de escala, huesos, pesos, imágenes ni animaciones |
 | Atravesamientos (6 tallas × 4 clips) | Ningún punto por encima de 2 mm; máximo 1,3 mm |
 | three.js 0.180, 156 cofrades | 9 llamadas de dibujo |
 | Revisión visual | Comparado con fotos reales de portador, penitente y cruz de guía |

@@ -11,13 +11,15 @@ No se ha tocado código ni recursos anteriores. Lo que sigue son propuestas: **n
 | `tunicas-<talla>-LOD2.glb` | Más de 15 m, NPC sueltos |
 | `animaciones-<talla>.glb` | Clips; se aplican a los tres niveles de esa talla |
 | `multitud/` | Cortejos de decenas o cientos de cofrades |
-| `tunicas-hombre-LOD0-autonomo.glb` | Muestra suelta, con texturas y animaciones dentro |
+| `suelto-penitente.glb`, `suelto-portador.glb`, `suelto-cruz-de-guia.glb`, `suelto-capuz-negro.glb` | Una sola variante por archivo, con texturas y animaciones dentro. Para verlas en cualquier visor; no son para el juego |
 
 Tallas: `hombre`, `mujer`, `robusto`, `mayor`, `adolescente`, `nino`. Las distancias son una propuesta; hay que ajustarlas en el juego. Conservar `texturas-juego/` junto a los GLB.
 
 ## Montar una variante
 
-Cada GLB contiene todos los módulos. `variantes.json` dice cuáles mostrar; **el resto se oculta**.
+Cada GLB `tunicas-*` contiene todos los módulos. `variantes.json` dice cuáles mostrar; **el resto se oculta**. Si se muestran todos, los capuces y los escudos se superponen.
+
+El único escudo válido es el dorado y policromo de 2026. El óvalo rojo y negro es el antiguo: no debe usarse.
 
 - `penitente`, `penitente_hachon`, `penitente_medalla`, `portador`, `cruz_guia`, `capuz_negro`.
 - En LOD1 y LOD2 los nombres acaban en `_LOD1` y `_LOD2`. Si falta un módulo, su detalle ya está pintado en la textura o no se ve a esa distancia.
@@ -58,6 +60,7 @@ cd fuente
 python prendas.py                 # simula las telas
 python prendas.py desquiebra      # redondea los pliegues vivos
 python texturas.py
+python normaliza.py              # color de LOD0 repartido entre factor y textura
 python exportar.py
 python multitud.py
 python control.py

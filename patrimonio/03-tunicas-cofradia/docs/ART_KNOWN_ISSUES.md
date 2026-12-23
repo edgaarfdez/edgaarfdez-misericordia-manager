@@ -9,3 +9,4 @@
 7. **LOD2.** No lleva muñecas de piel: la malla reducida asomaba por la manga.
 8. **Rendimiento.** Llamadas de dibujo y triángulos están medidos en three.js 0.180; **los FPS no**, porque el equipo de trabajo no tiene GPU.
 9. **No integrado.** Falta probarlo con la luz, las sombras y el esqueleto de NPC del juego.
+10. **Respaldo de color.** Solo LOD0 lleva el color en el material. En LOD1 y LOD2, si una textura no carga, la prenda sale blanca.

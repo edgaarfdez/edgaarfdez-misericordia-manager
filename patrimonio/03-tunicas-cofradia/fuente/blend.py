@@ -1,6 +1,7 @@
 # Montaje en Blender: materiales PBR compatibles con glTF, mallas con pesos, esqueleto y acciones.
 import os
 import bpy, numpy as np
+from normaliza import FACT
 from mathutils import Matrix, Vector
 TEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "texturas")
 lin = lambda c: tuple(((v / 255 + .055) / 1.055) ** 2.4 if v > 10 else v / 255 / 12.92 for v in c)
@@ -14,7 +15,6 @@ MATS = {
     "capuz_caido_negro": dict(col="capuz_caido_negro_col", alfa=True, nrm="capuz_caido_nrm", orm="capuz_caido_negro_orm.jpg", doble=True, sheen=.10, tinte=(120, 125, 150), srug=.5),
     "capa": dict(col="capa_col", nrm="capa_nrm", orm="capa_orm.jpg", doble=True, **TERC),
     "escudo_dorado": dict(col="escudo_dorado_col", alfa=True, nrm="escudo_dorado_nrm", orm="escudo_dorado_orm"),
-    "escudo_rojo": dict(col="escudo_rojo_col", alfa=True, nrm="escudo_rojo_nrm", orm="escudo_rojo_orm"),
     "medalla": dict(col="medalla_col", alfa=True, nrm="medalla_nrm", orm="medalla_orm"),
     "cingulo": dict(col="cordon_col.jpg", mul=(136, 14, 28), nrm="cordon_nrm.jpg", rug=.66, sheen=.15, tinte=(255, 40, 60), srug=.4),
     "cordon_negro": dict(col="cordon_col.jpg", mul=(24, 23, 27), nrm="cordon_nrm.jpg", rug=.34), "cordon_rojo": dict(col="cordon_col.jpg", mul=(165, 48, 62), nrm="cordon_nrm.jpg", rug=.5),
@@ -36,6 +36,9 @@ def imagen(n, datos=False):
 def fichero(b, lod, ext_=(".jpg", ".png")):
     if "." in b: return b
     if b.startswith(("escudo", "medalla")): return f"{b}{lod if HERO is False or lod else ''}.png"
+    if lod == 0:
+        for e in ext_:
+            if b + e in FACT: return b + "0" + e
     for s in (SUF[lod], ""):
         for e in ext_:
             if os.path.exists(os.path.join(TEX, b + s + e)): return b + s + e
@@ -49,7 +52,8 @@ def material(n, lod=0):
     def img(f, datos): q = t.nodes.new("ShaderNodeTexImage"); q.image = imagen(f, datos); return q
     if "col" in d:
         q = img(fichero(d["col"], lod), False); s = q.outputs["Color"]
-        if "mul" in d: x = t.nodes.new("ShaderNodeMix"); x.data_type = "RGBA"; x.blend_type = "MULTIPLY"; x.inputs[0].default_value = 1; L.new(s, x.inputs[6]); x.inputs[7].default_value = (*lin(d["mul"]), 1); s = x.outputs[2]
+        mul = d.get("mul") or (next((FACT[d["col"] + e] for e in (".jpg", ".png") if d["col"] + e in FACT), None) if lod == 0 else None)
+        if mul: x = t.nodes.new("ShaderNodeMix"); x.data_type = "RGBA"; x.blend_type = "MULTIPLY"; x.inputs[0].default_value = 1; L.new(s, x.inputs[6]); x.inputs[7].default_value = (*lin(mul), 1); s = x.outputs[2]
         L.new(s, b.inputs["Base Color"])
         if d.get("alfa") and q.image.filepath.endswith("png"): r = t.nodes.new("ShaderNodeMath"); r.operation = "ROUND"; L.new(q.outputs["Alpha"], r.inputs[0]); L.new(r.outputs[0], b.inputs["Alpha"])
     else: b.inputs["Base Color"].default_value = (*lin(d["mul"]), 1)

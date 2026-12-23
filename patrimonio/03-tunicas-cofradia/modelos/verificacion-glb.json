@@ -47,6 +47,38 @@
   "animaciones": 9,
   "imagenes_rotas": 0
  },
+ "suelto-capuz-negro.glb": {
+  "ok": true,
+  "modulos": 12,
+  "huesos": 67,
+  "alto_sin_capirote_m": null,
+  "animaciones": 9,
+  "imagenes_rotas": 0
+ },
+ "suelto-cruz-de-guia.glb": {
+  "ok": true,
+  "modulos": 14,
+  "huesos": 67,
+  "alto_sin_capirote_m": null,
+  "animaciones": 9,
+  "imagenes_rotas": 0
+ },
+ "suelto-penitente.glb": {
+  "ok": true,
+  "modulos": 18,
+  "huesos": 67,
+  "alto_sin_capirote_m": null,
+  "animaciones": 9,
+  "imagenes_rotas": 0
+ },
+ "suelto-portador.glb": {
+  "ok": true,
+  "modulos": 13,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.771,
+  "animaciones": 9,
+  "imagenes_rotas": 0
+ },
  "tunicas-adolescente-LOD0.glb": {
   "ok": true,
   "modulos": 28,
@@ -69,14 +101,6 @@
   "huesos": 67,
   "alto_sin_capirote_m": 1.6,
   "animaciones": 0,
-  "imagenes_rotas": 0
- },
- "tunicas-hombre-LOD0-autonomo.glb": {
-  "ok": true,
-  "modulos": 28,
-  "huesos": 67,
-  "alto_sin_capirote_m": 1.771,
-  "animaciones": 9,
   "imagenes_rotas": 0
  },
  "tunicas-hombre-LOD0.glb": {

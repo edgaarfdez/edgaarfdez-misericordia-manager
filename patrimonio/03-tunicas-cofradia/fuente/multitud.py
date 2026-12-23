@@ -21,7 +21,7 @@ def atlas(v):
         if n: nr[y:y + h, x:x + w] = cv2.resize(cv2.imread(f"{TX}/{n}"), (w, h), interpolation=cv2.INTER_AREA)
     pega("tunica", "tunica_col2.jpg", "tunica_nrm2.jpg"); pega("capuz", cap + "_col2.jpg", cap.rsplit("_", 1)[0] + "_nrm2.jpg")
     if fam == "cruz_guia": pega("capa", "capa_col2.jpg", "capa_nrm2.jpg")
-    if fam != "capuz_negro": pega("escudo", ("escudo_rojo" if fam == "penitente" else "escudo_dorado") + "_col1.png", None)
+    if fam != "capuz_negro": pega("escudo", "escudo_dorado_col1.png", None)
     for k, n in enumerate(COLS): x = MU[0] + (k % 4) * MU[2]; y = MU[1] + (k // 4) * MU[2]; m = np.array(blend.MATS[n]["mul"]) * (.75 if n == "cingulo" else 1); im[y:y + MU[2], x:x + MU[2]] = np.clip(m, 0, 255)[::-1]
     em = np.zeros((64, 64, 3), np.uint8); k = COLS.index("llama"); x, y = (MU[0] + (k % 4) * MU[2]) // 16, (MU[1] + (k // 4) * MU[2]) // 16; em[y:y + 3, x:x + 2] = (70, 176, 255); cv2.imwrite(f"{SAL_}/emision.png", em); cv2.imwrite(f"{SAL_}/{v}-atlas.jpg", im, [1, 90]); cv2.imwrite(f"{SAL_}/{v}-normal.jpg", nr, [1, 90]); return im
 

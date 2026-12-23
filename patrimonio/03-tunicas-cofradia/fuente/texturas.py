@@ -16,7 +16,12 @@ def normales(V, F):
     T = tri(F); n = np.zeros_like(V); f = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); [np.add.at(n, T[:, k], f) for k in range(3)]; return n / (np.linalg.norm(n, axis=1, keepdims=True) + 1e-12)
 
 
-def oclusion(V, N, F, extra=(), n=72, dist=.35):
+def oclusion(V, N, F, extra=(), **k):
+    """Las prendas se ven por las dos caras: vale la menos tapada, con un suelo para que ningún pliegue llegue a negro absoluto."""
+    return .22 + .78 * np.maximum(oclusion1(V, N, F, extra, **k), oclusion1(V, -N, F, extra, **k))
+
+
+def oclusion1(V, N, F, extra=(), n=72, dist=.35):
     b = [BVHTree.FromPolygons([Vector(p) for p in v], [tuple(int(i) for i in f) for f in g]) for v, g in [(V, F), *extra]]; k = np.arange(n) + .5; ph = np.arccos(1 - k / n); th = np.pi * (1 + 5 ** .5) * k; D = np.stack([np.sin(ph) * np.cos(th), np.sin(ph) * np.sin(th), np.cos(ph)], 1); o = np.zeros(len(V))
     for i in range(len(V)):
         z = N[i]; a = np.array([1., 0, 0]) if abs(z[0]) < .8 else np.array([0, 1., 0]); x = np.cross(a, z); x /= np.linalg.norm(x); d = D @ np.array([x, np.cross(z, x), z]); p = Vector(V[i] + z * .004); w = D[:, 2]

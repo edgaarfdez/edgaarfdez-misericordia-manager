@@ -16,11 +16,20 @@ Terciopelo, tejido, cordones y bordado son texturas generadas por código.
 
 | Variante | Qué se ve en las fuentes |
 |---|---|
-| Penitente | Capirote de terciopelo rojo con óvalo negro bordado en rojo, túnica negra con vivos y botones rojos, cíngulo carmesí, guantes negros, hachón rojo de sección cuadrada |
+| Penitente | Capirote de terciopelo rojo con el escudo dorado y policromo, túnica negra con vivos y botones rojos, cíngulo carmesí, guantes negros, hachón rojo de sección cuadrada |
 | Penitente con medalla | La anterior, con medalla plateada en el pecho |
 | Portador | Capuz de terciopelo rojo sin cartón, con la punta caída, y escudo dorado y policromo |
 | Portador de la cruz de guía | Capa larga de terciopelo rojo y capuz de punta larga; documentado sobre todo de espaldas |
 | Capuz negro | Capuz negro con cordoncillo rojo, en personas junto al trono |
+
+## Escudo vigente
+
+Indicación de Edgar (23-12-2026): se usa siempre el **escudo nuevo**, el de las fotos de 2026.
+
+| Escudo | Dónde se ve |
+|---|---|
+| **Nuevo:** dorado y policromo | Portadores en las fotos del 3-4-2026; coincide con el emblema oficial de la web |
+| **Antiguo:** óvalo negro bordado en rojo | Portador en una foto del blog de la Cofradía publicada el 6-5-2020; en 2026 aún lo llevaban algunos capirotes. Retirado del modelo |
 
 ## Documentado, pero no modelado
 
@@ -32,6 +41,7 @@ Terciopelo, tejido, cordones y bordado son texturas generadas por código.
 
 - Todas las medidas están estimadas por proporción en las fotos: **no hay cotas reales**.
 - Frente de la capa de la cruz de guía: no se ve en ninguna foto; se resuelve abierto y liso.
+- Escudo nuevo en el capirote: tamaño y altura tomados del que llevan los portadores; no hay foto de un capirote con él.
 - Relieve de la medalla: no es legible; se ha usado el emblema oficial.
 - Calzado: zapato negro genérico.
 - Talla infantil: escalada del mismo patrón; no hay foto que la confirme.
