@@ -1,0 +1,17 @@
+{ total: 48090, fuera: 0 } []
+{
+  id: 'L1',
+  tipo: 'autobús',
+  nombre: 'Circular · horario simulado',
+  s: 0,
+  v: 0,
+  puerta: 0,
+  estado: 'Cabecera',
+  destino: 'Estación',
+  tiempo: 2880.0000000017117,
+  vueltas: 8,
+  subidas: 48,
+  bajadas: 48,
+  espera: 0,
+  volante: 0.00026021600724901315
+}
