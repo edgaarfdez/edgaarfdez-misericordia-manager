@@ -93,9 +93,10 @@ def capuz(c, caido=False, largo_cono=.56):
     """Capuz de una pieza: cono + antifaz por delante + esclavina larga por detrás. Filas: punta -> borde."""
     S = c["alt"] / 1.76; oj = (c["ojos"][0] + c["ojos"][1]) / 2; V = c["V"]; cor = V[:, 2].max(); m = V[:, 2] > oj[2]; yc = (V[m, 1].min() + V[m, 1].max()) / 2
     ch = S ** .45                                              # la cabeza crece menos que la estatura
+    est = caido and largo_cono < .8                            # capuz del portador: antifaz recto y estrecho (en las fotos, bajo = 1,7 veces la cabeza)
     Lc = largo_cono * ch; r0 = .104 * ch; n = N
     th = 2 * np.pi * np.arange(n) / n; at = np.minimum(th, 2 * np.pi - th) / np.pi   # 0 frente, 1 espalda
-    largo = np.interp(at, [0, .10, .18, .28, .40, .52, .66, .82, 1], [.490, .484, .455, .398, .362, .385, .52, .675, .745] if caido else [.490, .485, .462, .415, .385, .43, .58, .70, .745]) * S      # caída bajo la frente
+    largo = np.interp(at, [0, .10, .18, .28, .40, .52, .66, .82, 1], [.510, .513, .500, .385, .265, .305, .43, .55, .59] if est else [.490, .484, .455, .398, .362, .385, .52, .675, .745] if caido else [.535, .530, .505, .460, .430, .475, .61, .725, .770]) * S      # caída bajo la frente
     def cen(z): return np.array([0, yc, z])
     zf = oj[2] + .075 * ch                                     # fila de la frente, por delante
     A = np.zeros((FC + 1, n, 3)); B = np.zeros_like(A)
@@ -117,14 +118,14 @@ def capuz(c, caido=False, largo_cono=.56):
             else: A[i] = B[i]
         else:
             t = (i - FCONO) / (FC - FCONO); s = largo * t
-            circ = 2 * np.pi * r0 + ((1.52 if caido else 1.72) * S - 2 * np.pi * r0) * t ** .82; rm = circ / (2 * np.pi)
+            circ = 2 * np.pi * r0 + ((1.05 if est else 1.52 if caido else 1.95) * S - 2 * np.pi * r0) * t ** .82; rm = circ / (2 * np.pi)
             zr = B[FCONO, :, 2] if not caido else None; dz = B[FCONO, :, 2] - (zf + .012 * ch); z = zf + .012 * ch - s * .92 + dz * (1 - t)
             ax, ay = rm * (.92 + .28 * suave(t * 1.6)), rm * (1.10 - .30 * suave(t * 1.6))
             B[i] = np.stack([ax * np.sin(th), yc - ay * np.cos(th), z], 1); z = z - (dz * (1 - t) if caido else 0)
             sh = c["huesos"]["upperarm_l"][0]
             # partida: por fuera de cabeza, hombros y pecho
-            q = suave((zf - z) / (.17 * ch)); a2 = np.interp(zf - z, [0, .16 * ch, .27 * S, .75 * S], [ax.max() * 1.02, .125 * ch, sh[0] + .105 * S, sh[0] + .24 * S]); b2 = np.interp(zf - z, [0, .16 * ch, .29 * S, .50 * S, .75 * S], [ay.max() * 1.02, .130 * ch, .190 * S, .27 * S, .29 * S])
-            on = 1 + .03 * suave((t - .12) / .3) * np.cos(9 * th + .6)
+            q = suave((zf - z) / (.17 * ch)); a2 = np.interp(zf - z, [0, .16 * ch, .27 * S, .75 * S], [ax.max() * 1.02, .125 * ch, *((sh[0] - .035 * S, sh[0] - .02 * S) if est else (sh[0] + .105 * S, sh[0] + .24 * S))]); b2 = np.interp(zf - z, [0, .16 * ch, .29 * S, .50 * S, .75 * S], [ay.max() * 1.02, .130 * ch, .190 * S, *((.20 * S, .21 * S) if est else (.27 * S, .29 * S))])
+            on = 1 + (.03 if caido else .055) * suave((t - .12) / .3) * np.cos(9 * th + .6)
             A[i] = np.stack([a2 * on * np.sin(th), yc + .02 * q * S - b2 * on * np.cos(th), z], 1)
     idx = np.arange((FC + 1) * n).reshape(FC + 1, n)
     def cuadros(paso): return [(idx[i, j], idx[i + paso, j], idx[i + paso, (j + paso) % n], idx[i, (j + paso) % n]) for i in range(0, FC, paso) for j in range(0, n, paso)]

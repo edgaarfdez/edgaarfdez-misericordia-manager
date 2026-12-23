@@ -72,7 +72,7 @@ def pesos_tunica(c, P, p, x):
     N0 = p["idx"].size; W = np.zeros((len(x), len(P.n))); tor = (WB[:, bra + ua].sum(1) < .35) & (WB[:, pier].sum(1) < .3); W[:N0] = traslada(Vb[tor], WB[tor], x[:N0]); k = N0
     for (g, sg), l in zip(p["mangas"], LADO):
         ids = g[1:].ravel(); m = WB[:, [P.i[f"{n}_{l}"] for n in ("upperarm", "lowerarm", "hand", "dedos_01", "dedos_02", "pulgar")]].sum(1) > .55; q = traslada(Vb[m], WB[m], x[ids]); h = [P.i[f"{n}_{l}"] for n in ("dedos_01", "dedos_02", "pulgar")]; q[:, P.i[f"hand_{l}"]] += q[:, h].sum(1); q[:, h] = 0; m2 = q[:, P.i[f"hand_{l}"]] * .75; q[:, P.i[f"lowerarm_{l}"]] += m2; q[:, P.i[f"hand_{l}"]] -= m2; W[ids] = q
-    W = alisa(laplace(len(x), p["F"]), W, 26); rw = p["rw"]; ff, cc = np.meshgrid(np.arange(pt.MT + 1), np.arange(pt.N), indexing="ij"); W[:N0] = falda(P, W[:N0], ff.ravel(), cc.ravel(), rw); return W / W.sum(1, keepdims=True)
+    W = alisa(laplace(len(x), p["F"]), W, 90); rw = p["rw"]; ff, cc = np.meshgrid(np.arange(pt.MT + 1), np.arange(pt.N), indexing="ij"); W[:N0] = falda(P, W[:N0], ff.ravel(), cc.ravel(), rw); return W / W.sum(1, keepdims=True)
 
 
 def falda(P, W, f, c, rw):
@@ -211,7 +211,7 @@ def zapato(c, l, P, lod):
     R = np.array(R); F = [(i * nt + j, (i + 1) * nt + j, (i + 1) * nt + (j + 1) % nt, i * nt + (j + 1) % nt) for i in range(nu - 1) for j in range(nt)] + [tuple(range(nt)), tuple((nu - 1) * nt + j for j in range(nt))[::-1]]; V2 = R.reshape(-1, 3); W = np.zeros((len(V2), len(P.n))); t = np.repeat(tt, nt); b = suave((t - .58) / .16); W[:, P.i[f"foot_{l}"]] = 1 - b; W[:, P.i[f"ball_{l}"]] = b
     # caña del pantalón
     k, m = h[f"calf_{l}"][0], {0: (8, 14), 1: (4, 8), 2: (3, 6)}[lod]; pt_ = []
-    for q in np.linspace(0, 1, m[0]): z = k * (1 - q) + (a + [0, .004, -.010]) * q; r = np.interp(q, [0, .4, 1], [.072, .068, .058]) * (c["alt"] / 1.76) ** .8; th = np.arange(m[1]) * 2 * np.pi / m[1]; pt_.append(z + np.stack([np.cos(th) * r, np.sin(th) * r * 1.12, th * 0 + (.006 * np.cos(th * 2) if q == 1 else 0)], 1))
+    for q in np.linspace(0, 1, m[0]): z = k * (1 - q) + (a + [0, .004, -.010]) * q; r = np.interp(q, [0, .4, 1], [.060, .062, .057]) * (c["alt"] / 1.76) ** .8; th = np.arange(m[1]) * 2 * np.pi / m[1]; pt_.append(z + np.stack([np.cos(th) * r, np.sin(th) * r * 1.12, th * 0 + (.006 * np.cos(th * 2) if q == 1 else 0)], 1))
     Vp = np.vstack(pt_); Fp = [(i * m[1] + j, (i + 1) * m[1] + j, (i + 1) * m[1] + (j + 1) % m[1], i * m[1] + (j + 1) % m[1]) for i in range(m[0] - 1) for j in range(m[1])]; Fp = [f[::-1] for f in Fp]; Wp = P.uno(len(Vp), f"calf_{l}"); return (V2, orienta(V2, F), W), (Vp, orienta(Vp, Fp), Wp)
 
 
@@ -254,6 +254,7 @@ def monta(talla="hombre", lod=0, ref=None):
         V, F, W, _ = usados(V, F, W); D[n] = dict(V=V, F=F, U=U, W=W, mat=mat)
     # túnica
     p, x = pr["tunica"]; W = pesos_tunica(c, P, p, x); N = normales(x, p["F"]); T = Superficie(p["idx"], x, N, W, True); F = p["lod"](paso); pon("Tunica", x, F, uv_tunica(p)(F), W, "tunica"); rw = p["rw"]
+    Fc = [f for f in F if not (max(f) < p["idx"].size and min(int(i) // pt.N for i in f) >= pt.RS + pt.RA + 8 and all(abs(int(i) % pt.N - pt.N // 2) <= 32 for i in f))]; pon("Tunica_Bajo_Capa", x, Fc, uv_tunica(p)(Fc), W, "tunica")      # sin el paño que tapa la capa
     if lod == 0:                                                   # vivos y botones en relieve
         L = []
         for k in (-4, 4): f = np.arange(0, pt.MT + 1, 2.); cc = np.full(len(f), float(k)); n = u3(T(f, cc, "n")); v, g, u = tubo(T(f, cc) + n * .0008, 0.0024, 5, N0=n); L.append((v, g, u, np.repeat(T(f, cc, "w"), 5, 0)))
@@ -296,7 +297,8 @@ def monta(talla="hombre", lod=0, ref=None):
         cu = T(np.linspace(f0 - 1.8, f0, 5), np.zeros(5)) + u3(T(np.linspace(f0 - 1.8, f0, 5), np.zeros(5), "n")) * .0045; v, g, u = tubo(cu, .0022, 5, rep=.012); pon("Medalla_Cordon", v, g, u, np.repeat(T(np.linspace(f0 - 1.8, f0, 5), np.zeros(5), "w"), 5, 0), "cingulo")
     # manos con guante negro y franja de muñeca
     WB = reduce(c, P); Fb = c["F"]; mano = WB[:, [P.i[f"{n}_{l}"] for l in LADO for n in ("hand", "dedos_01", "dedos_02", "pulgar")]].sum(1); ant = WB[:, [P.i[f"lowerarm_{l}"] for l in LADO]].sum(1); nb = normales(c["V"], Fb); Fm = [f for f, k in zip(Fb, c["parte"]) if k == 0 and min(mano[f]) > .35]; v, g, w, _ = usados(c["V"] + nb * .0016, Fm, WB); v, g, w = simplifica(v, g, w, {0: 3200, 1: 700, 2: 150}[lod]); pon("Guantes", v, g, None, w, "guante")
-    cod = {l: c["huesos"][f"lowerarm_{l}"] for l in LADO}; t = np.max([((c["V"] - a) @ (b - a)) / ((b - a) @ (b - a)) * (WB[:, P.i[f"lowerarm_{l}"]] > .02) for l, (a, b, _) in cod.items()], 0); Fp = [f for f, k in zip(Fb, c["parte"]) if k == 0 and min(t[f]) > .55 and max(mano[f]) <= .9 and max(ant[f]) > .05]; v, g, w, _ = usados(c["V"], Fp, WB); v, g, w = simplifica(v, g, w, {0: 700, 1: 120, 2: 40}[lod]); pon("Munecas", v, g, None, w, "piel")
+    cod = {l: c["huesos"][f"lowerarm_{l}"] for l in LADO}; t = np.max([((c["V"] - a) @ (b - a)) / ((b - a) @ (b - a)) * (WB[:, P.i[f"lowerarm_{l}"]] > .02) for l, (a, b, _) in cod.items()], 0); Fp = [f for f, k in zip(Fb, c["parte"]) if k == 0 and min(t[f]) > .55 and max(mano[f]) <= .9 and max(ant[f]) > .05]; v, g, w, _ = usados(c["V"] - nb * {0: 0, 1: .003, 2: .008}[lod], Fp, WB); v, g, w = simplifica(v, g, w, {0: 700, 1: 200, 2: 60}[lod])
+    if lod < 2: pon("Munecas", v, g, None, w, "piel")      # a distancia no se ve y la malla reducida asomaba por la manga
     zz = [zapato(c, l, P, lod) for l in LADO]
     for k, (n, m) in enumerate((("Zapatos", "zapato"), ("Pantalon", "pantalon"))): V, F, U, W4 = une([(z[k][0], z[k][1], [tuple((0., 0.) for _ in f) for f in z[k][1]], z[k][2]) for z in zz]); pon(n, V, F, U, W4, m)
     if lod == 0:                                                   # zona de los ojos, lo único visible del rostro
@@ -315,7 +317,7 @@ VARIANTES = {
     "penitente_hachon": ["Hachon", "Llama", "Mecha"],
     "penitente_medalla": ["Medalla", "Medalla_Cordon"],
     "portador": ["Tunica", "Vivos", "Botones", "Cingulo", "Capuz_Caido", "Cordon_Caido", "Escudo_Portador", "Guantes", "Munecas", "Zapatos", "Pantalon", "Rostro_Ojos", "Ojos"],
-    "cruz_guia": ["Tunica", "Vivos", "Botones", "Cingulo", "Capa", "Capuz_Caido_Largo", "Cordon_Caido_Largo", "Escudo_Portador_Capa", "Guantes", "Munecas", "Zapatos", "Pantalon", "Rostro_Ojos", "Ojos"],
+    "cruz_guia": ["Tunica_Bajo_Capa", "Vivos", "Botones", "Cingulo", "Capa", "Capuz_Caido_Largo", "Cordon_Caido_Largo", "Escudo_Portador_Capa", "Guantes", "Munecas", "Zapatos", "Pantalon", "Rostro_Ojos", "Ojos"],
     "capuz_negro": ["Tunica", "Vivos", "Botones", "Cingulo", "Capuz_Negro", "Cordon_Negro", "Guantes", "Munecas", "Zapatos", "Pantalon", "Rostro_Ojos", "Ojos"],
 }
 VARIANTES["penitente_hachon"] = VARIANTES["penitente"] + VARIANTES["penitente_hachon"]; VARIANTES["penitente_medalla"] = VARIANTES["penitente_hachon"] + VARIANTES["penitente_medalla"]

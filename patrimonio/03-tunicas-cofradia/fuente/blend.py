@@ -7,22 +7,23 @@ lin = lambda c: tuple(((v / 255 + .055) / 1.055) ** 2.4 if v > 10 else v / 255 /
 # material: (color o textura, normal, orm, rugosidad, metal, extras). Las texturas llevan sufijo de LOD cuando existe.
 TERC = dict(sheen=.85, tinte=(255, 14, 26), srug=.36, spec=.12)
 MATS = {
-    "tunica": dict(col="tunica_col", nrm="tunica_nrm", orm="tunica_orm.jpg", sheen=.06, tinte=(120, 125, 150), srug=.5, spec=.28, doble=True),
+    "tunica": dict(col="tunica_col", nrm="tunica_nrm", orm="tunica_orm.jpg", sheen=.03, tinte=(120, 125, 150), srug=.5, spec=.2, doble=True),
     "capuz_capirote_rojo": dict(col="capuz_capirote_rojo_col", alfa=True, nrm="capuz_capirote_nrm", orm="capuz_capirote_rojo_orm.jpg", doble=True, **TERC),
     "capuz_caido_rojo": dict(col="capuz_caido_rojo_col", alfa=True, nrm="capuz_caido_nrm", orm="capuz_caido_rojo_orm.jpg", doble=True, **TERC),
     "capuz_caido_largo_rojo": dict(col="capuz_caido_largo_rojo_col", alfa=True, nrm="capuz_caido_largo_nrm", orm="capuz_caido_largo_rojo_orm.jpg", doble=True, **TERC),
     "capuz_caido_negro": dict(col="capuz_caido_negro_col", alfa=True, nrm="capuz_caido_nrm", orm="capuz_caido_negro_orm.jpg", doble=True, sheen=.10, tinte=(120, 125, 150), srug=.5),
     "capa": dict(col="capa_col", nrm="capa_nrm", orm="capa_orm.jpg", doble=True, **TERC),
-    "escudo_dorado": dict(col="escudo_dorado_col.png", alfa=True, nrm="escudo_dorado_nrm.png", orm="escudo_dorado_orm.png"),
-    "escudo_rojo": dict(col="escudo_rojo_col.png", alfa=True, nrm="escudo_rojo_nrm.png", orm="escudo_rojo_orm.png"),
-    "medalla": dict(col="medalla_col.png", alfa=True, nrm="medalla_nrm.png", orm="medalla_orm.png"),
-    "cingulo": dict(col="cordon_col.jpg", mul=(150, 26, 44), nrm="cordon_nrm.jpg", rug=.62, sheen=.2, tinte=(255, 90, 110), srug=.4),
+    "escudo_dorado": dict(col="escudo_dorado_col", alfa=True, nrm="escudo_dorado_nrm", orm="escudo_dorado_orm"),
+    "escudo_rojo": dict(col="escudo_rojo_col", alfa=True, nrm="escudo_rojo_nrm", orm="escudo_rojo_orm"),
+    "medalla": dict(col="medalla_col", alfa=True, nrm="medalla_nrm", orm="medalla_orm"),
+    "cingulo": dict(col="cordon_col.jpg", mul=(136, 14, 28), nrm="cordon_nrm.jpg", rug=.66, sheen=.15, tinte=(255, 40, 60), srug=.4),
     "cordon_negro": dict(col="cordon_col.jpg", mul=(24, 23, 27), nrm="cordon_nrm.jpg", rug=.34), "cordon_rojo": dict(col="cordon_col.jpg", mul=(165, 48, 62), nrm="cordon_nrm.jpg", rug=.5),
     "vivo": dict(mul=(165, 30, 28), rug=.42), "boton": dict(mul=(150, 24, 26), rug=.32), "guante": dict(mul=(17, 16.5, 18), rug=.82), "piel": dict(mul=(196, 146, 122), rug=.52),
     "piel_sombra": dict(mul=(112, 76, 60), rug=.6),
     "zapato": dict(mul=(12, 11.5, 12), rug=.28), "pantalon": dict(mul=(15, 15, 17), rug=.88), "ojo": dict(col="ojo_col.jpg", rug=.12),
     "cera": dict(mul=(158, 14, 18), rug=.34, sss=.25), "mecha": dict(mul=(20, 16, 14), rug=.95), "llama": dict(mul=(255, 170, 70), rug=1., emi=9.),
 }
+HERO = False                                # True: escudos a resolución maestra en el LOD0 (renders)
 SUF = {0: "", 1: "1", 2: "2"}
 
 
@@ -34,6 +35,7 @@ def imagen(n, datos=False):
 
 def fichero(b, lod, ext_=(".jpg", ".png")):
     if "." in b: return b
+    if b.startswith(("escudo", "medalla")): return f"{b}{lod if HERO is False or lod else ''}.png"
     for s in (SUF[lod], ""):
         for e in ext_:
             if os.path.exists(os.path.join(TEX, b + s + e)): return b + s + e
@@ -52,7 +54,7 @@ def material(n, lod=0):
         if d.get("alfa") and q.image.filepath.endswith("png"): r = t.nodes.new("ShaderNodeMath"); r.operation = "ROUND"; L.new(q.outputs["Alpha"], r.inputs[0]); L.new(r.outputs[0], b.inputs["Alpha"])
     else: b.inputs["Base Color"].default_value = (*lin(d["mul"]), 1)
     if "nrm" in d: q = img(fichero(d["nrm"], lod), True); k = t.nodes.new("ShaderNodeNormalMap"); k.inputs["Strength"].default_value = 1; L.new(q.outputs["Color"], k.inputs["Color"]); L.new(k.outputs[0], b.inputs["Normal"])
-    if "orm" in d: q = img(d["orm"], True); s = t.nodes.new("ShaderNodeSeparateColor"); L.new(q.outputs["Color"], s.inputs[0]); L.new(s.outputs[1], b.inputs["Roughness"]); L.new(s.outputs[2], b.inputs["Metallic"])
+    if "orm" in d: q = img(fichero(d["orm"], lod), True); s = t.nodes.new("ShaderNodeSeparateColor"); L.new(q.outputs["Color"], s.inputs[0]); L.new(s.outputs[1], b.inputs["Roughness"]); L.new(s.outputs[2], b.inputs["Metallic"])
     if d.get("sheen"): b.inputs["Sheen Weight"].default_value = d["sheen"]; b.inputs["Sheen Roughness"].default_value = d["srug"]; b.inputs["Sheen Tint"].default_value = (*lin(d["tinte"]), 1)
     if d.get("emi"): b.inputs["Emission Color"].default_value = (*lin((255, 176, 84)), 1); b.inputs["Emission Strength"].default_value = d["emi"]
     if d.get("sss") and lod == 0: b.inputs["Subsurface Weight"].default_value = d["sss"]; b.inputs["Subsurface Radius"].default_value = (.02, .003, .002); b.inputs["Subsurface Scale"].default_value = 1.

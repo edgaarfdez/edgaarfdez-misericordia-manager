@@ -101,7 +101,7 @@ def telas(s, base, vueltas, amp):
         q = (np.einsum("ij,jkl->ikl", PW, Mg[i]) @ ph[..., None])[:, :3, 0]; h, R = marco(P); q = (q - h) @ R + pel0
         for k, (a, b) in enumerate(K):
             for m, (e, za, zb) in enumerate(((a[1], .17, .20), (b[1], .16, .22))):
-                d = e[:2] - cen[:2]; r0 = np.linalg.norm(d); d /= r0; z = (q[:, 2] < e[2] + zb * S) & (q[:, 2] > e[2] - za * S); v = q[z, :2] - cen[:2]; pr = v @ d; la = np.abs(v @ [-d[1], d[0]]); ok = (pr > 0) & (la < .62 * pr + .03); f = np.where(m == 1, 1, 1); nec[i, k, m] = max(0, ((pr + la * .16) * ok).max(initial=0) + .026 * S - r0 * .985)
+                d = e[:2] - cen[:2]; r0 = np.linalg.norm(d); d /= r0; z = (q[:, 2] < e[2] + zb * S) & (q[:, 2] > e[2] - za * S); v = q[z, :2] - cen[:2]; pr = v @ d; la = np.abs(v @ [-d[1], d[0]]); ok = (pr > 0) & (la < .62 * pr + .03); f = np.where(m == 1, 1, 1); nec[i, k, m] = max(0, ((pr + la * .08) * ok).max(initial=0) + (.010 if S > .95 else .020 if S > .85 else .034) * S - r0 * .985)
     vec = lambda A: np.maximum(A, .62 * np.maximum(np.roll(A, 1, 1), np.roll(A, -1, 1))); nec = vec(nec)
     # muelle: la tela persigue la separación pedida, nunca por debajo de ella
     x = nec.mean(0); v = np.zeros_like(x); out = np.zeros_like(nec); com = np.array([P.cab("pelvis") for P in base]); az = np.arctan2(*np.array([[a[1][0] - cen[0], a[1][1] - cen[1]] for a, _ in K]).T[::-1]); vaiven = .010 * S * amp
@@ -110,19 +110,34 @@ def telas(s, base, vueltas, amp):
             w = 2 * np.pi * i / n; obj = nec[i] + vaiven * np.stack([.5 * np.sin(w * 2 - .6 + az), np.sin(w * 2 - 1.3 + az)], 1); 
             for _ in range(4): ac = 95 * (obj - x) - 13 * v; v += ac * dt / 4; x = x + v * dt / 4; m = x < nec[i]; x = np.where(m, nec[i], x); v = np.where(m, np.maximum(v, 0), v)
             out[i] = x
+    capa_n = np.zeros((n, NCAPA, 2)); s.rcapa = []; Vc = s.vcapa
+    for k in range(NCAPA):                                       # radio útil de la capa en cada sector: el de sus pliegues hundidos
+        r = {}
+        for z in "ab": e = B[f"capa_{k}_{z}"][1]; d = u3(e[:2] - cen[:2]); al = np.abs(Vc[:, 2] - e[2]) < .16 * S; v = Vc[al, :2] - cen[:2]; pr = v @ d; la = np.abs(v @ [-d[1], d[0]]); ok = (pr > 0) & (la < .42 * pr); r[z] = min(np.linalg.norm(e[:2] - cen[:2]), np.quantile((pr + .22 * la)[ok], .04)) if ok.any() else np.linalg.norm(e[:2] - cen[:2])
+        s.rcapa.append(r)
     for i, P in enumerate(base):
         h, R = marco(P); w = 2 * np.pi * i / n; P.R["llama"] = rot([1, .3, 0], G2(5 * np.sin(w * 3) + 3 * np.sin(w * 7 + 1)))
         for k, (a, b) in enumerate(K):
             d = np.r_[a[1][:2] - cen[:2], 0]; d = R @ u3(d); t = np.cross(R @ np.array([0, 0, -1.]), d); la, lb = np.linalg.norm(a[1] - a[0]), np.linalg.norm(b[1] - b[0]); A1 = np.arcsin(np.clip(out[i, k, 0] / la, -.2, .8)); A2 = np.arcsin(np.clip((out[i, k, 1] - out[i, k, 0]) / lb, -.45, .8)); P.R[f"falda_{k}_a"] = rot(t, A1) @ R; P.R[f"falda_{k}_b"] = rot(t, A2) @ R
-        # capa: acompaña a la falda por detrás, con retardo
+        # capa: separación mínima respecto a la falda ya movida, por cadenas
+        fp, fW = s.falda; M = P.G(); q = (np.einsum("ij,jkl->ikl", fW, M) @ np.c_[fp, np.ones(len(fp))][..., None])[:, :3, 0]; q = (q - h) @ R + pel0
         for k in range(NCAPA):
-            e = B[f"capa_{k}_a"][1]; an = np.arctan2(e[1] - cen[1], e[0] - cen[0]); j = np.argsort(np.abs((az - an + np.pi) % (2 * np.pi) - np.pi))[:3]; i2 = (i - 2) % n; Rz = P.R["spine_03"]; Rp = P.R["pelvis"]; d = u3(np.r_[e[:2] - cen[:2], 0]); t = np.cross([0, 0, -1.], d); u = np.maximum(out[i], out[i2])[j].max(0); la, lb = [np.linalg.norm(B[f"capa_{k}_{z}"][1] - B[f"capa_{k}_{z}"][0]) for z in "ab"]; P.R[f"capa_{k}_a"] = rot(t, np.arcsin(min(.5, (u[0] + .006) / la))) @ Rp; P.R[f"capa_{k}_b"] = rot(t, np.arcsin(np.clip((u[1] - u[0] + .008) / lb, -.3, .6))) @ Rp
+            u = []
+            for z in "ab":
+                e = B[f"capa_{k}_{z}"][1]; d = e[:2] - cen[:2]; r0 = np.linalg.norm(d); d = d / r0; al = (np.abs(q[:, 2] - e[2]) < .20 * S) | ((z == "b") & (q[:, 2] < e[2] + .2 * S)); v = q[al, :2] - cen[:2]; pr = v @ d; la = np.abs(v @ [-d[1], d[0]]); ok = (pr > 0) & (la < .55 * pr); u.append(max(0., ((pr + .22 * la) * ok).max(initial=0) + .016 * S - s.rcapa[k][z]))
+            capa_n[i, k] = u
         # cíngulo: apoyado sobre la falda del costado derecho
         k0 = (pt.N - 17) / (pt.N / NF); a_, b_ = int(k0) % NF, (int(k0) + 1) % NF; f = k0 - int(k0); u = out[i, a_] * (1 - f) + out[i, b_] * f; e = B["cingulo_c"][1]; d = R @ u3(np.r_[e[:2] - cen[:2], 0]); t = np.cross(R @ np.array([0, 0, -1.]), d); L = np.linalg.norm(B["cingulo_c"][1] - B["cingulo_a"][0]); lf = np.linalg.norm(K[a_][0][1] - K[a_][0][0]); an = np.arcsin(min(.6, u[0] / lf)) * 1.12 + G2(1.0)
         for q, m in zip("abc", (.8, 1.05, 1.1)): P.R[f"cingulo_{q}"] = rot(t, an * m) @ rot(d, G2(1.6 * m) * np.sin(w - .8) * amp) @ R
         H = P.R["head"]; P.R["capuz_cono"] = rot([1, 0, 0], G2(.7) * np.sin(2 * w - .8) * amp) @ rot([0, 1, 0], G2(.8) * np.sin(w - .7) * amp) @ H
         for s_ in ("rabo", "rabolargo"):
             for q, m in zip("abc", (.6, 1.6, 2.6)): P.R[f"{s_}_{q}"] = rot([0, 1, 0], G2(m) * np.sin(w - .5 - m * .3) * amp) @ rot([1, 0, 0], G2(m * .7) * (np.sin(2 * w - 1 - m * .3)) * amp) @ H
+    capa_n = np.maximum(capa_n, .7 * np.maximum(np.pad(capa_n, ((0, 0), (1, 0), (0, 0)), mode="edge")[:, :-1], np.pad(capa_n, ((0, 0), (0, 1), (0, 0)), mode="edge")[:, 1:])); x = capa_n.max(0); v = x * 0
+    for r in range(vueltas):
+        for i in range(n):
+            for _ in range(4): v += (60 * (capa_n[i] - x) - 11 * v) * dt / 4; x = x + v * dt / 4; m = x < capa_n[i]; x = np.where(m, capa_n[i], x); v = np.where(m, np.maximum(v, 0), v)
+            P = base[i]; R = P.R["pelvis"]
+            for k in range(NCAPA): e = B[f"capa_{k}_a"][1]; d = R @ u3(np.r_[e[:2] - cen[:2], 0]); t = np.cross(R @ np.array([0, 0, -1.]), d); la, lb = [np.linalg.norm(B[f"capa_{k}_{z}"][1] - B[f"capa_{k}_{z}"][0]) for z in "ab"]; P.R[f"capa_{k}_a"] = rot(t, np.arcsin(min(.6, x[k, 0] / la))) @ R; P.R[f"capa_{k}_b"] = rot(t, np.arcsin(np.clip((x[k, 1] - x[k, 0]) / lb, -.3, .7))) @ R
     return base
 
 
@@ -134,13 +149,13 @@ def piernas(c, P, D):
 CLIPS = {   # nombre: (amplitud de marcha, brazos, fotogramas)
     "andar_hachon_izq": (1., lambda P, c: lleva_cirio(P, c, 1), None), "andar_hachon_der": (1., lambda P, c: lleva_cirio(P, c, -1), None),
     "andar_portador_izq": (.62, lambda P, c: lleva_varal(P, c, 1), None), "andar_portador_der": (.62, lambda P, c: lleva_varal(P, c, -1), None),
-    "andar_cruz_guia": (.75, lleva_cruz, None), "andar_libre": (1., "libre", None),
+    "andar_cruz_guia": (.62, lleva_cruz, None), "andar_libre": (1., "libre", None),
     "parado_hachon_izq": (.0, lambda P, c: lleva_cirio(P, c, 1), 90), "parado_hachon_der": (.0, lambda P, c: lleva_cirio(P, c, -1), 90), "parado": (.0, "libre", 90),
 }
 
 
 def anima(c, B, P, D, nombre):
-    amp, br, nf = CLIPS[nombre]; D = dict(D); D["_piernas"] = piernas(c, P, D); M = Marcha(c, B, D); k = [0]
+    amp, br, nf = CLIPS[nombre]; D = dict(D); D["_piernas"] = piernas(c, P, D); M = Marcha(c, B, D); Vt, Wt = [np.vstack([D[n][q] for n in ("Tunica_Bajo_Capa", "Pantalon", "Zapatos")]) for q in "VW"]; z = (Vt[:, 1] > -.03) & (Vt[:, 2] < .5 * c["alt"]); pa = max(1, z.sum() // 900); M.vcapa = D["Capa"]["V"]; M.falda = (Vt[z][::pa], Wt[z][::pa]); k = [0]
     if br == "libre":
         def br(Q, c):
             w = 2 * np.pi * k[0] / (nf or M.nf); k[0] += 1

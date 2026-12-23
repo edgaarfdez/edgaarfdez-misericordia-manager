@@ -1,11 +1,13 @@
 # Caída de las telas con el simulador XPBD de tela.c. Colisionadores: cuerpo y prendas de debajo, como campo de distancias.
-import ctypes, sys, time
+import ctypes, os, subprocess, sys, time
 import numpy as np
 from scipy.spatial import cKDTree
 import patron as pt
 from cuerpo import cuerpo
-SAL = "/home/claude/trab/"
-lib = ctypes.CDLL(SAL + "tela.so"); fp = np.ctypeslib.ndpointer(np.float32, flags="C"); ip = np.ctypeslib.ndpointer(np.int32, flags="C"); f_, i_ = ctypes.c_float, ctypes.c_int
+_AQUI = os.path.dirname(os.path.abspath(__file__)); SAL = os.path.join(os.environ.get("TUNICAS_SAL") or os.path.join(_AQUI, "simulado"), "")      # mallas simuladas y cachés
+_SO = os.path.join(_AQUI, "__pycache__", "tela.so")
+if not os.path.exists(_SO): os.makedirs(os.path.dirname(_SO), exist_ok=True); subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-fopenmp", "-shared", "-fPIC", "-o", _SO, os.path.join(_AQUI, "tela.c"), "-lm"], check=True)
+lib = ctypes.CDLL(_SO); fp = np.ctypeslib.ndpointer(np.float32, flags="C"); ip = np.ctypeslib.ndpointer(np.int32, flags="C"); f_, i_ = ctypes.c_float, ctypes.c_int
 lib.simula.argtypes = [i_, fp, fp, fp, i_, ip, fp, fp, fp, fp, f_, ip, fp, i_, i_, f_, f_, f_, f_, f_, f_, f_]
 
 

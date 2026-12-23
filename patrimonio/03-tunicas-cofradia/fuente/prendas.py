@@ -47,15 +47,15 @@ def hacer(que):
             x = corre(p["P0"], p["PR"], w, R, cam, 160, 16, amort=1.5, gros=.006); x = corre(x, p["PR"], w, R, cam, 60, 16, amort=12, gros=.006)
         else:
             ca = n.startswith("caido"); p = pt.capuz(c, ca, .92 if n == "caido_largo" else .56); q = np.load(SAL + "tunica.npy"); w = np.ones(len(p["P0"])); I = p["idx"]; col = [(V, T, None), (q, tri(pt.tunica(c)["F"]), .05)]
-            if ca: col.append((np.load(SAL + "capa.npy"), tri(pt.capa(c)["F"]), .03))
-            else:
+            if n == "caido_largo": col.append((np.load(SAL + "capa.npy"), tri(pt.capa(c)["F"]), .03))
+            elif not ca:
                 # cartón: cono hasta la frente; por detrás baja y se cierra sobre el occipucio, sin escalón
                 A = p["PR"].reshape(pt.FC + 1, pt.N, 3)[1:pt.FCONO - 2]; cn = A.mean(1, keepdims=True); A = cn + (A - cn) * (1 - .006 / np.linalg.norm(A - cn, axis=2, keepdims=True))
                 th = 2 * np.pi * np.arange(pt.N) / pt.N; det = pt.suave((1 - np.cos(th)) / 2 * 1.5 - .25); rb = pt.suave((np.arange(len(A)) - len(A) + 7) / 6)[:, None, None] * (1 - det)[None, :, None]; cn = A.mean(1, keepdims=True); A = cn + (A - cn) * (1 + .045 * rb); ult = A[-1]; ext = []
                 for k in range(1, 15): t = k / 14; cc = ult.mean(0); r = ult - cc; e = cc + r * (1 - (.10 + .22 * det[:, None]) * t ** 1.6) - np.array([0, 0, 1.]) * (.02 + .10 * det[:, None]) * t; ext.append(e)
                 A = np.concatenate([A, np.array(ext)]); m = len(A)
                 F = [(i * pt.N + j, (i + 1) * pt.N + j, (i + 1) * pt.N + (j + 1) % pt.N, i * pt.N + (j + 1) % pt.N) for i in range(m - 1) for j in range(pt.N)]; col.append((A.reshape(-1, 3), tri(F), .06)); w[I[:4]] = 0
-            cam = campo(col, *caja(np.vstack([V[V[:, 2] > .9], p["P0"]]), .12)); R = restricciones(p["F"], p["PR"], (1e-9, 8e-7, 4e-5))
+            cam = campo(col, *caja(np.vstack([V[V[:, 2] > .9], p["P0"]]), .12)); R = restricciones(p["F"], p["PR"], (1e-9, 8e-7, 4e-5 if ca else 9e-5))
             p["P0"] = por_fuera(p["P0"], I, pt.FCONO + 1, cam, eje=(0, p["yc"]))
             # los agujeros de los ojos se alinean con los ojos, como al vestirse: ese punto no resbala
             if ca:
@@ -63,12 +63,12 @@ def hacer(que):
                 for o_, j0 in zip(oj, (6, -6)):
                     for df in (-1, 0, 1):
                         for dj in (-1, 0, 1): i = I[fo + df, (j0 + dj) % pt.N]; w[i] = 0; p["P0"][i] = [o_[0] + dj * .0048, o_[1] - .020 + .0012 * dj * np.sign(j0), o_[2] - df * .0088]
-            x = corre(p["P0"], p["PR"], w, R, cam, 190, 16, amort=1.0, mu=.22); x = corre(x, p["PR"], w, R, cam, 60, 16, amort=12, mu=.7)
+            x = corre(p["P0"], p["PR"], w, R, cam, 190, 16, amort=1.0, mu=.22 if ca else .5); x = corre(x, p["PR"], w, R, cam, 60, 16, amort=12, mu=.7)
         if n == "tunica":                                      # la costura de la sisa se asienta
             d = np.min([np.linalg.norm(p["P0"][:, None] - 0 - p["P0"][g[0]][None, ::4], axis=2).min(1) for g, _ in p["mangas"]], 0); x = alisar(x, p["F"], 14, np.clip(1 - d / .035, 0, 1) * .8); x = alisar(x, p["F"], 2)
         elif n == "capa": x = alisar(x, p["F"], 2)
         else:                                                  # antifaz: rostro apenas insinuado y paño plano bajo el escudo
-            i, j = np.divmod(np.arange(len(x)), pt.N); j = np.minimum(j, pt.N - j); w = np.clip((i - pt.FCONO - 1) / 3, 0, 1) * np.clip((pt.FCONO + 44 - i) / 6, 0, 1) * np.clip((20 - j) / 6, 0, 1); x = alisar(x, p["F"], 25, w * .9); x = alisar(x, p["F"], 3)
+            i, j = np.divmod(np.arange(len(x)), pt.N); j = np.minimum(j, pt.N - j); w = np.clip((i - pt.FCONO - 1) / 3, 0, 1) * np.clip((pt.FCONO + 44 - i) / 6, 0, 1) * np.clip((20 - j) / 6, 0, 1); x = alisar(x, p["F"], 25 if ca else 7, w * (.9 if ca else .6)); x = alisar(x, p["F"], 3)
         if ca_final(n):                                        # último ajuste: nada por dentro de lo que cubre
             from scipy.ndimage import map_coordinates
             o, h, nn, D = campo([(V, T, None), (np.load(SAL + "tunica.npy"), tri(pt.tunica(c)["F"]), .05)], *caja(x, .05)); D = D.reshape(nn); m = lambda y: map_coordinates(D, ((y - o) / h).T, order=1, mode="nearest")
@@ -79,4 +79,21 @@ def hacer(que):
         np.save(SAL + n + ".npy", x); print(n, len(x), round(time.time() - t0, 1), "s", x.min(0).round(2), x.max(0).round(2), "nan", np.isnan(x).any(), flush=True)
 
 
-if __name__ == "__main__": hacer(sys.argv[1:] or ["tunica", "capa", "capirote", "caido", "caido_largo"])
+def desquiebra(n, vueltas=14):
+    """Redondea los pliegues con aristas vivas (>45 grados entre celdas vecinas): al reducir filas salían en diente de sierra. Conserva el resto."""
+    from scipy.ndimage import map_coordinates, maximum_filter, gaussian_filter
+    c = cuerpo("hombre"); p = pt.capuz(c, True, .92 if n == "caido_largo" else .56); I = p["idx"]; x = np.load(SAL + n + ".npy"); V, T = c["V"], tri(c["F"]); x0 = x.copy()
+    o, h, nn, D = campo([(V, T, None), (np.load(SAL + "tunica.npy"), tri(pt.tunica(c)["F"]), .05)], *caja(x, .05)); D = D.reshape(nn); m = lambda y: map_coordinates(D, ((y - o) / h).T, order=1, mode="nearest")
+    def quiebro(x):
+        G = x[I]; a = G[1:] - G[:-1]; b = np.roll(G, -1, 1) - G; N = np.cross(b[:-1], a); N /= np.linalg.norm(N, axis=2, keepdims=True) + 1e-12; q = np.zeros(G.shape[:2]); q[1:-1] = np.degrees(np.arccos(np.clip((N[1:] * N[:-1]).sum(2), -1, 1))); q[:pt.FCONO - 8] = 0; return q
+    print(n, "antes >60:", (quiebro(x) > 60).sum(), end=" ")
+    for _ in range(vueltas):
+        k = gaussian_filter(maximum_filter((quiebro(x) > 40).astype(float), (5, 5), mode=("nearest", "wrap")), 1.5, mode=("nearest", "wrap")); fr = np.arange(pt.N); fr = np.minimum(fr, pt.N - fr); k[:, fr < 14] = 0      # el antifaz no se toca
+        w = np.zeros(len(x)); w[I] = np.clip(k * 1.2, 0, 1); x = alisar(x, p["F"], 4, w * .9)
+        d = m(x); g = np.stack([m(x + e) - m(x - e) for e in np.eye(3) * .006], 1); g /= np.linalg.norm(g, axis=1, keepdims=True) + 1e-9; s = (d < .0065) & (d > -.02) & (w > 0); e = np.zeros_like(x); e[s] = g[s] * (.0065 - d[s])[:, None]; x = x + alisar(e, p["F"], 3, np.ones(len(x)))
+    print("despues:", (quiebro(x) > 60).sum(), "desplaz. max mm", round(np.linalg.norm(x - x0, axis=1).max() * 1000, 1)); np.save(SAL + n + ".npy", x)
+
+
+if __name__ == "__main__" and sys.argv[1:2] == ["desquiebra"]:
+    for n in sys.argv[2:] or ["caido", "caido_largo"]: desquiebra(n)
+elif __name__ == "__main__": hacer(sys.argv[1:] or ["tunica", "capa", "capirote", "caido", "caido_largo"])

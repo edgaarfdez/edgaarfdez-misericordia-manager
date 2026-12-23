@@ -53,7 +53,7 @@ def hornear(reg, V, F, lod, paso, micro=None, f_micro=1.0):
     """Normal maestro expresada en la base tangente del LOD (T = +u, B = +v hacia arriba)."""
     Nm = u3(cv2.GaussianBlur(reg.tex(normales(V, F)).astype(np.float32), (0, 0), max(.6, reg.W / reg.C * .35))); Nb = u3(reg.tex(normales(V, lod(paso)), paso)); P = reg.tex(V, paso)
     dx = u3(np.gradient(cv2.GaussianBlur(P, (0, 0), reg.W / reg.C * paso * .3), axis=1)); T = u3(dx - Nb * (dx * Nb).sum(-1, keepdims=True)); dy = -np.gradient(P, axis=0); B = np.cross(Nb, T); B *= np.sign((B * dy).sum(-1, keepdims=True).mean()) or 1
-    n = np.stack([(Nm * T).sum(-1), (Nm * B).sum(-1), (Nm * Nb).sum(-1)], -1); n[..., 2] = np.maximum(n[..., 2], .15); n = u3(n)
+    n = np.stack([(Nm * T).sum(-1), (Nm * B).sum(-1), (Nm * Nb).sum(-1)], -1); w = pt.suave((cv2.GaussianBlur(n[..., 2].astype(np.float32), (0, 0), reg.W / reg.C * .6) - .45) / .40)[..., None]; n = u3(n * w + np.array([0, 0, 1.]) * (1 - w))      # en pliegues cerrados manda la geometría
     if micro is not None:
         gx, gy = np.gradient(micro, axis=1), np.gradient(micro, axis=0); m = np.stack([-gx * f_micro, gy * f_micro, np.ones_like(gx)], -1); n = u3(np.stack([n[..., 0] + m[..., 0], n[..., 1] + m[..., 1], n[..., 2]], -1))
     return n
@@ -113,7 +113,7 @@ def tunica(c, T=2048):
     if not os.path.exists(fo): np.save(fo, oclusion(x, N, p["F"]))
     A = np.load(fo); Hc = int(round(T * VC)); Hm = T - Hc; regs = [(Rejilla(p["idx"], True, True, Hc, T), 0, 0)] + [(Rejilla(g, True, False, Hm, T // 2), Hc, k * T // 2) for k, (g, _) in enumerate(p["mangas"])]
     col = np.zeros((T, T, 3)); ao = np.zeros((T, T)); mic = np.zeros((T, T)); ru = np.full((T, T), .74); yy, xx = np.mgrid[0:T, 0:T]
-    tw = np.sin(2 * np.pi * (xx + yy) / 3.0) * .5; man = ruido(T, T, 30); fi = ruido(T, T, 1.0); base = np.array([13, 12.5, 14.5]) * (1 + .07 * man + .08 * fi)[..., None]; mic += .5 * tw + .35 * fi; vivo = np.array([150, 22, 24.]); hilos = {}
+    tw = np.sin(2 * np.pi * (xx + yy) / 3.0) * .5; man = ruido(T, T, 30); fi = ruido(T, T, 1.0); base = np.array([8.5, 8, 9.8]) * (1 + .07 * man + .08 * fi)[..., None]; mic += .5 * tw + .35 * fi; vivo = np.array([150, 22, 24.]); hilos = {}
     for r, y0, x0 in regs: s = np.s_[y0:y0 + r.H, x0:x0 + r.W]; ao[s] = r.tex(A)[..., 0] ** .8
     col = base * (.62 + .38 * ao[..., None])
     r = regs[0][0]; f, co = np.meshgrid(r.fi, r.co, indexing="ij"); co = np.where(co > pt.N / 2, co - pt.N, co); co = np.where(co > pt.N / 2, co - pt.N, co); pxc = T / pt.N; s = np.s_[:Hc, :]
