@@ -40,13 +40,20 @@ export const pasoP2=q=>Math.abs(q.x-108.7)<2.4&&Math.abs(q.z+18.28)<5
 export function peatonal(base){
  if(cache.has(base))return cache.get(base)
  const nodos=new Map(),baja=[]
- for(const [id,q] of base.nodos){
+ // Los identificadores históricos apuntaban al interior del carril.
+ // Conservar los ID y la cota, situar el punto de detención sobre losa.
+ const origenes=new Map(base.nodos)
+ for(const [id,x,z] of [['calle:-61500:302340',-63.24,302.65],['calle:-54557:303493',-53.42,303.49]]){
+  const q=origenes.get(id)
+  if(q&&superficie(x,z)==='acera')origenes.set(id,{...q,x,z})
+ }
+ for(const [id,q] of origenes){
   const salidas=[]
   for(const [dest,l,t] of q.salidas){
-   const b=base.nodos.get(dest)
+   const b=origenes.get(dest)
    const paso=t==='paso'||calzada(id)||calzada(dest)||pasoP2(q)&&pasoP2(b)
    if(!paso&&invade(q,b)){baja.push([id,dest]);continue}
-   salidas.push([dest,l,paso?'paso':t])
+   salidas.push([dest,Math.hypot(q.x-b.x,q.y-b.y,q.z-b.z),paso?'paso':t])
   }
   nodos.set(id,{...q,grupo:undefined,salidas})
  }
