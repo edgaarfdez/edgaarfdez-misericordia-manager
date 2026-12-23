@@ -25,21 +25,47 @@ No hay desplazamiento horizontal: la pendiente transversal de 3.132 secciones de
 
 Las huellas en planta no cambian, así que `bloqueo` y las colisiones por huella siguen valiendo.
 
-## Datos para rutas de NPC
+## Fase 2: archivos nuevos y modificados
 
-`audit/urbano/resultados/puertas.json`: 990 puertas con `id`, `celda`, posición del umbral `x,y,z` (coordenadas de juego), normal exterior `nx,nz`, `ancho` y `salto` respecto a la acera. Si trae `nodo`, hay un recorrido libre comprobado hasta ese nodo peatonal. `portales36.mjs` sigue estimando portales por huella: conviene que lea este archivo. No he tocado la IA.
+| Archivo | Función |
+|---|---|
+| `fachadas_doc.js`, `fachadas_doc.json` | Dibujan las fachadas transcritas de foto. El JSON sale de `audit/urbano/documental/fachadas.txt` con `compilar.py`: se edita el texto, no el JSON |
+| `escaleras.js`, `escaleras.json` | Escalinatas. Registran la plataforma `escalinata` en `altimetria.js`, así que `transitable(x,z)` ya devuelve la cota del peldaño |
+| `muros_doc.json` | Muros y cierres (los dibuja `contencion()` en `escaleras.js`) |
+| `sanfrancisco.js` | Fachada y torre. Sin cambios en atrio, escalinata ni anclaje |
+| `urban.js` | Añade las mallas `Escalinatas` y `Muros_de_contencion` a la superficie |
+| `asiento.js`, `asiento.json`, `lados.json`, `siete.js`, `centro15.js`, `norte22.js`, `calles.json`, `tapados.json` | Ajustes del asiento y ganchos a las fachadas documentadas |
+| `pasos32.json`, `banda33.json`, `anchos34.json` | Regenerados con tus scripts |
 
-`audit/urbano/resultados/asientos.json`: ancla, cota de forjado y plantas bajo la calle principal de cada cuerpo.
+No se ha tocado la IA de los NPC, el tráfico ni la lógica del juego.
+
+## Datos para navegación
+
+`audit/urbano/resultados/navegacion.json` (y `.geojson`, para verlo en un mapa en coordenadas locales):
+
+- `puertas`: posición, umbral, normal, ancho, `estado` y nodo peatonal al que llega. Si hay que rodear, `camino` trae los puntos.
+- `escaleras`: eje, **eje centrado**, ancho, cotas, cada peldaño y sus aristas de red.
+- `muros`: línea, pie, coronación, grosor y puerta. **Son obstáculos.** `bloqueo()` de `movilidad31.mjs` trabaja por huella de edificio y no los conoce: conviene añadirlos. Las aristas que los cruzan ya están descartadas en `pasos32.json`.
+- `aristasBloqueadas`: las 132 de la zona, con nota cuando se explican solas.
+
+`portales36.mjs` sigue estimando portales por huella: conviene que lea `puertas`. Faltan nodos peatonales junto a 54 puertas, sobre todo en G7 y E7.
 
 ## Cómo comprobarlo
 
     npm ci && npm test            # 123 pruebas del proyecto
-    npm run test:urbano           # 4 pruebas de validación urbana, incluida la zona protegida
+    npm run test:urbano           # 10 pruebas de validación urbana, incluida la zona protegida
     npm run auditar:urbano -- salida.json
     node --max-old-space-size=6000 audit/urbano/accesos.mjs puertas.json
     node audit/urbano/visor.mjs . visor.html && python3 audit/urbano/fotos.py visor.html vistas.json carpeta
-    ./audit/urbano/regenerar.sh   # si cambian terreno, huellas o fachadas
+    ./audit/urbano/regenerar.sh   # si cambian terreno, huellas o fachadas; después, accesos.mjs y navegacion.mjs
+    python3 audit/urbano/fotos_comparativa.py visor.html audit/urbano/comparativa.json carpeta   # 21 cámaras fijas
+
+La máscara protegida se configura en `audit/urbano/ambito.json`. Las incidencias aceptadas están en `audit/urbano/conocidos.json`: el validador falla si aparece una nueva.
 
 ## Integración
 
-Los conflictos previsibles están en `urban.js` (función `batch`) y en los tres JSON de navegación: ante la duda, integrar el código y ejecutar `regenerar.sh`. El HTML de la raíz no se ha recompilado en la rama.
+Probado con `git merge-tree`, sin fusionar:
+- `astra/0370-cofradia-cobra-vida` (c4f4618): choca solo `package.json`. Conservar las dos partes: tus scripts y los míos (`test:urbano`, `auditar:urbano`).
+- `astra/movilidad-03612` (8bff7d5): sin conflictos.
+
+Que Git no marque conflicto no garantiza la red: si tu rama cambia la red peatonal o el terreno, ejecuta `regenerar.sh` después de integrar. El HTML de la raíz no se ha recompilado en la rama; va aparte.
