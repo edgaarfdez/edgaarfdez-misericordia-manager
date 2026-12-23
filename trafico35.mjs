@@ -1,3 +1,4 @@
+import {linea} from './linea3612.mjs'
 // Motor continuo de circulación. Las coordenadas de las prolongaciones se
 // obtienen en audit/carriles35.mjs. Horarios y prioridades son de juego.
 import {estacion} from './estacion36.mjs'
@@ -54,7 +55,8 @@ function situar(a,i,s){
 }
 export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
  const autos=[],plazas=[{id:'P2',estado:'libre',auto:null}],plaza=plazas[0]
- const parking=suelo?estacion(ida,suelo,copia?.estacion,red):null
+ const servicioBus=suelo?linea(suelo,copia?.linea):null
+ const parking=suelo?estacion(ida,suelo,copia?.estacion,red,vuelta):null
  if(parking)plazas.push(...parking.plazas)
  const diagnostico={entradas:0,perdidos:0,aparcamientos:0,recogidas:0,bucles:0,alertas:0,servicios:0,reacciones:0,maxCola:0,atasco:0,huérfanos:0}
  let serial=0,t=0,proxima=0,turno=0,salidas=0,servicio=0,previoParking=-Infinity,regreso=null
@@ -79,7 +81,7 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
  }
  function guardar(){
   const lista=autos.map(({p,via,previo,...a})=>({...a}))
-  return {version:1,estacion:parking?.guardar(),lista,serial,t,proxima,turno,salidas,servicio,previoParking:Number.isFinite(previoParking)?previoParking:null,
+  return {version:1,linea:servicioBus?.guardar(),estacion:parking?.guardar(),lista,serial,t,proxima,turno,salidas,servicio,previoParking:Number.isFinite(previoParking)?previoParking:null,
    regreso:regreso&&{...regreso},plaza:{...plaza},diagnostico:{...diagnostico}}
  }
  if(copia?.version===1&&Array.isArray(copia.lista)&&copia.lista.length<=256&&copia.lista.every(a=>
@@ -256,6 +258,7 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
   for(let i=autos.length-1;i>=0;i--)if(autos[i].fin)autos.splice(i,1)
   if(parking){
    const antes=autos.length
+   servicioBus.paso(dt,hora,[...autos,...parking.lista],personas,m.corte)
    parking.paso(dt,hora,autos,m.corte,m.festivo)
    if(autos.length>antes)diagnostico.entradas+=autos.length-antes
    else salidas+=antes-autos.length
@@ -263,5 +266,5 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
   if(diagnostico.entradas-salidas!==autos.length)diagnostico.perdidos++
   if(plaza.auto!=null&&!autos.some(a=>a.id===plaza.auto))diagnostico.huérfanos++
  }
- return {parking,autos,paso,lineas,guardar,diagnostico,plazas,vias:vias35,get salidas(){return salidas}}
+ return {servicioBus,parking,autos,paso,lineas,guardar,diagnostico,plazas,vias:vias35,get salidas(){return salidas}}
 }
