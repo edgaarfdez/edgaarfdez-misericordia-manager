@@ -10,6 +10,7 @@ import {recompilar} from './material.js'
 import {hornearOndas,recompilarAgua} from './agua.js'
 import {crearArbolado} from './arboles.js'
 import {resolver} from './presets.mjs'
+import {instalarFocos} from './focos.js'
 // Invierno, primavera, verano y otoño: tinte moderado sobre el color de cada copa y pradera
 const TINTE=[[.98,.86,.74],[1.02,1.08,.86],[.98,1.02,.90],[1.34,.92,.58]]
 const MENU={fecha:new Date(Date.UTC(2027,2,25)),hora:18.6,nubes:.30,lluvia:0,clima:0,viento:.25}
@@ -20,7 +21,7 @@ export function motor(renderer,scene,{suelo}){
  const cerca=new T.DirectionalLight(),lejos=new T.DirectionalLight(),hemi=new T.HemisphereLight()
  for(const l of [cerca,lejos]){l.castShadow=true;l.shadow.autoUpdate=false;l.name='Sol';scene.add(l,l.target)}
  scene.add(hemi)
- ruidoBase();cargarMapas();hornearOndas(renderer)
+ ruidoBase();cargarMapas();hornearOndas(renderer);instalarFocos()
  const cielo=crearCielo(renderer,scene,cerca,lejos,hemi),post=crearPost(renderer),arbolado=crearArbolado(scene)
  const lote={cerca:{x:1e9,z:0,h:0},lejos:{x:1e9,z:0,h:0}},dirS=new T.Vector3()
  let sucias=true,ultimaS=-1e9,ultimoEquipo=-1e9,hijos=0,ajustes=resolver('high')
@@ -102,7 +103,7 @@ export function motor(renderer,scene,{suelo}){
   return cambio
  }
  const pintar=(camera,metros)=>post.pintar(scene,camera,{exp:estado.exposicion,night:estado.noche,metros})
- return {cerca,lejos,hemi,estado,ajustar,fotograma,pintar,cielo,post,arbolado,ensuciar(){sucias=true},get ajustes(){return ajustes},
+ return {cerca,lejos,hemi,estado,ajustar,fotograma,pintar,cielo,post,arbolado,get mapas(){return mapas},ensuciar(){sucias=true},get ajustes(){return ajustes},
   informe(){const t=texturasActuales();return {texturas:t&&{lado:t.n,ms:Math.round(t.ms),MB:+(t.bytes/1048576).toFixed(1)},mapasMB:+(mapas.bytes/1048576).toFixed(1),postMB:+(post.bytes/1048576).toFixed(1),
    sombrasMB:+([cerca,lejos].reduce((s,l)=>s+(l.shadow.map?l.shadow.mapSize.x**2*8:0),0)/1048576).toFixed(1),faroles:totalFaroles(),arbolado:arbolado.total,calidad:{...calidad},estado:{...estado,dirLuz:estado.dirLuz?.toArray()}}}}
 }
