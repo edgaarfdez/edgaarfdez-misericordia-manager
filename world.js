@@ -5,7 +5,8 @@ import {paseo32} from './paseo32'
 import {motor} from './grafico/motor'
 import {revestir} from './grafico/revestir'
 import {crearLente} from './grafico/camara'
-import {ambiente,atmosfera} from './ambiente31'
+import {ambiente} from './ambiente31'
+import {lluvia} from './grafico/lluvia'
 import {recorrido29} from './recorrido29.mjs'
 import {setTide} from './landro'
 import {frame} from './bounds.mjs'
@@ -221,7 +222,7 @@ export function world(canvas, onSelect, marker) {
     const aj = grafico.ajustar(["low", "medium", "high", "ultra"][level], opciones);
     ratio = Math.min(devicePixelRatio, aj.dpr, Math.sqrt(aj.tope / innerWidth / innerHeight)) * aj.escala;
     renderer.setPixelRatio(ratio);
-    city.ajustes = aj;
+    city.ajustes = { fino: aj.fino, alcance: aj.alcance, progresivo: location.hash.includes('captura') ? 0 : 9, reserva: [8, 12, 20, 32][aj.nivel] };
     resize();
   }
   const eye=new T.PerspectiveCamera(64,1,.045,34),fill=new T.PointLight(0xfff8ec,0,14)
@@ -506,11 +507,12 @@ export function world(canvas, onSelect, marker) {
     ambiente.oscuridad=grafico.estado.noche;ambiente.humedad=grafico.estado.lluvia
     const alturaMar=setTide(reduce?0:t,night,level,dt)
     if(ambiente.transicionMar&&!menu&&!inside)wake()
-    atmosfera(scene,f.x,now.y,f.z,v,reduce?0:t,level,!menu&&!inside)
+    lluvia(scene,{x:f.x,y:now.y,z:f.z,v,persp,ojo:activa.position,visible:!menu&&!inside})
     if(!menu&&!reduce&&!inside&&(ambiente.lluvia||Math.abs(now.z-314)<256&&now.x>-585&&now.x<420)&&!tideTimer){
       tideTimer=setTimeout(()=>{tideTimer=0;wake()},level>1?80:level?145:240)
     }
-    if(city.update(f.x,f.z,v,level,f.radius))grafico.ensuciar();
+    if(city.update(f.x,f.z,v,level,f.radius*(city.ajustes?.alcance??1)))grafico.ensuciar();
+    if(city.pendiente)wake();
     if(roofs.update(dt,{a,elev:e})){grafico.ensuciar();wake()}
     const detalle=sincronizarCapilla(roofs.activo('capilla'),night,level)
     canvas.dataset.interior=detalle?'modulo':'base'

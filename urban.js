@@ -534,6 +534,7 @@ function district(rows, fine) {
 }
 export const ANCLAS = new Map();
 export function urban(scene) {
+  const api = { ajustes: null, pendiente: false }
   let zoomBridge;const coast=new Map()
   const zona=barrio(scene,batch);
   const tiles = new Map(),
@@ -544,7 +545,7 @@ export function urban(scene) {
   function retirar(key,m){
     scene.remove(m)
     reserva.set(key+':'+m.userData.fine,m)
-    if(reserva.size>12){
+    if(reserva.size>(api.ajustes?.reserva??12)){
       const [id,viejo]=reserva.entries().next().value
       reserva.delete(id)
       viejo.geometry.dispose()
@@ -636,10 +637,13 @@ export function urban(scene) {
     if(zoomBridge)zoomBridge.visible=high
     fixed[1].visible=visible&&!high
     let changed = false;
-    for (let [key, t] of tiles) {
+    const A=api.ajustes,plazo=A?.progresivo?performance.now()+A.progresivo:Infinity;api.pendiente=false
+    // Las manzanas más próximas se generan primero; el resto entra en los fotogramas siguientes, sin parones
+    const orden=A?.progresivo?[...tiles].sort((p,q)=>Math.hypot(p[1].x-x,p[1].z-z)-Math.hypot(q[1].x-x,q[1].z-z)):tiles
+    for (let [key, t] of orden) {
       let dist = Math.hypot(t.x - x, t.z - z),
         old = active.get(key),
-        fine = dist < (level ? 118 : 85) + (old?.userData.fine ? 30 : 0) && v < (level ? 190 : 115) + (old?.userData.fine ? 25 : 0) + (level && dist<95 ? (95-dist)*.72 : 0);
+        fine = A?.fino ? dist < A.fino[0] + (old?.userData.fine ? 30 : 0) && v < A.fino[1] + (old?.userData.fine ? 25 : 0) : dist < (level ? 118 : 85) + (old?.userData.fine ? 30 : 0) && v < (level ? 190 : 115) + (old?.userData.fine ? 25 : 0) + (level && dist<95 ? (95-dist)*.72 : 0);
       if (dist > 135 + radius + (old ? 26 : 0)) {
         if (old) {
           retirar(key,old)
@@ -649,6 +653,7 @@ export function urban(scene) {
         continue;
       }
       if (old?.userData.fine === fine) continue;
+      if (performance.now() > plazo && !reserva.has(key+':'+fine)) { api.pendiente = true; continue }
       const id=key+':'+fine
       let m=reserva.get(id)
       if(m)reserva.delete(id)
@@ -675,7 +680,7 @@ export function urban(scene) {
     }
     return g
   }
-  return {
+  return Object.assign(api, {
     update,cutaway,santaInterior,redPeatonal,
     part:(id,name)=>parts.get(id+':'+name),
     active,
@@ -695,7 +700,7 @@ export function urban(scene) {
             : Math.hypot(u - x, v - z) < (i === 2 ? 6 : 23)),
       );
     },
-  };
+  });
 }
 import itinerary from "./sectores/itinerario.json";
 export const routePath = itinerary.points;

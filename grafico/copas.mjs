@@ -33,20 +33,20 @@ export function anotarTronco(x,y0,z,y1,r,copa){
  troncos.push({x,y0,z,y1,r,copa});copas.version++
 }
 // Devuelve {pos,rgb} sin las copas. Si no hay ninguna, devuelve los mismos arrays.
-export function extraerCopas({pos,rgb}){
+export function extraerCopas({pos,rgb},matorral=false){
  const h=[],t=[],n=pos.length/9
- for(let i=0;i<n;i++){const k=clave(rgb[i*9],rgb[i*9+1],rgb[i*9+2]);if(H.has(k))h.push(i);else if(T.has(k))t.push(i)}
+ for(let i=0;i<n;i++){const k=clave(rgb[i*9],rgb[i*9+1],rgb[i*9+2]);if(H.has(k)||matorral&&rgb[i*9+1]>rgb[i*9]*1.15&&rgb[i*9+1]>rgb[i*9+2]*1.8)h.push(i);else if(T.has(k))t.push(i)}
  if(h.length<8)return {pos,rgb,copas:0}
  const fuera=new Set(),nuevas=[]
  for(const c of componentes(pos,h)){
   const [w,al,d]=c.d,r=(w+d)/2
   // Volumen de copa, no césped, seto recortado ni jardinera
-  if(c.t.length<12||al<.7||w<.6||d<.6||Math.max(w,d)>14||al>12||Math.max(w,d)/Math.min(w,d)>1.9||al/r<.35)continue
+  if(c.t.length<12||al<(matorral?.5:.7)||w<.6||d<.6||Math.max(w,d)>14||al>12||Math.max(w,d)/Math.min(w,d)>1.9||al/r<.35)continue
   let R=0,G=0,B=0;for(const q of c.t){R+=rgb[q*9];G+=rgb[q*9+1];B+=rgb[q*9+2]}
   const m=c.t.length,s=v=>Math.round(255*(v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055))
   const color=s(R/m)<<16|s(G/m)<<8|s(B/m)
   nuevas.push(c);for(const q of c.t)fuera.add(q)
-  anotarCopa(...c.c,w/2,al/2,d/2,color,0)
+  anotarCopa(...c.c,w/2*(matorral?1.2:1),al/2*(matorral?1.25:1),d/2*(matorral?1.2:1),color,matorral?1:0)
  }
  if(!nuevas.length)return {pos,rgb,copas:0}
  for(const c of componentes(pos,t)){

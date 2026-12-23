@@ -3,7 +3,7 @@ import * as T from 'three'
 import {inflateSync} from 'fflate'
 import binario from './mapas.bin'
 import {U} from './comun.js'
-import {farolas38} from '../fachadas35.js'
+import {farolas38,escaparates38} from '../fachadas35.js'
 const N=1024
 export let mapas=null
 const medio=T.DataUtils.toHalfFloat
@@ -30,7 +30,7 @@ export const focos=[]
 const MAX=1024,CEL=160
 let version=-1,tl,tc
 export function actualizarFaroles(){
- const v=farolas38.version+focos.length*1e5
+ const v=farolas38.version+focos.length*1e4+escaparates38.version*1e6
  if(v===version)return false
  version=v
  if(!tl){
@@ -45,6 +45,11 @@ export function actualizarFaroles(){
   lista.push([f.x,f.y,f.z,17,1*(24+7*k),.60*(24+7*k)*(.94+.16*k),.27*(24+7*k)*(.85+.5*k),1])
  }
  for(const f of focos)lista.push([f.x,f.y,f.z,f.alcance,...f.color,-1])
+ for(const f of escaparates38.values()){
+  // La luz sale hacia la calle: se elige el lado de la fachada que no está edificado
+  const s=mapas.edificado(f.x+f.nx*1.4,f.z+f.nz*1.4)<=mapas.edificado(f.x-f.nx*1.4,f.z-f.nz*1.4)?1:-1,k=Math.abs(Math.sin(f.x*3.1+f.z*5.7)*437.5)%1
+  lista.push([f.x+s*f.nx*.45,f.y,f.z+s*f.nz*.45,7.5,4.6,(3.1+.9*k),(1.6+1.7*k),2])
+ }
  lista.length=Math.min(lista.length,MAX)
  lista.forEach((l,i)=>{a.set(l.slice(0,4),i*4);a.set(l.slice(4),(MAX+i)*4)})
  const celdas=new Map()
@@ -53,7 +58,7 @@ export function actualizarFaroles(){
   for(let z=Math.max(0,z0);z<=Math.min(CEL-1,z1);z++)for(let x=Math.max(0,x0);x<=Math.min(CEL-1,x1);x++){
    const cx=Math.max(x*8-640,Math.min(l[0],x*8-632)),cz=Math.max(z*8-240,Math.min(l[2],z*8-232)),d=Math.hypot(cx-l[0],cz-l[2])
    if(d>=r)continue
-   const k=z*CEL+x;(celdas.get(k)??celdas.set(k,[]).get(k)).push([(l[7]<0?-6:0)+Math.hypot(x*8-636-l[0],z*8-236-l[2]),i])
+   const k=z*CEL+x;(celdas.get(k)??celdas.set(k,[]).get(k)).push([(l[7]<0?-6:l[7]>1?5:0)+Math.hypot(x*8-636-l[0],z*8-236-l[2]),i])
   }
  })
  for(const [k,q] of celdas){q.sort((m,n)=>m[0]-n[0]);q.slice(0,4).forEach(([,i],j)=>{c[k*4+j]=i+1})}

@@ -68,7 +68,7 @@ export function materialAgua(){
    vec3 barro=mix(vec3(.150,.122,.085),vec3(.285,.245,.175),smoothstep(-.1,-.6,calado))*A.rgb*2.;
    barro=mix(barro,vec3(.060,.070,.030),alga*.65);
    diffuseColor.rgb=mix(agua,barro,seco38);rugA=mix(rugA,mix(.72,.20,humedo*.85),seco38);
-   vec2 riz=(B.xy-.5)*1.2+vec2(cos(dot(p,vec2(6.1,2.2))+r2.r*7.))*.10;
+   vec2 riz=((B.xy-.5)*1.2+vec2(cos(dot(p,vec2(5.1,2.2))+r2.r*15.))*.09)*(1.-smoothstep(.05,.4,px));
    nA=normalize(mix(nA,normalize(vec3(riz.x,1.,riz.y)),seco38));
   }`)
   .replace('#include <roughnessmap_fragment>','float roughnessFactor=rugA;')

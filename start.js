@@ -1,5 +1,6 @@
 import {centro,etiquetas} from './centro37'
 import {opciones35} from './opciones35.js'
+import {opciones38} from './opciones38.js'
 import {gestionar,textos} from './gestion33'
 let personaActual
 import {ambiente} from './ambiente31'
@@ -787,23 +788,7 @@ function open(id) {
         settings();
         open(id);
       };
-      let q = field(
-        t("Calidad gráfica", "Calidade gráfica"),
-        prefs.q,
-        "select",
-        [
-          ["auto", "Auto"],
-          ["high", "Alta"],
-          ["medium", "Media"],
-          ["low", t("Baja", "Baixa")],
-          ["ultra", "Ultra"],
-        ],
-      );
-      q.onchange = () => {
-        prefs.q = q.value;
-        prefs.perfil35="custom";game.quality(q.value,prefs);
-        settings();
-      };
+      opciones38({prefs,field,game,settings,open,id,t});
       action(
         (prefs.reduce ? "✓ " : "") +
           t("Reducir movimiento", "Reducir movemento"),
@@ -931,6 +916,7 @@ function open(id) {
       action(t('Retablo e imágenes','Retablo e imaxes'),()=>{game.pose('altar');close()},'altar35')
       action('Ecce-Homo',()=>{game.pose('titular-ecce');close()},'ecce35')
       action(t('Nuestra Señora de la Clemencia','Nosa Señora da Clemencia'),()=>{game.pose('titular-clemencia');close()},'clemencia35')
+      opciones38({prefs,field,game,settings,open,id,t})
       opciones35({prefs,field,game,settings,open,t})
       const marea=field(t("Marea simulada","Marea simulada"),ambiente.marea??"auto","select",[["auto","Ciclo semidiurno"],["alta","Pleamar"],["media","Media"],["baja","Bajamar"]])
       marea.dataset.id="marea3610";marea.onchange=()=>{ambiente.marea=marea.value;game.illuminate(game.night)}
@@ -1289,6 +1275,7 @@ try {
     pin,
   );
   game.quality(prefs.q,prefs);
+  if(prefs.camara38)game.camara(prefs.camara38);
   game.reduce(prefs.reduce);
   enter(true);
 } catch (e) {

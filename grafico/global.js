@@ -19,10 +19,10 @@ export const COMUN38=/* glsl */`
  float ign38(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
  vec2 vogel38(int i,float n,float g){float r=sqrt((float(i)+.5)/n),a=float(i)*2.39996+g;return r*vec2(cos(a),sin(a));}
  float nubes38(vec2 p){ // campo de nubes que se desplaza con el viento, 0 claro – 1 cubierto
-  vec2 q=(p+vec2(2.6,1.1)*tiempo38*(.6+clima38.w*3.))/2300.;
+  vec2 q=(p+vec2(2.6,1.1)*tiempo38*(.6+clima38.w*3.))/3900.;
   vec4 a=texture2D(ruido38,q),b=texture2D(ruido38,q*3.1+a.xy*.04);
-  float d=.62*a.r+.26*b.g+.12*b.b,c=luz38.w;
-  return smoothstep(.80-.66*c,1.02-.60*c,d+.10);}
+  float d=.66*a.r+.24*b.g+.10*b.b,c=luz38.w;
+  return smoothstep(.70-.60*c,1.14-.62*c,d+.05);}
  float visible38(vec3 p,vec3 n){ // fracción de cielo libre según la altura sobre la calle
   vec2 uv=plano38(p.xz+n.xz*1.1);
   vec4 v=texture2D(vis38,uv);float h=max(0.,p.y-texture2D(suelo38,plano38(p.xz)).r);
@@ -37,17 +37,20 @@ const SOMBRA=/* glsl */`
  #endif
  float blanda38(sampler2D m,vec2 tam,float sesgo,vec4 c,float metros){
   c.xyz/=c.w;c.z+=sesgo;
+  // Plano del receptor: en una pared rasante cada muestra se compara con la cota de su propio punto
+  vec3 ax=dFdx(c.xyz),ay=dFdy(c.xyz);float det=ax.x*ay.y-ax.y*ay.x;
+  vec2 pl=abs(det)>1e-14?vec2(ay.y*ax.z-ax.y*ay.z,ax.x*ay.z-ay.x*ax.z)/det:vec2(0.);pl=clamp(pl,vec2(-1.6),vec2(1.6));
   float g=6.2831853*ign38(gl_FragCoord.xy);vec2 px=1./tam;float n=float(MUESTRAS38);
   #if MUESTRAS38 > 5
-   float b=0.,k=0.,busca=clamp(1.1/metros,2.,14.)*penumbra38;
-   for(int i=0;i<8;i++){float d=unpackRGBAToDepth(texture2D(m,c.xy+vogel38(i,8.,g)*busca*px));if(d<c.z){b+=d;k+=1.;}}
-   if(k<.5)return 1.;
-   float dist=(c.z-b/k)*sombra38.x,pen=clamp(dist*.019*penumbra38/metros,1.6,busca);
+   float b=0.,k=0.,busca=clamp(.55/metros,2.,11.)*penumbra38;
+   for(int i=0;i<8;i++){vec2 o=vogel38(i,8.,g)*busca*px;float d=unpackRGBAToDepth(texture2D(m,c.xy+o));if(d<c.z+min(0.,dot(o,pl))-.00004){b+=d;k+=1.;}}
+   // Sin bloqueador en la búsqueda se filtra igual con radio mínimo: un barrote fino no pierde su sombra a trozos
+   float dist=k>.5?(c.z-b/k)*sombra38.x:0.,pen=clamp(dist*.015*penumbra38/metros,1.9,busca);
   #else
    float pen=1.4;
   #endif
   float s=0.;
-  for(int i=0;i<MUESTRAS38;i++)s+=step(c.z,unpackRGBAToDepth(texture2D(m,c.xy+vogel38(i,n,g)*pen*px)));
+  for(int i=0;i<MUESTRAS38;i++){vec2 o=vogel38(i,n,g)*pen*px;s+=step(c.z+min(0.,dot(o,pl)),unpackRGBAToDepth(texture2D(m,c.xy+o)));}
   return s/n;}
  float solar38(vec4 a,vec4 b,DirectionalLightShadow A,DirectionalLightShadow B){
   vec3 p=a.xyz/a.w,q=b.xyz/b.w;float s=1.;
@@ -101,7 +104,8 @@ C.lights_fragment_begin=C.lights_fragment_begin.slice(0,ini)+`
    if(d2>alc)continue;
    float d=sqrt(d2);L/=d;float corte=1.-d2/alc;
    directLight.direction=normalize((viewMatrix*vec4(L,0.)).xyz);
-   float haz=B.w<0.?smoothstep(-.05,.55,-L.y):mix(.30,1.,smoothstep(-.15,.55,L.y));
+   if(B.w>1.5)B.rgb*=smoothstep(8.3,9.2,luz38.y)*(1.-smoothstep(20.3,21.6,luz38.y));
+   float haz=B.w>1.5?1.:B.w<0.?smoothstep(-.05,.55,-L.y):mix(.30,1.,smoothstep(-.15,.55,L.y));
    directLight.color=B.rgb*(corte*corte*haz*luz38.z/(d2+1.1));directLight.visible=true;
    RE_Direct(directLight,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);
   }
@@ -125,7 +129,9 @@ C.aomap_fragment=C.aomap_fragment+`
    float oe38=clamp(vis38f*1.25+.8*max(0.,(vec4(reflect(-geometryViewDir,geometryNormal),0.)*viewMatrix).y)-.15,0.,1.);
    reflectedLight.indirectSpecular*=oe38*mix(1.,ao38,.8);
   #else
-   reflectedLight.indirectDiffuse*=mix(.2,1.,vis38f);
+   // Materiales sencillos (personas, mobiliario): la misma luz de cielo y rebote, sin mapa de entorno
+   vec3 cie38=mix(horizonte38*.42+solCol38*max(0.,solDir38.y)*.05,mix(horizonte38,cenit38,.45),.5+.5*normalM38.y);
+   reflectedLight.indirectDiffuse=(reflectedLight.indirectDiffuse+diffuseColor.rgb*cie38*1.15)*mix(.25,1.,vis38f);
   #endif
  }
 #endif

@@ -41,11 +41,12 @@ const FRAG_P=/* glsl */`
 `
 const FRAG=/* glsl */`
  {
-  int capa=int(vCapa38.x+.5);
+  // Los códigos llegan interpolados: se redondean para que la semilla de cada estancia sea exacta
+  vec4 cod=floor(vCapa38+.5);int capa=int(cod.x);
   vec3 N=normalize(vNorm38);if(!gl_FrontFacing)N=-N;nor38=N;
   vec3 P=vMundo38,V=isOrthographic?vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(cameraPosition-P);
   vec2 huv=plano38(P.xz);vec4 terr=texture2D(suelo38,huv);
-  float sobre=P.y-terr.r,noche=luz38.x,hora=luz38.y,sem=vCapa38.w;
+  float sobre=P.y-terr.r,noche=luz38.x,hora=luz38.y,sem=cod.w;
   float arriba=smoothstep(.45,.9,N.y),pared=1.-smoothstep(.30,.6,abs(N.y));
   float film=clima38.x*mix(.42,1.,arriba)*step(-.2,N.y),charco=clima38.y;
   vec3 base=diffuseColor.rgb;
@@ -122,7 +123,7 @@ const FRAG=/* glsl */`
    esp38=max(esp38,film*arriba*(capa==5||capa==6||capa==7||capa==2?.32:.0)*smoothstep(.9,.4,rug38));
   }else if(capa==32||capa==33){
    // Vidrio: reflejo físico, estancia con profundidad, visillo, persiana y horario
-   vec2 dim=max(vec2(vCapa38.y,vCapa38.z)/20.,vec2(.2)),v=vEsq38;float turno=sem/255.;
+   vec2 dim=max(vec2(cod.y,cod.z)/20.,vec2(.2)),v=vEsq38;float turno=sem/255.;
    vec3 tg=normalize(vec3(N.z,0.,-N.x));vec3 rd=vec3(dot(-V,tg),-V.y,dot(-V,N));
    float fin=21.1+4.35*turno;
    float ocup=smoothstep(5.5+3.2*turno,6.+3.2*turno,hora)*(1.-smoothstep(fin,fin+.25,hora));
@@ -138,8 +139,8 @@ const FRAG=/* glsl */`
    }else{ // visillo recogido o corrido, con pliegues
     float tipo=az38(sem+21.),abre=tipo<.34?.0:tipo<.7?.26:.52;
     float tela=smoothstep(abre-.02,abre+.02,abs(v.x-.5)*-1.+.5<abre?1.:0.);
-    float pl=.80+.2*sin(v.x*dim.x*46.+sem);
-    vec3 vis=vec3(.80,.78,.73)*pl*(.085*(1.-noche)+luz*.30);
+    float pl=.90+.10*sin(v.x*dim.x*34.+sem)*smoothstep(.02,.004,fwidth(v.x*dim.x));
+    vec3 vis=vec3(.80,.78,.73)*pl*(.115*(1.-noche)+luz*.30);
     dentro=mix(dentro,vis,tela*.86);
    }
    float cierre=com?1.-tienda:(1.-ocup)*step(.39,turno)*step(.5,noche+.4);
@@ -159,8 +160,8 @@ const FRAG=/* glsl */`
    float g=texture2D(ruido38,vUv38*.9).a;base*=estacion38*(.78+.5*g)*(1.-.18*film);rug38=.82-.3*film;
    nor38=normalize(N+(texture2D(ruido38,vUv38*1.3).rgb-.5)*.7);oc38=.62+.38*g;
   }else{ // pintura vial gastada por el paso
-   float d=smoothstep(.40,.60,texture2D(ruido38,vUv38*.42).b*.55+texture2D(ruido38,vUv38*1.7).a*.45);
-   base=mix(vec3(.105,.11,.118),base*.86,.40+.60*d);rug38=mix(.8,.26,film);base*=1.-.18*film;
+   vec4 As=texture(texA38,vec3(vUv38/2.5,5.));float d=smoothstep(.34,.62,As.a*.55+texture2D(ruido38,vUv38*.31).b*.45+.10);
+   base=mix(vec3(.105,.11,.118)*As.rgb*2.,base*.84,.16+.84*d);rug38=mix(.8,.26,film);base*=1.-.18*film;
   }
   diffuseColor.rgb=max(base,vec3(0.));
  }

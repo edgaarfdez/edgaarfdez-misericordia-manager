@@ -2,7 +2,7 @@
 // El color documentado de cada fachada sigue mandando: aquí solo se decide de qué está hecha la superficie.
 import * as T from 'three'
 import {N,VIDRIO,ESCAPARATE,LUMINARIA,HOJA,PINTURA} from './capas.mjs'
-import {superficieLote,farolas38} from '../fachadas35.js'
+import {superficieLote,registrarEscaparate} from '../fachadas35.js'
 import fachadas from '../fachadas_doc.json'
 const s8=new T.Color()
 const cache=new Map()
@@ -120,6 +120,7 @@ export function vestir(g,{contexto='edificio',id}={}){
    w=Math.hypot(x1-x0,z1-z0)
    // La semilla sale de la caja del vano: sus dos triángulos y sus dos caras comparten estancia y turno
    semilla=azar(Math.round((x0+x1)*5)*73856093^Math.round(y0*7)*19349663^Math.round((z0+z1)*5)*83492791)&255
+   if(k===ESCAPARATE&&w>1&&alto>1&&any<.1)registrarEscaparate((x0+x1)/2,y0+alto*.62,(z0+z1)/2,nx,nz)
   }else semilla=lote?lote&255:azar(Math.round(p[i]/11)*73856093^Math.round(p[i+2]/11)*83492791)&255
   for(let j=0;j<3;j++){
    const v=t+j,m=i+3*j
@@ -132,4 +133,3 @@ export function vestir(g,{contexto='edificio',id}={}){
  g.setAttribute('uv38',new T.BufferAttribute(uv,2))
  return g
 }
-export {farolas38}

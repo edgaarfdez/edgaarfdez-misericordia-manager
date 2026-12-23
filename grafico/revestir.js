@@ -4,6 +4,7 @@ import * as T from 'three'
 import {vestir} from './superficies.js'
 import {material38} from './material.js'
 import {N} from './capas.mjs'
+import {extraerCopas} from './copas.mjs'
 const FIJAS={stone:[N.silleria,0xbea588],roof:[N.pizarra,0x3a4047],walk:[N.losa,0xb1a99d],floor:[N.losa,0x9e9388],road:[N.asfalto,0x5b5d63],grass:[N.cesped,0x759152]}
 const FUERA=new Set(['inside','nave','ribs','grille','ceiling','EcceHomo','Clemencia','Sacristia','Casa_Hermandad_y_ensayo','ArcoEntrada','ArcoAltar','detail'])
 export function revestir(groups){
@@ -25,6 +26,10 @@ export function revestir(groups){
    const geo=new T.BufferGeometry()
    for(const k of ['position','normal','uv'])if(src.attributes[k])geo.setAttribute(k,src.attributes[k])
    geo.setAttribute('color',new T.BufferAttribute(color,3))
+   if(clave==='town'&&!fija){ // los setos de la capilla se dibujan como follaje, en su mismo sitio
+    const r=extraerCopas({pos:Array.from(P.array),rgb:Array.from(color)},true)
+    if(r.copas){for(const k of ['normal','uv'])geo.deleteAttribute(k);geo.setAttribute('position',new T.Float32BufferAttribute(r.pos,3));geo.setAttribute('color',new T.Float32BufferAttribute(r.rgb,3));geo.computeVertexNormals()}
+   }
    // Normal por cara: el despiece de piedra se orienta con el paño, no con el sombreado suavizado
    const plano=geo.clone();plano.deleteAttribute('normal');plano.computeVertexNormals()
    vestir(plano,{contexto:clave==='terrain'||clave==='streets'?'pavimento':'piedra',id:'capilla'})

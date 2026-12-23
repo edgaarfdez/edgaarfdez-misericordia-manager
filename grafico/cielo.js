@@ -69,7 +69,7 @@ export function crearCielo(renderer,scene,sol1,sol2,hemi){
    estado.nubes=j.nubes;estado.lluvia=j.lluvia;estado.pelicula=j.lluvia>.05?1:0;estado.charco=j.lluvia>.05?Math.min(1,.25+j.lluvia):0;dm=0}
   const primera=estado.min==null;estado.min=min
   const k=primera?1:Math.min(1,Math.max(1-Math.exp(-dt*.55),1-Math.exp(-dm*.12)))
-  if(primera&&j.lluvia>.05){estado.pelicula=1;estado.charco=Math.min(1,.25+j.lluvia)}
+  if(primera){estado.pelicula=j.lluvia>.05?1:0;estado.charco=j.lluvia>.05?Math.min(1,.25+j.lluvia):0}
   estado.nubes+=(j.nubes-estado.nubes)*k;estado.lluvia+=(j.lluvia-estado.lluvia)*k
   estado.alt=s.alt;estado.az=s.az
   if(dm>0)mojar(estado,{lluvia:j.lluvia,nubes:j.nubes,viento:j.viento,alt:s.alt},dm)

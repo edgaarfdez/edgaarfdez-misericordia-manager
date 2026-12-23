@@ -60,6 +60,13 @@ function registrarFarola(x,y,z){
  if(f){f.y=Math.max(f.y,y);return}
  farolas38.set(k,{x,y,z});farolas38.version++
 }
+// Escaparates: un punto de luz por local, encendido solo en horario comercial.
+export const escaparates38=new Map()
+escaparates38.version=0
+export function registrarEscaparate(x,y,z,nx,nz){
+ const k=Math.round(x/3.5)+','+Math.round(z/3.5)
+ if(!escaparates38.has(k)){escaparates38.set(k,{x,y,z,nx,nz});escaparates38.version++}
+}
 export function superficieLote(g){
  const {position,normal,color}=g.attributes
  const p=position.array,c=color.array,n=normal.array
