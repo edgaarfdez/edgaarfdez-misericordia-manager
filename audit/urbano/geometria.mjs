@@ -1,6 +1,7 @@
 // Lectura de la geometría final de cada inmueble (la misma que dibuja el juego) y extracción de huecos.
 // No depende de los generadores: reconoce puertas y ventanas por el material con que se dibujan.
 import * as T from 'three'
+import {readFileSync} from 'node:fs'
 const hex=c=>{const k=new T.Color(c);return [k.r,k.g,k.b].map(v=>Math.round(v*4095)).join()}
 const mapa=(l,t,m)=>l.forEach(c=>m.set(hex(c),t))
 export const TIPOS=new Map()
@@ -10,6 +11,10 @@ mapa([0x35444a,0x456175,0x50687a,0x475159,0x35434d,0x69808a,0x536670,0x283544,0x
 mapa([0x5b453a,0x513f36,0x52483f,0x503b31,0x4c4039,0x553928,0x322c25,0x633922,0x564135,0x70472e,0x49443e,0x4c3021,0x345f51,0x6a7075,
  0x776a5d,0x959b99,0x253741,0x363838,0x777e81,0x766c62,0x71665d,0x3f4a4c],'puerta',TIPOS)
 mapa([0x40525b,0x344954,0x303a3e,0x777b79,0x958f83],'bajo',TIPOS)
+// Puertas y contraventanas con el color real de la foto (fachadas_doc.json reserva para ellas un tono que ningún muro usa).
+for(const d of Object.values(JSON.parse(readFileSync(new URL('../../fachadas_doc.json',import.meta.url)))))for(const q of d.l){
+ if(q.puerta!=null)mapa([q.puerta],'puerta',TIPOS)
+}
 export function triangulos(obj){
  const out=[]
  obj.updateMatrixWorld(true)

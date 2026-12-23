@@ -1,12 +1,13 @@
 import lotes from './siete.json'
 import {asentar,frente,zocaloCalle,umbral,cuerpos} from './asiento'
+import {documentada,muro} from './fachadas_doc'
 import * as T from 'three'
 import {dress} from './canteria'
 const blanco=0xf9f6ec, granito=0xb9a999, hierro=0x32353a, pizarra=0x505560
 export function parcela(b,id,H,fine){
  if(!lotes[id])return false
  const previa=b.cota,filas=cuerpos(id,lotes[id])
- for(const fila of filas){
+ for(const [orden,fila] of filas.entries()){
   const {p,h,s,r,c,t,i}=fila
   const torre=t==='torre',villa=t==='palacio', teatro=t==='teatro', arco=t==='canteria'
   const step=villa?4.2:torre?2.85:teatro?3.65:3.04
@@ -29,12 +30,13 @@ export function parcela(b,id,H,fine){
    const pos=(l,y,d)=>[x+C*l+S*d,y,z+S*l-C*d]
    const box=(l,y,d,w,hh,depth,col)=>b.block(...pos(l,y,d),w,hh,depth,col,a)
    const panel=(l,y,d,w,hh,col)=>b.quad(pos(l-w/2,y,d),pos(l+w/2,y,d),pos(l+w/2,y+hh,d),pos(l-w/2,y+hh,d),col)
-   b.quad([x,H(z)-.65,z],[u,H(v)-.65,v],[u,top,v],[x,top,z],c)
+   b.quad([x,H(z)-.65,z],[u,H(v)-.65,v],[u,top,v],[x,top,z],muro(id,orden,j,c))
    if(!s[j]||L<1.18)return
    const front=s[j]===2,wood=[47,48,53,60,61,72].includes(i)?0x71433a:[52,80,81].includes(i)?0x426658:blanco
    const n=Math.max(1,Math.round(L/(villa?3.65:torre?3.24:t==='franja'?3.8:2.56))),w=L/n
    const g=t==='galeria'&&front
    const F=frente(b,x,z,u,v,base,step,h),calleB=t==='torre'?.8:.72
+   if(documentada(b,id,orden,j,{pt:pos,F,L,h,step,top,a},fine))return
    zocaloCalle(b,pos,F,.014,granito,.45,calleB)
    if(fine){
     box(L/2,top-.24,.095,L,.21,.26,torre?granito:blanco)

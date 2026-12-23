@@ -1,4 +1,5 @@
 import {asentar,frente,zocaloCalle,umbral,cuerpos as revisar,principal} from './asiento'
+import {documentada,muro} from './fachadas_doc'
 import {fachadaCentro,retorno,lateralGaleria,losa} from './frentes30'
 import {rigido} from './altimetria'
 import {casa21,export21} from './chamorro'
@@ -34,7 +35,7 @@ const forjado=(id,f,H)=>f.t==='mercado'?0:cima(id,f,H)-f.h*paso(id,f)-(south[id]
 function cuerpo(b,id,H,fine,part,cuerpos){
  const propia=part||stock[id]||lotes[id]||fg[id]||casco[id]
  if(!propia)return false
- const row=part||revisar(id,[propia])[0]
+ const row=part||revisar(id,[propia])[0],orden=cuerpos?cuerpos.indexOf(row):0
  const {p,s,r,c,t,i,h}=row,market=t==='mercado',town=t==='concello',lib=t==='biblioteca'
  const step=paso(id,row),base=H((p[0][1]+p[1][1])/2),top=cima(id,row,H),suelo0=forjado(id,row,H)
  if(t!=='muralla')asentar(b,id,row,cuerpos||[row],f=>forjado(id,f,H),step)
@@ -57,7 +58,7 @@ function cuerpo(b,id,H,fine,part,cuerpos){
   const band=(y,d,hh,col)=>box(L/2,y,d/2,L,hh,d,col)
   const bottom=Math.min(H(z),H(v))-.27
   const F=frente(b,x,z,u,v,suelo0,step,h)
-  const body=market?0x96baba:lib?0xc1ac8e:c
+  const body=market?0x96baba:lib?0xc1ac8e:muro(id,orden,j,c)
   b.quad(pt(0,bottom,0),pt(L,bottom,0),pt(L,top,0),pt(0,top,0),body)
   if(market){
    const burgundy=0x5d3632, trim=0xece9df
@@ -86,6 +87,7 @@ function cuerpo(b,id,H,fine,part,cuerpos){
    box(L/2,y+3.68,.36,W+.82,.24,.84,trim)
    return
   }
+  if(documentada(b,id,orden,j,{pt,F,L,h,step,top,a},fine))return
   if(id==="195272502"&&j===4){casaPraza({L,H,rect,box,band,top});return}
   if(t==='musica'){
    if(!fine){for(let f=0;f<h;f++) {const y=top-(h-f)*step;rect(L/2,y,.04,L,.25,0xf3e7d8);for(let m=0;m<6;m++){const l=L*(m+.5)/6;rect(l,y+.31,.04,2,2.88,0xf3e7d8);rect(l,y+.49,.08,1.58,2.47,iron)}}return}

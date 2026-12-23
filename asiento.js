@@ -10,6 +10,7 @@
 // Todas las cotas de este módulo están en el espacio de modelo del cuerpo rígido (y = mundo - ancla).
 import {suelo,Hmodelo} from './altimetria'
 import ajustes from './asiento.json'
+import doc from './fachadas_doc.json'
 import puntos from './tapados.json'
 // Vanos que darían contra la pared de un colindante más alto (audit/urbano/tapados.py), por celdas de un metro.
 const ciegos=new Map()
@@ -27,13 +28,13 @@ function rasanteLado(p,j,d=.5){
  for(let k=0;k<=n;k++){const l=L*k/n;q.push(suelo(x+C*l+S*d,z+S*l-C*d))}
  return q
 }
-function calcular(id,p,s,y0,step,h,alto){
+function calcular(id,p,s,y0,step,h,alto,visto){
  let j=-1
  for(const nivel of [2,1]){
   p.forEach((_,k)=>{if(s[k]===nivel&&largo(p,k)>1.2&&(j<0||largo(p,k)>largo(p,j)))j=k})
   if(j>=0)break
  }
- const a=ajustes[id]||{}
+ const a=ajustes[id]||(visto!=null?{frente:visto,bajo:0}:{})
  if(a.frente!=null)j=a.frente
  if(j<0)return null
  const f=rasanteLado(p,j),media=f.reduce((a,b)=>a+b,0)/f.length,alta=Math.max(...f),baja=Math.min(...f)
@@ -57,7 +58,9 @@ export function asentar(b,id,fila,cuerpos,y0,step){
   let mejor=-1
   for(const f of cuerpos)f.s?.forEach((v,j)=>{const l=f.p.length>2?largo(f.p,j)*(v===2?10:v):0;if(l>mejor){mejor=l;ref=f}})
  }
- const r=calcular(id,ref.p,ref.s,y0(ref),step,ref.h,step*ref.h+.3)
+ const f=doc[id]?.frente
+ if(f&&cuerpos[f[0]])ref=cuerpos[f[0]]
+ const r=calcular(id,ref.p,ref.s,y0(ref),step,ref.h,step*ref.h+.3,f&&cuerpos[f[0]]?f[1]:null)
  if(!r)return
  let k=r.k
  if(ref!==fila){
@@ -110,10 +113,10 @@ export function umbral(b,box,pt,F,l,w,Y,id,col=piedra){
 }
 // Correcciones de la clasificación de lados (audit/urbano/lados.py): fachadas a calle marcadas como medianera.
 import lados from './lados.json'
+import {conDocumento} from './fachadas_doc'
 const revisadas=new Map()
 export function cuerpos(id,filas){
- if(!lados[id])return filas
- if(!revisadas.has(id))revisadas.set(id,filas.map((f,n)=>lados[id][n]?{...f,s:f.s.map((v,j)=>lados[id][n][j]??v)}:f))
+ if(!revisadas.has(id))revisadas.set(id,conDocumento(id,lados[id]?filas.map((f,n)=>lados[id][n]?{...f,s:f.s.map((v,j)=>lados[id][n][j]??v)}:f):filas))
  return revisadas.get(id)
 }
 // Lado principal del cuerpo: el frente a calle más largo.
