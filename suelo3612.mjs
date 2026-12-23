@@ -1,0 +1,57 @@
+import {vado} from './rebajes3612.mjs'
+import datos from './viario20.json' with {type:'json'}
+const indice=new Map(),clave=(x,z)=>Math.floor(x/5)+4096*Math.floor(z/5)
+for(const [tipo,,,p] of datos.surfaces){
+ if(!['asfalto','acera','borde','parking','pintura','plazas'].includes(tipo))continue
+ const capa=tipo==='pintura'?'asfalto':tipo==='plazas'?'parking':tipo
+ for(let i=0;i<p.length;i+=6){
+  const [x,z,u,v,a,b]=p.slice(i,i+6).map(k=>k/1000)
+  const det=(u-x)*(b-z)-(v-z)*(a-x)
+  if(!det)continue
+  const t={tipo:tipo==='borde'&&vado(p,i)?'parking':capa,x,z,A:(b-z)/det,B:(x-a)/det,C:(z-v)/det,D:(u-x)/det}
+  for(let m=Math.floor(Math.min(x,u,a)/5);m<=Math.floor(Math.max(x,u,a)/5);m++)
+   for(let n=Math.floor(Math.min(z,v,b)/5);n<=Math.floor(Math.max(z,v,b)/5);n++){
+    const k=m+4096*n
+    if(!indice.has(k))indice.set(k,[])
+    indice.get(k).push(t)
+   }
+ }
+}
+export function superficie(x,z){
+ const lista=indice.get(clave(x,z))
+ if(!lista)return
+ for(const t of lista){
+  const dx=x-t.x,dz=z-t.z,s=t.A*dx+t.B*dz
+  if(s<0||s>1)continue
+  const r=t.C*dx+t.D*dz
+  if(r>=0&&s+r<=1)return t.tipo
+ }
+}
+export function invade(a,b){
+ if(a.nivel!=='calle'||b.nivel!=='calle')return false
+ const n=Math.ceil(Math.hypot(a.x-b.x,a.z-b.z)*5)
+ for(let i=0;i<=n;i++)if(superficie(a.x+(b.x-a.x)*i/n,a.z+(b.z-a.z)*i/n)==='asfalto')return true
+ return false
+}
+import {conectar} from './rutas32.mjs'
+import {calzada} from './cruce3611.mjs'
+const cache=new WeakMap()
+export const pasoP2=q=>Math.abs(q.x-108.7)<2.4&&Math.abs(q.z+18.28)<5
+export function peatonal(base){
+ if(cache.has(base))return cache.get(base)
+ const nodos=new Map(),baja=[]
+ for(const [id,q] of base.nodos){
+  const salidas=[]
+  for(const [dest,l,t] of q.salidas){
+   const b=base.nodos.get(dest)
+   const paso=t==='paso'||calzada(id)||calzada(dest)||pasoP2(q)&&pasoP2(b)
+   if(!paso&&invade(q,b)){baja.push([id,dest]);continue}
+   salidas.push([dest,l,paso?'paso':t])
+  }
+  nodos.set(id,{...q,grupo:undefined,salidas})
+ }
+ const red=conectar(nodos,[],new Map(),baja)
+ red.perfilSF=base.perfilSF
+ cache.set(base,red)
+ return red
+}
