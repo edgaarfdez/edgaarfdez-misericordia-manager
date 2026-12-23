@@ -40,9 +40,9 @@ const SOMBRA=/* glsl */`
   float g=6.2831853*ign38(gl_FragCoord.xy);vec2 px=1./tam;float n=float(MUESTRAS38);
   #if MUESTRAS38 > 5
    float b=0.,k=0.,busca=clamp(1.1/metros,2.,14.)*penumbra38;
-   for(int i=0;i<6;i++){float d=unpackRGBAToDepth(texture2D(m,c.xy+vogel38(i,6.,g)*busca*px));if(d<c.z){b+=d;k+=1.;}}
+   for(int i=0;i<8;i++){float d=unpackRGBAToDepth(texture2D(m,c.xy+vogel38(i,8.,g)*busca*px));if(d<c.z){b+=d;k+=1.;}}
    if(k<.5)return 1.;
-   float dist=(c.z-b/k)*sombra38.x,pen=clamp(dist*.019*penumbra38/metros,1.15,busca);
+   float dist=(c.z-b/k)*sombra38.x,pen=clamp(dist*.019*penumbra38/metros,1.6,busca);
   #else
    float pen=1.4;
   #endif
@@ -155,4 +155,10 @@ export function equipar(m){
  m.needsUpdate=true
  return m
 }
-export function equiparEscena(raiz){raiz.traverse(o=>{for(const m of [].concat(o.material??[]))equipar(m)})}
+// Las manchas de sombra pintadas en planos sin luz dejan de hacer falta con sombra real y oclusión;
+// en el perfil Bajo se conservan, pero en negro, para que no brillen de noche.
+export const pintadas=new Set()
+export function equiparEscena(raiz){raiz.traverse(o=>{for(const m of [].concat(o.material??[])){
+ equipar(m)
+ if(m.isMeshBasicMaterial&&m.transparent&&!m.userData.pintada&&(m.map&&!m.depthWrite||o.name==='Contacto')){m.userData.pintada=true;m.color.set(0);m.userData.opacidad=m.opacity;pintadas.add(m)}
+}})}

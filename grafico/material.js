@@ -99,7 +99,7 @@ const FRAG=/* glsl */`
    #endif
    // Agua: oscurece lo poroso, alisa el brillo y se acumula donde el terreno la retiene
    float mojado=film*(1.-.35*step(9.5,float(capa))*step(float(capa),13.5));
-   base*=1.-PORO[capa]*mojado*(1.05-.35*gris);rug38=mix(rug38,rug38*.34+.05,mojado*(.55+.45*arriba)*(capa==8?.35:1.));
+   base*=1.-PORO[capa]*mojado*(1.05-.35*gris);rug38=mix(rug38,rug38*.34+.05,mojado*(.55+.45*arriba)*(capa==8||capa==9?.12:1.));
    float llano=smoothstep(.955,.992,N.y);
    if(charco>.004&&llano>.01&&capa!=8&&capa!=3&&sobre<1.2&&sobre>-.6){
     // El mapa del terreno dice dónde se retiene el agua; la textura, por dónde asoma el árido
@@ -175,7 +175,9 @@ export function material38(opciones={}){
  definir(m)
  m.onBeforeCompile=s=>{
   repartir(s);s.uniforms.medias38=medias38;s.uniforms.actividad38=ocupacion38()
-  s.vertexShader=VERT_P+s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n'+VERT)
+  s.vertexShader=VERT_P+'uniform vec3 solDir38;\n'+s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n'+VERT)
+   // El margen contra el autosombreado se aplica hacia el sol, sea cual sea la cara: hay cubiertas con el orden invertido
+   .replace('#include <shadowmap_vertex>',T.ShaderChunk.shadowmap_vertex.replace(/vec3 shadowWorldNormal = [^;]+;/,m=>m+'\nshadowWorldNormal*=dot(shadowWorldNormal,solDir38)<0.?-1.:1.;'))
   s.fragmentShader=s.fragmentShader
    .replace('#include <lights_pars_begin>','#include <lights_pars_begin>\n'+FRAG_P)
    .replace('#include <color_fragment>','#include <color_fragment>\n'+FRAG)

@@ -3,6 +3,7 @@ import {espejo} from './espejo3610'
 import {adaptarCapilla} from './interior33'
 import {paseo32} from './paseo32'
 import {motor} from './grafico/motor'
+import {revestir} from './grafico/revestir'
 import {ambiente,atmosfera} from './ambiente31'
 import {recorrido29} from './recorrido29.mjs'
 import {setTide} from './landro'
@@ -92,6 +93,7 @@ export function world(canvas, onSelect, marker) {
   for (const [k, g] of Object.entries(groups)) if (k !== 'town' && g?.isObject3D) g.userData.rigido = capillaY;
   adaptarEscena(scene, T);
   const applyProfile = () => {};   // 0.38: los perfiles los aplica grafico/motor.js
+  revestir(groups);
   // --- Tejados desmontables (0.24.0) ---
   const roofs = tejados();
   roofs.register({

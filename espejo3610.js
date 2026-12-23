@@ -1,6 +1,9 @@
 import * as T from 'three'
+// 0.38: reflejo plano de la ría. Vale para la cámara isométrica y para la de perspectiva, en rango dinámico alto.
+// El recorte bajo el agua usa un plano cercano oblicuo, sin planos de recorte globales: no recompila materiales.
 export const reflejo={mapaRia:{value:null},matRia:{value:new T.Matrix4()},pesoRia:{value:0}}
-const cam=new T.OrthographicCamera(),dir=new T.Vector3(),clip=new T.Plane(new T.Vector3(0,1,0))
+const orto=new T.OrthographicCamera(),persp=new T.PerspectiveCamera(),dir=new T.Vector3(),ojo=new T.Vector3(),plano=new T.Plane(),q=new T.Vector4(),pc=new T.Vector4()
+const LADO=[0,384,640,1024],PAUSA=[0,260,110,40]
 let buffer,last=-Infinity
 export function espejo(renderer,scene,camera,altura,level,t,intensidad){
  reflejo.pesoRia.value=0
@@ -8,31 +11,42 @@ export function espejo(renderer,scene,camera,altura,level,t,intensidad){
  const agua=scene.getObjectByName('Landro')
  if(!agua?.visible)return
  camera.getWorldDirection(dir)
- const centro=dir.clone().multiplyScalar((altura-camera.position.y)/dir.y).add(camera.position)
- if(centro.z<60-camera.right||centro.z>520+camera.right||centro.x>120+camera.right)return
- const w=[0,320,512,768][Math.min(3,level)],h=Math.max(96,Math.round(w*camera.top/camera.right))
- if(!buffer)buffer=new T.WebGLRenderTarget(w,h)
+ if(dir.y<-.02){
+  const centro=dir.clone().multiplyScalar((altura-camera.position.y)/dir.y).add(camera.position),r=camera.isOrthographicCamera?camera.right:260
+  if(centro.z<60-r||centro.z>520+r||centro.x>120+r)return
+ }else if(camera.position.z<-160||camera.position.z>640)return
+ const n=Math.min(3,level),w=LADO[n],asp=camera.isOrthographicCamera?camera.top/camera.right:1/camera.aspect,h=Math.max(96,Math.round(w*asp))
+ if(!buffer)buffer=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,samples:0})
  if(buffer.width!==w||buffer.height!==h){buffer.setSize(w,h);last=-Infinity}
- if(t-last> [0,300,150,80][Math.min(3,level)]){
-  cam.copy(camera)
+ if(t-last>=PAUSA[n]||t<last){
+  const cam=camera.isOrthographicCamera?orto:persp
+  cam.copy(camera,false)
   cam.position.y=2*altura-camera.position.y
   dir.y*=-1
-  cam.up.set(0,1,0).applyQuaternion(camera.quaternion)
-  cam.up.y*=-1
-  cam.lookAt(dir.add(cam.position));cam.updateMatrixWorld()
+  cam.up.set(0,1,0).applyQuaternion(camera.quaternion);cam.up.y*=-1
+  cam.lookAt(ojo.copy(dir).add(cam.position));cam.updateMatrixWorld()
+  cam.projectionMatrix.copy(camera.projectionMatrix)
   reflejo.matRia.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)
-  const target=renderer.getRenderTarget(),planes=renderer.clippingPlanes,shadow=renderer.shadowMap.needsUpdate
+  // Plano cercano oblicuo sobre la lámina de agua
+  plano.setComponents(0,1,0,-(altura+.02)).applyMatrix4(cam.matrixWorldInverse)
+  const e=cam.projectionMatrix.elements
+  pc.set(plano.normal.x,plano.normal.y,plano.normal.z,plano.constant)
+  q.set(Math.sign(pc.x),Math.sign(pc.y),1,1).applyMatrix4(cam.projectionMatrix.clone().invert())
+  pc.multiplyScalar(2/pc.dot(q))
+  e[2]=pc.x-e[3];e[6]=pc.y-e[7];e[10]=pc.z-e[11];e[14]=pc.w-e[15]
+  cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()
+  const target=renderer.getRenderTarget(),fondo=scene.background,sombra=renderer.shadowMap.needsUpdate,alfa=renderer.getClearAlpha(),color=renderer.getClearColor(new T.Color())
+  const ocultos=['Landro','Lluvia','Cielo'].map(k=>scene.getObjectByName(k)).filter(o=>o?.visible)
   try{
-   agua.visible=false
-   clip.constant=-altura
-   renderer.clippingPlanes=[clip]
+   for(const o of ocultos)o.visible=false
+   scene.background=null;renderer.setClearColor(0,0)
    renderer.shadowMap.needsUpdate=false
-   renderer.setRenderTarget(buffer)
+   renderer.setRenderTarget(buffer);renderer.clear()
    renderer.render(scene,cam)
    last=t
   }finally{
-   renderer.setRenderTarget(target);renderer.clippingPlanes=planes
-   renderer.shadowMap.needsUpdate=shadow;agua.visible=true
+   renderer.setRenderTarget(target);scene.background=fondo;renderer.setClearColor(color,alfa)
+   renderer.shadowMap.needsUpdate=sombra;for(const o of ocultos)o.visible=true
   }
  }
  reflejo.mapaRia.value=buffer.texture

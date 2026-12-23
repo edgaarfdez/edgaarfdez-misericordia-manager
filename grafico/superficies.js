@@ -113,11 +113,13 @@ export function vestir(g,{contexto='edificio',id}={}){
    }
   }
   let w=0,alto=0,semilla
+  const x0=Math.min(p[i],p[i+3],p[i+6]),x1=Math.max(p[i],p[i+3],p[i+6]),z0=Math.min(p[i+2],p[i+5],p[i+8]),z1=Math.max(p[i+2],p[i+5],p[i+8])
   if(k===VIDRIO||k===ESCAPARATE){
    const y0=Math.min(p[i+1],p[i+4],p[i+7]),y1=Math.max(p[i+1],p[i+4],p[i+7])
    alto=y1-y0
-   w=Math.hypot(Math.max(p[i],p[i+3],p[i+6])-Math.min(p[i],p[i+3],p[i+6]),Math.max(p[i+2],p[i+5],p[i+8])-Math.min(p[i+2],p[i+5],p[i+8]))
-   semilla=azar(Math.round((p[i]+p[i+3]+p[i+6])*2)*73856093^Math.round(y0*4)*19349663^Math.round((p[i+2]+p[i+5]+p[i+8])*2)*83492791)&255
+   w=Math.hypot(x1-x0,z1-z0)
+   // La semilla sale de la caja del vano: sus dos triángulos y sus dos caras comparten estancia y turno
+   semilla=azar(Math.round((x0+x1)*5)*73856093^Math.round(y0*7)*19349663^Math.round((z0+z1)*5)*83492791)&255
   }else semilla=lote?lote&255:azar(Math.round(p[i]/11)*73856093^Math.round(p[i+2]/11)*83492791)&255
   for(let j=0;j<3;j++){
    const v=t+j,m=i+3*j

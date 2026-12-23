@@ -1,5 +1,6 @@
 import {nivel,transicion} from './marea3610.mjs'
-import {reflejo} from './espejo3610'
+import {materialAgua} from './grafico/agua'
+import {U} from './grafico/comun'
 import {sedimento,nivel368} from './intermareal368.mjs'
 import {altitud} from './altimetria'
 import {ambiente} from './ambiente31'
@@ -92,11 +93,14 @@ export function setTide(time,night,level=1,dt=.016){
 
  clock.value=time*.001;dark.value=ambiente.oscuridad??(night?1:0);oleaje.value=ambiente.humedad||0
  calidad.value=level>0?1:0
+ U.mar38.value=marea.value-4.4
  return marea.value-4.4
 }
 export function ria31(data){
  const pos=[],rgb=[],dist=[],lecho=[],rangos=[],orilla=new Map()
- const bordes=data.shore.flatMap(p=>p.slice(1).map((b,i)=>[p[i],b]))
+ // El límite del mapa no es orilla: no debe teñir el agua de verde ni dibujar espuma
+ const E=data.edge,limite=([x,z])=>E.some((p,i)=>distanciaTramo(x,z,p,E[(i+1)%E.length])<2.5)
+ const bordes=data.shore.flatMap(p=>p.slice(1).map((b,i)=>[p[i],b])).filter(([a,b])=>!(limite(a)&&limite(b)))
  for(const {id,area,tri} of sectoresAgua(data.tide)){
   const start=pos.length/3
   for(const t of tri)for(const [x,z,k] of t){
@@ -116,85 +120,10 @@ export function ria31(data){
  const g=new T.BufferGeometry()
  for(const [name,v,n] of [['position',pos,3],['color',rgb,3],['ribera',dist,1],['fondo',lecho,1]])g.setAttribute(name,new T.Float32BufferAttribute(v,n))
  g.computeVertexNormals()
- const m=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
+ // 0.38: mismo contorno, calado y sedimento; el agua se dibuja con el material físico de grafico/agua.js
+ const m=new T.Mesh(g,materialAgua())
  g.computeBoundingSphere();g.boundingSphere.radius+=1.2
- m.name='Landro';m.userData={altimetria:true,rangos}
- const noise=waves()
- m.material.onBeforeCompile=s=>{
-  Object.assign(s.uniforms,reflejo,{climaRia:clima})
-  s.uniforms.ruido={value:noise}
-  s.uniforms.mar=clock;s.uniforms.noche=dark
-  s.uniforms.oleaje=oleaje;s.uniforms.nivelMar=marea;s.uniforms.calidadMar=calidad
-  s.vertexShader='attribute float fondo; varying float calado; attribute float ribera; varying float costa; varying vec3 localPos; uniform float nivelMar;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ncalado=nivelMar-fondo; transformed.y+=max(nivelMar,fondo);localPos=transformed;costa=ribera;')
-  s.fragmentShader='varying float calado; varying vec3 localPos; varying float costa; uniform vec4 climaRia; uniform sampler2D mapaRia; uniform mat4 matRia; uniform float pesoRia; uniform sampler2D ruido; uniform float mar,noche,calidadMar,oleaje;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
-  {
-   vec2 p=localPos.xz;
-    vec3 eye=isOrthographic?vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(cameraPosition-localPos);
-    float t=mar*(.38+.35*climaRia.x+.36*oleaje);
-    vec2 flow=vec2(p.x*.92+p.y*.38,p.y*.92-p.x*.38);
-    vec3 n=texture2D(ruido,flow/vec2(690.,1230.)+vec2(.0003*t,0.)).rgb-.5;
-    float big=2.*n.r+n.g;
-    vec3 mid=texture2D(ruido,flow/vec2(103.,366.)+n.gb*.012+vec2(.0013*t,.0004*t)).rgb-.5;
-    vec3 hi=mid; if(calidadMar>.5)hi=texture2D(ruido,flow/vec2(36.,151.)+mid.rg*.009+vec2(-.002*t,.001*t)).rgb-.5;
-    float w=mid.g*2.7+n.r*.55;
-    float ripple=hi.r*3.1+hi.b+mid.b*.55+.25*sin(p.x*3.+p.y*7.+t*4.)*(.25+oleaje);
-    float glint=pow(max(0.,.39*ripple+.32*w),6.);
-    float brisa=.32+.68*climaRia.x;
-    vec2 onda=(mid.rb+.62*hi.gr+.26*n.bg)*brisa;
-    onda+=.09*sin(p.yx*vec2(1.7,.8)+p.xy*.6-t*vec2(1.3,-1.7));
-    vec3 normalAgua=normalize(vec3(onda.x*.24,1.,onda.y*.24));
-    float f=pow(1.-clamp(dot(eye,normalAgua),0.,1.),5.);
-    float channel=smoothstep(1.,82.,costa+big*3.);
-    vec3 deep=mix(outgoingLight,vec3(.017,.106,.147),.48*channel);
-    vec3 sky=mix(vec3(.48,.68,.77),vec3(.026,.05,.106),noche);
-    vec3 water=mix(deep*(1.-noche*.81),sky,.07+.67*f+.027*w+.033*ripple+.013*big);
-    float dx=p.x+64.25;
-    float shadow=(1.-smoothstep(5.,11.,abs(dx-2.)))*smoothstep(316.,328.,p.y)*(1.-smoothstep(480.,490.,p.y));
-    water=mix(water,vec3(.18,.27,.29)*(1.-noche*.83),oleaje*.45);water*=1.-shadow*.6;
-    water*=1.+.11*big+.095*w;
-    // Reflejo analítico de arcos y tablero sobre el plano de marea, sin otra cámara.
-    float travel=(abs(dx)-3.72)/max(.001,abs(eye.x));
-    float z=p.y-travel*eye.z+.16*ripple;
-    float h=travel*abs(eye.y)+localPos.y+.12*w+.11*ripple;
-    float localZ=abs(mod(z-376.35+5.94,11.88)-5.94);
-    float soffit=-4.95+3.89*sqrt(max(0.,1.-pow(clamp((5.94-localZ)/4.13,0.,1.),2.)));
-    float solid=step(327.,z)*step(z,484.)*step(0.,dx*eye.x)*step(0.,travel);
-    float arch=solid*step(z<376.?-5.:soffit,h)*(1.-smoothstep(.15,.55,h));
-    water=mix(water,vec3(.13,.109,.081)*(.74+.14*ripple)*(1.-noche*.87),arch*.78);
-    float caustic=(1.-smoothstep(.0,.13,abs(abs(dx)-5.66+.07*w)))*step(localZ,1.95)*step(385.,p.y)*step(p.y,478.);
-    water+=vec3(.26,.32,.32)*(glint+.2*caustic)*(1.-noche*.88);
-    water+=noche*vec3(.89,.43,.105)*pow(max(0.,cos((z-411.)*.2094)),95.)*solid*step(.4,h)*step(h,6.)*(.25+.12*ripple);
-    vec3 rayo=reflect(-eye,normalAgua);
-    float nub=climaRia.y;
-    float nube=smoothstep(.15,.7,n.r+big*.22+nub);
-    vec3 astro=normalize(vec3(sin(climaRia.z),.43,cos(climaRia.z)));
-    float brillo=pow(max(0.,dot(rayo,astro)),65.)*(1.-nub);
-    water=mix(water,sky*(.78+.45*nube),.1+.19*f);
-    water+=mix(vec3(1.,.79,.45),vec3(.18,.27,.39),noche)*brillo;
-    if(pesoRia>.01){
-      vec4 clipRia=matRia*vec4(localPos.x,climaRia.w-4.4,localPos.z,1.);
-      vec2 uvRia=.5+.5*clipRia.xy/clipRia.w+onda*vec2(.012,.036);
-      vec2 limite=min(uvRia,1.-uvRia);
-      float margen=smoothstep(.0,.045,min(limite.x,limite.y));
-      vec3 imagen=texture2D(mapaRia,uvRia).rgb;
-      float reflejada=clamp(.24+.54*f+.17*noche-.09*oleaje,0.,.86);
-      water=mix(water,imagen,margen*pesoRia*reflejada);
-      water+=max(imagen-vec3(.38),vec3(0.))*noche*.62*margen*pesoRia;
-    }
-    float orla=(1.-smoothstep(.0,1.35,costa+.2*w))*(.36+.19*cos(costa*10.-mar+big));
-    float wet=smoothstep(-.05,.08,calado+.018*w+.044*big);
-    float edge=1.-smoothstep(.0,.13,abs(calado+.012*w));
-    float bars=sin(dot(flow,vec2(.38,.13))+big*4.+mid.r*3.+.16*flow.x*n.g);
-    vec3 sand=mix(vec3(.169,.146,.103),vec3(.40,.352,.251),smoothstep(.0,.48,-calado));
-    sand*=mix(.62,1.,smoothstep(.0,.33,-calado));
-    sand*=clamp(.97+.13*big+.042*bars+.16*hi.g,.62,1.31)*(1.-.88*noche)*(1.-shadow*.6);
-    vec3 shallow=mix(water,vec3(.093,.195,.16)*(1.-.8*noche),.42);
-    water=mix(shallow,water,smoothstep(.03,.20,calado));
-    outgoingLight=mix(sand,water,wet)+vec3(.15,.23,.21)*(orla*wet*(.21+.72*oleaje)+.095*edge)*(1.-.91*noche);
-  }
-  #include <opaque_fragment>`)
- }
- m.material.customProgramCacheKey=()=>'landro368'
+ m.name='Landro';m.userData={altimetria:true,rangos};m.receiveShadow=true
  return m
 }
 // Orden espacial estático. No descartar triángulos largos que atraviesan la zona.
@@ -228,13 +157,4 @@ export function radial(m){
   g.setDrawRange(0,n*3)
  }
  return m
-}
-function waves(){
- let n=7281
- const pixels=new Uint8Array(256*256*4)
- for(let i=0;i<pixels.length;i++)pixels[i]=(n=(Math.imul(n,1664525)+1013904223)>>>0)>>>24
- const tex=new T.DataTexture(pixels,256,256);tex.wrapS=tex.wrapT=T.RepeatWrapping
- tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearMipMapLinearFilter
- tex.generateMipmaps=true;tex.needsUpdate=true
- return tex
 }

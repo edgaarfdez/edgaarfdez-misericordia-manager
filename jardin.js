@@ -1,3 +1,5 @@
+import {anotarCopa} from './grafico/copas.mjs'
+import {suelo} from './altimetria'
 import * as T from 'three'
 
 export function jardin(group,batch,local,rand,materialize){
@@ -82,17 +84,17 @@ export function jardin(group,batch,local,rand,materialize){
   let t=i*2.39,r=rand()**.63*59
   ctx.fillStyle='hsl(80,10%,'+(56+rand()*43)+'%)';ctx.beginPath();ctx.ellipse(64+r*Math.cos(t),64+r*Math.sin(t),2.1,4.2,t,0,Math.PI*2);ctx.fill()
  }
- let leaves=new T.InstancedMesh(new T.PlaneGeometry(),new T.MeshLambertMaterial({map:new T.CanvasTexture(c),side:T.DoubleSide,alphaTest:.39}),cards.length)
+ let leaves=new T.InstancedMesh(new T.PlaneGeometry(),new T.MeshBasicMaterial(),cards.length) // solo consume la secuencia de azar original
  cards.forEach(([x,y,z,r,a,k],i)=>{
   o.position.set(x,y,z);o.rotation.set(-rand()*3,a,rand()*3);o.scale.setScalar(r);o.updateMatrix();leaves.setMatrixAt(i,o.matrix)
   leaves.setColorAt(i,new T.Color().setHSL(.21+rand()*.065,.29+rand()*.14,.09+k*.37+rand()*.085))
  })
- leaves.castShadow=true;leaves.receiveShadow=true;group.add(leaves)
+ // 0.38: cada racimo de hojas pasa al follaje instanciado común, en su posición original
+ for(let i=0;i<cards.length;i+=11){const l=cards.slice(i,i+11),m=k=>l.reduce((s,c)=>s+c[k],0)/l.length,x=m(0),z=m(2),r=Math.max(...l.map(c=>c[3]))*.86;anotarCopa(x,m(1)+suelo(x,z),z,r,r*.86,r,l[0][5]>.05?0x64813f:0x4c6a35)}
  let sh=document.createElement('canvas');sh.width=sh.height=96
  let cx=sh.getContext('2d'),gr=cx.createRadialGradient(48,48,0,48,48,48)
  gr.addColorStop(0,'#1c1c19aa');gr.addColorStop(1,'#191a1800');cx.fillStyle=gr;cx.fillRect(0,0,96,96)
  let shade=new T.InstancedMesh(new T.PlaneGeometry(2,2).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:new T.CanvasTexture(sh),transparent:true,depthWrite:false}),shadows.length)
  shadows.forEach(([x,z,r],i)=>{o.position.set(x,.12,z);o.rotation.set(0,0,0);o.scale.setScalar(r);o.updateMatrix();shade.setMatrixAt(i,o.matrix)})
- group.add(shade)
  materialize(b,'Cierres y viario',0)
 }

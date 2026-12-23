@@ -1,13 +1,17 @@
 // Motor gráfico 0.38: une cielo, sombras, texturas, mapas, clima y postproceso, y aplica los perfiles de calidad.
 import * as T from 'three'
 import {U,calidad} from './comun.js'
-import {calidadLuz,equiparEscena} from './global.js'
+import {calidadLuz,equiparEscena,pintadas} from './global.js'
 import {hornearTexturas,ruidoBase,texturasActuales} from './texturas.js'
 import {cargarMapas,actualizarFaroles,totalFaroles,mapas} from './mapas.js'
 import {crearCielo,estado} from './cielo.js'
 import {crearPost} from './post.js'
 import {recompilar} from './material.js'
+import {hornearOndas,recompilarAgua} from './agua.js'
+import {crearArbolado} from './arboles.js'
 import {resolver} from './presets.mjs'
+// Invierno, primavera, verano y otoño: tinte moderado sobre el color de cada copa y pradera
+const TINTE=[[.98,.86,.74],[1.02,1.08,.86],[.98,1.02,.90],[1.34,.92,.58]]
 const MENU={fecha:new Date(Date.UTC(2027,2,25)),hora:18.6,nubes:.30,lluvia:0,clima:0,viento:.25}
 export function motor(renderer,scene,{suelo}){
  renderer.shadowMap.type=T.BasicShadowMap // el filtrado de penumbra lo hace el material
@@ -16,8 +20,8 @@ export function motor(renderer,scene,{suelo}){
  const cerca=new T.DirectionalLight(),lejos=new T.DirectionalLight(),hemi=new T.HemisphereLight()
  for(const l of [cerca,lejos]){l.castShadow=true;l.shadow.autoUpdate=false;l.name='Sol';scene.add(l,l.target)}
  scene.add(hemi)
- ruidoBase();cargarMapas()
- const cielo=crearCielo(renderer,scene,cerca,lejos,hemi),post=crearPost(renderer)
+ ruidoBase();cargarMapas();hornearOndas(renderer)
+ const cielo=crearCielo(renderer,scene,cerca,lejos,hemi),post=crearPost(renderer),arbolado=crearArbolado(scene)
  const lote={cerca:{x:1e9,z:0,h:0},lejos:{x:1e9,z:0,h:0}},dirS=new T.Vector3()
  let sucias=true,ultimaS=-1e9,ultimoEquipo=-1e9,hijos=0,ajustes=resolver('high')
  const b1=new T.Vector3(),b2=new T.Vector3(),arriba=new T.Vector3(0,1,0),centro=new T.Vector3()
@@ -79,7 +83,7 @@ export function motor(renderer,scene,{suelo}){
   for(const [l,n] of [[cerca,tc],[lejos,tl]])if(n&&l.shadow.mapSize.x!==n){l.shadow.map?.dispose();l.shadow.map=null;l.shadow.mapSize.set(n,n)}
   U.penumbra38.value=calidad.sombras>1?1:.6
   hornearTexturas(renderer,calidad.texturas)
-  recompilar();scene.traverse(o=>{for(const m of [].concat(o.material??[]))if(m.userData?.g38&&!m.userData.territorio38&&m.defines?.GRAFICO38!=null){m.defines.FAROLES38=Math.min(2,calidadLuz.faroles);m.defines.MUESTRAS38=Math.min(8,calidadLuz.muestras);m.needsUpdate=true}})
+  recompilar();recompilarAgua();arbolado.recompilar();scene.traverse(o=>{for(const m of [].concat(o.material??[]))if(m.userData?.g38&&!m.userData.territorio38&&m.defines?.GRAFICO38!=null){m.defines.FAROLES38=Math.min(2,calidadLuz.faroles);m.defines.MUESTRAS38=Math.min(8,calidadLuz.muestras);m.needsUpdate=true}})
   sucias=true
   return ajustes
  }
@@ -88,16 +92,17 @@ export function motor(renderer,scene,{suelo}){
   cielo.actualizar(menu||!j?MENU:j,menu?0:min??0,dt,reducido)
   if(ahora-ultimoEquipo>600||scene.children.length!==hijos){equiparEscena(scene);ultimoEquipo=ahora;hijos=scene.children.length}
   if(actualizarFaroles())sucias=sucias||false
-  const cambio=cielo.entorno(ahora)
-  const niebla=estado.bruma??0
-  U.vista38.value.set(persp?0:1,v,1,calidad.reflejos)
+  const cambio=cielo.entorno(ahora),est=menu||!j?1:j.estacion??1
+  U.estacion38.value.fromArray(TINTE[est]);U.vista38.value.z=reducido?0:1;arbolado.actualizar({estacion:est,v})
+  const niebla=estado.bruma??0,pint=calidad.sombras>1?0:calidad.sombras?.45:1;for(const m of pintadas)if(m.opacity!==m.userData.opacidad*pint)m.opacity=m.userData.opacidad*pint
+  U.vista38.value.set(persp?0:1,v,reducido?0:1,calidad.reflejos)
   U.bruma38.value.set(.00020+.00016*estado.nubes+.0016*niebla,persp?.010:.006+.010*niebla,-4,persp?0:Math.max(0,rango-radio*(.9-.7*niebla)))
   cielo.domo.visible=!!persp;scene.background=persp?null:U.horizonte38.value;scene.fog.near=0;scene.fog.far=1e9
   sombras(ahora,{x,z,radio,persp,ojo});moviles(personas,{x,z,radio})
   return cambio
  }
  const pintar=(camera,metros)=>post.pintar(scene,camera,{exp:estado.exposicion,night:estado.noche,metros})
- return {cerca,lejos,hemi,estado,ajustar,fotograma,pintar,cielo,post,ensuciar(){sucias=true},get ajustes(){return ajustes},
+ return {cerca,lejos,hemi,estado,ajustar,fotograma,pintar,cielo,post,arbolado,ensuciar(){sucias=true},get ajustes(){return ajustes},
   informe(){const t=texturasActuales();return {texturas:t&&{lado:t.n,ms:Math.round(t.ms),MB:+(t.bytes/1048576).toFixed(1)},mapasMB:+(mapas.bytes/1048576).toFixed(1),postMB:+(post.bytes/1048576).toFixed(1),
-   sombrasMB:+([cerca,lejos].reduce((s,l)=>s+(l.shadow.map?l.shadow.mapSize.x**2*8:0),0)/1048576).toFixed(1),faroles:totalFaroles(),calidad:{...calidad},estado:{...estado,dirLuz:estado.dirLuz?.toArray()}}}}
+   sombrasMB:+([cerca,lejos].reduce((s,l)=>s+(l.shadow.map?l.shadow.mapSize.x**2*8:0),0)/1048576).toFixed(1),faroles:totalFaroles(),arbolado:arbolado.total,calidad:{...calidad},estado:{...estado,dirLuz:estado.dirLuz?.toArray()}}}}
 }

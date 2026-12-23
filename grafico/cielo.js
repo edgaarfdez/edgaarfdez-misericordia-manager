@@ -41,6 +41,7 @@ const mat=(suelo)=>new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthT
  ${suelo?`if(d.y<.0){vec3 t=(solCol38*max(.0,solDir38.y)*.30+(cenit38+horizonte38)*.55)*vec3(.185,.178,.160);c=mix(c,t,smoothstep(.0,-.10,d.y));}
  // Las fachadas de la calle tapan el horizonte: el reflejo rasante no debe ser cielo limpio
  `:'if(d.y<.0)c=mix(c,horizonte38,smoothstep(0.,-.02,d.y));'}
+ ${suelo?'float g=dot(c,vec3(.26,.56,.18));c=mix(c,vec3(g),.42);':''}
  gl_FragColor=vec4(c,1.);}`})
 export function crearCielo(renderer,scene,sol1,sol2,hemi){
  const domo=new T.Mesh(new T.SphereGeometry(900,48,24),mat(false))

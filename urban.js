@@ -1,4 +1,5 @@
 import {vestir,usarSuelo} from './grafico/superficies'
+import {extraerCopas} from './grafico/copas.mjs'
 import {material38,compartido38} from './grafico/material'
 import {zocalo,pizarra} from './apoyo32'
 import {redPeatonal} from './movilidadJuego31'
@@ -145,7 +146,7 @@ export function batch(opciones = {}) {
   }
   function mesh() {
     let g = new T.BufferGeometry();
-    const fuera = opciones.modelo || soloModelo ? { pos, rgb } : opciones.puente ? puente29(pos,rgb,anc,PASO,PASO_ANCLA) : exa.length ? asentados() : desplazar(pos, rgb, anc, ALT, opciones.huecos);
+    let fuera = opciones.modelo || soloModelo ? { pos, rgb } : opciones.puente ? puente29(pos,rgb,anc,PASO,PASO_ANCLA) : exa.length ? asentados() : desplazar(pos, rgb, anc, ALT, opciones.huecos);
     // Cortar las losas después de desplazar la cara para no rectificar el MDT.
     if(opciones.jardin){
       // Adaptación del soporte, sin alterar los controles IGN ni la cota del templo.
@@ -174,6 +175,8 @@ export function batch(opciones = {}) {
       }
       P.copyWithin(t,N);C.copyWithin(t,N);P.length-=N-t;C.length-=N-t
     }
+    // 0.38: las copas poliédricas pasan al arbolado instanciado, en la misma posición y con el mismo tamaño.
+    if (!opciones.modelo && !soloModelo && typeof document !== "undefined") fuera = extraerCopas(fuera);
     g.setAttribute("position", new T.Float32BufferAttribute(fuera.pos, 3));
     g.setAttribute("color", new T.Float32BufferAttribute(fuera.rgb, 3));
     g.computeVertexNormals();

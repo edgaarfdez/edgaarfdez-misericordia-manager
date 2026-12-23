@@ -140,9 +140,9 @@ export function hornearTexturas(renderer,nivel=2){
  const comunes={capa:{value:0},periodos:{value:CAPAS.map(c=>c.periodo)},relieves:{value:CAPAS.map(c=>c.normal)},rugos:{value:CAPAS.map(c=>c.rug)}}
  // El color relativo se guarda a la mitad: 0,5 equivale a no modificar el color documentado.
  const mA=material(RUIDO+MATERIAL+'void main(){vec3 c;float h,r;material(capa,vu,c,h,r);sal=vec4(clamp(c*.5,0.,1.),h);}',comunes)
- const mB=material('uniform sampler2DArray alt;uniform float paso;'+RUIDO+MATERIAL+`
+ const mB=material('uniform sampler2DArray alt;uniform float paso;'+`
   float H(vec2 d){return textureLod(alt,vec3(vu+d,float(capa)),0.).a;}
-  void main(){vec3 c;float h,r;material(capa,vu,c,h,r);
+  void main(){vec4 q0=textureLod(alt,vec3(vu,float(capa)),0.);float r=.22*(.5-q0.a)+.12*(.5-dot(q0.rgb,vec3(.333)));
    float e=paso,k=relieves[capa]*.045/(periodos[capa]*2.*e);
    vec2 g=vec2(H(vec2(e,0.))-H(vec2(-e,0.)),H(vec2(0.,e))-H(vec2(0.,-e)))*k*.32;
    vec3 N=normalize(vec3(-g,1.));
