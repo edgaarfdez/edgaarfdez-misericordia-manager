@@ -1,0 +1,6 @@
+{
+ "nota":"Zona protegida en coordenadas de juego. limiteZ: todo lo que queda al norte de esa línea (orilla de la Misericordia); puente: corredor con estribos y paso inferior; extra: polígonos añadidos.",
+ "limiteZ":330,
+ "puente":[[-135,300],[-28,300],[-28,497],[-135,497]],
+ "extra":[]
+}

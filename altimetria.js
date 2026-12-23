@@ -1,11 +1,12 @@
 import {construir,entrada,mediaEje} from './rasantes292.mjs'
+import {regularizar} from './calles.mjs'
 // Sistema global de alturas del juego (Operación Viveiro Altimetría). Ver altimetria_nucleo.mjs.
 import { unzlibSync } from 'fflate'
 import datos from './altimetria/terreno.bin'
 import meta from './altimetria/terreno.json'
 import { crearAltimetria, desplazar, Hmodelo, aUTM, aJuego, AGUA } from './altimetria_nucleo.mjs'
 
-export const ALT = construir(crearAltimetria(datos, meta, unzlibSync))
+export const ALT = regularizar(construir(crearAltimetria(datos, meta, unzlibSync)))
 export const { suelo, altitud, correccion, pendiente, perfil, apoyo } = ALT
 export { desplazar, Hmodelo, aUTM, aJuego, AGUA }
 // Corrección de un cuerpo rígido anclado en (x, z): asiento en el terreno menos la rasante de modelo.

@@ -1,0 +1,95 @@
+// Validación urbana permanente. npm run test:urbano
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {readFileSync,mkdtempSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import path from 'node:path'
+import {auditarTodo,auditarInmueble,ocupante,filas,resumen} from './auditar.mjs'
+import {suelo,district,city} from '../escena29.mjs'
+import {malla} from '../huella32.mjs'
+import {dentro,protegido,PUENTE} from './ambito.mjs'
+import {estado,clave} from './puertas.mjs'
+const lee=f=>JSON.parse(readFileSync(f)),conocidos=lee('audit/urbano/conocidos.json')
+const lista=auditarTodo(),zona=lista.filter(r=>!r.protegido)
+test('Ningún inmueble autorizado con incidencias críticas o graves',()=>{
+ console.log(JSON.stringify(resumen(zona).grados))
+ assert.deepEqual(zona.filter(r=>['Crítico','Grave'].includes(r.grado)).map(r=>r.id+' '+Object.keys(r.incidencias)),[])
+})
+test('Ventanas y puertas sobre la rasante, muros apoyados',()=>{
+ for(const k of ['ventana enterrada','ventana parcialmente enterrada','puerta enterrada','puerta hundida','muro sin apoyo','sin puerta practicable'])
+  assert.equal(zona.reduce((s,r)=>s+(r.incidencias[k]||0),0),0,k)
+})
+test('Juntas de la rasante entre bloques y cuadrículas por debajo de 1 cm',()=>{
+ let m=0
+ for(let x=-400;x<460;x+=1.5)for(let k=167;k<290;k++){
+  m=Math.max(m,Math.abs(suelo(x,3*k-.001)-suelo(x,3*k+.001)),Math.abs(suelo(3*k-700-.001,x+700)-suelo(3*k-700+.001,x+700)))
+ }
+ assert(m<.01,String(m))
+})
+test('Misericordia y puente idénticos a la referencia',()=>{
+ const f=path.join(mkdtempSync(path.join(tmpdir(),'urb-')),'p.json')
+ execFileSync(process.execPath,['--max-old-space-size=6000','audit/urbano/huella_protegida.mjs',f])
+ const a=JSON.parse(readFileSync('audit/urbano/protegida.json')),b=JSON.parse(readFileSync(f))
+ assert.equal(b.triangulos,a.triangulos);assert.deepEqual(b.objetos,a.objetos);assert.deepEqual(b.archivos,a.archivos)
+})
+
+// ---- Fase 2
+test('El auditor detecta edificios hundidos y flotantes inyectados a propósito',()=>{
+ for(const id of conocidos.muestra){
+  const row=filas.find(r=>r[0]===id)
+  for(const [dy,causas] of [[-2,['ventana enterrada','ventana parcialmente enterrada','puerta enterrada']],[1.2,['muro sin apoyo','puerta elevada sin acceso','umbral desajustado','sin puerta practicable']]]){
+   const g=district([row],true);g.position.y+=dy
+   const r=auditarInmueble(row,g)
+   assert(['Crítico','Grave'].includes(r.grado),id+' '+dy+' '+r.grado)
+   assert(Object.keys(r.incidencias).some(k=>causas.includes(k)),id+' '+dy+' '+Object.keys(r.incidencias))
+  }
+ }
+})
+test('Escalinatas: peldaños regulares, unidas a sus dos calles y transitables',()=>{
+ const T=lee('escaleras.json'),red=city.redPeatonal(),err=new Set(lee('pasos32.json').errores),f=malla(),mal=[]
+ for(const t of T){
+  const h=[t.cotas[0],...t.e.map(e=>e[2])]
+  for(let i=1;i<h.length;i++)if(h[i]-h[i-1]<.05||h[i]-h[i-1]>.19)mal.push(t.id+' contrahuella '+(h[i]-h[i-1]).toFixed(3))
+  t.e.forEach(([a,b],i)=>{if(b-a<.24)mal.push(t.id+' huella '+(b-a).toFixed(2));if(i&&Math.abs(a-t.e[i-1][1])>.002)mal.push(t.id+' hueco entre peldaños')})
+  // Los dos extremos enrasan con el pavimento de la calle a la que llegan.
+  const [ini,fin]=t.sube>0?[t.eje[0],t.eje.at(-1)]:[t.eje.at(-1),t.eje[0]],[pre,ult]=t.sube>0?[t.eje[1],t.eje.at(-2)]:[t.eje.at(-2),t.eje[1]]
+  for(const [p,q,y] of [[ini,pre,t.cotas[0]],[fin,ult,t.cotas[1]]]){
+   const L=Math.hypot(p[0]-q[0],p[1]-q[1]),X=p[0]+(p[0]-q[0])*.35/L,Z=p[1]+(p[1]-q[1])*.35/L,m=f(X,Z,suelo(X,Z)+.12,.02)
+   if(Math.abs((m.piso??suelo(X,Z))-y)>.32)mal.push(t.id+' extremo a '+((m.piso??suelo(X,Z))-y).toFixed(2))
+  }
+  red.aristas.forEach((e,i)=>{if(e.id===t.id&&err.has(i)&&!conocidos.aristasEscalera.includes(i))mal.push(t.id+' arista '+i+' bloqueada')})
+ }
+ assert.deepEqual(mal,[])
+})
+test('Muros: con base bajo tierra, coronación continua, foto y sin invadir edificios',()=>{
+ const mal=[]
+ for(const m of lee('muros_doc.json')){
+  if(!m.foto)mal.push(m.id+' sin foto')
+  m.p.forEach((q,i)=>{
+   const [x,z,alto,pie,dx,dz]=q
+   if(suelo(x-dx*.4,z-dz*.4)<pie-.45)mal.push(m.id+' base al aire en '+i)
+   if(alto+(m.libre??.1)-pie<.3)mal.push(m.id+' sin altura en '+i)
+   if(i&&Math.abs(alto-m.p[i-1][2])>1.2)mal.push(m.id+' coronación partida en '+i)
+   if(i&&i<m.p.length-1&&ocupante(x-dx*.1,z-dz*.1))mal.push(m.id+' dentro de un edificio en '+i)
+   if(protegido(x,z))mal.push(m.id+' en zona protegida')
+  })
+ }
+ assert.deepEqual(mal,[])
+})
+test('Puertas: ninguna nueva sin umbral ni recorrido a pie',()=>{
+ const f=path.join(mkdtempSync(path.join(tmpdir(),'urb-')),'d.json')
+ execFileSync(process.execPath,['--max-old-space-size=6000','audit/urbano/accesos.mjs',f])
+ const l=lee(f),ya=new Set(conocidos.puertas),nuevas=l.filter(p=>estado(p)!=='conectada'&&!ya.has(clave(p))).map(p=>clave(p)+' '+estado(p))
+ assert(l.length>=1100,'puertas '+l.length);assert.deepEqual(nuevas,[])
+})
+test('Cimientos: ningún lado libre nuevo con más de 3 m de muro ciego',()=>{
+ execFileSync(process.execPath,['--max-old-space-size=6000','audit/urbano/cimientos.mjs'])
+ const ya=new Set(conocidos.muroCiego),l=lee('audit/urbano/resultados/cimientos.json').filter(q=>q.ciego>3).map(q=>q.id+':'+q.n+':'+q.j)
+ assert.deepEqual(l.filter(k=>!ya.has(k)),[])
+})
+test('La máscara protege capilla, barrio, puente y paso inferior',()=>{
+ for(const [x,z] of [[0,0],[-1.5,12],[40,-30],[-87,420],[-87,300],[-80,490]])assert(protegido(x,z),x+','+z)
+ for(const [x,z] of [[-51,575],[79,645],[-88,694],[-67,795]])assert(!protegido(x,z),x+','+z)
+ assert(PUENTE.length>=4&&dentro(-80,400,PUENTE))
+})

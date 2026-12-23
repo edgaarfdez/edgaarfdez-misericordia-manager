@@ -30,6 +30,7 @@ import {santaMariaInterior} from "./santamaria_interior";
 import {convento,cotaConvento} from "./convento";
 import {medianaSF} from './accesoSF.mjs'
 import {sanFrancisco,SF,ATRIO} from "./sanfrancisco";
+import {escalinatas,contencion} from './escaleras'
 import grades from "./categorias.json";
 import extra from "./volumes.json";
 import * as T from "three";
@@ -98,17 +99,20 @@ export function batch(opciones = {}) {
   let pos = [],
     rgb = [],
     anc = [],
+    exa = [],          // triángulos exactos: solo suben o bajan con el cuerpo, sin cimentación automática
+    exacto = false,
     fijo = opciones.ancla ?? NaN;
   function tri(a, b, c, k) {
     if (!colors.has(k)) colors.set(k, new T.Color(k).toArray());
     const col = colors.get(k);
     pos.push(...a, ...b, ...c);
     rgb.push(...col, ...col, ...col);
+    if (exacto) exa[anc.length / 3] = true;
     if (typeof fijo === "function") anc.push(fijo(a[0], a[2]), fijo(b[0], b[2]), fijo(c[0], c[2]));
     else anc.push(fijo, fijo, fijo);
   }
   function quad(a, b, c, d, k) {
-    if((opciones.inmueble||opciones.ancla!=null&&!opciones.puente)&&zocalo(tri,opciones.inmueble,a,b,c,d,k,fijo))return
+    if(!exacto&&(opciones.inmueble||opciones.ancla!=null&&!opciones.puente)&&zocalo(tri,opciones.inmueble,a,b,c,d,k,fijo))return
     tri(a, b, c, k);
     tri(a, c, d, k);
   }
@@ -139,7 +143,7 @@ export function batch(opciones = {}) {
   }
   function mesh() {
     let g = new T.BufferGeometry();
-    const fuera = opciones.modelo || soloModelo ? { pos, rgb } : opciones.puente ? puente29(pos,rgb,anc,PASO,PASO_ANCLA) : desplazar(pos, rgb, anc, ALT, opciones.huecos);
+    const fuera = opciones.modelo || soloModelo ? { pos, rgb } : opciones.puente ? puente29(pos,rgb,anc,PASO,PASO_ANCLA) : exa.length ? asentados() : desplazar(pos, rgb, anc, ALT, opciones.huecos);
     // Cortar las losas después de desplazar la cara para no rectificar el MDT.
     if(opciones.jardin){
       // Adaptación del soporte, sin alterar los controles IGN ni la cota del templo.
@@ -179,8 +183,20 @@ export function batch(opciones = {}) {
     m.userData.altimetria = true;
     return m;
   }
+  // Huecos y zócalos calculados sobre la rasante real (asiento.js): se trasladan con su cuerpo tal cual.
+  function asentados() {
+    const P = [], C = [], n = anc.length / 3;
+    const anadir = (v, w) => { for (let k = 0; k < v.length; k++) { P.push(v[k]); C.push(w[k]) } };
+    for (let t = 0, d = 0; t < n; t = d) {        // por tandas, conservando el orden de los triángulos
+      while (d < n && !!exa[d] === !!exa[t]) d++;
+      const p = pos.slice(t * 9, d * 9), c = rgb.slice(t * 9, d * 9);
+      if (exa[t]) { for (let k = 1; k < p.length; k += 3) p[k] += anc[t * 3 + (k - 1) / 3]; anadir(p, c) }
+      else { const f = desplazar(p, c, anc.slice(t * 3, d * 3), ALT, opciones.huecos); anadir(f.pos, f.rgb) }
+    }
+    return { pos: P, rgb: C };
+  }
   const anchor = (v = NaN) => { fijo = v; };
-  return { tri, quad, flat, block, mesh, anchor };
+  return { tri, quad, flat, block, mesh, anchor, exacto: (v) => { exacto = v }, get cota() { return fijo } };
 }
 function base() {
   let b = batch({ huecos: HUECOS, jardin:true });
@@ -241,6 +257,9 @@ function base() {
   surface.userData.suelo = 'base';
   const bloques=corrales.mesh();bloques.name='Patios_de_manzana';surface.add(sectorizar(bloques,22));
   const sueltos=objetos.mesh();sueltos.name='Arbolado_y_mobiliario';surface.add(sectorizar(sueltos,18));
+  // Escalinatas y muros de contención documentados (audit/urbano/escaleras.mjs y muros.mjs).
+  const pisos=batch(),apoyos=batch();escalinatas(pisos);contencion(apoyos)
+  for(const [lote,nombre] of [[pisos,'Escalinatas'],[apoyos,'Muros_de_contencion']]){const o=lote.mesh();o.name=nombre;o.userData.suelo=nombre==='Escalinatas'?'escalinata':'muro';surface.add(sectorizar(o,22))}
   const m = sectorizar(surface,18);
   const cantil=muros.mesh()
   cantil.name='Ribeira';cantil.userData.suelo='ribeira'

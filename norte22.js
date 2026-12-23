@@ -1,4 +1,5 @@
 import { rigido } from './altimetria'
+import {asentar,frente,zocaloCalle,umbral} from './asiento'
 import D from './norte22.json'
 import {ShapeUtils,Vector2} from 'three'
 const glass=0x456175,white=0xf2eee3,iron=0x454947,stone=0xb3a99a
@@ -28,10 +29,13 @@ function roof(b,row,i,fine){
   }
  }
 }
+const plano=r=>({p:r.s.map(([x,z])=>[x,z]),s:r.s.map(e=>e[4]),h:r.h,y:r.y})
 export function norte(b,id,H,fine,part='todo'){
  const model=D.models[id];if(!model)return false
- const {i}=model
- for(const row of model.b){
+ const {i}=model,previa=b.cota,filas=model.b.map(plano)
+ for(const [orden,row] of model.b.entries()){
+  const paso=i===5?3.12:i===18?2.9:i===7?3.3:3
+  if(i!==17&&i!==11&&i!==13)asentar(b,id,filas[orden],filas,f=>f.y-paso*f.h,paso)
   if(part!=='fachada')roof(b,row,i,fine)
   if(part==='cubierta')continue
   const {s,h,y}=row
@@ -44,7 +48,7 @@ export function norte(b,id,H,fine,part='todo'){
    const P=(l,Y,d)=>[x+C*l+S*d,Y,z+S*l-C*d]
    const B=(l,Y,d,w,H,t,k)=>b.block(...P(l,Y,d),w,H,t,k,a)
    const R=(l,Y,d,w,H,k)=>b.quad(P(l-w/2,Y,d),P(l+w/2,Y,d),P(l+w/2,Y+H,d),P(l-w/2,Y+H,d),k)
-   const floor=l=>H(z+l*S)
+   const F=frente(b,x,z,u,v,y-step*h,step,h),floor=F.g
    const wall=colors[i],trim=i===0?0x965341:i===1?0x344c79:i===5?0x914f45:i===15?0xf0d2b6:0xe9e5d9
    const top=i===17?floor(L/2)+2.25:y
    b.quad([x,H(z)-.23,z],[u,H(v)-.23,v],[u,top,v],[x,top,z],wall)
@@ -53,7 +57,7 @@ export function norte(b,id,H,fine,part='todo'){
     B(L/2,top-.12,0,L,.14,.29,0x7d786b)
     if(i===13&&L>4){
      for(let l of [L*.26,L*.74]){
-      R(l,floor(l),.04,L*.35,2.1,0x766c62)
+      const g=F.alta(l,L*.35)+.03;b.exacto(true);R(l,g,.04,L*.35,Math.min(2.1,top-2.2-g),0x766c62);b.exacto(false)
       R(l,top-2.1,.04,L*.32,1.77,0x71665d)
       B(l,top-2.24,.15,L*.37,.16,.34,stone)
      }
@@ -63,39 +67,49 @@ export function norte(b,id,H,fine,part='todo'){
    }
    B(L/2,top-.17,.04,L,.18,.27,iron)
    if(L<1.46)continue
-   if(fine&&L>3)B(.18,floor(.18)-.04,.11,.08,top-floor(.18),.08,0x777571)
+   if(fine&&L>3){b.exacto(true);B(.18,floor(.18)-.04,.11,.08,top-floor(.18),.08,0x777571);b.exacto(false)}
    if(i===8){
+    b.exacto(true)
     R(L/2,top-3.54,.02,L,2.86,0x2d5876)
     B(L/2,top-.89,.17,L,.84,.38,0xc3d3de)
     const n=Math.ceil(L/1.82)
     for(let k=0;k<n;k++)B((k+.5)*L/n,top-3.64,.11,.094,2.8,.14,white)
     if(j===entry)B(L/2,top-4.23,.54,L*.36,1.13,.22,white)
+    b.exacto(false)
     continue
    }
    if(i===7&&j===entry){
-    B(L/2,top-3.43,.88,4.65,.21,1.86,stone)
-    for(const l of [L/2-2,L/2+2])B(l,floor(l)-.1,1.54,.18,top-3.26-floor(l),.18,iron)
+    b.exacto(true)
+    const alero=Math.max(top-3.43,F.alta(L/2,4.6)+2.5)
+    if(alero<top-.5){
+     B(L/2,alero,.88,4.65,.21,1.86,stone)
+     for(const l of [L/2-2,L/2+2])B(l,floor(l)-.1,1.54,.18,alero+.17-floor(l),.18,iron)
+    }
+    b.exacto(false)
    }
    if(i===5||i===7||i===18||i===0)B(L/2,top-.34,.17,L,.13,.46,trim)
    const n=Math.max(1,Math.round(L/(i===5?2.48:i===18?3.5:i===7?2.15:i===12?3.7:3.04))),w=L/n
-   for(let f=0;f<h;f++){
+   b.exacto(true)
+   for(let f=Math.min(0,F.min);f<h;f++){
     const Y=top-step*(h-f)
-    if(f&&(i===5||i===18||i===7||i===0)){
+    if(f>F.max&&(i===5||i===18||i===7||i===0)){
      B(L/2,Y-.17,.12,L,.23,.38,i===5?trim:white)
      if(i===5)R(L/2,Y+.06,.035,L,.48,trim)
     }
     for(let k=0;k<n;k++){
-     const l=(k+.5)*w,ground=floor(l)
-     const door=!f&&j===entry&&k===Math.floor(n/2)
-     if(!f&&i===0&&side===2&&!door){
-      B(l-w*.44,ground-.1,.18,.32,Math.max(.5,Y+step-ground),.34,stone)
+     const l=(k+.5)*w,cal=F.calle(l),bajo=f===cal,ground=F.alta(l,w*.7)+.04
+     if(f<cal)continue
+     const door=bajo&&j===entry&&k===Math.floor(n/2)
+     if(bajo&&i===0&&side===2&&!door){
+      B(l-w*.44,F.g(l-w*.44)-.3,.18,.32,Math.max(.5,Y+step-F.g(l-w*.44)+.3),.34,stone)
       R(l,ground+.45,.043,w*.64,1.62,glass)
       R(l,ground+.45,.052,.084,1.62,white)
       continue
      }
-     if(!f&&(door||i===16||i===12||((i===0||i===1||i===15)&&side===2))){
+     if(bajo&&(door||i===16||i===12||((i===0||i===1||i===15)&&side===2))){
       const W=w*(i===16||i===12?.88:.72),T=Math.max(.82,Math.min(2.94,(h>1?Y+step:top)-ground-.18))
       R(l,ground,.048,W,T,door?0x49443e:i===1?glass:0x958f83)
+      if(door&&fine)umbral(b,B,P,F,l,W,ground,id,stone)
       if(door){
        R(l,ground+.22,.062,W*.77,T*.71,i===12?0x57695a:glass)
        B(l,ground+T,.23,W+.27,.14,.52,stone)
@@ -106,19 +120,19 @@ export function norte(b,id,H,fine,part='todo'){
       }else if(fine)for(let m=1;m<9;m++)R(l,ground+T*m/9,.06,W,.021,iron)
       continue
      }
-     if(i===1&&k===1&&f)R(l,Y,.025,w*.8,step,trim)
-     if(i===0&&f&&k%4===0)R(l,Y,.025,w*.92,step,trim)
-     if(i===5&&f&&fine){
+     if(i===1&&k===1&&f>F.max)R(l,Y,.025,w*.8,step,trim)
+     if(i===0&&f>F.max&&k%4===0)R(l,Y,.025,w*.92,step,trim)
+     if(i===5&&f>cal&&fine){
       R(l,Y+2.03,.057,w*.94,.22,0xcac0ad)
       R(l,Y+2.3,.048,w*.96,.17,0xe7ded0)
      }
-     if(i===15&&f>=h-2)R(l,Y,.031,w,step,0xcdcbc6)
-     const gallery=(i===7&&f)||(i===5&&f&&L<18&&j<19&&j%3===0)||(i===1&&k%3===0&&f)
-     const balcony=i===18&&f&&(side===2||L>20)||i===10&&f&&j===entry||i===0&&f&&k%4===2
-     const bottom=f?Y+(gallery?.28:balcony?.21:.73):Math.max(ground+.54,Y+.6)
+     if(i===15&&f>=h-2&&f>F.max)R(l,Y,.031,w,step,0xcdcbc6)
+     const alto=f>cal,gallery=(i===7&&alto)||(i===5&&alto&&L<18&&j<19&&j%3===0)||(i===1&&k%3===0&&alto)
+     const balcony=i===18&&alto&&(side===2||L>20)||i===10&&alto&&j===entry||i===0&&alto&&k%4===2
+     let bottom=alto?Y+(gallery?.28:balcony?.21:.73):Math.max(ground+.5,Y+.6)
      const W=w*(gallery?.97:i===5?.73:i===4?.36:i===9?.41:balcony?.71:.55)
      const height=Math.min(gallery?2.35:balcony?2.2:i===5?1.32:1.55,(f<h-1?Y+step:top)-bottom-.19)
-     if(height<.4)continue
+     if(height<.5)continue
      const dep=gallery?.31:.1
      if(gallery)B(l,bottom-.08,.13,W,height+.16,.32,white)
      R(l,bottom-.05,dep,W+.12,height+.12,i===9?0x795742:white)
@@ -138,8 +152,10 @@ export function norte(b,id,H,fine,part='todo'){
      }
     }
    }
+   b.exacto(false)
   }
  }
+ if(Number.isFinite(previa))b.anchor(previa)
  return true
 }
 export function espacios(b,H,arb=b){

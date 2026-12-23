@@ -1,0 +1,40 @@
+{
+ "196865784": {
+  "bajo": 0,
+  "fuente": "Foto de fachada DGC 3563218PJ1336S: planta baja y seis pisos sobre su propia calle"
+ },
+ "196526933": {
+  "bajo": 0,
+  "fuente": "Foto de fachada DGC 3658617PJ1335N: siete niveles sobre la calle en cuesta"
+ },
+ "196864350": {
+  "bajo": 2,
+  "fuente": "Foto de fachada DGC 3452229PJ1335S: planta baja, cinco pisos y ático retranqueado"
+ },
+ "194787259": {
+  "bajo": 0,
+  "fuente": "Foto de fachada DGC 3454202PJ1335S: planta baja y tres pisos sobre la plaza"
+ },
+ "190705023": {
+  "frente": 0,
+  "bajo": 0,
+  "fuente": "Foto de fachada DGC 3055616PJ1335N: puerta central y dos huecos a pie de calle"
+ },
+ "104364177": {
+  "frente": 0,
+  "bajo": 0,
+  "fuente": "Fachada principal del Concello a la Praza Maior",
+  "dy": 0.2
+ },
+ "195272502": {
+  "frente": 4,
+  "bajo": 0,
+  "fuente": "Fachada principal a la Praza Maior (casaPraza)"
+ },
+ "321487274": {
+  "frente": 6,
+  "bajo": 0,
+  "cota": 28.25,
+  "fuente": "Patio llano a 28,1-28,2 m en el MDT del IGN (x -49, z 838-857) y foto DGC 3655110PJ1335N: aulas de una planta a nivel del patio; el extremo norte se encaja en la ladera"
+ }
+}

@@ -1,0 +1,562 @@
+# Descripción de fachadas transcrita de las fotos de la Sede Electrónica del Catastro (solo consulta; no se guardan las fotos).
+# ref[:id] lado muro+acabado carpintería filas origen extras
+#  lado: cuerpo.lado de la huella del modelo; * = el frente principal
+#  acabado: - revoco · S revoco con esquinas y recercos de piedra · P sillería · R mampostería
+#  carpintería: w blanca, m madera, n negra, g verde, b/z azul, r roja, t turquesa, a gris azulado
+#  filas, de abajo arriba y de izquierda a derecha vistas desde la calle:
+#   P D puerta · A puerta en arco · E escaparate · K portón · V v ventana · L puerta-ventana · B balcón propio · b puerta a balcón corrido
+#   G g galería · W ventana ancha · T terraza rehundida · X muro cortina · . paño ciego
+#   sufijo de fila: = barandilla de hierro corrida · ~ balaustrada clara · # antepecho de obra · ^ cuerpo volado
+#  origen: foto = foto propia de la parcela; vec = vista parcial en la foto de una vecina; ? = plantas dudosas
+3055601 0.3 f0eee6S w EP/BB~/G/G foto ?
+3055601 0.0 f0eee6S w ....../....../....../.....v foto ?
+3055602 0.2 dedbd3S m PPPPEDV/VVVVVVV/VVVVVVV/VVVVVVV foto
+3055604 0.3 f0efe9- m DW/W^/W^ foto ?
+3055605 0.3 efece4- n VD/VB/bb= foto zoc=8d9097
+3055606 0.4 f0ede4- m VDVD/VVV/bbb= foto alero=m
+3055607 0.2 e6dccb- w V./V./V./V. foto
+3055607 0.3 e6dccb- w P./V./G^/VV foto puerta=5a2f22
+3055608 0.3 c0702f- w VDV/VVV/VVV/VVV/bbb= foto marco=ece6da
+3055609 0.0 e4e3e0- m D.V/V.V/V.V/V.V foto ? marco=b7a586
+3055610 0.1 e9e1ceS n DV/BB/G foto
+3055610 0.0 ecd9ac- w v..../vv..vv/.v.v. foto zoc=2f2f31
+3055611 0.0 e9e6dfS w PDP/VVV/bbb=/VV. foto
+3055612 0.2 cdbb97S m DV/bb=/G/G foto ?
+3055613 0.4 f3f1eaS w ED/gg/G foto arcos=1 puerta=5a2a20
+3055614 0.2 f3f1eaS w PVPV/LLLL/G/VV.. foto ? puerta=8a5a3a
+3055615 0.5 e2bf86S w EPPE/gBBg/gVVg foto puerta=4a3a30
+3055617 0.2 b59f7cP m EE/bbb=/VVV foto
+3055618 0.2 efeee8- w PEED/G/G/G/G foto pb=4a3f38
+3055619 0.4 c2ad8aP w EPEEE/LLLLL/VgVgV/VVVVV foto marco=a8916c
+3055619 0.5 c2ad8aP w E/B/V/V foto
+3055620 0.2 c9b896P w VD/bb~/G foto
+3055621 0.1 eceae4S n VD/VV/B.B foto ? puerta=2c2a28
+3055622 0.1 efece6- m EDE/bbb=/G/G foto pb=3a3634 gal=f0f0ee
+3055623 0.3 e9e6dfS w EPE/gB/gV foto ?
+3055624 0.3 d9d2c4S w EP/LL/bb= foto
+3055625 0.7 a39a88R m D/V/bb= foto alero=m
+3055626 0.8 ececea- w EE/G/G/G foto ?
+3055627 0.2 f0eee6- w E/G/G foto
+3251401 0.0 2b3036- n X/X/X/X/X/X/X foto
+3251401 0.1 2b3036- n X/X/X/X/X/X/X foto
+3251401 0.2 2b3036- n X/X/X/X/X/X/X foto
+3251401 0.3 2b3036- n X/X/X/X/X/X/X foto
+3251802 2.2 b0a088- w EDEE/VWT/VWT/VWT/VWT/VWT foto
+3251803 0.6 f2f2ef- w EEDE/VVTT/VVTT/VVTT foto
+3251821 * eac972- w VDVEE/VVgVV/VVgVV foto
+3353101 0.4 e4dfd0- w EEE/VVV/VVV/VVV foto ? pb=9b8a72
+3353101 0.5 e4dfd0- w DEV.E./V.V.V./V.V.V./V.V.V. foto ? pb=9b8a72
+3353102 0.4 e4ddcc- n PEP/B.B/B.B/V.V foto
+3353103 0.1 f0efec- m K.D. foto
+3353104 0.2 efece4- g DDV/VVV foto
+3353105 0.0 f1f0eaS n VVD/BBB foto
+3353106 0.0 e9dcb0S m DD/BB foto zoc=9a9a94
+3353106 0.2 f0eee8S g vD/VV/.V foto
+3353107 0.0 c9b48eP w VD/bb=/bb= foto persiana=5a2f22 puerta=5a2f22
+3353108 0.1 d0c19fS w VDV/BB/G vec ?
+3353109 0.0 b09a70P n EDEDE/BBBBB/BBBBB foto
+3353110 0.1 c2ae86P w DEDEE/BBBB/G/G foto
+3353110 0.2 c2ae86P w DE/BB/G/G foto
+3353111 1.2 d9d2c4S w EE/bb=/G/G foto
+3353112 0.6 cfcac2- m DED/VVV/VVV/VVV foto pb=5a4e46
+3353401 0.7 eeeeea- w DED/G/G foto pb=8f9cb5 zoc=2e2f34 puerta=f0f0ee
+3353401 0.4 eeeeea- w PV./G/G foto pb=8f9cb5 zoc=2e2f34 puerta=f0f0ee
+3353402 0.3 f0efea- w EEEEE/EEEEE/WVVVW/WVVVW/WVVVW/WVVVW/WVVVW foto pb=dcd8ce pbn=2
+3353403 0.5 c9b89aS m DE/bb=/G foto gal=f0f0ea
+3353404 0.3 cfcdc6- n DD/VV/BB/G foto gal=4a4643
+3353405 0.3 a59a90- w KD/W^/W^ foto pb=2e2a2a marco=a59a90
+3353406 0.3 b5a487P w DDD/vvv/BBB/G foto puerta=c08a48
+3353407 0.3 f1eddc- w DED/bbb=/gVg/gVg/gVg foto ? pb=efece4
+3353407 0.0 b0634c- w ......../......../......../......../........ foto ?
+3353408 0.3 eceae6- w ..D...... foto puerta=d9d0b0
+3353409 0.3 f0eee8S w DVD/LLL/bbb~ foto zoc=8c8d90 puerta=e4e2dc
+3353410 0.0 efeeea- w D.DVE/VVVVV/bbbb=. foto pb=7fa0b0
+3353412 0.1 f1f0ea- m PVV/VVV/bbb= foto alero=m
+3353413 0.1 d8cdb0S m DV/vV foto ? persiana=5a2f22
+3353414 0.0 f2f0ec- m E.D/V.V foto zoc=3a3434
+3353415 0.2 f2f0ec- w ..V./.v.v/bbbb~ foto ? zoc=2e2e30
+3353415 0.3 f2f0ec- w D/V/B~ foto ? zoc=2e2e30
+3353416 0.3 a8a294P m PV/VV/bb= foto alero=m
+3353417 0.1 a9a08cR w DD/VV/bb=/VV foto puerta=e9e7e0
+3353418 0.4 c9bd9cP w ED/LL/bb=/VV foto pb=b8733f puerta=e9e7e0
+3353419 0.3 f0ead8S m DD/BB/bb= foto alero=o
+3353420 0.4 f1f0eaS w ED/LL/bb= foto puerta=9aa6ad
+3353421 0.5 d9d2c4S m DD/bb=/BB foto puerta=f0f0ee
+3353422 1.2 cfc8ba- w ED/W^/W^ foto
+3353423 0.3 c9c7c0- w ED/BB/BB/BB foto
+3353424 0.5 f1f0ec- w EVVE/VBV/VVV foto marco=b5643c pb=a08c74
+3353424 0.0 f1f0ec- w ..../..../.... foto
+3353426 0.3 e9ddbf- n ED/bb=/BB foto
+3353428 0.5 f2f2ee- n ED/VV/VV foto pb=b08a5c
+3353429 0.3 f2f2ee- m DD/WV/WV/G foto pb=cdc7bb
+3353430 0.3 e6dfc4- m DED/BgW/BgW/V.V foto
+3353431 0.3 ddd6c6- w K/bb=/VV/VV vec
+3353432 0.3 b0a283P m DV/BB/bb= vec ?
+3353433 0.3 efefec- w DV/VV/bb~/G foto zoc=8c8d90 puerta=4a2f26
+3353434 0.5 b59a72P w VVVVD/BBBBB/G foto puerta=5a3426
+3353434 0.6 b59a72P w DE/bb=/G foto
+3353436 0.5 e4d8c4- w DE/bb=/G foto
+3353437 0.1 efece8- w K/b~/G~ foto ? puerta=2e2c2e
+3353438 0.4 ece9e4- n EDE/VVV/VVV/VVV foto pb=6f6a62
+3353439 0.3 efece6- w EEDE/B.BB/bbbb= foto ? pb=2e2c2e alero=r
+3353501 0.3 dfd8c6- n EDEE/bVVT/VVVT/VVVT/VVVT foto ?
+3353502 0.5 e0b23e- w DV/W^/W^/W^ foto ? pb=9c927e marco=e0b23e
+3353503 0.4 d0c3acS n DV/VV/VV foto persiana=e6e2d8
+3353504 0.7 eeeae0S n VD/BB/BB foto ?
+3353505 0.5 a89c86P g VD/VV/VV foto carpc=5fa583
+3353506 0.3 b9b4a8- m EE/VV/W^/W^ foto ?
+3353507 0.4 efece4S m DV/VV/bb= foto
+3353508 0.3 f0eee6- w DE/VV/G foto
+3353509 1.2 e9e2d0S m VD/LL/bb= foto alero=m puerta=5a2f22
+3353509 1.3 e9e2d0S m ..v.V/.VV.V/bbbbb= foto alero=m
+3353510 0.4 aaa79bP w DV/LL/VV foto puerta=5a3a2e persiana=6a3a2a
+3353511 1.2 b3a68aP w VD/bb=/bb=/VV foto ? puerta=5a3a2e
+3353512 0.6 dfe2ea- n VD/VB/bbb~ foto zoc=9a9aa6
+3353513 0.1 d9b48c- n VD/VV/bb= foto marco=8d8f96 zoc=8d8f96 alero=m
+3353513 0.2 d9b48c- n DV/vB/vV foto marco=8d8f96 zoc=8d8f96
+3353514 0.2 c9c2b2S m D/V/B~ foto
+3353515 0.2 eeece4- m DE/V./B~ foto puerta=2e2a28
+3353516 0.3 f0eee8- n KE/WV/WV/WV foto ? pb=5a2630
+3353517 0.3 ece0a8- m DE/VB/VV foto pb=e6d88a
+3353518 0.2 d8cdb0- n DD/W^/W^ foto ? marco=d8cdb0
+3353519 0.3 c9c5bb- w K.VV/B.VV/VVVV foto ? puerta=e6e4de
+3353520 0.2 f0eee6S w D./B./G foto
+3353520 0.3 f0eee6S w DV/VV/G foto
+3353521 0.5 ecd998- w VD/VV/bb~/VV foto marco=f3f1ea puerta=4a2f26
+3353522 0.3 d9d4c9S n VK/BB/bb= foto ? puerta=e6e4de
+3353524 0.4 eeeae0S w D/B/B foto puerta=b5622e
+3353525 0.4 efece2- z D/V/V foto ?
+3353526 0.4 ece8dc- m DV/V./V. foto ? puerta=7a4a2e
+3353527 0.3 eeece6- g D/V/B foto
+3353701 0.1 e6ddcc- w EDE/gBg/G/G foto arcos=1 pb=c9a978
+3353701 0.2 9a4a3e- w .E..../.....g/.....g/.....g foto pb=c9a978
+3353703 0.4 efeeea- w EDE/G/G/G/G/G foto pb=5a5650
+3353703 0.8 efefec- w E/V/G/G/G/G foto
+3353704 0.3 efefec- w EE/G/G/G/G/G foto pb=2c2b2e
+3353705 0.1 efefec- w EE/BB~/G/G/G foto pb=8a2f2c
+3353706 0.6 efefec- w EE/bb=/G/G foto ? pb=2c2b2e
+3353707 0.8 e6e3da- w EEEEEEEEEEEE/WWWWWWWWWWWW/WWWWWWWWWWWW/WWWWWWWWWWWW/WWWWWWWWWWWW/WWWWWWWWWWWW/WWWWWWWWWWWW foto pb=cfccc4
+3353707 0.10 e6e3da- w EEEE/G/G/G/G/G/G foto pb=c2b49c
+3353708 0.7 c4a982S w EEE/BBB/G foto ?
+3353709 0.5 b59f7cP w EE/bb=/G foto ?
+3353710 0.3 efe8d6S n DEEE/BBBB/bbbb= foto
+3353711 0.3 c4b08aP w DE/BB/G/G foto
+3353712 0.1 f1efe8S w DEED/BBBB/G foto zoc=b5ada0
+3353712 0.5 f1efe8S w DE/BB/G foto zoc=b5ada0
+3353713 0.0 f1efe8S w DEED/BBBB/G foto zoc=b5ada0
+3353714 0.0 efeee9- w EEEE/gBBB/gBBB/gBBB/gBBB foto pb=c9c7c2
+3353714 0.1 efeee9- w EEEE/BVVg/BVVg/BVVg/BVVg foto pb=c9c7c2
+3353715 0.3 efeeea- w EAE/G/G/G foto ? arcos=1 pb=c4ae88
+3353903 0.1 e6cf5e- w DK/VW^ foto puerta=6a3a28 marco=e6cf5e
+3353904 0.0 e0bd8a- m D/B foto zoc=7a3a30
+3353905 0.0 d9d9d6- w EED/VVV/VVV foto pb=8a8985 marco=a9a9a6
+3353907:194779681 0.3 e0d0c8- m VD/bb=/VV foto
+3353908 0.1 eceae6- w KD/bb=/bb= foto puerta=5a3226 reja=d9d9d6
+3353909 0.2 e0a860- g VD/bb=/VV foto marco=7a2a24 zoc=7a2a24
+3353910 0.2 f1f1ef- w DV/bb=/bb= foto marco=9a9a98 zoc=9a9a98
+3353911 0.3 e9dfa6- w KDVV/VV.V/bbbb= foto ? zoc=d9b06a puerta=6a2a24
+3353911 0.0 b5a68cP n DD/BB/VV/V. foto puerta=7a4a30
+3353912 0.1 b5b0a6- w KD/VV/bb= foto alero=m puerta=7a2a24
+3353913 0.2 f1f0ec- n DV/LV/bb= foto alero=m
+3353914 0.2 f0eee8S m VD/VV/VV vec ?
+3353915 0.0 f1f0ecS w VD/LL foto ? puerta=5a2f22
+3353916 0.2 ece4c4- w K/VV/VV/VV foto ? marco=d9bf7a
+3353917 0.2 eee6c8- m VD/VV/bb=/bb= foto marco=8d8a84
+3353918 0.2 f1eed8- w DVE/VVV/VVV/VVV foto
+3353919 0.2 eceae6- w DEEEE/VVVVV/VVVVV/WWWWW foto
+3353920 0.2 c0b297- n K/V/b=/B foto puerta=3a4a5a
+3353920 0.0 d9cdb8- w VD/bb~/VV/VV foto pb=b03a30
+3353921:194779690 0.6 e0bb3a- w EDD/BB./G foto
+3353921:194779690 0.2 f0eee6S w VV.V/V.V./VV.V foto
+3353922:195035281 0.3 c25a48- w EEPEEE/WVTTVW/WVTTVW/WVTTVW/WVTTVW/WVTTVW foto marco=e0cfae
+3353922:195035299 0.3 c25a48- w EEEEEEE/VVTVTVV/VVTVTVV/VVTVTVV/VVTVTVV foto marco=e0cfae
+3353923 0.2 eeece4- n DE/LL/V. foto ?
+3353924 0.5 f3f2ee- n DD/BB~/G foto pb=c9b48e gal=f0f0ee puerta=7a4a2e
+3353925 2.2 f1f0ec- w D.K/BB~/G foto zoc=9a9a98 puerta=6a3a26
+3353926:195035288 0.3 f1f0ec- w KD/BB~/G foto pb=a53a2c puerta=f0f0ee
+3353926:195035293 0.3 7d7260R m .Dv foto puerta=b5783a
+3353927 0.8 f3f2ee- m EPD/VLV foto puerta=8a4a26
+3353928 0.4 e9dcc0- w DV/VV/bb=/G foto puerta=4a2f26
+3353929 0.3 d9c48a- n PVP/VV./VV. foto ?
+3353932 0.5 e9e6dcS n VD/VV/W^/VV foto ?
+3353933 0.4 efece2- w DE/W^/W^ foto pb=e6dc96
+3353935 0.2 b05a4a- w DV/VV foto ? zoc=8a8278
+3353936 0.5 a09078R w D.D./VVVV foto puerta=2e2a28
+3353937 0.7 e0dc7c- n VDV foto
+3353938 0.3 f0eee8- n DVDV/BBBB/BBBB foto
+3353939 0.8 cdb98a- m DE/bb=/bb= foto ?
+3353940 0.3 e4e5e7- n EEE/WVW/WVW/WVW/WVW/WVW foto pb=8a8b8e
+3353940 0.2 e4e5e7- n EEEE/WVVW/WVVW/WVVW/WVVW/WVVW foto pb=8a8b8e
+3353942 0.2 efeeea- w EEEE/bbbb=/G/G foto ?
+3353943 0.2 e9e6dfS m ED/VV/bb= foto alero=m
+3353944 0.4 e9e6dfS w EDE/bbb=/G/G foto ?
+3353945 0.3 d9d2c4S w EE/BB/G/G foto
+3353946 0.2 b5a58cP w EE/bb=/G/G/G foto ? reja=e6e6e4
+3353947 0.4 cfd3da- w EEDE/WWWW/WVVW/WVVW/WVVW/WVVW foto pb=3a3836
+3353947 0.2 cfd3da- w E/W/B/B/B/B foto pb=3a3836
+3353948 0.3 efefee- n D/V/V foto ?
+3353949 0.6 b59a6cP w DK/VV/G/G foto puerta=e9e7e0
+3353950 0.3 d9d0bc- w ED/V./VV^/VV^/VV^ foto pb=6a6a90 marco=7fae6c
+3353951 0.3 b08a3a- w DE/W^/W^/W^ foto pb=d9d5cc marco=b08a3a
+3353952 0.3 c9c6c0- w VD/BB/G foto puerta=efeee8
+3353953 0.4 f1f0ec- m DE/bb=/BB foto pb=a39074
+3353955 0.3 cfcabfS w DV/VV/G foto
+3353956 0.4 f0eee8- w DD/W./B. foto ? marco=3fa088 pb=8a6f60
+3353957 0.3 eadfae- n KD/BB/W^ foto ?
+3353958 0.6 f0efec- w ED/BB/BB foto reja=f0f0ee marco=b5b0a8
+3353959 1.4 f1f0ec- w ED/VV/W foto ? pb=a8977c
+3353961 0.0 dcc07a- m EDV/B.B/V.V foto
+3353962 0.6 f1f0eaS m DD/BB/BB foto puerta=b5702e
+3353963 0.3 eceae2- w DDV/VBV foto zoc=8d8d8a puerta=4a2f26
+3353964 0.3 e6d9a8- w DV/bb=/VV~ foto ? pb=7f9a5a puerta=f0f0ee
+3353965 0.6 b5aaa0- m ED/W^/W^/W^ foto pb=3a3836
+3353966 0.1 f0eee8- w ED/VV/bb=/VV foto pb=c98a5a
+3353967 0.3 f0ece0S m VD/VV/VV foto puerta=6a3a26
+3353968 0.0 eeece6- m D.V/V.v/bbb= foto zoc=6f7075
+3353968 0.3 eeece6- m VD/VV/VV foto zoc=6f7075
+3353969 0.0 d0ccc2- w DV/VV/VV foto ?
+3353970 0.0 f1f0ec- r D/V/V foto
+3353971 0.0 f1f0ec- w E/B/G foto ?
+3353972 0.4 d9a52e- n DD/BV/bb= foto ? alero=m
+3353973 0.3 e9d9a0S n DD/bb=/G foto gal=f0f0ee
+3353974 0.3 b5ac98P m DP/VV/bb= foto ? puerta=b5783a
+3353975 0.3 f0eee6- w VD/VV/VV/VV foto pb=c2b08c puerta=c0532e
+3353976 0.3 e9dc9e- m DV/VV foto puerta=b5622e
+3353977 0.4 e9dc9e- m ED/BB/VV#/VV# foto pb=a8977c
+3353977 0.0 e9dc9e- n ....v/...V./..v../.v... foto
+3353980 0.4 b59c74P w DV/LL/G foto persiana=4a5a68
+3354304 0.6 dccfb0P n EDDE/BBBB/BBBB foto
+3354305 0.3 e9e7e0- w E/G/G foto pb=9f998c
+3354306 0.2 e6e0d2S w E/B./G foto
+3354306 0.3 e6e0d2S w EDEDE/BVBVB/G foto ?
+3354309 0.3 d9d2c4S w E/VV/bb=/G foto
+3354310 0.6 c9a668P m DEED/BVVB/VAAV foto ?
+3354312 0.3 e9e4d8- w DE/G/G/G foto pb=9c8f7c
+3354313 0.1 eeede8- w EDE/G/G/G/G/G foto pb=6f6a64
+3354314 0.3 f0f0ec- n EEE/VVV/VVV/VVV/VVV foto
+3354314 0.1 eeede8- w EDE/G/G/G/G foto pb=6f6a64
+3354315 0.3 cfcbc0- w EEEEEEEEE/gVgVgVgVg/gVgVgVgVg/gVgVgVgVg/gVgVgVgVg/gVgVgVgVg/gVgVgVgVg foto pb=c4c0b4
+3354501 0.0 eeeae0S m .V.V./.V.V./.bbb=. foto
+3354502 0.0 c4b08aP w EED/BB/G/G/VV foto
+3354503 0.0 efece4- w DEE/BBB/gBg/G/VVV foto arcos=1 reja=eceae4 puerta=5a2a20
+3354504 0.0 b09a78P w EDD/BBB/BBB/G foto puerta=5a2a20 arcos=1
+3354505 0.0 dcd2bcS w DED/BBB/BBB/G foto arcos=1 ?
+3354506 0.0 efe6c8- w EED/TgT/TgT/TgT foto ? marco=e0b84a pb=6a4a3a
+3354507 0.0 eae2ccS w VDV/VVV/bbb= foto alero=m
+3354508 0.0 c4b088P w EDVD/BBBB/G foto
+3354509 0.0 efece2S w DDDD/BBBB/G foto ? arcos=1 puerta=5a3426
+3354510 0.0 f0eee8S w DDDD/BBBB/G foto ? arcos=1 puerta=5a3426
+3354510 0.1 f0eee8- w ...v./.v..v/..v.v foto ?
+3354511 0.0 f0eee6S r DVV/LLL/VVV foto ? puerta=3a2a26
+3354512 0.0 f0eee8S n DD/VV/bb= foto reja=2f3f5a puerta=4a3a30
+3354513 0.0 f0eee8S n DD/BV/BV foto puerta=5a2f22
+3354514 0.0 cdbf98R m VDVV/VVVV foto
+3354514 0.1 cdbf98R m ..v./B.V. foto
+3354516 0.0 b3a68aR m VD./V.VV foto
+3354517 0.2 f1f0eaS m DDDD/VVBB foto reja=eceae4 puerta=3a2a26
+3354518 0.2 f1f0ecS n DV/vV foto persiana=3a2e28
+3354519 0.1 eeece4S z D.vD/V.V/bbb= foto alero=m puerta=b07a4a
+3354520 0.1 cfc9bd- w DVDV/W^W^/W^W^/W^W^ foto ? pb=e0dccf
+3354522 0.3 f0efea- w KD.E/G/G foto
+3354523 0.2 f0f0ec- w DV/VV foto ?
+3354524 0.3 cfc9bcS w EE/VV/G/VV foto ?
+3354524 0.0 d9d9d4- w EE/X/VV/VV foto ? pb=e3d6ae
+3354525 0.1 d8cdb8S n DEV/BBB/B.B/B.B foto ? puerta=2e2a28
+3354526 0.3 d9d2c4- w EEE/X/WWW/WWW/WWW/WWW foto pb=8f8a80
+3354701 0.2 f0efea- m VV..D/bbbbb= foto alero=m zoc=9a9a98 reja=e9e9e6
+3354701 0.3 f0efea- m VD/B. foto alero=m zoc=9a9a98 reja=e9e9e6 puerta=9a4a2a
+3354702 0.3 f0eee8- m VD/VV/bb= foto pb=d9d2c0 reja=e9e9e6
+3354703 0.3 b8a88a- m VD/VV/bb~ foto ? puerta=7a2a20
+3354704 0.2 e9e0c4- r VD/BB/bb~ foto reja=e0d8c0 zoc=9a9a98
+3354705 0.6 dcb44e- w VD/LL/G foto zoc=5a3422 puerta=e6e2d8
+3354706 0.0 e6dcc0S m .D./.v. foto
+3354706 0.2 e6dcc0- m ....D/...v.v foto
+3354707 0.3 eceae6- g VVvD foto persiana=1f5a3a
+3354708 0.3 f0f0ee- m D.V.V/V.V.V foto zoc=8fa6b8
+3354709 0.2 e4e2dc- w EVVVE/VWVWV/VWVWV/VWVWV foto pb=e6dcb4
+3354709 0.1 e4e2dc- w E/W/W/W foto pb=e6dcb4
+3354710 0.3 e6e8e0- g D/V/V foto
+3354711 0.2 9f917aP m DV/VV/bb= foto alero=m
+3354712 0.2 eeece4- w DD/g/g/g foto
+3354713 0.2 f0f0ee- w D/V/B foto marco=8d8a84 zoc=9a9690
+3354713 0.1 f0f0ee- w E.E/..V/.v. foto marco=8d8a84 zoc=9a9690
+3354714 0.3 d9d7d2- w KD/WW/WW foto ? pb=5a2a22
+3354715 0.3 f0eee8- m DD/VV/bb= foto reja=e9e9e6 puerta=3a2a26
+3354716 0.2 efece2S w VD/VV/bb= foto alero=m reja=d9d9d6
+3354716 0.3 efece2S w VV.V/VVVV/bbbb= foto alero=m reja=d9d9d6
+3354717 0.3 e6dfc4- n VDVDV/VBVBV/VBVBV foto zoc=5a2f22
+3354717 0.2 e6dfc4- n V.V/B.B/B.B foto zoc=8a8272
+3354718 0.3 c9c0b0- w KD/WV/WV/WV foto puerta=e4e2dc
+3354721 0.2 eeece6- w DD/BB/BB foto reja=eceae6 puerta=4a2f26
+3354722 0.2 d0c9ba- m DD/bb=/G foto
+3354801 0.3 f0efe9S w ..D../G/G foto zoc=2e2e30 puerta=e9e7e0
+3354801 0.1 b9a68c- r DVDV/B.BB/B.BB foto pb=f0eee8 zoc=2e2e30 reja=e0ddd4
+3354802 0.2 e6e2d8- w ED/G/G/G foto pb=c4b08a
+3354803 0.2 f0f0ec- n KKD/WW/WW foto pb=2e2c2a
+3354804:195218432 0.0 eceae6- n ...D.K. foto zoc=2e2e30
+3354804:195218447 0.2 9c2e2c- w VDVDV/bbbbb=/BBBBB vec marco=d8cdb0
+3354806 0.0 a89c84R m D.....D/bbbbbbb= foto alero=m reja=a5673a
+3354807 0.0 d9d4c8S w DV/Vg/G foto ?
+3354901 0.5 cfccc4- n EEE/BVB/VVV foto pb=b9b6b0
+3354901 0.6 cfccc4- w EEEE/G/G foto pb=b9b6b0
+3354902 0.8 d9d9d6- w EDE/G/G/VV foto ? pb=b5b1a6
+3354903 0.7 c9b184P n DDE/bb=/G foto gal=f0f0ea puerta=7a3a24
+3354904 0.4 bfb7a4P w DE/bb=/G foto reja=e6e6e2
+3354905 0.4 b3aa9aP w ED/G/G foto puerta=2a2826
+3354906 0.3 b5a487P m VDD/.BB foto puerta=5a2f22
+3354907 0.4 b5b1a8- w EEKEE/WWWWW/WWWWW/WWWWW/WWWWW foto pb=e6e4e0
+3354907 0.0 b5b1a8- w EKE/WWW/WWW/WWW/WWW foto pb=e6e4e0
+3354908 0.6 b0a58fP w DV/VV/G/G foto puerta=e0ddd4
+3354909 0.3 b0a58fP w D/V/V foto puerta=e0ddd4
+3354910 0.3 c9c0b0- m DV/VV/W^/W^ foto pb=b0a58f
+3354911 0.1 b09a78P w VD/VV/bb= foto persiana=5a2f22 reja=e0ddd4
+3354912 0.4 b3a98cR n DVV/VVV foto puerta=6a5040
+3354913 0.2 c2b594- n DVV foto puerta=7f8fa0
+3354914 0.10 eceae4- w EEDEE/VWVWV/VWVWV/VWVWV/VWVWV foto pb=6a665e
+3354915 0.5 c2a878P w EED/bbb=/G foto reja=e6e6e2
+3354916 0.2 b5a68cS w DVDE/BBBB/BBBB foto puerta=4a3426
+3354917 0.3 f0efec- w ED/BB/BB foto
+3355201 0.1 e6e0d2- w EE/gg/G/G foto pb=c4ae88
+3355202 0.1 ececea- w DD/G/G/G foto arcos=1 puerta=6a3428
+3355203 0.1 e4e2dc- w PE/G/G/G foto pb=cfc9b0
+3355203 0.3 8f8a7cP w EPE/bbb=/bbb=/G foto
+3355204 0.1 f0eee6S w DD/LL/BB/G foto puerta=5a4034
+3355205 0.6 c9b48eP w ED/BB~/G/VV foto puerta=b0713a
+3355206 0.2 a8a294- w EPE./LLLL=/LLLL/VVVV foto pb=e3cfa4
+3355206 0.4 a8a294- w E./LL/LL/VV foto pb=e3cfa4
+3355207 0.2 f0efe9- w ED/bb=/G/G foto puerta=5a2f22
+3355208 0.2 d9d2c4S w DE/bb~/G/G foto ?
+3355209 0.4 c4b49eP m PEPEP/BBBBB/bbbbb= foto alero=m
+3355209 0.1 96453a- m EDEDE/BBBBB/BBBBB vec marco=d8cbb0
+3356401 0.3 f3f2ee- w AAAA/BBBB/G foto arcos=1 marco=b9ad98 puerta=4a5a4a
+3356401 0.0 f3f2ee- w AA/BB/BB foto marco=b9ad98
+3356402 0.0 f0f0ee- r EEDEEE/WWWWWT/WWWWWT/WWWWWT foto pb=3a3634 marco=f0f0ee
+3356402 0.1 f0f0ee- r EEE/VVg/VVg/VVg foto marco=f0f0ee
+3356403 0.1 cfc3a6- m E/v foto alero=m
+3356404 0.4 efe9dd- w ED/B~/G/G foto marco=c2452f
+3356404 0.2 b39b73P m DV/bb~/VV/VV foto ?
+3356405 0.3 ece7dc- w VDV/VVV/G/G/G foto puerta=b0573a
+3356406 0.2 e9e7e0- w ED/bb~/G/G vec
+3356407 0.2 eceae4- w EE/VV/G/G/VV foto
+3356409 0.1 eceae4- w DE/G/G/G/VV foto pb=6f8f7c
+3356410 0.1 e6e2d8- w EE/BB/bb=/G foto
+3356411 0.1 e9e6de- w K/G/G/G foto pb=d9cfb4 puerta=f0efe9
+3356412 0.1 e6e2d8- w AAA/G/G foto pb=c4b49e puerta=eceae4
+3356413 0.1 eceae4- w E/G/G/G/G foto
+3356414 0.1 c9b896P w EEE/BBB/G/G foto arcos=1
+3356415 0.2 c4b49eS w EE/BBB/G/G foto
+3452201 0.3 e9e4de- m KDK/GVV/GVV/GVV/GVV foto marco=7a4a44
+3452219 * e3b53c- n - foto
+3452222 0.2 e3b94a- w EED/VV/VV/VV/VV/VV foto marco=d5d2c8
+3452223 0.3 cfc9bb- w K.D/VV/VV/G foto pb=d9d5cb puerta=b0562a
+3452224 0.3 e6e0d0S w DVD/LLL/G foto puerta=3a2420 persiana=5a2f22
+3452225 0.3 cfc8bb- m KK foto puerta=2a2422
+3452226 0.3 eceae6- w K foto puerta=a9aaa8
+3452227 0.8 c4b38cP m VDVD/V.V./bbbb= foto reja=6a5a40 puerta=3a2a22
+3452228 0.3 c9bda2P m DVD/VV./bbb=/bbb= foto ? reja=d9d9d4
+3452228 0.4 d5cfc4- w ......../....v.../..v...v./......v. foto ?
+3452234:196864901 0.2 f0f0ee- w DK/BB/VV/G foto puerta=b07a34
+3452234:383430695 0.2 dcdcda- w VDKV/VV.V foto zoc=3f4a5a
+3454101 0.3 e0bb62- m VD/VV/G foto pb=b5a58c gal=f0f0ea
+3454101 0.0 e0bb62- m .../V../..V foto
+3454102 0.0 f0eee8- n DV/VV/VV foto marco=6f7a84 zoc=6f7a84 puerta=5a2f22
+3454103 0.0 e9e5dcS m VDV.V/VVVVV/VVVVV foto persiana=7a3a2a
+3454103 0.5 e9e5dcS m .v../.vV./bbb= foto
+3454105 0.4 f0f0ec- w ED/VV/VB foto marco=a9bf9c
+3454106 0.2 e6e0d0P r DE/VV/bb= foto pb=a8766a
+3454107 0.2 ebe8e0- m VD/VV/VV foto ?
+3454109 0.2 ebe8e0- m DV/VV/VV foto ?
+3454110 0.2 eeeae2- w DV/bb=/G foto ?
+3454111 1.2 f0eee8- m DV/VV/bb= foto ? marco=d98a50 alero=m
+3454112 0.1 e6d9b0S m VD/VV/VV/VV foto persiana=7a4a2e
+3454113 0.1 d9c870S m DV/VV foto ? puerta=5a2f22
+3454114 0.2 eceae6- n DV/VV foto zoc=9a9a98 puerta=5a6068
+3454201 0.4 e9e6e0- w EEE/WWW/WTT/WTT/WTT/WTT foto marco=7f8fc0
+3454201 0.5 e9e6e0- w EDE/WWW/VWT/VWT/VWT/VWT foto marco=7f8fc0
+3454202:194787259 0.3 c9b184P w DV/bb=/G/G foto puerta=4a3a30
+3454203 0.3 f0eee6S m ..../.vvV/G foto gal=f0f0ea
+3454203 0.2 f0eee6S m DDD/BB./G foto gal=f0f0ea
+3454204 0.3 e3d0a0P n DDV/V.VV foto puerta=3a4038
+3454205:194787250 * dcd6b8- n - foto
+3454205:194787262 0.0 dcd6b0- n DVD.V/BVB.V foto ? puerta=2f4038
+3454206 0.2 ece6b8- m DV/VV/bb= foto marco=e6e6e2 alero=m zoc=5a4a44
+3454206 0.1 e0daa8- m ...V/.vv./..v. foto zoc=5a4a44
+3454207 0.3 e9d88a- r VD/VV/bb= foto marco=f0f0ec zoc=9a9a98 puerta=7a2a30
+3454208 0.2 f2f2f0- m DD/VV/VV foto ? pb=b0a58f puerta=8a4a26
+3454209 0.3 e6e6eaS w D./V./b.= foto ? puerta=e9e9e6
+3454210 0.3 d9d4cc- w EE/W^/W^ vec ?
+3454211 0.5 e9e6e4- w DD/VV/VV/VV foto puerta=e2e0dc
+3454302 1.7 c4b49eP w VD/BB/G foto arcos=1 puerta=2a2622
+3454303 2.1 a39a88P w DD/BB/bb= vec ?
+3454306 0.2 cdbd98S w V.D/B.B/B.B foto reja=e0ddd4 puerta=4a3426
+3454401 0.1 b9b2a4S m VD/VV/VV foto ? puerta=4a3a30
+3454401 0.0 e6e2d8- m ......./....... foto ?
+3454407 0.1 aeb2c4- w DV/VV/VV foto marco=eeeef2 puerta=e2e0dc
+3454413 0.3 ece4dcS w V./VV/VV vec persiana=a9b0b4
+3454414 0.4 eceae8S m DV/VV/VV foto puerta=3a2a22
+3454415 0.2 dcd8d0- w DE/VV/W^/W^ vec ?
+3454802 0.0 eee8d8- n DV/bb=/G foto pb=c4a878 gal=f0f0ea
+3454803 0.9 f0eee6- n EE/BB/G foto ? pb=efe6b8 gal=f0f0ea
+3454804 0.0 f1f0ee- n VD/bb=/G foto gal=f0f0ea
+3455103 0.3 e9e7e0- w PVv/LL~/G/G foto pb=e4ddcd
+3455104 0.1 bdb09c- w EEDEE/WVVWW/WVVWW/WVVWW/WVVWW foto pb=c2b7a6 marco=a89a86
+3455104 0.0 bdb09c- w EEE/WWW/WWW/WWW/WWW foto pb=c2b7a6 marco=a89a86
+3455105 0.3 c6bba8- w EEEEE/WVVVW/WVVVW/WVVVW/WVVVW/WVVVW foto pb=bcb09c
+3455503 * f3f2eeS m PV/VV/bb~ vec
+3455504 * b5a58cP m VP/VV/bb= foto alero=m
+3455505 * b5a58cP w VPV/VV/bb~ vec
+3455515 * b5a58cP m VD/BB/BB foto
+3455516 * b5a58cP m PP/VV/bb= foto alero=m
+3455517 * e3e3db- n KK/W^/W^/W^/W^ foto ? pb=6f6a62
+3455518 * d8d2b8S m PV/bV=/bb= foto alero=m
+3455522 0.4 e9e6dfS w PV/VV/bb= vec
+3455523 2.1 cbb98fR w D/B/B foto puerta=6a4a44
+3455524 0.0 f3f2eeS m PV/VV/VV vec
+3455527 0.3 f1f1ef- w PE/VV/G foto
+3455801 0.0 efe4daS w PE/VV/G foto puerta=4a3a30
+3455801 0.3 efe4daS w P.PP/Vv.v/G foto puerta=4a3a30
+3455802 0.2 c9b48eP m VP/bb=/B~ foto
+3455805 0.2 c4a98cP w DDP/bb=/G foto ?
+3455806 0.0 e9e6dfS w DV/VV/bb~ vec
+3455806 0.2 f4f4f2- w DV/bV=/bV= foto
+3455807 0.1 e9e6dfS m PV/VV/bb~ foto
+3455808 0.1 d9d2c4S m VP/LL/bb= foto alero=m
+3455810 1.6 f3f2ee- r DD/.B/.B foto
+3455810 0.7 f3f2ee- r P/B/B foto ref=3455809
+3455811 0.3 e9e6dfS w DV/.V/.V foto ?
+3455813 0.2 f2f0ec- m VPVVV/VVBVV/VVVVV foto pb=7a7060 marco=c9b08c
+3455813 0.1 f2f0ec- m VVPVV/VVVVV/VVVVV foto pb=7a7060 marco=c9b08c
+3455815 0.5 e2b95a- m VDV/VBBV foto
+3455815 0.4 e2b95a- m V.KV/V.VV foto
+3455816 0.2 d9d2c4S w DDD/bbb~/G foto puerta=5f6b45
+3455817 0.1 d9d2c4S m PK/BB/G foto
+3455818 0.0 d9b566- w VD/WW/WW foto marco=f5f3ec
+3455818 0.1 d9b566- w VPV/WWW/WWW foto marco=f5f3ec
+3455819 0.1 e9e1c6- m VPV./VVV./V.v. foto
+3455820 0.3 f0f0ee- m DVV/VVV/bbb~ foto zoc=9a9a96
+3455821 0.2 e9e6dfS w EDD/bbb=/G foto
+3455822 0.0 d9d9d4- w EE/WW/WW foto ?
+3455901 0.1 e0dccfS a PV/B./V./V. foto
+3455901 0.0 f0f0ec- w V/V^/V^/V^ foto marco=3f7fc4 zoc=2f5f9e
+3455902 0.3 f2f0ea- r VP/Vv/Vv/Vv foto zoc=7d2a24 marco=f2f0ea
+3455904 0.0 e6e2d8- w D/W/W foto
+3455906 1.3 f0eee4- m DV/VV foto marco=dccfae
+3455906 0.2 f0eee4- m PV/VV foto marco=dccfae
+3455908 2.2 efe9dd- m DV/VV foto persiana=5a2f28 puerta=5a2f22
+3455909 0.3 efece4- m VP/B./bb= foto reja=8a9aa6
+3455910 0.2 f0ece2- m P/L/bb= foto pb=e9e2d6 zoc=5b2f22 alero=m
+3455911 0.2 f2ede0- m PV/V./V. foto
+3455912 0.3 e9e6dfS w V..D/VVVV/VVV foto zoc=8f8f90
+3455914:194941728 0.3 f4f4f2- n VP/VV/VV foto marco=f4f4f2
+3455914:194941747 0.2 f4f4f2- z PvP/L.V/L.V foto
+3455915 0.3 e4ddceS m D/V/V foto persiana=d9d4c4
+3455916 1.0 e9e4d8- m PV/LL/VV foto persiana=5a2f28
+3455917 4.2 cfc2a8S t VD/B./bb= foto alero=m
+3455918 0.2 a89372P z DV/bV/bb= foto
+3455919 0.2 f2f0eaS m D/B/B~ foto
+3455920 0.3 f2f0eaS n D/B/B foto
+3455921 0.3 b8afa4- m DVVP/WWWW/WWWW/WWWW/WWWW foto pb=e3cf8a marco=a5766a
+3455921 0.1 b8afa4- m EP/WW/WW/WW/WW foto pb=e3cf8a marco=a5766a
+3455922 0.3 f0efe9- n P./V./bb=/V. foto
+3455923 0.3 d8d2c4S m VD/VV/bb= foto alero=m persiana=8a5a34
+3455924 0.3 f1eee4S m VD/L./bb= foto alero=m persiana=5a2f22
+3455925 0.1 a8a28eS m VD/L./bb= foto alero=m
+3455926 0.0 dfa25f- m VP/VV/VB foto
+3455927 0.3 ece4c0S m DD/VV/bb= foto
+3455928 0.1 e9e6dfS w VPD/B.B/bbb= foto ?
+3455929 1.4 f1f1eeS w VPV/LLL/bbb= foto alero=w
+3455929 1.5 f1f1ee- w P.PV.VV/VVVVVV/bbbbbb= foto alero=w
+3455930 0.0 e8e4da- m PK foto
+3455931 3.1 e9e7df- r KPV/VVV/VVV foto marco=e9e7df
+3455935 0.1 e9eaec- w VPPPV/LLLLL/VVVVV foto marco=b9bbc0 puerta=2c2a2a
+3455937 4.2 b3aca0P m DDV/BBB/bbb=/VVV foto ?
+3455938 0.0 dca94eS m DVD/BBB/G foto gal=f3f2ee
+3455938 0.1 dca94eS m ..v./..V./.vB. foto zoc=8a8a86
+3455939 0.2 dcd9d2- w PDV/VVV/VVV foto pb=9a9584
+3455940 0.1 ebe8e0S w PDE/LVV/G foto puerta=5a3a2a
+3455941 0.0 a98055R z DD/VV/bb= foto alero=m puerta=5a4030
+3455942 0.2 8fae8c- w D/W^/W^ foto marco=8fae8c puerta=5a2a24
+3455943 0.2 d2d2d0- m VPv/LV./LV. foto
+3455943 0.3 d2d2d0- m V/B/B foto
+3455944 0.2 9f988e- m VP/VV/WV^/WV^ foto
+3455945 0.3 f3f3f1- m PV/LL foto zoc=a9b6c4 puerta=8a5a34
+3456101 0.0 c9786a- w EEEEE/WWWWW/WWWWW/WWWWW/WWWWW/WWWWW foto pb=e9dcb4 pbn=2 marco=e6d3b0
+3456101 0.1 c9786a- w EE/WW/WW/WW/WW/WW foto pb=e9dcb4 pbn=2 marco=e6d3b0
+3456102 0.1 c9c4bc- n .D foto
+3456103 0.1 e9e9e6- w DEE/WW/WW/WW foto marco=9c9a94 pb=8f8a80
+3456301 0.3 e8d3a0- m DD/bb=/G foto
+3456302 0.0 e4e2dcS w VP/bb=/VV foto puerta=7a4a34 persiana=2e7d4a
+3456303 0.2 f1f1ef- n PPE/VVV/VVV foto marco=6f7072
+3456305 0.5 f0c890- w EKEE/WWWW/VVWWV/VVWWV/VVWWV/VVWWV/VVWWV foto pb=cfc9bc pbn=2 marco=9c4a3c
+3456306 0.1 efede6- w EEE/WTW/WTW/WTW/WTW/WTW foto ? pb=cfc9bc
+3456307 0.3 7e5a50- m KKD/v.v foto
+3456308 0.1 e3c584- w VVKV/VVVV/VVVT/VVVT/VVVT/VVVT foto pb=f0f0ee pbn=2
+3456311 0.2 9d9384R m DV/Vv/b# foto
+3456312 1.2 c9c4b8- m DD/VV/TT~/vv foto
+3456312 1.1 b5a58cR w .../V../V../v.. foto
+3456313 0.7 d9d2c4S m VP/VV/bb= foto
+3456314 0.3 f0eee8- m PV/bb~/VV foto pb=d8d2c8
+3456315 0.2 b5a58cP m PV/bb=/bb= foto
+3456316 0.0 d9d2c4S a DE/VV/bb= foto alero=m
+3456317 0.1 d9d2c4S m VP/LL/bb= foto alero=m
+3456318 0.0 e6e4de- w EP/LL/bb~ foto puerta=4a2f26
+3456319 0.0 d9d2c4S g D/B~ foto
+3456320 0.0 d9d2c4S w DP/VV/VV foto
+3456321 0.0 d9d2c4S w PEV/VVV/VVV foto
+3456322 0.0 f3f3f0- w DE/VV/VV/bb~ foto pb=6b7048
+3456323 0.0 b5a58cP w VP/bb=/G foto puerta=b0713a
+3456324 0.1 d9d2c4S w PE/bb=/bb= foto
+3456325 0.3 d9d2c4S w PE/BB/bb= foto ?
+3456326 0.5 d9d2c4S w DE/bb=/G/G/G foto ?
+3456328 0.3 d9d2c4S w E/B/V foto ?
+3456329 0.0 e6d2a8- w E/VV/G foto
+3456330 0.0 d8b98a- m EDE/bVb=/bVb=/bVb=/bVb=/bVb= foto ?
+3456331 0.3 f2e6c4- w EVEVE/LLLLL/G vec
+3456332 0.0 ede9e0- m E/V/V/V foto
+3456333 0.0 eee8e0- w EEDD/bbbb=/G/VVVV foto
+3456335 0.2 efe6cc- w VP/VB~/W^ foto puerta=1f7a4a
+3456336 0.0 b89a78- m PP/LL/VV/VV foto ?
+3456337 0.2 dcdad4- w vK/vW/vW/VV foto
+3456338 0.0 a39a88R m DD/vv foto
+3456339 0.1 f0f0ea- m DD/VV/bb~ vec puerta=2c3a30
+3456506 * cfc6b4- g - foto
+3456513 * e6d29c- w - foto
+3456514 0.1 ddd2bcS m VVVVV/VVVVV/VVVVV/VVVVV foto
+3456515 0.2 d6cfc4S w KD/BB/G/G foto puerta=4a3428
+3456516 0.2 e6e4e2- w EEP/BB./G/G/G foto pb=bdb5a8
+3456517 0.2 ddd3c0S w E/bb~/G/VV foto
+3456518 0.1 e3d2a0- w PVV/VV/G/G foto pb=cfc6b2 gal=8f8576
+3456519 0.2 ece0b0- w EPD/VV/VV/bb= foto
+3456520 0.0 eef0c8S w EE/LL/bb=/G foto
+3456521 0.2 eef0c8S w EE/LL/bb=/G foto
+3456522 0.3 f3f0eaS w DEE/bbb=/G/VVV foto puerta=4a2f26 arcos=1
+3456522 0.4 f3f0ea- w EPE/WVW/G/VV foto arcos=1
+3456523 0.1 e9e7e0- w DE/G/G foto ? arcos=1
+3456524 0.1 9a9488R m EV/vV foto
+3456525 0.1 eeece6- w PD/VV/bb= foto ?
+3456526 0.1 f3f2eeS m KD/VVV foto puerta=5a2f22
+3456527 0.3 a8937eP w DDV/VVV/VVV foto puerta=7a4a30
+3456528 0.4 a8937eP w DVDD/VVVV/VVVV foto puerta=6a4630
+3456529 0.3 ab9a86P w DDD/VVV/VVV foto puerta=5f4030
+3456530 0.2 ab9a86P w DDD/VVV/VVV foto puerta=5f4030
+3457301 1.1 e6e4dc- w EKE/ggT/ggT/ggT foto marco=c98258
+3457305 0.3 dcd8cc- w EEE/WWW/G/WWW^ foto
+3457306 0.3 9c3a34- w EKE/V.g/V.g/V.g foto ? pb=ececea
+3457307 0.1 b8c9c5- w P foto puerta=5a3a30
+3555807 0.5 f3f1eaS w AAAAAA/BBBBBg foto puerta=b98c5c
+3555808 0.3 e9e7e0- w PVP/gBg/G/G/G/G foto pb=c4ae88
+3555809 0.3 e9e7e0- w VAAV/gBg foto pb=c4ae88
+3555812 0.1 efefec- w EDE/WWg/WWg/WWg/WWg foto
+3555813 0.1 e3e8d6- w DE./VWv/VWv/VWv/VWv foto
+3555814 0.5 a89c92- w VVD/WVW/WVW/WVW/WVW foto pb=e6d9b0 marco=c9c2ba persiana=c98a52
+3555815 0.0 f3f1eaS m DP/BL/BV foto puerta=6a3a28
+3555816 0.1 e6e0d2S w PPV/bbb=/G foto puerta=3a302a
+3555817 0.3 f1f0eaS m VDV/bbb= foto
+3555818 0.4 e6e0d2S m VPV/LLL/G foto gal=f3f2ee
+3555819 0.5 b59c78P m DA/VV/vv foto ?
+3653905 0.3 ececee- w DV/VV/VV foto zoc=9a9c9c
+3653906 0.3 ddd6ccS m DV/bb= foto pb=a8977c alero=m
+3653907 0.3 d9d9dc- w E/W^/W^ vec ? pb=d0c4b4 marco=a5382a
+3655111 0.4 dcdcd8- w KD/WW/WW/WW/WW foto pb=c9c2b4 marco=a9a6a0
+3655117 0.3 c3ccc6- w DDK/VVg/VVg/VVg/VVg foto
+3655110:321487274 0.6 f1f1ee- w WWDW foto zoc=5f93b8 puerta=3a78b0

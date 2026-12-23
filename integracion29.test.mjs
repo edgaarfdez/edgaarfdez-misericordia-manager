@@ -164,9 +164,10 @@ test('48 edificios específicos · cubiertas rígidas y apoyos en el lote del ju
  const src=fs.readFileSync('urban.js','utf8').replace('function district(', 'export function district(')
  const result=await build({stdin:{contents:src+`
  export {data,extra,rigidoEdificio,suelo,zona27,zona28}
+ export {asientos} from './asiento'
  `,resolveDir:process.cwd()},loader:{'.bin':'binary'},bundle:true,format:'esm',platform:'node',write:false})
  const api=await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64'))
- const {data,extra,rigidoEdificio,suelo,zona27,zona28,district,usarModelo,H}=api
+ const {data,extra,rigidoEdificio,suelo,zona27,zona28,district,usarModelo,H,asientos}=api
  let n=0,vertices=0
  for(const id of Object.keys({...zona27.models,...zona28.models})){
    const row=[...data.buildings,...extra.models].find(r=>r[0]===id).slice()
@@ -175,11 +176,13 @@ test('48 edificios específicos · cubiertas rígidas y apoyos en el lote del ju
    usarModelo(true);const a=district([row],true).geometry.attributes.position
    usarModelo(false);const b=district([row],true).geometry.attributes.position
    assert.equal(a.count,b.count,id);assert(a.count>0,id)
+   // Desde el asiento por fachada principal (asiento.js) cada cuerpo sube o baja en bloque con su propia ancla.
+   const anclas=[d,...[...(asientos.get(id)?.values()||[])].map(q=>q.k)]
    let contact=false,clear=false
    for(let i=0;i<b.count;i++){
     const X=b.getX(i),Z=b.getZ(i),Y=b.getY(i)
     assert.equal(X,a.getX(i));assert.equal(Z,a.getZ(i));assert(Number.isFinite(Y))
-    if(a.getY(i)>H(Z)+.03){assert(Math.abs(Y-a.getY(i)-d)<.001,id);vertices++}
+    if(a.getY(i)>H(Z)+.03){assert(anclas.some(k=>Math.abs(Y-a.getY(i)-k)<.0015),id);vertices++}
     const delta=Y-suelo(X,Z)
     if(delta<=.05)contact=true
     if(delta>1)clear=true

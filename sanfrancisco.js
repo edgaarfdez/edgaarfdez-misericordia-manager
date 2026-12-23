@@ -59,23 +59,59 @@ function structure(b, F) {
   Q([N, EAVE, 0], [S, EAVE, 0], [S, FAC, 0], [N, FAC, 0], granite)
   T([N, FAC, 0], [S, FAC, 0], [0, APEX, 0], granite)
   for (const [a, e] of [[N, 0], [0, S]]) { const y = u => FAC + (APEX - FAC) * (1 - Math.abs(u) / 6); Q([a, y(a), -.1], [e, y(e), -.1], [e, y(e) + .28, -.1], [a, y(a) + .28, -.1], light) }
-  for (const u of [N - .35, S + .35]) { B(u, FAC, -.2, .7, .5, .7, light); B(u, FAC + .5, -.2, .32, 1.1, .32, light); ball(F, u, FAC + 1.6, -.2, .18, light) }
-  B(0, APEX, -.15, .5, .4, .45, light); cross(F, 0, APEX + .4, -.15)
-  for (const s of [-5.6, 5.6]) ff.box(s, Math.min(0, G(s, 0)) - .3, 0, .9, FAC + .3 - Math.min(0, G(s, 0)), .25, light)   // pilastras de esquina
-  ff.box(0, 5.5, 0, 12, .25, .22, light)                           // imposta
-  // Portada principal: medio punto con tres arquivoltas y columnas; dos arcos menores laterales.
-  ff.arched(0, 0, 1.9, 3.65, .02, wood, 3, .28, .14, true)
-  for (const s of [-3.5, 3.5]) ff.arched(s, 0, 1.7, 2.85, .02, s < 0 ? wood : 0x7d6f5c, 2, .22, .12, true)
-  // Ventana con marco barroco (aedícula) y ventana superior.
-  ff.box(0, 7.9, 0, 2.5, 3.9, .14, light); ff.quad(-.55, 8.6, .55, 10.2, .16, glass)
-  for (const s of [-1.05, 1.05]) ff.box(s, 7.9, .14, .3, 3.3, .12, warm)
-  ff.box(0, 11.5, .1, 2.8, .25, .3, light); ff.box(0, 11.75, .1, 1.0, .55, .22, warm)
+  piedraCruz(F, 0, APEX + .2, -.15)
+  // Fachada contrastada con fotos frontales de Wikimedia Commons (véase ART_SOURCES): 39 px/m sobre los 12 m de planta.
+  const slab = (s0, s1, y0, y1, o, k) => ff.box((s0 + s1) / 2, y0, 0, s1 - s0, y1 - y0, o, k), zoc = s => Math.min(0, G(-s, -.5)) - .3
+  // Contrafuerte: caja con remate en talud de pizarra.
+  const contrafuerte = (s0, s1, o, h, cae) => {
+    slab(s0, s1, zoc((s0 + s1) / 2), h, o, granite)
+    Q([-s0 + .08, h + cae, 0], [-s1 - .08, h + cae, 0], [-s1 - .08, h, -o - .1], [-s0 + .08, h, -o - .1], slate)
+    for (const s of [s0, s1]) T([-s, h, 0], [-s, h, -o], [-s, h + cae, 0], granite)
+    ff.box((s0 + s1) / 2, h - .16, 0, s1 - s0 + .16, .16, o + .08, light)
+  }
+  contrafuerte(-6.2, -5.1, 1.0, 9.9, .55)
+  contrafuerte(5.35, 6.5, 1.45, 9.7, .7)
+  B(-6.9, zoc(6.9), .7, 1.5, 9.4 - zoc(6.9), 1.1, granite); Q([-6, 9.95, .1], [-6, 9.95, 1.3], [-7.75, 9.4, 1.3], [-7.75, 9.4, .1], slate)   // contrafuerte lateral
+  // Resaltos del paño derecho (engrosamiento escalonado) e imposta corrida.
+  slab(1.9, 5.35, 5.4, 6.9, .14, granite); slab(3.8, 5.35, 6.9, 9.0, .14, granite)
+  slab(-5.1, -2.3, 5.4, 5.6, .24, plinth); slab(2.5, 5.35, 5.2, 5.4, .24, plinth); slab(2.5, 5.35, 2.25, 2.4, .2, plinth)
+  // Cuerpo saliente de la portada, con vierteaguas y dos muñones sobre él.
+  for (const [s0, s1] of [[-2.3, -1.72], [1.72, 2.5]]) slab(s0, s1, 0, 5.35, .4, light)
+  slab(-1.72, 1.72, 4.5, 5.35, .4, light)
+  Q([2.4, 5.75, 0], [-2.6, 5.75, 0], [-2.6, 5.35, -.55], [2.4, 5.35, -.55], slate); slab(-2.4, 2.6, 5.25, 5.36, .52, plinth)
+  for (const s of [-2, 2.15]) slab(s - .28, s + .28, 5.6, 7.1, .34, plinth)
+  // Portada: medio punto con arquivoltas y columnas pareadas.
+  ff.arched(0, .3, 1.8, 3.4, .06, wood, 3, .28, .14, true)
+  for (const y of [0, .15]) ff.box(0, y, 0, 2.7 - y * 2, .15, .75 - y * 2, plinth)
+  // Arcosolios laterales apuntados, con banda de dientes de sierra y reja de hierro.
+  for (const [s, w, h, ext, imp] of [[-3.65, 2.35, 2.6, .5, .85], [3.85, 2.2, 1.65, .36, 0]]) {
+    pointed(ff, s, 0, w + ext * 2, h + ext * 1.1, .05, light)
+    pointed(ff, s, 0, w + ext, h + ext * .55, .07, 0xb09f80)
+    const yc = pointed(ff, s, 0, w, h, .09, 0x6d6353), n = 13
+    // Dientes: rombos claros sobre la banda, siguiendo el arco.
+    const r = w * .9 + ext * .5, t1 = Math.acos((w * .9 - w / 2) / (w * .9)), pt = (sg, t) => [s + sg * (w * .9 - w / 2) * -1 + sg * r * Math.cos(t), yc + r * Math.sin(t)]
+    for (const sg of [-1, 1]) for (let i = 0; i < 6; i++) { const [x, y] = pt(sg, t1 * (i + .5) / 6), e = ext * .3; Q([-x + e, y, -.1], [-x, y - e, -.1], [-x - e, y, -.1], [-x, y + e, -.1], 0xd2c6ab) }
+    for (let i = 1; i < n; i++) { const x = w * (i / n - .5), top = yc + Math.sqrt(Math.max(0, (w * .9) ** 2 - (Math.abs(x) + w * .4) ** 2)); ff.box(s + x, .02, .1, .03, top - .1, .03, iron) }
+    ff.box(s, .55, .1, w - .1, .04, .04, iron)
+    if (imp) for (const sg of [-1, 1]) { ff.box(s + sg * (w / 2 + ext * .5), imp - .3, .04, ext + .15, .3, .22, light); ff.box(s + sg * (w / 2 + ext * .5), 0, .03, ext * .8, imp - .3, .12, granite) }
+  }
+  // Ventana con aedícula: pilastras, entablamento, frontón triangular y tres remates.
+  ff.box(0, 7.8, 0, 2.2, 2.75, .12, light); ff.quad(-.55, 8.15, .55, 9.8, .15, glass)
+  for (const x of [-.18, .18]) ff.box(x, 8.15, .14, .05, 1.65, .03, 0x4c5a4e)
+  for (const y of [8.65, 9.25]) ff.box(0, y, .14, 1.1, .05, .03, 0x4c5a4e)
+  for (const s of [-.92, .92]) { ff.box(s, 7.95, .12, .26, 2.4, .12, warm); ff.box(s, 7.55, .1, .22, .3, .16, light) }
+  ff.box(0, 7.68, .1, 2.0, .14, .18, light); ff.box(0, 10.5, 0, 2.7, .22, .34, light)
+  T([1.35, 10.72, -.3], [-1.35, 10.72, -.3], [0, 11.6, -.3], warm)
+  for (const sg of [-1, 1]) { Q([0, 11.6, 0], [sg * 1.42, 10.7, 0], [sg * 1.42, 10.7, -.4], [0, 11.6, -.4], light); Q([0, 11.75, -.4], [sg * 1.42, 10.85, -.4], [sg * 1.42, 10.7, -.4], [0, 11.6, -.4], light) }
+  for (const [s, y, h] of [[-.95, 11.05, .7], [.95, 11.05, .7], [0, 11.7, .65]]) ff.box(s, y, .06, .16, h, .16, light)
   // Seis peldaños corridos del atrio a la portada (foto Patacona 2026).
   for (let i = 0; i < 6; i++) B(0, ATRIO.y - .25, -.2 - i * .4, 12.6, .25 + (6 - i) / 6, .4, i % 2 ? plinth : 0x998d78)
   atrio(F)
   // Torre-campanario al sur de la fachada (huella; remate aproximado).
   { const { u0, u1, v0, v1, shaft, bell } = TOWER, cu = (u0 + u1) / 2, cv = (v0 + v1) / 2, w = u1 - u0, d = v1 - v0
-    prism([[u0, v0], [u1, v0], [u1, v1], [u0, v1]], null, shaft, granite, true, light)
+    prism([[u0, v0], [u1, v0], [u1, v1], [u0, v1]], null, shaft, 0xd9d3c4, true, light)          // revoco encalado con esquinales de granito
+    for (const [u, v] of [[u0, v0], [u0, v1], [u1, v0]]) { const g = Math.min(0, G(u, v)) - .3; for (let y = g, i = 0; y < shaft - .3; y += .52, i++) B(u + (u === u0 ? 1 : -1) * (i % 2 ? .3 : .42), y, v + (v === v0 ? 1 : -1) * (i % 2 ? .42 : .3), (i % 2 ? .66 : .9), .5, (i % 2 ? .9 : .66), i % 3 ? light : granite) }
+    B(cu, 6.4, cv, w + .16, .28, d + .16, plinth)
     B(cu, shaft - .3, cv, w + .25, .35, d + .25, light)
     for (const [a, e, du, dv, nu, nv, L] of [[cu, v0, -1, 0, 0, -1, w], [u0, cv, 0, -1, -1, 0, d], [cu, v1, 1, 0, 0, 1, w], [u1, cv, 0, 1, 1, 0, d]]) {
       const f = face(a, e, du, dv, nu, nv)
@@ -84,8 +120,11 @@ function structure(b, F) {
       f.box(0, shaft + 2.5, -.45, L - 1.8, bell - shaft - 2.45, .9, light)   // cuerpo de campanas de cantería (foto Patacona 2026)
     }
     B(cu, bell, cv, w + .3, .3, d + .3, light)
-    bell4(F, cu, cv, bell + .3, w / 2, warm)
-    cross(F, cu, bell + 2.0, cv)
+    // Tejado a cuatro aguas de pizarra con pináculos de piedra en las esquinas y cruz de hierro (fotos de Commons).
+    { const y = bell + .3, a = w / 2 + .12, e = d / 2 + .12, t = 1.15, C = [[-a, -e], [a, -e], [a, e], [-a, e]]
+      C.forEach(([x, z], i) => { const [r, q] = C[(i + 1) % 4]; T([cu + x, y, cv + z], [cu + r, y, cv + q], [cu, y + t, cv], i % 2 ? slate : slateDark) })
+      for (const [x, z] of C) { B(cu + x * .86, y, cv + z * .86, .42, .3, .42, light); B(cu + x * .86, y + .3, cv + z * .86, .3, .55, .3, light); B(cu + x * .86, y + .85, cv + z * .86, .16, .4, .16, light) }
+      B(cu, y + t - .15, cv, .5, .4, .5, light); cross(F, cu, y + t + .2, cv) }
   }
   // Cabecera: ábside pentagonal alto con contrafuertes escalonados y cinco ventanales apuntados.
   prism(APSE, null, AC.eave, granite, false)
@@ -120,14 +159,8 @@ function structure(b, F) {
   }
 }
 function ball(F, u, y, v, r, k) { const n = 6; for (let i = 0; i < n; i++) for (let j = 0; j < 4; j++) { const p = (a, e) => { const t = a * 2 * pi / n, f = e * pi / 4 - pi / 2; return [u + r * Math.cos(f) * Math.cos(t), y + r + r * Math.sin(f), v + r * Math.cos(f) * Math.sin(t)] }; F.Q(p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1), k) } }
+function piedraCruz(F, u, y, v) { F.B(u, y, v, .2, .7, .2, 0x8f8a7c); F.B(u, y + .25, v, .75, .22, .2, 0x8f8a7c) }
 function cross(F, u, y, v) { F.B(u, y, v, .1, 1.2, .1, iron); F.B(u, y + .75, v, .1, .1, .6, iron) }
-function bell4(F, cu, cv, y, half, k) {
-  const prof = [[1, 0], [.8, .55], [.45, 1.15], [.15, 1.55], [.05, 1.7]]
-  for (let i = 0; i < prof.length - 1; i++) {
-    const [s0, h0] = prof[i], [s1, h1] = prof[i + 1], c = (a, e, s, h) => [cu + a * s * half, y + h, cv + e * s * half]
-    for (const [a, e] of [[[-1, -1], [1, -1]], [[1, -1], [1, 1]], [[1, 1], [-1, 1]], [[-1, 1], [-1, -1]]]) F.Q(c(...a, s0, h0), c(...e, s0, h0), c(...e, s1, h1), c(...a, s1, h1), k)
-  }
-}
 
 // Atrio: plaza enlosada ante la fachada a la cota del convento (fotos Patacona 2026: seis peldaños
 // hasta la portada y la plaza al mismo nivel que la puerta del convento). Por el sur se asoma a la
@@ -161,7 +194,7 @@ function atrio(F) {
 
 function roofs(b, F) {
   const { Q, T } = F, ov = .4
-  for (const [edge, s] of [[S - ov, -1], [N + ov, 1]]) Q([edge, EAVE - .25, -.1], [0, RIDGE + .1, -.1], [0, RIDGE + .1, CROSS + .2], [edge, EAVE - .25, CROSS + .2], slate)
+  for (const [edge, s] of [[S - ov, -1], [N + ov, 1]]) Q([edge, EAVE - .25, .06], [0, RIDGE + .1, .06], [0, RIDGE + .1, CROSS + .2], [edge, EAVE - .25, CROSS + .2], slate)
   const vc = (NAVE + CROSS) / 2
   for (const [u0, u1] of [[N, TN.u1 + ov]]) for (const [ve, s] of [[NAVE - ov, -1], [CROSS + ov, 1]]) Q([u0, EAVE - .25, ve], [u1, EAVE - .25, ve], [u1, RIDGE + .1, vc], [u0, RIDGE + .1, vc], slateDark)
   { const e = TSE - .2, r = TSE + 2.4, a = TS.u0 - ov, c = S + .05, m0 = NAVE - ov, m1 = CROSS + ov, um = (a + c) / 2   // cubierta a tres aguas de la dependencia
