@@ -514,6 +514,18 @@ export function urban(scene) {
   const tiles = new Map(),
     fixed = [],
     active = new Map();
+  // Solo guardar la variante alternativa de los últimos sectores visitados.
+  const reserva=new Map()
+  function retirar(key,m){
+    scene.remove(m)
+    reserva.set(key+':'+m.userData.fine,m)
+    if(reserva.size>12){
+      const [id,viejo]=reserva.entries().next().value
+      reserva.delete(id)
+      viejo.geometry.dispose()
+      viejo.material.dispose()
+    }
+  }
   const churches=data.buildings.filter(row=>templos.has(row[0]))
   const shells=new Map(),parts=new Map()
   // Herramienta de auditoría: oculta la cubierta de una iglesia. Ya no genera
@@ -605,23 +617,22 @@ export function urban(scene) {
         fine = dist < (level ? 118 : 85) + (old?.userData.fine ? 30 : 0) && v < (level ? 190 : 115) + (old?.userData.fine ? 25 : 0);
       if (dist > 135 + radius + (old ? 26 : 0)) {
         if (old) {
-          scene.remove(old);
-          old.geometry.dispose();
-          old.material.dispose();
+          retirar(key,old)
           active.delete(key);
           changed = true;
         }
         continue;
       }
       if (old?.userData.fine === fine) continue;
-      let m = district(t.rows, fine); if(fine&&((t.z>550&&t.x> -72&&t.x<270)||(t.x>70&&t.x<275&&t.z<120)))dress(m);
-      if(fine)pizarra(m)
-      m.userData.fine = fine;
-      if (old) {
-        scene.remove(old);
-        old.geometry.dispose();
-        old.material.dispose();
+      const id=key+':'+fine
+      let m=reserva.get(id)
+      if(m)reserva.delete(id)
+      else{
+       m = district(t.rows, fine); if(fine&&((t.z>550&&t.x> -72&&t.x<270)||(t.x>70&&t.x<275&&t.z<120)))dress(m);
+       if(fine)pizarra(m)
+       m.userData.fine = fine
       }
+      if(old)retirar(key,old)
       scene.add(m);
       active.set(key, m);
       changed = true;
