@@ -129,7 +129,7 @@ export function vehiculo35(api,a,j,reloj,lod,anim){
  const {situar,poner}=api,tipo=a.tipo||'turismo'
  const bici=tipo==='bicicleta',dosRuedas=bici||tipo==='moto'||tipo==='ciclomotor'
  const id=semilla(a.id),noche=j.luz<.35||j.lluvia>.35
- const ext=dosRuedas?.58:1.28
+ const ext=tipo==="autobús"?1.6:dosRuedas?.58:1.28
  const u=a.via.en(a.s-ext),v=a.via.en(a.s+ext)
  const pendiente=-Math.atan2(v.y-u.y,Math.hypot(v.x-u.x,v.z-u.z)),giro=Math.atan2(v.x-u.x,v.z-u.z)
  const giroPrevio=anim.giro??giro
@@ -139,6 +139,27 @@ export function vehiculo35(api,a,j,reloj,lod,anim){
  const inclinar=dosRuedas?Math.max(-.27,Math.min(.27,-a.v*curva/11)):0
  anim.inclinar=(anim.inclinar||0)+(inclinar-(anim.inclinar||0))*(1-Math.exp(-7*Math.max(0,dt)))
  situar(a,a.p.x,(v.y+u.y)*.5+.013,a.p.z,giro,pendiente,anim.inclinar)
+ if(tipo==='autobús'){
+  const azul=0x116177,vidrio=0x253a45
+  poner('caja',azul,0,.68,0,1.98,.8,5.78)
+  poner('caja',vidrio,0,1.68,0,1.96,1.23,5.72)
+  poner('caja',marfil,0,2.4,0,2,.22,5.8)
+  poner('caja',0xb6b9b8,0,2.61,-.3,1.34,.23,2.15)
+  for(const l of dos){
+   for(const z of [-1.76,1.76]){
+    const giro=z>0?a.volante||0:0
+    poner('rueda',carbon,l*.91,.38,z,.18,.76,.76,0,giro)
+    poner('rueda',0xa8adb1,l*1.004,.38,z,.025,.4,.4,0,giro)
+   }
+   for(const z of [-2.77,-1.62,-.48,.67,1.49,2.76])poner('caja',marfil,l*.975,1.68,z,.042,1.22,.066)
+   poner('caja',marfil,l*.986,1.04,0,.024,.15,5.74)
+   poner('caja',0xffe6aa,l*.73,.66,2.895,.34,.15,.02)
+   poner('caja',0xe85a43,l*.78,.73,-2.895,.24,.31,.02)
+   poner('caja',0x101b23,-1,.0+1.32,2.1+l*(.264+.51*a.puerta),.06,2.01,.51)
+   poner('caja',0x54717c,-1.034,1.56,2.1+l*(.264+.51*a.puerta),.014,1.13,.4)
+  }
+  return
+ }
  const base=pinturas[((a.color||0)+id*3)%pinturas.length]
  if(dosRuedas){moto(api,a,id,noche,bici,base,lod);return}
  const [ancho,largo,alto,c=base]=cotas[tipo]||cotas.turismo
