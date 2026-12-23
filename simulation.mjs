@@ -1,3 +1,4 @@
+import {migrar37,gestionar37,conciliar,reserva} from './hermandad37.mjs'
 import {validarVida} from './validar3611.mjs'
 import {migrar,cerrarSemana} from './ciudad34.mjs'
 import {sesion,validarCarrera} from './junta33.mjs'
@@ -22,7 +23,7 @@ export function fresh() {
     comunicacion: 40000,
   });
   migrar(s);
-  validarCarrera(s);validarVida(s.ciudad);
+  validarCarrera(s);validarVida(s.ciudad);migrar37(s);
   return s;
 }
 const check = (b) => {
@@ -71,13 +72,14 @@ export function verify(s) {
       s.collections.length,
   );
   migrar(s);
-  validarCarrera(s);validarVida(s.ciudad);
+  validarCarrera(s);validarVida(s.ciudad);migrar37(s);
   return s;
 }
 export const events = (y) =>
   calendar(y).map((e, i) => ({ ...e, cost: [35000, 85000, 30000][i] }));
 export function play(prev, c) {
   verify(prev);
+  if(c.type==="gestion")return verify(gestionar37(prev,c));
   if(["convocar","votar","desconvocar","firmar"].includes(c.type))return sesion(prev,c,play,verify);
   const { year, week } = prev;
   if (c.type === "buy" && prev.inventory.length >= 24) throw Error("capacity");
@@ -96,7 +98,7 @@ export function play(prev, c) {
   } else s = dispatch(prev, c);
   if (c.type === "advance") {
     function pay(category, due) {
-      let amount = Math.min(balance(s), due);
+      let amount = Math.min(balance(s)-reserva(s), due);
       if (amount)
         s.ledger.push({
           id: "m" + s.nextId++,
@@ -142,6 +144,7 @@ export function play(prev, c) {
   s.satisfaction = Math.min(100, Math.max(0, s.satisfaction + change));
   s.peak = Math.max(s.members, s.peak);
   s.level = Math.min(100, 1 + Math.floor(s.xp / 100));
+  conciliar(s,prev);
   s.log.push({ year, week, ...c });
   return verify(s);
 }

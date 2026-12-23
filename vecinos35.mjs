@@ -221,6 +221,10 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    if(q.id!==n.casa)return viaje(n,nodos.get(n.casa),'casa')
    n.fase='portal';return
   }
+  if(vial?.culto?.grupo.has(n.id)&&n.ultimoCulto!==vial.culto.id){
+   const cap=localAbierto.find(p=>p.tipo==='cap')
+   if(cap){n.ultimoCulto=vial.culto.id;return visitar(n,cap.i)}
+  }
   if(b&&b.meta&&nodos.get(b.meta)?.grupo===q.grupo&&b.actividad!=='laboral'&&b.actividad!=='estudio'&&b.actividad!=='visita'&&b.meta!==n.meta&&b.fase==='viaje'&&b.asiento===null&&b.puerta===null&&n.nodo!==b.meta&&tiempo>=n.reserva&&b.actividad!=='casa')return viaje(n,nodos.get(b.meta),b.actividad)
   if(vial?.evento&&n.rol==='cofrade'&&q.grupo===principal&&n.actividad!=='evento'){
    const f=vial.evento.foco

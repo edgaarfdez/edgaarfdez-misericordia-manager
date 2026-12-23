@@ -1,5 +1,6 @@
 import {asuntos,cargos,propuesta} from './junta33.mjs'
 import {events,play} from './simulation.mjs'
+import {reserva} from './hermandad37.mjs'
 import {balance} from './engine.mjs'
 export function textos(t){
  return {
@@ -52,6 +53,8 @@ export function gestionar(id,{s,t,txt,title,el,panel,h,p,row,action,go,field,val
    break
   }
   case 'persona':{
+   const asociado=s.hermandad.socios.find(a=>a.vecino===persona?.id)
+   if(asociado)row('Cofrade #'+asociado.id,asociado.actos+' actos')
    if(!persona)break
    const rol=persona.rol
    if(persona.a)game.vida.visor.ficha(persona,{h,row,action,close})
@@ -119,6 +122,10 @@ export function gestionar(id,{s,t,txt,title,el,panel,h,p,row,action,go,field,val
     const k=a.orden[i],c=a.acciones[i]
     ficha(t('Punto ','Punto ')+(i+1)+' / '+a.orden.length,asunto(k,c),efecto(k,c))
     row(t('Caja disponible','Caixa dispoñible'),value(balance(s)))
+    const libre=balance(s)-reserva(s)
+    const importe=k==='campana'?10000:k==='cruz'?5000:events(s.year).find(e=>e.id===c.id)?.cost
+    row(L.tesoreria,libre<importe?'Saldo insuficiente':libre-importe<9000?'Riesgo de atrasos':'Fondos disponibles')
+    row(L.vocalia,k==='campana'?(s.satisfaction<60?'Priorizar atención interna':'Captar dos socios'):k==='cruz'?'Conservar el original':'Preparar el calendario')
     const votar=si=>command({type:'votar',id:a.id,asunto:k,si})
     action('Aprobar',()=>votar(true),'aprobar33',true)
     action(t('Aplazar','Adiar'),()=>votar(false),'aplazar33')

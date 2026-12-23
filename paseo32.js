@@ -1,3 +1,4 @@
+import {vincular,convocatoria} from './hermandad37.mjs'
 import {sentido} from './cruce3611.mjs'
 import {vidaPersonal} from './vida3611.js'
 import {pisadaSF} from "./accesoSF.mjs"
@@ -22,6 +23,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
  const portalSF=escalinata(red,suelo)
  const actor=caminante(red,perfil),grupo=new T.Group(),gente=vecinos(red,estado().ciudad.vecinos,config.densidad,city.redPeatonal().bloqueo),trafico=circulacion35(estado().ciudad.trafico35,config.traficoMeta,[],suelo,red)
  // Un lote dinámico para los portales del encuadre.
+ vincular(estado(),gente.gente)
  const puertas=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial(),gente.viviendas.length*4)
  const pieza=new T.Object3D()
  let indice=0
@@ -207,7 +209,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   const pasos=Math.floor((acumulado+1e-8)/.05)
   acumulado-=pasos*.05
   let avanzo=false
-  const vial={vecinos:gente.gente,traficoMeta:config.traficoMeta}
+  const vial={culto:convocatoria(s),vecinos:gente.gente,traficoMeta:config.traficoMeta}
   for(let i=0;i<pasos&&c.vel;i++){
    const h=.05
    j=avanzar(s,h/c.vel)

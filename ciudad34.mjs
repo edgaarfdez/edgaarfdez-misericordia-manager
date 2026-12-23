@@ -1,3 +1,4 @@
+import {procesar37} from './hermandad37.mjs'
 import {easter} from './engine.mjs'
 import {fase} from './trafico34.mjs'
 // Libro de mano de la Xunta de Cofradías 2026, pp. 5–22 y 34–35.
@@ -82,6 +83,7 @@ export function avanzar(s,delta){
  const c=s.ciudad,prev=c.min
  c.min=Math.min(dias(s)*1440-.005,prev+delta*c.vel)
  const j=jornada(s)
+ if(s.hermandad?.citas.length)procesar37(s)
  if(j.fin)c.vel=0
  if(j.d!==Math.floor(prev/1440)&&c.ensayo!==null&&c.min-c.ensayo>400)c.ensayo=null
  j.agenda.forEach((a,i)=>{
