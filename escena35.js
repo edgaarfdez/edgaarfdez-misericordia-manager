@@ -139,6 +139,11 @@ export function escena35(grupo,config={}){
    if(n.dentro&&!n.interior||!visible(p,2))continue
    personaje35(api,n,p,j,dt,reloj,lod(p,detalleP),exponer(n,p))
   }
+  if(gente.bus){
+   const {bus,viajeros}=gente.bus
+   if(visible(bus.p,5))vehiculo35(api,bus,j,reloj,lod(bus.p,detalleV),exponer(bus,bus.p))
+   for(const n of viajeros)if(!n.dentro&&visible(n.a.punto,2))personaje35(api,n,n.a.punto,j,dt,reloj,lod(n.a.punto,detalleP),exponer(n,n.a.punto))
+  }
   for(const a of gente.estacion||[]){
    if(visible(a.p,3))vehiculo35(api,a,j,reloj,lod(a.p,detalleV),exponer(a,a.p))
    const n=a.peaton,p=n.a.punto
