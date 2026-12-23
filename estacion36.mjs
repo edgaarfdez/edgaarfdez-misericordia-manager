@@ -1,6 +1,7 @@
+import {itinerario} from './muelle3612.mjs'
 import gis from './ribeira14.json' with {type:'json'}
 // Plazas de la batería cartografiada. Una reserva de maniobra en el vial común.
-export function estacion(via,suelo,copia,red){
+export function estacion(via,suelo,copia,red,vuelta=via){
  const origen=red?.cerca(39.14,503.77,2)
  const destinos=origen?[...red.nodos.values()].filter(q=>q.grupo===origen.grupo&&q.nivel==='calle'&&Math.hypot(q.x-origen.x,q.z-origen.z)>24):[]
 
@@ -8,8 +9,8 @@ export function estacion(via,suelo,copia,red){
  const distancia=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
  const punto=(x,z)=>({x,z,y:suelo(x,z)+.07})
  const calle=(u,v)=>punto(.92*u+.39*v,470-.39*u+.92*v)
- const cruce=via.puntos.reduce((a,b)=>distancia(a,{x:46,z:516})<distancia(b,{x:46,z:516})?a:b)
- const union={...via.en(cruce.s+12),s:cruce.s+12}
+ const cruce=via.puntos.reduce((a,b)=>distancia(a,{x:180,z:580})<distancia(b,{x:180,z:580})?a:b)
+ const union=vuelta.puntos.reduce((a,b)=>distancia(a,{x:146,z:555})<distancia(b,{x:146,z:555})?a:b)
  function tramo(ps){
   let largo=0
   const p=ps.map((a,i)=>({...a,s:i?largo+=distancia(a,ps[i-1]):0}))
@@ -32,9 +33,10 @@ export function estacion(via,suelo,copia,red){
  const plazas=sitios.map(([x,z,a],i)=>{
   const u=Math.cos(a),v=Math.sin(a),fin=punto(x,z),pasillo=punto(x-4.65*u,z-4.65*v)
   const eje=.92*pasillo.x-.39*(pasillo.z-470),boca=calle(eje,33)
-  const medio=calle(24,41),acceso=calle(24,34)
-  const ruta=tramo([cruce,medio,acceso,boca,punto(pasillo.x+.85,pasillo.z+2),punto(pasillo.x+.45*u+.22,pasillo.z+.45*v+.5),fin])
-  const salida=tramo([ruta.en(ruta.largo-4.6),boca,acceso,medio,union])
+  const plan=itinerario(x,z,u,v,cruce,union)
+  const ruta=tramo(plan.ida.map(([x,z])=>punto(x,z)))
+  const retroceso=ruta.largo-distancia(fin,punto(...plan.p))
+  const salida=tramo([ruta.en(retroceso),...plan.vuelta.slice(1).map(([x,z])=>punto(x,z))])
   const puerta=punto(x-v*1.14,z+u*1.14)
   // Repartir a los viajeros por destinos diferentes de la red de la estación.
   const final=i>=gis.cars.length&&cercanos.length?cercanos[(i*97)%cercanos.length]:
@@ -42,7 +44,7 @@ export function estacion(via,suelo,copia,red){
   const salidaPie=final&&red.ruta(origen.id,final.id)
   const recorrido=salidaPie?salidaPie.camino.map(id=>red.nodos.get(id)):[calle(5+i%10*3.1,38+Math.floor(i/10)*1.12)]
   const pie=tramo([punto(x-v*.38,z+u*.38),puerta,punto(puerta.x-4.6*u,puerta.z-4.6*v),boca,calle(eje,37),...recorrido])
-  return {id:'E'+(i+1),ruta,salida,pie,estado:'libre',auto:null}
+  return {id:'E'+(i+1),ruta,salida,retroceso,pie,estado:'libre',auto:null}
  })
  const lista=copia?.lista??[],plaza=a=>plazas[a.indice]
  let reloj=copia?.reloj??0,turno=copia?.turno??0,proxima=copia?.proxima??8
@@ -113,16 +115,16 @@ export function estacion(via,suelo,copia,red){
    }else if(a===salidaPendiente&&lista.filter(b=>b.estado==='regreso'||b.estado==='espera'||b.estado==='subir').length<3&&!lista.some(b=>b.estado==='regreso'&&b.espera<23))fase(a,'regreso')
    else if(a===esperando&&!ocupado){ocupado=true;fase(a,'retroceso')}
    else if(a.estado==='retroceso'){
-    a.v=1.1;a.s=Math.max(p.ruta.largo-4.6,a.s-dt*a.v)
-    if(a.s<=p.ruta.largo-4.6){a.s=0;fase(a,'incorporación')}
+    a.v=1.1;a.s=Math.max(p.retroceso,a.s-dt*a.v)
+    if(a.s<=p.retroceso){a.s=0;fase(a,'incorporación')}
    }else if(a.estado==='incorporación'){
-    const ceder=autos.some(b=>b.i===0&&Math.abs(b.s-union.s)<15)
+    const ceder=autos.some(b=>b.i===1&&Math.abs(b.s-union.s)<15)
     const margen=p.salida.largo-a.s-6
     const objetivo=ceder?Math.sqrt(4*Math.max(0,margen)):3.5
     a.v=Math.min(3.5,a.v+dt*1.4,objetivo)
     a.s=Math.min(p.salida.largo,a.s+dt*a.v)
     if(a.s>=p.salida.largo&&!ceder){
-     autos.push({id:a.id,conductor:a.conductor,tipo:a.tipo,color:a.color,i:0,s:union.s,via,p:via.en(union.s),v:3,objetivo:4,quieto:0,estado:'circulando',origen:'Estación',destino:'Ramón Canosa',siguiente:'continuar',motivo:'marcha',viaje:'regreso',prioridad:'carril'})
+     autos.push({id:a.id,conductor:a.conductor,tipo:a.tipo,color:a.color,i:1,s:union.s,via:vuelta,p:vuelta.en(union.s),v:3,objetivo:4,quieto:0,estado:'circulando',origen:'Estación',destino:'Rúa da Misericordia',siguiente:'continuar',motivo:'marcha',viaje:'regreso',prioridad:'carril'})
      a.fin=true;p.auto=null;p.estado='libre';continue
     }
    }
