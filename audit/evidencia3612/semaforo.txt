@@ -1,0 +1,14 @@
+{
+  sentido: 1,
+  estado: 'Semáforo',
+  desvio: 0,
+  superficieDeEspera: 'acera'
+}
+{ segundos: 6.800000000000001, llega: true }
+{
+  sentido: -1,
+  estado: 'Semáforo',
+  desvio: 0,
+  superficieDeEspera: 'acera'
+}
+{ segundos: 6.8500000000000005, llega: true }
