@@ -21,14 +21,14 @@ export function linea(suelo,copia){
   return {x:p.x+x*Math.cos(g)+z*Math.sin(g),z:p.z-x*Math.sin(g)+z*Math.cos(g),y:p.y,g}
  }
  const bus={id:'L1',tipo:'autobús',nombre:'Circular · horario simulado',s:0,v:0,puerta:0,estado:'Cabecera',destino:'Muelle',tiempo:0,vueltas:0,subidas:0,bajadas:0,espera:0,...copia?.bus,via:{en,largo:L}}
- const viajeros=copia?.viajeros??[0,1,2].map(i=>({id:'L1-'+i,nombre:'Pasajero '+(i+1),edad:24+11*i,aspecto:i+2,a:{},origen:0,estado:'En la estación',avance:0,v:0,giro:0}))
+ const viajeros=copia?.viajeros??[0,1,2].map(i=>({id:'L1-'+i,nombre:'Pasajero '+(i+1),edad:24+11*i,aspecto:i+2,a:{},origen:0,estado:'Acceso a la estación',medio:'L1',plan:'Viaje',destino:'Muelle',proxima:'Embarque',acceso:14+i*1.25,avance:0,v:0,giro:0}))
  function situar(){
   bus.p=en(bus.s)
   for(const [i,n] of viajeros.entries()){
    const d=n.origen?medio:0
-   const f=n.avance
-   n.a.punto=n.dentro?bus.p:pose(d,-2.62+Math.max(0,f-1)*2.5,2.1-(i+1)*.84*Math.max(0,1-f))
-   n.giro=n.a.punto.g||0
+   const f=n.avance,calle=n.acceso||0
+   n.a.punto=n.dentro?bus.p:pose(d,-2.62+Math.max(0,f-1)*2.5,2.1-(i+1)*.84*Math.max(0,1-f)-calle)
+   n.giro=(n.a.punto.g||0)+(n.estado==='Salida de la estación'?Math.PI:0)
   }
  }
  situar()
@@ -36,24 +36,43 @@ export function linea(suelo,copia){
   const a=bus
   a.tiempo+=dt
   const terminal=a.estado==='Cabecera'
+  if(terminal){
+   let caminando=false
+   for(const [i,n] of viajeros.entries()){
+    if(n.dentro||n.origen||n.avance>0)continue
+    const tope=14+i*1.25
+    const salida=n.estado==='Salida de la estación'
+    if(salida||n.acceso>0){
+     caminando=true
+     n.acceso=Math.min(tope,Math.max(0,(n.acceso||0)+(salida?1:-1)*1.12*dt))
+     n.v=1.12
+     if(n.acceso===tope&&salida){n.estado='Estancia en la estación';n.v=0}
+     else if(n.estado==='Estancia en la estación'){
+      if(h>=6.5&&h<21&&Math.floor(h+.5)%2===1&&a.espera<=15)n.estado='Acceso a la estación'
+      else{n.acceso=tope;n.v=0;caminando=true}
+     }else if(!n.acceso){n.estado='Esperando transporte';n.v=0}
+    }
+   }
+   if(caminando)situar()
+  }
   if(terminal||a.estado==='Parada'){
    const horario=h>=7&&h<21&&Math.floor(h)%2===1&&h%1<.5
    a.espera=Math.max(0,a.espera-dt)
-   if(terminal&&!viajeros.some(n=>n.dentro&&n.origen===1||n.estado==='Bajando'||n.estado==='Subiendo'||n.dentro&&n.origen===0)&&(!horario||a.espera>0)){
+   if(terminal&&!viajeros.some(n=>n.dentro&&n.origen===1||n.estado==='Bajando'||n.estado==='Subiendo'||n.dentro&&n.origen===0)&&(!horario||a.espera>0||viajeros.some(n=>n.acceso>0))){
     a.puerta=Math.max(0,a.puerta-dt*.75);return
    }
    a.puerta=Math.min(1,a.puerta+dt*.75)
    if(a.puerta<1)return
    const baja=!viajeros.some(n=>n.estado==='Bajando')&&viajeros.find(n=>n.dentro&&n.origen!==+!terminal)
    if(baja){baja.dentro=false;baja.origen=+!terminal;baja.estado='Bajando';a.bajadas++}
-   const n=viajeros.find(n=>n.estado==='Bajando')||viajeros.find(n=>!n.dentro)
+   const n=viajeros.find(n=>n.estado==='Bajando')||viajeros.find(n=>!n.dentro&&!n.acceso&&n.estado!=='Salida de la estación')
    if(n){
     const baja=n.estado==='Bajando'
     n.v=1;n.avance+=dt*(baja?-.52:.52)
     if(!baja)n.estado='Subiendo'
-    if(n.avance<=0){n.avance=0;n.estado='Esperando transporte';n.v=0}
+    if(n.avance<=0){n.avance=0;n.estado=terminal?'Salida de la estación':'Esperando transporte';n.destino=terminal?'Estación':'Muelle';n.v=0}
     if(n.avance>=2){n.dentro=true;n.avance=2;n.estado='A bordo';n.v=0;a.subidas++}
-   }else a.estado='Cerrando'
+   }else if(viajeros.every(n=>n.dentro))a.estado='Cerrando'
   }else if(a.puerta>0)a.puerta=Math.max(0,a.puerta-dt*.75)
   else{
    a.estado='En ruta'
