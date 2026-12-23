@@ -4,7 +4,7 @@ import {ALT0,aUTM} from './mdt.mjs'
 import {ocupante,huellas} from './auditar.mjs'
 import {protegido,mapaBase as mapa} from './ambito.mjs'
 import {suelo} from '../escena29.mjs'
-import {writeFileSync} from 'node:fs'
+import {readFileSync,writeFileSync} from 'node:fs'
 const alt=(x,z)=>ALT0.altitud(x,z)-4.37
 const vias=mapa.roads.map(([id,t,w,p,n])=>({id,t,w,p,n}))
 export function via(x,z,mas=0){
@@ -72,10 +72,28 @@ const obra=(m,o)=>{
  }).filter(q=>q[2]-q[3]>.35)
  return p.length>1&&{...o,L:m.L,salto:+(suma(p.map(q=>q[2]-q[3]),p.length)).toFixed(2),pend:m.pend,p}
 }
+// Cierres vistos en foto y colocados sobre la linde oficial de la parcela (documental/parcelas.json): [ref, lado, id, datos].
+function lindes(){
+ const P=JSON.parse(readFileSync('audit/urbano/documental/parcelas.json')),g=([E,N])=>{const e=E-612721.259,n=N-4835578.943;return [.362*e+.93218*n,.93218*e-.362*n]}
+ return [
+  ['3353408',6,{id:'M4',mat:'revoco',libre:2.8,puerta:[.5,1.1,2.1],foto:'3353408PJ1335S',nota:'cierre revocado de solar, de unos 3 m, con puerta'}],
+  ['3353931',4,{id:'M5',mat:'mamposteria',libre:2.5,puerta:[.5,2,2.2],foto:'3353931PJ1335S',nota:'patio cerrado con muro de mampostería y portón'}],
+  ['3456310',3,{id:'M6',mat:'hormigon',libre:.35,reja:1,jardin:1,foto:'3456310PJ1335N',nota:'ladera ajardinada con murete de hormigón y malla'}],
+ ].map(([ref,i,o])=>{
+  const q=P[ref].map(g),a=q[i],b=q[(i+1)%q.length],cx=q.reduce((s,r)=>s+r[0],0)/q.length,cz=q.reduce((s,r)=>s+r[1],0)/q.length,L=Math.hypot(b[0]-a[0],b[1]-a[1])
+  let dx=-(b[1]-a[1])/L,dz=(b[0]-a[0])/L;if((cx-a[0])*dx+(cz-a[1])*dz<0){dx=-dx;dz=-dz}
+  const n=Math.max(1,Math.round(L/(o.jardin?1.6:3))),tramos=[[]]
+  // Solo donde la linde no está edificada.
+  for(let k=0;k<=n;k++){const x=a[0]+(b[0]-a[0])*k/n,z=a[1]+(b[1]-a[1])*k/n;const e=k===0?.4:k===n?-.4:0,ux=(b[0]-a[0])/L*e,uz=(b[1]-a[1])/L*e;if(ocupante(x+ux+dx*.25,z+uz+dz*.25)||o.jardin&&[1,2,3].some(d=>ocupante(x+ux+dx*d,z+uz+dz*d))){tramos.push([]);continue};const pie=suelo(x-dx*.3,z-dz*.3);tramos.at(-1).push([x,z,Math.max(pie,suelo(x+dx*.6,z+dz*.6)),pie,dx,dz,0].map(e=>+e.toFixed(2)))}
+  const p=tramos.sort((a,b)=>b.length-a.length)[0]   // tramo continuo más largo, sin saltar por delante de un edificio
+  return p.length>1&&{...o,L:+Math.hypot(p.at(-1)[0]-p[0][0],p.at(-1)[1]-p[0][1]).toFixed(1),p}
+ })
+}
 const hechos=[
  obra(cercano(145.4,571.4),{id:'M1',mat:'revoco',reja:1,foto:'3456513PJ1335N',nota:'finca elevada con muro revocado y verja hacia la avenida'}),
  obra(cercano(340.6,573.2),{id:'M2',mat:'hormigon',foto:'3558305PJ1335N',nota:'muro de contención de hormigón de la explanada bajo el colegio'}),
  {id:'M3',mat:'hormigon',reja:1,foto:'3353977PJ1335S, 3353978PJ1335S',nota:'jardín elevado junto a la muralla: murete con verja; borde del jardín según OSM 220629927',libre:.75,L:12.8,p:[[-133.2,720.75],[-129,720.83],[-124.8,720.92],[-120.6,721]].map(([x,z])=>[x,z,suelo(x,z)+.02,suelo(x,z-.6),0,1,0].map(e=>+e.toFixed(2)))},
+...lindes(),
 ].filter(Boolean)
 writeFileSync('muros_doc.json',JSON.stringify(hechos))
 const resto=muros.filter(m=>!m.usado&&Math.min(...m.p.map(q=>q[3]))>-1.2)

@@ -1,0 +1,320 @@
+[
+{
+"n": "01-praza-maior",
+"t": "Praza Maior",
+"de": [
+-38,
+553
+],
+"a": [
+-68,
+583
+],
+"v": 80,
+"fov": 70,
+"mira": 5
+},
+{
+"n": "02-praza-maior-sur",
+"t": "Praza Maior, lado sur",
+"de": [
+-52,
+585
+],
+"a": [
+-52,
+545
+],
+"v": 80,
+"fov": 70,
+"mira": 5
+},
+{
+"n": "03-carlos-v",
+"t": "Porta de Carlos V",
+"de": [
+-73,
+500
+],
+"a": [
+-70.8,
+519.4
+],
+"v": 70,
+"fov": 70,
+"mira": 5
+},
+{
+"n": "04-diaz-freijo-baixo",
+"t": "Rúa Díaz Freijo, tramo bajo",
+"de": [
+14.5,
+560
+],
+"a": [
+10.5,
+595
+],
+"v": 70,
+"fov": 75,
+"mira": 4
+},
+{
+"n": "05-diaz-freijo-alto",
+"t": "Rúa Díaz Freijo, tramo alto",
+"de": [
+17.5,
+634
+],
+"a": [
+24,
+672
+],
+"v": 70,
+"fov": 75,
+"mira": 4
+},
+{
+"n": "06-vilar-ponte-oeste",
+"t": "Rúa Irmáns Vilar Ponte, hacia el este",
+"de": [
+-60,
+717.2
+],
+"a": [
+-10,
+719
+],
+"v": 70,
+"fov": 75,
+"mira": 4
+},
+{
+"n": "07-vilar-ponte-leste",
+"t": "Rúa Irmáns Vilar Ponte, hacia el oeste",
+"de": [
+72,
+725
+],
+"a": [
+30,
+720
+],
+"v": 70,
+"fov": 75,
+"mira": 4
+},
+{
+"n": "08-san-francisco",
+"t": "San Francisco: fachada, atrio y torre",
+"de": [
+69,
+600
+],
+"a": [
+76.6,
+609.5
+],
+"v": 80,
+"fov": 75,
+"alt": 8,
+"ay": 9
+},
+{
+"n": "08b-san-francisco-escalinata",
+"t": "San Francisco: escalinata desde la avenida",
+"de": [
+52,
+597
+],
+"a": [
+74,
+611
+],
+"v": 80,
+"fov": 75,
+"mira": 8
+},
+{
+"n": "09-santa-maria",
+"t": "Santa María do Campo",
+"de": [
+-104,
+714
+],
+"a": [
+-90,
+697
+],
+"v": 80,
+"fov": 75,
+"mira": 4
+},
+{
+"n": "10-concepcionistas",
+"t": "Convento de las Concepcionistas",
+"de": [
+-60,
+716
+],
+"a": [
+-90,
+730
+],
+"v": 80,
+"fov": 75,
+"mira": 5
+},
+{
+"n": "11-porta-do-valado",
+"t": "Porta do Valado",
+"de": [
+-60,
+779
+],
+"a": [
+-67.6,
+795
+],
+"v": 70,
+"fov": 70,
+"mira": 4
+},
+{
+"n": "12-felipe-prieto",
+"t": "Escalinata de Felipe Prieto (calle en pendiente)",
+"de": [
+-64.5,
+668.6
+],
+"a": [
+-76,
+671
+],
+"v": 60,
+"fov": 85,
+"mira": 1.2
+},
+{
+"n": "13-fernandez-victorio",
+"t": "Escaleras de Fernández Victorio",
+"de": [
+-115,
+646
+],
+"a": [
+-110,
+664
+],
+"v": 60,
+"fov": 75,
+"mira": 1.5
+},
+{
+"n": "14-alfolies",
+"t": "Rúa Alfolíes, en pendiente",
+"de": [
+43.6,
+624.5
+],
+"a": [
+42.6,
+636
+],
+"v": 40,
+"fov": 80,
+"mira": 0.8
+},
+{
+"n": "15-escalera-fonte-de-area",
+"t": "Escalera junto a la Praza da Fonte de Area",
+"de": [
+126,
+585
+],
+"a": [
+119.6,
+589.5
+],
+"v": 40,
+"fov": 70,
+"mira": 1.5
+},
+{
+"n": "16-muro-avenida",
+"t": "Muro de contención y finca elevada (M1)",
+"de": [
+158,
+562
+],
+"a": [
+150,
+573
+],
+"v": 60,
+"fov": 70,
+"mira": 1.5
+},
+{
+"n": "17-muro-hormigon",
+"t": "Muro de contención de hormigón (M2)",
+"de": [
+318,
+566
+],
+"a": [
+338,
+577
+],
+"v": 70,
+"fov": 70,
+"mira": 1.5
+},
+{
+"n": "18-patio-traseira-1",
+"t": "Patio y fachadas posteriores",
+"de": [
+-42.5,
+741
+],
+"alt": 26,
+"a": [
+-42.5,
+747
+],
+"v": 60,
+"fov": 80,
+"mira": 2
+},
+{
+"n": "19-patio-traseira-2",
+"t": "Patio de manzana entre Vilar Ponte y Praza Donapetry",
+"de": [
+14,
+752
+],
+"alt": 34,
+"a": [
+-4,
+742
+],
+"v": 70,
+"fov": 70,
+"mira": 3
+},
+{
+"n": "20-peche-meliton",
+"t": "Cierre de solar (M4)",
+"de": [
+-206,
+606
+],
+"a": [
+-196.5,
+608.4
+],
+"v": 50,
+"fov": 70,
+"mira": 2
+}
+]

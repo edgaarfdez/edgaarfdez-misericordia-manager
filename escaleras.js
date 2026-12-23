@@ -95,6 +95,14 @@ export function contencion(b){
      for(let c=0;c<8;c++){const f=c/8,x=r[0]+(s[0]-r[0])*f,z=r[2]+(s[2]-r[2])*f,Y=y+(w-y)*f;b.block(x,Y,z,.024,1.08,.024,hierro)}
     }
    }
+   if(m.puerta){
+    // Puerta del cierre, en el tramo que contiene su posición relativa.
+    const [f,w,h]=m.puerta,N=m.p.length-1,k=f*N;if(k>=i-1&&k<i){
+     const l=Math.hypot(C[0]-A[0],C[1]-A[1]),c=(k-i+1)*l,U=[(C[0]-A[0])/l,(C[1]-A[1])/l],R=(s,y,d)=>[A[0]+U[0]*s+A[4]*d,y,A[1]+U[1]*s+A[5]*d],y0=A[3]+(C[3]-A[3])*(k-i+1)
+     b.quad(R(c-w/2-.12,y0,-.02),R(c+w/2+.12,y0,-.02),R(c+w/2+.12,y0+h+.12,-.02),R(c-w/2-.12,y0+h+.12,-.02),0xb8b2a4)
+     b.quad(R(c-w/2,y0+.02,-.04),R(c+w/2,y0+.02,-.04),R(c+w/2,y0+h,-.04),R(c-w/2,y0+h,-.04),0x5b4a3a)
+    }
+   }
    for(const [q,si] of [[A,i===1],[C,i===m.p.length-1]])if(si)b.quad(T(q,0,q[3]-.4),T(q,e,q[3]-.4),T(q,e,cima(q)),T(q,0,cima(q)),k[1])
   }
  }
