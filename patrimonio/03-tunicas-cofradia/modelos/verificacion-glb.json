@@ -1,0 +1,202 @@
+{
+ "animaciones-adolescente.glb": {
+  "ok": true,
+  "modulos": 0,
+  "huesos": 67,
+  "alto_sin_capirote_m": null,
+  "animaciones": 9,
+  "imagenes_rotas": 0
+ },
+ "animaciones-hombre.glb": {
+  "ok": true,
+  "modulos": 0,
+  "huesos": 67,
+  "alto_sin_capirote_m": null,
+  "animaciones": 9,
+  "imagenes_rotas": 0
+ },
+ "animaciones-mayor.glb": {
+  "ok": true,
+  "modulos": 0,
+  "huesos": 67,
+  "alto_sin_capirote_m": null,
+  "animaciones": 9,
+  "imagenes_rotas": 0
+ },
+ "animaciones-mujer.glb": {
+  "ok": true,
+  "modulos": 0,
+  "huesos": 67,
+  "alto_sin_capirote_m": null,
+  "animaciones": 9,
+  "imagenes_rotas": 0
+ },
+ "animaciones-nino.glb": {
+  "ok": true,
+  "modulos": 0,
+  "huesos": 67,
+  "alto_sin_capirote_m": null,
+  "animaciones": 9,
+  "imagenes_rotas": 0
+ },
+ "animaciones-robusto.glb": {
+  "ok": true,
+  "modulos": 0,
+  "huesos": 67,
+  "alto_sin_capirote_m": null,
+  "animaciones": 9,
+  "imagenes_rotas": 0
+ },
+ "tunicas-adolescente-LOD0.glb": {
+  "ok": true,
+  "modulos": 28,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.604,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-adolescente-LOD1.glb": {
+  "ok": true,
+  "modulos": 24,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.604,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-adolescente-LOD2.glb": {
+  "ok": true,
+  "modulos": 16,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.6,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-hombre-LOD0-autonomo.glb": {
+  "ok": true,
+  "modulos": 28,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.771,
+  "animaciones": 9,
+  "imagenes_rotas": 0
+ },
+ "tunicas-hombre-LOD0.glb": {
+  "ok": true,
+  "modulos": 28,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.771,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-hombre-LOD1.glb": {
+  "ok": true,
+  "modulos": 24,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.771,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-hombre-LOD2.glb": {
+  "ok": true,
+  "modulos": 16,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.766,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-mayor-LOD0.glb": {
+  "ok": true,
+  "modulos": 28,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.685,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-mayor-LOD1.glb": {
+  "ok": true,
+  "modulos": 24,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.684,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-mayor-LOD2.glb": {
+  "ok": true,
+  "modulos": 16,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.68,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-mujer-LOD0.glb": {
+  "ok": true,
+  "modulos": 28,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.641,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-mujer-LOD1.glb": {
+  "ok": true,
+  "modulos": 24,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.641,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-mujer-LOD2.glb": {
+  "ok": true,
+  "modulos": 16,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.637,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-nino-LOD0.glb": {
+  "ok": true,
+  "modulos": 28,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.321,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-nino-LOD1.glb": {
+  "ok": true,
+  "modulos": 24,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.321,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-nino-LOD2.glb": {
+  "ok": true,
+  "modulos": 16,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.317,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-robusto-LOD0.glb": {
+  "ok": true,
+  "modulos": 28,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.79,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-robusto-LOD1.glb": {
+  "ok": true,
+  "modulos": 24,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.79,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ },
+ "tunicas-robusto-LOD2.glb": {
+  "ok": true,
+  "modulos": 16,
+  "huesos": 67,
+  "alto_sin_capirote_m": 1.785,
+  "animaciones": 0,
+  "imagenes_rotas": 0
+ }
+}
