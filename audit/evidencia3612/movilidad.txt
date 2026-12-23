@@ -1,0 +1,14 @@
+Cruce 20 mínimo en metros 0.6782001606267704
+✔ Poblaciones, identidades y relaciones estables al guardar cuatro perfiles (2059.684211ms)
+✔ Conversación real, bancos, terrazas, carrera, acceso de capilla con cierre, ausencia de reentrada inmediata (10863.549534ms)
+✔ Las vías de paso continúan fuera del puente y la cámara no determina las salidas (3797.274658ms)
+✔ Cesión al peatón antes de ocupar el cruce, reanudación tras despejar y prioridad de STOP controlada (194.901269ms)
+✔ Veinte caminantes en sentidos opuestos por la misma acera del puente (847.759647ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37674.789843
