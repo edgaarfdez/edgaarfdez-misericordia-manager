@@ -1,0 +1,88 @@
+{
+  x: -51,
+  z: 575,
+  v: 60,
+  detalle: 8,
+  base: 21,
+  caras: 216619,
+  ms: 3281
+}
+{
+  x: -51,
+  z: 575,
+  v: 104,
+  detalle: 8,
+  base: 28,
+  caras: 230494,
+  ms: 153
+}
+{ x: -51, z: 575, v: 106, detalle: 8, base: 28, caras: 230494, ms: 0 }
+{ x: -51, z: 575, v: 155, detalle: 8, base: 41, caras: 252396, ms: 74 }
+{
+  x: -51,
+  z: 575,
+  v: 192,
+  detalle: 8,
+  base: 44,
+  caras: 273042,
+  ms: 392
+}
+{
+  x: -51,
+  z: 575,
+  v: 218,
+  detalle: 0,
+  base: 56,
+  caras: 137161,
+  ms: 714
+}
+{ x: -51, z: 575, v: 190, detalle: 0, base: 56, caras: 137161, ms: 3 }
+{
+  x: -51,
+  z: 575,
+  v: 103,
+  detalle: 8,
+  base: 34,
+  caras: 243628,
+  ms: 2037
+}
+{ x: 0, z: 0, v: 60, detalle: 2, base: 5, caras: 29080, ms: 1427 }
+{ x: 0, z: 0, v: 104, detalle: 2, base: 9, caras: 30040, ms: 8 }
+{ x: 0, z: 0, v: 106, detalle: 2, base: 9, caras: 30040, ms: 0 }
+{ x: 0, z: 0, v: 155, detalle: 2, base: 9, caras: 30040, ms: 2 }
+{ x: 0, z: 0, v: 192, detalle: 2, base: 9, caras: 30040, ms: 0 }
+{ x: 0, z: 0, v: 218, detalle: 0, base: 12, caras: 9440, ms: 80 }
+{ x: 0, z: 0, v: 190, detalle: 0, base: 11, caras: 9232, ms: 0 }
+{ x: 0, z: 0, v: 103, detalle: 2, base: 9, caras: 30040, ms: 0 }
+{ x: 128, z: 537, v: 60, detalle: 5, base: 16, caras: 88682, ms: 509 }
+{
+  x: 128,
+  z: 537,
+  v: 104,
+  detalle: 5,
+  base: 29,
+  caras: 136442,
+  ms: 174
+}
+{ x: 128, z: 537, v: 106, detalle: 5, base: 29, caras: 136442, ms: 0 }
+{
+  x: 128,
+  z: 537,
+  v: 155,
+  detalle: 5,
+  base: 43,
+  caras: 165016,
+  ms: 308
+}
+{ x: 128, z: 537, v: 192, detalle: 5, base: 50, caras: 171783, ms: 55 }
+{ x: 128, z: 537, v: 218, detalle: 0, base: 58, caras: 146176, ms: 85 }
+{ x: 128, z: 537, v: 190, detalle: 0, base: 56, caras: 136332, ms: 0 }
+{
+  x: 128,
+  z: 537,
+  v: 103,
+  detalle: 5,
+  base: 35,
+  caras: 148709,
+  ms: 142
+}
