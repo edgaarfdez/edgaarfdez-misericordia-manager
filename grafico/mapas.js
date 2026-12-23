@@ -21,7 +21,9 @@ export function cargarMapas(){
  }
  const tex=(d,tipo)=>{const t=new T.DataTexture(d,N,N,T.RGBAFormat,tipo);t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t}
  U.vis38.value=tex(vis,T.UnsignedByteType);U.suelo38.value=tex(sue,T.HalfFloatType)
- return mapas={vis,altura:h,cesped:(x,z2)=>{const i=Math.floor((x+640)*.8),j=Math.floor((z2+240)*.8);return i>=0&&j>=0&&i<N&&j<N&&z[7*n+j*N+i]>0},bytes:n*12}
+ return mapas={vis,altura:h,cesped:(x,z2)=>{const i=Math.floor((x+640)*.8),j=Math.floor((z2+240)*.8);return i>=0&&j>=0&&i<N&&j<N&&z[7*n+j*N+i]>0},
+  // Altura edificada sobre la calle, para que la cámara no entre en los edificios
+  edificado:(x,z2)=>{const i=Math.floor((x+640)*.8),j=Math.floor((z2+240)*.8);return i>=0&&j>=0&&i<N&&j<N?z[8*n+j*N+i]/4:0},bytes:n*12}
 }
 // Focos monumentales: posición, alcance, color y sentido (-1: proyecta hacia arriba). Ver FUENTES-GRAFICO-0380.md
 export const focos=[]

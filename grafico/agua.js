@@ -40,14 +40,15 @@ export function materialAgua(){
    // Rachas: zonas rizadas y calmas de aceite, propias de una ría con brisa
    float racha=smoothstep(.30,.72,r.r*.62+r2.g*.38+(v-.35)*.5);
    mat2 G=mat2(.80,.60,-.60,.80);
-   vec4 a=texture2D(ondas38,p/41.+vec2(.012,.004)*t),b=texture2D(ondas38,G*p/17.3-vec2(.019,-.007)*t),c=texture2D(ondas38,p.yx/5.1+vec2(-.035,.028)*t);
-   float pq=1.-smoothstep(.08,.9,length(fwidth(p)));
+   vec2 pd=p+(r2.gb-.5)*26.+(texture2D(ruido38,p*.061).rg-.5)*3.2; // deforma la retícula: el oleaje no se repite
+   vec4 a=texture2D(ondas38,pd/41.+vec2(.012,.004)*t),b=texture2D(ondas38,G*pd/17.3-vec2(.019,-.007)*t),c=texture2D(ondas38,pd.yx/5.1+vec2(-.035,.028)*t);
+   float pq=1.-smoothstep(.03,.34,length(fwidth(p)));
    vec2 g=a.xy*.42+b.xy*.48+a.zw*.22*pq+(b.zw*.36+c.zw*.32+c.xy*.24)*pq;
    float amp=(.030+.135*v)*mix(.22,1.,racha)*smoothstep(.0,5.,costa+1.5);
    pend38=g*amp;
    // Lo que la lejanía no deja ver como ola se convierte en rugosidad del reflejo
    float px=length(fwidth(p)),pierde=smoothstep(.10,1.5,px);
-   rugA=clamp(sqrt(.0022+amp*amp*(.10+.62*pierde)),.045,.42);
+   rugA=clamp(sqrt(.0022+.010*pierde+amp*amp*(.10+.62*pierde)),.045,.42);
    if(ll>.03){vec2 q=p*1.7;for(int i=0;i<2;i++){vec2 k=floor(q),f=fract(q)-.5;float n=fract(sin(dot(k,vec2(17.1,41.7))+float(i))*43758.5),w=fract(t*(.9+.5*n)+n*9.),d=length(f);pend38+=f/max(d,.03)*sin((d-w*.5)*36.)*exp(-abs(d-w*.5)*13.)*(1.-w)*step(n,ll)*.16*(1.-pierde);q=q*1.37+5.1;}rugA=min(.45,rugA+.10*ll);}
    nA=normalize(vec3(-pend38.x,1.,-pend38.y));
    // Absorción y dispersión: arena visible en la orilla, verde de ría y centro oscuro

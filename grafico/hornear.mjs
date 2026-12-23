@@ -80,7 +80,8 @@ const plano=[];for(let a=0;a<4;a++){const p=new Uint8Array(N*N);for(let k=0;k<N*
 const lo=new Uint8Array(N*N),hi=new Uint8Array(N*N)
 for(let k=0;k<N*N;k++){const d=(h16[k]-(k%N?h16[k-1]:0))&65535;lo[k]=d&255;hi[k]=d>>8}
 const da=new Uint8Array(N*N);for(let k=0;k<N*N;k++)da[k]=agua[k]-(k%N?agua[k-1]:0)
-const todo=new Uint8Array(N*N*8);[...plano,lo,hi,da,verde].forEach((p,i)=>todo.set(p,i*N*N))
+const alto=new Uint8Array(N*N);for(let k=0;k<N*N;k++)alto[k]=Math.min(255,Math.round(B[k]*4)) // altura edificada, 25 cm
+const todo=new Uint8Array(N*N*9);[...plano,lo,hi,da,verde,alto].forEach((p,i)=>todo.set(p,i*N*N))
 const z=deflateSync(todo,{level:9});fs.writeFileSync('grafico/mapas.bin',z)
 console.log('grafico/mapas.bin',z.length,'bytes ·',((Date.now()-t0)/1000).toFixed(1),'s · edificado',B.filter(v=>v).length,'celdas')
 fs.writeFileSync(process.env.VISTA||'/dev/null',Buffer.concat([Buffer.from(vis),Buffer.from(agua),Buffer.from(verde)]))

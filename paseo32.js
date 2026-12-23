@@ -199,7 +199,8 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
 
   const visible=(q,m=0)=>{
    proy.set(q.x,q.y+.8,q.z).project(camera)
-   return Math.abs(proy.x)<1+(m+1)/camera.right&&Math.abs(proy.y)<1+(m+1)/camera.top
+   const k=camera.isOrthographicCamera?1:1/Math.max(1,Math.hypot(q.x-camera.position.x,q.z-camera.position.z)*.3) // margen en perspectiva según la distancia
+   return Math.abs(proy.z)<=1&&Math.abs(proy.x)<1+(m+1)*(camera.isOrthographicCamera?1/camera.right:k)&&Math.abs(proy.y)<1+(m+1)*(camera.isOrthographicCamera?1/camera.top:k)
   }
   const acceso=actor.cola.length>0,traficoActivo=config.trafico!==false
   const coches=traficoActivo?trafico.autos:[]

@@ -4,6 +4,7 @@ import {adaptarCapilla} from './interior33'
 import {paseo32} from './paseo32'
 import {motor} from './grafico/motor'
 import {revestir} from './grafico/revestir'
+import {crearLente} from './grafico/camara'
 import {ambiente,atmosfera} from './ambiente31'
 import {recorrido29} from './recorrido29.mjs'
 import {setTide} from './landro'
@@ -146,11 +147,13 @@ export function world(canvas, onSelect, marker) {
     aspect,
     width,
     height;
+  let modoCamara = 'iso', activa = camera;
+  const lente = crearLente({ suelo });
   const goal = { x: 0, z: 0, a: -0.6, v: 24, elev: 0.52, y: 3.1 },
     now = { ...goal },
     ray = new T.Raycaster();
   // Consola de captura y diagnóstico: solo con #captura en la dirección
-  if(location.hash.includes('captura'))window.__cap={T,scene,renderer,camera,goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake}
+  if(location.hash.includes('captura'))window.__cap={T,scene,renderer,camera,get activa(){return activa},modo:m=>{modoCamara=m},goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake}
   function resize() {
     width = innerWidth;
     height = innerHeight;
@@ -171,7 +174,7 @@ export function world(canvas, onSelect, marker) {
           document.body.append(caja)
           clic = (e) => {
             const r = canvas.getBoundingClientRect(), p = new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1)
-            ray.setFromCamera(p, camera); const h = ray.intersectObjects(scene.children, true).find(i => i.object.visible)
+            ray.setFromCamera(p, activa); const h = ray.intersectObjects(scene.children, true).find(i => i.object.visible)
             if (!h) return
             const { x, y, z } = h.point, [E, N] = aUTM(x, z), t = transitable(x, z)
             caja.textContent = `x ${x.toFixed(2)}  z ${z.toFixed(2)}\nUTM 29N ${E.toFixed(2)} ${N.toFixed(2)}\ny ${y.toFixed(2)}  altitud ${(y + 4.37).toFixed(2)} m\nterreno ${(suelo(x, z) + 4.37).toFixed(2)} m · ${t.superficie}\npendiente ${(pendiente(x, z).valor * 100).toFixed(1)} %`
@@ -424,7 +427,7 @@ export function world(canvas, onSelect, marker) {
       );
     }
     dirty = false;
-    if(!menu)peaton?.actualizar(t,now,night,level,camera)
+    if(!menu)peaton?.actualizar(t,now,night,level,activa)
     if (travel !== null) {
       let f = Math.min(1, (t - travel) / 108000),
         p = path.getPoint(f),
@@ -463,14 +466,16 @@ export function world(canvas, onSelect, marker) {
     const a = now.a,
       s = Math.sin(a),
       c = Math.cos(a),
-      e = Math.max(.22, now.elev),
+      persp = modoCamara !== 'iso' && !menu && !inside,
+      e = persp ? now.elev : Math.max(.22, now.elev),
       requested = now.v * (height < 500 ? 1.11 : 1) * Math.max(1, 1.03 / aspect);
     const shift = menu && aspect > 1 ? -0.115 * aspect : 0;
     bias += reduce
       ? targetBias - bias
       : (targetBias - bias) * (1 - Math.exp(-dt * 12));
     if (Math.abs(targetBias - bias) > 0.0005) wake();
-    const f=fit(now.x,now.z,now.y,a,e,requested,aspect,shift+bias*aspect)
+    // En perspectiva el encuadre no se recorta contra el borde del mapa: basta con que el objetivo esté dentro
+    const f=persp?{x:now.x,z:now.z,v:now.v,radius:Math.min(620,now.v*.5*Math.hypot(aspect,1/Math.max(.16,Math.sin(e)))+(modoCamara==='calle'?170:60))}:fit(now.x,now.z,now.y,a,e,requested,aspect,shift+bias*aspect)
     const v=f.v,target=new T.Vector3(f.x,now.y,f.z)
     const range=Math.max(82, f.radius+75)
     camera.far = range * 2 + 65;
@@ -485,7 +490,9 @@ export function world(canvas, onSelect, marker) {
       left: (-aspect * v) / 2,
       right: (aspect * v) / 2,
     });
-    camera.updateProjectionMatrix();
+    camera.updateProjectionMatrix();camera.updateMatrixWorld();
+    activa=camera
+    if(persp){lente.colocar(modoCamara,{x:f.x,y:now.y,z:f.z,v:now.v,a,e,aspect,dt});activa=lente.camara}
     const chapelOpen=roofs.activo("capilla")
     for(const [key,depth] of [["ArcoEntrada",2.65],["ArcoAltar",-3.6]]){
       const inFront=(depth-now.z)*c>0 && Math.abs(c)>.53
@@ -507,7 +514,7 @@ export function world(canvas, onSelect, marker) {
     if(roofs.update(dt,{a,elev:e})){grafico.ensuciar();wake()}
     const detalle=sincronizarCapilla(roofs.activo('capilla'),night,level)
     canvas.dataset.interior=detalle?'modulo':'base'
-    grafico.fotograma(t,dt,{j:ambiente.objetivo,min:ambiente.min,menu,interior:inside,reducido:reduce,x:f.x,z:f.z,radio:f.radius,v,rango:range,personas:peaton?.grupo})
+    grafico.fotograma(t,dt,{j:ambiente.objetivo,min:ambiente.min,menu,interior:inside,reducido:reduce,x:f.x,z:f.z,radio:f.radius,v,rango:range,personas:peaton?.grupo,persp,ojo:activa.position})
     motionLOD(interactive);
     if (interactive) {
       interactive = dirty && !reduce && !peaton?.enRuta;
@@ -552,8 +559,8 @@ export function world(canvas, onSelect, marker) {
       for(const o of hidden)o.visible=true
       if(smGroup)smGroup.visible=false
     }else {
-      espejo(renderer,scene,camera,alturaMar,menu||inside?0:level,t,ambiente.reflejos)
-      grafico.pintar(camera,v)
+      espejo(renderer,scene,activa,alturaMar,menu||inside?0:level,t,ambiente.reflejos)
+      grafico.pintar(activa,v)
     }
     if(!smWalk&&(smMode==='near')!==smNear())smUI()
     let dtMs = t - prev;
@@ -633,7 +640,7 @@ export function world(canvas, onSelect, marker) {
       inside ? -3.2 : -3.35,
       inside ? 1.3 : 1.55,
       inside ? -5.75 : 10.55,
-    ).project(camera);
+    ).project(activa);
     marker.style.left = (p.x + 1) * 50 + "%";
     marker.style.top = (1 - p.y) * 50 + "%";
     marker.classList.toggle("far", v > 28);
@@ -653,6 +660,7 @@ export function world(canvas, onSelect, marker) {
   }
   function zoom(f) {
     if(walk){goal.v=T.MathUtils.clamp(goal.v*f,10,31);wake();return}
+    if(modoCamara!=='iso'){goal.v=T.MathUtils.clamp(goal.v*f,modoCamara==='calle'?3.6:6,modoCamara==='calle'?38:520);wake();return}
     const ratio=canvas.clientWidth/height,scale=(height<500?1.11:1)*Math.max(1,1.03/ratio)
     const max=fit(goal.x,goal.z,goal.y,goal.a,Math.max(.22,goal.elev),730*scale,ratio).v/scale
     goal.v=Math.min(max,Math.max(6,Math.min(goal.v,max)*f));
@@ -669,7 +677,12 @@ export function world(canvas, onSelect, marker) {
     }
     let a = goal.a,
       k = goal.v / height;
-    dy /= Math.sin(goal.elev);
+    dy /= Math.sin(Math.max(modoCamara==='iso'?.01:.35,goal.elev));
+    if(modoCamara!=='iso'){
+      const x=goal.x-k*(dx*Math.cos(a)+dy*Math.sin(a)),z=goal.z+k*(dx*Math.sin(a)-dy*Math.cos(a))
+      if(within(x,z)){goal.x=x;goal.z=z;goal.y=transitable(x,z).y+3}
+      wake();return
+    }
     const ratio=canvas.clientWidth/height, scale=(height<500?1.11:1)*Math.max(1,1.03/ratio)
     const clip=(x,z)=>fit(x,z,goal.y,a,Math.max(.22,goal.elev),goal.v*scale,ratio)
     const old=clip(goal.x,goal.z)
@@ -710,8 +723,9 @@ export function world(canvas, onSelect, marker) {
     if (e.buttons === 2 || e.shiftKey) {
       goal.a -= x * 0.012;
       if(smWalk&&!smPlan)goal.elev=T.MathUtils.clamp(goal.elev-y*.006,-.6,1.25);
+      else if(modoCamara!=='iso')goal.elev=T.MathUtils.clamp(goal.elev+y*.005,modoCamara==='calle'?-.12:.12,1.45);
       wake();
-    } else pan(x, y);
+    } else if(modoCamara==='calle'&&!walk){goal.a-=x*.006;goal.elev=T.MathUtils.clamp(goal.elev+y*.004,-.12,1.2);wake()} else pan(x, y);
   };
   canvas.onpointercancel = (e) => {
     start = null;
@@ -723,7 +737,7 @@ export function world(canvas, onSelect, marker) {
       if(walk){start=null;if(!smWalk)onSelect();return}
       ray.setFromCamera(
         { x: (e.clientX / width) * 2 - 1, y: 1 - (2 * e.clientY) / height },
-        camera,
+        activa,
       );
       if(peaton?.elegir(ray)){start=null;return}
       if (!inside) {
@@ -836,7 +850,7 @@ export function world(canvas, onSelect, marker) {
         peaton?.destruir()
         peaton=paseo32({city,scene,goal,wake,groups,...opciones})
       }
-      window.__movilidad=()=>peaton.inspeccion(camera)
+      window.__movilidad=()=>peaton.inspeccion(activa)
       peaton.restaurar()
     },
     iniciarPaseo(t,destino){
@@ -870,6 +884,16 @@ export function world(canvas, onSelect, marker) {
     get testing() {
       return route.active.has(6);
     },
+    // 0.38: 'iso' (de partida), 'persp' (ciudad en perspectiva) o 'calle' (tercera persona, a la altura de los ojos)
+    camara(m){
+      if(!m)return modoCamara
+      if(m===modoCamara)return m
+      const previo=modoCamara;modoCamara=m
+      if(m==='calle'){Object.assign(goal,{v:12,elev:.13});peaton?.seguir?.()}
+      else if(previo==='calle')Object.assign(goal,{v:26,elev:.62})
+      Object.assign(now,goal);grafico.ensuciar();wake();return m
+    },
+    get graficos(){return grafico},
     quality,
     illuminate,
     get night() {
