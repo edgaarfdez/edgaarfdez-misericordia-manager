@@ -17,8 +17,9 @@ let g=vecinos(red,null,cantidad,base.bloqueo,seed),c=circulacion35(null,flota,[]
 import {superficie,peatonal} from '../suelo3612.mjs'
 import {calzada} from '../cruce3611.mjs'
 const estricto=peatonal(red),noches=[],incidencias={},parking={entradas:0,salidas:0},estados=new Map()
-let asfalto=0,parados=0
-const atlas=json('Atlas-03610.geojson')
+let asfalto=0,parados=0,retencion=0,causaCola=null
+const maxPorMotivo={}
+const atlas=json('Atlas-0370.geojson')
 for(const {properties:p} of atlas.features){
  const ps=g.viviendas.filter(v=>celda(v.x,v.z)===p.id)
  p.vida3612={portalesEstimados:ps.length,plazas:ps.reduce((a,b)=>a+b.capacidad,0),ocupacionInicial:ps.reduce((a,b)=>a+b.residentes.length,0),viviendaJugador:ps.find(v=>v.residentes.includes(0))?.id??null}
@@ -36,6 +37,15 @@ for(let i=1;i<=diasPrueba*28800/factor;i++){
  const v={luz:j.luzVial,lluvia:j.lluvia,corte:evento?.corte,evento,festivo:j.festivo,verano:j.verano,vecinos:g.gente,traficoMeta:flota,transporte:c.servicioBus.bus,muelle:c.parking.lista}
  g.paso(dt,j,actor,c.autos,cantidad,v)
  c.paso(dt,j.hora,[actor,...g.gente.filter(n=>!n.dentro).map(n=>n.a)],()=>true,true,v)
+ if(i%10===0){
+  for(const a of c.autos)if(a.estado==='detenido'){
+   let origen=a,k=0
+   while(origen.motivo?.startsWith('cola')&&origen.previo&&k++<c.autos.length)origen=origen.previo
+   const clave=origen.motivo?.split(' #')[0]
+   maxPorMotivo[clave]=Math.max(maxPorMotivo[clave]||0,a.quieto)
+   if(a.quieto>retencion){retencion=a.quieto;causaCola={id:a.id,h:j.hora,cabeza:origen.id,motivo:clave,x:origen.p.x,z:origen.p.z,corte:v.corte}}
+  }
+ }
  for(const n of g.gente){
   if(!n.dentro&&n.fase==='viaje'&&superficie(n.a.punto.x,n.a.punto.z)==='asfalto'){
    const q=estricto.nodos.get(n.nodo)
@@ -100,7 +110,7 @@ for(let i=1;i<=diasPrueba*28800/factor;i++){
  }
 }
 pares=g.gente.reduce((a,n)=>a+Object.keys(n.relaciones).length,0)/2
-const informe={factor,seed,cantidad,flota,min:s.ciudad.min,parados,asfalto,incidencias,noches,parking,bus:c.servicioBus.guardar().bus,dias,esperaPaso,maxPaso:maxPaso*dt,dt,recargas,bytes,animos,actividades,pares,vuelven:vistos.size,salto,maxPasos,contactos,muestra,maxParado:maxParado*dt,alarmas,trafico:c.diagnostico,salidas:c.salidas,segundos:(performance.now()-t)/1000}
+const informe={causaCola,maxPorMotivo,retencion,factor,seed,cantidad,flota,min:s.ciudad.min,parados,asfalto,incidencias,noches,parking,bus:c.servicioBus.guardar().bus,dias,esperaPaso,maxPaso:maxPaso*dt,dt,recargas,bytes,animos,actividades,pares,vuelven:vistos.size,salto,maxPasos,contactos,muestra,maxParado:maxParado*dt,alarmas,trafico:c.diagnostico,salidas:c.salidas,segundos:(performance.now()-t)/1000}
 console.log(JSON.stringify(informe));writeFileSync('audit/ejecucion-'+seed+'.json',JSON.stringify(informe,null,2))
 assert(maxPaso*dt<85&&c.diagnostico.atasco===0,'Revisar espera en cruce o retenciones de tráfico')
 assert(!salto&&recargas===diasPrueba&&g.datos().bucles===0)

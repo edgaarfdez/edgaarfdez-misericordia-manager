@@ -42,8 +42,8 @@ export function cargarPiezas(root,archivos=ficheros,loader=new GLTFLoader()){
 }
 async function cargar(root, archivos=ficheros, loader=new GLTFLoader()){
   const estado = root.userData.resultadoPiezas ??= {}
-  for(const [id,leer] of Object.entries(archivos)){
-    if(root.userData.patrimonio?.[id]) continue
+  await Promise.all(Object.entries(archivos).map(async ([id,leer])=>{
+    if(root.userData.patrimonio?.[id]) return
     try {
       // Una sola espera de precarga en el adaptador. No esperar un fotograma
       // completo entre piezas cuando el hilo de render ya está saturado.
@@ -80,6 +80,6 @@ async function cargar(root, archivos=ficheros, loader=new GLTFLoader()){
       estado[id]={error:String(e)}
       console.warn('Se conserva el volumen anterior de '+id,e)
     }
-  }
+  }))
   return estado
 }

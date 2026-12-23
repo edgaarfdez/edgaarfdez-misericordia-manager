@@ -2,18 +2,24 @@
 // toca el rectángulo con holgura. La prueba final sigue siendo orientada.
 const clave=(x,z)=>Math.floor(x/8)+4096*Math.floor(z/8)
 export function obstaculos(){
- const m=new Map(),pool=[],grupos=[],todos=[]
+ const m=new Map(),pool=[],grupos=[],todos=[],poses=new WeakMap()
  let usados=0
  function iniciar(){
   m.clear();usados=0;todos.length=0
  }
  function incluir(car){
   if(!car?.p)return
-  const {p,via,s,tipo}=car,u=via.en(s-.75),v=via.en(s+.75)
-  const d=Math.hypot(v.x-u.x,v.z-u.z)||1
+  const {p,via,s,tipo}=car
+  let pose=poses.get(car)
+  if(!pose||pose.s!==s||pose.via!==via){
+   const u=via.en(s-.75),v=via.en(s+.75)
+   const d=Math.hypot(v.x-u.x,v.z-u.z)||1
+   if(!pose){pose={};poses.set(car,pose)}
+   pose.s=s;pose.via=via;pose.x=(v.x-u.x)/d;pose.z=(v.z-u.z)/d
+  }
   const ligera=['moto','bicicleta','ciclomotor'].includes(tipo),bus=tipo==='autobús'
   const b=pool[todos.length]??={}
-  b.car=car;b.x=(v.x-u.x)/d;b.z=(v.z-u.z)/d
+  b.car=car;b.x=pose.x;b.z=pose.z
   b.largo=bus?5.4:ligera?1.44:2.79;b.ancho=bus?1.57:ligera?.7:1.2
   todos.push(b)
   const r=Math.hypot(b.largo,b.ancho)+.2

@@ -1,3 +1,4 @@
+import {arbitrar} from './enlace38.mjs'
 import {linea} from './linea3612.mjs'
 // Motor continuo de circulación. Las coordenadas de las prolongaciones se
 // obtienen en audit/carriles35.mjs. Horarios y prioridades son de juego.
@@ -118,6 +119,9 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
   for(const lista of calles)lista.length=0
   for(const a of autos)calles[a.i].push(a)
   for(const lista of calles)lista.sort((a,b)=>b.s-a.s)
+  const maniobra=parking?.lista.some(a=>a.estado==='entrada'||a.estado==='retroceso'||a.estado==='incorporación')
+  const pasoComun=arbitrar(servicioBus?.bus,maniobra,calles[1])
+  if(servicioBus)servicioBus.bus.tramoCompartido=pasoComun.titular
   celdas.clear()
   let pasoOcupado=false
   for(const b of personas){
@@ -191,6 +195,7 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
      if(ctrl.tipo==='stop'&&x<=.04&&a.v<.05)a.stop=n
      if(regular(ctrl.tipo,x,a.v,ctrl.ocupado?.(a,autos)??false,luz,a.stop===n))limite(x,ctrl.tipo)
     }
+    if(i===1&&pasoComun.ceder&&s<=243)limite(243-s,'prioridad L1')
     const alPaso=pasoP2[i]-s
     if(pasoOcupado&&alPaso>4&&alPaso<34)limite(alPaso-5.3,'peatón')
     const l=lineas[i]-s
@@ -262,8 +267,8 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
   for(let i=autos.length-1;i>=0;i--)if(autos[i].fin)autos.splice(i,1)
   if(parking){
    const antes=autos.length
-   servicioBus.paso(dt,hora,[...autos,...parking.lista],personas,m.corte)
-   parking.paso(dt,hora,autos,m.corte,m.festivo)
+   servicioBus.paso(dt,hora,[...autos,...parking.lista],personas,m.corte,pasoComun.limiteBus)
+   parking.paso(dt,hora,autos,m.corte,m.festivo,pasoComun.cerrado)
    if(autos.length>antes)diagnostico.entradas+=autos.length-antes
    else salidas+=antes-autos.length
   }

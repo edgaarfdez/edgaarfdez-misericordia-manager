@@ -42,7 +42,7 @@ export function linea(suelo,copia){
   }
  }
  situar()
- function paso(dt,h,autos,peatones,corte){
+ function paso(dt,h,autos,peatones,corte,limite=Infinity){
   const a=bus
   a.tiempo+=dt
   a.darsena=a.estado==='Cabecera'?'L1 exterior':a.estado==='Parada'?'Muelle':null
@@ -93,7 +93,7 @@ export function linea(suelo,copia){
    const p=pose(a.s,0,0),q=pose(a.s+4,0,0)
    const curva=Math.atan2(Math.sin(q.g-p.g),Math.cos(q.g-p.g))/4
    a.volante=Math.atan(3.6*curva)
-   let libre=fin-a.s
+   let libre=Math.max(0,Math.min(fin,limite)-a.s)
    for(const b of [...autos,...peatones]){
     const r=b.p||b.punto
     if(!r||b===a||Math.hypot(p.x-r.x,p.z-r.z)>23)continue

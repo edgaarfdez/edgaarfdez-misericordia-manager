@@ -115,7 +115,7 @@ export function estacion(via,suelo,copia,red,vuelta=via,antigua=false){
   const {indice,id,hasta}=copia.reserva
   reservar(indice,id,hasta)
  }
- function paso(dt,h,autos,corte,festivo=false){
+ function paso(dt,h,autos,corte,festivo=false,cerrado=false){
   reloj+=dt
   const dia=h>=7&&h<22
   const punta=h>=8&&h<10||h>=12&&h<15||h>=18&&h<21
@@ -126,7 +126,8 @@ export function estacion(via,suelo,copia,red,vuelta=via,antigua=false){
    if(a.estado==='aparcado'&&reloj>a.hasta&&(dia||a.id%13===0)&&(!salidaPendiente||a.hasta<salidaPendiente.hasta))salidaPendiente=a
    if(a.estado==='entrada'||a.estado==='retroceso'||a.estado==='incorporación')ocupado=true
   }
-  const disponible=!ocupado&&!corte&&reloj>=proxima&&(!esperando||esperando.espera<15&&reloj-proxima>60)
+  // No hacer subir al conductor si el corredor de salida aún está cerrado.
+  const disponible=!cerrado&&!ocupado&&!corte&&reloj>=proxima&&(!esperando||esperando.espera<15&&reloj-proxima>60)
   const apto=a=>a.i===0&&!a.plaza&&['turismo','utilitario','familiar'].includes(a.tipo)&&a.s>=cruce.s-22&&a.s<cruce.s+1
   let c=reserva&&autos.find(a=>a.id===reserva.id&&apto(a))
   if(reserva&&(!disponible||!c||reloj>=reserva.hasta)){
@@ -176,8 +177,8 @@ export function estacion(via,suelo,copia,red,vuelta=via,antigua=false){
     n.giro=Math.atan2(b.x-d.x,b.z-d.z)
     if(signo>0&&a.pie===p.pie.largo){fase(a,'aparcado');a.hasta=reloj+240+a.id%430}
     if(signo<0&&a.pie===.8)fase(a,'subir')
-   }else if(a===salidaPendiente&&lista.filter(b=>b.estado==='regreso'||b.estado==='espera'||b.estado==='subir').length<3&&!lista.some(b=>b.estado==='regreso'&&b.espera<23))fase(a,'regreso')
-   else if(a===esperando&&!ocupado){ocupado=true;fase(a,'retroceso')}
+   }else if(a===salidaPendiente&&!cerrado&&!ocupado&&reloj>=proxima+12&&lista.filter(b=>b.estado==='regreso'||b.estado==='espera'||b.estado==='subir').length<3&&!lista.some(b=>b.estado==='regreso'&&b.espera<23))fase(a,'regreso')
+   else if(a===esperando&&!ocupado&&!cerrado&&!corte){ocupado=true;fase(a,'retroceso')}
    else if(a.estado==='retroceso'){
     a.v=1.1;a.s=Math.max(p.retroceso,a.s-dt*a.v)
     if(a.s<=p.retroceso){a.s=0;fase(a,'incorporación')}

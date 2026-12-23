@@ -71,3 +71,17 @@ test('Reserva anticipada, guardado, caducidad y nueva asignación',()=>{
  assert.equal(p.guardar().reserva,null)
  assert.equal(p.lista.at(-1).id,1000)
 })
+import {agua38} from '../movilidad31.mjs'
+import litoral from '../mapa368.mjs'
+test('Índice de la ría equivale al polígono en toda la ciudad y en vértices',()=>{
+ const p=litoral.sea,f=agua38(p)
+ function comparar(x,z){
+  const previo=p.reduce((r,[a,b],i)=>{
+   const [u,v]=p[(i+1)%p.length]
+   return (z<b)!==(z<v)&&x<a+(u-a)*(z-b)/(v-b)?!r:r
+  },false)
+  assert.equal(f(x,z),previo)
+ }
+ for(const [x,z] of p)comparar(x,z)
+ for(let x=-600;x<450;x+=5)for(let z=-100;z<850;z+=4)comparar(x,z)
+})

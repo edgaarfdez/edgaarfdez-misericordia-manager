@@ -2,14 +2,40 @@
 // Los segmentos descartados se conservan para inspección, nunca se conectan por proximidad.
 import {celda,distanciaTramo} from './atlas31.mjs'
 const pie=new Set(['footway','pedestrian','steps','path'])
-const dentro=(x,z,p)=>p.reduce((r,[a,b],i)=>{
- const [u,v]=p[(i+1)%p.length]
- return (z<b)!==(z<v)&&x<a+(u-a)*(z-b)/(v-b)?!r:r
-},false)
+// Misma regla par/impar, sin crear un cierre por cada punto.
+function dentro(x,z,p){
+ let r=false
+ for(let i=0;i<p.length;i++){
+  const a=p[i],u=p[(i+1)%p.length]
+  if((z<a[1])!==(z<u[1])&&x<a[0]+(u[0]-a[0])*(z-a[1])/(u[1]-a[1]))r=!r
+ }
+ return r
+}
+// La ría se consulta en cada paso del ciudadano. Un segmento sólo
+// puede contribuir al rayo horizontal si abarca la ordenada del punto.
+export function agua38(p){
+ const bandas=new Map()
+ for(let i=0;i<p.length;i++){
+  const [a,b]=p[i],[u,v]=p[(i+1)%p.length]
+  if(b===v)continue
+  for(let k=Math.floor(Math.min(b,v)/8);k<=Math.floor(Math.max(b,v)/8);k++){
+   if(!bandas.has(k))bandas.set(k,[])
+   bandas.get(k).push({a,b,u,v})
+  }
+ }
+ return (x,z)=>{
+  let r=false
+  const aristas=bandas.get(Math.floor(z/8))
+  if(aristas)for(const e of aristas)
+   if((z<e.b)!==(z<e.v)&&x<e.a+(e.u-e.a)*(z-e.b)/(e.v-e.b))r=!r
+  return r
+ }
+}
 const redondea=x=>Math.round(x*1000)/1000
 const clave=(x,z,n)=>n+':'+Math.round(1000*x)+':'+Math.round(1000*z)
 const casilla=(x,z)=>Math.floor(x/16)+1024*Math.floor(z/16)
 export function movilidad({data,extra,planta,transitable,terreno,puente,pasos,SM,SF}){
+ const agua=agua38(data.sea)
  const obstaculos=new Map(),edificios=new Map(),nodos=new Map(),aristas=[],rechazos=[],vehiculos=[]
  function indexar(p,test,r){
   const u=p.map(q=>q[0]),v=p.map(q=>q[1])
@@ -34,7 +60,7 @@ export function movilidad({data,extra,planta,transitable,terreno,puente,pasos,SM
   indexar([[u,v]],(x,z)=>(x-u)**2+(z-v)**2<r*r,r)
  function bloqueo(x,z,nivel){
   if(!celda(x,z))return 'límite'
-  if(nivel==='calle'&&dentro(x,z,data.sea))return 'agua'
+  if(nivel==='calle'&&agua(x,z))return 'agua'
   if(obstaculos.get(casilla(x,z))?.some(test=>test(x,z)))return 'obstáculo'
   return null
  }

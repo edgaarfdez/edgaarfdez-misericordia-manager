@@ -454,10 +454,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993){
      const otra=red.ruta(n.nodo,n.meta,false,'desvio',q.id)
      n.esperaPasoDesde=null
      if(otra){n.ruta=otra.camino;n.indice=1;metricas.desvios++}
-     else if(!rojo){
-      const alternativa=nodos.get(n.nodo).salidas.find(([id])=>id!==q.id)
-      if(alternativa){liberar(n);viaje(n,nodos.get(alternativa[0]),'paseo');n.rodeoHasta=tiempo+5;metricas.alternativas++}
-     }
+
     }
     return
    }
@@ -477,7 +474,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993){
    else if(sep>2.3)velocidad*=1.08
   }
   const origen=nodos.get(n.nodo),l=dist(q,origen)||1
-  const ceder=n.sinAvance>1||estancado>2.65||(n.bloqueo>.65&&n.bloqueo<3.6||estancado>2)&&cercaPrioritario()
+  const ceder=n.sinAvance>.85||estancado>1.85||(n.bloqueo>.65&&n.bloqueo<3.6||estancado>2)&&cercaPrioritario()
   function cercaPrioritario(){return proximos(pos).some(b=>b!==n&&!b.dentro&&(b.id??0)<n.id&&d2(pos,b.a.punto)<1.02)}
   const pasoLegal=origen.salidas.some(([id,,t])=>id===q.id&&t==='paso')
   if(pasoLegal&&!sent&&!enCruce&&superficie(pos.x,pos.z)!=='asfalto'&&activos.some(({car})=>{
@@ -486,9 +483,9 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993){
    return dist(car.p,q)<4||dist(f,q)<4
   })){n.estado='Paso de peatones';n.v=0;n.control=null;return}
   const ancho=origen.nivel==='tablero'?.47:atrio||ceder?1.12:.79
-  const margen=bordillo(q)?0:enCruce?.14:n.indice===n.ruta.length-1?.21:.36
+  const margen=bordillo(q)||estancado>1.1?0:enCruce?.14:n.indice===n.ruta.length-1?.21:.36
   const tx=q.x+margen*(q.z-origen.z)/l,tz=q.z-margen*(q.x-origen.x)/l
-  n.a.cruce=q
+  n.a.cruce=pasoLegal||sent||enCruce?q:null
   // La travesía de la senda OSM 396237308 abarca los dos sentidos.
   n.a.pasoP2=Math.abs(q.x-108.7)<1.55&&Math.abs(q.z+18.28)<3.15
   const d=Math.hypot(tx-pos.x,tz-pos.z)||1,dx=(tx-pos.x)/d,dz=(tz-pos.z)/d
@@ -510,7 +507,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993){
   const v=Math.min(velocidad,n.v+dt*3.4),paso=Math.min(d,v*dt)
   let ox=0,oz=0
   // Preferencia por la derecha y giro progresivo. El segundo lado se prueba sólo si el primero no cabe.
-  const opciones=n.sinAvance>1.3?rescate:ceder?[0,.65,-.65,1.3,-1.3,1.65,-1.65,2.1,-2.1,2.65,-2.65,3.14]:atrio&&n.bloqueo>.5?[0,.65,-.65,1.3,-1.3,1.59,-1.59,2,-2]:lado?[lado*.53,0,lado*1.14,-lado*1.12,lado*1.55,-lado*1.55]:[0,.62,-.62,1.3,-1.3,1.55,-1.55]
+  const opciones=n.sinAvance>1.1?rescate:ceder?[0,.65,-.65,1.3,-1.3,1.65,-1.65,2.1,-2.1,2.65,-2.65,3.14]:atrio&&n.bloqueo>.5?[0,.65,-.65,1.3,-1.3,1.59,-1.59,2,-2]:lado?[lado*.53,0,lado*1.14,-lado*1.12,lado*1.55,-lado*1.55]:[0,.62,-.62,1.3,-1.3,1.55,-1.55]
   let causa='límite de itinerario'
   for(const ang of opciones){
    const c=paso*Math.cos(ang),s=paso*Math.sin(ang)

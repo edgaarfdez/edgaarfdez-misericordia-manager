@@ -15,16 +15,22 @@ with sync_playwright() as pw:
   p.wait_for_timeout(6000)
   d=p.evaluate("""async()=>{const t=performance.now();document.querySelector('[data-id="roof-capilla"]').click();const a=performance.now();await new Promise(requestAnimationFrame);const f=performance.now();await new Promise(requestAnimationFrame);return {click:a-t,primero:f-t,segundo:performance.now()-t,glb:document.documentElement.dataset.patrimonio,interior:document.querySelector('canvas[data-interior]')?.dataset.interior}}""")
   print(json.dumps(dict(html=path,navegacion_s=carga,chromium=b.version,**d)),flush=True)
+  p.wait_for_function("document.documentElement.dataset.patrimonio==='completo'")
   print(p.evaluate("""async()=>{
-    const tiempos=[],estados=[],inicio=performance.now()
-    for(let i=0;i<10;i++){
-      if([2,4,6,8].includes(i))document.querySelector('[data-id="roof-capilla"]').click()
+    const tiempos=[],estados=[],inicio=performance.now(),aperturas=[]
+    let anterior=performance.now()
+    for(const objetivo of ['base','modulo','base','modulo']){
       const a=performance.now()
-      await new Promise(requestAnimationFrame)
-      tiempos.push(performance.now()-a)
-      estados.push(document.querySelector('canvas[data-interior]')?.dataset.interior)
+      document.querySelector('[data-id="roof-capilla"]').click()
+      for(let i=0;i<60;i++){
+        await new Promise(requestAnimationFrame)
+        const ahora=performance.now()
+        tiempos.push(ahora-anterior);anterior=ahora
+        const estado=document.querySelector('canvas[data-interior]')?.dataset.interior
+        if(estado===objetivo){estados.push(estado);aperturas.push(ahora-a);break}
+        if(i===59)throw Error('Transición sin completar '+objetivo)
+      }
     }
-    return JSON.stringify({tiempos,estados,heap:performance.memory?.usedJSHeapSize,patrimonio:document.documentElement.dataset.patrimonio,marcas:performance.getEntriesByType('measure').filter(x=>/capilla|GLTF|Binario/.test(x.name)).map(m=>[m.name,m.startTime,m.duration]),total:performance.now()-inicio})
+    return JSON.stringify({tiempos,estados,aperturas,heap:performance.memory?.usedJSHeapSize,patrimonio:document.documentElement.dataset.patrimonio,marcas:performance.getEntriesByType('measure').filter(x=>/capilla|GLTF|Binario/.test(x.name)).map(m=>[m.name,m.startTime,m.duration]),total:performance.now()-inicio})
   }"""),flush=True)
-  p.screenshot(path=f'audit/interior38-{indice}.jpg',quality=82)
   b.close()
