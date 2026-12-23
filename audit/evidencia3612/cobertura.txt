@@ -1,0 +1,10 @@
+Otros carriles · sin descontar el tablero, solapes o rectificaciones locales { 'sin clasificar': 16355, asfalto: 102832, borde: 521, parking: 91 }
+Conductor a pie · trayecto completo desde la plaza, incluidos desembarque y viales interiores {
+  parking: 8292,
+  asfalto: 22233,
+  borde: 1214,
+  acera: 95358,
+  'sin clasificar': 123832
+}
+Parking · tangente visual de turismo · ruta { asfalto: 754988, parking: 8968 }
+Parking · tangente visual de turismo · salida { parking: 375, asfalto: 572700 }
