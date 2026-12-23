@@ -8,7 +8,6 @@ Reconstrucción digital del trono en su configuración de **2026**. Estado: mode
 | `modelos/maestro/` | 11 módulos a máxima resolución (GLB con Draco) |
 | `texturas/` | Mapas PBR originales y talla horneada (color, normal, oclusión-rugosidad-metal, altura de 16 bits) |
 | `fuente/` | Generador paramétrico en Python y Blender: es la fuente editable principal |
-| `renders/` | Comprobaciones visuales del modelo |
 | `docs/` | Medidas, fuentes, incidencias e integración |
 
 Empezar por `docs/ART_HANDOFF.md`.
