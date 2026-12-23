@@ -26,6 +26,9 @@ export function validar(red,datos){
   }
  }
  cerrarPaseos(red,nodos,incluir)
+ return conectar(nodos,aristas,indice,baja)
+}
+export function conectar(nodos,aristas=[],indice=new Map(),baja=[]){
  const componentes=[]
  for(const n of nodos.values()){
   const k=caja(n.x,n.z)
