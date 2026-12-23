@@ -439,7 +439,15 @@ function district(rows, fine) {
         const a=Math.atan2(s-v,r-u),N=Math.max(1,Math.floor(d/3.2))
         for(let m=0;m<N;m++)for(let k=0;k<f;k++){
           const l=(m+.5)/N
-          B(u+l*(r-u),top-(k+1)*h/f+.62,v+l*(s-v),1.08,1.57,.14,iron,a)
+          const X=u+l*(r-u),Z=v+l*(s-v),y=top-(k+1)*h/f+.62
+          const puerta=t<=2&&m===0&&k===f-1
+          B(X,puerta?y-.68:y,Z,puerta?1.16:1.08,puerta?2.19:1.57,.14,puerta?0x5b453a:iron,a)
+          if(t<=2&&k===1&&id%2===0){
+            B(X,y-.2,Z,1.89,.16,1.22,0xe6d7bd,a)
+            B(X,y+.52,Z,1.88,.085,1.18,iron,a)
+          }
+          if(grades[id]?.plaza&&k===0&&d>3&&id!=="104364177"&&Math.hypot(X+51,Z-575)<Math.hypot(x+51,z-575))
+            gallery(b,X,Z,a,y-.27,Math.min(3.6,d/N))
         }
         continue
       }
@@ -594,7 +602,7 @@ export function urban(scene) {
     for (let [key, t] of tiles) {
       let dist = Math.hypot(t.x - x, t.z - z),
         old = active.get(key),
-        fine = dist < 100 && v < 105 && level > 0;
+        fine = dist < (level ? 118 : 85) + (old?.userData.fine ? 30 : 0) && v < (level ? 190 : 115) + (old?.userData.fine ? 25 : 0);
       if (dist > 135 + radius + (old ? 26 : 0)) {
         if (old) {
           scene.remove(old);
