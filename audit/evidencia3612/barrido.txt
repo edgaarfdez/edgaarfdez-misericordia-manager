@@ -1,0 +1,2 @@
+ruta { malas: 0, fuera: 0, total: 763956 } []
+salida { malas: 0, fuera: 0, total: 573075 } []
