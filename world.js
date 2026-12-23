@@ -117,7 +117,7 @@ export function world(canvas, onSelect, marker) {
     cortar: () => [groups.base, groups.shell, groups.nave, groups.ribs, groups.ArcoEntrada, groups.ArcoAltar, groups.grille],
     mostrar: () => [groups.inside, groups.nave, groups.ribs, groups.grille, groups.ArcoEntrada, groups.ArcoAltar, groups.EcceHomo],
   });
-  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY)
+  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY,renderer,wake)
   let consecutive = false,
     raf = 0,
     lost = false;
@@ -401,6 +401,7 @@ export function world(canvas, onSelect, marker) {
     interactive = false,
     coarse = false,
     fullRatio = 1;
+
   const crowns = groups.town.children.filter((o) => o.isInstancedMesh);
   function moving() {
     if (mode === "auto" || mode === "low") interactive = true;
@@ -410,7 +411,7 @@ export function world(canvas, onSelect, marker) {
     coarse = next;
     if (next) fullRatio = renderer.getPixelRatio();
     renderer.setPixelRatio(next ? Math.min(fullRatio * 0.71, 0.72) : fullRatio);
-    for (const obj of crowns) obj.visible = !next;
+
   }
 
   let tideTimer=0
@@ -521,7 +522,7 @@ export function world(canvas, onSelect, marker) {
       const inFront=(depth-now.z)*c>0 && Math.abs(c)>.53
       groups[key].visible=(inside && !(inFront && v<18 && e<1.17))||chapelOpen
     }
-    groups.detail.visible = !inside && v < 34 && level > 0;
+    groups.detail.visible = !inside && v < 120 && level > 0;
     groups.house.visible = (!inside || v > 19) && now.elev > 0.1;
     for (const k of ["b204520321", "b204520324"])
       if (groups[k]) groups[k].visible = now.elev > 0.1;
@@ -557,13 +558,12 @@ export function world(canvas, onSelect, marker) {
     if (interactive) {
       interactive = dirty && !reduce && !peaton?.enRuta;
       wake();
-      groups.detail.visible = false;
     }
     for (const obj of crowns) {
       obj.count = Math.floor(
         obj.instanceMatrix.count * [0, 0.24, 0.63, 1][level],
       );
-      obj.visible = !coarse && v < 38 && obj.count > 0;
+      obj.visible = v < 105 && obj.count > 0;
     }
     glow.visible = night && !inside;
     altarLight.visible = inside || chapelOpen;
