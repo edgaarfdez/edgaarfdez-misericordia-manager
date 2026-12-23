@@ -26,7 +26,8 @@ export function lluvia(scene,{x,y,z,v,persp,ojo,visible,reducido}){
      op=min(1.,grosor/w*1.7)*mix(.55,0.,position.y)*(orto38>.5?1.:smoothstep(.5,2.,d));
      luz=mix(horizonte38,cenit38,.3)*.62+solCol38*.02;
      vec4 cel=texelFetch(celdas38,ivec2(clamp((b.xz+ORIGEN38)/8.,vec2(0.),vec2(159.))),0);
-     for(int i=0;i<2;i++){int f=int(cel[i]+.5)-1;if(f<0)break;vec4 A=texelFetch(lamparas38,ivec2(f,0),0),B=texelFetch(lamparas38,ivec2(f,1),0);vec3 L=A.xyz-b;float k=dot(L,L);luz+=B.rgb*luz38.z*max(0.,1.-k/(A.w*A.w))/(k+2.)*(B.w>1.5?.2:.55);}
+     for(int i=0;i<2;i++){int f=int(cel[i]+.5)-1;if(f<0)break;vec4 A=texelFetch(lamparas38,ivec2(f,0),0),B=texelFetch(lamparas38,ivec2(f,1),0);vec3 L=A.xyz-b;float k=dot(L,L);luz+=B.rgb*luz38.z*max(0.,1.-k/(A.w*A.w))/(k+4.)*(B.w>1.5?.10:.38);}
+     luz=min(luz,vec3(.55));
      gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`,
    fragmentShader:'varying float op;varying vec3 luz;void main(){gl_FragColor=vec4(luz,op);}'})
   malla=new T.Mesh(g,m);malla.name='Lluvia';malla.frustumCulled=false;malla.renderOrder=20;scene.add(malla)
@@ -34,6 +35,6 @@ export function lluvia(scene,{x,y,z,v,persp,ojo,visible,reducido}){
  const u=malla.material.uniforms,w=persp?30:Math.max(16,Math.min(190,v*2.1)),h=persp?16:Math.max(14,Math.min(70,v*.8))
  malla.visible=true
  u.centro.value.set(persp?ojo.x*.65+x*.35:x,(persp?ojo.y*.65+y*.35:y)+h*.25,persp?ojo.z*.65+z*.35:z);u.caja.value.set(w,h,w)
- u.orto38.value=persp?0:1;u.metrosPx.value=persp?.0011:v/innerHeight;u.grosor.value=.0042
+ u.orto38.value=persp?0:1;u.metrosPx.value=persp?.0009:v/innerHeight;u.grosor.value=.0042
  malla.geometry.instanceCount=Math.floor(9000*[.3,.55,.85,1][calidad.nivel]*(.16+.84*c))
 }

@@ -19,8 +19,8 @@ export const CIELO_GLSL=/* glsl */`
   c=mix(c,halo38,clamp(pow(s,5.)*(.18+.62*h),0.,1.));
   if(disco){c+=halo38*pow(s,350.)*.8;c+=solCol38*7.*smoothstep(.99994,.99998,s);
    float m=dot(d,lunaDir38);c+=vec3(.92,.95,1.)*lunaLuz38*(1.6*smoothstep(.99990,.99994,m)+.05*pow(max(0.,m),900.));
-   vec3 q=floor(d*190.);float e=fract(sin(dot(q,vec3(12.9898,78.233,37.719)))*43758.5453);
-   c+=vec3(.8,.9,1.)*step(.9975,e)*estrellas38*smoothstep(.02,.3,y)*(e-.9975)*180.;}
+   vec3 q=floor(d*330.);float e=fract(sin(dot(q,vec3(12.9898,78.233,37.719)))*43758.5453);
+   c+=vec3(.82,.9,1.)*step(.9968,e)*estrellas38*smoothstep(.02,.3,y)*(e-.9968)*70.*smoothstep(.34,.05,length(fract(d*330.)-.5));}
   // Capa de nubes a 900 m con autosombra sencilla
   if(d.y>.015){
    vec2 p=d.xz/(d.y+.045)*900.+cameraPosition.xz;
@@ -89,7 +89,8 @@ export function crearCielo(renderer,scene,sol1,sol2,hemi){
   if(!diurno)U.solCol38.value.multiplyScalar(cruce)
   sol1.color.copy(U.solCol38.value);sol1.intensity=1;sol2.color.copy(sol1.color);sol2.intensity=1
   estado.dirLuz=dir
-  hemi.intensity=noche*.035;hemi.color.setRGB(.55,.7,1);hemi.groundColor.setRGB(.5,.48,.42)
+  // Resplandor difuso del alumbrado sobre la villa: evita el negro absoluto sin inventar farolas
+  hemi.intensity=noche*.085;hemi.color.setRGB(.62,.70,.88);hemi.groundColor.setRGB(.74,.60,.42)
   rumbo(m.az,m.alt,L.dir.value);L.luz.value=m.alt>-2?noche*m.fase*(1-gris):0;L.estrellas.value=noche*(1-gris)
   U.luz38.value.set(noche,j.hora,alumbrado(s.alt,n),n)
   U.clima38.value.set(estado.pelicula,estado.charco,estado.lluvia,j.viento)

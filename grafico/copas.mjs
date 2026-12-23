@@ -41,7 +41,7 @@ export function extraerCopas({pos,rgb},matorral=false){
  for(const c of componentes(pos,h)){
   const [w,al,d]=c.d,r=(w+d)/2
   // Volumen de copa, no césped, seto recortado ni jardinera
-  if(c.t.length<12||al<(matorral?.5:.7)||w<.6||d<.6||Math.max(w,d)>14||al>12||Math.max(w,d)/Math.min(w,d)>1.9||al/r<.35)continue
+  if(c.t.length<12||al<(matorral?.5:.7)||w<.6||d<.6||Math.max(w,d)>24||al>22||Math.max(w,d)/Math.min(w,d)>1.9||al/r<.35)continue
   let R=0,G=0,B=0;for(const q of c.t){R+=rgb[q*9];G+=rgb[q*9+1];B+=rgb[q*9+2]}
   const m=c.t.length,s=v=>Math.round(255*(v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055))
   const color=s(R/m)<<16|s(G/m)<<8|s(B/m)

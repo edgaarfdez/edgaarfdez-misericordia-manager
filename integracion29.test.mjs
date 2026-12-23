@@ -7,7 +7,8 @@ import {A} from './audit/altimetria/cargar.mjs'
 const json=f=>JSON.parse(fs.readFileSync(f))
 test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara y tejados',()=>{
  // Exclusiones explícitas de 0310. Se conserva la firma histórica de todos los demás bytes.
- const fuente=fs.readFileSync('world.js','utf8')
+ // 0.38. Deshacer uno a uno los cambios del motor gráfico (audit/grafico38/contrato.mjs) antes de comprobar la firma histórica.
+ const fuente=json('audit/grafico38/world-cambios.json').reduce((s,[a,b])=>{assert.equal(s.split(a).length,2,a.slice(0,200));return s.replace(a,()=>b)},fs.readFileSync('world.js','utf8'))
  const anterior=[
    ["import {pintarPasos} from './luz37'\n", ""],
    ["  pintarPasos(scene,suelo)\n  renderer.toneMapping=T.NeutralToneMapping\n  renderer.toneMappingExposure=1.09\n  if(location.hash==='#perfil37')window.perfil37=()=>({...renderer.info.render,...renderer.info.memory})\n", ""],

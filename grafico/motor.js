@@ -6,7 +6,7 @@ import {hornearTexturas,ruidoBase,texturasActuales} from './texturas.js'
 import {cargarMapas,actualizarFaroles,totalFaroles,mapas} from './mapas.js'
 import {crearCielo,estado} from './cielo.js'
 import {crearPost} from './post.js'
-import {recompilar} from './material.js'
+import {recompilar,atenuarSecciones} from './material.js'
 import {hornearOndas,recompilarAgua} from './agua.js'
 import {crearArbolado} from './arboles.js'
 import {resolver} from './presets.mjs'
@@ -24,7 +24,7 @@ export function motor(renderer,scene,{suelo}){
  ruidoBase();cargarMapas();hornearOndas(renderer);instalarFocos()
  const cielo=crearCielo(renderer,scene,cerca,lejos,hemi),post=crearPost(renderer),arbolado=crearArbolado(scene)
  const lote={cerca:{x:1e9,z:0,h:0},lejos:{x:1e9,z:0,h:0}},dirS=new T.Vector3()
- let sucias=true,ultimaS=-1e9,ultimoEquipo=-1e9,hijos=0,ajustes=resolver('high')
+ let abierto=0,sucias=true,ultimaS=-1e9,ultimoEquipo=-1e9,hijos=0,ajustes=resolver('high')
  const b1=new T.Vector3(),b2=new T.Vector3(),arriba=new T.Vector3(0,1,0),centro=new T.Vector3()
  const RANGO=1000
  function encajar(l,mem,x,y,z,medio,tam){
@@ -89,12 +89,15 @@ export function motor(renderer,scene,{suelo}){
   return ajustes
  }
  // Se llama una vez por fotograma antes de dibujar
- function fotograma(ahora,dt,{j,min,menu,interior,reducido,x,z,radio,v,persp,ojo,rango,personas}){
+ function fotograma(ahora,dt,{j,min,menu,interior,reducido,x,z,radio,v,persp,ojo,rango,personas,interiorAbierto}){
   cielo.actualizar(menu||!j?MENU:j,menu?0:min??0,dt,reducido)
   if(ahora-ultimoEquipo>600||scene.children.length!==hijos){equiparEscena(scene);ultimoEquipo=ahora;hijos=scene.children.length}
   if(actualizarFaroles())sucias=sucias||false
   const cambio=cielo.entorno(ahora),est=menu||!j?1:j.estacion??1
   U.estacion38.value.fromArray(TINTE[est]);U.vista38.value.z=reducido?0:1;arbolado.actualizar({estacion:est,v})
+  // Con el tejado retirado manda la luz de la capilla: exposición de interior, sin lluvia dentro
+  abierto+=((interiorAbierto?1:0)-abierto)*(reducido?1:Math.min(1,dt*4));estado.exposicion+=(.98-estado.exposicion)*abierto*.86
+  if(abierto>.01)atenuarSecciones(.62/estado.exposicion*(1-.62*estado.noche))
   const niebla=estado.bruma??0,pint=calidad.sombras>1?0:calidad.sombras?.45:1;for(const m of pintadas)if(m.opacity!==m.userData.opacidad*pint)m.opacity=m.userData.opacidad*pint
   U.vista38.value.set(persp?0:1,v,reducido?0:1,calidad.reflejos)
   U.bruma38.value.set(.00020+.00016*estado.nubes+.0016*niebla,persp?.010:.006+.010*niebla,-4,persp?0:Math.max(0,rango-radio*(.9-.7*niebla)))

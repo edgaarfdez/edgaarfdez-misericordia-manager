@@ -507,7 +507,7 @@ export function world(canvas, onSelect, marker) {
     ambiente.oscuridad=grafico.estado.noche;ambiente.humedad=grafico.estado.lluvia
     const alturaMar=setTide(reduce?0:t,night,level,dt)
     if(ambiente.transicionMar&&!menu&&!inside)wake()
-    lluvia(scene,{x:f.x,y:now.y,z:f.z,v,persp,ojo:activa.position,visible:!menu&&!inside})
+    lluvia(scene,{x:f.x,y:now.y,z:f.z,v,persp,ojo:activa.position,visible:!menu&&!inside&&!(chapelOpen&&v<40)})
     if(!menu&&!reduce&&!inside&&(ambiente.lluvia||Math.abs(now.z-314)<256&&now.x>-585&&now.x<420)&&!tideTimer){
       tideTimer=setTimeout(()=>{tideTimer=0;wake()},level>1?80:level?145:240)
     }
@@ -516,7 +516,7 @@ export function world(canvas, onSelect, marker) {
     if(roofs.update(dt,{a,elev:e})){grafico.ensuciar();wake()}
     const detalle=sincronizarCapilla(roofs.activo('capilla'),night,level)
     canvas.dataset.interior=detalle?'modulo':'base'
-    grafico.fotograma(t,dt,{j:ambiente.objetivo,min:ambiente.min,menu,interior:inside,reducido:reduce,x:f.x,z:f.z,radio:f.radius,v,rango:range,personas:peaton?.grupo,persp,ojo:activa.position})
+    grafico.fotograma(t,dt,{j:ambiente.objetivo,min:ambiente.min,menu,interior:inside,reducido:reduce,x:f.x,z:f.z,radio:f.radius,v,rango:range,personas:peaton?.grupo,persp,ojo:activa.position,interiorAbierto:chapelOpen||roofs.activo("santa-maria")})
     motionLOD(interactive);
     if (interactive) {
       interactive = dirty && !reduce && !peaton?.enRuta;

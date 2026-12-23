@@ -52,9 +52,9 @@ const MATERIAL=/* glsl */`
    vec4 a=aparejo(m,vec2(P),.4,.8,1.,11.,loc);float bor=a.x+.006*(vr(u,120.,12.)-.5);
    float j=smoothstep(.004,.016,bor),bis=smoothstep(.0,.045,bor);
    vec3 g=granito(u,P*.55,13.);float ond=fbm(u,20.,14.);
-   h=.12+j*(.40+.24*bis+.10*(a.z-.5)+.22*(ond-.5)+.12*(fino-.5));
+   h=.26+j*(.28+.22*bis+.10*(a.z-.5)+.22*(ond-.5)+.12*(fino-.5));
    float tono=.84+.30*a.y;vec3 t=mix(vec3(1.05,.99,.90),vec3(.95,.98,1.02),a.z);
-   c=mix(vec3(.62,.59,.54)*(1.+.2*(n1-.5)),g*tono*t*(1.+.16*(n0-.5)),j);
+   c=mix(vec3(.76,.73,.67)*(1.+.2*(n1-.5)),g*tono*t*(1.+.16*(n0-.5)),j);
    c*=1.-.14*smoothstep(.6,.8,fbm(u,6.,15.));r=mix(.08,-.02,j)+.1*(ond-.5);
   }else if(capa==2){ // granito labrado fino
    vec3 g=granito(u,P*.6,17.);h=.5+.22*(fbm(u,24.,18.)-.5)+.24*(fino-.5);

@@ -175,7 +175,7 @@ export function material38(opciones={}){
  m.userData.g38=true;m.userData.territorio38=true
  definir(m)
  m.onBeforeCompile=s=>{
-  repartir(s);s.uniforms.medias38=medias38;s.uniforms.actividad38=ocupacion38()
+  sombreadores.set(m,s);repartir(s);s.uniforms.medias38=medias38;s.uniforms.actividad38=ocupacion38()
   s.vertexShader=VERT_P+'uniform vec3 solDir38;\n'+s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n'+VERT)
    // El margen contra el autosombreado se aplica hacia el sol, sea cual sea la cara: hay cubiertas con el orden invertido
    .replace('#include <shadowmap_vertex>',T.ShaderChunk.shadowmap_vertex.replace(/vec3 shadowWorldNormal = [^;]+;/,m=>m+'\nshadowWorldNormal*=dot(shadowWorldNormal,solDir38)<0.?-1.:1.;'))
@@ -193,6 +193,10 @@ export function material38(opciones={}){
  vivos.add(m);m.addEventListener('dispose',()=>vivos.delete(m))
  return m
 }
-const vivos=new Set()
+const vivos=new Set(),sombreadores=new WeakMap()
+// Plano de sección al retirar un tejado (tejados.js): es color sin luz. Se atenúa con la exposición para que no deslumbre.
+export function atenuarSecciones(k){
+ for(const m of vivos)if(m.userData.tejado){const u=sombreadores.get(m)?.uniforms.tejadoCap;if(u){u.base38??=u.value.clone();u.value.copy(u.base38).multiplyScalar(k)}}
+}
 function definir(m){m.defines={...m.defines,STANDARD:'',GRAFICO38:'',AO38:'oc38',NIVEL38:calidad.nivel,FAROLES38:calidadLuz.faroles,MUESTRAS38:calidadLuz.muestras}}
 export function recompilar(){for(const m of vivos){definir(m);m.needsUpdate=true}}

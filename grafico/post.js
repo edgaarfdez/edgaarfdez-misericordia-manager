@@ -109,7 +109,7 @@ export function crearPost(renderer){
  function preparar(w,h){
   const q=calidad.post,f=[w,h,q,calidad.nivel].join();if(f===firma)return
   firma=f;liberar();ancho=w;alto=h
-  hdr=rt(w,h,{depthBuffer:true,samples:q>=2?4:q===1?2:0})
+  hdr=rt(w,h,{depthBuffer:true,samples:q>=1?4:2})
   hdr.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType)
   ldr=rt(w,h,{type:T.UnsignedByteType})
   if(q>=2){const k=.5;aoA=rt(w*k|0,h*k|0);aoB=rt(w*k|0,h*k|0)}
@@ -143,8 +143,8 @@ export function crearPost(renderer){
   }
   tam.value.set(w,h);t.value=hdr.texture;t2.value=aoA?.texture??null;t3.value=b[0]?.texture??null;t4.value=ssr?.texture??null
   exposicion.value=exp;noche.value=night;destello.value=.022+.05*night;fAO.value=.92
-  dib(mFin,calidad.post?ldr:destino)
-  if(calidad.post){t.value=ldr.texture;nitidez.value=.20;dib(mAA,destino)}
+  dib(mFin,ldr)
+  t.value=ldr.texture;nitidez.value=calidad.post?.20:.05;dib(mAA,destino) // el suavizado final se mantiene también en Bajo
   renderer.setRenderTarget(null);renderer.toneMapping=tono;renderer.shadowMap.enabled=sombra
   Object.assign(renderer.info.render,info)
   return info

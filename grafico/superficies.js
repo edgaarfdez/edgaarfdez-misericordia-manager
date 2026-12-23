@@ -3,7 +3,7 @@
 import * as T from 'three'
 import {N,VIDRIO,ESCAPARATE,LUMINARIA,HOJA,PINTURA} from './capas.mjs'
 import {superficieLote,registrarEscaparate} from '../fachadas35.js'
-import fachadas from '../fachadas_doc.json'
+import fachadas from '../fachadas_doc.json' with {type:'json'}
 const s8=new T.Color()
 const cache=new Map()
 function perfil(r,g,b){
