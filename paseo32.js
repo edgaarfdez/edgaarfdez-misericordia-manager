@@ -276,6 +276,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   vida.dibujar(j,visitasHoy,event?.activa?event:null,dt,visible,cam,c.min)
   ui.actualizar(j,event,visitasHoy,camera,cam,gente.gente,actor)
   encuadrar(visible,c.vel?pasos*.05:0)
+  gente.bus=traficoActivo?trafico.servicioBus:null
   gente.estacion=traficoActivo?trafico.parking.lista:[]
   visual.dibujar(j,visitasHoy,gente,coches,dt,visible,cam,c.min,level)
   visor.actualizar(ahora)
@@ -327,7 +328,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
  }
  fijar();cuerpo.position.copy(actor.punto);wake()
  function datos35(){
-  return {personal:personal.u,estacion:trafico.parking.plazas.map(p=>[p.id,p.estado,p.auto]),simMs:coste,pasos:iteraciones,seguido:visor.sigue,trafico:trafico.diagnostico,vecinos:gente.datos(),
+  return {linea:trafico.servicioBus?.guardar(),personal:personal.u,estacion:trafico.parking.plazas.map(p=>[p.id,p.estado,p.auto]),simMs:coste,pasos:iteraciones,seguido:visor.sigue,trafico:trafico.diagnostico,vecinos:gente.datos(),
    personas:gente.gente.map(n=>({id:n.id,estado:n.estado,nombre:n.nombre,edad:n.edad,ocupacion:n.ocupacion,plan:n.plan,destino:n.destino,grupo:n.grupo,social:!!n.social,dentro:n.dentro,corre:n.corre,sentado:n.sentado,p:n.a.punto})),
    vehiculos:trafico.autos.map(a=>({id:a.id,tipo:a.tipo,estado:a.estado,destino:a.destino,motivo:a.motivo,vel:a.v,urgente:a.urgente,p:a.p,s:a.s,i:a.i})),
    camara:{...goal}}
