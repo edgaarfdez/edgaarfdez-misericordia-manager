@@ -1,0 +1,7 @@
+{
+  "ejes": "glTF del trono: X derecha del espectador, Y arriba, +Z frente; metros y grados alrededor de Y",
+  "origen_de_cada_imagen": "centro de la planta, base de su peana propia",
+  "metodo": "ojos triangulados en cuatro fotografias del trono (abril de 2026); X y giro medidos, Z (profundidad) aproximada +-0,12 m",
+  "Santa_Maria_Magdalena": {"ancla_actual": {"pos": [-0.545, 0.671, 0.355], "giroY": 38}, "propuesta": {"pos": [-0.72, 0.671, 0.25], "giroY": 38}, "local_en_ancla": {"pos": [-0.0733, 0.0, -0.1905], "giroY": 0}},
+  "San_Juan_Evangelista": {"ancla_actual": {"pos": [0.545, 0.671, 0.355], "giroY": -38}, "propuesta": {"pos": [0.71, 0.671, 0.28], "giroY": -50}, "local_en_ancla": {"pos": [0.0838, 0.0, -0.1607], "giroY": -12}}
+}

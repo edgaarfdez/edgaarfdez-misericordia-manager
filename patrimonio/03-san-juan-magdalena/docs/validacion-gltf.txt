@@ -1,0 +1,8 @@
+magdalena-LOD0.glb errores 0 avisos 14 tris 128034 materiales 16 draws 31 MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
+magdalena-LOD1.glb errores 0 avisos 14 tris 57722 materiales 16 draws 31 MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
+magdalena-LOD2.glb errores 0 avisos 14 tris 34933 materiales 15 draws 30 MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
+magdalena-maestro.glb errores 0 avisos 13 tris 866711 materiales 16 draws 31 MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
+san-juan-LOD0.glb errores 0 avisos 19 tris 138032 materiales 16 draws 33 MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
+san-juan-LOD1.glb errores 0 avisos 19 tris 61517 materiales 16 draws 33 MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
+san-juan-LOD2.glb errores 0 avisos 19 tris 36710 materiales 15 draws 32 MESH_PRIMITIVE_GENERATED_TANGENT_SPACE
+san-juan-maestro.glb errores 0 avisos 17 tris 945277 materiales 15 draws 33 MESH_PRIMITIVE_GENERATED_TANGENT_SPACE

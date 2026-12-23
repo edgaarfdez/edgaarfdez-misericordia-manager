@@ -1,0 +1,2 @@
+D=/home/claude/pkg/patrimonio/03-san-juan-magdalena; for f in /tmp/exp/*.glb; do b=$(basename $f); gltf-transform dedup $f /tmp/q.glb >/dev/null 2>&1 && gltf-transform prune /tmp/q.glb /tmp/q2.glb >/dev/null 2>&1 && gltf-transform quantize /tmp/q2.glb $D/modelos/$b --quantize-position 16 >/dev/null 2>&1 || echo FALLO $b; done
+cp $D/modelos/*LOD*.glb /tmp/val/m/; cd /tmp/val; node v.js $D/modelos/*.glb | tee /tmp/validacion.txt; python3 p.py >/tmp/three.txt; grep consola /tmp/three.txt
