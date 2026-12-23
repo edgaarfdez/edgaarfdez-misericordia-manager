@@ -1,0 +1,14 @@
+{
+  km: 3.8469473160853216,
+  maxGiroGradosPorPaso: 3.5700721082285507,
+  minRadio: 2.3463132304766097,
+  maxFreno: 3.5864279322722945,
+  maxAcel: 0.9200000000000053,
+  puertas: 8656,
+  errores: 0,
+  acceso: 13056,
+  fuera: 0,
+  vueltas: 8,
+  subidas: 48,
+  bajadas: 48
+}
