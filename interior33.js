@@ -1,3 +1,4 @@
+import {completar} from './precarga3612'
 import {buildCapillaInterior,ANCHOR} from './modules/capilla-interior/src/index.js'
 import {projectUV} from './modules/capilla-interior/src/kit.js'
 import {slabs} from './modules/capilla-interior/src/textures.js'
@@ -26,15 +27,18 @@ function ajustarSolera(modulo,base){
 
 // La cubierta y el corte adaptativo siempre pertenecen a la ciudad.
 // La cota 0.30 del módulo es local, no la altura absoluta del terreno.
-export function adaptarCapilla(scene,groups,cota){
+export function adaptarCapilla(scene,groups,cota,renderer,wake){
  let modulo,fallo=false,activo=false,noche
  const interior=['inside','nave','ribs','grille','ArcoEntrada','ArcoAltar','EcceHomo']
  const suelo=groups.base.children.filter(m=>m.material?.name==='floor')
- return function actualizar(abierto,dark,nivel){
-  if(!abierto&&!activo||fallo)return
+ setTimeout(()=>{if(!modulo)actualizar(false,false,1,true)},1200)
+ return actualizar
+ function actualizar(abierto,dark,nivel,precarga=false){
+  if(!precarga&&!abierto&&!activo||fallo)return
   if(!modulo){
    try{
-    modulo=buildCapillaInterior({textures:nivel>0,shadows:false})
+    const inicio=performance.now()
+    modulo=buildCapillaInterior({textures:false,shadows:false})
     const api=modulo.userData.api
     if(!suelo.length||api.stats().triangles>200000)throw Error('Anclaje de capilla')
     ajustarSolera(modulo,suelo[0])
@@ -43,12 +47,15 @@ export function adaptarCapilla(scene,groups,cota){
     // El exterior aporta los muros y la iluminación. Evitar luces globales duplicadas.
     api.collections.Iluminacion.visible=false
     scene.add(modulo)
+    performance.measure('Geometría capilla',{start:inicio})
+    if(renderer&&nivel>0)completar(api.library,renderer,()=>{if(activo)wake()}).catch(console.warn)
     if(typeof window!=='undefined'&&typeof document!=='undefined'){
      const marca=document.documentElement.dataset
-     marca.patrimonio='cargando'
+     marca.patrimonio='cargando';const t=performance.now()
      import('./modules/capilla-interior/src/carga35.js')
       .then(({cargarPiezas})=>cargarPiezas(modulo))
       .then(result=>{
+       performance.measure("GLB capilla",{start:t});wake()
        marca.patrimonio=Object.values(result).filter(a=>a.caras>0).length===3?'completo':'parcial'
       }).catch(e=>{marca.patrimonio='base';console.warn('Se conserva la capilla base',e)})
     }
