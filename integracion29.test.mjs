@@ -9,6 +9,14 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
  // Exclusiones explícitas de 0310. Se conserva la firma histórica de todos los demás bytes.
  const fuente=fs.readFileSync('world.js','utf8')
  const anterior=[
+   // 0.36.12. Verificar los cambios precisos de visibilidad y precarga antes de reconstruir la firma histórica.
+   ["  });\n  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY,renderer,wake)\n  let consecutive = false,\n", "  });\n  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY)\n  let consecutive = false,\n"],
+   ["    fullRatio = 1;\n\n  const crowns = groups.town.children.filter((o) => o.isInstancedMesh);\n", "    fullRatio = 1;\n  const crowns = groups.town.children.filter((o) => o.isInstancedMesh);\n"],
+   ["    renderer.setPixelRatio(next ? Math.min(fullRatio * 0.71, 0.72) : fullRatio);\n\n  }\n", "    renderer.setPixelRatio(next ? Math.min(fullRatio * 0.71, 0.72) : fullRatio);\n    for (const obj of crowns) obj.visible = !next;\n  }\n"],
+   ["    }\n    groups.detail.visible = !inside && v < 120 && level > 0;\n    groups.house.visible = (!inside || v > 19) && now.elev > 0.1;\n", "    }\n    groups.detail.visible = !inside && v < 34 && level > 0;\n    groups.house.visible = (!inside || v > 19) && now.elev > 0.1;\n"],
+   ["      interactive = dirty && !reduce && !peaton?.enRuta;\n      wake();\n    }\n", "      interactive = dirty && !reduce && !peaton?.enRuta;\n      wake();\n      groups.detail.visible = false;\n    }\n"],
+   ["      );\n      obj.visible = v < 105 && obj.count > 0;\n    }\n", "      );\n      obj.visible = !coarse && v < 38 && obj.count > 0;\n    }\n"],
+
    // 0.36.10. Comprobar y descontar solo las tres conexiones ambientales.
    ["import {espejo} from './espejo3610'\n", ""],
    ["    const alturaMar=setTide(reduce?0:t,night,level,dt)\n    if(ambiente.transicionMar&&!menu&&!inside)wake()\n", "    setTide(reduce?0:t,night,level)\n"],
