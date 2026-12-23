@@ -408,7 +408,9 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   const pos=n.a.punto
   let q=nodos.get(n.ruta[n.indice])
   const atrio=Math.abs(pos.x)<6&&pos.z>11&&pos.z<16
-  while(q&&dist(q,pos)<(n.ruta[n.indice+1]&&sentido(q.id,n.ruta[n.indice+1])?.24:atrio&&n.bloqueo>.8?1.18:n.indice===n.ruta.length-1?.66:.83)){
+  // No liberar el cruce al entrar en el radio de llegada si aún queda carril bajo los pies.
+  const bordillo=q=>calzada(n.nodo)&&!calzada(q.id)||n.ruta[n.indice+1]&&sentido(q.id,n.ruta[n.indice+1])
+  while(q&&dist(q,pos)<(bordillo(q) ? (superficie(pos.x,pos.z)==='acera' ? .42 : .24) : atrio&&n.bloqueo>.8?1.18:n.indice===n.ruta.length-1?.66:.83)){
    if(n.nodo!==q.id)n.ultimoDesvio=null;n.anterior=n.nodo;n.nodo=q.id;q=nodos.get(n.ruta[++n.indice])
   }
   if(!q&&(!n.meta||n.nodo!==n.meta||dist(pos,nodos.get(n.nodo))>1.3)){
@@ -460,7 +462,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    return dist(car.p,q)<4||dist(f,q)<4
   })){n.estado='Paso de peatones';n.v=0;n.control=null;return}
   const ancho=origen.nivel==='tablero'?.47:atrio||ceder?1.12:.79
-  const margen=n.ruta[n.indice+1]&&sentido(q.id,n.ruta[n.indice+1])?0:enCruce?.14:n.indice===n.ruta.length-1?.21:.36
+  const margen=bordillo(q)?0:enCruce?.14:n.indice===n.ruta.length-1?.21:.36
   const tx=q.x+margen*(q.z-origen.z)/l,tz=q.z-margen*(q.x-origen.x)/l
   n.a.cruce=q
   // La travesía de la senda OSM 396237308 abarca los dos sentidos.
