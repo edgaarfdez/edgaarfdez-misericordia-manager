@@ -4,8 +4,9 @@ import {anotar,vinculo,encuentro} from './relaciones3611.mjs'
 import {estancia} from './hogar3611.js'
 import {abierto,formato} from './ciudad34.mjs'
 
+// Recogida exterior en la acera conectada a 9,72 m del acceso este. El umbral pertenece a una isla del grafo.
 const rutas=[
- ['mercado','Mercado',63.544,540.165,'compra'],['cap','Misericordia',-1.49,13.55,'culto'],
+ ['mercado','Mercado · recogida exterior',87.789,528.025,'compra'],['cap','Misericordia',-1.49,13.55,'culto'],
  ['sm','Santa María',-87.75,673.18,'culto'],['sf','San Francisco',74.1,605.55,'culto'],
  ['jardin','Noriega Varela',-179,499,'deporte'],['plaza','Praza Maior',-51,575,'plaza']
 ]
