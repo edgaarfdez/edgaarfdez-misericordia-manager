@@ -83,6 +83,7 @@ function settings() {
     );
   }
 }
+if(location.hash.includes('captura'))window.__estado=()=>state;
 const t = (es, gl) => (prefs.gl ? gl : es),
   loc = () => prefs.gl ? ["gl-ES","es-ES"] : "es-ES";
 const value = (n) =>

@@ -46,6 +46,7 @@ function stone(){
 }
 export function masonry(m,bridge=false){
  const mat=m.material
+ if(mat.userData.territorio38)return m // 0.38: sillería, humedad de marea y faroles van en el material común
  mat.onBeforeCompile=shader=>{
   shader.uniforms.granito={value:stone()}
   shader.uniforms.oscura=dark

@@ -2,7 +2,7 @@ import {pintarPasos} from './luz37'
 import {espejo} from './espejo3610'
 import {adaptarCapilla} from './interior33'
 import {paseo32} from './paseo32'
-import {ambiente34} from "./ambiente31"
+import {motor} from './grafico/motor'
 import {ambiente,atmosfera} from './ambiente31'
 import {recorrido29} from './recorrido29.mjs'
 import {setTide} from './landro'
@@ -10,7 +10,6 @@ import {frame} from './bounds.mjs'
 import mapData from './city.json'
 const fit=frame(mapData.edge)
 import { sectorManager } from "./routes";
-import { profiles } from "./optimize";
 import { urban, fits, contains as within, H, places, routePath, anclaTemplo } from "./urban";
 import { suelo, transitable, adaptarEscena, rigidoHuella, prepararTopografia, modoTopografia, aUTM, pendiente, niveles, perfil } from "./altimetria";
 import * as T from "three";
@@ -22,31 +21,17 @@ import { PRIMERA_PERSONA } from "./config";
 export function world(canvas, onSelect, marker) {
   const renderer = new T.WebGLRenderer({
     canvas,
-    antialias: true,
+    antialias: false,   // 0.38: el suavizado MSAA vive en el destino HDR
     alpha: false,
-    powerPreference: "low-power",
+    powerPreference: "high-performance",
   });
   const scene = new T.Scene(),
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 180);
   renderer.localClippingEnabled = true;
   scene.background = new T.Color(0xc3d6d5);
-  scene.fog = new T.Fog(0xc3d6d5, 75, 105);
-  const sky = new T.HemisphereLight(0xfff8ec, 0xc0c6d9, 1.52),
-    sun = new T.DirectionalLight(0xffe6c1, 2.24);
-  sun.position.set(-20, 30, 20);
-  sun.castShadow = true;
-  Object.assign(sun.shadow.camera, {
-    left: -32,
-    right: 32,
-    top: 32,
-    bottom: -32,
-    near: 0.1,
-    far: 110,
-  });
-  sun.shadow.camera.updateProjectionMatrix();
-  sun.shadow.normalBias = 0.023;
-  sun.shadow.bias = -0.0002;
-  scene.add(sky, sun);
+  scene.fog = new T.Fog(0xc3d6d5, 0, 1e9);   // la perspectiva aérea la calcula grafico/global.js
+  const grafico = motor(renderer, scene, { suelo });
+  const sun = grafico.cerca;
   const city = urban(scene),
     route = sectorManager(scene);
   const diag = document.createElement("pre");
@@ -76,7 +61,6 @@ export function world(canvas, onSelect, marker) {
   );
   trace.visible = false;
   scene.add(trace);
-  scene.add(sun.target);
   function locate(i) {
     let [, x, z, v, a, elev] = places[i];
     Object.assign(goal, {
@@ -107,7 +91,7 @@ export function world(canvas, onSelect, marker) {
   const capillaY = rigidoHuella([[-10,-10],[10,-10],[10,10],[-10,10]], 0, 'media');
   for (const [k, g] of Object.entries(groups)) if (k !== 'town' && g?.isObject3D) g.userData.rigido = capillaY;
   adaptarEscena(scene, T);
-  const applyProfile = profiles(groups);
+  const applyProfile = () => {};   // 0.38: los perfiles los aplica grafico/motor.js
   // --- Tejados desmontables (0.24.0) ---
   const roofs = tejados();
   roofs.register({
@@ -128,8 +112,6 @@ export function world(canvas, onSelect, marker) {
   }
   renderer.outputColorSpace = T.SRGBColorSpace;
   pintarPasos(scene,suelo)
-  renderer.toneMapping=T.NeutralToneMapping
-  renderer.toneMappingExposure=1.09
   if(location.hash==='#perfil37')window.perfil37=()=>({...renderer.info.render,...renderer.info.memory})
   const glow = new T.PointLight(0xffbb60, 0, 15, 2),
     altarLight = new T.PointLight(0xffe6c6, 0, 10, 2);
@@ -142,15 +124,8 @@ export function world(canvas, onSelect, marker) {
     slow = 0;
   function illuminate(dark) {
     night = dark;
-    sky.intensity = night ? 0.53 : inside ? 1.66 : 1.36;
-    sky.color.set(night ? 0x8faeff : 0xfffaff);
-    sky.groundColor.set(night ? 0x62699e : 0xd9c6ae);
-    sun.color.set(night ? 0xb7d2ff : 0xffe6c5);
-    sun.intensity = night ? 0.52 : 2.33;
     glow.intensity = night && !inside ? 59 : 0;
     altarLight.intensity = inside ? (night ? 32 : 22) : 0;
-    scene.background.set(night ? 0x162439 : 0xd6e0df);
-    scene.fog.color.copy(scene.background);
     for (let g of Object.values(groups))
       for (let child of g.children) {
         const mat = child.material;
@@ -159,8 +134,6 @@ export function world(canvas, onSelect, marker) {
       }
     wake();
   }
-  renderer.shadowMap.type = T.PCFSoftShadowMap;
-  renderer.shadowMap.autoUpdate = false;
   let bias = 0,
     targetBias = 0,
     menu = true,
@@ -174,6 +147,8 @@ export function world(canvas, onSelect, marker) {
   const goal = { x: 0, z: 0, a: -0.6, v: 24, elev: 0.52, y: 3.1 },
     now = { ...goal },
     ray = new T.Raycaster();
+  // Consola de captura y diagnóstico: solo con #captura en la dirección
+  if(location.hash.includes('captura'))window.__cap={T,scene,renderer,camera,goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake}
   function resize() {
     width = innerWidth;
     height = innerHeight;
@@ -225,7 +200,7 @@ export function world(canvas, onSelect, marker) {
   });
   canvas.addEventListener("webglcontextrestored", () => {
     lost = false;
-    renderer.shadowMap.needsUpdate = true;
+    grafico.ensuciar();
     wake();
   });
   let opciones35={}
@@ -238,22 +213,10 @@ export function world(canvas, onSelect, marker) {
           ? 0
           : 1
         : Math.max(0, ["low", "medium", "high", "ultra"].indexOf(q));
-    ratio = Math.min(
-      devicePixelRatio,
-      [0.78, 1, 1.5, 2][level],
-      Math.sqrt(
-        [630000, 1100000, 2200000, 3600000][level] / innerWidth / innerHeight,
-      ),
-    );
-    ratio*=opciones.resolucion35??1
+    const aj = grafico.ajustar(["low", "medium", "high", "ultra"][level], opciones);
+    ratio = Math.min(devicePixelRatio, aj.dpr, Math.sqrt(aj.tope / innerWidth / innerHeight)) * aj.escala;
     renderer.setPixelRatio(ratio);
-    renderer.shadowMap.enabled = opciones.sombras35==null ? level>0 : !!opciones.sombras35;
-    applyProfile(level);
-    const size = [512, 1024, 2048, 3072][level];
-    sun.shadow.map?.dispose();
-    sun.shadow.map = null;
-    sun.shadow.mapSize.set(size, size);
-    renderer.shadowMap.needsUpdate = true;
+    city.ajustes = aj;
     resize();
   }
   const eye=new T.PerspectiveCamera(64,1,.045,34),fill=new T.PointLight(0xfff8ec,0,14)
@@ -397,7 +360,7 @@ export function world(canvas, onSelect, marker) {
     });
     if(i)Object.assign(goal,{a:0,v:24,z:6.7,elev:.07})
     illuminate(night);
-    renderer.shadowMap.needsUpdate = true;
+    grafico.ensuciar();
     wake();
   }
   view(false);
@@ -452,8 +415,7 @@ export function world(canvas, onSelect, marker) {
       ++slow >= 6
     ) {
       level--;
-      applyProfile(level);
-      renderer.shadowMap.enabled = opciones35.sombras35==null ? level>0 : !!opciones35.sombras35;
+      grafico.ajustar(["low", "medium", "high", "ultra"][level], opciones35);
       slow = 0;
       renderer.setPixelRatio(
         Math.min(renderer.getPixelRatio() * 0.81, level ? 0.93 : 0.74),
@@ -532,33 +494,18 @@ export function world(canvas, onSelect, marker) {
     for (const k of ["b204520321", "b204520324"])
       if (groups[k]) groups[k].visible = now.elev > 0.1;
     groups.detail.visible = groups.detail.visible && level >= 1 && !chapelOpen;
-    scene.fog.near=range+f.radius*.84
-    scene.fog.far=range+f.radius*2.7
-    if(!menu&&!inside)ambiente34(scene,sky,sun,dt,range,f.radius,reduce,level)
+    ambiente.oscuridad=grafico.estado.noche;ambiente.humedad=grafico.estado.lluvia
     const alturaMar=setTide(reduce?0:t,night,level,dt)
     if(ambiente.transicionMar&&!menu&&!inside)wake()
     atmosfera(scene,f.x,now.y,f.z,v,reduce?0:t,level,!menu&&!inside)
     if(!menu&&!reduce&&!inside&&(ambiente.lluvia||Math.abs(now.z-314)<256&&now.x>-585&&now.x<420)&&!tideTimer){
       tideTimer=setTimeout(()=>{tideTimer=0;wake()},level>1?80:level?145:240)
     }
-    if(city.update(f.x,f.z,v,level,f.radius))
-      renderer.shadowMap.needsUpdate = true;
-    if(roofs.update(dt,{a,elev:e})){renderer.shadowMap.needsUpdate=true;wake()}
+    if(city.update(f.x,f.z,v,level,f.radius))grafico.ensuciar();
+    if(roofs.update(dt,{a,elev:e})){grafico.ensuciar();wake()}
     const detalle=sincronizarCapilla(roofs.activo('capilla'),night,level)
     canvas.dataset.interior=detalle?'modulo':'base'
-    const extent=v>60?94:v>29?55:32
-    if(sun.shadow.camera.right!==extent){
-      Object.assign(sun.shadow.camera,{left:-extent,right:extent,bottom:-extent,top:extent,near:-100,far:170})
-      sun.shadow.camera.updateProjectionMatrix();renderer.shadowMap.needsUpdate=true
-    }
-    if (
-      Math.hypot(now.x - sun.target.position.x, now.z - sun.target.position.z) >
-      17
-    ) {
-      sun.target.position.set(now.x, suelo(now.x, now.z), now.z);
-      sun.position.copy(sun.target.position).add(new T.Vector3(-20, 30, 20));
-      renderer.shadowMap.needsUpdate = true;
-    }
+    grafico.fotograma(t,dt,{j:ambiente.objetivo,min:ambiente.min,menu,interior:inside,reducido:reduce,x:f.x,z:f.z,radio:f.radius,v,rango:range,personas:peaton?.grupo})
     motionLOD(interactive);
     if (interactive) {
       interactive = dirty && !reduce && !peaton?.enRuta;
@@ -598,13 +545,13 @@ export function world(canvas, onSelect, marker) {
       }
       const bg=scene.background
       if(study)scene.background=new T.Color(0x211c20)
-      renderer.render(scene,eye)
+      grafico.pintar(eye,8)
       scene.background=bg
       for(const o of hidden)o.visible=true
       if(smGroup)smGroup.visible=false
     }else {
       espejo(renderer,scene,camera,alturaMar,menu||inside?0:level,t,ambiente.reflejos)
-      renderer.render(scene,camera)
+      grafico.pintar(camera,v)
     }
     if(!smWalk&&(smMode==='near')!==smNear())smUI()
     let dtMs = t - prev;

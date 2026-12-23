@@ -27,7 +27,7 @@ export function barrio(scene,batch){
    uv.push((Math.abs(n.getX(i))>.78?z:x)/6,(Math.abs(n.getY(i))>.6?z:y)/6)
   }
   m.geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
-  m.material.map=textures[kind];group.add(m)
+  if(!m.material.userData.territorio38)m.material.map=textures[kind];group.add(m)
  }
  const textures=['stucco','slate','ground'].map((type,i)=>{
   let c=document.createElement('canvas');c.width=c.height=512

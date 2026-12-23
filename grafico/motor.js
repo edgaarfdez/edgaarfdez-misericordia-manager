@@ -1,0 +1,103 @@
+// Motor gráfico 0.38: une cielo, sombras, texturas, mapas, clima y postproceso, y aplica los perfiles de calidad.
+import * as T from 'three'
+import {U,calidad} from './comun.js'
+import {calidadLuz,equiparEscena} from './global.js'
+import {hornearTexturas,ruidoBase,texturasActuales} from './texturas.js'
+import {cargarMapas,actualizarFaroles,totalFaroles,mapas} from './mapas.js'
+import {crearCielo,estado} from './cielo.js'
+import {crearPost} from './post.js'
+import {recompilar} from './material.js'
+import {resolver} from './presets.mjs'
+const MENU={fecha:new Date(Date.UTC(2027,2,25)),hora:18.6,nubes:.30,lluvia:0,clima:0,viento:.25}
+export function motor(renderer,scene,{suelo}){
+ renderer.shadowMap.type=T.BasicShadowMap // el filtrado de penumbra lo hace el material
+ renderer.shadowMap.autoUpdate=false
+ renderer.toneMapping=T.NoToneMapping
+ const cerca=new T.DirectionalLight(),lejos=new T.DirectionalLight(),hemi=new T.HemisphereLight()
+ for(const l of [cerca,lejos]){l.castShadow=true;l.shadow.autoUpdate=false;l.name='Sol';scene.add(l,l.target)}
+ scene.add(hemi)
+ ruidoBase();cargarMapas()
+ const cielo=crearCielo(renderer,scene,cerca,lejos,hemi),post=crearPost(renderer)
+ const lote={cerca:{x:1e9,z:0,h:0},lejos:{x:1e9,z:0,h:0}},dirS=new T.Vector3()
+ let sucias=true,ultimaS=-1e9,ultimoEquipo=-1e9,hijos=0,ajustes=resolver('high')
+ const b1=new T.Vector3(),b2=new T.Vector3(),arriba=new T.Vector3(0,1,0),centro=new T.Vector3()
+ const RANGO=1000
+ function encajar(l,mem,x,y,z,medio,tam){
+  // Centro ajustado a la malla de téxeles: la sombra no tiembla al desplazar la cámara
+  medio=Math.pow(1.18,Math.ceil(Math.log(medio)/Math.log(1.18)))
+  const tex=2*medio/tam
+  b1.crossVectors(arriba,dirS).normalize();b2.crossVectors(dirS,b1)
+  centro.set(x,y,z);const u=Math.round(centro.dot(b1)/tex)*tex,v=Math.round(centro.dot(b2)/tex)*tex,w=centro.dot(dirS)
+  l.target.position.set(0,0,0).addScaledVector(b1,u).addScaledVector(b2,v).addScaledVector(dirS,w)
+  l.position.copy(l.target.position).addScaledVector(dirS,RANGO*.5)
+  const c=l.shadow.camera;c.left=c.bottom=-medio;c.right=c.top=medio;c.near=1;c.far=RANGO;c.updateProjectionMatrix()
+  l.shadow.normalBias=.012+tex*1.25;l.shadow.bias=-(.012+tex*.55)/RANGO
+  l.shadow.needsUpdate=true;l.updateMatrixWorld();l.target.updateMatrixWorld()
+  Object.assign(mem,{x,z,h:medio,tex})
+ }
+ // foco: centro visible; radio: semiancho cubierto; persp: la cascada próxima sigue a la cámara
+ function sombras(ahora,{x,z,radio,persp,ojo}){
+  if(!renderer.shadowMap.enabled)return
+  const d=estado.dirLuz,giro=dirS.lengthSq()?dirS.angleTo(d):9
+  const rc=persp?T.MathUtils.clamp(radio*.55,22,70):Math.min(radio*1.04,430),rl=persp?T.MathUtils.clamp(radio*3,190,420):Math.min(Math.max(radio*2.2,220),720)
+  const [cx,cz]=persp?[ojo.x+(x-ojo.x)*.62,ojo.z+(z-ojo.z)*.62]:[x,z]
+  const sol=giro>.0075&&ahora-ultimaS>(giro>.05?0:160),m=lote.cerca,q=lote.lejos
+  const movC=Math.hypot(cx-m.x,cz-m.z)>m.h*.12||rc>m.h||rc<m.h*.55,movL=Math.hypot(x-q.x,z-q.z)>q.h*.2||rl>q.h*1.02||rl<q.h*.5
+  if(!(sucias||sol||movC||movL))return
+  if(sol||sucias){dirS.copy(d);ultimaS=ahora}
+  const tam=calidad.sombras
+  if(sucias||sol||movC)encajar(cerca,m,cx,suelo(cx,cz),cz,rc*1.12,cerca.shadow.mapSize.x)
+  if(sucias||sol||movL)encajar(lejos,q,x,suelo(x,z),z,rl,lejos.shadow.mapSize.x)
+  U.sombra38.value.set(RANGO-1,m.tex,q.tex,1);renderer.shadowMap.needsUpdate=true;sucias=false
+ }
+ // Sombra de personas y vehículos: mapa propio, pequeño, que se redibuja en cada fotograma
+ const camM=new T.OrthographicCamera(),profundidad=new T.MeshBasicMaterial({colorWrite:false}),sesgo=new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1)
+ let mapaM
+ const CAPA=7
+ function moviles(grupo,{x,z,radio}){
+  const activo=renderer.shadowMap.enabled&&calidad.sombras>=2&&radio<110&&grupo&&estado.alt>-1
+  U.pesoMovil38.value=activo?1-T.MathUtils.smoothstep(radio,80,110):0
+  if(!activo)return
+  const n=calidad.sombras>2?2048:1024
+  if(mapaM?.width!==n){mapaM?.dispose();mapaM=new T.WebGLRenderTarget(n,n,{minFilter:T.NearestFilter,magFilter:T.NearestFilter});mapaM.depthTexture=new T.DepthTexture(n,n,T.UnsignedIntType);U.sombraMovil38.value=mapaM.depthTexture}
+  const r=Math.min(radio*1.05,75),y=suelo(x,z)
+  Object.assign(camM,{left:-r,right:r,top:r,bottom:-r,near:1,far:RANGO});camM.position.set(x,y,z).addScaledVector(dirS,RANGO*.5);camM.lookAt(x,y,z);camM.updateProjectionMatrix();camM.updateMatrixWorld()
+  U.matMovil38.value.copy(sesgo).multiply(camM.projectionMatrix).multiply(camM.matrixWorldInverse)
+  grupo.traverse(o=>{if(o.isMesh&&!o.layers.isEnabled(CAPA)&&o.name!=='Contacto'&&!o.material.transparent)o.layers.enable(CAPA)})
+  camM.layers.set(CAPA)
+  const p=scene.overrideMaterial,bg=scene.background,env=scene.environment,su=renderer.shadowMap.needsUpdate,dest=renderer.getRenderTarget()
+  scene.overrideMaterial=profundidad;scene.background=null;scene.environment=null;renderer.shadowMap.needsUpdate=false
+  const w=U.sombraMovil38.value;U.sombraMovil38.value=null
+  renderer.setRenderTarget(mapaM);renderer.clear();renderer.render(scene,camM)
+  U.sombraMovil38.value=w;renderer.setRenderTarget(dest);scene.overrideMaterial=p;scene.background=bg;scene.environment=env;renderer.shadowMap.needsUpdate=su
+ }
+ function ajustar(q,op={}){
+  ajustes=resolver(q,op);Object.assign(calidad,ajustes.calidad)
+  calidadLuz.faroles=[1,2,3,4][calidad.nivel];calidadLuz.muestras=[4,8,12,18][calidad.sombras]||4
+  renderer.shadowMap.enabled=calidad.sombras>0
+  const tc=[0,1024,2048,4096][calidad.sombras],tl=[0,1024,2048,2048][calidad.sombras]
+  for(const [l,n] of [[cerca,tc],[lejos,tl]])if(n&&l.shadow.mapSize.x!==n){l.shadow.map?.dispose();l.shadow.map=null;l.shadow.mapSize.set(n,n)}
+  U.penumbra38.value=calidad.sombras>1?1:.6
+  hornearTexturas(renderer,calidad.texturas)
+  recompilar();scene.traverse(o=>{for(const m of [].concat(o.material??[]))if(m.userData?.g38&&!m.userData.territorio38&&m.defines?.GRAFICO38!=null){m.defines.FAROLES38=Math.min(2,calidadLuz.faroles);m.defines.MUESTRAS38=Math.min(8,calidadLuz.muestras);m.needsUpdate=true}})
+  sucias=true
+  return ajustes
+ }
+ // Se llama una vez por fotograma antes de dibujar
+ function fotograma(ahora,dt,{j,min,menu,interior,reducido,x,z,radio,v,persp,ojo,rango,personas}){
+  cielo.actualizar(menu||!j?MENU:j,menu?0:min??0,dt,reducido)
+  if(ahora-ultimoEquipo>600||scene.children.length!==hijos){equiparEscena(scene);ultimoEquipo=ahora;hijos=scene.children.length}
+  if(actualizarFaroles())sucias=sucias||false
+  const cambio=cielo.entorno(ahora)
+  const niebla=estado.bruma??0
+  U.vista38.value.set(persp?0:1,v,1,calidad.reflejos)
+  U.bruma38.value.set(.00020+.00016*estado.nubes+.0016*niebla,persp?.010:.006+.010*niebla,-4,persp?0:Math.max(0,rango-radio*(.9-.7*niebla)))
+  cielo.domo.visible=!!persp;scene.background=persp?null:U.horizonte38.value;scene.fog.near=0;scene.fog.far=1e9
+  sombras(ahora,{x,z,radio,persp,ojo});moviles(personas,{x,z,radio})
+  return cambio
+ }
+ const pintar=(camera,metros)=>post.pintar(scene,camera,{exp:estado.exposicion,night:estado.noche,metros})
+ return {cerca,lejos,hemi,estado,ajustar,fotograma,pintar,cielo,post,ensuciar(){sucias=true},get ajustes(){return ajustes},
+  informe(){const t=texturasActuales();return {texturas:t&&{lado:t.n,ms:Math.round(t.ms),MB:+(t.bytes/1048576).toFixed(1)},mapasMB:+(mapas.bytes/1048576).toFixed(1),postMB:+(post.bytes/1048576).toFixed(1),
+   sombrasMB:+([cerca,lejos].reduce((s,l)=>s+(l.shadow.map?l.shadow.mapSize.x**2*8:0),0)/1048576).toFixed(1),faroles:totalFaroles(),calidad:{...calidad},estado:{...estado,dirLuz:estado.dirLuz?.toArray()}}}}
+}

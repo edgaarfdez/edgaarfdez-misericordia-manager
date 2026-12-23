@@ -47,7 +47,7 @@ export function zocalo(tri,id,a,c,d,e,k,base){
 // Detalle de pizarra en cubiertas inclinadas del inventario, sin añadir polígonos.
 // El material conserva sombras y color original. Filtrado angular y por distancia.
 export function pizarra(m){
- if(!m.material.map){
+ if(!m.material.map&&!m.material.userData.territorio38){
   m.material.onBeforeCompile=s=>{
    s.vertexShader='varying vec3 vLocal32;varying vec3 vCara32;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvLocal32=position;vCara32=normal;')
    s.fragmentShader='varying vec3 vLocal32; varying vec3 vCara32;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>

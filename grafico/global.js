@@ -1,0 +1,158 @@
+// Cambios comunes a todos los materiales físicos de three.js: sombra solar de penumbra variable en dos
+// cascadas, sombra de nubes, faroles por celdas, oclusión urbana precalculada y perspectiva aérea.
+// Se aplican sobre ShaderChunk antes de compilar el primer material. Solo actúan con GRAFICO38 definido;
+// el resto conserva el comportamiento original de three.js.
+import * as T from 'three'
+import {U,repartir} from './comun.js'
+const C=T.ShaderChunk
+export const COMUN38=/* glsl */`
+ #ifndef COMUN38
+ #define COMUN38
+ uniform sampler2D vis38,suelo38,ruido38;
+ uniform highp sampler2D celdas38,lamparas38;
+ uniform vec4 clima38,luz38,bruma38,vista38,sombra38;
+ uniform float tiempo38,penumbra38,pesoMovil38;
+ uniform vec3 solDir38,solCol38,cenit38,horizonte38,halo38,estacion38;
+ uniform sampler2D sombraMovil38;uniform mat4 matMovil38;
+ const vec2 ORIGEN38=vec2(640.,240.);
+ vec2 plano38(vec2 xz){return (xz+ORIGEN38)/1280.;}
+ float ign38(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
+ vec2 vogel38(int i,float n,float g){float r=sqrt((float(i)+.5)/n),a=float(i)*2.39996+g;return r*vec2(cos(a),sin(a));}
+ float nubes38(vec2 p){ // campo de nubes que se desplaza con el viento, 0 claro – 1 cubierto
+  vec2 q=(p+vec2(2.6,1.1)*tiempo38*(.6+clima38.w*3.))/2300.;
+  vec4 a=texture2D(ruido38,q),b=texture2D(ruido38,q*3.1+a.xy*.04);
+  float d=.62*a.r+.26*b.g+.12*b.b,c=luz38.w;
+  return smoothstep(.80-.66*c,1.02-.60*c,d+.10);}
+ float visible38(vec3 p,vec3 n){ // fracción de cielo libre según la altura sobre la calle
+  vec2 uv=plano38(p.xz+n.xz*1.1);
+  vec4 v=texture2D(vis38,uv);float h=max(0.,p.y-texture2D(suelo38,plano38(p.xz)).r);
+  float a=h<4.?mix(v.x,v.y,h/4.):h<9.?mix(v.y,v.z,(h-4.)/5.):mix(v.z,v.w,min(1.,(h-9.)/7.));
+  return h>16.?mix(a,1.,min(1.,(h-16.)/8.)):a;}
+ #endif
+`
+const SOMBRA=/* glsl */`
+ #if defined(GRAFICO38)&&defined(USE_SHADOWMAP)&&NUM_DIR_LIGHT_SHADOWS > 1
+ #ifndef MUESTRAS38
+ #define MUESTRAS38 10
+ #endif
+ float blanda38(sampler2D m,vec2 tam,float sesgo,vec4 c,float metros){
+  c.xyz/=c.w;c.z+=sesgo;
+  float g=6.2831853*ign38(gl_FragCoord.xy);vec2 px=1./tam;float n=float(MUESTRAS38);
+  #if MUESTRAS38 > 5
+   float b=0.,k=0.,busca=clamp(1.1/metros,2.,14.)*penumbra38;
+   for(int i=0;i<6;i++){float d=unpackRGBAToDepth(texture2D(m,c.xy+vogel38(i,6.,g)*busca*px));if(d<c.z){b+=d;k+=1.;}}
+   if(k<.5)return 1.;
+   float dist=(c.z-b/k)*sombra38.x,pen=clamp(dist*.019*penumbra38/metros,1.15,busca);
+  #else
+   float pen=1.4;
+  #endif
+  float s=0.;
+  for(int i=0;i<MUESTRAS38;i++)s+=step(c.z,unpackRGBAToDepth(texture2D(m,c.xy+vogel38(i,n,g)*pen*px)));
+  return s/n;}
+ float solar38(vec4 a,vec4 b,DirectionalLightShadow A,DirectionalLightShadow B){
+  vec3 p=a.xyz/a.w,q=b.xyz/b.w;float s=1.;
+  vec2 e=abs(p.xy-.5);float dentro=max(e.x,e.y);
+  if(dentro<.49&&p.z<1.)s=blanda38(directionalShadowMap[0],A.shadowMapSize,A.shadowBias,a,sombra38.y);
+  else{vec2 f=abs(q.xy-.5);float d=max(f.x,f.y);if(d<.495&&q.z<1.)s=mix(blanda38(directionalShadowMap[1],B.shadowMapSize,B.shadowBias,b,sombra38.z),1.,smoothstep(.44,.495,d));}
+  return s;}
+ #endif
+`
+C.shadowmap_pars_fragment=C.shadowmap_pars_fragment.replace(/#endif\s*$/,'#endif\n'+SOMBRA)
+C.lights_pars_begin=C.lights_pars_begin+'\n#ifdef GRAFICO38\n'+COMUN38+'\n#endif\n'
+const ini=C.lights_fragment_begin.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )'),fin=C.lights_fragment_begin.indexOf('#if ( NUM_RECT_AREA_LIGHTS > 0 )')
+const original=C.lights_fragment_begin.slice(ini,fin)
+C.lights_fragment_begin=C.lights_fragment_begin.slice(0,ini)+`
+#ifdef GRAFICO38
+ vec3 mundo38=cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz;
+ vec3 normalM38=(vec4(geometryNormal,0.)*viewMatrix).xyz;
+ float vis38f=visible38(mundo38,normalM38);
+ float solar38f=1.;
+ #if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )
+ {
+  getDirectionalLightInfo(directionalLights[0],directLight);
+  #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 1
+   if(receiveShadow&&dot(geometryNormal,directLight.direction)>-.2)solar38f=solar38(vDirectionalShadowCoord[0],vDirectionalShadowCoord[1],directionalLightShadows[0],directionalLightShadows[1]);
+   if(pesoMovil38>.01&&receiveShadow){
+    vec3 q=(matMovil38*vec4(mundo38+normalM38*.02,1.)).xyz;
+    if(all(lessThan(abs(q.xy-.5),vec2(.49)))){
+     float g=6.2831853*ign38(gl_FragCoord.xy+7.),s=0.;vec2 px=1./vec2(textureSize(sombraMovil38,0));
+     for(int i=0;i<5;i++)s+=step(q.z-.0016,texture2D(sombraMovil38,q.xy+vogel38(i,5.,g)*1.5*px).r);
+     solar38f=min(solar38f,mix(1.,s*.2,pesoMovil38));
+    }
+   }
+  #endif
+  // Sombra de nube proyectada en la dirección del sol, a 900 m de altura
+  float cubre=nubes38(mundo38.xz+solDir38.xz/max(.18,solDir38.y)*900.);
+  directLight.color*=solar38f*mix(1.,.20,cubre*smoothstep(.02,.35,luz38.w)*(1.-smoothstep(.70,1.,luz38.w)));
+  RE_Direct(directLight,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);
+  #if NUM_DIR_LIGHTS > 2
+   for(int i=2;i<NUM_DIR_LIGHTS;i++){getDirectionalLightInfo(directionalLights[i],directLight);RE_Direct(directLight,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
+  #endif
+ }
+ #endif
+ #if defined( RE_Direct ) && FAROLES38 > 0
+ if(luz38.z>.004){
+  // Faroles: cada celda de 8 m guarda los cuatro que la alcanzan. Luz real por píxel, con brillo en suelo mojado.
+  vec4 cel=texelFetch(celdas38,ivec2(clamp((mundo38.xz+ORIGEN38)/8.,vec2(0.),vec2(159.))),0);
+  for(int i=0;i<FAROLES38;i++){
+   int f=int(cel[i]+.5)-1;if(f<0)break;
+   vec4 A=texelFetch(lamparas38,ivec2(f,0),0),B=texelFetch(lamparas38,ivec2(f,1),0);
+   vec3 L=A.xyz-mundo38;float d2=dot(L,L),alc=A.w*A.w;
+   if(d2>alc)continue;
+   float d=sqrt(d2);L/=d;float corte=1.-d2/alc;
+   directLight.direction=normalize((viewMatrix*vec4(L,0.)).xyz);
+   float haz=B.w<0.?smoothstep(-.05,.55,-L.y):mix(.30,1.,smoothstep(-.15,.55,L.y));
+   directLight.color=B.rgb*(corte*corte*haz*luz38.z/(d2+1.1));directLight.visible=true;
+   RE_Direct(directLight,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);
+  }
+ }
+ #endif
+#else
+`+original+'\n#endif\n'+C.lights_fragment_begin.slice(fin)
+// Oclusión del cielo por los edificios y rebote del suelo soleado sobre las fachadas en sombra
+C.aomap_fragment=C.aomap_fragment+`
+#ifdef GRAFICO38
+ #ifndef AO38
+ #define AO38 1.
+ #endif
+ {
+  float ao38=AO38;
+  float rebote=max(0.,solDir38.y)*(.20+.10*(1.-abs(normalM38.y)));
+  #ifdef STANDARD
+   vec3 dif38=material.diffuseColor*RECIPROCAL_PI;
+   reflectedLight.indirectDiffuse*=mix(.16,1.,vis38f)*ao38;
+   reflectedLight.indirectDiffuse+=dif38*solCol38*vec3(.86,.80,.70)*rebote*(1.-vis38f)*mix(.35,1.,solar38f)*ao38;
+   float oe38=clamp(vis38f*1.25+.8*max(0.,(vec4(reflect(-geometryViewDir,geometryNormal),0.)*viewMatrix).y)-.15,0.,1.);
+   reflectedLight.indirectSpecular*=oe38*mix(1.,ao38,.8);
+  #else
+   reflectedLight.indirectDiffuse*=mix(.2,1.,vis38f);
+  #endif
+ }
+#endif
+`
+C.fog_fragment=`
+#if defined(USE_FOG)&&defined(GRAFICO38)
+ {
+  vec3 pm=cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz;
+  vec3 rd=isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(pm-cameraPosition);
+  float d=max(0.,vFogDepth-bruma38.w),alt=max(0.,pm.y-bruma38.z);
+  float f=1.-exp(-bruma38.x*d*exp(-alt*bruma38.y));
+  float s=pow(max(0.,dot(rd,solDir38)),6.);
+  gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(horizonte38,halo38,s*.6),clamp(f,0.,.985));
+ }
+#else
+`+C.fog_fragment+'\n#endif\n'
+U.sombra38={value:new T.Vector4(270,.05,.2,1)}
+export const calidadLuz={faroles:3,muestras:10}
+// Añade la iluminación común a un material estándar que ya existe (capilla, vehículos, personas, mobiliario).
+export function equipar(m){
+ if(!m||m.userData.g38||!(m.isMeshStandardMaterial||m.isMeshLambertMaterial))return m
+ m.userData.g38=true
+ m.defines={...m.defines,GRAFICO38:'',FAROLES38:Math.min(2,calidadLuz.faroles),MUESTRAS38:Math.min(8,calidadLuz.muestras)}
+ const prev=m.onBeforeCompile,clave=m.customProgramCacheKey
+ m.onBeforeCompile=(s,r)=>{prev?.call(m,s,r);repartir(s)}
+ m.customProgramCacheKey=()=>(clave?clave.call(m):'')+'|g38'
+ m.needsUpdate=true
+ return m
+}
+export function equiparEscena(raiz){raiz.traverse(o=>{for(const m of [].concat(o.material??[]))equipar(m)})}

@@ -30,7 +30,7 @@ function granite(){
  return stone
 }
 export function dress(m,span=5){
- if(typeof document==='undefined')return m
+ if(typeof document==='undefined'||m.material.userData.territorio38)return m // 0.38: la piedra la resuelve el material común
  const {position:p,normal:n,color:c}=m.geometry.attributes,uv=[]
  for(let i=0;i<p.count;i++){
   const x=p.getX(i),z=p.getZ(i),y=p.getY(i)

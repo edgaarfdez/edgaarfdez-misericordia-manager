@@ -52,6 +52,14 @@ function proyectar(x,z,luz){
   }
  if(nuevo)t.needsUpdate=true
 }
+// 0.38: posición de cada luminaria dibujada en el territorio, para iluminar de verdad fachadas y suelo.
+export const farolas38=new Map()
+farolas38.version=0
+function registrarFarola(x,y,z){
+ const k=Math.round(x*1.2)+','+Math.round(z*1.2),f=farolas38.get(k)
+ if(f){f.y=Math.max(f.y,y);return}
+ farolas38.set(k,{x,y,z});farolas38.version++
+}
 export function superficieLote(g){
  const {position,normal,color}=g.attributes
  const p=position.array,c=color.array,n=normal.array
@@ -67,6 +75,7 @@ export function superficieLote(g){
    const x=(x0+x1)/2,z=(z0+z1)/2,h=y1-y0
    if(tipo===3||tipo===8){
     if(tipo===3||h>1.8)proyectar(x,z,tipo===3)
+    if(tipo===3&&h>.12&&h<1.4)registrarFarola(x,(y0+y1)/2,z)
     if(tipo===8)continue
    }else{
     const w2=(x1-x0)**2+(z1-z0)**2
@@ -145,6 +154,9 @@ export function actividad35(vecinos,min){
  }
 }
 
+// Presencia por barrio compartida con los vanos del motor 0.38
+const uActividad={value:null}
+export const ocupacion38=()=>{uActividad.value=texturaActividad();return uActividad}
 export const simple35={value:0}
 export const entorno35={value:new T.Vector4(12,1,1,1)}
 export const estacion35={value:new T.Vector3(1,1,1)}
