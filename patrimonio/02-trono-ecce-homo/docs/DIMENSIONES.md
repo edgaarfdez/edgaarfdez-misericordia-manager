@@ -31,9 +31,9 @@ Alturas medidas desde el borde superior del moldurón, salvo indicación.
 | Columna mayor, diámetro inferior y superior | 0,54 y 0,37 m | ± 0,05 |
 | Columna rota, diámetro | 0,45 m | ± 0,03 |
 | Columna rota, alto sobre el tablero | 1,08 m | ± 0,06 |
-| Varales, sección | 0,23 × 0,20 m | ± 0,04 |
+| Varales, sección (ancho × alto) | 0,23 × 0,25 m | ± 0,04 |
 | Varales, saliente por cada extremo | 1,22 m | ± 0,15 |
-| Altura del moldurón al suelo, en reposo | 0,80 m | ± 0,15 |
+| Altura de la base del trono, en reposo sobre los varales | 0,40 m | según el alto del varal |
 | Altura al hombro, en carga | varal a 1,45 m del suelo | supuesto de trabajo |
 
 ## Medir primero, si hay acceso al trono
@@ -41,7 +41,7 @@ Alturas medidas desde el borde superior del moldurón, salvo indicación.
 1. Altura del canasto y de la crestería.
 2. Alto y diámetro de las dos columnas.
 3. Sección, largo y separación de los varales.
-4. Altura del moldurón al suelo sobre las ruedas.
+4. Ancho y alto exactos de un varal.
 5. Óvalo de una cartela.
 
 Con esas cinco medidas se reajusta el modelo cambiando constantes del generador.

@@ -11,6 +11,6 @@ def materiales():
     M["cera"] = m("TR_Cera_Roja", (.72, .07, .06), .38, 0, coat=.2); M["llama"] = m("TR_Llama", (1, .75, .4), .5, 0, emit=((1, .50, .16), 22)); M["mecha"] = m("TR_Mecha", (.05, .04, .04), .9, 0)
     M["marmol"] = m("TR_Marmolizado_Columnas", (.10, .12, .13), .30, 0, t("marmol_col.jpg"), None, None, coat=.25); M["tablero"] = m("TR_Marmolizado_Tablero", (.30, .32, .35), .36, 0, t("tablero_col.jpg"), coat=.15)
     M["poli"] = m("TR_Policromia", (1, 1, 1), .30, 0, vcol=True, coat=.45); M["ojo"] = m("TR_Ojos", (1, 1, 1), .08, 0, vcol=True, coat=1); M["estofado"] = m("TR_Estofado", (1, 1, 1), .34, .45, vcol=True, double=True)
-    M["varal"] = m("TR_Varal_Negro", (.045, .04, .04), .62, 0); M["cuero"] = m("TR_Varal_Tapizado", (.16, .09, .08), .7, 0); M["hierro"] = m("TR_Herraje", (.35, .35, .36), .4, 1); M["goma"] = m("TR_Goma", (.05, .05, .05), .85, 0)
+    M["varal"] = m("TR_Varal_Negro", (.004, .004, .004), .88, 0); M["varal"].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = .12; M["hierro"] = m("TR_Herraje", (.35, .35, .36), .4, 1)
     M["petalo"] = m("TR_Rosa_Petalo", (1, 1, 1), .62, 0, vcol=True, double=True); M["hoja"] = m("TR_Rosa_Hoja", (1, 1, 1), .5, 0, vcol=True, double=True)
     return M

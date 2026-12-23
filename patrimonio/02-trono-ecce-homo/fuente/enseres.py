@@ -289,18 +289,27 @@ def exorno(M, T):
     ramo(M, T, "Flores_Trasera", P, 40)
 
 # ---------------------------------------------------------------- andas y llamador
+VZ0, VZ1 = -.402, -.151      # canto inferior y superior de los varales
+def acolchado(mb, x0, x1, y0, y1, z0, z1, mat, r=.026):
+    """Tablón forrado y acolchado: caja con todos los cantos redondeados y caras planas (bucles de apoyo a 4 mm del canto)."""
+    n = L.nd(7, 5, 3, 2); th = np.linspace(0, math.pi / 2, n + 1); pr = [(r + .004, 0.)] + [(r * (1 - math.sin(t)), r * (1 - math.cos(t))) for t in th]; F = []      # (retranqueo en planta, altura desde la cara)
+    anillos = [(i, z0 + h) for i, h in pr] + [(i, z1 - h) for i, h in pr[::-1]]
+    for i, z in anillos:
+        rr = max(r - i, .002); P = []
+        for cx, cy, a0 in ((x1, y1, 0), (x0, y1, 90), (x0, y0, 180), (x1, y0, 270)):
+            sx = 1 if cx == x1 else -1; sy = 1 if cy == y1 else -1; ox, oy = cx - sx * (i + rr), cy - sy * (i + rr); Q = [(ox + rr * math.cos(t + math.radians(a0)), oy + rr * math.sin(t + math.radians(a0))) for t in th]; tx = (-math.sin(math.radians(a0)) * .004, math.cos(math.radians(a0)) * .004); e = math.radians(a0 + 90); ty = (-math.sin(e) * .004, math.cos(e) * .004)
+            P += [(Q[0][0] - tx[0], Q[0][1] - tx[1], z)] + [(x, y, z) for x, y in Q] + [(Q[-1][0] + ty[0], Q[-1][1] + ty[1], z)]
+        F.append(P)
+    m = len(F[0]); V = [p for f in F for p in f]; k = len(F)
+    C = [(j * m + i, j * m + (i + 1) % m, (j + 1) * m + (i + 1) % m, (j + 1) * m + i) for j in range(k - 1) for i in range(m)] + [tuple(range(m))[::-1], tuple(range((k - 1) * m, k * m))]
+    mb.add(V, C, mat)
 def andas(M, T):
+    """Cuatro varales acolchados, forrados por completo en negro. Sin ruedas ni patas (indicación del responsable, 23-12-2026)."""
     for i, x in enumerate((-1.135, -.36, .36, 1.135)):
-        mb = MB(f"Varal_{i+1}"); L.box(mb, x - .117, x + .117, -1.22, LL + 1.22, -.352, -.160, M["varal"], bev=.012); L.box(mb, x - .119, x + .119, -1.20, LL + 1.20, -.160, -.151, M["cuero"], bev=.003)
-        for y in (-1.222, LL + 1.222): lathe(mb, [(0, 0), (.011, 0), (.011, .006), (.006, .011), (0, .012)], M["hierro"], seg=L.nd(16, 10, 6, 6), xf=Matrix.Translation((x, y, -.256)) @ Matrix.Rotation(math.radians(90 if y < 0 else -90), 4, "X"))
-        mb.build(T)
+        mb = MB(f"Varal_{i+1}"); acolchado(mb, x - .117, x + .117, -1.22, LL + 1.22, VZ0, VZ1, M["varal"]); mb.build(T)
     mb = MB("Bastidor_Metalico")
     for y in (.45, 1.55, 2.63, 3.73): L.box(mb, -1.02, 1.02, y - .03, y + .03, -.150, -.10, M["hierro"], bev=.003)
     mb.build(T)
-    for i, (x, y) in enumerate(((-.93, .50), (.93, .50), (-.93, LL - .50), (.93, LL - .50))):
-        mb = MB(f"Pata_Rueda_{i+1}"); L.box(mb, -.028, .028, -.028, .028, .165, .60, M["hierro"], bev=.003); L.box(mb, -.045, .045, -.045, .045, .150, .166, M["hierro"], bev=.002)
-        for s in (-1, 1): L.box(mb, s * .030 - .003, s * .030 + .003, -.022, .030, .055, .152, M["hierro"])
-        xf = Matrix.Translation((0, .012, .080)) @ Matrix.Rotation(math.radians(90), 4, "Y"); lathe(mb, [(0, -.022), (.052, -.022), (.052, .022), (0, .022)], M["hierro"], seg=L.nd(36, 24, 12, 8), xf=xf); lathe(mb, [(.052, -.021), (.074, -.021), (.080, -.013), (.080, .013), (.074, .021), (.052, .021)], M["goma"], seg=L.nd(40, 26, 14, 8), xf=xf); tr(mb.build(T), (x, y, -.80))
 def llamador(M, T):
     """Llamador de bronce del frente (P1130841, a la izquierda del trono). Silueta aproximada."""
     mb = MB("Llamador"); R = Rel(); f = lambda P: [(a, b, .0) for a, b in P]

@@ -1,12 +1,12 @@
 """Construye, guarda y exporta el trono. Uso: python exportar.py maestro|blend|edicion|hornear|lod0|lod1|lod2|colisiones|anclajes
-Escala 1 = 1 m. glTF: Y arriba, frente hacia +Z, origen en el suelo bajo el centro del trono (posición de reposo sobre ruedas)."""
+Escala 1 = 1 m. glTF: Y arriba, frente hacia +Z, origen en el suelo bajo el centro del trono (posición de reposo, apoyado sobre los varales)."""
 import json, math, os, subprocess, sys, time
 import numpy as np, bpy, bmesh, cv2
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 import lib as L, trono
 MOD = os.environ.get("TRONO_MOD", os.path.join(L.ROOT, "modelos")); os.makedirs(MOD, exist_ok=True)
-SUELO, CY = .80, 2.09; T0 = Matrix.Translation((0, -CY, SUELO)); RAIZ = "Trono_Ecce_Homo"
+SUELO, CY = .402, 2.09; T0 = Matrix.Translation((0, -CY, SUELO)); RAIZ = "Trono_Ecce_Homo"
 GT = os.environ.get("GLTF_TRANSFORM", "/home/claude/tools/node_modules/.bin/gltf-transform")
 MODULOS = ["Canasto", "Molduron", "Cartelas", "Angeles", "Incensarios", "Tablero_y_Cajas", "Columnas", "Iluminacion", "Flores", "Andas", "Accesorios"]
 SUELTOS = {"Angeles", "Incensarios", "Iluminacion", "Flores", "Accesorios", "Columnas"}        # módulos cuyas piezas se conservan como nodos independientes
@@ -101,6 +101,7 @@ def maestro():
         ms = [o for o in c.objects if o.type == "MESH"]
         if not ms: continue
         g = [o for o in c.objects if o.name.startswith("Modulo_")]; f = os.path.join(d, f"trono-maestro-{c.name.lower()}.glb"); gltf(f, [root, *g, *ms], True); R[c.name] = {"triangulos": sum(tris(o) for o in ms), "piezas": len(ms), "bytes": os.path.getsize(f)}; print(c.name, R[c.name], flush=True)
+    f = os.path.join(d, "trono-maestro-completo.glb"); gltf(f, [root, *root.children_recursive], True); R["Completo"] = {"triangulos": 0, "nota": "todos los módulos en un solo archivo", "bytes": os.path.getsize(f)}
     R["total"] = sum(v["triangulos"] for v in R.values()); R["caja_blender_m"] = [caja.min(0).round(3).tolist(), caja.max(0).round(3).tolist()]; return R
 def blend(ql=1, nom="trono-maestro.blend"):
     M, r = construir(ql); root = enraizar(r); f = os.path.join(MOD, nom); bpy.ops.wm.save_as_mainfile(filepath=f, compress=True); bpy.ops.file.make_paths_relative(); bpy.ops.wm.save_as_mainfile(filepath=f, compress=True); return {"triangulos": sum(tris(o) for o in root.children_recursive if o.type == "MESH"), "bytes": os.path.getsize(f)}
@@ -110,7 +111,7 @@ def anclajes():
     for o in root.children_recursive:
         if o.name.startswith("ANCLA_"): R[o.name] = {"posicion_xyz_gltf": v(o.matrix_world.translation), "giro_y_grados": round(math.degrees(o.matrix_world.to_euler().z), 1), **{k: x for k, x in o.items() if k != "_RNA_UI"}}
     piezas = {o.name: {"modulo": o.parent.name.replace("Modulo_", ""), "pivote_xyz_gltf": v(o.matrix_world.translation), "giro_y_grados": round(math.degrees(o.matrix_world.to_euler().z), 1)} for o in root.children_recursive if o.type == "MESH" and o.parent.name.replace("Modulo_", "") in SUELTOS}
-    json.dump({"unidades": "metros", "ejes": "glTF: X derecha visto de frente, Y arriba, Z hacia el frente", "origen": "suelo, bajo el centro del trono, en reposo sobre ruedas", "altura_en_carga_m": {"desplazamiento_y": 1.0, "nota": "estimación: varal al hombro a 1,45 m"}, "anclajes": R, "piezas_desmontables": piezas}, open(os.path.join(MOD, "anclajes.json"), "w"), indent=1, ensure_ascii=False); return {"anclajes": len(R), "piezas": len(piezas)}
+    json.dump({"unidades": "metros", "ejes": "glTF: X derecha visto de frente, Y arriba, Z hacia el frente", "origen": "suelo, bajo el centro del trono, en reposo, apoyado sobre los varales (sin ruedas)", "altura_en_carga_m": {"desplazamiento_y": 1.45, "nota": "estimación: varal al hombro a 1,45 m"}, "anclajes": R, "piezas_desmontables": piezas}, open(os.path.join(MOD, "anclajes.json"), "w"), indent=1, ensure_ascii=False); return {"anclajes": len(R), "piezas": len(piezas)}
 def colisiones():
     L.QL = 3; L.reset(); m = L.material("COL", (1, 0, 1), .9, 0); C = L.coll("Colisiones"); root = bpy.data.objects.new("Trono_Colisiones", None); bpy.context.scene.collection.objects.link(root); n = 0
     def caja(nom, x0, x1, y0, y1, z0, z1): mb = L.MB("COL_" + nom); V = [(x, y, z) for z in (z0, z1) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]; mb.add(V, [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], m, smooth=False); mb.build(C, auto=0)
@@ -118,8 +119,7 @@ def colisiones():
     caja("Molduron", -1.165, 1.165, -.075, 4.255, -.148, 0); caja("Canasto", -1.05, 1.05, .16, 4.02, 0, .67); caja("Tablero", -.78, .78, .50, 3.68, .67, .872); cil("Columna_Mayor", .44, 2.28, .31, .21, .872, 3.022); cil("Columna_Rota", -.46, 3.20, .30, .22, .872, 1.95)
     for n_, x, y in (("Del_Izq", .885, .30), ("Del_Der", -.885, .30), ("Tras_Izq", .885, 3.88), ("Tras_Der", -.885, 3.88)): cil("Fanal_" + n_, x, y, .11, .09, .666, 1.34, 8)
     for n_, s in (("Izquierdo", 1), ("Derecho", -1)): x = sorted((s * .75, s * 1.05)); caja("Candelabro_" + n_, *x, CY - .74, CY + .74, .70, 1.66)
-    for i, x in enumerate((-1.135, -.36, .36, 1.135)): caja(f"Varal_{i+1}", x - .12, x + .12, -1.235, 5.415, -.352, -.150)
-    for i, (x, y) in enumerate(((-.93, .5), (.93, .5), (-.93, 3.68), (.93, 3.68))): caja(f"Rueda_{i+1}", x - .05, x + .05, y - .07, y + .09, -.80, -.35)
+    for i, x in enumerate((-1.135, -.36, .36, 1.135)): caja(f"Varal_{i+1}", x - .12, x + .12, -1.22, 5.40, -.402, -.151)
     for o in C.objects: o.matrix_world = T0; o.parent = root
     bpy.context.view_layer.update(); f = os.path.join(MOD, "trono-colisiones.glb"); gltf(f, [root, *root.children]); return {"cuerpos": len(root.children), "triangulos": sum(tris(o) for o in root.children), "bytes": os.path.getsize(f)}
 def hornea():

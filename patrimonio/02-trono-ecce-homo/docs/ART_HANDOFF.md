@@ -5,9 +5,9 @@ No se ha tocado código ni recursos anteriores. Todo lo que sigue son propuestas
 ## Convenciones
 
 - Metros, **escala 1**. glTF con Y arriba y frente hacia +Z.
-- Origen en el suelo, bajo el centro del trono, en reposo sobre sus ruedas.
+- Origen en el suelo, bajo el centro del trono, en reposo, apoyado sobre la cara inferior de los varales. **Cambio en v1.1:** antes el origen estaba bajo las ruedas, 0,398 m más abajo.
 - «Izquierdo» y «derecho» son los del trono en marcha: izquierdo = +X.
-- En carga, subir el conjunto 1,00 m para dejar el varal a 1,45 m. Es un supuesto de trabajo, ajustable a la altura de los portadores.
+- En carga, subir el conjunto 1,45 m para dejar el varal a 1,45 m. Es un supuesto de trabajo, ajustable a la altura de los portadores.
 
 ## Niveles
 
@@ -31,7 +31,7 @@ Llamadas medidas en three.js 0.180 con el modelo completo. Los fotogramas por se
 | `Iluminacion` | 4 fanales y 2 candelabros | Cada uno con su nodo y su nodo `_Llamas` |
 | `Flores` | Frontal, trasera, esquinas y costados | En LOD0, por centros |
 | `Columnas` | Mayor, con abrazadera, y rota | Sí |
-| `Andas` | Cuatro varales, bastidor y ruedas | Una malla |
+| `Andas` | Cuatro varales negros acolchados y bastidor. Sin ruedas | Una malla |
 | `Accesorios` | Llamador | Sí |
 
 En `modelos/maestro/` todo está separado, incluidos tulipas, coronas y velones.
