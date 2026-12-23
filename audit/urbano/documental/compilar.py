@@ -19,7 +19,11 @@ largo=lambda p,j:math.hypot(p[(j+1)%len(p)][0]-p[j][0],p[(j+1)%len(p)][1]-p[j][1
 CARP=dict(w='f1efe8',m='6e4530',n='33343a',g='3c6b50',z='3a62a8',b='3a62a8',r='8f2f28',t='4f9a92',a='8fa8b5')
 hx=lambda s:int(s,16)
 sal={};aviso=[];muros=set();lineas=[l.split() for l in open('audit/urbano/documental/fachadas.txt') if l.strip() and l[0]!='#']
-for a in lineas: muros.add(hx(a[2][:6]))
+for a in lineas:
+    muros.add(hx(a[2][:6]))
+    for e in a[6:]:
+        q,_,v=e.partition('=')
+        if q in ('pb','zoc','marco','gal','alero','reja') and len(v)==6: muros.add(hx(v))
 PZ={}
 def propio(s):
     """Color de puerta o persiana distinto de cualquier muro, para que el validador reconozca el hueco."""

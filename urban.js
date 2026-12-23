@@ -30,6 +30,7 @@ import {santaMariaInterior} from "./santamaria_interior";
 import {convento,cotaConvento} from "./convento";
 import {medianaSF} from './accesoSF.mjs'
 import {sanFrancisco,SF,ATRIO} from "./sanfrancisco";
+import {escalinatas,contencion} from './escaleras'
 import grades from "./categorias.json";
 import extra from "./volumes.json";
 import * as T from "three";
@@ -256,6 +257,9 @@ function base() {
   surface.userData.suelo = 'base';
   const bloques=corrales.mesh();bloques.name='Patios_de_manzana';surface.add(sectorizar(bloques,22));
   const sueltos=objetos.mesh();sueltos.name='Arbolado_y_mobiliario';surface.add(sectorizar(sueltos,18));
+  // Escalinatas y muros de contención documentados (audit/urbano/escaleras.mjs y muros.mjs).
+  const pisos=batch(),apoyos=batch();escalinatas(pisos);contencion(apoyos)
+  for(const [lote,nombre] of [[pisos,'Escalinatas'],[apoyos,'Muros_de_contencion']]){const o=lote.mesh();o.name=nombre;o.userData.suelo=nombre==='Escalinatas'?'escalinata':'muro';surface.add(sectorizar(o,22))}
   const m = sectorizar(surface,18);
   const cantil=muros.mesh()
   cantil.name='Ribeira';cantil.userData.suelo='ribeira'
