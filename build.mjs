@@ -8,9 +8,11 @@ for(const name of Object.keys(locked[''].dependencies)){
   if(v!==locked[key].version)throw Error('Ejecuta npm ci. '+name+' requiere '+locked[key].version+' y se encontró '+v)
   console.log(name,v)
 }
+const worker=await build({entryPoints:['textura3612.js'],bundle:true,write:false,minify:true,target:'es2021'})
 let result = await build({
   entryPoints: ["start.js"],
   bundle: true,
+  define:{TEXTURAS_3612:JSON.stringify(worker.outputFiles[0].text)},
   metafile: true,
   plugins:[compactar],
   write: false,
