@@ -1,0 +1,12 @@
+Rayos en la planta de la capilla 4085 · separación mínima del terreno (m) 0.09401792931587105
+✔ Los claustros conservan fachada, cubierta y selección sin aceptar el desmontaje (2427.066917ms)
+✔ Losas continuas hasta los zócalos y umbrales, con el terreno bajo la piedra (3176.818764ms)
+✔ Sin doble suelo al abrir y cerrar, con el peldaño y la altura del altar originales (7.982339ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30807.490055
