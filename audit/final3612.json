@@ -1,0 +1,696 @@
+{
+  "parados": 0,
+  "asfalto": 0,
+  "incidencias": {},
+  "noches": [
+    {
+      "casa": 166,
+      "calle": [
+        [
+          1,
+          "Entrada",
+          "casa"
+        ],
+        [
+          2,
+          "En camino",
+          "casa"
+        ],
+        [
+          22,
+          "En camino",
+          "p2"
+        ],
+        [
+          77,
+          "En camino",
+          "casa"
+        ],
+        [
+          96,
+          "En camino",
+          "casa"
+        ],
+        [
+          115,
+          "En camino",
+          "casa"
+        ]
+      ]
+    },
+    {
+      "casa": 162,
+      "calle": [
+        [
+          12,
+          "En camino",
+          "casa"
+        ],
+        [
+          19,
+          "En camino",
+          "casa"
+        ],
+        [
+          33,
+          "En camino",
+          "casa"
+        ],
+        [
+          55,
+          "En camino",
+          "casa"
+        ],
+        [
+          80,
+          "Entrada",
+          "casa"
+        ],
+        [
+          83,
+          "En camino",
+          "casa"
+        ],
+        [
+          107,
+          "En camino",
+          "casa"
+        ],
+        [
+          115,
+          "En camino",
+          "casa"
+        ],
+        [
+          143,
+          "En camino",
+          "casa"
+        ]
+      ]
+    }
+  ],
+  "parking": {
+    "entradas": 12,
+    "salidas": 10
+  },
+  "bus": {
+    "id": "L1",
+    "tipo": "autobús",
+    "nombre": "Circular · horario simulado",
+    "s": 0,
+    "v": 0,
+    "puerta": 0,
+    "estado": "Cabecera",
+    "destino": "Estación",
+    "tiempo": 2880.0000000017117,
+    "vueltas": 6,
+    "subidas": 36,
+    "bajadas": 36,
+    "espera": 0,
+    "volante": 0.0002595975103823047
+  },
+  "dias": [
+    {
+      "dia": 1,
+      "esperaMaximaPaso": 28.1,
+      "atascos": 0,
+      "residentesAntesDeLasCinco": 169,
+      "maxNoche": 169,
+      "contactos": 0,
+      "maxParado": 4.3500000000000005,
+      "segundos": 105,
+      "colasCanceladas": 1,
+      "agotadas": 0,
+      "alternativas": 22,
+      "semaforos": 1,
+      "entradas": 16,
+      "salidas": 16,
+      "conversaciones": 88,
+      "viajes": 972,
+      "capilla": 2,
+      "bucles": 0,
+      "regresos": 331,
+      "desvios": 173,
+      "fallos": 7,
+      "esperasLargas": 188,
+      "recogidas": 1,
+      "asientos": 15,
+      "causas": [
+        {
+          "id": 44,
+          "t": 2089.4499999988357,
+          "nodo": "calle:-23052:668690",
+          "meta": "calle:-129309:681820",
+          "causa": "paso ocupado"
+        },
+        {
+          "id": 143,
+          "t": 2089.9499999988375,
+          "nodo": "calle:-32610:610060",
+          "meta": "calle:-66386:689821",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 78,
+          "t": 2089.9999999988377,
+          "nodo": "calle:-32610:610060",
+          "meta": "calle:-30556:537250",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 44,
+          "t": 2091.699999998844,
+          "nodo": "calle:-23052:668690",
+          "meta": "calle:-129309:681820",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 44,
+          "t": 2093.949999998852,
+          "nodo": "calle:-23052:668690",
+          "meta": "calle:-129309:681820",
+          "causa": "paso ocupado"
+        },
+        {
+          "id": 134,
+          "t": 2093.999999998852,
+          "nodo": "calle:-23052:668690",
+          "meta": "calle:-211520:689800",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 44,
+          "t": 2096.19999999886,
+          "nodo": "calle:-23052:668690",
+          "meta": "calle:-23375:666751",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 144,
+          "t": 2101.2499999988786,
+          "nodo": "calle:42581:614491",
+          "meta": "calle:43754:636644",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 140,
+          "t": 2101.299999998879,
+          "nodo": "calle:42684:616427",
+          "meta": "calle:41553:595126",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 126,
+          "t": 2116.499999998934,
+          "nodo": "calle:-66417:687900",
+          "meta": "calle:-51000:575000",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 17,
+          "t": 2116.5499999989343,
+          "nodo": "calle:-66447:685978",
+          "meta": "calle:-106006:695301",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 16,
+          "t": 2120.7999999989497,
+          "nodo": "calle:-66417:687900",
+          "meta": "calle:-106006:695301",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 35,
+          "t": 2130.5999999989854,
+          "nodo": "calle:-74410:596905",
+          "meta": "calle:-48031:633879",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 106,
+          "t": 2131.549999998989,
+          "nodo": "calle:-66117:556783",
+          "meta": "calle:-51000:575000",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 117,
+          "t": 2133.849999998997,
+          "nodo": "calle:-27577:641543",
+          "meta": "calle:-23699:664812",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 117,
+          "t": 2136.299999999006,
+          "nodo": "calle:-27577:641543",
+          "meta": "calle:-23699:664812",
+          "causa": "paso ocupado"
+        },
+        {
+          "id": 117,
+          "t": 2138.699999999015,
+          "nodo": "calle:-27577:641543",
+          "meta": "calle:-23699:664812",
+          "causa": "paso ocupado"
+        },
+        {
+          "id": 44,
+          "t": 2138.999999999016,
+          "nodo": "calle:-26931:645421",
+          "meta": "calle:-222647:594760",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 60,
+          "t": 2138.999999999016,
+          "nodo": "calle:-27254:643482",
+          "meta": "calle:-17120:718780",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 6,
+          "t": 2140.5999999990217,
+          "nodo": "calle:44100:-11752",
+          "meta": "calle:39828:-23615",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 5,
+          "t": 2140.649999999022,
+          "nodo": "calle:42240:-11200",
+          "meta": "calle:110212:-64727",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 53,
+          "t": 2140.7999999990225,
+          "nodo": "calle:-244534:575264",
+          "meta": "calle:-285936:622734",
+          "causa": "paso ocupado"
+        },
+        {
+          "id": 42,
+          "t": 2142.049999999027,
+          "nodo": "calle:-246089:576289",
+          "meta": "calle:-157950:591518",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 170,
+          "t": 2142.1499999990274,
+          "nodo": "calle:-72350:552350",
+          "meta": "calle:-270393:591002",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 104,
+          "t": 2144.549999999036,
+          "nodo": "calle:-129979:661680",
+          "meta": "calle:-31822:587020",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 57,
+          "t": 2146.5499999990434,
+          "nodo": "calle:-210490:555096",
+          "meta": "calle:-249073:648848",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 75,
+          "t": 2147.9999999990487,
+          "nodo": "calle:-129979:661680",
+          "meta": "calle:-3633:617477",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 120,
+          "t": 2147.9999999990487,
+          "nodo": "calle:-128374:660940",
+          "meta": "calle:-152949:672895",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 87,
+          "t": 2151.2999999990607,
+          "nodo": "calle:-213830:556152",
+          "meta": "calle:-73995:560440",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 70,
+          "t": 2152.0999999990636,
+          "nodo": "calle:-212160:555624",
+          "meta": "calle:-202190:654329",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 99,
+          "t": 2152.0999999990636,
+          "nodo": "calle:-213830:556152",
+          "meta": "calle:-150614:635553",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 99,
+          "t": 2154.8999999990738,
+          "nodo": "calle:-213830:556152",
+          "meta": "calle:-150614:635553",
+          "causa": "sin progreso"
+        }
+      ],
+      "total": 172,
+      "activos": 77,
+      "enCasa": 94,
+      "bloqueados": 0,
+      "sinDestino": 0,
+      "proximidad": 0,
+      "maximo": 2,
+      "tiempo": 1439.999999999238
+    },
+    {
+      "dia": 2,
+      "esperaMaximaPaso": 28.1,
+      "atascos": 0,
+      "residentesAntesDeLasCinco": 170,
+      "maxNoche": 170,
+      "contactos": 0,
+      "maxParado": 4.4,
+      "segundos": 229,
+      "colasCanceladas": 5,
+      "agotadas": 0,
+      "alternativas": 52,
+      "semaforos": 2,
+      "entradas": 35,
+      "salidas": 35,
+      "conversaciones": 213,
+      "viajes": 2215,
+      "capilla": 6,
+      "bucles": 0,
+      "regresos": 588,
+      "desvios": 381,
+      "fallos": 7,
+      "esperasLargas": 427,
+      "recogidas": 2,
+      "asientos": 38,
+      "causas": [
+        {
+          "id": 60,
+          "t": 2478.1500000002497,
+          "nodo": "calle:-37116:630334",
+          "meta": "calle:-31822:587020",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 104,
+          "t": 2478.1500000002497,
+          "nodo": "calle:-35297:629743",
+          "meta": "calle:-60429:581000",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 48,
+          "t": 2494.75000000031,
+          "nodo": "calle:-201870:552528",
+          "meta": "calle:-277127:594864",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 43,
+          "t": 2494.8000000003103,
+          "nodo": "calle:-203630:553032",
+          "meta": "calle:-173156:606531",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 100,
+          "t": 2494.9000000003107,
+          "nodo": "calle:-30524:552460",
+          "meta": "calle:40314:524706",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 160,
+          "t": 2496.5000000003165,
+          "nodo": "calle:-74638:605736",
+          "meta": "calle:-116281:634307",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 78,
+          "t": 2511.5500000003713,
+          "nodo": "calle:30253:553823",
+          "meta": "calle:74109:605556",
+          "causa": "paso ocupado"
+        },
+        {
+          "id": 150,
+          "t": 2511.9500000003727,
+          "nodo": "calle:32060:554015",
+          "meta": "calle:48320:556013",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 113,
+          "t": 2516.950000000391,
+          "nodo": "calle:-43734:549807",
+          "meta": "calle:-150725:617688",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 31,
+          "t": 2518.5000000003965,
+          "nodo": "calle:-74638:605736",
+          "meta": "calle:-51000:575000",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 151,
+          "t": 2518.5000000003965,
+          "nodo": "calle:-74591:603917",
+          "meta": "calle:-52670:717257",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 16,
+          "t": 2519.0000000003984,
+          "nodo": "calle:-71567:716669",
+          "meta": "calle:-106006:695301",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 113,
+          "t": 2519.4000000004,
+          "nodo": "calle:-43734:549807",
+          "meta": "calle:-150725:617688",
+          "causa": "paso ocupado"
+        },
+        {
+          "id": 127,
+          "t": 2520.1000000004024,
+          "nodo": "calle:-47550:550146",
+          "meta": "calle:8728:550847",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 68,
+          "t": 2522.500000000411,
+          "nodo": "calle:-33478:629152",
+          "meta": "calle:-64905:639372",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 168,
+          "t": 2522.500000000411,
+          "nodo": "calle:-35297:629743",
+          "meta": "calle:-18807:699593",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 85,
+          "t": 2707.200000001083,
+          "nodo": "calle:-155234:550523",
+          "meta": "calle:-190495:534350",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 144,
+          "t": 2707.5500000010843,
+          "nodo": "calle:41964:602872",
+          "meta": "calle:41553:595126",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 140,
+          "t": 2707.6000000010845,
+          "nodo": "calle:41964:602872",
+          "meta": "calle:43658:634828",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 113,
+          "t": 2709.700000001092,
+          "nodo": "calle:-173151:549696",
+          "meta": "calle:-263209:649861",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 159,
+          "t": 2720.8500000011327,
+          "nodo": "calle:-166787:641844",
+          "meta": "calle:-159095:655665",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 49,
+          "t": 2720.900000001133,
+          "nodo": "calle:-164923:641187",
+          "meta": "calle:-66786:639985",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 57,
+          "t": 2728.7500000011614,
+          "nodo": "calle:-32610:610060",
+          "meta": "calle:-15703:622187",
+          "causa": "paso ocupado"
+        },
+        {
+          "id": 141,
+          "t": 2729.1000000011627,
+          "nodo": "calle:-120167:584568",
+          "meta": "calle:-74106:588279",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 133,
+          "t": 2730.6500000011683,
+          "nodo": "calle:-32318:600552",
+          "meta": "calle:-237100:550545",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 134,
+          "t": 2730.6500000011683,
+          "nodo": "calle:-32260:598650",
+          "meta": "calle:-32435:604355",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 118,
+          "t": 2730.800000001169,
+          "nodo": "calle:-133375:717700",
+          "meta": "calle:-40820:717765",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 129,
+          "t": 2731.7500000011723,
+          "nodo": "calle:-104242:557733",
+          "meta": "calle:-207150:554040",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 156,
+          "t": 2768.200000001305,
+          "nodo": "calle:-129004:554159",
+          "meta": "calle:-87725:673175",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 156,
+          "t": 2770.450000001313,
+          "nodo": "calle:-129004:554159",
+          "meta": "calle:-87725:673175",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 116,
+          "t": 2772.650000001321,
+          "nodo": "calle:-127126:554526",
+          "meta": "calle:-252306:580386",
+          "causa": "sin progreso"
+        },
+        {
+          "id": 36,
+          "t": 2772.7000000013213,
+          "nodo": "calle:-129004:554159",
+          "meta": "calle:-74544:602098",
+          "causa": "sin progreso"
+        }
+      ],
+      "total": 172,
+      "activos": 54,
+      "enCasa": 117,
+      "bloqueados": 0,
+      "sinDestino": 0,
+      "proximidad": 0,
+      "maximo": 3,
+      "tiempo": 2880.0000000017117
+    }
+  ],
+  "esperaPaso": 1004,
+  "maxPaso": 28.1,
+  "dt": 0.05,
+  "recargas": 2,
+  "bytes": 369983,
+  "animos": {
+    "Motivado": 226946,
+    "Tranquilo": 94519,
+    "Feliz": 71337,
+    "Estresado": 98771,
+    "Enfadado": 220,
+    "Cansado": 3021,
+    "Triste": 546
+  },
+  "actividades": {
+    "En camino": 277772,
+    "Entrada": 1698,
+    "Conduciendo": 2566,
+    "Durmiendo": 138382,
+    "Descanso": 589,
+    "Trabajo": 256,
+    "Aseo": 4385,
+    "Desayunando": 6859,
+    "Descansando": 7827,
+    "Salida": 1389,
+    "Trabajando": 38252,
+    "Conversando": 4172,
+    "Esperando": 420,
+    "Estudiando": 4100,
+    "Compras": 447,
+    "Visita": 1321,
+    "Comiendo": 2758,
+    "Terraza": 1215,
+    "Esperando acceso": 18,
+    "Preparativos": 796,
+    "Paseo": 5,
+    "De visita": 81,
+    "Semáforo": 52
+  },
+  "pares": 162,
+  "vuelven": 171,
+  "salto": 0,
+  "maxPasos": 0.141523200000053,
+  "contactos": 0,
+  "muestra": 2880,
+  "maxParado": 4.4,
+  "alarmas": [],
+  "trafico": {
+    "entradas": 414,
+    "perdidos": 0,
+    "aparcamientos": 2,
+    "recogidas": 2,
+    "bucles": 0,
+    "alertas": 0,
+    "servicios": 7,
+    "reacciones": 5,
+    "maxCola": 208.90000000001325,
+    "atasco": 0,
+    "huérfanos": 0
+  },
+  "salidas": 405,
+  "segundos": 228.93336154399998
+}
