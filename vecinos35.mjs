@@ -21,6 +21,8 @@ export const accesos=[
 const nombres='Aroa Antón Mara Luís Sabela Brais Elba Joel Candela Miguel Carme Mateo Uxía Iago Clara Lois Alma Roi Lara Diego Olalla Saúl Alba Teo Xiana Xoán Eva Dani Cora Andrés Sara André Antía Carlos Alicia Xurxo Nicolás Xosé Carme Paula María Iria Xavier Berta Noa Enzo Carmen Manuel Rosalía Antonio Mariña Estela Afonso Luz Antón Xiana Noelia Gonzalo Sofía Martín Inés Raúl Carola Ana Ramón Lidia Francisco Xela Bieito Olga Suso Pilar Amalia Arturo Amelia Xacobe Pepe Nerea Celia Maruxa Ricardo Tomás Helena Nuria Iván Anaís Sergio Xan Félix Xoana Elena Álex Amaro Breixo Isabel Ángel Rocío'.split(' ')
 const apellidos='Lago Vieito Carballo Ponte Braña Lousa Soutelo Casal Río Pazo Vila Freixo Castro Paz Solís Graña Varela Fraga Amado Rama Outeiro Doval Gándara Vidal Eiroa Méndez Ríos Prados Fernández Gómez López Díaz García Martínez Castro Pereira Blanco Pérez Rodríguez Barreiro Pardo Pena Núñez Pena Otero Mosquera Seoane Santos Pazos Freire Quintela Silva Cid Torres Castro Vázquez Corral Lamas Souto Camba Pita Vilar Freitas Piñeiro Sánchez Cabanas Seijas Vilariño Matos Miranda Lema Alonso Teijeiro Fontán Suárez Domínguez Pena Vilela Calvo Rey Iglesias Veiga Fariña Durán'.split(' ')
 const titulos={visita:'Visita personal',cap:'Misericordia',sm:'Santa María',sf:'San Francisco',mercado:'Mercado',plaza:'Praza Maior',jardin:'Noriega Varela',arco:'Porta de Carlos V',casa:'Casa',puente:'Ponte da Misericordia',terraza:'Terraza',banco:'Banco',laboral:'Trabajo',estudio:'Estudios',compra:'Compras',paseo:'Paseo',evento:'Cortejo',p2:'Calexón · P2'}
+// Abanico completo para escapar de rincones, siempre pasa los mismos controles de suelo y ocupación.
+const rescate=Array.from({length:48},(_,i)=>(i%2?1:-1)*Math.ceil(i/2)*Math.PI/24)
 const punto=q=>({x:q.x+0,y:q.y+0,z:q.z+0}),d2=(p,q)=>(p.x-q.x)**2+(p.z-q.z)**2
 const dist=(p,q)=>Math.sqrt(d2(p,q))
 const par=(a,b)=>Math.atan2(b.x-a.x,b.z-a.z)
@@ -166,7 +168,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   // Entrenar dentro de un componente continuo, evitando fijar como meta un arco desconectado.
   const atletismo=habitables.filter(p=>p.q.grupo===sitios.plaza.grupo&&p.residentes.length+2<=p.capacidad)
    .sort((a,b)=>a.q.z-b.q.z)[0]
-  const pista=atletismo.q
+  const pista=atletismo?.q??sitios.plaza
   const extremo=vecindario(pista).filter(q=>q.nivel==='calle').sort((a,b)=>d2(b,pista)-d2(a,pista))[0]
   const corredor=crear(pista,'deporte',null,33)
   const salida=nodos.get(pista.salidas[0][0])
@@ -292,7 +294,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   if(n.fase==='cola'){
    if(p.usuario!==null){
     n.inicioCola??=tiempo
-    if(tiempo-n.inicioCola>7){
+    if(tiempo-n.inicioCola>3.2){
      metricas.colasCanceladas++
      n.fase='libre';n.puerta=null;n.visita=tiempo;n.estado='Cambio de plan'
     }
@@ -406,7 +408,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   const pos=n.a.punto
   let q=nodos.get(n.ruta[n.indice])
   const atrio=Math.abs(pos.x)<6&&pos.z>11&&pos.z<16
-  while(q&&dist(q,pos)<(atrio&&n.bloqueo>.8?1.18:n.indice===n.ruta.length-1?.66:.83)){
+  while(q&&dist(q,pos)<(n.ruta[n.indice+1]&&sentido(q.id,n.ruta[n.indice+1])?.24:atrio&&n.bloqueo>.8?1.18:n.indice===n.ruta.length-1?.66:.83)){
    if(n.nodo!==q.id)n.ultimoDesvio=null;n.anterior=n.nodo;n.nodo=q.id;q=nodos.get(n.ruta[++n.indice])
   }
   if(!q&&(!n.meta||n.nodo!==n.meta||dist(pos,nodos.get(n.nodo))>1.3)){
@@ -450,7 +452,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    else if(sep>2.3)velocidad*=1.08
   }
   const origen=nodos.get(n.nodo),l=dist(q,origen)||1
-  const ceder=estancado>2.65||(n.bloqueo>.65&&n.bloqueo<3.6||estancado>2)&&cercaPrioritario()
+  const ceder=n.sinAvance>1||estancado>2.65||(n.bloqueo>.65&&n.bloqueo<3.6||estancado>2)&&cercaPrioritario()
   function cercaPrioritario(){return proximos(pos).some(b=>b!==n&&!b.dentro&&(b.id??0)<n.id&&d2(pos,b.a.punto)<1.02)}
   const pasoLegal=origen.salidas.some(([id,,t])=>id===q.id&&t==='paso')
   if(pasoLegal&&!sent&&!enCruce&&superficie(pos.x,pos.z)!=='asfalto'&&activos.some(({car})=>{
@@ -458,7 +460,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    return dist(car.p,q)<4||dist(f,q)<4
   })){n.estado='Paso de peatones';n.v=0;n.control=null;return}
   const ancho=origen.nivel==='tablero'?.47:atrio||ceder?1.12:.79
-  const margen=enCruce?.14:n.indice===n.ruta.length-1?.21:.36
+  const margen=n.ruta[n.indice+1]&&sentido(q.id,n.ruta[n.indice+1])?0:enCruce?.14:n.indice===n.ruta.length-1?.21:.36
   const tx=q.x+margen*(q.z-origen.z)/l,tz=q.z-margen*(q.x-origen.x)/l
   n.a.cruce=q
   // La travesía de la senda OSM 396237308 abarca los dos sentidos.
@@ -482,7 +484,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   const v=Math.min(velocidad,n.v+dt*3.4),paso=Math.min(d,v*dt)
   let ox=0,oz=0
   // Preferencia por la derecha y giro progresivo. El segundo lado se prueba sólo si el primero no cabe.
-  const opciones=ceder?[0,.65,-.65,1.3,-1.3,1.65,-1.65,2.1,-2.1,2.65,-2.65,3.14]:atrio&&n.bloqueo>.5?[0,.65,-.65,1.3,-1.3,1.59,-1.59,2,-2]:lado?[lado*.53,0,lado*1.14,-lado*1.12,lado*1.55,-lado*1.55]:[0,.62,-.62,1.3,-1.3,1.55,-1.55]
+  const opciones=n.sinAvance>1.3?rescate:ceder?[0,.65,-.65,1.3,-1.3,1.65,-1.65,2.1,-2.1,2.65,-2.65,3.14]:atrio&&n.bloqueo>.5?[0,.65,-.65,1.3,-1.3,1.59,-1.59,2,-2]:lado?[lado*.53,0,lado*1.14,-lado*1.12,lado*1.55,-lado*1.55]:[0,.62,-.62,1.3,-1.3,1.55,-1.55]
   for(const ang of opciones){
    const c=paso*Math.cos(ang),s=paso*Math.sin(ang)
    let x=pos.x+c*dx+s*dz,z=pos.z+c*dz-s*dx
@@ -523,6 +525,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    if(libre){ox=x-pos.x;oz=z-pos.z;break}
   }
   if(ox||oz){
+   n.sinAvance=0
    if(ox*dx+oz*dz>paso*.4)n.bloqueo=0
    else n.bloqueo+=dt
    pos.x+=ox;pos.z+=oz;
@@ -532,7 +535,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    const giro=Math.atan2(ox,oz)-n.giro
    n.giro+=Math.atan2(Math.sin(giro),Math.cos(giro))*Math.min(1,dt*7)
   }else{
-   n.v=0;n.bloqueo+=dt;n.estado='Esperando'
+   n.v=0;n.bloqueo+=dt;n.sinAvance=(n.sinAvance||0)+dt;n.estado='Esperando'
   }
   if(Math.max(n.bloqueo,estancado)>2.2+n.id%4*.18){
    n.control=null
