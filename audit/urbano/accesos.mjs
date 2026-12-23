@@ -10,6 +10,9 @@ import {celda} from '../../atlas31.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 auditarTodo()
 const f=malla(),red=validar(city.redPeatonal(),JSON.parse(readFileSync('pasos32.json')))
+// Camino tensado: une los puntos más lejanos entre los que se puede andar en línea recta.
+const libre=([x,z],[u,v])=>{const L=Math.hypot(u-x,v-z),n=Math.ceil(L/.2);let y=f(x,z,suelo(x,z)+.12,.26).piso;if(y==null)return false;for(let i=1;i<=n;i++){const m=f(x+(u-x)*i/n,z+(v-z)*i/n,y+.05,.26);if(m.error||Math.abs(m.piso-y)>.2)return false;y=m.piso}return true}
+const recta=t=>{const o=[t[0]];for(let i=0;i<t.length-1;){let j=t.length-1;while(j>i+1&&!libre(t[i],t[j]))j--;o.push(t[j]);i=j}return o}
 const out=[],c={puertas:0,plantado:0,umbral:0,conectada:0,recta:0,rodeo:0}
 for(const [id,l] of portales)for(const p of l){
  if(protegido(p.x,p.z))continue
@@ -43,7 +46,7 @@ for(const [id,l] of portales)for(const p of l){
      vis.set(k,[i,j]);cola.push([I,J,m.piso,d+P*Math.hypot(a,b)])
     }
    }
-   if(fin){const t=[];for(let q=fin;q;q=vis.get(q.join(',')))t.push([+(base.x+q[0]*P).toFixed(2),+(base.z+q[1]*P).toFixed(2)]);r.camino=t.reverse().filter((q,i,a)=>!i||i===a.length-1||(q[0]-a[i-1][0])*(a[i+1][1]-q[1])!==(q[1]-a[i-1][1])*(a[i+1][0]-q[0]));c.conectada++;c.rodeo++}
+   if(fin){const t=[];for(let q=fin;q;q=vis.get(q.join(',')))t.push([+(base.x+q[0]*P).toFixed(2),+(base.z+q[1]*P).toFixed(2)]);r.camino=recta(t.reverse());c.conectada++;c.rodeo++}
    else r.recinto=+(vis.size*P*P).toFixed(1)
   }
  }
