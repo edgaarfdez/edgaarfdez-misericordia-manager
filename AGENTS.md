@@ -1,1 +1,3 @@
 Leer DESARROLLO-COMUN.md y MATRIZ-0260.md antes de trabajar. Confirmar con Git la última base validada de develop. Crear una rama temporal coordinada por tarea. Conservar las decisiones aprobadas, la gestión, los 64 sectores, la escala, los identificadores y los interiores. Probar, revisar y proponer la integración de inmediato. Preservar main, las ramas históricas y los originales.
+
+En la rama astra/0370-cofradia-cobra-vida consultar CURRENT_STATE.md, KNOWN_BUGS.md y Pruebas-0370.md. Mantener la versión alfa hasta repetir las pruebas urbanas y gráficas pendientes. Conservar la red de plazas E1–E75, las copias originales y la compatibilidad con los guardados sin hermandad. No integrar recursos pendientes de aprobación visual.
