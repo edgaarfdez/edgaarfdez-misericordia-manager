@@ -1,5 +1,5 @@
 import {CanvasTexture,RepeatWrapping,SRGBColorSpace,Vector2} from 'three'
-const pausa=()=>new Promise(resolve=>setTimeout(resolve,35))
+const pausa=()=>new Promise(resolve=>typeof requestIdleCallback==="function"?requestIdleCallback(()=>resolve(),{timeout:180}):setTimeout(resolve,35))
 export async function completar(lib,renderer,wake){
  const keys=lib.all().map(m=>m.name).filter(k=>lib.def(k).gen)
  let worker
@@ -32,6 +32,7 @@ export async function completar(lib,renderer,wake){
   maps??=def.gen()
   for(const [name,tex] of Object.entries(maps)){
    if(!tex?.isTexture)continue
+   await pausa()
    renderer.initTexture(tex)
    mat[name]?.dispose();mat[name]=tex
    if(name==='normalMap')mat.normalScale=new Vector2(.8,.8)

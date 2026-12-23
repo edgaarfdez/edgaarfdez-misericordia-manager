@@ -31,7 +31,7 @@ export function adaptarCapilla(scene,groups,cota,renderer,wake){
  let modulo,fallo=false,activo=false,noche
  const interior=['inside','nave','ribs','grille','ArcoEntrada','ArcoAltar','EcceHomo']
  const suelo=groups.base.children.filter(m=>m.material?.name==='floor')
- if(renderer)setTimeout(()=>{if(!modulo)actualizar(false,false,1,true)},1200)
+ if(renderer){const preparar=()=>{if(!modulo)actualizar(false,false,1,true)};if(typeof requestIdleCallback==="function")requestIdleCallback(preparar,{timeout:2400});else setTimeout(preparar,1200)}
  return actualizar
  function actualizar(abierto,dark,nivel,precarga=false){
   if(!precarga&&!abierto&&!activo||fallo)return

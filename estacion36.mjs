@@ -1,7 +1,9 @@
+import {accesos} from './pasos37.mjs'
+import {peatonal,superficie} from './suelo3612.mjs'
 import {itinerario} from './muelle3612.mjs'
 import gis from './ribeira14.json' with {type:'json'}
 // Plazas de la batería cartografiada. Una reserva de maniobra en el vial común.
-export function estacion(via,suelo,copia,red,vuelta=via){
+export function estacion(via,suelo,copia,red,vuelta=via,antigua=false){
  const origen=red?.cerca(39.14,503.77,2)
  const destinos=origen?[...red.nodos.values()].filter(q=>q.grupo===origen.grupo&&q.nivel==='calle'&&Math.hypot(q.x-origen.x,q.z-origen.z)>24):[]
 
@@ -30,6 +32,8 @@ export function estacion(via,suelo,copia,red,vuelta=via){
   const x=u+1.24*Math.sin(a),z=v-1.24*Math.cos(a)
   if(!sitios.some(([r,s])=>Math.hypot(x-r,z-s)<.2))sitios.push([x,z,a])
  }
+ const acceso=accesos(sitios,punto)
+ const aceras=red?[...peatonal(red).nodos.values()].filter(q=>q.x>3&&q.x<85&&q.z>509&&q.z<527&&q.nivel==='calle'&&superficie(q.x,q.z)==='acera'):[]
  const plazas=sitios.map(([x,z,a],i)=>{
   const u=Math.cos(a),v=Math.sin(a),fin=punto(x,z),pasillo=punto(x-4.65*u,z-4.65*v)
   const eje=.92*pasillo.x-.39*(pasillo.z-470),boca=calle(eje,33)
@@ -43,8 +47,28 @@ export function estacion(via,suelo,copia,red,vuelta=via){
    destinos.length?destinos[Math.floor((i<gis.cars.length?i/gis.cars.length:i/sitios.length)*destinos.length)]:null
   const salidaPie=final&&red.ruta(origen.id,final.id)
   const recorrido=salidaPie?salidaPie.camino.map(id=>red.nodos.get(id)):[calle(5+i%10*3.1,38+Math.floor(i/10)*1.12)]
-  const pie=tramo([punto(x-v*.38,z+u*.38),puerta,punto(puerta.x-4.6*u,puerta.z-4.6*v),boca,calle(eje,37),...recorrido])
-  return {id:'E'+(i+1),ruta,salida,retroceso,pie,estado:'libre',auto:null}
+  const anterior=tramo([punto(x-v*.38,z+u*.38),puerta,punto(puerta.x-4.6*u,puerta.z-4.6*v),boca,calle(eje,37),...recorrido])
+  const pasos=acceso(x,z,a),ultimo=pasos.at(-1)
+  const acera=aceras.slice().sort((a,b)=>distancia(a,ultimo)-distancia(b,ultimo))[0]
+  const opciones=acera?aceras.filter(q=>q.grupo===acera.grupo&&distancia(q,acera)>10&&distancia(q,acera)<36):[]
+  const segura=opciones.length&&peatonal(red).ruta(acera.id,opciones[i%opciones.length].id)
+  const nodos=segura?segura.camino.map(k=>peatonal(red).nodos.get(k)):acera?[acera]:[]
+  const pie=tramo([punto(x-v*.38,z+u*.38),...pasos,...nodos])
+  const guardado=copia?.lista.find(q=>q.indice===i)
+  if(guardado&&!copia.formato37){
+   const f=(d,l)=>Math.min(1,Math.max(0,d/l))
+   guardado.pie=f(guardado.pie,anterior.largo)*pie.largo
+   if(antigua){
+    const inicio=via.puntos.reduce((a,b)=>distancia(a,{x:46,z:516})<distancia(b,{x:46,z:516})?a:b)
+    const medio=calle(24,41),accesoViejo=calle(24,34)
+    const r=tramo([inicio,medio,accesoViejo,boca,punto(pasillo.x+.85,pasillo.z+2),punto(pasillo.x+.45*u+.22,pasillo.z+.45*v+.5),fin])
+    const salidaVieja=tramo([r.en(r.largo-4.6),boca,accesoViejo,medio,via.en(inicio.s+12)])
+    const d=guardado.s
+    guardado.s=guardado.estado==='incorporación'?f(d,salidaVieja.largo)*salida.largo:
+     guardado.estado==='retroceso'?ruta.largo-f(r.largo-d,4.6)*(ruta.largo-retroceso):f(d,r.largo)*ruta.largo
+   }
+  }
+  return {id:'E' +(i+1),ruta,salida,retroceso,pie,estado:'libre',auto:null}
  })
  const lista=copia?.lista??[],plaza=a=>plazas[a.indice]
  let reloj=copia?.reloj??0,turno=copia?.turno??0,proxima=copia?.proxima??8
@@ -95,6 +119,11 @@ export function estacion(via,suelo,copia,red,vuelta=via){
   }
   for(const a of lista){
    const p=plaza(a),n=a.peaton
+   if(['entrada','retroceso','incorporación'].includes(a.estado)&&lista.some(b=>{
+    if(!['paseo','regreso'].includes(b.estado))return false
+    const q=b.peaton.a.punto
+    return distancia(a.p,q)<7&&distancia(a.via.en(a.s+(a.estado==='retroceso'?-3:3)),q)<3.1
+   })){a.v=0;continue}
    a.espera+=dt;n.v=0;a.puerta=0
    if(a.estado==='entrada'){
     a.v=Math.min(3.2,a.v+dt*1.6,Math.sqrt(Math.max(.12,2*(p.ruta.largo-a.s))))
@@ -132,5 +161,5 @@ export function estacion(via,suelo,copia,red,vuelta=via){
   }
   for(let i=lista.length-1;i>=0;i--)if(lista[i].fin)lista.splice(i,1)
  }
- return {lista,plazas,paso,guardar:()=>({reloj,turno,proxima,lista:lista.map(({via,p,...a})=>({...a,peaton:{...a.peaton,a:{}}}))})}
+ return {lista,plazas,paso,guardar:()=>({formato37:1,reloj,turno,proxima,lista:lista.map(({via,p,...a})=>({...a,peaton:{...a.peaton,a:{}}}))})}
 }

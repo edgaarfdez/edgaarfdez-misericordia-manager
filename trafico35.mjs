@@ -56,7 +56,7 @@ function situar(a,i,s){
 export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
  const autos=[],plazas=[{id:'P2',estado:'libre',auto:null}],plaza=plazas[0]
  const servicioBus=suelo?linea(suelo,copia?.linea):null
- const parking=suelo?estacion(ida,suelo,copia?.estacion,red,vuelta):null
+ const parking=suelo?estacion(ida,suelo,structuredClone(copia?.estacion),red,vuelta,!!copia&&!copia.linea):null
  if(parking)plazas.push(...parking.plazas)
  const diagnostico={entradas:0,perdidos:0,aparcamientos:0,recogidas:0,bucles:0,alertas:0,servicios:0,reacciones:0,maxCola:0,atasco:0,huérfanos:0}
  let serial=0,t=0,proxima=0,turno=0,salidas=0,servicio=0,previoParking=-Infinity,regreso=null

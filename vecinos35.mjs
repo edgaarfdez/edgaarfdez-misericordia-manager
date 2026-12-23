@@ -126,6 +126,14 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   return n
  }
  function viaje(n,q,tipo,puerta=null){
+  const actual=nodos.get(n.nodo)
+  if(q&&actual&&actual.grupo!==q.grupo){
+   const destinos=vecindario(actual)?.filter(b=>b.id!==actual.id&&b.nivel==='calle'&&dist(b,actual)>6)
+   if(destinos?.length){
+    q=destinos.sort((a,b)=>d2(a,q)-d2(b,q))[0]
+    tipo='paseo';puerta=null;metricas.alternativas++
+   }
+  }
   const r=q&&red.ruta(n.nodo,q.id)
   if(!r){
    metricas.fallos++

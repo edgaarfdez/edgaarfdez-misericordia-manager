@@ -38,6 +38,7 @@ export async function cargarPiezas(root, archivos=ficheros, loader=new GLTFLoade
   for(const [id,leer] of Object.entries(archivos)){
     if(root.userData.patrimonio?.[id]) continue
     try {
+      if(typeof requestIdleCallback==="function")await new Promise(r=>requestIdleCallback(()=>r(),{timeout:400}))
       const {default: bytes} = await leer()
       const glb = bytes.byteOffset || bytes.byteLength !== bytes.buffer.byteLength
         ? bytes.slice().buffer : bytes.buffer

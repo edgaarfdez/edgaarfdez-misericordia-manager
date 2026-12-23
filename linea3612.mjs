@@ -90,7 +90,7 @@ export function linea(suelo,copia){
      if(Math.hypot(x.x-r.x,x.z-r.z)<(b.p?2.45:1.75)){libre=Math.min(libre,Math.max(0,d-6));break}
     }
    }
-   const objetivo=corte?0:Math.min(5.2,Math.sqrt(2.4*libre),Math.sqrt(1.3/(Math.abs(curva)+.001)))
+   const objetivo=corte?0:Math.min(5.2,Math.sqrt(2.4*libre),Math.sqrt(1.3/(Math.max(Math.abs(curva),...[2,4,6,8].map(d=>{const giro=pose(a.s+d+1,0,0).g-pose(a.s+d-1,0,0).g;return Math.abs(Math.atan2(Math.sin(giro),Math.cos(giro)))/2}))+.001)))
    a.v+=Math.min(.92*dt,Math.max(-1.6*dt,objetivo-a.v))
    a.s+=Math.min(libre,a.v*dt)
    if(a.s>=fin-1e-5){
