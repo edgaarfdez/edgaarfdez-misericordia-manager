@@ -163,6 +163,10 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
    const local=p.z<50&&p.x<110||p.z>485&&p.x<235
    const pequena=dosRuedas(a.tipo),bici=a.tipo==='bicicleta'
    let vmax=maniobra?(i===4?1.12:1.66):curva?(pequena?3.8:3.37):local?5.98:9.48
+   // Variación estable sin rebasar la velocidad de la vía.
+   const estilo=a.urgente||maniobra||pequena?0:(a.id*17)%3
+   a.perfil=['normal','prudente','suave'][estilo]
+   vmax*=1-estilo*.035
    const ta=lista[k+1]
    const abrir=ta?.urgente&&s-ta.s<38&&!maniobra
    if(abrir&&!a.abriendo)diagnostico.reacciones++
@@ -176,7 +180,7 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
    function limite(x,motivo){if(x<libre){libre=x;causa=motivo}}
    if(a.previo){
     const b=a.previo
-    const hueco=(pequena&&dosRuedas(b.tipo)?3.55:6.1)+Math.max(0,a.v-b.v)*.7+Math.max(0,a.v*.65-2)
+    const hueco=(pequena&&dosRuedas(b.tipo)?3.55:6.1)+Math.max(0,a.v-b.v)*.7+Math.max(0,a.v*(.65+estilo*.08)-2)
     limite(b.s-s-hueco,'cola #'+b.id)
    }
    if(!maniobra){
@@ -227,7 +231,7 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
    }
    a.objetivo=Math.min(vmax,Math.sqrt(Math.max(0,5.4*libre)))
    a.freno=a.v>a.objetivo+.08||a.objetivo===0
-   a.v+=Math.min((bici?1.1:a.urgente?2.56:1.95)*dt,Math.max(-3.85*dt,a.objetivo-a.v))
+   a.v+=Math.min((bici?1.1:a.urgente?2.56:1.95-estilo*.15)*dt,Math.max(-3.85*dt,a.objetivo-a.v))
    const avance=Math.min(Math.max(0,libre),a.v*dt,resto)
    a.s+=signo*avance;a.p=via.en(a.s)
    if(avance<dt*.001)a.v=0

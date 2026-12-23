@@ -33,21 +33,35 @@ const ficheros = {
   clemencia: () => import('../modelos/clemencia.bin')
 }
 
-export async function cargarPiezas(root, archivos=ficheros, loader=new GLTFLoader()){
+const enCurso=new WeakMap()
+export function cargarPiezas(root,archivos=ficheros,loader=new GLTFLoader()){
+  if(enCurso.has(root))return enCurso.get(root)
+  const tarea=cargar(root,archivos,loader).finally(()=>enCurso.delete(root))
+  enCurso.set(root,tarea)
+  return tarea
+}
+async function cargar(root, archivos=ficheros, loader=new GLTFLoader()){
   const estado = root.userData.resultadoPiezas ??= {}
   for(const [id,leer] of Object.entries(archivos)){
     if(root.userData.patrimonio?.[id]) continue
     try {
-      if(typeof requestIdleCallback==="function")await new Promise(r=>requestIdleCallback(()=>r(),{timeout:400}))
+      // Una sola espera de precarga en el adaptador. No esperar un fotograma
+      // completo entre piezas cuando el hilo de render ya está saturado.
+      const inicio=performance.now()
       const {default: bytes} = await leer()
       const glb = bytes.byteOffset || bytes.byteLength !== bytes.buffer.byteLength
         ? bytes.slice().buffer : bytes.buffer
+      const decodificado=performance.now()
       const {scene} = await loader.parseAsync(glb,'')
+      if(typeof window!=='undefined'){
+        performance.measure('Binario '+id,{start:inicio,end:decodificado})
+        performance.measure('GLTF '+id,{start:decodificado})
+      }
       let caras=0
       scene.traverse(m=>{
         if(!m.isMesh)return
         const g=m.geometry
-        g.computeBoundingSphere()
+        if(!g.boundingSphere)g.computeBoundingSphere()
         if(!Number.isFinite(g.boundingSphere.radius))throw Error('Geometría no finita')
         caras+=(g.index?.count??g.attributes.position.count)/3
       })

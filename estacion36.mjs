@@ -19,7 +19,9 @@ export function estacion(via,suelo,copia,red,vuelta=via,antigua=false){
   function en(s){
    if(s<=0)return p[0]
    if(s>=largo)return p.at(-1)
-   const i=p.findIndex(a=>a.s>=s),a=p[i-1],b=p[i],k=(s-a.s)/(b.s-a.s)
+   let lo=0,i=p.length-1
+   while(i-lo>1){const j=(lo+i)>>1;if(p[j].s<s)lo=j;else i=j}
+   const a=p[i-1],b=p[i],k=(s-a.s)/(b.s-a.s)
    return {x:a.x+k*(b.x-a.x),z:a.z+k*(b.z-a.z),y:a.y+k*(b.y-a.y)}
   }
   return {largo,en}
@@ -41,13 +43,6 @@ export function estacion(via,suelo,copia,red,vuelta=via,antigua=false){
   const ruta=tramo(plan.ida.map(([x,z])=>punto(x,z)))
   const retroceso=ruta.largo-distancia(fin,punto(...plan.p))
   const salida=tramo([ruta.en(retroceso),...plan.vuelta.slice(1).map(([x,z])=>punto(x,z))])
-  const puerta=punto(x-v*1.14,z+u*1.14)
-  // Repartir a los viajeros por destinos diferentes de la red de la estación.
-  const final=i>=gis.cars.length&&cercanos.length?cercanos[(i*97)%cercanos.length]:
-   destinos.length?destinos[Math.floor((i<gis.cars.length?i/gis.cars.length:i/sitios.length)*destinos.length)]:null
-  const salidaPie=final&&red.ruta(origen.id,final.id)
-  const recorrido=salidaPie?salidaPie.camino.map(id=>red.nodos.get(id)):[calle(5+i%10*3.1,38+Math.floor(i/10)*1.12)]
-  const anterior=tramo([punto(x-v*.38,z+u*.38),puerta,punto(puerta.x-4.6*u,puerta.z-4.6*v),boca,calle(eje,37),...recorrido])
   const pasos=acceso(x,z,a),ultimo=pasos.at(-1)
   const acera=aceras.slice().sort((a,b)=>distancia(a,ultimo)-distancia(b,ultimo))[0]
   const opciones=acera?aceras.filter(q=>q.grupo===acera.grupo&&distancia(q,acera)>10&&distancia(q,acera)<36):[]
@@ -56,6 +51,13 @@ export function estacion(via,suelo,copia,red,vuelta=via,antigua=false){
   const pie=tramo([punto(x-v*.38,z+u*.38),...pasos,...nodos])
   const guardado=copia?.lista.find(q=>q.indice===i)
   if(guardado&&!copia.formato37){
+  const puerta=punto(x-v*1.14,z+u*1.14)
+  // Repartir a los viajeros por destinos diferentes de la red de la estación.
+  const final=i>=gis.cars.length&&cercanos.length?cercanos[(i*97)%cercanos.length]:
+   destinos.length?destinos[Math.floor((i<gis.cars.length?i/gis.cars.length:i/sitios.length)*destinos.length)]:null
+  const salidaPie=final&&red.ruta(origen.id,final.id)
+  const recorrido=salidaPie?salidaPie.camino.map(id=>red.nodos.get(id)):[calle(5+i%10*3.1,38+Math.floor(i/10)*1.12)]
+  const anterior=tramo([punto(x-v*.38,z+u*.38),puerta,punto(puerta.x-4.6*u,puerta.z-4.6*v),boca,calle(eje,37),...recorrido])
    const f=(d,l)=>Math.min(1,Math.max(0,d/l))
    guardado.pie=f(guardado.pie,anterior.largo)*pie.largo
    if(antigua){
@@ -94,28 +96,61 @@ export function estacion(via,suelo,copia,red,vuelta=via,antigua=false){
  }
  if(!copia)for(let i=0;i<plazas.length;i++)if(i%5<3)crear(i)
  for(const a of lista)colocar(a)
+ // Una sola vía de maniobra compartida. La reserva no es ocupación.
+ let reserva=null
+ function soltar(){
+  if(!reserva)return
+  const p=plazas[reserva.indice]
+  delete p.reserva
+  if(p.auto==null)p.estado='libre'
+  reserva=null
+ }
+ function reservar(indice,id,hasta){
+  const p=plazas[indice]
+  if(!p||p.auto!=null||!(hasta>reloj&&hasta<=reloj+24))return
+  reserva={indice,id,hasta}
+  p.estado='reservada';p.reserva=reserva
+ }
+ if(copia?.reserva){
+  const {indice,id,hasta}=copia.reserva
+  reservar(indice,id,hasta)
+ }
  function paso(dt,h,autos,corte,festivo=false){
   reloj+=dt
   const dia=h>=7&&h<22
   const punta=h>=8&&h<10||h>=12&&h<15||h>=18&&h<21
   const intervalo=!dia?420:festivo?40:punta?48:85
-  const esperando=lista.filter(a=>a.estado==='espera').sort((a,b)=>b.espera-a.espera)[0]
-  const pendientes=lista.filter(a=>a.estado==='aparcado'&&reloj>a.hasta&&(dia||a.id%13===0))
-  const salidaPendiente=pendientes.sort((a,b)=>a.hasta-b.hasta)[0]
-  let ocupado=lista.some(a=>['entrada','retroceso','incorporación'].includes(a.estado))
-  if(!ocupado&&!corte&&reloj>=proxima&&(!esperando||esperando.espera<15&&reloj-proxima>60)){
-   const c=autos.find(a=>a.i===0&&!a.plaza&&['turismo','utilitario','familiar'].includes(a.tipo)&&a.s>=cruce.s&&a.s<cruce.s+1)
-   let libre=-1,coste=Infinity
-   if(c)for(let k=0;k<plazas.length;k++){
-    const j=(turno+k)%plazas.length,q=plazas[j]
-    if(q.auto!=null)continue
-    const valor=q.ruta.largo+.14*q.pie.largo+18*k/plazas.length
-    if(valor<coste){coste=valor;libre=j}
+  let esperando,salidaPendiente,ocupado=false
+  for(const a of lista){
+   if(a.estado==='espera'&&(!esperando||a.espera>esperando.espera))esperando=a
+   if(a.estado==='aparcado'&&reloj>a.hasta&&(dia||a.id%13===0)&&(!salidaPendiente||a.hasta<salidaPendiente.hasta))salidaPendiente=a
+   if(a.estado==='entrada'||a.estado==='retroceso'||a.estado==='incorporación')ocupado=true
+  }
+  const disponible=!ocupado&&!corte&&reloj>=proxima&&(!esperando||esperando.espera<15&&reloj-proxima>60)
+  const apto=a=>a.i===0&&!a.plaza&&['turismo','utilitario','familiar'].includes(a.tipo)&&a.s>=cruce.s-22&&a.s<cruce.s+1
+  let c=reserva&&autos.find(a=>a.id===reserva.id&&apto(a))
+  if(reserva&&(!disponible||!c||reloj>=reserva.hasta)){
+   if(c&&reloj>=reserva.hasta)c.renunciaMuelle=true
+   soltar()
+  }
+  if(disponible&&!reserva){
+   c=null
+   for(const a of autos)if(apto(a)&&!a.renunciaMuelle&&(!c||a.s>c.s))c=a
+   if(c){
+    let libre=-1,coste=Infinity
+    for(let k=0;k<plazas.length;k++){
+     const j=(turno+k)%plazas.length,q=plazas[j]
+     if(q.auto!=null||q.reserva)continue
+     const valor=q.ruta.largo+.14*q.pie.largo+18*k/plazas.length
+     if(valor<coste){coste=valor;libre=j}
+    }
+    if(libre>=0)reservar(libre,c.id,reloj+24)
    }
-   if(c&&libre>=0){
-    const i=libre
-    crear(i,c);autos.splice(autos.indexOf(c),1);ocupado=true;turno=(i+11)%plazas.length;proxima=reloj+intervalo
-   }
+  }
+  if(reserva&&c.s>=cruce.s){
+   const i=reserva.indice
+   soltar()
+   crear(i,c);autos.splice(autos.indexOf(c),1);ocupado=true;turno=(i+11)%plazas.length;proxima=reloj+intervalo
   }
   for(const a of lista){
    const p=plaza(a),n=a.peaton
@@ -161,5 +196,5 @@ export function estacion(via,suelo,copia,red,vuelta=via,antigua=false){
   }
   for(let i=lista.length-1;i>=0;i--)if(lista[i].fin)lista.splice(i,1)
  }
- return {lista,plazas,paso,guardar:()=>({formato37:1,reloj,turno,proxima,lista:lista.map(({via,p,...a})=>({...a,peaton:{...a.peaton,a:{}}}))})}
+ return {lista,plazas,paso,guardar:()=>({formato37:1,reserva:reserva&&{...reserva},reloj,turno,proxima,lista:lista.map(({via,p,...a})=>({...a,peaton:{...a.peaton,a:{}}}))})}
 }

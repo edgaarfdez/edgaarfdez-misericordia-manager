@@ -1,3 +1,4 @@
+import {diagnostico as panel38} from './diagnostico38.mjs'
 import {vincular,convocatoria} from './hermandad37.mjs'
 import {sentido} from './cruce3611.mjs'
 import {vidaPersonal} from './vida3611.js'
@@ -188,6 +189,8 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
  const personal=vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wake,noticia})
  if(personal.libre&&personal.u.destino&&red.nodos.has(personal.u.destino))ir(red.nodos.get(personal.u.destino))
  const activos=visual.activos,proy=new T.Vector3()
+ const depurar=location.hash==='#debug38'?panel38(red,gente,trafico,datos35):null
+ const peatonal38=[]
  let acumulado=0,coste=0,iteraciones=0
  function reanudar(){ultimo=0}
  document.addEventListener('visibilitychange',reanudar)
@@ -210,7 +213,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   const pasos=Math.floor((acumulado+1e-8)/.05)
   acumulado-=pasos*.05
   let avanzo=false
-  const vial={culto:convocatoria(s),vecinos:gente.gente,traficoMeta:config.traficoMeta}
+  const vial={transporte:traficoActivo?trafico.servicioBus.bus:null,muelle:traficoActivo?trafico.parking.lista:null,culto:convocatoria(s),vecinos:gente.gente,traficoMeta:config.traficoMeta}
   for(let i=0;i<pasos&&c.vel;i++){
    const h=.05
    j=avanzar(s,h/c.vel)
@@ -219,7 +222,9 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    vial.corte=vial.evento?.corte;vial.luz=j.luzVial;vial.lluvia=j.lluvia;vial.festivo=j.festivo;vial.verano=j.verano
    personal.paso(h,j,velocidad,carrera)
    gente.paso(h,j,personal.u.enCasa?null:actor,coches,limite,vial)
-   trafico.paso(h,j.hora,[actor,...gente.gente.filter(n=>!n.dentro).map(n=>n.a)],visible,traficoActivo,vial)
+   peatonal38.length=0;if(!personal.u.enCasa)peatonal38.push(actor)
+   for(const n of gente.gente)if(!n.dentro)peatonal38.push(n.a)
+   trafico.paso(h,j.hora,peatonal38,visible,traficoActivo,vial)
    const q=actor.cola[0],p=actor.punto
    if(!q){velocidad=0;continue}
    giro=Math.atan2(q.x-p.x,q.z-p.z)
@@ -287,6 +292,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   gente.estacion=traficoActivo?trafico.parking.lista:[]
   visual.dibujar(j,visitasHoy,gente,coches,dt,visible,cam,c.min,level)
   visor.actualizar(ahora)
+  depurar?.dibujar(ahora)
   if(dt)sirena35(coches,cam)
   if(!timer)timer=setTimeout(()=>{timer=0;wake()},cam.v>240?120:level?16:32)
  }
@@ -314,6 +320,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   return true
  }
  function destruir(){
+  depurar?.fin()
   document.removeEventListener('visibilitychange',reanudar)
   personal.destruir();visor.destruir();visual.destruir()
   removeEventListener('keydown',tecla);ui.destruir();clearTimeout(timer);bar.remove();scene.remove(grupo)

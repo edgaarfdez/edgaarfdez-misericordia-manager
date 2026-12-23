@@ -3,7 +3,11 @@ import data from './city.json' with {type:'json'}
 import extra from './volumes.json' with {type:'json'}
 import {celda} from './atlas31.mjs'
 // Accesos estimados en frentes secundarios. Excluir monumentos y edificios con nombre.
+const portales=new WeakMap()
 export function entradas(red,bloqueo){
+ const previo=portales.get(red)
+ if(previo&&previo.bloqueo===bloqueo&&previo.n===red.nodos.size)
+  return {lista:previo.lista.map(p=>({...p})),atlas:structuredClone(previo.atlas)}
  const lista=[],atlas={}
  for(const l of 'ABCDEFGH')for(let j=1;j<=8;j++)atlas[l+j]={huellas:0,portales:0}
  for(const [id,p,x,z,h,f,t,nombre] of [...data.buildings,...extra.models]){
@@ -28,6 +32,7 @@ export function entradas(red,bloqueo){
   }
   if(mejor){lista.push(mejor);zona.portales++}
  }
+ portales.set(red,{bloqueo,n:red.nodos.size,lista:lista.map(p=>({...p})),atlas:structuredClone(atlas)})
  return {lista,atlas}
 }
 

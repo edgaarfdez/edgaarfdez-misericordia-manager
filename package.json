@@ -1,6 +1,6 @@
 {
   "name": "vertical",
-  "version": "0.37.0-alpha.1",
+  "version": "0.38.0-alpha.1",
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -8,7 +8,7 @@
     "test:viario": "python audit/viarioP0.py && node audit/paso14.mjs",
     "build": "node build.mjs",
     "atlas": "node --max-old-space-size=5500 audit/barrer32.mjs && node audit/rutas32.mjs",
-    "glb": "node audit/modelo29.mjs Viveiro-0.37.0-alpha.1.glb"
+    "glb": "node audit/modelo29.mjs Viveiro-0.38.0-alpha.1.glb"
   },
   "keywords": [],
   "author": "",
