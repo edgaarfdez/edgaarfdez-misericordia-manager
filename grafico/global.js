@@ -20,12 +20,12 @@ export const COMUN38=/* glsl */`
  vec2 vogel38(int i,float n,float g){float r=sqrt((float(i)+.5)/n),a=float(i)*2.39996+g;return r*vec2(cos(a),sin(a));}
  float nubes38(vec2 p){ // campo de nubes que se desplaza con el viento, 0 claro – 1 cubierto
   vec2 q=(p+vec2(2.6,1.1)*tiempo38*(.6+clima38.w*3.))/3900.;
-  vec4 a=texture2D(ruido38,q),b=texture2D(ruido38,q*3.1+a.xy*.04);
+  vec4 a=textureLod(ruido38,q,0.),b=textureLod(ruido38,q*3.1+a.xy*.04,0.);
   float d=.66*a.r+.24*b.g+.10*b.b,c=luz38.w;
   return smoothstep(.70-.60*c,1.14-.62*c,d+.05);}
  float visible38(vec3 p,vec3 n){ // fracción de cielo libre según la altura sobre la calle
   vec2 uv=plano38(p.xz+n.xz*1.1);
-  vec4 v=texture2D(vis38,uv);float h=max(0.,p.y-texture2D(suelo38,plano38(p.xz)).r);
+  vec4 v=textureLod(vis38,uv,0.);float h=max(0.,p.y-textureLod(suelo38,plano38(p.xz),0.).r);
   float a=h<4.?mix(v.x,v.y,h/4.):h<9.?mix(v.y,v.z,(h-4.)/5.):mix(v.z,v.w,min(1.,(h-9.)/7.));
   return h>16.?mix(a,1.,min(1.,(h-16.)/8.)):a;}
  #endif
@@ -35,28 +35,31 @@ const SOMBRA=/* glsl */`
  #ifndef MUESTRAS38
  #define MUESTRAS38 10
  #endif
- float blanda38(sampler2D m,vec2 tam,float sesgo,vec4 c,float metros){
+ #define BLOQ38 (MUESTRAS38/2)
+ float blanda38(sampler2D m,vec2 tam,float sesgo,vec4 c,float metros,vec3 ax,vec3 ay){
   c.xyz/=c.w;c.z+=sesgo;
   // Plano del receptor: en una pared rasante cada muestra se compara con la cota de su propio punto
-  vec3 ax=dFdx(c.xyz),ay=dFdy(c.xyz);float det=ax.x*ay.y-ax.y*ay.x;
+  float det=ax.x*ay.y-ax.y*ay.x;
   vec2 pl=abs(det)>1e-14?vec2(ay.y*ax.z-ax.y*ay.z,ax.x*ay.z-ay.x*ax.z)/det:vec2(0.);pl=clamp(pl,vec2(-1.6),vec2(1.6));
   float g=6.2831853*ign38(gl_FragCoord.xy);vec2 px=1./tam;float n=float(MUESTRAS38);
   #if MUESTRAS38 > 5
    float b=0.,k=0.,busca=clamp(.55/metros,2.,11.)*penumbra38;
-   for(int i=0;i<8;i++){vec2 o=vogel38(i,8.,g)*busca*px;float d=unpackRGBAToDepth(texture2D(m,c.xy+o));if(d<c.z+min(0.,dot(o,pl))-.00004){b+=d;k+=1.;}}
-   // Sin bloqueador en la búsqueda se filtra igual con radio mínimo: un barrote fino no pierde su sombra a trozos
-   float dist=k>.5?(c.z-b/k)*sombra38.x:0.,pen=clamp(dist*.015*penumbra38/metros,1.9,busca);
+   for(int i=0;i<BLOQ38;i++){vec2 o=vogel38(i,float(BLOQ38),g)*busca*px;float d=unpackRGBAToDepth(textureLod(m,c.xy+o,0.));if(d<c.z+min(0.,dot(o,pl))-.00004){b+=d;k+=1.;}}
+   // Pleno sol o plena sombra: bastan cuatro muestras (conservan la sombra de un barrote fino). El filtro ancho solo se paga en la penumbra.
+   bool borde=k>.5&&k<float(BLOQ38)-.5;
+   float dist=k>.5?(c.z-b/k)*sombra38.x:0.,pen=borde?clamp(dist*.015*penumbra38/metros,1.9,busca):1.7;
+   int total=borde?MUESTRAS38:4;
   #else
-   float pen=1.4;
+   float pen=1.5;int total=MUESTRAS38;
   #endif
-  float s=0.;
-  for(int i=0;i<MUESTRAS38;i++){vec2 o=vogel38(i,n,g)*pen*px;s+=step(c.z+min(0.,dot(o,pl)),unpackRGBAToDepth(texture2D(m,c.xy+o)));}
+  float s=0.;n=float(total);
+  for(int i=0;i<MUESTRAS38;i++){if(i>=total)break;vec2 o=vogel38(i,n,g)*pen*px;s+=step(c.z+min(0.,dot(o,pl)),unpackRGBAToDepth(textureLod(m,c.xy+o,0.)));}
   return s/n;}
  float solar38(vec4 a,vec4 b,DirectionalLightShadow A,DirectionalLightShadow B){
-  vec3 p=a.xyz/a.w,q=b.xyz/b.w;float s=1.;
+  vec3 p=a.xyz/a.w,q=b.xyz/b.w,px=dFdx(p),py=dFdy(p),qx=dFdx(q),qy=dFdy(q);float s=1.;
   vec2 e=abs(p.xy-.5);float dentro=max(e.x,e.y);
-  if(dentro<.49&&p.z<1.)s=blanda38(directionalShadowMap[0],A.shadowMapSize,A.shadowBias,a,sombra38.y);
-  else{vec2 f=abs(q.xy-.5);float d=max(f.x,f.y);if(d<.495&&q.z<1.)s=mix(blanda38(directionalShadowMap[1],B.shadowMapSize,B.shadowBias,b,sombra38.z),1.,smoothstep(.44,.495,d));}
+  if(dentro<.49&&p.z<1.)s=blanda38(directionalShadowMap[0],A.shadowMapSize,A.shadowBias,a,sombra38.y,px,py);
+  else{vec2 f=abs(q.xy-.5);float d=max(f.x,f.y);if(d<.495&&q.z<1.)s=mix(blanda38(directionalShadowMap[1],B.shadowMapSize,B.shadowBias,b,sombra38.z,qx,qy),1.,smoothstep(.44,.495,d));}
   return s;}
  #endif
 `
@@ -74,12 +77,12 @@ C.lights_fragment_begin=C.lights_fragment_begin.slice(0,ini)+`
  {
   getDirectionalLightInfo(directionalLights[0],directLight);
   #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 1
-   if(receiveShadow&&dot(geometryNormal,directLight.direction)>-.2)solar38f=solar38(vDirectionalShadowCoord[0],vDirectionalShadowCoord[1],directionalLightShadows[0],directionalLightShadows[1]);
+   vec3 dl38=directLight.direction;solar38f=!receiveShadow?1.:dot(geometryNormal,dl38)<-.02?0.:solar38(vDirectionalShadowCoord[0],vDirectionalShadowCoord[1],directionalLightShadows[0],directionalLightShadows[1]);
    if(pesoMovil38>.01&&receiveShadow){
     vec3 q=(matMovil38*vec4(mundo38+normalM38*.02,1.)).xyz;
     if(all(lessThan(abs(q.xy-.5),vec2(.49)))){
      float g=6.2831853*ign38(gl_FragCoord.xy+7.),s=0.;vec2 px=1./vec2(textureSize(sombraMovil38,0));
-     for(int i=0;i<5;i++)s+=step(q.z-.0016,texture2D(sombraMovil38,q.xy+vogel38(i,5.,g)*1.5*px).r);
+     for(int i=0;i<5;i++)s+=step(q.z-.0016,textureLod(sombraMovil38,q.xy+vogel38(i,5.,g)*1.5*px,0.).r);
      solar38f=min(solar38f,mix(1.,s*.2,pesoMovil38));
     }
    }

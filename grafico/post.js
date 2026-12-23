@@ -11,16 +11,17 @@ const POS=/* glsl */`
 `
 export function crearPost(renderer){
  const escena=new T.Scene(),cam=new T.Camera(),tri=new T.Mesh(new T.PlaneGeometry(2,2));tri.frustumCulled=false;escena.add(tri)
- let hdr,aoA,aoB,ssr,ldr,b=[],ancho=0,alto=0,firma=''
+ let hdr,aoZ,aoA,aoB,ssr,ldr,b=[],ancho=0,alto=0,firma=''
  const invP={value:new T.Matrix4()},P={value:new T.Matrix4()},orto={value:1},tam={value:new T.Vector2()},prof={value:null}
  const t={value:null},t2={value:null},t3={value:null},t4={value:null},dirc={value:new T.Vector2()}
  const radio={value:1},fAO={value:1},exposicion={value:.7},destello={value:.03},noche={value:0},vMundo={value:new T.Matrix4()},ms={value:0},nitidez={value:.25}
  // Oclusión: 3 direcciones × 4 pasos (6×5 en Ultra) sobre el horizonte de cada píxel, media resolución
- const mAO=pase(POS+`uniform float radio;uniform float ms;
+ const mAO=pase(`uniform sampler2D zeta;uniform mat4 invP;uniform float orto;uniform vec2 tam;
+  vec3 posV(vec2 q){float z=texture2D(zeta,q).r;vec2 n=q*2.-1.;return vec3((vec2(invP[0][0],invP[1][1])*n+vec2(invP[3][0],invP[3][1])*orto)*(orto>.5?1.:-z),z);}
+  uniform float radio;uniform float ms;
   float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
   void main(){
-   float z0=texture2D(prof,vu).r;if(z0>=.99999){gl_FragColor=vec4(1.);return;}
-   vec3 p=posV(vu);vec2 e=1./tam;
+   vec3 p=posV(vu);if(p.z<-2400.){gl_FragColor=vec4(1.);return;}vec2 e=1./tam;
    vec3 px=posV(vu+vec2(e.x,0.))-p,mx=p-posV(vu-vec2(e.x,0.)),py=posV(vu+vec2(0.,e.y))-p,my=p-posV(vu-vec2(0.,e.y));
    vec3 n=normalize(cross(abs(px.z)<abs(mx.z)?px:mx,abs(py.z)<abs(my.z)?py:my));
    vec3 v=orto>.5?vec3(0.,0.,1.):normalize(-p);
@@ -36,7 +37,9 @@ export function crearPost(renderer){
     }
     s+=max(0.,h1)+max(0.,h2);
    }
-   float ao=1.-s/(2.*float(DIRS));gl_FragColor=vec4(clamp(ao,0.,1.),p.z,0.,1.);}`,{prof,invP,orto,tam,radio,ms},{DIRS:3,PASOS:4})
+   float ao=1.-s/(2.*float(DIRS));gl_FragColor=vec4(clamp(ao,0.,1.),p.z,0.,1.);}`,{zeta:{value:null},invP,orto,tam,radio,ms},{DIRS:3,PASOS:3})
+ // Profundidad lineal a media resolución: la oclusión lee de aquí y no del búfer completo
+ const mZ=pase(POS+'void main(){gl_FragColor=vec4(posV(vu).z,0.,0.,1.);}',{prof,invP,orto,tam})
  const mDes=pase(`uniform sampler2D t;uniform vec2 dirc;uniform float radio;
   void main(){vec2 c=texture2D(t,vu).rg;float s=c.r,w=1.;for(int i=-3;i<=3;i++){if(i==0)continue;vec2 q=texture2D(t,vu+dirc*float(i)).rg;
    float k=exp(-float(i*i)*.12)*step(abs(q.g-c.g),.35*radio+abs(c.g)*.004);s+=q.r*k;w+=k;}gl_FragColor=vec4(s/w,c.g,0.,1.);}`,{t,dirc,radio})
@@ -103,19 +106,19 @@ export function crearPost(renderer){
     vec3 m=(texture2D(t,vu+vec2(0.,e.y)).rgb+texture2D(t,vu-vec2(0.,e.y)).rgb+texture2D(t,vu+vec2(e.x,0.)).rgb+texture2D(t,vu-vec2(e.x,0.)).rgb)*.25;
     col=clamp(col+(col-m)*nitidez,0.,1.);}
    gl_FragColor=vec4(col,1.);}`,{t,tam,nitidez})
- const todos=[mAO,mDes,mSSR,mBaja,mSube,mFin,mAA]
+ const todos=[mZ,mAO,mDes,mSSR,mBaja,mSube,mFin,mAA]
  const rt=(w,h,o={})=>new T.WebGLRenderTarget(Math.max(1,w),Math.max(1,h),{depthBuffer:false,type:T.HalfFloatType,...o})
- function liberar(){for(const r of [hdr,aoA,aoB,ssr,ldr,...b])r?.dispose();hdr?.depthTexture?.dispose();b=[];hdr=aoA=aoB=ssr=ldr=null}
+ function liberar(){for(const r of [hdr,aoZ,aoA,aoB,ssr,ldr,...b])r?.dispose();hdr?.depthTexture?.dispose();b=[];hdr=aoZ=aoA=aoB=ssr=ldr=null}
  function preparar(w,h){
   const q=calidad.post,f=[w,h,q,calidad.nivel].join();if(f===firma)return
   firma=f;liberar();ancho=w;alto=h
   hdr=rt(w,h,{depthBuffer:true,samples:q>=1?4:2})
   hdr.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType)
   ldr=rt(w,h,{type:T.UnsignedByteType})
-  if(q>=2){const k=.5;aoA=rt(w*k|0,h*k|0);aoB=rt(w*k|0,h*k|0)}
+  if(q>=2){const k=.5;aoA=rt(w*k|0,h*k|0);aoB=rt(w*k|0,h*k|0);aoZ=rt(w*k|0,h*k|0,{format:T.RedFormat,type:T.FloatType,minFilter:T.NearestFilter,magFilter:T.NearestFilter})}
   if(calidad.reflejos>=2)ssr=rt(w/2|0,h/2|0)
   if(q>=2){let x=w>>1,y=h>>1;for(let i=0;i<(q>2?6:5)&&x>8&&y>8;i++){b.push(rt(x,y));x>>=1;y>>=1}}
-  mAO.defines.DIRS=q>2?5:3;mAO.defines.PASOS=q>2?5:4;mSSR.defines.PASOS=q>2?30:18;mAO.needsUpdate=mSSR.needsUpdate=true
+  mAO.defines.DIRS=q>2?5:3;mAO.defines.PASOS=q>2?5:3;mSSR.defines.PASOS=q>2?30:18;mAO.needsUpdate=mSSR.needsUpdate=true
   for(const [k,v] of [['CON_SSR',ssr],['CON_AO',aoA],['CON_DESTELLO',b.length]]){if(v)mFin.defines[k]='';else delete mFin.defines[k]}
   mFin.needsUpdate=true
  }
@@ -130,7 +133,7 @@ export function crearPost(renderer){
   vMundo.value.copy(camera.matrixWorld);renderer.shadowMap.enabled=false
   if(aoA){
    tam.value.set(aoA.width,aoA.height);radio.value=camera.isOrthographicCamera?T.MathUtils.clamp(metros*.035,.9,7):1.6
-   dib(mAO,aoA);t.value=aoA.texture;dirc.value.set(1/aoA.width,0);dib(mDes,aoB);t.value=aoB.texture;dirc.value.set(0,1/aoA.height);dib(mDes,aoA)
+   dib(mZ,aoZ);mAO.uniforms.zeta.value=aoZ.texture;dib(mAO,aoA);t.value=aoA.texture;dirc.value.set(1/aoA.width,0);dib(mDes,aoB);t.value=aoB.texture;dirc.value.set(0,1/aoA.height);dib(mDes,aoA)
   }
   const mojado=U.clima38.value.x>.02||U.clima38.value.y>.02
   if(ssr&&mojado){tam.value.set(ssr.width,ssr.height);t.value=hdr.texture;dib(mSSR,ssr)}

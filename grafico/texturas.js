@@ -128,13 +128,13 @@ function material(fragment,uniforms){
 }
 const objetivo=(n,capas)=>{
  const t=new T.WebGLArrayRenderTarget(n,n,capas,{depthBuffer:false,format:T.RGBAFormat,type:T.UnsignedByteType})
- Object.assign(t.texture,{wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,anisotropy:8,generateMipmaps:false,colorSpace:T.NoColorSpace})
+ Object.assign(t.texture,{wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,anisotropy:ANISO,generateMipmaps:false,colorSpace:T.NoColorSpace})
  return t
 }
-let actual
+let actual,ANISO=4
 export const TAMANOS=[256,512,512,1024]
 export function hornearTexturas(renderer,nivel=2){
- const n=TAMANOS[nivel],t0=performance.now()
+ const n=TAMANOS[nivel],t0=performance.now();ANISO=[1,2,4,8][nivel]
  if(actual?.n===n)return actual
  const A=objetivo(n,CAPAS.length),B=objetivo(n,CAPAS.length)
  const comunes={capa:{value:0},periodos:{value:CAPAS.map(c=>c.periodo)},relieves:{value:CAPAS.map(c=>c.normal)},rugos:{value:CAPAS.map(c=>c.rug)}}

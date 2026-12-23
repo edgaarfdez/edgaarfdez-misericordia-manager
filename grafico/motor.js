@@ -78,7 +78,7 @@ export function motor(renderer,scene,{suelo}){
  }
  function ajustar(q,op={}){
   ajustes=resolver(q,op);Object.assign(calidad,ajustes.calidad)
-  calidadLuz.faroles=[1,2,3,4][calidad.nivel];calidadLuz.muestras=[4,8,12,18][calidad.sombras]||4
+  calidadLuz.faroles=[1,2,3,4][calidad.nivel];calidadLuz.muestras=[4,4,10,18][calidad.sombras]||4
   renderer.shadowMap.enabled=calidad.sombras>0
   const tc=[0,1024,2048,4096][calidad.sombras],tl=[0,1024,2048,2048][calidad.sombras]
   for(const [l,n] of [[cerca,tc],[lejos,tl]])if(n&&l.shadow.mapSize.x!==n){l.shadow.map?.dispose();l.shadow.map=null;l.shadow.mapSize.set(n,n)}

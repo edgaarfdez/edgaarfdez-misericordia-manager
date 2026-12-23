@@ -8,15 +8,14 @@ import {medias38} from './texturas.js'
 import {entorno35,ocupacion38} from '../fachadas35.js'
 const VERT_P=`
  attribute vec4 capa38;attribute vec2 uv38;attribute vec2 acabado35;
- varying vec4 vCapa38;varying vec2 vUv38,vEsq38;varying vec3 vMundo38,vNorm38,vLugar38;
+ flat varying vec4 vCapa38;varying vec4 vUv38;
 `
 const VERT=`
- vCapa38=capa38;vUv38=uv38;vEsq38=vec2(mod(acabado35.x,2.),mod(floor(acabado35.x*.5),2.));
- vMundo38=(modelMatrix*vec4(transformed,1.)).xyz;vNorm38=mat3(modelMatrix)*normal;vLugar38=position;
+ vCapa38=capa38;vUv38=vec4(uv38,mod(acabado35.x,2.),mod(floor(acabado35.x*.5),2.));
 `
 const FRAG_P=/* glsl */`
  precision highp sampler2DArray;
- varying vec4 vCapa38;varying vec2 vUv38,vEsq38;varying vec3 vMundo38,vNorm38,vLugar38;
+ flat varying vec4 vCapa38;varying vec4 vUv38;
  uniform sampler2DArray texA38,texB38;uniform sampler2D actividad38;uniform vec3 medias38[16];
  const float PERIODO[16]=float[16](${CAPAS.map(c=>(1/c.periodo).toFixed(5)).join()});
  const float PORO[16]=float[16](${CAPAS.map(c=>c.poro.toFixed(2)).join()});
@@ -43,16 +42,16 @@ const FRAG=/* glsl */`
  {
   // Los códigos llegan interpolados: se redondean para que la semilla de cada estancia sea exacta
   vec4 cod=floor(vCapa38+.5);int capa=int(cod.x);
-  vec3 N=normalize(vNorm38);if(!gl_FrontFacing)N=-N;nor38=N;
-  vec3 P=vMundo38,V=isOrthographic?vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(cameraPosition-P);
-  vec2 huv=plano38(P.xz);vec4 terr=texture2D(suelo38,huv);
+  vec3 N=normalize((vec4(vNormal,0.)*viewMatrix).xyz);if(!gl_FrontFacing)N=-N;nor38=N;
+  vec3 P=cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz,V=isOrthographic?vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(cameraPosition-P);
+  vec2 huv=plano38(P.xz);vec4 terr=textureLod(suelo38,huv,0.);
   float sobre=P.y-terr.r,noche=luz38.x,hora=luz38.y,sem=cod.w;
   float arriba=smoothstep(.45,.9,N.y),pared=1.-smoothstep(.30,.6,abs(N.y));
   float film=clima38.x*mix(.42,1.,arriba)*step(-.2,N.y),charco=clima38.y;
-  vec3 base=diffuseColor.rgb;
-  vec4 r1=texture2D(ruido38,P.xz*.0137+P.y*.011),r2=texture2D(ruido38,vUv38*.071+sem*.013);
+  vec3 base=diffuseColor.rgb;float pxv=fwidth(vUv38.x);
+  vec4 r1=textureLod(ruido38,P.xz*.0137+P.y*.011,0.),r2=textureLod(ruido38,vUv38.xy*.071+sem*.013,0.);
   if(capa<16){
-   float esc=PERIODO[capa];vec2 uv=vUv38*esc+vec2(az38(sem),az38(sem+31.))*step(.5,ISO[capa]);
+   float esc=PERIODO[capa];vec2 uv=vUv38.xy*esc+vec2(az38(sem),az38(sem+31.))*step(.5,ISO[capa]);
    vec2 dx=dFdx(uv),dy=dFdy(uv);float w=float(capa);
    vec4 A=textureGrad(texA38,vec3(uv,w),dx,dy);
    #if NIVEL38 > 0
@@ -64,9 +63,9 @@ const FRAG=/* glsl */`
    // Mezcla de dos muestras giradas en las superficies sin aparejo: elimina la repetición visible
    if(ISO[capa]>.5){
     mat2 G=mat2(.7986,.6018,-.6018,.7986)*1.37;vec2 u2=G*uv+.37;
-    float k=smoothstep(.36,.64,r2.g*.6+r1.b*.4);
-    vec4 A2=textureGrad(texA38,vec3(u2,w),G*dx,G*dy),B2=textureGrad(texB38,vec3(u2,w),G*dx,G*dy);
-    B2.xy=.5+(B2.xy-.5)*mat2(.7986,-.6018,.6018,.7986);A=mix(A,A2,k);B=mix(B,B2,k);
+    float k=smoothstep(.42,.58,r2.g*.6+r1.b*.4);
+    if(k>.01){vec4 A2=textureGrad(texA38,vec3(u2,w),G*dx,G*dy),B2=textureGrad(texB38,vec3(u2,w),G*dx,G*dy);
+    B2.xy=.5+(B2.xy-.5)*mat2(.7986,-.6018,.6018,.7986);A=mix(A,A2,k);B=mix(B,B2,k);}
    }
    #endif
    vec3 rel=A.rgb/medias38[capa];rug38=B.z;oc38=B.w;
@@ -78,7 +77,7 @@ const FRAG=/* glsl */`
    if(pared>.01&&capa!=11&&capa!=13){
     // Humedad que sube del suelo, salpicadura y churretes de lluvia
     float pie=smoothstep(1.35,.05,sobre+(r2.g-.5)*1.3)*smoothstep(-1.5,-.1,sobre+1.4);
-    vec4 ch=texture2D(ruido38,vec2(vUv38.x*.19+sem*.07,vUv38.y*.011+r1.g*.1));
+    vec4 ch=textureLod(ruido38,vec2(vUv38.x*.19+sem*.07,vUv38.y*.011+r1.g*.1),0.);
     float churro=smoothstep(.56,.86,ch.b)*(.35+.65*az38(sem+2.));
     base*=mix(vec3(1.),vec3(.70,.685,.62),pared*(pie*.62+churro*.20));
     float norte=smoothstep(.1,.9,-dot(N.xz,solDir38.xz)/max(.2,length(solDir38.xz)));
@@ -104,7 +103,7 @@ const FRAG=/* glsl */`
    float llano=smoothstep(.955,.992,N.y);
    if(charco>.004&&llano>.01&&capa!=8&&capa!=3&&sobre<1.2&&sobre>-.6){
     // El mapa del terreno dice dónde se retiene el agua; la textura, por dónde asoma el árido
-    float cuenca=terr.g*.62+.30*texture2D(ruido38,P.xz*.043).r+.12*texture2D(ruido38,P.xz*.21).g;
+    float cuenca=terr.g*.62+.30*textureLod(ruido38,P.xz*.043,0.).r+.12*textureLod(ruido38,P.xz*.21,0.).g;
     float nivel=smoothstep(1.-.62*charco,1.05-.62*charco,cuenca-(A.a-.5)*.16);
     nivel*=llano;
     base*=1.-.45*nivel;rug38=mix(rug38,.035,nivel);oc38=mix(oc38,1.,nivel);
@@ -117,18 +116,18 @@ const FRAG=/* glsl */`
       s+=o/max(d,.02)*sin((d-t*.5)*42.)*exp(-abs(d-t*.5)*16.)*(1.-t)*step(k,clima38.z*1.1);g=g*1.31+3.7;}
      onda.xz+=s*.30;}
     #endif
-    onda.xz+=(texture2D(ruido38,P.xz*.5+tiempo38*.03).rg-.5)*.03*clima38.w;
+    onda.xz+=(textureLod(ruido38,P.xz*.5+tiempo38*.03,0.).rg-.5)*.03*clima38.w;
     nor38=normalize(mix(nor38,normalize(onda),nivel));esp38=nivel;
    }
    esp38=max(esp38,film*arriba*(capa==5||capa==6||capa==7||capa==2?.32:.0)*smoothstep(.9,.4,rug38));
   }else if(capa==32||capa==33){
    // Vidrio: reflejo físico, estancia con profundidad, visillo, persiana y horario
-   vec2 dim=max(vec2(cod.y,cod.z)/20.,vec2(.2)),v=vEsq38;float turno=sem/255.;
+   vec2 dim=max(vec2(cod.y,cod.z)/20.,vec2(.2)),v=vUv38.zw;float turno=sem/255.;
    vec3 tg=normalize(vec3(N.z,0.,-N.x));vec3 rd=vec3(dot(-V,tg),-V.y,dot(-V,N));
    float fin=21.1+4.35*turno;
    float ocup=smoothstep(5.5+3.2*turno,6.+3.2*turno,hora)*(1.-smoothstep(fin,fin+.25,hora));
    ocup+=1.-smoothstep(fin,fin+.25,hora+24.);
-   vec2 act=texture2D(actividad38,huv).rg;
+   vec2 act=textureLod(actividad38,huv,0.).rg;
    float paso=smoothstep(.04,.44,act.r),clientes=smoothstep(.04,.44,act.g);
    float tienda=max(clientes,smoothstep(8.1+1.6*turno,8.35+1.6*turno,hora)*(1.-smoothstep(20.+turno*2.,20.3+turno*2.,hora)));
    bool com=capa==33;
@@ -139,7 +138,7 @@ const FRAG=/* glsl */`
    }else{ // visillo recogido o corrido, con pliegues
     float tipo=az38(sem+21.),abre=tipo<.34?.0:tipo<.7?.26:.52;
     float tela=smoothstep(abre-.02,abre+.02,abs(v.x-.5)*-1.+.5<abre?1.:0.);
-    float pl=.90+.10*sin(v.x*dim.x*34.+sem)*smoothstep(.02,.004,fwidth(v.x*dim.x));
+    float pl=.90+.10*sin(v.x*dim.x*34.+sem)*smoothstep(.02,.004,pxv);
     vec3 vis=vec3(.80,.78,.73)*pl*(.115*(1.-noche)+luz*.30);
     dentro=mix(dentro,vis,tela*.86);
    }
@@ -147,7 +146,7 @@ const FRAG=/* glsl */`
    float pers=smoothstep(.985,1.005,v.y+cierre);
    float marco=1.-smoothstep(.0,.045,min(min(v.x,1.-v.x)*dim.x,min(v.y,1.-v.y)*dim.y));
    base=vec3(.012,.014,.015);rug38=.045+.05*az38(sem+4.);f038=.075;
-   vec2 dw=(vec2(az38(sem+17.),az38(sem+19.))-.5)*.030+(texture2D(ruido38,vUv38*.35).rg-.5)*.020;
+   vec2 dw=(vec2(az38(sem+17.),az38(sem+19.))-.5)*.030+(textureLod(ruido38,vUv38.xy*.35,0.).rg-.5)*.020;
    nor38=normalize(N+tg*dw.x+vec3(0.,dw.y,0.));
    emi38=dentro*(1.-pers)*(1.-.25*marco);
    float lama=.80+.2*smoothstep(.1,.4,abs(fract(v.y*dim.y*18.)-.5));
@@ -157,10 +156,10 @@ const FRAG=/* glsl */`
   }else if(capa==34){
    float red=luz38.z;emi38=vec3(1.,.74,.42)*red*9.;rug38=.35;
   }else if(capa==35){
-   float g=texture2D(ruido38,vUv38*.9).a;base*=estacion38*(.78+.5*g)*(1.-.18*film);rug38=.82-.3*film;
-   nor38=normalize(N+(texture2D(ruido38,vUv38*1.3).rgb-.5)*.7);oc38=.62+.38*g;
+   float g=textureLod(ruido38,vUv38.xy*.9,0.).a;base*=estacion38*(.78+.5*g)*(1.-.18*film);rug38=.82-.3*film;
+   nor38=normalize(N+(textureLod(ruido38,vUv38.xy*1.3,0.).rgb-.5)*.7);oc38=.62+.38*g;
   }else{ // pintura vial gastada por el paso
-   vec4 As=texture(texA38,vec3(vUv38/2.5,5.));float d=smoothstep(.34,.62,As.a*.55+texture2D(ruido38,vUv38*.31).b*.45+.10);
+   vec4 As=textureLod(texA38,vec3(vUv38.xy/2.5,5.),max(0.,log2(pxv*200.)));float d=smoothstep(.34,.62,As.a*.55+textureLod(ruido38,vUv38.xy*.31,0.).b*.45+.10);
    base=mix(vec3(.105,.11,.118)*As.rgb*2.,base*.84,.16+.84*d);rug38=mix(.8,.26,film);base*=1.-.18*film;
   }
   diffuseColor.rgb=max(base,vec3(0.));
