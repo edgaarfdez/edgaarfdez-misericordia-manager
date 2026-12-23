@@ -204,6 +204,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   const acceso=actor.cola.length>0,traficoActivo=config.trafico!==false
   const coches=traficoActivo?trafico.autos:[]
   const limite=config.densidad
+  const avisosAntes=s.hermandad.avisos.length
   const inicioPaso=performance.now()
   acumulado+=dt
   const pasos=Math.floor((acumulado+1e-8)/.05)
@@ -257,6 +258,10 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   ambiente.vegetacion=config.vegetacion35??1;ambiente.reflejos=config.reflejos35??1
   ambiente.vecinos=gente.gente;ambiente.objetivo=j;ambiente.min=c.min;ambiente.lluvia=j.lluvia>.01||ambiente.humedad>.04
   coste+=performance.now()-inicioPaso;iteraciones+=pasos
+  if(avisosAntes!==s.hermandad.avisos.length){
+   persistir();proximo=ahora+12000
+   document.dispatchEvent(new CustomEvent('cofradia37',{detail:s.hermandad.avisos[0].texto}))
+  }
   if(ahora>proximo&&dt){persistir();proximo=ahora+12000}
   const visitasHoy=gente.visitas()
   personal.actualizar(ahora);cuerpo.visible=!personal.u.enCasa

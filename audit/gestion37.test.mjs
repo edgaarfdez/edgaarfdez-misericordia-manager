@@ -49,3 +49,12 @@ test('Junta, asamblea, portadores y cierre anual con 52 recargas',()=>{
  assert.equal(s.hermandad.citas.filter(a=>a.fin).length,13)
  console.log({saldo:balance(s),movimientos:s.ledger.length,socios:s.members,actos:s.hermandad.citas.length})
 })
+test('Un vencimiento manipulado o sin su apunte no se cobra dos veces',()=>{
+ const s=ejecutar(fresh(),'cita',{tipo:'flowers'})
+ const rota=structuredClone(s)
+ rota.hermandad.citas[0].coste=1
+ assert.throws(()=>cargar(rota))
+ avanzar(s,3000)
+ s.hermandad.citas[0].fin=false
+ assert.throws(()=>cargar(s))
+})

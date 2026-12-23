@@ -133,6 +133,12 @@ function button(p, title, icon, fn, id, cls, compact = false) {
   };
   return b;
 }
+document.addEventListener('cofradia37',e=>{
+ if(home)return
+ notify(e.detail)
+ if(['centro','cuentas','avisos','assets','plan','pedidos'].includes(active)&&!panel.querySelector(':focus'))open(active)
+ else draw()
+})
 function notify(text) {
   clearTimeout(timer);
   $("#status").textContent = text;
@@ -312,6 +318,7 @@ function offset() {
 addEventListener("resize", offset);
 function draw() {
   offset();
+  document.documentElement.style.setProperty("--escala37",String(prefs.escala37||1));
   document.documentElement.lang = t("es", "gl");
   $("#label").textContent = t(
     "Reconstrucción parcial",
@@ -472,6 +479,7 @@ function command(c) {
   try {
     game.vida?.instantanea();next = play(state, c);
   } catch (e) {
+    if(c.type==='gestion')return notify(t('Comprueba fecha, disponibilidad, aforo y fondos libres.','Comproba data, dispoñibilidade, capacidade e fondos libres.'))
     return notify(
       e.message === "capacity"
         ? t("Almacén completo", "Almacén cheo")
@@ -767,6 +775,8 @@ function open(id) {
       }
       break;
     case "prefs": {
+      const tam=field(t("Tamaño del texto","Tamaño do texto"),prefs.escala37||1,"select",[[1,"100 %"],[1.12,"112 %"],[1.25,"125 %"]])
+      tam.onchange=()=>{prefs.escala37=Number(tam.value);settings();draw()}
       let lang = field("Idioma", prefs.gl ? "gl" : "es", "select", [
         ["es", "Castellano"],
         ["gl", "Galego"],

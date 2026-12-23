@@ -5,7 +5,12 @@ import {suavizar} from './muelle3612.mjs'
 export const paradas=[[128,537.08],[133,458.89]]
 export const controles=[[128, 537.08], [107, 529.7], [103, 522.49], [107.49, 515.57], [107.86, 511.98], [104.19, 503.43], [88.85979839843391, 473.4009982691069], [88.99349894104542, 469.65365144076634], [91.36660788251335, 467.18246563280474], [95.45806504442074, 464.7616259481031], [133, 458.89], [170.31, 452.46], [216.13, 445.14], [229.46, 443.01], [233.13721537846484, 445.77413659427356], [235.19503120116056, 451.07345095898165], [236.95954933756784, 457.54956215692346], [244.02863083602423, 460.4705839166006], [249.43, 465.66], [253.42, 470.95], [257.95, 481.38], [270.7569044704983, 511.8930270123128], [227.22, 519.43], [194.57, 524.63], [195.97, 537.04], [194.67, 544.19], [192.34, 547.8], [188.91, 552.46], [180, 551.34], [174.03, 545.38], [167.55, 542.85], [162.48, 542.57], [153.94, 544.47], [143.65, 542.59], [128, 537.08]]
 export function linea(suelo,copia){
- const ps=suavizar(controles,4)
+ // Dos curvas de la L1. Los puntos de control no son posiciones de la carrocería.
+ const ajustes=controles.slice()
+ ajustes[21]=[272.3569044704983,512.6930270123128]
+ ajustes[23]=[195.37,524.23]
+ const ps=suavizar(ajustes,4,(a,b)=>a[0]>255||b[0]>255?4.5:
+   [a,b].some(([x,z])=>x>190&&x<200&&z<540)?3.8:2.2)
  let L=0
  const puntos=ps.map(([x,z],i)=>({x,z,s:i?L+=Math.hypot(x-ps[i-1][0],z-ps[i-1][1]):0}))
  const medio=puntos.reduce((a,b)=>Math.hypot(b.x-133,b.z-458.89)<Math.hypot(a.x-133,a.z-458.89)?b:a).s
@@ -21,6 +26,11 @@ export function linea(suelo,copia){
   return {x:p.x+x*Math.cos(g)+z*Math.sin(g),z:p.z-x*Math.sin(g)+z*Math.cos(g),y:p.y,g}
  }
  const bus={id:'L1',tipo:'autobús',nombre:'Circular · horario simulado',s:0,v:0,puerta:0,estado:'Cabecera',destino:'Muelle',tiempo:0,vueltas:0,subidas:0,bajadas:0,espera:0,...copia?.bus,via:{en,largo:L}}
+ if(copia?.bus&&!copia.v37&&bus.s>medio){
+  const previo=suavizar(controles,4)
+  const largo=previo.slice(1).reduce((s,[x,z],i)=>s+Math.hypot(x-previo[i][0],z-previo[i][1]),0)
+  bus.s=medio+Math.min(1,(bus.s-medio)/(largo-medio))*(L-medio)
+ }
  const viajeros=copia?.viajeros??[0,1,2].map(i=>({id:'L1-'+i,nombre:'Pasajero '+(i+1),edad:24+11*i,aspecto:i+2,a:{},origen:0,estado:'Acceso a la estación',medio:'L1',plan:'Viaje',destino:'Muelle',proxima:'Embarque',acceso:14+i*1.25,avance:0,v:0,giro:0}))
  function situar(){
   bus.p=en(bus.s)
@@ -100,6 +110,6 @@ export function linea(suelo,copia){
   }
   situar()
  }
- function guardar(){const {p,via,...datos}=bus;return {bus:datos,viajeros:viajeros.map(n=>({...n,a:{}}))}}
+ function guardar(){const {p,via,...datos}=bus;return {v37:true,bus:datos,viajeros:viajeros.map(n=>({...n,a:{}}))}}
  return {bus,viajeros,paso,guardar,pose}
 }

@@ -31,13 +31,24 @@ export function migrar37(s){
  exigir(Array.isArray(m.citas)&&new Set(m.citas.map(a=>a.id)).size===m.citas.length)
  for(const a of m.citas)exigir(Number.isSafeInteger(a.coste)&&a.coste>0&&Number.isFinite(a.fecha)&&Array.isArray(a.equipo)&&
   (Object.hasOwn(actos,a.tipo)||CATALOG.some(b=>b.id===a.tipo))&&typeof a.fin==='boolean')
+ const ids=new Set(m.socios.map(a=>a.id))
+ for(const a of m.bajas){exigir(Number.isInteger(a.id)&&!ids.has(a.id));ids.add(a.id)}
+ for(const a of m.citas){
+  const bien=CATALOG.find(b=>b.id===a.tipo)
+  exigir(a.pedido===!!bien&&a.coste===(bien?bien.price:actos[a.tipo][2])&&Number.isSafeInteger(a.id)&&a.id<s.nextId&&a.id>0)
+  exigir(new Set(a.equipo).size===a.equipo.length&&a.equipo.every(id=>ids.has(id)))
+  const movimiento=s.ledger.find(b=>b.id==='cita'+a.id)
+  exigir(a.fin?movimiento?.amount===-a.coste:!movimiento)
+  if(bien)exigir(a.fin===s.inventory.some(b=>b.id==='pedido'+a.id))
+ }
+ if(m.plan)exigir(Array.isArray(m.plan.equipo)&&m.plan.equipo.every(i=>ids.has(i))&&s.inventory.some(a=>a.id===m.plan.trono))
  exigir(reserva(s)<=balance(s)&&s.inventory.length+m.citas.filter(a=>a.pedido&&!a.fin).length<=24)
 }
 export function vincular(s,gente){
  const m=s.hermandad
  for(const n of gente){
   if(n.rol!=='cofrade'||n.edad<18||m.socios.some(a=>a.vecino===n.id)||m.bajas.some(a=>a.vecino===n.id))continue
-  const a=m.socios.find(a=>!a.vecino&&a.desde===2027&&!a.actos)
+  const a=m.socios.find(a=>!a.vecino&&a.desde===2027&&!a.actos&&a.id<=600)
   if(a)Object.assign(a,{vecino:n.id,nombre:n.nombre,edad:n.edad})
  }
 }

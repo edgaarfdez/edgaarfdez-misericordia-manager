@@ -773,3 +773,5 @@ body aside .tabs37 button{min-height:36px;font-size:13px;margin:0;padding:6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 header button[data-id=buzon37]{color:#ffdc95;padding:6px;min-width:32px}
 @media(min-width:751px){body:has(aside:not([hidden])) #acciones33{display:none}}
+body aside :is(p,label,.row,input,select),body aside button:not(.tabs37 button),body.home #menu button{font-size:calc(15px * var(--escala37,1));line-height:1.35}
+body aside .tabs37 button{font-size:calc(13px * var(--escala37,1));overflow-wrap:anywhere}
