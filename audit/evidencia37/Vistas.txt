@@ -1,0 +1,27 @@
+alpha menu {'frame': 1, 'calls': 46, 'triangles': 179223, 'points': 0, 'lines': 0, 'geometries': 45, 'textures': 17}
+alpha capilla {'frame': 2, 'calls': 71, 'triangles': 196007, 'points': 0, 'lines': 0, 'geometries': 68, 'textures': 20}
+alpha puente {'frame': 3, 'calls': 23, 'triangles': 44061, 'points': 0, 'lines': 0, 'geometries': 75, 'textures': 36}
+alpha carlos {'frame': 4, 'calls': 27, 'triangles': 66845, 'points': 0, 'lines': 0, 'geometries': 84, 'textures': 45}
+alpha plaza {'frame': 5, 'calls': 30, 'triangles': 158678, 'points': 0, 'lines': 0, 'geometries': 90, 'textures': 46}
+alpha calle {'frame': 6, 'calls': 25, 'triangles': 118490, 'points': 0, 'lines': 0, 'geometries': 98, 'textures': 46}
+alpha jardines {'frame': 7, 'calls': 21, 'triangles': 156920, 'points': 0, 'lines': 0, 'geometries': 98, 'textures': 46}
+alpha ria {'frame': 8, 'calls': 41, 'triangles': 376310, 'points': 0, 'lines': 0, 'geometries': 112, 'textures': 46}
+alpha muelle {'frame': 9, 'calls': 20, 'triangles': 56762, 'points': 0, 'lines': 0, 'geometries': 104, 'textures': 46}
+alpha estacion {'frame': 10, 'calls': 20, 'triangles': 64129, 'points': 0, 'lines': 0, 'geometries': 103, 'textures': 46}
+alpha altar {'frame': 26, 'calls': 78, 'triangles': 161956, 'points': 0, 'lines': 0, 'geometries': 280, 'textures': 54}
+alpha noche {'frame': 27, 'calls': 209, 'triangles': 450172, 'points': 0, 'lines': 0, 'geometries': 280, 'textures': 54}
+alpha lluvia {'frame': 28, 'calls': 210, 'triangles': 450172, 'points': 0, 'lines': 316, 'geometries': 281, 'textures': 54}
+[601, 2, True, 4]
+previa menu None
+previa capilla None
+previa puente None
+previa carlos None
+previa plaza None
+previa calle None
+previa jardines None
+previa ria None
+previa muelle None
+previa estacion None
+previa altar None
+previa noche None
+previa lluvia None

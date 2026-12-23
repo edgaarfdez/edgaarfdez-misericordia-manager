@@ -1,0 +1,2 @@
+{"html": "../Antes.html", "navegacion_s": 31.17220550800016, "chromium": "143.0.7499.0", "click": 35.699999999953434, "primero": 3814.5999999998603, "segundo": 9637.399999999907, "glb": "cargando", "interior": "modulo"}
+{"html": "Misericordia.html", "navegacion_s": 58.78684358800001, "chromium": "143.0.7499.0", "click": 70.30000000004657, "primero": 5144.800000000047, "segundo": 12060.300000000047, "glb": "cargando", "interior": "modulo"}
