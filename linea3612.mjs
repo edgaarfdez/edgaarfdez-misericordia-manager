@@ -25,7 +25,7 @@ export function linea(suelo,copia){
   const p=en(s),a=en(s-1.6),b=en(s+1.6),g=Math.atan2(b.x-a.x,b.z-a.z)
   return {x:p.x+x*Math.cos(g)+z*Math.sin(g),z:p.z-x*Math.sin(g)+z*Math.cos(g),y:p.y,g}
  }
- const bus={id:'L1',tipo:'autobús',nombre:'Circular · horario simulado',s:0,v:0,puerta:0,estado:'Cabecera',destino:'Muelle',tiempo:0,vueltas:0,subidas:0,bajadas:0,espera:0,...copia?.bus,via:{en,largo:L}}
+ const bus={capacidad:18,id:'L1',tipo:'autobús',nombre:'Circular · horario simulado',s:0,v:0,puerta:0,estado:'Cabecera',destino:'Muelle',tiempo:0,vueltas:0,subidas:0,bajadas:0,espera:0,...copia?.bus,via:{en,largo:L}}
  if(copia?.bus&&!copia.v37&&bus.s>medio){
   const previo=suavizar(controles,4)
   const largo=previo.slice(1).reduce((s,[x,z],i)=>s+Math.hypot(x-previo[i][0],z-previo[i][1]),0)
@@ -42,9 +42,10 @@ export function linea(suelo,copia){
   }
  }
  situar()
- function paso(dt,h,autos,peatones,corte){
+ function paso(dt,h,autos,peatones,corte,limite=Infinity){
   const a=bus
   a.tiempo+=dt
+  a.darsena=a.estado==='Cabecera'?'L1 exterior':a.estado==='Parada'?'Muelle':null
   const terminal=a.estado==='Cabecera'
   if(terminal){
    let caminando=false
@@ -75,14 +76,15 @@ export function linea(suelo,copia){
    if(a.puerta<1)return
    const baja=!viajeros.some(n=>n.estado==='Bajando')&&viajeros.find(n=>n.dentro&&n.origen!==+!terminal)
    if(baja){baja.dentro=false;baja.origen=+!terminal;baja.estado='Bajando';a.bajadas++}
-   const n=viajeros.find(n=>n.estado==='Bajando')||viajeros.find(n=>!n.dentro&&!n.acceso&&n.estado!=='Salida de la estación')
+   const ocupacion=viajeros.reduce((s,n)=>s+Number(!!n.dentro),0)
+   const n=viajeros.find(n=>n.estado==='Bajando')||(ocupacion<a.capacidad&&viajeros.find(n=>!n.dentro&&n.origen===+!terminal&&!n.acceso&&n.estado!=='Salida de la estación'))
    if(n){
     const baja=n.estado==='Bajando'
     n.v=1;n.avance+=dt*(baja?-.52:.52)
     if(!baja)n.estado='Subiendo'
     if(n.avance<=0){n.avance=0;n.estado=terminal?'Salida de la estación':'Esperando transporte';n.destino=terminal?'Estación':'Muelle';n.v=0}
     if(n.avance>=2){n.dentro=true;n.avance=2;n.estado='A bordo';n.v=0;a.subidas++}
-   }else if(viajeros.every(n=>n.dentro))a.estado='Cerrando'
+   }else if(ocupacion>=a.capacidad||!viajeros.some(n=>!n.dentro&&n.origen===+!terminal))a.estado='Cerrando'
   }else if(a.puerta>0)a.puerta=Math.max(0,a.puerta-dt*.75)
   else{
    a.estado='En ruta'
@@ -91,7 +93,7 @@ export function linea(suelo,copia){
    const p=pose(a.s,0,0),q=pose(a.s+4,0,0)
    const curva=Math.atan2(Math.sin(q.g-p.g),Math.cos(q.g-p.g))/4
    a.volante=Math.atan(3.6*curva)
-   let libre=fin-a.s
+   let libre=Math.max(0,Math.min(fin,limite)-a.s)
    for(const b of [...autos,...peatones]){
     const r=b.p||b.punto
     if(!r||b===a||Math.hypot(p.x-r.x,p.z-r.z)>23)continue

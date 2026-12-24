@@ -1,8 +1,8 @@
-// Regenera audit/grafico38/world-cambios.json: pares [texto 0.38, texto 0.37] que convierten world.js en el de la base.
+// Regenera audit/grafico38/world-cambios.json: pares [texto con el motor gráfico, texto de la base] que convierten world.js en el de la base.
 // La prueba de integración los deshace uno a uno y después sigue comprobando la firma histórica de siempre.
 import {execSync} from 'node:child_process'
 import fs from 'node:fs'
-const BASE='0ec859c' // 0.37.0-alpha.1 con la geometría urbana de Claude
+const BASE='9675472' // 0.38.0-alpha.1 (astra/0380-viveiro-autonomo)
 const antes=execSync('git show '+BASE+':world.js',{maxBuffer:1e8}).toString(),ahora=fs.readFileSync('world.js','utf8')
 fs.writeFileSync('/tmp/w-antes.js',antes);fs.writeFileSync('/tmp/w-ahora.js',ahora)
 let d;try{d=execSync('diff -U2 /tmp/w-antes.js /tmp/w-ahora.js').toString()}catch(e){d=e.stdout.toString()}

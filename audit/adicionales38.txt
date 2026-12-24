@@ -1,0 +1,40 @@
+✔ Índice conservador incluso en esquinas negativas, sin entradas obsoletas (8.518723ms)
+✔ Cierre inyectado invalida caché, desvío y reapertura (2.202579ms)
+✔ Registro acotado y resolución por distancia efectiva (0.76619ms)
+✔ La hora y las necesidades cambian el objetivo (0.337183ms)
+✔ L1 con una plaza y tres viajeros, sin exceder aforo (178.904518ms)
+✔ Saturación y defecto deliberado en la ocupación (8069.186417ms)
+✔ Reserva anticipada, guardado, caducidad y nueva asignación (154.686775ms)
+✔ Índice de la ría equivale al polígono en toda la ciudad y en vértices (602.172063ms)
+✔ Detectar averías deliberadas sin depender del informe visual (0.942723ms)
+✔ Envolventes de edificios, misma decisión que el polígono y su margen (59.313018ms)
+{
+  entradas: 3,
+  salidas: 4,
+  min: 16.289584719603997,
+  vueltas: 4,
+  trafico: {
+    entradas: 307,
+    perdidos: 0,
+    aparcamientos: 1,
+    recogidas: 1,
+    bucles: 0,
+    alertas: 0,
+    servicios: 4,
+    reacciones: 1,
+    maxCola: 4.3499999999999925,
+    atasco: 0,
+    'huérfanos': 0
+  }
+}
+✔ La L1 espera a que se despejen la maniobra y el retorno (1.044641ms)
+✔ Geometría del tramo compartido y zona de cruce (647.326081ms)
+✔ 24 h de circulación, con ocupación simultánea prohibida (9650.119373ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10907.98205

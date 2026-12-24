@@ -108,6 +108,9 @@ export function motor(renderer,scene,{suelo}){
   sombras(ahora,{x,z,radio,persp,ojo});moviles(personas,{x,z,radio})
   return cambio
  }
+ // Precarga de programas (interior de la capilla): se compila con los mismos materiales y el mismo destino HDR que se usarán al dibujar
+ const compilar=renderer.compile,ensayo=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType})
+ renderer.compile=function(raiz,...a){equiparEscena(raiz);const d=renderer.getRenderTarget();renderer.setRenderTarget(ensayo);try{return compilar.call(renderer,raiz,...a)}finally{renderer.setRenderTarget(d)}}
  const pintar=(camera,metros)=>post.pintar(scene,camera,{escala:ajustes.adaptable&&!FIJA?ritmo.escala:1,exp:estado.exposicion,night:estado.noche,metros})
  return {cerca,lejos,hemi,estado,ajustar,fotograma,pintar,cielo,post,arbolado,get mapas(){return mapas},ensuciar(){sucias=true},get ajustes(){return ajustes},
   informe(){const t=texturasActuales();return {escala:ritmo.escala,texturas:t&&{lado:t.n,ms:Math.round(t.ms),MB:+(t.bytes/1048576).toFixed(1)},mapasMB:+(mapas.bytes/1048576).toFixed(1),postMB:+(post.bytes/1048576).toFixed(1),

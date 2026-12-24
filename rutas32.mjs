@@ -92,7 +92,7 @@ export function conectar(nodos,aristas=[],indice=new Map(),baja=[]){
     for(let k=b;k;k=prev.get(k))camino.push(k)
     const result={camino:Object.freeze(camino.reverse()),metros:g,visitas}
     if(modo==='cache'){
-     if(cache.size>=64)cache.delete(cache.keys().next().value)
+     if(cache.size>=512)cache.delete(cache.keys().next().value)
      cache.set(clave,result)
     }
     return result
