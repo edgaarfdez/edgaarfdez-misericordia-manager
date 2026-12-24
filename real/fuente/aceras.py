@@ -29,11 +29,12 @@ def polis(g):
     return [p for q in getattr(g,'geoms',[]) for p in polis(q)]
 # Ámbito: la villa. La orilla de la Misericordia y el puente quedan fuera (zona protegida).
 VILLA=box(-700,330,700,1100).difference(box(-135,300,-28,497))
+FRENTE=[(-145.5,505.8),(-92,505.8),(-72,497),(-69,491),(-60,491),(-60,512),(-145.5,512)]   # frente de la Marina: el juego ya no dibuja ahí el aparcamiento antiguo
 exp=Polygon(EXPLANADA);excl=unary_union([Polygon(p) for p in EXCLUIR]+[exp])
 print('uniendo…')
 ACERA=capa(['acera','rua','praza']);BORDE=capa(['borde']);CALZ=capa(['asfalto','parking','plazas','pintura'],[61])
 nueva=unary_union([Polygon(z['contorno'],z['huecos']).buffer(0) for z in PC['zonas']]+[Polygon(p) for p in CALZADA_EXTRA]).buffer(.03)
-P0=ACERA.union(BORDE);NC=nueva.intersection(P0).union(unary_union([Polygon(p) for p in CALZADA_EXTRA]).difference(capa(['asfalto','parking'],[61]).buffer(-.02))).intersection(box(-700,330,700,1100).difference(exp)).difference(box(-135,300,-28,491.5))
+P0=ACERA.union(BORDE);NC=nueva.intersection(P0).union(unary_union([Polygon(p) for p in CALZADA_EXTRA]).difference(capa(['asfalto']).union(capa(['parking'],[61]).difference(Polygon(FRENTE))).buffer(-.02))).intersection(box(-700,330,700,1100).difference(exp)).difference(box(-135,300,-28,491.5))
 P=P0.intersection(VILLA).difference(NC).difference(excl)
 ZONAS=unary_union([Polygon(p) for p in CALZADA_EXTRA[1:]]+[Polygon(p[2]) for p in PLATAFORMAS]).buffer(.35)
 PLAT=unary_union([Polygon(p[2]) for p in PLATAFORMAS]);_q=unary_union([Polygon(p) for p in QUITA]);NC=NC.difference(PLAT).difference(_q);P=P.union(PLAT).difference(NC)
