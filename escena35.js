@@ -40,6 +40,8 @@ function volumen(w,h,a,b){
  return g
 }
 
+import {calidad as calidadGlobal} from './grafico/comun.js'
+export const cuentaNiveles=[0,0,0,0]   // vecinos por nivel de detalle: cerca, medio, lejos y fuera de la vista
 export function escena35(grupo,config={}){
  const opaco=new T.MeshLambertMaterial(),luz=new T.MeshBasicMaterial({toneMapped:false})
  const chapa=new T.MeshStandardMaterial({roughness:.36,metalness:.29})
@@ -136,14 +138,16 @@ export function escena35(grupo,config={}){
   activos.clear()
   const detalleP=Number(config.detalle35)||45,detalleV=Number(config.vehiculos35)||70
   const lejos=cam.v>(Number(config.distancia35)||260)
-  const calidad=[.73,.91,1,1.22][level]||1
+  const calidad=[.73,.91,1,1.22][calidadGlobal.lejanos??level]||1
+  cuentaNiveles.fill(0)
   const lod=(p,d)=>lejos?2:cam.v<d*calidad&&Math.abs(p.x-cam.x)+Math.abs(p.z-cam.z)<2.6*d?0:1
   const h41=enlace41.vecinos;h41?.abrir()   // vista a pie: vecinos próximos con esqueleto
   for(const n of gente.gente){
    const p=n.a.punto
-   if(n.dentro&&!n.interior||!visible(p,2))continue
-   if(h41&&!n.sentado&&!n.banco36&&!n.interior&&Math.hypot(p.x-enlace41.x,p.z-enlace41.z)<enlace41.radio&&h41.emitir(n,{x:p.x,y:p.y-asiento40(n,p.x,p.z),z:p.z},n.giro||0,Math.max(0,n.v||0),dt)){exponer(n,p);continue}
-   personaje35(api,n,p,j,dt,reloj,lod(p,detalleP),exponer(n,p))
+   if(n.dentro&&!n.interior||!visible(p,2)){cuentaNiveles[3]++;continue}
+   if(h41&&!n.sentado&&!n.banco36&&!n.interior&&Math.hypot(p.x-enlace41.x,p.z-enlace41.z)<enlace41.radio&&h41.emitir(n,{x:p.x,y:p.y-asiento40(n,p.x,p.z),z:p.z},n.giro||0,Math.max(0,n.v||0),dt)){cuentaNiveles[0]++;exponer(n,p);continue}
+   const nl=lod(p,detalleP);cuentaNiveles[nl]++
+   personaje35(api,n,p,j,dt,reloj,nl,exponer(n,p))
   }
   if(gente.bus){
    const {bus,viajeros}=gente.bus

@@ -1,6 +1,7 @@
 import {centro,etiquetas} from './centro37'
 import {opciones35} from './opciones35.js'
 import {opciones38} from './opciones38.js'
+import {M} from './fluido/medidor.js'
 import {gestionar,textos} from './gestion33'
 let personaActual
 import {ambiente} from './ambiente31'
@@ -86,7 +87,7 @@ function settings() {
     );
   }
 }
-if(/captura|medir/.test(location.hash))window.__estado=()=>state;
+if(/captura|medir/.test(location.hash)){window.__estado=()=>state;Object.defineProperty(window,'__juego',{get:()=>game,configurable:true})}
 const t = (es, gl) => (prefs.gl ? gl : es),
   loc = () => prefs.gl ? ["gl-ES","es-ES"] : "es-ES";
 const value = (n) =>
@@ -289,7 +290,7 @@ function editar(nombre,edad){
 addEventListener('pagehide',()=>{game?.vida?.guardarPos();persistir()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden){game?.vida?.guardarPos();persistir()}})
 function persistir(){
- if(!state||home)return
+ if(!state||home||M.prueba)return   // la prueba de rendimiento mueve el reloj y al presidente: no debe quedar guardada
  try{game?.vida?.instantanea();commit(state,recoverCopia())}catch{saveError()}
 }
 function recoverCopia(){
@@ -975,6 +976,8 @@ function open(id) {
         },
         "bench",
       );
+      action(t('Panel de rendimiento (F3)','Panel de rendemento (F3)'),()=>{close();game.rendimiento.panel.mostrar()},'panelFluido')
+      action(t('Prueba de rendimiento · unos 4 minutos','Proba de rendemento · uns 4 minutos'),()=>{persistir();close();game.rendimiento.probar()},'pruebaFluido')
 
       action(
         game.testing
@@ -1270,6 +1273,7 @@ function cents(i) {
 }
 addEventListener("keydown", (e) => {
   if(e.code==='KeyV'&&!e.repeat&&!home&&!e.ctrlKey&&!e.metaKey&&!/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName||'')&&game.camara()!=='tercera')$('[data-id="explorar41"]')?.click();
+  if(e.key==='F3'&&!home){e.preventDefault();game.rendimiento.panel.mostrar()}
   if (e.key === "Escape") close();
 });
 try {

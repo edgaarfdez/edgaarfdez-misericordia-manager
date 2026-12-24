@@ -1,6 +1,6 @@
 // node audit/fluido/comparar.mjs capturar juego.html carpeta [--q=high]   → guarda las vistas fijas de una versión
 // node audit/fluido/comparar.mjs comparar carpetaAntes carpetaDespués       → diferencia píxel a píxel
-import {abrir} from './arnes.mjs';import {LUGARES,PANORAMICA} from './escenarios.mjs';import fs from 'node:fs'
+import {abrir} from './arnes.mjs';import {LUGARES,PANORAMICA} from '../../fluido/escenarios.mjs';import fs from 'node:fs'
 const [orden,A,B,...o]=process.argv.slice(2),q=o.find(a=>a.startsWith('--q='))?.slice(4)??'high'
 async function serie(html){
  const {b,p,errores}=await abrir(html,{q,dibujo:true,ancho:640,alto:360,hash:'captura',prefs:{reduce:true}}),r={}

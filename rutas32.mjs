@@ -2,6 +2,7 @@ import {cerrarPaseos} from "./enlaces368.mjs"
 import {celda} from './atlas31.mjs'
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)
 const caja=(x,z)=>Math.floor(x/8)+2048*Math.floor(z/8)
+export const peticiones={rutas:0}
 export function validar(red,datos){
  if(red.nodos.size!==datos.n||red.aristas.length!==datos.e)throw Error('Regenerar pasos32.json')
  const filtro=new Set(datos.errores),nodos=new Map(),aristas=[],indice=new Map()
@@ -60,6 +61,7 @@ export function conectar(nodos,aristas=[],indice=new Map(),baja=[]){
   cache.clear()
  }
  function ruta(a,b,sinEscaleras=false,modo='cache',evitar=null){
+  peticiones.rutas++
   if(evitar!==null)modo='desvio'
   const ori=nodos.get(a),fin=nodos.get(b),clave=[a,b,+sinEscaleras].join('|')
   if(!ori||!fin||ori.grupo!==fin.grupo||cerrados.has(b))return null

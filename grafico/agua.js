@@ -24,7 +24,7 @@ const vivos=new Set()
 export function materialAgua(){
  const m=new T.MeshStandardMaterial({color:0xffffff,roughness:.08,metalness:0,side:T.DoubleSide})
  m.name='agua38';m.userData.g38=true
- const definir=()=>{m.defines={...m.defines,STANDARD:'',GRAFICO38:'',AO38:'1.',NIVEL38:calidad.nivel,FAROLES38:calidadLuz.faroles,MUESTRAS38:Math.min(8,calidadLuz.muestras)}}
+ const definir=()=>{m.defines={...m.defines,STANDARD:'',GRAFICO38:'',AO38:'1.',NIVEL38:calidad.agua??calidad.nivel,FAROLES38:calidadLuz.faroles,MUESTRAS38:Math.min(8,calidadLuz.muestras)}}
  definir();m.userData.definir=()=>{definir();m.needsUpdate=true};vivos.add(m)
  m.onBeforeCompile=s=>{
   repartir(s);Object.assign(s.uniforms,reflejo)

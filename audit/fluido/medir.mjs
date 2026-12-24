@@ -1,5 +1,5 @@
 // node audit/fluido/medir.mjs juego.html salida.json [--q=high] [--solo=plaza,puente] [--pie] [--n=240]
-import {abrir,medir} from './arnes.mjs';import {LUGARES,PANORAMICA} from './escenarios.mjs';import fs from 'node:fs'
+import {abrir,medir} from './arnes.mjs';import {LUGARES,PANORAMICA} from '../../fluido/escenarios.mjs';import fs from 'node:fs'
 const [html,sal,...o]=process.argv.slice(2),op=k=>o.find(a=>a.startsWith('--'+k+'='))?.split('=')[1],q=op('q')??'high',n=+(op('n')??240),solo=op('solo')?.split(',')
 const {b,p,arranque,errores}=await abrir(html,{q}),R={html,q,entorno:'CPU del hilo principal, dibujo WebGL anulado',arranque,filas:{}}
 const fila=(k,r)=>{R.filas[k]=r;console.log(k.padEnd(20),`media ${r.media} p95 ${r.p95} p99 ${r.p99} máx ${r.max} | llamadas ${r.llamadas} tri ${r.triMil}k | subidos ${r.KBsubidos}KB basura ${r.basuraKB}KB`,JSON.stringify(r.pases))}

@@ -1,4 +1,5 @@
 import {diagnostico as panel38} from './diagnostico38.mjs'
+import {M} from './fluido/medidor.js'
 import {vincular,convocatoria} from './hermandad37.mjs'
 import {sentido} from './cruce3611.mjs'
 import {vidaPersonal} from './vida3611.js'
@@ -215,6 +216,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
  const activos=visual.activos,proy=new T.Vector3()
  const depurar=location.hash==='#debug38'?panel38(red,gente,trafico,datos35):null
  const peatonal38=[]
+ const sinPresupuesto=typeof location==='undefined'||/captura|medir/.test(location.hash)
  let acumulado=0,coste=0,iteraciones=0
  function reanudar(){ultimo=0}
  document.addEventListener('visibilitychange',reanudar)
@@ -239,7 +241,10 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   acumulado-=pasos*.05
   let avanzo=false
   const vial={transporte:traficoActivo?trafico.servicioBus.bus:null,muelle:traficoActivo?trafico.parking.lista:null,culto:convocatoria(s),vecinos:gente.gente,traficoMeta:config.traficoMeta}
+  // Presupuesto: si el equipo no llega, el reloj de la ciudad se retrasa un poco; no se acumula trabajo pendiente
+  const limitePaso=bruto<.25?12:40
   for(let i=0;i<pasos&&c.vel;i++){
+   if(i&&performance.now()-inicioPaso>limitePaso&&!sinPresupuesto){acumulado+=Math.min((pasos-i)*.05,.25);break}
    const h=.05
    j=avanzar(s,h/c.vel)
    event=procesion(s,j,ruta)
@@ -293,6 +298,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    document.dispatchEvent(new CustomEvent('cofradia37',{detail:s.hermandad.avisos[0].texto}))
   }
   if(ahora>proximo&&dt){persistir();proximo=ahora+12000}
+  M.marca('simulacion')
   const visitasHoy=gente.visitas()
   personal.actualizar(ahora);cuerpo.visible=!personal.u.enCasa
   const pos=personal.posicion
@@ -316,6 +322,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   gente.bus=traficoActivo?trafico.servicioBus:null
   gente.estacion=traficoActivo?trafico.parking.lista:[]
   visual.dibujar(j,visitasHoy,gente,coches,dt,visible,cam,c.min,level)
+  M.marca('personas')
   visor.actualizar(ahora)
   depurar?.dibujar(ahora)
   if(dt)sirena35(coches,cam)
@@ -372,7 +379,8 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    vehiculos:trafico.autos.map(a=>({id:a.id,tipo:a.tipo,estado:a.estado,destino:a.destino,motivo:a.motivo,vel:a.v,urgente:a.urgente,p:a.p,s:a.s,i:a.i})),
    camara:{...goal}}
  }
- return {grupo,personal,ui,...tercera41,visor,datos35,instantanea,restaurar,actualizar,elegir,destruir,soltar,seleccionar,salir,guardarPos,localizar,inspeccion,
+ const datosFluido=()=>({vecinos:gente.gente.length,fuera:gente.gente.reduce((s,n)=>s+!n.dentro,0),vehiculos:trafico.autos.length+(trafico.parking?.lista?.length||0)})
+ return {grupo,personal,ui,datosFluido,...tercera41,visor,datos35,instantanea,restaurar,actualizar,elegir,destruir,soltar,seleccionar,salir,guardarPos,localizar,inspeccion,
   get enRuta(){return !!actor.cola.length},get id(){return perfil.id},
   get sitio(){return actor.nodo.id===inicio?'inicio':actor.nodo.celda},
   nombre(v){nombre.textContent=v||'Presidente'}}

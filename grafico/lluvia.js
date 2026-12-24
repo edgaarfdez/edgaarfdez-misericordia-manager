@@ -36,5 +36,5 @@ export function lluvia(scene,{x,y,z,v,persp,ojo,visible,reducido}){
  malla.visible=true
  u.centro.value.set(persp?ojo.x*.65+x*.35:x,(persp?ojo.y*.65+y*.35:y)+h*.25,persp?ojo.z*.65+z*.35:z);u.caja.value.set(w,h,w)
  u.orto38.value=persp?0:1;u.metrosPx.value=persp?.0009:v/innerHeight;u.grosor.value=.0042
- malla.geometry.instanceCount=Math.floor(9000*[.3,.55,.85,1][calidad.nivel]*(.16+.84*c))
+ malla.geometry.instanceCount=Math.floor(9000*[.3,.55,.85,1][calidad.clima??calidad.nivel]*(.16+.84*c))
 }

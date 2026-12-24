@@ -12,6 +12,12 @@ import {ambiente} from './ambiente31'
 import {lluvia} from './grafico/lluvia'
 import {recorrido29} from './recorrido29.mjs'
 import {instalarTramos} from './fluido/sectores'
+import {M,relojGPU} from './fluido/medidor'
+import {crearPanel} from './fluido/panel'
+import {crearPrueba} from './fluido/prueba'
+import {crearAutomatico} from './fluido/automatico.mjs'
+import {cuentaNiveles} from './escena35'
+import {peticiones} from './rutas32.mjs'
 import {setTide} from './landro'
 import {frame} from './bounds.mjs'
 import mapData from './city.json'
@@ -131,7 +137,7 @@ export function world(canvas, onSelect, marker) {
   let night = false,
     mode = "auto",
     level = 2,
-    slow = 0;
+    medido=0,gpuMs=null;
   function illuminate(dark) {
     night = dark;
     glow.intensity = night && !inside ? 59 : 0;
@@ -217,17 +223,22 @@ export function world(canvas, onSelect, marker) {
     grafico.ensuciar();
     wake();
   });
-  let opciones35={},precalentado=false
+  let opciones35={},precalentado=false,auto=crearAutomatico(),cuadros=0
+  const cronoGPU=relojGPU(gl)
   function quality(q,opciones=opciones35) {
     opciones35=opciones
     mode = q;
+    auto=crearAutomatico();
     level =
       q === "auto"
         ? (navigator.hardwareConcurrency || 4) < 5 || innerWidth < 960
           ? 0
           : 1
         : Math.max(0, ["low", "medium", "high", "ultra"].indexOf(q));
-    const aj = grafico.ajustar(["low", "medium", "high", "ultra"][level], opciones);
+    aplicar38(q === 'minimal' ? q : ["low", "medium", "high", "ultra"][level], opciones);
+  }
+  function aplicar38(q, opciones) {
+    const aj = grafico.ajustar(q, opciones);
     ratio = Math.min(devicePixelRatio, aj.dpr, Math.sqrt(aj.tope / innerWidth / innerHeight)) * aj.escala;
     renderer.setPixelRatio(ratio);
     city.ajustes = { fino: aj.fino, alcance: aj.alcance, progresivo: location.hash.includes('captura') ? 0 : 9, reserva: [8, 12, 20, 32][aj.nivel] };
@@ -443,23 +454,16 @@ export function world(canvas, onSelect, marker) {
       wake();
     }
     if (!dirty) return;
-    if (
-      mode === "auto" &&
-      !reduce &&
-      consecutive &&
-      dt > 0.07 &&
-      level > 0 &&
-      ++slow >= 6
-    ) {
-      level--;
-      grafico.ajustar(["low", "medium", "high", "ultra"][level], opciones35);
-      slow = 0;
-      renderer.setPixelRatio(
-        Math.min(renderer.getPixelRatio() * 0.81, level ? 0.93 : 0.74),
-      );
+    // Perfil automático: la resolución adaptable va primero; el perfil solo cambia si no basta, con histéresis (fluido/automatico.mjs)
+    if(mode==='auto'&&!menu&&!M.prueba){
+      const s=auto.medir(t,t-medido,consecutive,{escala:grafico.ajustes.adaptable?grafico.escala:.62,gpu:cronoGPU.hay?gpuMs:null,nivel:level})
+      if(s){level+=s;aplicar38(["low","medium","high","ultra"][level],opciones35);wake()}
     }
+    medido=t
+    M.inicio(t,consecutive)
     dirty = false;
     if(!menu)peaton?.actualizar(t,now,night,level,activa)
+    M.marca('resto')
     if (travel !== null) {
       let f = Math.min(1, (t - travel) / 108000),
         p = path.getPoint(f),
@@ -546,6 +550,7 @@ export function world(canvas, onSelect, marker) {
     for (const k of ["b204520321", "b204520324"])
       if (groups[k]) groups[k].visible = now.elev > 0.1;
     groups.detail.visible = groups.detail.visible && level >= 1 && !chapelOpen;
+    M.marca('camara')
     ambiente.oscuridad=grafico.estado.noche;ambiente.humedad=grafico.estado.lluvia
     const alturaMar=setTide(reduce?0:t,night,level,dt)
     if(ambiente.transicionMar&&!menu&&!inside)wake()
@@ -555,11 +560,13 @@ export function world(canvas, onSelect, marker) {
     }
     if(city.update(f.x,f.z,v,level,f.radius*(city.ajustes?.alcance??1)))grafico.ensuciar();
     if(city.pendiente)wake();
+    M.marca('sectores')
     if(roofs.update(dt,{a,elev:e})){grafico.ensuciar();wake()}
     const detalle=sincronizarCapilla(roofs.activo('capilla'),night,level)
     canvas.dataset.interior=detalle?'modulo':'base'
     scene.updateMatrixWorld()
     grafico.fotograma(t,dt,{j:ambiente.objetivo,min:ambiente.min,menu,interior:inside,reducido:reduce,x:f.x,z:f.z,radio:f.radius,v,rango:range,personas:peaton?.grupo,persp,ojo:activa.position,interiorAbierto:chapelOpen||roofs.activo("santa-maria"),seguido:consecutive&&!menu})
+    M.marca('luz')
     motionLOD(interactive&&!grafico.ajustes.adaptable); // la resolución adaptable sustituye al recorte fijo durante el movimiento
     if (interactive) {
       interactive = dirty && !reduce && !peaton?.enRuta;
@@ -605,10 +612,17 @@ export function world(canvas, onSelect, marker) {
       for(const o of hidden)o.visible=true
       if(smGroup)smGroup.visible=false
     }else {
-      espejo(renderer,scene,activa,alturaMar,menu||inside?0:level,t,ambiente.reflejos)
+      const mideGPU=cronoGPU.hay&&(M.activo||mode==='auto'&&!menu&&++cuadros%30===0)
+      if(mideGPU)cronoGPU.abrir()
+      espejo(renderer,scene,activa,alturaMar,menu||inside?0:grafico.ajustes.calidad.reflejos||(level?1:0),t,ambiente.reflejos)
+      M.marca('reflejo')
       grafico.pintar(activa,v)
+      if(mideGPU)cronoGPU.cerrar()
+      const g=cronoGPU.hay?cronoGPU.leer():null;if(g!==null)gpuMs=M.gpu=gpuMs===null?g:gpuMs+(g-gpuMs)*.3
+      M.marca('dibujo')
     }
     if(!smWalk&&(smMode==='near')!==smNear())smUI()
+    if(M.activo){M.fin({llamadas:renderer.info.render.calls,triangulos:renderer.info.render.triangles,sectores:city.active.size,x:f.x,z:f.z});panel.actualizar()}
     let dtMs = t - prev;
     prev = t;
     if (!diag.hidden) {
@@ -881,7 +895,30 @@ export function world(canvas, onSelect, marker) {
     }
     wake();
   });
+  // Panel de rendimiento y prueba guiada (fluido/)
+  function leer41(){
+    const n=peaton?.datosFluido?.()??{}
+    return {equipo:{grafica:gpuName,nucleos:navigator.hardwareConcurrency,pantalla:screen.width+'×'+screen.height+' ×'+devicePixelRatio,lienzo:canvas.width+'×'+canvas.height,navegador:navigator.userAgent,gpuMedible:cronoGPU.hay},
+      geometrias:renderer.info.memory.geometries,texturas:renderer.info.memory.textures,programas:renderer.info.programs?.length??0,memoria:performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null,
+      pendiente:city.pendiente,niveles:cuentaNiveles,rutas:peticiones.rutas,colision:tercera?.activa?tercera.col.datos().triangulos:0,perfil:(mode==='auto'?'automático · ':'')+grafico.ajustes.q,escala:grafico.ajustes.adaptable?grafico.escala:1,vecinos:0,fuera:0,vehiculos:0,esqueleto:tercera?.activa?tercera.vecinos?.total??0:0,...n}
+  }
+  const panel=crearPanel(leer41,{alCambiar:wake})
+  const probar=crearPrueba({leer:leer41,despertar:wake,pendiente:()=>city.pendiente,
+    async colocar(l,modo,min,clima){
+      if(!previa41){previa41=true;quality(mode,{...opciones35,adaptable38:0})}
+      const c=opc41.estado?.().ciudad;if(c){c.min=min;c.clima=clima;c.vel=1}
+      if(modo==='iso'){if(modoCamara==='tercera'){salir41();if(tercera?.activa)await new Promise(r=>setTimeout(r,1300))}Object.assign(goal,{x:l.x,z:l.z,a:l.a,elev:l.elev,v:l.v,y:transitable(l.x,l.z).y+1.5});Object.assign(now,goal);grafico.ensuciar();wake()}
+      else{if(modoCamara!=='tercera')entrar41();for(let i=0;i<80&&!tercera.listo;i++)await new Promise(r=>setTimeout(r,100));const [x,z,yaw]=l.pie;tercera.poner({x,z,yaw,pitch:.16,giro:yaw+Math.PI,dist:3.6})}
+    },
+    mover(modo,l,f,via){
+      if(modo==='iso'){goal.a=l.a+f*1.2}
+      else if(modo==='pie')tercera.poner({yaw:l.pie[2]+Math.sin(f*Math.PI*2)*1.5})
+      else{const q=f*(via.length-1),k=Math.min(via.length-2,Math.floor(q)),u=Math.min(1,q-k),a=via[k],b=via[k+1],x=a[0]+(b[0]-a[0])*u,z=a[1]+(b[1]-a[1])*u;tercera.pos.set(x,transitable(x,z).y,z);tercera.poner({yaw:Math.atan2(a[0]-b[0],a[1]-b[1])})}
+      wake()
+    }})
+  let previa41=false
   const api41 = {
+    rendimiento:{panel,probar,leer:leer41},
     entrar41,
     get tercera(){return tercera},
     fly(i) {

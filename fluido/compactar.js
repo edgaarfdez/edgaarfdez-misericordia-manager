@@ -8,7 +8,7 @@ export const ahorro={antes:0,despues:0}
 const TROZO=24000
 export function* compactarPorPasos(g){
  const {position:p,normal:n,color:c,capa38:k,uv38:u,acabado35:a}=g.attributes,ix=g.index
- if(typeof document==='undefined'||!ix||!n||!c||!k||!u||!a||Object.keys(g.attributes).length!==6||p.isInterleavedBufferAttribute||n.isInterleavedBufferAttribute)return
+ if(typeof WebGL2RenderingContext==='undefined'||!ix||!n||!c||!k||!u||!a||Object.keys(g.attributes).length!==6||p.isInterleavedBufferAttribute||n.isInterleavedBufferAttribute)return
  const o={P:p.array,N:n.array,C:c.array,K:new Uint32Array(k.array.buffer,k.array.byteOffset,k.count),V:u.array,A:new Uint16Array(a.array.buffer,a.array.byteOffset,a.count),R:a.array,I:ix.array,m:0,z:0,anillo:new Uint32Array(VENTANA).fill(0xffffffff)}
  const t=o.I.length;o.de=new Uint32Array(t);o.J=new Uint32Array(t)
  for(let i=0;i<t;i+=TROZO){unir(o,i,Math.min(t,i+TROZO));yield}

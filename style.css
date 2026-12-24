@@ -790,3 +790,16 @@ body aside .tabs37 button{font-size:calc(13px * var(--escala37,1));overflow-wrap
 .explora41 #paseo32,.explora41 #pin{display:none!important}
 body.explora41 #play>header,body.explora41 #play>nav,body.explora41 #acciones33,body.explora41 #play>.pin,body.explora41 #vivo34,body.explora41 .vivo34,body.explora41>footer,body.explora41 #shade{display:none!important}
 @media (prefers-reduced-motion:reduce){#tercera41 .ayuda41{transition:none}}
+
+/* Panel y prueba de rendimiento (fluido/) */
+#panelFluido{position:fixed;z-index:60;left:12px;top:12px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:#0d1318f2;color:#e6ecef;border:1px solid #33414b;border-radius:8px;padding:10px 12px;font:13px/1.45 system-ui,sans-serif}
+#panelFluido[hidden]{display:none}
+#panelFluido header{all:unset;display:flex;gap:6px;align-items:center;margin-bottom:8px}
+#panelFluido header b{flex:1}
+#panelFluido button,#pruebaFluido button{font:inherit;color:#e6ecef;background:#22303a;border:1px solid #41525e;border-radius:6px;padding:6px 10px;min-height:32px;cursor:pointer}
+#panelFluido button:focus-visible,#pruebaFluido button:focus-visible{outline:2px solid #a8e1de;outline-offset:2px}
+#panelFluido canvas{display:block;width:100%;height:84px;border-radius:4px}
+#panelFluido pre{margin:8px 0 0;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+#pruebaFluido{position:fixed;z-index:61;left:50%;bottom:16px;transform:translateX(-50%);max-width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;background:#0d1318f5;color:#e6ecef;border:1px solid #33414b;border-radius:10px;padding:14px 18px;font:14px/1.45 system-ui,sans-serif}
+#pruebaFluido h2{margin:0 0 4px;font-size:18px}#pruebaFluido p{margin:0 0 10px}#pruebaFluido button{margin:10px 8px 0 0}
+#pruebaFluido div{overflow-x:auto}#pruebaFluido table{border-collapse:collapse;font-variant-numeric:tabular-nums}#pruebaFluido th,#pruebaFluido td{padding:3px 10px;text-align:right;border-bottom:1px solid #26323b;white-space:nowrap}#pruebaFluido th:first-child,#pruebaFluido td:first-child{text-align:left}

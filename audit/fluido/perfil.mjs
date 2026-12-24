@@ -1,5 +1,5 @@
 // node audit/fluido/perfil.mjs juego.html [arranque|iso:plaza|pie:plaza|travesia|subidas:puente] → funciones que más tiempo propio y total consumen (usar compilación sin minificar)
-import {abrir,medir} from './arnes.mjs';import {LUGARES} from './escenarios.mjs'
+import {abrir,medir} from './arnes.mjs';import {LUGARES} from '../../fluido/escenarios.mjs'
 const [html,que='pie:plaza',top='28']=process.argv.slice(2),[modo,lugar]=que.split(':')
 const {b,p}=await abrir(html,{}),c=await p.context().newCDPSession(p)
 if(modo==='arranque'){await p.goto('about:blank');}

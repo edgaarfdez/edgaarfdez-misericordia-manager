@@ -1,5 +1,5 @@
 // node audit/fluido/tirones.mjs juego.html → los 14 fotogramas más lentos de la travesía y en qué se fueron (mediana de 1 pasada; ver --rep)
-import {abrir} from './arnes.mjs';import {LUGARES} from './escenarios.mjs'
+import {abrir} from './arnes.mjs';import {LUGARES} from '../../fluido/escenarios.mjs'
 const {b,p,errores}=await abrir(process.argv[2],{})
 await p.pose(LUGARES.plaza);await p.asentar();await p.aPie();await p.pose({pie:[0,16,0]},{modo:'pie'});await p.asentar()
 const r=await p.evaluate(()=>{const c=__cap,A={},env=(o,k,n)=>{const f=o[k];o[k]=function(...a){const t=performance.now();try{return f.apply(this,a)}finally{A[n]=(A[n]??0)+performance.now()-t}}}

@@ -110,9 +110,9 @@ export function crearPost(renderer){
  const rt=(w,h,o={})=>new T.WebGLRenderTarget(Math.max(1,w),Math.max(1,h),{depthBuffer:false,type:T.HalfFloatType,...o})
  function liberar(){for(const r of [hdr,aoZ,aoA,aoB,ssr,ldr,...b])r?.dispose();hdr?.depthTexture?.dispose();b=[];hdr=aoZ=aoA=aoB=ssr=ldr=null}
  function preparar(w,h){
-  const q=calidad.post,f=[w,h,q,calidad.nivel].join();if(f===firma)return
+  const q=calidad.post,ms=calidad.msaa===4&&w*h>=5e6?2:calidad.msaa??2,f=[w,h,q,calidad.nivel,ms].join();if(f===firma)return
   firma=f;liberar();ancho=w;alto=h
-  hdr=rt(w,h,{depthBuffer:true,samples:q>2&&w*h<5e6?4:2}) // resolver cuatro muestras HDR cuesta más que sombrear media escena: dos y suavizado final salvo en Ultra
+  hdr=rt(w,h,{depthBuffer:true,samples:ms}) // resolver cuatro muestras HDR cuesta más que sombrear media escena: dos y suavizado final salvo en Ultra
   hdr.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType)
   ldr=rt(w,h,{type:T.UnsignedByteType})
   if(q>=2){const k=.5;const o={format:T.RGFormat};aoA=rt(w*k|0,h*k|0,o);aoB=rt(w*k|0,h*k|0,o);aoZ=rt(w*k|0,h*k|0,{format:T.RedFormat,type:T.FloatType,minFilter:T.NearestFilter,magFilter:T.NearestFilter})}

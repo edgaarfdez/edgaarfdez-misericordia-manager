@@ -3,11 +3,11 @@ import {AJUSTES,PERFILES} from './grafico/presets.mjs'
 import {AJUSTES41} from './mise41/ajustes.js'
 const GL={'Sombras':'Sombras','Reflejos':'Reflexos','Vegetación':'Vexetación','Distancia de visión':'Distancia de visión','Texturas':'Texturas','Postprocesado':'Posprocesado','Resolución':'Resolución',
  'No':'Non','Básicas':'Básicas','Suaves':'Suaves','Penumbra física':'Penumbra física','Cielo':'Ceo','Cielo y ría':'Ceo e ría','Ría y charcos':'Ría e pozas','Máximos':'Máximos','Simple':'Simple','Media':'Media','Completa':'Completa','Máxima':'Máxima',
- 'Corta':'Curta','Larga':'Longa','Total':'Total','512 con mezcla':'512 con mestura','Mínimo':'Mínimo','Suavizado':'Suavizado','Suavizado y oclusión':'Suavizado e oclusión','Completo':'Completo','Nativa':'Nativa'}
+ 'Corta':'Curta','Larga':'Longa','Total':'Total','512 con mezcla':'512 con mestura','Mínimo':'Mínimo','Suavizado':'Suavizado','Suavizado y oclusión':'Suavizado e oclusión','Completo':'Completo','Nativa':'Nativa','65 %':'65 %','Suavizado de bordes':'Suavizado de bordos','Solo final':'Só final','2 muestras':'2 mostras','4 muestras':'4 mostras','Agua':'Auga','Sencilla':'Sinxela','Lluvia y charcos':'Chuvia e pozas','Ligera':'Lixeira','Animación a distancia':'Animación a distancia','Muy cerca':'Moi preto','Cerca':'Preto','Lejos':'Lonxe'}
 export function opciones38({prefs,field,game,settings,open,id,t}){
  const tr=s=>t(s,GL[s]??s),aplicar=()=>{settings();game.quality(prefs.q,prefs)}
  const perfil=field(t('Calidad gráfica','Calidade gráfica'),prefs.perfil38==='custom'?'custom':prefs.q,'select',
-  [['auto','Auto'],['low',t('Bajo','Baixo')],['medium',t('Medio','Medio')],['high','Alto'],['ultra','Ultra'],['custom',t('Personalizado','Personalizado')]])
+  [['auto','Auto'],['minimal',t('Muy bajo','Moi baixo')],['low',t('Bajo','Baixo')],['medium',t('Medio','Medio')],['high','Alto'],['ultra','Ultra'],['custom',t('Personalizado','Personalizado')]])
  perfil.dataset.id='perfil38'
  perfil.onchange=()=>{
   if(perfil.value==='custom'){
@@ -17,7 +17,7 @@ export function opciones38({prefs,field,game,settings,open,id,t}){
   aplicar();open(id)
  }
  if(prefs.perfil38==='custom')for(const [k,[nombre,valores]] of Object.entries(AJUSTES)){
-  const s=field(tr(nombre),prefs[k]??PERFILES.high[k],'select',valores.map((v,i)=>[i,tr(v)]))
+  const s=field(tr(nombre),prefs[k]??PERFILES.high[k],'select',(k==='resolucion38'?[4,0,1,2,3]:k==='suavizado38'?[0,1,3]:[0,1,2,3]).map(i=>[i,tr(valores[i])]))
   s.dataset.id=k;s.onchange=()=>{prefs[k]=Number(s.value);aplicar()}
  }
  const ad=field(t('Resolución adaptable','Resolución adaptable'),Number(prefs.adaptable38??1),'select',[[1,t('Sí','Si')],[0,t('No','Non')]])
