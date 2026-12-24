@@ -3,7 +3,7 @@
 ## Necesita una referencia o una decisión de Edgar
 
 1. **Luz nocturna de Santa María, San Francisco y Concepcionistas.** No se encontró una foto de noche verificable. Se han dejado sin foco. Con una foto de cada una se pueden añadir.
-2. **Farolas del casco histórico.** Solo alumbran las que ya estaban en el modelo. Hay calles y plazas que quedan oscuras de noche porque no tienen farolas dibujadas, como la travesía frente a la Porta de Carlos V. Falta su posición real.
+2. **Farolas del casco histórico.** Solo alumbran las que ya estaban en el modelo. Hay calles y plazas que quedan oscuras de noche porque no tienen farolas dibujadas, como la travesía frente a la Porta de Carlos V. Falta su posición real. La rama `claude/assets/infraestructura-viaria` propone 24 farolas nuevas con su grado de certeza. Si Astra las integra con un color de luminaria de `fachadas35.js`, alumbrarán sin más cambios.
 3. **Adoquín y ladrillo.** Los dos materiales están hechos y sin usar. Ningún dato señala qué calles son de adoquín ni qué fachadas son de ladrillo visto.
 4. **Color de cubiertas y fachadas.** Viene del modelo y de las fichas. Los 221 inmuebles sin foto siguen siendo provisionales.
 
