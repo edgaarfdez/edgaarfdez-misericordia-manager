@@ -1,0 +1,74 @@
+{
+ "LOD0": {
+  "triangulos": 131986,
+  "por_nodo": {
+   "Cabeza": 69077,
+   "Talla": 26000,
+   "Perizoma": 18861,
+   "Cordones": 3632,
+   "Potencias": 13702,
+   "Columna": 714
+  },
+  "primitivas": 13,
+  "bytes": 7914372
+ },
+ "LOD1": {
+  "triangulos": 45472,
+  "por_nodo": {
+   "Cabeza_LOD1": 26882,
+   "Talla_LOD1": 9000,
+   "Perizoma_LOD1": 5047,
+   "Cordones_LOD1": 1208,
+   "Potencias_LOD1": 2977,
+   "Columna_LOD1": 358
+  },
+  "primitivas": 13,
+  "bytes": 2571388
+ },
+ "LOD2": {
+  "triangulos": 13455,
+  "por_nodo": {
+   "Cabeza_LOD2": 8638,
+   "Talla_LOD2": 2800,
+   "Perizoma_LOD2": 851,
+   "Cordones_LOD2": 344,
+   "Potencias_LOD2": 718,
+   "Columna_LOD2": 104
+  },
+  "primitivas": 13,
+  "bytes": 781688
+ },
+ "primer-plano": {
+  "triangulos": 145111,
+  "por_nodo": {
+   "Cabeza": 145111
+  },
+  "primitivas": 5,
+  "bytes": 15036896
+ },
+ "caja_m": [
+  [
+   -0.3840000033378601,
+   -0.17499999701976776,
+   0.0
+  ],
+  [
+   0.2590000033378601,
+   0.8510000109672546,
+   1.5920000076293945
+  ]
+ ],
+ "maestro": {
+  "triangulos": 886831,
+  "por_nodo": {
+   "Cabeza": 145111,
+   "Talla": 428096,
+   "Perizoma": 216336,
+   "Cordones": 64540,
+   "Potencias": 30036,
+   "Columna": 2712
+  },
+  "primitivas": 13,
+  "bytes": 17530336
+ }
+}

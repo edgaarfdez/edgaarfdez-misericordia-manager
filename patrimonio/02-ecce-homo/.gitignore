@@ -1,0 +1,6 @@
+# Derivados directos de fotografías de terceros: el repositorio es público. Se entregan en el ZIP.
+texturas/*/EcceHomo_Cabeza_BaseColor.*
+modelos/ecce-homo-LOD*.glb
+modelos/ecce-homo-cabeza-primer-plano.glb
+modelos/ecce-homo-maestro.glb
+__pycache__/
