@@ -5,11 +5,19 @@ import * as T from 'three'
 import lots from './tramos.json'
 import strip from './paseo12.json'
 import {dress} from './canteria'
+import {asentar,frente} from './asiento'
+import {documentada,muroPropio,describe,muro} from './fachadas_doc'
+import {cubierta,remates,vuelos,PIZARRAS} from './constructivo'
 const chalk=0xf6f2e7,slate=0x505664,metal=0x343e45,concrete=0xb6b0a7,red=0x973432
 const glass=[0x426073,0x829398,0x384551,0x5d727e,0x657785]
 export function manzana(b,id,fine){
  if(!lots[id])return false
- for(const {p,s,r,h,c,i,t} of lots[id]){
+ // 0.39: los inmuebles se asientan en su calle como el resto de la villa. El pabellón deportivo no cambia.
+ const doc=describe.datos[id],conFoto=!lots[id].some(q=>q.i===15),cota=b.cota
+ for(const [orden,fila] of lots[id].entries()){
+  const {p,s,r,h,c,i,t}=fila
+  if(conFoto)asentar(b,id,fila,lots[id],()=>0,3.01)
+  const G=j=>describe(id,orden,j,null)
   const hall=i===15,school=i===16,tall=h>=5
   const top=hall?8.2:school?h*3.42+.44:3.01*h+.34
   // Only register each shared sloping ridge once per body.
@@ -27,8 +35,9 @@ export function manzana(b,id,fine){
   const light=hall||school,roof=light?0xd4d3cb:slate
   for(const [j,face] of r.entries()){
    const tri=T.ShapeUtils.triangulateShape(face.map(([x,z])=>new T.Vector2(x,z)),[])
-   for(const f of tri)b.tri(...f.map(k=>[face[k][0],top+face[k][2],face[k][1]]),roof+(j%3)*0x050505)
+   for(const f of tri)b.tri(...f.map(k=>[face[k][0],top+face[k][2],face[k][1]]),light?roof+(j%3)*0x050505:conFoto?PIZARRAS[+String(id).slice(-3)%4]:roof+(j%3)*0x050505)
   }
+  if(conFoto&&fine&&b.nivel===2&&!hall)cubierta(b,{p,s:s.map((v,j)=>G(j)||v===2?1:0),r,top,id,vuelo:vuelos(p.length,G)})
   p.forEach(([x,z],j)=>{
    const [u,v]=p[(j+1)%p.length],L=Math.hypot(u-x,v-z),a=Math.atan2(v-z,u-x)
    if(L<.01)return
@@ -37,7 +46,10 @@ export function manzana(b,id,fine){
    const box=(l,y,d,w,H,D,col)=>b.block(...pos(l,y,d),w,H,D,col,a)
    const panel=(l,y,d,w,H,col)=>b.quad(pos(l-w/2,y,d),pos(l+w/2,y,d),pos(l+w/2,y+H,d),pos(l-w/2,y+H,d),col)
    const front=s[j]===2,corner=t==='curva'&&x>112&&x<114&&z> -31&&L>5&&L<7
-   panel(L/2,-.55,0,L,top+.55,corner?red:c)
+   const F=conFoto&&L>1.2?frente(b,x,z,u,v,0,3.01,h):null
+   const g0=F?{t:h>4?'franja':'',h,L,s:s[j],c:doc?.c??c,step:3.01}:null
+   if(!(F&&muroPropio(b,id,orden,j,g0,fine)))panel(L/2,-.55,0,L,top+.55,conFoto?muro(id,orden,j,doc?.c??c,school?1:s[j]):corner?red:c)
+   if(F&&documentada(b,id,orden,j,{...g0,pt:pos,F,L,h,step:3.01,top,a},fine)){if(fine)remates(b,pos,F,L,top,G(j),true);return}
    if(!s[j]||L<1.32)return
    const base=tall?3.4:3.06,black=i===10||i===25
    const frame=black?0x303638:i===11?0x674139:chalk
@@ -167,6 +179,7 @@ export function manzana(b,id,fine){
     }
    }
   })
+ if(conFoto)b.anchor(cota)
  }
  return true
 }

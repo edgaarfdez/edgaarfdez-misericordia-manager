@@ -27,11 +27,15 @@ test('Juntas de la rasante entre bloques y cuadrículas por debajo de 1 cm',()=>
  }
  assert(m<.01,String(m))
 })
-test('Misericordia y puente idénticos a la referencia',()=>{
+test('Misericordia y puente idénticos a la referencia, salvo la arquitectura autorizada',()=>{
  const f=path.join(mkdtempSync(path.join(tmpdir(),'urb-')),'p.json')
  execFileSync(process.execPath,['--max-old-space-size=6000','audit/urbano/huella_protegida.mjs',f])
  const a=JSON.parse(readFileSync('audit/urbano/protegida.json')),b=JSON.parse(readFileSync(f))
- assert.equal(b.triangulos,a.triangulos);assert.deepEqual(b.objetos,a.objetos);assert.deepEqual(b.archivos,a.archivos)
+ // Excepción nominal de ambito.json: cualquier otro objeto o archivo distinto sigue siendo un fallo.
+ const {autorizado39:si}=JSON.parse(readFileSync('audit/urbano/ambito.json')),libre=k=>si.inmuebles.includes(/^inmueble (\S+)/.exec(k)?.[1])||si.objetos.includes(k.split('/')[0])
+ const quita=(o,f)=>Object.fromEntries(Object.entries(o).filter(([k])=>!f(k)))
+ assert.deepEqual(quita(b.objetos,libre),quita(a.objetos,libre))
+ assert.deepEqual(quita(b.archivos,k=>si.archivos.includes(k)),quita(a.archivos,k=>si.archivos.includes(k)))
 })
 
 // ---- Fase 2
@@ -81,7 +85,8 @@ test('Puertas: ninguna nueva sin umbral ni recorrido a pie',()=>{
  const f=path.join(mkdtempSync(path.join(tmpdir(),'urb-')),'d.json')
  execFileSync(process.execPath,['--max-old-space-size=6000','audit/urbano/accesos.mjs',f])
  const l=lee(f),ya=new Set(conocidos.puertas),nuevas=l.filter(p=>estado(p)!=='conectada'&&!ya.has(clave(p))).map(p=>clave(p)+' '+estado(p))
- assert(l.length>=1100,'puertas '+l.length);assert.deepEqual(nuevas,[])
+ // 0.38 tenía 1114; 0.39 retira portales inferidos que las fotos no muestran.
+ assert(l.length>=1050,'puertas '+l.length);assert.deepEqual(nuevas,[])
 })
 test('Cimientos: ningún lado libre nuevo con más de 3 m de muro ciego',()=>{
  execFileSync(process.execPath,['--max-old-space-size=6000','audit/urbano/cimientos.mjs'])

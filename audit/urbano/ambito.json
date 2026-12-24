@@ -1,6 +1,56 @@
 {
- "nota":"Zona protegida en coordenadas de juego. limiteZ: todo lo que queda al norte de esa línea (orilla de la Misericordia); puente: corredor con estribos y paso inferior; extra: polígonos añadidos.",
- "limiteZ":330,
- "puente":[[-135,300],[-28,300],[-28,497],[-135,497]],
- "extra":[]
+ "nota": "Zona protegida en coordenadas de juego. limiteZ: todo lo que queda al norte de esa línea (orilla de la Misericordia); puente: corredor con estribos y paso inferior; extra: polígonos añadidos.",
+ "limiteZ": 330,
+ "puente": [
+  [
+   -135,
+   300
+  ],
+  [
+   -28,
+   300
+  ],
+  [
+   -28,
+   497
+  ],
+  [
+   -135,
+   497
+  ]
+ ],
+ "extra": [],
+ "autorizado39": {
+  "nota": "Orden «Reconstrucción arquitectónica integral» (24-12-2026): prioridad 1, Barrio de la Misericordia. Solo arquitectura y asiento de estos inmuebles de la avenida y el colegio. Terreno, calles, capilla, núcleo del barrio y puente siguen exigiéndose idénticos a la referencia (0.38.0-alpha.1, f446129).",
+  "inmuebles": [
+   "186047135",
+   "186051496",
+   "198778964",
+   "198778967",
+   "198778969",
+   "198778970",
+   "198778971",
+   "198778972",
+   "198778973",
+   "198778975",
+   "198778979",
+   "198778981",
+   "198778982",
+   "206389379",
+   "237997679",
+   "237997689",
+   "237997691",
+   "327488758",
+   "585356339",
+   "90000000001",
+   "90000000002",
+   "90000000003"
+  ],
+  "objetos": [
+   "Rotulos_comerciales"
+  ],
+  "archivos": [
+   "tramos.js"
+  ]
+ }
 }
