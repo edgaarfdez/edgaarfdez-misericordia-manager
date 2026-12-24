@@ -1,0 +1,13 @@
+{
+  "name": "mm-movimiento-humano",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "visor": "esbuild herramientas/visor.js --bundle --minify --format=iife --outfile=herramientas/visor.min.js && node herramientas/srv.mjs",
+    "demo": "python3 demo/empaqueta.py demo/demo.html",
+    "valida": "node herramientas/valida.mjs modelos && node herramientas/valida.mjs animaciones && node herramientas/valida.mjs tunicas",
+    "rendimiento": "node herramientas/rendimiento.mjs"
+  },
+  "dependencies": { "three": "^0.180.0" },
+  "devDependencies": { "esbuild": "^0.28.2", "gltf-validator": "^2.0.0-dev.3.10", "playwright-core": "^1.66.1" }
+}
