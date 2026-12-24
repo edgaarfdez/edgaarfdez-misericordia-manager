@@ -34,6 +34,7 @@ export function crearColision(scene,{fuera=()=>[]}={}){
   const x0=i*BLOQUE,z0=j*BLOQUE,x1=x0+BLOQUE,z1=z0+BLOQUE,tris=[]
   for(const [o] of l){
    const p=o.geometry.attributes.position,A=p.array,simple=p.isBufferAttribute&&A instanceof Float32Array&&p.itemSize===3,M=o.matrixWorld,id=esIdentidad(M),sect=o.userData.sectores
+   const ind=o.geometry.index
    const toma=(a,b,c)=>{
     let ax,ay,az,bx,by,bz,cx,cy,cz
     if(simple){a*=3;b*=3;c*=3;ax=A[a];ay=A[a+1];az=A[a+2];bx=A[b];by=A[b+1];bz=A[b+2];cx=A[c];cy=A[c+1];cz=A[c+2]}
@@ -42,8 +43,7 @@ export function crearColision(scene,{fuera=()=>[]}={}){
     if(Math.max(ax,bx,cx)<x0||Math.min(ax,bx,cx)>x1||Math.max(az,bz,cz)<z0||Math.min(az,bz,cz)>z1)return
     tris.push(ax,ay,az,bx,by,bz,cx,cy,cz)
    }
-   const ind=o.geometry.index
-   if(sect){for(const s of sect.values())if(id?s.bounds.max.x>x0&&s.bounds.min.x<x1&&s.bounds.max.z>z0&&s.bounds.min.z<z1:true)for(let k=0;k<s.idx.length;k+=3)toma(s.idx[k],s.idx[k+1],s.idx[k+2])}
+   if(sect){const I=ind.array;for(const s of sect)if(id?s.bounds.max.x>x0&&s.bounds.min.x<x1&&s.bounds.max.z>z0&&s.bounds.min.z<z1:true)for(let k=s.inicio,f=k+s.cuenta;k<f;k+=3)toma(I[k],I[k+1],I[k+2])}
    else if(ind)for(let k=0;k+2<ind.count;k+=3)toma(ind.getX(k),ind.getX(k+1),ind.getX(k+2))
    else for(let k=0;k+2<p.count;k+=3)toma(k,k+1,k+2)
   }

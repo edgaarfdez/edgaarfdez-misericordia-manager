@@ -11,6 +11,7 @@ import {puntos41,lugar41} from './mise41/puntos'
 import {ambiente} from './ambiente31'
 import {lluvia} from './grafico/lluvia'
 import {recorrido29} from './recorrido29.mjs'
+import {instalarTramos} from './fluido/sectores'
 import {setTide} from './landro'
 import {frame} from './bounds.mjs'
 import mapData from './city.json'
@@ -31,6 +32,7 @@ export function world(canvas, onSelect, marker) {
     alpha: false,
     powerPreference: "high-performance",
   });
+  instalarTramos(renderer);
   const scene = new T.Scene(),
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 180);
   renderer.localClippingEnabled = true;
@@ -159,7 +161,7 @@ export function world(canvas, onSelect, marker) {
     now = { ...goal },
     ray = new T.Raycaster();
   // Consola de captura y diagnóstico: solo con #captura en la dirección
-  if(location.hash.includes('captura'))window.__cap={T,scene,renderer,camera,get activa(){return activa},modo:m=>{modoCamara=m},goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake,ojo:p=>{ojo41=p;wake()},get tercera(){return tercera}}
+  if(/captura|medir/.test(location.hash))window.__cap={T,scene,renderer,camera,get activa(){return activa},modo:m=>{modoCamara=m},goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake,ojo:p=>{ojo41=p;wake()},get tercera(){return tercera}}
   function resize() {
     width = innerWidth;
     height = innerHeight;

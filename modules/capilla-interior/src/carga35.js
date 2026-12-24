@@ -28,9 +28,9 @@ function entorno(){
 }
 
 const ficheros = {
-  retablo: () => import('../modelos/retablo.bin'),
-  eccehomo: () => import('../modelos/ecce-homo.bin'),
-  clemencia: () => import('../modelos/clemencia.bin')
+  retablo: () => import('../modelos/retablo.bin.js'),
+  eccehomo: () => import('../modelos/ecce-homo.bin.js'),
+  clemencia: () => import('../modelos/clemencia.bin.js')
 }
 
 const enCurso=new WeakMap()
