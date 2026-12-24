@@ -17,6 +17,7 @@ if(!chromium){console.error('Falta Playwright: npm i -g playwright');process.exi
 const LUGARES={capilla:{x:0,z:0,a:-.6,elev:.56,v:26},puente:{x:-64,z:399,a:1.08,elev:.44,v:86},carlos:{x:-70.76,z:519.36,a:3.38,elev:.35,v:23},plaza:{x:-51,z:575,a:2.88,elev:.8,v:76},
  francisco:{x:79,z:645,a:2.3,elev:.77,v:86},maria:{x:-88,z:694,a:2.7,elev:.79,v:64},concepcion:{x:-96.3,z:740,a:2.9,elev:.86,v:78},noriega:{x:-179,z:499,a:2.69,elev:.75,v:100},estacion:{x:44,z:475,a:1.3,elev:.96,v:62},
  paseo:{x:-215,z:492,a:-.35,elev:.5,v:80},calle:{x:-31,z:612,a:2.6,elev:.62,v:34},panoramica:{x:-52,z:418,a:1.44,elev:1.16,v:660}}
+const solo=args.find(a=>a.startsWith('--solo='))?.slice(7).split(',');if(solo)for(const k in LUGARES)if(!solo.includes(k)&&k!=='plaza')delete LUGARES[k]   // --solo=capilla: repasa o renueva unos pocos lugares
 const MOMENTOS={dia:[960,0],noche:[1290,0],lluvia:[750,5]}
 const CHROME=process.env.CHROME??['/usr/bin/google-chrome','/usr/bin/chromium','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(existsSync)
 const fallos=[],mal=(t)=>{fallos.push(t);console.log('  ✗ '+t)}
@@ -57,5 +58,6 @@ for(const [modo,pose] of [['persp',{x:-60,z:540,a:-.35,elev:.32,v:120}],['calle'
 await p.close()
 for(const q of ['low','medium','ultra']){p=await abrir(q);const r=await p.escena(LUGARES.plaza,960,0),d=dif(r.a,nuevo['plaza-dia']);if(d>22)mal(`perfil ${q}: la plaza no se parece a la de Alto (${d.toFixed(1)})`);console.log('perfil',q,'lum',media(r.a).toFixed(0),'diferencia con Alto',d.toFixed(1),'triángulos',r.tri);await p.close()}
 await b.close()
+if(guardar&&solo&&existsSync(REF)){const v=JSON.parse(readFileSync(REF));for(const k in v)if(!(k in nuevo))nuevo[k]=v[k];else if(!solo.includes(k.split('-')[0]))nuevo[k]=v[k]}
 if(guardar){writeFileSync(REF,'{\n'+Object.entries(nuevo).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}\n');console.log('Referencia guardada')}
 console.log(fallos.length?`${fallos.length} fallos`:'Sin fallos');process.exit(fallos.length?1:0)

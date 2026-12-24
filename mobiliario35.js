@@ -21,7 +21,7 @@ function abrir({situar,poner},p,valor,detalle){
  poner('caja',0x191618,0,h*.5,0,w*2,h,.042)
  for(const l of lados){
   situar(p,x+Math.cos(giro)*l*w+Math.sin(giro)*.061,y,z-Math.sin(giro)*l*w+Math.cos(giro)*.061,giro+l*ang)
-  poner('caja',mercado?0x253741:cap?0x5a5145:0x5a3424,-l*w*.50,h*.5,0,w*.991,h,.071)
+  poner('caja',mercado?0x4d372e:cap?0x5a5145:0x5a3424,-l*w*.50,h*.5,0,w*.991,h,.071)
   if(!detalle)continue
   if(cap){
    for(const alto of [.587,1.52,2.42]){

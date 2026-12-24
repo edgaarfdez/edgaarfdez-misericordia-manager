@@ -153,7 +153,9 @@ export function poniente41(b){
   if(i===n-1||Math.hypot(q[0]-x,q[1]-z)>3.2)continue
   const Y=terr(...q)+A,P=(t,h)=>[x+(q[0]-x)*t,y+(Y-y)*t+h,z+(q[1]-z)*t];viga(b,P(0,.1),P(1,.1),.18,.16,HO);viga(b,P(0,.74),P(1,.74),.2,.12,HC)
   // Aros enlazados entre los dos largueros
-  const N=Math.max(2,Math.round(Math.hypot(q[0]-x,q[1]-z)/.52));for(let k=0;k<N;k++)for(let j=0;j<8;j++){const c=g=>P((k+.5+Math.cos(g)*.5)/N,.43+Math.sin(g)*.26);viga(b,c(j*Math.PI/4),c((j+1)*Math.PI/4),.09,.07,HC)}
+  const L=Math.hypot(q[0]-x,q[1]-z)||1,N=Math.max(2,Math.round(L/.52)),nx=-(q[1]-z)/L*.045,nz=(q[0]-x)/L*.045
+  for(let k=0;k<N;k++)for(let j=0;j<8;j++){const c=(g,r,s)=>{const [u,v,w]=P((k+.5+Math.cos(g)*.5*r)/N,.43+Math.sin(g)*.26*r);return [u+nx*s,v,w+nz*s]},g=j*Math.PI/4,h=g+Math.PI/4
+   for(const s of [-1,1])b.quad(c(g,.76,s),c(h,.76,s),c(h,1.06,s),c(g,1.06,s),HC);b.quad(c(g,.76,-1),c(g,.76,1),c(h,.76,1),c(h,.76,-1),HO)}
  }
  // Escollera al pie: bloques que siguen el talud del terreno
  const r=v=>{const s=Math.sin(v*127.1+311.7)*43758.5453;return s-Math.floor(s)},K=[0x8f8b82,0x7d7a73,0xa09b90,0x6d6a64,0x86827a],F=5,W=i=>{const q=p[Math.min(i+1,n-1)],o=p[Math.max(0,i-1)],l=Math.hypot(q[0]-o[0],q[1]-o[1])||1;return [(q[1]-o[1])/l,-(q[0]-o[0])/l]}

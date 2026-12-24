@@ -307,17 +307,17 @@
  },
  {
   "modelo": "orilla_suelo",
-  "triangulos_origen": 160847,
-  "triangulos_glb": 159878,
+  "triangulos_origen": 173569,
+  "triangulos_glb": 172600,
   "materiales": 21,
   "dimensiones_m": [
-   415.37,
+   774.83,
    24.06,
    409.02
   ],
   "error_caja_m": 0.0,
   "posicion_juego": [
-   72.6,
+   -107.13,
    0,
    94.51
   ],
@@ -343,19 +343,19 @@
  },
  {
   "modelo": "orilla_paseo",
-  "triangulos_origen": 29434,
-  "triangulos_glb": 29098,
-  "materiales": 17,
+  "triangulos_origen": 83188,
+  "triangulos_glb": 82572,
+  "materiales": 22,
   "dimensiones_m": [
-   328.24,
-   7.19,
-   220.16
+   765.79,
+   16.15,
+   288.45
   ],
   "error_caja_m": 0.0,
   "posicion_juego": [
-   116.75,
+   -102.02,
    0,
-   192.93
+   158.78
   ],
   "osm": null
  },

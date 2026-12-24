@@ -1,0 +1,142 @@
+{
+"ok": {
+"vuelve_a_iso": true,
+"sin_reinicio": true,
+"conserva_posicion": true,
+"sin_atravesar": true,
+"contraste_escena": true,
+"fov_configurable": true,
+"sin_errores": true
+},
+"vuelta_iso": {
+"modo": "no",
+"min": 723.7999999999965,
+"hijos": 64,
+"marca": true
+},
+"vuelta_pie": {
+"modo": "si",
+"desvio": 0,
+"min": 725.7999999999947,
+"hijos": 68,
+"marca": true
+},
+"inicio": {
+"min": 721.8499999999983,
+"hijos": 68,
+"marca": true
+},
+"piezas_contraste": 132,
+"contraste": [],
+"giros": [
+[
+"capilla",
+0,
+0.46,
+3.62
+],
+[
+"villa",
+0,
+2.42,
+3.62
+],
+[
+"talleres",
+0,
+1.26,
+3.62
+],
+[
+"cine",
+0,
+2.24,
+3.62
+],
+[
+"pazo",
+0,
+1.48,
+3.62
+],
+[
+"aulas",
+0,
+3.62,
+3.62
+],
+[
+"cruzroja",
+0,
+1.88,
+3.62
+],
+[
+"colegio",
+0,
+1.21,
+3.62
+],
+[
+"pergola",
+0,
+3.62,
+3.62
+],
+[
+"mercado",
+0,
+3.62,
+3.62
+],
+[
+"praza",
+0,
+0.46,
+3.62
+]
+],
+"finos": [
+[
+"villa",
+12,
+"Orilla_cierres",
+2.17,
+3.62
+],
+[
+"pergola",
+15,
+"Orilla_paseo",
+1.71,
+3.62
+]
+],
+"limites": {
+"fov": [
+45,
+90
+],
+"distancia": [
+1.4,
+9
+],
+"altura": [
+1.1,
+2.1
+],
+"hombro": [
+-0.6,
+0.6
+],
+"sensibilidad": [
+0.3,
+2.5
+]
+},
+"fov": [
+62,
+90
+],
+"errores": 0
+}
