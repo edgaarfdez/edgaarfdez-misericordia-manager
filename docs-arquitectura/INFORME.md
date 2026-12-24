@@ -15,7 +15,7 @@ Rama `claude/assets/viveiro-arquitectura`. Parte de `claude/revolucion-grafica-0
 
 ## Barrio de la Misericordia
 
-La orilla estaba protegida. La nueva orden la pone como prioridad 1. Interpretación aplicada: se cambian solo la arquitectura y el asiento de 22 inmuebles de la avenida y del colegio. Terreno, calles, capilla, núcleo del barrio y puente son idénticos, objeto a objeto, a 0.38.1. La lista está en `audit/urbano/ambito.json > autorizado39`. Está en un commit aparte, reversible.
+La orilla estaba protegida. La nueva orden la pone como prioridad 1. Interpretación aplicada: se cambian solo la arquitectura y el asiento de 22 inmuebles de la avenida y del colegio. Terreno, calles, capilla, núcleo del barrio y puente son idénticos, objeto a objeto, a 0.38.1. La lista está en `audit/urbano/ambito.json > autorizado39`. Está en un commit aparte (00a08c8).
 
 De los 25 inmuebles de esa orilla, 20 tenían defectos de asiento en la auditoría de altimetría. Ahora hay 23 correctos, 1 leve y 1 pendiente de comprobar a mano (219485064).
 
@@ -72,7 +72,7 @@ Caminando por el casco (3.031 pasos medidos en Node, sin tarjeta gráfica), el p
 ## Límites
 
 - Huecos, colores de medianera y revoco de los lados sin foto son inferidos.
-- Las fotos del Catastro son antiguas. Un edificio reformado después puede no coincidir.
+- Las fotos del Catastro no llevan fecha y pueden tener años. Un edificio reformado después puede no coincidir.
 - Los nombres de comercio vienen de OpenStreetMap y pueden estar desfasados.
 - La cubierta de cada edificio no se ha medido: la pendiente es la del modelo. Quedan sin hacer el tejado del conservatorio, el del cine y algunas terrazas de terracota vistas en la ortofoto.
 - La vista de la ortofoto centrada en las celdas A y B no se pudo consultar.

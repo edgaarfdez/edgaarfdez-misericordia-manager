@@ -29,4 +29,4 @@ No cambian simulación, red peatonal, tráfico, guardado, terreno ni calles.
 
 ## Volver atrás
 
-Cada bloque es un commit. El del Barrio de la Misericordia se puede revertir solo, junto con la excepción de `ambito.json`.
+Cada bloque es un commit. En el del Barrio de la Misericordia (00a08c8), `tramos.js` revierte limpio; `ambito.json` y `urbano.test.mjs` dan conflicto y hay que ajustarlos a mano. No se ha probado el juego en ese estado.
