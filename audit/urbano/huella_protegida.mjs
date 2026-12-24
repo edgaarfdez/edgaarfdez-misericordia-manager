@@ -35,7 +35,9 @@ function mete(raizObj,nombre){
    for(let i=0;i<total;i+=3){
     const q=[0,1,2].map(k=>{const j=g?g.getX(i+k):i+k;v.fromBufferAttribute(p,j).applyMatrix4(M);return [v.x,v.y,v.z,c?c.getX(j):0,c?c.getY(j):0,c?c.getZ(j):0]})
     if(!protegido((q[0][0]+q[1][0]+q[2][0])/3,(q[0][2]+q[1][2]+q[2][2])/3))continue
-    const G=Z40.some(P=>dentro(P,(q[0][0]+q[1][0]+q[2][0])/3,(q[0][2]+q[1][2]+q[2][2])/3))?'zona40/'+N:N
+    const cz=(q[0][2]+q[1][2]+q[2][2])/3
+    // 0.41: orilla de la Misericordia autorizada; el puente (z ≥ 303) se firma aparte y debe seguir idéntico
+    const G=cz<303?'zona41/'+N:Z40.some(P=>dentro(P,(q[0][0]+q[1][0]+q[2][0])/3,(q[0][2]+q[1][2]+q[2][2])/3))?'zona40/'+N:N
     if(!grupos.has(G))grupos.set(G,[])
     grupos.get(G).push(q.map(w=>w.map(t=>Math.round(t*1e4)).join()).join(';'))
    }

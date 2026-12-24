@@ -8,7 +8,7 @@ import {edificios41,ROTULOS} from './edificios41'
 import {U} from '../grafico/comun.js'
 export function orilla41(batch,sectorizar){
  const g=new T.Group();g.name='Orilla_Misericordia';const red=[]
- const lote=(nombre,f,celda,{sombra=true,...o}={})=>{const b=batch({modelo:true,contexto:'mise',...o});f(b);const m=b.mesh();m.name=nombre;m.castShadow=sombra;m.userData.suelo='mise41';if(!m.geometry.attributes.position.count)return;g.add(sectorizar(m,celda));return m}
+ const lote=(nombre,f,celda,{sombra=true,...o}={})=>{const b=batch({modelo:true,contexto:'mise',...o});f(b);const m=b.mesh();m.name=nombre;m.castShadow=sombra;m.userData.suelo=/suelo|bordillos/.test(nombre)?'mise41':'mise41-alzado';if(!m.geometry.attributes.position.count)return;g.add(sectorizar(m,celda));return m}
  lote('Orilla_suelo',pavimento41,24,{sombra:false,giro:giro41});lote('Orilla_bordillos',b=>{bordillos41(b);parterres41(b)},30,{sombra:false})
  lote('Orilla_edificios',edificios41,20);lote('Orilla_cierres',b=>cierres41(b,red),20);lote('Orilla_paseo',paseo41,24);lote('Orilla_mobiliario',b=>{mobiliario41(b);postes41(b)},20)
  // Barrera sin dibujo: solo la usa la colisión a pie
@@ -48,7 +48,7 @@ function placas(){
  for(const [texto,o,r,w,h,{fondo,tinta='#fff',fuente='700 104px Arial',dibujo,av=.03}] of ROTULOS){
   const H=Math.min(190,Math.max(90,Math.round(1024*h/w))),ancho=Math.min(W,Math.round(H*w/h));if(fila+H>2040)break
   if(fondo){x.fillStyle=fondo;x.fillRect(0,fila,ancho,H)}
-  x.save();x.translate(ancho/2,fila+H/2);if(dibujo)dibujo(x,ancho,H);else{x.font=fuente.replace(/\d+px/,Math.round(H*.72)+'px');x.fillStyle=tinta;const m=x.measureText(texto).width,s=Math.min(1.6,(ancho*.94)/m);x.scale(s,1);x.fillText(texto,0,H*.04)}x.restore()
+  x.save();x.translate(ancho/2,fila+H/2);if(dibujo)dibujo(x,ancho,H);else{x.font=fuente.replace(/\d+px/,Math.round(H*.72)+'px');x.fillStyle=tinta;const m=x.measureText(texto)?.width||1,s=Math.min(1.6,(ancho*.94)/m);x.scale(s,1);x.fillText(texto,0,H*.04)}x.restore()
   cara(o,r,w,h,.5/W,1-(fila+H-.5)/2048,(ancho-.5)/W,1-(fila+.5)/2048,av);fila+=H+8
  }
  const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setAttribute('normal',new T.Float32BufferAttribute(n,3));G.setAttribute('uv',new T.Float32BufferAttribute(uv,2))

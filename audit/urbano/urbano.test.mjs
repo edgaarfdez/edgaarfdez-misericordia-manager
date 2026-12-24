@@ -33,12 +33,12 @@ test('Misericordia y puente idénticos a la referencia, salvo la arquitectura au
  // Excepción nominal en ambito.json > autorizado39: cualquier otro objeto o archivo distinto sigue siendo un fallo.
  const f=path.join(mkdtempSync(path.join(tmpdir(),'urb-')),'p.json')
  execFileSync(process.execPath,['--max-old-space-size=6000','audit/urbano/huella_protegida.mjs',f])
- const a=JSON.parse(readFileSync('audit/urbano/protegida40.json')),b=JSON.parse(readFileSync(f))
- const {autorizado39:si,autorizado40:si40}=JSON.parse(readFileSync('audit/urbano/ambito.json')),libre=k=>k.startsWith('zona40/')||si.inmuebles.includes(/^inmueble (\S+)/.exec(k)?.[1])||si.objetos.includes(k.split('/')[0])
+ const a=JSON.parse(readFileSync('audit/urbano/protegida41.json')),b=JSON.parse(readFileSync(f))
+ const {autorizado39:si,autorizado40:si40,autorizado41:si41}=JSON.parse(readFileSync('audit/urbano/ambito.json')),libre=k=>k.startsWith('zona40/')||si41.objetos.includes(k)||si.inmuebles.includes(/^inmueble (\S+)/.exec(k)?.[1])||si.objetos.includes(k.split('/')[0])
  const quita=(o,f)=>Object.fromEntries(Object.entries(o).filter(([k])=>!f(k)))
  assert.deepEqual(quita(b.objetos,libre),quita(a.objetos,libre))
  const h=JSON.parse(readFileSync('audit/urbano/protegida.json')).archivos,ref=JSON.parse(readFileSync('audit/grafico38/protegida.json'))
- for(const k in h)if(!ref.archivosConCambioGrafico.includes(k)&&!si.archivos.includes(k)&&!si40.archivos.includes(k))assert.equal(createHash('sha256').update(readFileSync(k)).digest('hex'),h[k],k)
+ for(const k in h)if(!ref.archivosConCambioGrafico.includes(k)&&!si.archivos.includes(k)&&!si40.archivos.includes(k)&&!si41.archivos.includes(k))assert.equal(createHash('sha256').update(readFileSync(k)).digest('hex'),h[k],k)
 })
 
 // ---- Fase 2

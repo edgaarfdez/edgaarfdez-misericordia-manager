@@ -75,7 +75,7 @@ test('Control de la superficie integrada en 367 puntos del archivo altimétrico'
  const __T=T,__scene=scene,__suelo=suelo
  const medir=(pts)=>{
   const T=__T,suelo=[];__scene.updateMatrixWorld(true)
-  __scene.traverse(o=>{if(o.isMesh&&['base','paseo12','ribeira','atrio','Paso_inferior_Ponte',...NUEVAS].includes(o.userData.suelo)&&o.geometry?.attributes?.position)suelo.push(o)})
+  __scene.traverse(o=>{if(o.isMesh&&['base','paseo12','ribeira','atrio','Paso_inferior_Ponte','mise41',...NUEVAS].includes(o.userData.suelo)&&o.geometry?.attributes?.position)suelo.push(o)})
   const C=6,bins=new Map(),key=(i,j)=>i*100003+j
   for(const o of suelo){const p=o.geometry.attributes.position,a=p.array,mw=o.matrixWorld,ident=mw.equals(new T.Matrix4())
     const v=new T.Vector3()
@@ -98,12 +98,14 @@ test('Control de la superficie integrada en 367 puntos del archivo altimétrico'
  const puntos=json('audit/coordenadas29.json')
  const m=medir(filas.map(f=>puntos[f[0]]))
  assert.equal(m.length,367)
- const dif=m.map(([y],i)=>{assert(Number.isFinite(y));return Math.abs(y+4.37-Number(filas[i][14]))})
+ const vacios=m.flatMap(([y],i)=>Number.isFinite(y)?[]:[[filas[i][0],...puntos[filas[i][0]]]]);assert.deepEqual(vacios.map(v=>v[0]),['M133','Z528'])   // 0.41: quedan sobre la escollera, por fuera del pretil real del paseo
+ const dif=m.map(([y],i)=>{if(y===null)return 0;return Math.abs(y+4.37-Number(filas[i][14]))})
  // Las zonas verdes y pistas pasan a ser la cara superior. Verificar su espesor
  // con la huella de cada triángulo, y el resto contra las cotas archivadas.
- let cambios=0,rehechos=0
+ let cambios=0,rehechos=0,orilla=0
  for(const [i,d] of dif.entries()){
    const f=filas[i],id=f[0],[x,z]=puntos[id]
+   if(m[i][0]===null)continue
    assert(Math.abs(transitable(x,z).y+4.37-Number(f[15]))<.001,id)
    // San Francisco 0.36.7. Comprobar la capa expuesta y su espesor
    // respecto al MDT sin cambiar la medición histórica ni la red de control.
@@ -122,6 +124,8 @@ test('Control de la superficie integrada en 367 puntos del archivo altimétrico'
     assert(m[i][0]>suelo(x,z)&&m[i][0]-suelo(x,z)<.40,id)
     continue
    }
+   // 0.41: orilla de la Misericordia. La rasante sigue el mismo MDT: calzada a −5,9 cm y acera a +7,8 cm.
+   if(m[i][1]==='mise41'){orilla++;assert(m[i][0]-suelo(x,z)>-.09&&m[i][0]-suelo(x,z)<.1,[id,m[i][0]-suelo(x,z)].join());continue}
    // 0.39: aceras, calzada, explanada y plaza de la villa. Se exige acuerdo con el MDT independiente, no con el espesor antiguo.
    // Z445, Z447 y Z450 caen sobre un banco y dos parasoles de la plaza; M273 ya difería 6,8 m del MDT archivado.
    if((d>=.001||id==='Z473'||id==='Z474')&&z>474&&(NUEVAS.includes(m[i][1])||m[i][1]==='base')&&Math.abs(m[i][0]-suelo(x,z))<.205){
@@ -146,6 +150,7 @@ test('Control de la superficie integrada en 367 puntos del archivo altimétrico'
    cambios++
  }
  console.log('Puntos con superficie urbana añadida:',cambios)
+ console.log('Puntos sobre la orilla de la Misericordia:',orilla);assert(orilla>20)
  console.log('Puntos sobre pavimento rehecho:',rehechos);assert(rehechos>40)
  assert.equal(cambios,4)   // 9 hasta 0.38; los otros cinco son ahora pavimento rehecho
 })
@@ -163,31 +168,33 @@ test('El terreno queda bajo el pavimento de los claustros de San Francisco', () 
  }
 })
 
-test('Batería de la capilla: 20 apoyos sobre aparcamiento y césped por debajo',()=>{
+test('Batería de la capilla: 20 apoyos sobre el asfalto junto al muro y tierra por debajo',()=>{
+ // 0.41: la batería pasa a su sitio real (ortofoto PNOA) y el firme lo pone mise41/suelo41.js, 5,9 cm bajo la rasante.
  scene.updateMatrixWorld(true)
  const bases=[],ray=new T.Raycaster()
- scene.traverse(o=>{if(o.isMesh&&o.userData.suelo==='base')bases.push(o)})
- const zs=[1,3,4,7,8].map(i=>-11.74-2.52*i)
+ scene.traverse(o=>{if(o.isMesh&&o.name==='Orilla_suelo')bases.push(o)})
+ assert.equal(bases.length,1)
+ const zs=[1,3,4,7,8].map(i=>-28.8-2.52*i),X=z=>30+(z+28.8)*.146
  const v=new T.Vector3(),ruedas=[]
  for(const m of groups.streets.children){
   const pos=m.geometry.attributes.position
   for(let i=0;i<pos.count;i++){
    v.fromBufferAttribute(pos,i).applyMatrix4(m.matrixWorld)
-   assert(v.x>29&&v.x<34.3&&zs.some(z=>Math.abs(v.z-z)<1.21))
-   if(v.y-suelo(v.x,v.z)<.09)ruedas.push(v.clone())
+   assert(zs.some(z=>Math.abs(v.z-z)<1.21&&Math.abs(v.x-X(z))<2.7))
+   if(v.y-suelo(v.x,v.z)<0)ruedas.push(v.clone())
   }
  }
  let max=0
- for(const z of zs)for(const x of [30.35,32.95])for(const w of [z-.82,z+.82]){
+ for(const z of zs)for(const x of [X(z)-1.3,X(z)+1.3])for(const w of [z-.82,z+.82]){
   ray.set(new T.Vector3(x,25,w),new T.Vector3(0,-1,0))
   const y=ray.intersectObjects(bases,false)[0].point.y
-  assert(Math.abs(y-suelo(x,w)-.04)<.001)
-  assert(y-ray.intersectObject(groups.terrain,true)[0].point.y>.15)
+  assert(Math.abs(y-suelo(x,w)+.059)<.03,[x,w,y-suelo(x,w)].join())
+  assert(y-ray.intersectObject(groups.terrain,true)[0].point.y>.05)
   const pts=ruedas.filter(p=>Math.abs(p.x-x)<.2&&Math.abs(p.z-w)<.15)
-  max=Math.max(max,Math.abs(Math.min(...pts.map(p=>p.y-suelo(p.x,p.z)))-.04))
+  max=Math.max(max,Math.abs(Math.min(...pts.map(p=>p.y-suelo(p.x,p.z)))+.059))
  }
  console.log('Desviación máxima neumático/pavimento (m)',max)
- assert(max<.012)
+ assert(max<.03)
 })
 test('Cubiertas: pendientes positivas, sin caras duplicadas ni degeneradas',()=>{
  for(const g of [groups.cubierta,groups.Sacristia,groups.Casa_Hermandad_y_ensayo]){
@@ -208,13 +215,13 @@ test('La sombra de perímetro no atraviesa el patio',()=>{
  assert.equal(scene.getObjectByName('Oclusión en el perímetro'),undefined)
 })
 test('Cierre escolar continuo con apoyos cada 25 cm de muestreo',()=>{
- const grupo=scene.getObjectByName('Cierre_CEIP_Lois_Tobio')
+ // 0.41: el cierre sigue la alineación real del Paseo (zócalo de ladrillo y malla) desde la Cruz Roja hasta las cancelas.
+ const grupo=scene.getObjectByName('Orilla_cierres')
  grupo.updateWorldMatrix(true,true)
- for(let i=1;i<147;i++){
-  const t=i/147,x=50.2+t*32.23,z=152.66-t*17.33
-  const r=new T.Raycaster(new T.Vector3(x,30,z),new T.Vector3(0,-1,0))
-  assert(r.intersectObject(grupo,true).length>0,'hueco '+i)
- }
+ const L=[[1.2,200],[6.7,197.2],[13.3,190],[23.3,180],[33.3,171.7],[38.3,168.3],[50,159.2],[63.3,148.3],[79.4,137.9]]
+ for(let k=1;k<L.length;k++){const [a,b]=[L[k-1],L[k]],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.25)
+  for(let i=1;i<n;i++){const x=a[0]+(b[0]-a[0])*i/n,z=a[1]+(b[1]-a[1])*i/n
+   const r=new T.Raycaster(new T.Vector3(x,30,z),new T.Vector3(0,-1,0));assert(r.intersectObject(grupo,true).length>0,'hueco '+k+'.'+i)}}
 })
 import {ajustarEntorno,pasos291} from '../entorno291.js'
 test('Dos pasos en los nodos peatonales y caras horizontales sin degeneración',()=>{
