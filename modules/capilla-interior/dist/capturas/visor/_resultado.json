@@ -1,0 +1,29 @@
+{
+ "tLoad": 3856,
+ "steps": [
+  "01_iso_seccion",
+  "02_sin_bovedas",
+  "03_tejado",
+  "04_interior",
+  "05_noche",
+  "06_retablo",
+  "06b_ecce_homo",
+  "06c_clemencia",
+  "07_pano1",
+  "08_pano2",
+  "09_iso_sin_muros",
+  "10_seleccion"
+ ],
+ "info": "Pavimento presbiterioPavimento · estimadoPresbiterio elevado un peldaño (≈0,15 m) desde la línea de la reja; tarima del altar estimada.id: pavimento-presbiterio",
+ "state": {
+  "stats": {
+   "triangles": 370044,
+   "meshes": 276,
+   "vertices": 275236,
+   "materials": 44,
+   "pieces": 60
+  },
+  "calls": 199
+ },
+ "errors": []
+}
