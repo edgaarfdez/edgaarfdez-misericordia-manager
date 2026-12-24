@@ -26,7 +26,8 @@ test('La luz cambia sin saltos a lo largo de las 24 horas',()=>{
  let p
  for(let h=0;h<=24;h+=1/30){
   const q=paleta(sol(dia('2027-03-25'),h).alt)
-  if(p)for(const k of ['cenit','horizonte','halo','sol'])for(let i=0;i<3;i++)assert.ok(Math.abs(q[k][i]-p[k][i])<.14,k+' '+h)
+  // Paso de dos minutos. Cielo en radiancia; el sol va en irradiancia y se compara por la radiancia que deja en un blanco (E/π)
+  if(p)for(const k of ['cenit','horizonte','halo','sol'])for(let i=0;i<3;i++)assert.ok(Math.abs(q[k][i]-p[k][i])/(k==='sol'?Math.PI:1)<.14,k+' '+h)
   if(p)assert.ok(Math.abs(Math.log(q.exposicion/p.exposicion))<.1,'exposición '+h)
   p=q
  }

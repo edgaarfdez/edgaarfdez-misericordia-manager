@@ -11,8 +11,10 @@ import {hornearOndas,recompilarAgua} from './agua.js'
 import {crearArbolado} from './arboles.js'
 import {resolver} from './presets.mjs'
 import {instalarFocos} from './focos.js'
+import {crearRitmo} from './ritmo.mjs'
 // Invierno, primavera, verano y otoño: tinte moderado sobre el color de cada copa y pradera
 const TINTE=[[.98,.86,.74],[1.02,1.08,.86],[.98,1.02,.90],[1.34,.92,.58]]
+const FIJA=typeof location!=='undefined'&&location.hash.includes('captura') // capturas y pruebas: resolución constante
 const MENU={fecha:new Date(Date.UTC(2027,2,25)),hora:18.6,nubes:.30,lluvia:0,clima:0,viento:.25}
 export function motor(renderer,scene,{suelo}){
  renderer.shadowMap.type=T.BasicShadowMap // el filtrado de penumbra lo hace el material
@@ -26,7 +28,7 @@ export function motor(renderer,scene,{suelo}){
  const lote={cerca:{x:1e9,z:0,h:0},lejos:{x:1e9,z:0,h:0}},dirS=new T.Vector3()
  let abierto=0,sucias=true,ultimaS=-1e9,ultimoEquipo=-1e9,hijos=0,ajustes=resolver('high')
  const b1=new T.Vector3(),b2=new T.Vector3(),arriba=new T.Vector3(0,1,0),centro=new T.Vector3()
- const RANGO=1000
+ const RANGO=1000,ritmo=crearRitmo();let previo=0
  function encajar(l,mem,x,y,z,medio,tam){
   // Centro ajustado a la malla de téxeles: la sombra no tiembla al desplazar la cámara
   medio=Math.pow(1.18,Math.ceil(Math.log(medio)/Math.log(1.18)))
@@ -77,7 +79,7 @@ export function motor(renderer,scene,{suelo}){
   U.sombraMovil38.value=w;renderer.setRenderTarget(dest);scene.overrideMaterial=p;scene.background=bg;scene.environment=env;renderer.shadowMap.needsUpdate=su
  }
  function ajustar(q,op={}){
-  ajustes=resolver(q,op);Object.assign(calidad,ajustes.calidad)
+  ajustes=resolver(q,op);Object.assign(calidad,ajustes.calidad);ritmo.reiniciar()
   calidadLuz.faroles=[1,2,3,4][calidad.nivel];calidadLuz.muestras=[4,4,10,18][calidad.sombras]||4
   renderer.shadowMap.enabled=calidad.sombras>0
   const tc=[0,1024,2048,4096][calidad.sombras],tl=[0,1024,2048,2048][calidad.sombras]
@@ -89,7 +91,8 @@ export function motor(renderer,scene,{suelo}){
   return ajustes
  }
  // Se llama una vez por fotograma antes de dibujar
- function fotograma(ahora,dt,{j,min,menu,interior,reducido,x,z,radio,v,persp,ojo,rango,personas,interiorAbierto}){
+ function fotograma(ahora,dt,{j,min,menu,interior,reducido,x,z,radio,v,persp,ojo,rango,personas,interiorAbierto,seguido}){
+  if(ajustes.adaptable&&!FIJA)ritmo.medir(ahora,ahora-previo,seguido);previo=ahora
   cielo.actualizar(menu||!j?MENU:j,menu?0:min??0,dt,reducido)
   if(ahora-ultimoEquipo>600||scene.children.length!==hijos){equiparEscena(scene);ultimoEquipo=ahora;hijos=scene.children.length}
   if(actualizarFaroles())sucias=sucias||false
@@ -105,8 +108,8 @@ export function motor(renderer,scene,{suelo}){
   sombras(ahora,{x,z,radio,persp,ojo});moviles(personas,{x,z,radio})
   return cambio
  }
- const pintar=(camera,metros)=>post.pintar(scene,camera,{exp:estado.exposicion,night:estado.noche,metros})
+ const pintar=(camera,metros)=>post.pintar(scene,camera,{escala:ajustes.adaptable&&!FIJA?ritmo.escala:1,exp:estado.exposicion,night:estado.noche,metros})
  return {cerca,lejos,hemi,estado,ajustar,fotograma,pintar,cielo,post,arbolado,get mapas(){return mapas},ensuciar(){sucias=true},get ajustes(){return ajustes},
-  informe(){const t=texturasActuales();return {texturas:t&&{lado:t.n,ms:Math.round(t.ms),MB:+(t.bytes/1048576).toFixed(1)},mapasMB:+(mapas.bytes/1048576).toFixed(1),postMB:+(post.bytes/1048576).toFixed(1),
+  informe(){const t=texturasActuales();return {escala:ritmo.escala,texturas:t&&{lado:t.n,ms:Math.round(t.ms),MB:+(t.bytes/1048576).toFixed(1)},mapasMB:+(mapas.bytes/1048576).toFixed(1),postMB:+(post.bytes/1048576).toFixed(1),
    sombrasMB:+([cerca,lejos].reduce((s,l)=>s+(l.shadow.map?l.shadow.mapSize.x**2*8:0),0)/1048576).toFixed(1),faroles:totalFaroles(),arbolado:arbolado.total,calidad:{...calidad},estado:{...estado,dirLuz:estado.dirLuz?.toArray()}}}}
 }

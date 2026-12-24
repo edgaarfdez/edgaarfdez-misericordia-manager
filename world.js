@@ -516,7 +516,7 @@ export function world(canvas, onSelect, marker) {
     if(roofs.update(dt,{a,elev:e})){grafico.ensuciar();wake()}
     const detalle=sincronizarCapilla(roofs.activo('capilla'),night,level)
     canvas.dataset.interior=detalle?'modulo':'base'
-    grafico.fotograma(t,dt,{j:ambiente.objetivo,min:ambiente.min,menu,interior:inside,reducido:reduce,x:f.x,z:f.z,radio:f.radius,v,rango:range,personas:peaton?.grupo,persp,ojo:activa.position,interiorAbierto:chapelOpen||roofs.activo("santa-maria")})
+    grafico.fotograma(t,dt,{j:ambiente.objetivo,min:ambiente.min,menu,interior:inside,reducido:reduce,x:f.x,z:f.z,radio:f.radius,v,rango:range,personas:peaton?.grupo,persp,ojo:activa.position,interiorAbierto:chapelOpen||roofs.activo("santa-maria"),seguido:consecutive&&!menu})
     motionLOD(interactive);
     if (interactive) {
       interactive = dirty && !reduce && !peaton?.enRuta;

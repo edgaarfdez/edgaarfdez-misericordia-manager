@@ -112,7 +112,7 @@ export function crearPost(renderer){
  function preparar(w,h){
   const q=calidad.post,f=[w,h,q,calidad.nivel].join();if(f===firma)return
   firma=f;liberar();ancho=w;alto=h
-  hdr=rt(w,h,{depthBuffer:true,samples:q>=1?4:2})
+  hdr=rt(w,h,{depthBuffer:true,samples:q>2?4:q>=1&&renderer.getPixelRatio()<1.3?4:2}) // en pantallas densas bastan dos muestras más el suavizado final
   hdr.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType)
   ldr=rt(w,h,{type:T.UnsignedByteType})
   if(q>=2){const k=.5;aoA=rt(w*k|0,h*k|0);aoB=rt(w*k|0,h*k|0);aoZ=rt(w*k|0,h*k|0,{format:T.RedFormat,type:T.FloatType,minFilter:T.NearestFilter,magFilter:T.NearestFilter})}
@@ -123,8 +123,8 @@ export function crearPost(renderer){
   mFin.needsUpdate=true
  }
  const dib=(m,d)=>{tri.material=m;renderer.setRenderTarget(d);renderer.render(escena,cam)}
- function pintar(scene,camera,{exp=.7,night=0,destino=null,metros=60}={}){
-  const w=renderer.domElement.width,h=renderer.domElement.height
+ function pintar(scene,camera,{exp=.7,night=0,destino=null,metros=60,escala=1}={}){
+  const w=Math.round(renderer.domElement.width*escala),h=Math.round(renderer.domElement.height*escala)
   preparar(w,h)
   const tono=renderer.toneMapping,sombra=renderer.shadowMap.enabled;renderer.toneMapping=T.NoToneMapping
   renderer.setRenderTarget(hdr);renderer.render(scene,camera)

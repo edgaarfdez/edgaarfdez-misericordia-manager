@@ -24,7 +24,7 @@ export function resolver(q,op={}){
  const nivel=propio?Math.round((r.texturas38+r.post38+r.reflejos38)/3):NIVEL[q]??2
  return {q,...r,nivel,
   calidad:{nivel,texturas:r.texturas38,sombras:r.sombras38,reflejos:r.reflejos38,vegetacion:r.vegetacion38,post:r.post38},
-  escala:[.8,.9,1,1][r.resolucion38],tope:[900e3,1.5e6,2.6e6,8.4e6][r.resolucion38],dpr:[1,1.25,1.5,2][r.resolucion38],
+  escala:[.8,.9,1,1][r.resolucion38],adaptable:Number(op.adaptable38??1)>0,tope:[900e3,1.4e6,2.2e6,8.4e6][r.resolucion38],dpr:[1,1.25,1.5,2][r.resolucion38],
   // Detalle completo de fachada: distancia al centro y zoom máximo a los que se conserva
-  fino:[[95,130],[150,240],[260,460],[1e4,1e4]][r.distancia38],alcance:[1,1.1,1.25,1.5][r.distancia38]}
+  fino:[[95,130],[150,220],[240,330],[1e4,1e4]][r.distancia38],alcance:[1,1.1,1.25,1.5][r.distancia38]}
 }

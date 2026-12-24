@@ -19,6 +19,8 @@ export function opciones38({prefs,field,game,settings,open,id,t}){
   const s=field(tr(nombre),prefs[k]??PERFILES.high[k],'select',valores.map((v,i)=>[i,tr(v)]))
   s.dataset.id=k;s.onchange=()=>{prefs[k]=Number(s.value);aplicar()}
  }
+ const ad=field(t('Resolución adaptable','Resolución adaptable'),Number(prefs.adaptable38??1),'select',[[1,t('Sí','Si')],[0,t('No','Non')]])
+ ad.dataset.id='adaptable38';ad.onchange=()=>{prefs.adaptable38=Number(ad.value);aplicar()}
  const cam=field(t('Cámara','Cámara'),prefs.camara38??'iso','select',[['iso',t('Isométrica','Isométrica')],['persp',t('Ciudad en perspectiva','Cidade en perspectiva')],['calle',t('A pie de calle','A pé de rúa')]])
  cam.dataset.id='camara38';cam.onchange=()=>{prefs.camara38=cam.value;settings();game.camara(cam.value)}
 }

@@ -176,8 +176,6 @@ export function material38(opciones={}){
  m.onBeforeCompile=s=>{
   sombreadores.set(m,s);repartir(s);s.uniforms.medias38=medias38;s.uniforms.actividad38=ocupacion38()
   s.vertexShader=VERT_P+'uniform vec3 solDir38;\n'+s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n'+VERT)
-   // El margen contra el autosombreado se aplica hacia el sol, sea cual sea la cara: hay cubiertas con el orden invertido
-   .replace('#include <shadowmap_vertex>',T.ShaderChunk.shadowmap_vertex.replace(/vec3 shadowWorldNormal = [^;]+;/,m=>m+'\nshadowWorldNormal*=dot(shadowWorldNormal,solDir38)<0.?-1.:1.;'))
   s.fragmentShader=s.fragmentShader
    .replace('#include <lights_pars_begin>','#include <lights_pars_begin>\n'+FRAG_P)
    .replace('#include <color_fragment>','#include <color_fragment>\n'+FRAG)

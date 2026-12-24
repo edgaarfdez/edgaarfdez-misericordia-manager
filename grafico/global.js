@@ -43,27 +43,32 @@ const SOMBRA=/* glsl */`
   vec2 pl=abs(det)>1e-14?vec2(ay.y*ax.z-ax.y*ay.z,ax.x*ay.z-ay.x*ax.z)/det:vec2(0.);pl=clamp(pl,vec2(-1.6),vec2(1.6));
   float g=6.2831853*ign38(gl_FragCoord.xy);vec2 px=1./tam;float n=float(MUESTRAS38);
   #if MUESTRAS38 > 5
+   float pen=1.6;int total=4;
+   if(metros<.24){ // vista próxima: penumbra según la distancia al objeto que tapa. De lejos la penumbra no llega a un téxel.
    float b=0.,k=0.,busca=clamp(.55/metros,2.,11.)*penumbra38;
    for(int i=0;i<BLOQ38;i++){vec2 o=vogel38(i,float(BLOQ38),g)*busca*px;float d=unpackRGBAToDepth(textureLod(m,c.xy+o,0.));if(d<c.z+min(0.,dot(o,pl))-.00004){b+=d;k+=1.;}}
    // Pleno sol o plena sombra: bastan cuatro muestras (conservan la sombra de un barrote fino). El filtro ancho solo se paga en la penumbra.
    bool borde=k>.5&&k<float(BLOQ38)-.5;
-   float dist=k>.5?(c.z-b/k)*sombra38.x:0.,pen=borde?clamp(dist*.015*penumbra38/metros,1.9,busca):1.7;
-   int total=borde?MUESTRAS38:4;
+   if(borde){pen=clamp((c.z-b/k)*sombra38.x*.015*penumbra38/metros,1.9,busca);total=MUESTRAS38;}}
   #else
    float pen=1.5;int total=MUESTRAS38;
   #endif
   float s=0.;n=float(total);
   for(int i=0;i<MUESTRAS38;i++){if(i>=total)break;vec2 o=vogel38(i,n,g)*pen*px;s+=step(c.z+min(0.,dot(o,pl)),unpackRGBAToDepth(textureLod(m,c.xy+o,0.)));}
   return s/n;}
- float solar38(vec4 a,vec4 b,DirectionalLightShadow A,DirectionalLightShadow B){
-  vec3 p=a.xyz/a.w,q=b.xyz/b.w,px=dFdx(p),py=dFdy(p),qx=dFdx(q),qy=dFdy(q);float s=1.;
+ float solar38(vec4 a,vec4 b,vec3 px,vec3 py,vec3 qx,vec3 qy,DirectionalLightShadow A,DirectionalLightShadow B){
+  vec3 p=a.xyz/a.w,q=b.xyz/b.w;float s=1.;
   vec2 e=abs(p.xy-.5);float dentro=max(e.x,e.y);
   if(dentro<.49&&p.z<1.)s=blanda38(directionalShadowMap[0],A.shadowMapSize,A.shadowBias,a,sombra38.y,px,py);
   else{vec2 f=abs(q.xy-.5);float d=max(f.x,f.y);if(d<.495&&q.z<1.)s=mix(blanda38(directionalShadowMap[1],B.shadowMapSize,B.shadowBias,b,sombra38.z,qx,qy),1.,smoothstep(.44,.495,d));}
   return s;}
  #endif
 `
-C.shadowmap_pars_fragment=C.shadowmap_pars_fragment.replace(/#endif\s*$/,'#endif\n'+SOMBRA)
+// Las coordenadas de sombra se calculan por píxel desde la posición del mundo: ocho interpolantes menos por vértice.
+const VARIA=/varying vec4 vDirectionalShadowCoord\[ NUM_DIR_LIGHT_SHADOWS \];/
+C.shadowmap_pars_vertex=C.shadowmap_pars_vertex.replace(VARIA,m=>'#ifndef GRAFICO38\n'+m+'\n#endif')
+C.shadowmap_vertex=C.shadowmap_vertex.replace(/vDirectionalShadowCoord\[ i \] = [^;]+;/,m=>'#ifndef GRAFICO38\n'+m+'\n#endif')
+C.shadowmap_pars_fragment=C.shadowmap_pars_fragment.replace(VARIA,m=>'#ifndef GRAFICO38\n'+m+'\n#else\nuniform mat4 directionalShadowMatrix[ NUM_DIR_LIGHT_SHADOWS ];\n#endif').replace(/#endif\s*$/,'#endif\n'+SOMBRA)
 C.lights_pars_begin=C.lights_pars_begin+'\n#ifdef GRAFICO38\n'+COMUN38+'\n#endif\n'
 const ini=C.lights_fragment_begin.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )'),fin=C.lights_fragment_begin.indexOf('#if ( NUM_RECT_AREA_LIGHTS > 0 )')
 const original=C.lights_fragment_begin.slice(ini,fin)
@@ -77,7 +82,10 @@ C.lights_fragment_begin=C.lights_fragment_begin.slice(0,ini)+`
  {
   getDirectionalLightInfo(directionalLights[0],directLight);
   #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 1
-   vec3 dl38=directLight.direction;solar38f=!receiveShadow?1.:dot(geometryNormal,dl38)<-.02?0.:solar38(vDirectionalShadowCoord[0],vDirectionalShadowCoord[1],directionalLightShadows[0],directionalLightShadows[1]);
+   vec3 ns38=(vec4(nonPerturbedNormal,0.)*viewMatrix).xyz;
+   vec4 sa38=directionalShadowMatrix[0]*vec4(mundo38+ns38*directionalLightShadows[0].shadowNormalBias,1.),sb38=directionalShadowMatrix[1]*vec4(mundo38+ns38*directionalLightShadows[1].shadowNormalBias,1.);
+   vec3 ax38=dFdx(sa38.xyz),ay38=dFdy(sa38.xyz),bx38=dFdx(sb38.xyz),by38=dFdy(sb38.xyz);
+   if(receiveShadow)solar38f=dot(geometryNormal,directLight.direction)<-.02?0.:solar38(sa38,sb38,ax38,ay38,bx38,by38,directionalLightShadows[0],directionalLightShadows[1]);
    if(pesoMovil38>.01&&receiveShadow){
     vec3 q=(matMovil38*vec4(mundo38+normalM38*.02,1.)).xyz;
     if(all(lessThan(abs(q.xy-.5),vec2(.49)))){
@@ -116,6 +124,12 @@ C.lights_fragment_begin=C.lights_fragment_begin.slice(0,ini)+`
  #endif
 #else
 `+original+'\n#endif\n'+C.lights_fragment_begin.slice(fin)
+// Piedra, revoco, teja o asfalto secos: el reflejo del cielo es tan ancho que coincide con su luz difusa. Se ahorra una lectura del mapa.
+C.lights_fragment_maps=C.lights_fragment_maps.replace('radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );',m=>`
+#if defined(GRAFICO38)&&defined(STANDARD)&&defined(ENVMAP_TYPE_CUBE_UV)
+ if(material.roughness>.72)radiance+=iblIrradiance*RECIPROCAL_PI;else
+#endif
+ `+m)
 // Oclusión del cielo por los edificios y rebote del suelo soleado sobre las fachadas en sombra
 C.aomap_fragment=C.aomap_fragment+`
 #ifdef GRAFICO38
