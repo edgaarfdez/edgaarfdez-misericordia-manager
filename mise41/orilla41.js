@@ -30,7 +30,7 @@ function entramado(red){
 }
 // Atlas de señales de tráfico y rótulos. Sin marcas comerciales ni emblemas protegidos.
 const CEL=128,COLS=16
-function placas(){
+export function placas(senales=SENALES,rotulos=ROTULOS,nombre='Orilla_senales_rotulos'){
  const W=CEL*COLS,c=document.createElement('canvas');c.width=W;c.height=2048;const x=c.getContext('2d');x.clearRect(0,0,W,2048);x.textAlign='center';x.textBaseline='middle'
  const tipos=['40','50','30','stop','prohibida','ceda','rotonda','paso','giro','cebra','dorso'],P=Math.PI,poli=(q,k)=>{x.fillStyle=k;x.beginPath();q.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fill()}
  const circ=(X,Y,r,k)=>{x.fillStyle=k;x.beginPath();x.arc(X,Y,r,0,7);x.fill()},ROJO='#b81f26',AZ='#1c5aa6'
@@ -44,10 +44,10 @@ function placas(){
   else if(t==='cebra'){x.fillStyle='#f2f2ee';x.fillRect(X-61,3,122,122);x.fillStyle=AZ;x.fillRect(X-58,6,116,116);poli([[X-44,108],[X+44,108],[X,26]],'#f4f4f0');x.fillStyle='#15171a';circ(X+3,50,6,'#15171a');x.fillRect(X-3,57,11,24);for(let j=-2;j<=2;j++)x.fillRect(X+j*13-4,95,8,9)}
   else circ(X,Y,60,'#a9adae')})
  const p=[],uv=[],n=[],cara=(o,r,w,h,u0,v0,u1,v1,av=.04)=>{const nx=Math.cos(r),nz=Math.sin(r),tx=nz,tz=-nx,Q=(a,y)=>[o[0]+tx*a+nx*av,o[1]+y,o[2]+tz*a+nz*av],A=Q(-w/2,0),B=Q(w/2,0),C=Q(w/2,h),D=Q(-w/2,h);p.push(...A,...B,...C,...A,...C,...D);uv.push(u0,v0,u1,v0,u1,v1,u0,v0,u1,v1,u0,v1);for(let i=0;i<6;i++)n.push(nx,0,nz)}
- for(const [X,Z,t,r] of SENALES){const i=tipos.indexOf(t),y=suelo(X,Z)+(t==='giro'?.75:2.12),d=t==='ceda'||t==='rotonda'?.8:.62,e=.5/W;cara([X,y,Z],r,d,d,i*CEL/W+e,1-CEL/2048+e,(i+1)*CEL/W-e,1-e);const D=tipos.length-1;cara([X,y,Z],r+Math.PI,d*.92,d*.92,D*CEL/W+e,1-CEL/2048+e,(D+1)*CEL/W-e,1-e,-.035)}
+ for(const [X,Z,t,r] of senales){const i=tipos.indexOf(t),y=suelo(X,Z)+(t==='giro'?.75:2.12),d=t==='ceda'||t==='rotonda'?.8:.62,e=.5/W;cara([X,y,Z],r,d,d,i*CEL/W+e,1-CEL/2048+e,(i+1)*CEL/W-e,1-e);const D=tipos.length-1;cara([X,y,Z],r+Math.PI,d*.92,d*.92,D*CEL/W+e,1-CEL/2048+e,(D+1)*CEL/W-e,1-e,-.035)}
  // Rótulos: una fila de 160 px por texto
  let fila=CEL+8
- for(const [texto,o,r,w,h,{fondo,tinta='#fff',fuente='700 104px Arial',dibujo,av=.03}] of ROTULOS){
+ for(const [texto,o,r,w,h,{fondo,tinta='#fff',fuente='700 104px Arial',dibujo,av=.03}] of rotulos){
   const H=Math.min(190,Math.max(90,Math.round(1024*h/w))),ancho=Math.min(W,Math.round(H*w/h));if(fila+H>2040)break
   if(fondo){x.fillStyle=fondo;x.fillRect(0,fila,ancho,H)}
   x.save();x.translate(ancho/2,fila+H/2);if(dibujo)dibujo(x,ancho,H);else{x.font=fuente.replace(/\d+px/,Math.round(H*.72)+'px');x.fillStyle=tinta;const m=x.measureText(texto)?.width||1,s=Math.min(1.6,(ancho*.94)/m);x.scale(s,1);x.fillText(texto,0,H*.04)}x.restore()
@@ -55,7 +55,7 @@ function placas(){
  }
  const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setAttribute('normal',new T.Float32BufferAttribute(n,3));G.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8
- const mat=new T.MeshStandardMaterial({map:t,alphaTest:.5,side:T.DoubleSide,roughness:.6,emissive:0xffffff,emissiveMap:t,emissiveIntensity:0}),m=new T.Mesh(G,mat);m.name='Orilla_senales_rotulos';m.userData.altimetria=true;m.userData.noColision=true
+ const mat=new T.MeshStandardMaterial({map:t,alphaTest:.5,side:T.DoubleSide,roughness:.6,emissive:0xffffff,emissiveMap:t,emissiveIntensity:0}),m=new T.Mesh(G,mat);m.name=nombre;m.userData.altimetria=true;m.userData.noColision=true
  m.onBeforeRender=()=>{mat.emissiveIntensity=U.luz38.value.x>.05?.12*U.luz38.value.x:0}
  return m
 }

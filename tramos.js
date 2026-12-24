@@ -1,4 +1,5 @@
 import {viejo41} from './mise41/ambito41'
+import {enFase2} from './fase2/ambito42'
 import {anotarCopa,anotarTronco} from './grafico/copas.mjs'
 import {suelo} from './altimetria'
 import {calle,grove} from './exterior'
@@ -281,7 +282,7 @@ export function export12(scene,batch,data){
 // Near-camera crowns. One shared cutout material, deterministic clusters.
 export function copas(){
  // 0.38: mismos pies y radios; el follaje lo dibuja grafico/arboles.js
- [...strip.trees,...grove].filter(([x,z])=>!viejo41(x,z)).forEach(([x,z,r])=>{const s=Math.sin(x*.88+z*.074),R=(r||(x>174&&z<66&&z>0?3.16:2.08)+s*.32),y=suelo(x,z);anotarCopa(x,y+2.4+R*.87,z,R,R*.86,R,s>.4?0x5f7c40:0x55733c);anotarTronco(x,y-.1,z,y+2.4+R*.7,.13+R*.035,R)})
+ [...strip.trees,...grove].filter(([x,z])=>!viejo41(x,z)&&!enFase2(x,z)).forEach(([x,z,r])=>{const s=Math.sin(x*.88+z*.074),R=(r||(x>174&&z<66&&z>0?3.16:2.08)+s*.32),y=suelo(x,z);anotarCopa(x,y+2.4+R*.87,z,R,R*.86,R,s>.4?0x5f7c40:0x55733c);anotarTronco(x,y-.1,z,y+2.4+R*.7,.13+R*.035,R)})
  return new T.Group()
 }
 function copasPrevias(){

@@ -158,12 +158,12 @@ export function muroValado(b, H, fine) {
 export const HUECOS = [
   [-130.2, -70.35, 478.6, 496.2],  // plaza sur (muelle), en rampa suave desde los jardines
   [-70.4, -61.0, 486.7, 490.25],   // túnel bajo el tablero
-  [-61.25, -31.0, 486.9, 491.6],   // salida norte en rampa suave
+  [-61.25, -46.0, 486.9, 491.6],   // salida norte: rampa corta hasta la explanada (0.42; ortofoto PNOA). Antes llegaba a x = -31
 ]
 // Caras del estribo medidas con rayos sobre el modelo del puente: sur x = −70,15, norte x = −61,3.
 export const PASO = { suelo: -2.7, z0: 486.95, z1: 489.95, xs: -70.22, xn: -61.22, arranque: -1.35, clave: -.62 }
 // 0.39: el terreno base tampoco asoma entre las terrazas de la explanada (real/explanada40.js).
-const HUECOS40 = [[-103.4,-84,496.1,505.5],[-84.1,-80,496.1,503.9],[-80.1,-77.6,496.1,502.5],[-77.7,-75.5,496.1,500.9],[-75.6,-73.7,496.1,498.9],[-73.8,-72.1,496.1,496.8]]
+const HUECOS40 = [[-103.4,-84,496.1,505.5],[-84.1,-80,496.1,503.9],[-80.1,-77.6,496.1,502.5],[-77.7,-75.5,496.1,500.9],[-75.6,-73.7,496.1,498.9],[-73.8,-72.1,496.1,496.8],[-56.8,-50.4,491.5,495.6]]
 const GLSL_RECTS = () => [...HUECOS,...HUECOS40].map(([a, b, c, d]) => `(p.x>${a.toFixed(2)}&&p.x<${b.toFixed(2)}&&p.y>${c.toFixed(2)}&&p.y<${d.toFixed(2)})`).join('||')
 function inyectar(material, cond, key) {
   const prev = material.onBeforeCompile
@@ -192,7 +192,7 @@ export const PASO_ANCLA = anclaPuente()(PASO.x ?? -65.7, (PASO.z0 + PASO.z1) / 2
 const arranque = (x, z) => correccion(x, z) - PASO_ANCLA
 const t01 = v => Math.min(1, Math.max(0, v))
 export const rasanteSur = x => { const t = t01((x + 130.2) / 58.2), a = arranque(-130.2, 484); return a + (PASO.suelo - a) * t }
-export const rasanteNorte = x => { const t = t01((-31 - x) / 28), a = arranque(-31, 489); return a + (PASO.suelo - a) * t }
+export const rasanteNorte = x => { const t = t01((-46 - x) / 13), a = arranque(-45.6, 492.4) + .078; return a + (PASO.suelo - a) * t }
 // Superficies transitables del paso inferior: las rampas sustituyen al terreno; bajo el estribo hay dos niveles
 // (tablero del puente arriba, túnel abajo) y el túnel se consulta con transitable(x, z, 'inferior').
 {
@@ -358,8 +358,7 @@ export function pasoInferior(b, explanadaReal = true) {
   const [nx0, nx1, nz0, nz1] = N
   const fN = rasanteNorte
   rampa(nx0, nx1, () => nz0, nz1, fN)
-  muroRampa(nx0, nx1, nz0, fN, -1)
-  muroRampa(-60.14, nx1, nz1, fN, 1)
+  // 0.42: muros y barandillas de la rampa norte, con la escalera de la explanada, en fase2/xardin42.js
   void Tn
 }
 

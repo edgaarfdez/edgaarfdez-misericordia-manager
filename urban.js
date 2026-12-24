@@ -18,17 +18,21 @@ import {campo21} from './chamorro'
 import {viario,sectorizar} from './viarioP0'
 import {sectorizarPorPasos} from './fluido/sectores'
 import {viejo41,mar41,tierra41,asiento41} from './mise41/ambito41'
+import {enFase2} from './fase2/ambito42'
+import {fase2} from './fase2/fase2'
+import {horizonte42} from './fase2/horizonte42'
 import {orilla41} from './mise41/orilla41'
 import {aceras40,giro40} from './real/aceras40'
 import {explanada40} from './real/explanada40'
 import {explanadas41} from './real/explanadas41'
-import {fueraExplanada,JARDIN} from './real/ambito40'
+import {fueraExplanada} from './real/ambito40'
 import {praza40,enPlaza} from './real/praza40'
 import {singular40} from './real/singular40'
 import {singular41,SINGULARES41} from './real/singular41'
 import {casa14,coronacion} from './marina14'
 import {radial} from './landro'
 import {ria31,ponte,masonry} from './landro'
+import {porta42} from './fase2/porta42'
 import {manzana,paseo12,copas,furniture,treeSites} from './tramos'
 import {parcela,paseo} from './siete'
 import {barrio,replaced} from './barrio'
@@ -220,7 +224,7 @@ export function batch(opciones = {}) {
 function base() {
   let b = batch({ huecos: HUECOS, jardin:true });
   b.flat(data.edge,()=>-4.8,0x275662)
-  const objetos=batch({contexto:'verde',omite:viejo41});mobiliario26(objetos)
+  const objetos=batch({contexto:'verde',omite:(x,z)=>viejo41(x,z)||enFase2(x,z)});mobiliario26(objetos)
   data.land.forEach((p,i)=>{for(const q of i?[p]:tierra41)b.flat(q, (z) => -0.16, 0x999e76)});for(const q of asiento41)b.flat(q,()=>-.16,0x8b8880);   // 0.41: la tierra de la Misericordia termina en el pretil del paseo
   // Terrain east of the break in grade is clipped in the generator
   b.flat(data.hill, (z) => H(z) - 0.12, 0xb7ac94);
@@ -258,7 +262,7 @@ function base() {
       );
     }
   }
-  b.omitir(viejo41)
+  b.omitir((x,z)=>viejo41(x,z)||enFase2(x,z))
   const corrales=batch({omite:viejo41});patios(corrales,data.courts)
   espacios(b,H,objetos)
   espacios27(b,H,objetos)
@@ -273,7 +277,6 @@ function base() {
   const pav=batch({contexto:'real',giro:giro40});const bor=batch({modelo:true,contexto:'real'});aceras40(pav,bor,rigido)
   const bord=bor.mesh();bord.name='Bordillos_reales';bord.userData.suelo='aceras40';bord.castShadow=false;surface.add(sectorizar(bord,30))
   const calles40=pav.mesh();calles40.name='Aceras_reales';calles40.userData.suelo='aceras40';calles40.castShadow=false;surface.add(sectorizar(calles40,30))
-  {const e=batch({contexto:'real'});e.flat(JARDIN,()=>.078,0x9a9994);const m=e.mesh();m.name='Enlosado_Noriega_Varela';m.userData.suelo='explanada40';m.castShadow=false;surface.add(sectorizar(m,24))}
   {const e=batch({contexto:'real'});explanadas41(e);const m=e.mesh();m.name='Explanadas_supermercado_estacion';m.userData.suelo='aceras40';m.castShadow=false;surface.add(sectorizar(m,24))}
   {const e=batch({modelo:true,contexto:'real'});explanada40(e);const m=e.mesh();m.name='Explanada_Noriega_Varela';m.userData.suelo='explanada40';surface.add(sectorizar(m,24))}
   {const m=pz.mesh();m.name='Praza_Maior_monumento';m.userData.suelo='praza';surface.add(sectorizar(m,30))}
@@ -300,7 +303,7 @@ function base() {
   return m;
 }
 export function fits(w, h) {
-  return w <= 3.9 && h <= 3.2 + Math.sqrt(4 - (w * w) / 4);
+  return w <= 2.8 && h <= 2.43 + Math.sqrt(2.1 - (w * w) / 4); // luz real del arco delantero: 2,9 m
 }
 export function gate(b) {
   const granito=0xb5a98f, arista=0xd3c2a3
@@ -446,7 +449,7 @@ function district(rows, nivel, suelto = false) {
     opciones.inmueble=id
     b.anchor(p?.length>2?rigidoEdificio(p,z,h):rigido(x,z));
     if(id==="219485064"){ameixoa(b,p,h,fine);continue}
-    if(SINGULARES41.has(id))continue                  // se dibujan una sola vez en Singulares_villa
+    if(SINGULARES41.has(id)||id==='172224249'||id==='206371442')continue                  // se dibujan una sola vez en Singulares_villa
     if(singular40(b,id,fine,nivel))continue
     if(estacion30(b,id,p,fine))continue
     if(id==='321495091')campo21(b,H,fine)
@@ -566,6 +569,8 @@ export function urban(scene) {
   const letreros=rotulos();if(letreros)scene.add(letreros)
   const zona=barrio(scene,batch);
   const orilla=orilla41(batch,sectorizar);scene.add(orilla)
+  const vila42=fase2(batch,sectorizar,anclaPuente());scene.add(vila42)
+  const horizonte=horizonte42();scene.add(horizonte)
   const tiles = new Map(),
     fixed = [],
     active = new Map();
@@ -646,9 +651,10 @@ export function urban(scene) {
     const detail=v<120&&level>0
     if(near)costaDe(detail)
     for(const [key,m] of coast)m.visible=near&&key===detail
-    zona.visible=Math.hypot(x,z)<205+radius;orilla.visible=Math.hypot(x-40,z-90)<330+radius;orilla.userData.nivel?.(v)
+    zona.visible=Math.hypot(x,z)<205+radius;orilla.visible=Math.hypot(x-40,z-90)<330+radius;orilla.userData.nivel?.(v);vila42.visible=Math.hypot(x+110,z-450)<330+radius;vila42.userData.nivel?.(v)
     if (!fixed.length) {
-      const deck=ponte(()=>batch({ancla:anclaPuente(),puente:true}),false),portal=masonry(gate(batch({contexto:'piedra',ancla:rigidoHuella(cuadro(-70.76,519.36,6),519.36,'media')})))
+      const deck=ponte(()=>batch({ancla:anclaPuente(),puente:true}),false),portal=porta42() // 0.42: frente real; gate() se conserva como versión anterior
+     
       deck.name="Ponte_Misericordia";portal.name="Porta_Carlos_V"
       fixed.push(base(),sectorizar(deck,16),portal);
       for(const [id,tris] of Object.entries(pitches)){
@@ -688,7 +694,7 @@ export function urban(scene) {
       }
       {const q=batch({omite:viejo41});colegio(q,H);const m=q.mesh();sectorizar(m,16);m.name='Cierre_CEIP_Lois_Tobio';parts.set('colegio:cierre',m);fixed.push(m)}
       {const q=batch({contexto:'pavimento'});huerta(q,H);const m=q.mesh();m.name='Huerta_Concepcionistas';m.userData.suelo='Huerta_Concepcionistas';parts.set('r2531121:huerta',m);fixed.push(m)}
-      {const q=batch({contexto:'pavimento'});noriega(q,H);const m=q.mesh();m.name='Xardins_Noriega_Varela';m.userData.suelo='Xardins_Noriega_Varela';parts.set('noriega:xardins',m);fixed.push(m)}
+      // 0.42: los Xardíns de Noriega Varela, el quiosco y el muelle los dibuja fase2/xardin42.js
       {const q=batch();parque(q);const m=q.mesh();m.name='Parque_infantil_Misericordia';parts.set('parque:juegos',m);fixed.push(m)}
       {const q=batch({ancla:PASO_ANCLA,contexto:'piedra'});pasoInferior(q);const m=q.mesh();m.name='Paso_inferior_Ponte';m.userData.suelo='Paso_inferior_Ponte';parts.set('ponte:paso',m);fixed.push(m)}
       scene.add(...fixed);
@@ -764,7 +770,7 @@ export function urban(scene) {
     return g
   }
   return Object.assign(api, {
-    update,cutaway,santaInterior,redPeatonal,
+    update,cutaway,santaInterior,redPeatonal,horizonte,
     part:(id,name)=>parts.get(id+':'+name),
     active,
     select(ray) {
@@ -864,7 +870,7 @@ export function mobiliario26(b){const B=b.block
     // El nodo OSM indica el cruce. Situar el soporte fuera del eje y del paso de peatones.
     const lateral=id==='1227767482'&&type==='traffic_signals'
     const [x,z]=signals[id] || (lateral?[-53.46,300.72]:[roadX,roadZ])
-    if(furniture.has(id)||id==='1840285245'||id==='2304997265'||type==='bench'&&(!fueraExplanada(x,z)||enPlaza(x,z)))continue   // 0.25.0: recolocados sobre la rampa del muelle (urbano25.js)
+    if(furniture.has(id)||id==='1840285245'||id==='2304997265'||enFase2(x,z)||type==='bench'&&(!fueraExplanada(x,z)||enPlaza(x,z)))continue   // 0.25.0: recolocados sobre la rampa del muelle (urbano25.js)
     const y=H(z),B=b.block
     if(type==='bench'){
       for(const dx of [-.65,.65]) B(x+dx,y-.16,z,.1,.59,.4,iron)

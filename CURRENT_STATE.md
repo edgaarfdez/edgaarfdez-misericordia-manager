@@ -1,3 +1,15 @@
+# Juego integrado · 25 de diciembre de 2026
+
+Rama `claude/juego-integrado`: une `claude/viveiro-fluido` (gráficos, orilla de la Misericordia, tercera persona y optimización) y `claude/assets/viveiro-real-fase2`. Es la versión más completa del juego. `main` y las ramas de Astra no se han tocado. Sin repetir tras la unión: regresión gráfica completa y `npm run medir`.
+
+---
+
+# Operación Viveiro Real, fase II · 25 de diciembre de 2026
+
+Rama `claude/assets/viveiro-real-fase2`, sobre `claude/assets/misericordia-real` (1f5e2c2). **Sin fusionar.** Empezar por `docs-viveiro-fase2/INFORME.md`; Astra, por `docs-viveiro-fase2/ART_HANDOFF.md`. Lo que sigue es el estado anterior.
+
+---
+
 # Operación Viveiro Fluido · 24 de diciembre de 2026
 
 Rama `claude/viveiro-fluido`: gráficos integrados, Misericordia Real y la optimización del motor. **Sin fusionar.** Empezar por `docs-fluido/CURRENT_STATE.md`; Astra, por `docs-fluido/HANDOFF.md`.

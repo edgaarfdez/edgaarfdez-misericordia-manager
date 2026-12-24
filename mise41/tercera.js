@@ -8,7 +8,7 @@ import {crearJugador,crearVecinos,marcha} from './avatar/humanos.js'
 const ANDAR=1.55,PRISA=2.3,CORRER=3.55,RADIO=.27,CAIDA=.65,ORILLA=-3.45,PITCH=[-.62,1.18]
 const TAU=Math.PI*2,lim=(v,a,b)=>Math.min(b,Math.max(a,v)),suave=(k,dt)=>1-Math.exp(-k*dt),corto=a=>Math.atan2(Math.sin(a),Math.cos(a)),curva=t=>t*t*t*(t*(6*t-15)+10)
 export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,puntos=[],prefs={},vida,alSalir,alAccion,textos}){
- const cam=new T.PerspectiveCamera(62,1,.06,2600);cam.userData.mitad=9
+ const cam=new T.PerspectiveCamera(62,1,.06,14000);cam.userData.mitad=9
  const col=crearColision(scene,{fuera:()=>[vida()?.grupo,grupo]})
  const aj={...AJUSTES41};for(const k in aj)if(Number.isFinite(prefs['t41_'+k]))aj[k]=prefs['t41_'+k]
  const pos=new T.Vector3(),vel=new T.Vector2(),pivote=new T.Vector3(),teclas=new Set()
@@ -153,7 +153,7 @@ export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,punto
   return {fov:lim(aj.fov+(estrecho?10:0),45,96)+fovExtra}
  }
  const A={p:new T.Vector3(),m:new T.Vector3()}
- function aplicar(p,m,fov,aspect,near=.06){cam.position.copy(p);cam.fov=fov;cam.aspect=aspect;cam.near=near;cam.far=2600;cam.lookAt(m);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
+ function aplicar(p,m,fov,aspect,near=.06){cam.position.copy(p);cam.fov=fov;cam.aspect=aspect;cam.near=near;cam.far=14000;cam.lookAt(m);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
  // Pose de perspectiva muy alejada y cerrada que encuadra lo mismo que la isométrica
  const F0=9
  function poseIso(n,q){const e=Math.max(.22,n.elev),d=n.v*.5/Math.tan(F0*Math.PI/360);q.m.set(n.x,n.y,n.z);q.p.set(Math.sin(n.a)*Math.cos(e),Math.sin(e),Math.cos(n.a)*Math.cos(e)).multiplyScalar(d).add(q.m);return d}

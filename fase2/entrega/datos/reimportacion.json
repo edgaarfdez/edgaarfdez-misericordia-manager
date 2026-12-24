@@ -1,0 +1,164 @@
+[
+ {
+  "modelo": "fase2_suelo",
+  "triangulos_origen": 21905,
+  "triangulos_glb": 21880,
+  "materiales": 15,
+  "dimensiones_m": [
+   459.5,
+   4.42,
+   151.97
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -113.75,
+   0,
+   506.01
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "fase2_rosa_dos_ventos",
+  "triangulos_origen": 1620,
+  "triangulos_glb": 1588,
+  "materiales": 18,
+  "dimensiones_m": [
+   37.75,
+   6.3,
+   20.11
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -123.43,
+   0,
+   492.71
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "fase2_quiosco",
+  "triangulos_origen": 9986,
+  "triangulos_glb": 8130,
+  "materiales": 20,
+  "dimensiones_m": [
+   17.92,
+   7.85,
+   17.92
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -153.83,
+   0,
+   495.04
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "fase2_conservatorio",
+  "triangulos_origen": 29912,
+  "triangulos_glb": 29912,
+  "materiales": 27,
+  "dimensiones_m": [
+   28.08,
+   17.83,
+   28.36
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -267.87,
+   0,
+   518.06
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "fase2_xardin_e_peirao",
+  "triangulos_origen": 45163,
+  "triangulos_glb": 42551,
+  "materiales": 53,
+  "dimensiones_m": [
+   322.43,
+   12.07,
+   91.49
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -182.68,
+   0,
+   518.67
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "fase2_mobiliario",
+  "triangulos_origen": 10782,
+  "triangulos_glb": 10778,
+  "materiales": 16,
+  "dimensiones_m": [
+   402.54,
+   11.06,
+   138.63
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -111.96,
+   0,
+   505.91
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "fase2_ponte_varanda",
+  "triangulos_origen": 7752,
+  "triangulos_glb": 7752,
+  "materiales": 2,
+  "dimensiones_m": [
+   18.42,
+   5.21,
+   181.54
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -62.46,
+   0,
+   399.97
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "fase2_monumento_pastor_diaz",
+  "triangulos_origen": 1564,
+  "triangulos_glb": 1564,
+  "materiales": 5,
+  "dimensiones_m": [
+   4.71,
+   7.72,
+   4.71
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -39.3,
+   0,
+   563.8
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "fase2_remates",
+  "triangulos_origen": 2590,
+  "triangulos_glb": 2590,
+  "materiales": 5,
+  "dimensiones_m": [
+   141.02,
+   6.55,
+   16.02
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -168.21,
+   0,
+   526.34
+  ],
+  "osm": null
+ }
+]

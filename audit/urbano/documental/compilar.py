@@ -78,10 +78,24 @@ for a in lineas:
         if q in ex: d[q]=propio(ex[q])
     if 'pbn' in ex: d['pbn']=int(ex['pbn'])
     if 'arcos' in ex: d['arcos']=1
+    if 'plantas' in ex: d['plantas']=int(ex['plantas'])   # número de plantas comprobado en la calle (fase II)
     if 'mans' in ex: d['mans']=int(ex['mans'])
     e=sal.setdefault(i,dict(ref=ref,c=m,l=[],o=a[5]))
     if any(q['n']==n and q['j']==j for q in e['l']): aviso.append((a[0],a[1],'repetido'));continue
     e['l'].append(d)
+# 0.42: el granito del casco es menos amarillo de lo que se transcribió (fotografías CC BY-SA de la Porta de Carlos V y Street View).
+# Solo al sur de la ría (z > 500): la orilla de la Misericordia no cambia.
+import colorsys
+def granito(k,m=.55):
+    h,l,v=colorsys.rgb_to_hls((k>>16)/255,(k>>8&255)/255,(k&255)/255);return sum(round(c*255)<<d for c,d in zip(colorsys.hls_to_rgb(h,l,v*m),(16,8,0)))
+SUR={i for i,C in cuerpos.items() if all(q[1]>500 for r in C for q in r['p'])}
+for i,e in sal.items():
+    if i not in SUR: continue
+    for q in e['l']:
+        if q['a'] in 'PR': q['c']=granito(q['c'])
+        for m in ('marco','pb','zoc'):
+            if m in q and colorsys.rgb_to_hls((q[m]>>16)/255,(q[m]>>8&255)/255,(q[m]&255)/255)[2]>.12 and .05<colorsys.rgb_to_hls((q[m]>>16)/255,(q[m]>>8&255)/255,(q[m]&255)/255)[0]<.16: q[m]=granito(q[m])
+        if q['a'] in 'PSR' and 'marco' not in q: q['marco']=granito(0xb0a18a if q['a']=='S' else 0xa8967c)
 # Un color compartido por dos acabados impediría distinguir piedra, ladrillo y revoco: el segundo se desplaza 1/255 de azul.
 usos={}
 for e in sal.values():
@@ -95,8 +109,10 @@ for i,e in sal.items():
     for n in {q['n'] for q in e['l']}:
         q=max((q for q in e['l'] if q['n']==n),key=lambda q:largo(cuerpos[i][n]['p'],q['j'])*(3 if q['o']=='foto' else 1))
         N,h=len(q['f']),cuerpos[i][n]['h']
+        fija=next((q['plantas'] for q in e['l'] if q['n']==n and 'plantas' in q),0)
+        if fija: N=fija
         if N==h: continue
-        cambia=q['o']=='foto' and 'duda' not in q and abs(N-h)==1
+        cambia=fija or q['o']=='foto' and 'duda' not in q and abs(N-h)==1
         disc.append(dict(id=i,ref=e['ref'],cuerpo=n,catastro=h,foto=N,aplicada=N if cambia else h))
         if cambia: e['h'][n]=N
     # fachada que fija la cota de la planta baja: la documentada con puerta y más larga

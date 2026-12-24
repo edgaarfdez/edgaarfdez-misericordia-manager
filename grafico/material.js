@@ -137,8 +137,9 @@ const FRAG=/* glsl */`
    float paso=smoothstep(.04,.44,act.r),clientes=smoothstep(.04,.44,act.g);
    float tienda=max(clientes,smoothstep(8.1+1.6*turno,8.35+1.6*turno,hora)*(1.-smoothstep(20.+turno*2.,20.3+turno*2.,hora)));
    bool com=capa==33;
-   float luz=com?tienda*(.34+.9*noche):ocup*noche*mix(step(.46,turno)*.72,.5+.5*step(.2,turno),paso);
+   float luz=com?tienda*(.12+1.12*noche):ocup*noche*mix(step(.46,turno)*.72,.5+.5*step(.2,turno),paso);
    vec3 dentro=interior38(v,dim,rd,sem,luz*(com?1.5:1.),noche);
+   if(com)dentro=mix(dentro,vec3(dot(dentro,vec3(.34))),.55*(1.-noche)); // 0.42: de día la luz del local no compite con la calle
    if(com){ // escaparate: zócalo de exposición iluminado
     float vit=smoothstep(.42,.36,v.y);dentro=mix(dentro,vec3(.62,.55,.46)*(luz*.55+.04*(1.-noche)),vit*.6);
    }else{ // visillo recogido o corrido, con pliegues

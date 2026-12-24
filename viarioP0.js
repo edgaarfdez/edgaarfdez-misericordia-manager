@@ -6,6 +6,7 @@ import {fuera,bateria} from './apoyo291'
 import mesh from './viario20.json'
 import {dentroNoriega,dentroHuerta} from './urbano25'
 import {viejo41,toca41,resto41,antiguo41,restos41} from './mise41/ambito41'
+import {enFase2,antiguo42,restos42} from './fase2/ambito42'
 import {resto40,fueraExplanada,enFrente,enPatio,CAIDA} from './real/ambito40'
 const losa=[0xbdb6a8,0xb7b0a2]
 // Posiciones milimétricas compartidas. Las dos salidas usan la misma rasante.
@@ -20,7 +21,7 @@ const z40=(v,i)=>Math.max(v[i+1],v[i+3],v[i+5])/1000
 export function viario(b,part,salida){
  const ajuste=ajustarEntorno(b,mesh,part)
  if(!part||part==='Calzadas')bateria(b)
- for(const [orden,[name,c,h,v]] of [...mesh.surfaces,...restos41].entries()){
+ for(const [orden,[name,c,h,v]] of [...mesh.surfaces,...restos41,...restos42].entries()){
   if(name==="grada" && part!=="Calzadas"){
    for(let i=0;i<v.length;i+=6){
     const a=[0,2,4].map(j=>point(v[i+j],v[i+j+1],h)),y=(Math.floor(((a[0][2]+a[1][2]+a[2][2])/3-652)/1.5)*1.5+652.75-540)*.08+.052
@@ -31,7 +32,8 @@ export function viario(b,part,salida){
   if(part && part!==(h===61?'Calzadas':'Sendas'))continue
   const park=name==='zona'||name==='jardin'||name==='acera'
   for(let i=0;i<v.length;i+=6){
-   let k=c,hh=h
+   if(antiguo42.has(orden+':'+i))continue
+   let k=c===0x55595e?0x767470:c,hh=h   // 0.42: el firme de la villa toma el tono gris medido en la orilla y en la ortofoto
    if(name==='borde'&&vado(v,i)){k=0x898983;hh=61}
    // Orilla de la Misericordia: el suelo lo dibuja mise41/suelo41.js; solo se conserva lo que cae fuera del ámbito
    {const q=[0,2,4].map(j=>[v[i+j]/1000,v[i+j+1]/1000]);const pon=antiguo41.has(orden+':'+i);if(toca41(q)){
@@ -47,7 +49,7 @@ export function viario(b,part,salida){
    if(name!=='asfalto'&&enFrente((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))continue
    if(name!=='asfalto'&&!fueraExplanada((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))continue
    if((name==='zona'||name==='jardin'||name==='verde')&&enPatio((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))continue
-   if(name==='pintura'&&z40(v,i)>497)k=0x55595e
+   if(name==='pintura'&&z40(v,i)>497)k=0x767470
    // 0.25.0b: huerta de las Concepcionistas sin el bucle de servicio (césped).
    if(name!=='zona'&&name!=='jardin'&&dentroHuerta((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000)){
     if(name==='pintura')continue
@@ -69,7 +71,7 @@ export function viario(b,part,salida){
  const w=mesh.walls
  for(let i=0;i<w.length;i+=6){
   const [x,z,u,v,lo,hi]=w.slice(i,i+6)
-  if(viejo41((x+u)/2000,(z+v)/2000)||rebaje((x+u)/2000,(z+v)/2000))continue
+  if(viejo41((x+u)/2000,(z+v)/2000)||enFase2((x+u)/2000,(z+v)/2000)||rebaje((x+u)/2000,(z+v)/2000))continue
   if(!fueraExplanada((x+u)/2000,(z+v)/2000)||enFrente((x+u)/2000,(z+v)/2000))continue
   if(enPatio((x+u)/2000,(z+v)/2000))continue
   if(ajuste.pared(x,z,u,v))continue

@@ -32,7 +32,7 @@ const piedra=new Map()
 }
 const cerca=(hex,lista)=>lista.includes(hex)
 // Colores de la cartografía viaria (viario20.json y generadores de pavimento)
-const ASFALTO=[0x55595e,0x505456,0x4d5259],APARCA=[0x898983,0x838182],MARCA=[0xf3efe0,0xeee9db,0xe8e5d7,0xeee9d7]
+const ASFALTO=[0x767470,0x55595e,0x505456,0x4d5259],APARCA=[0x898983,0x838182],MARCA=[0xf3efe0,0xeee9db,0xe8e5d7,0xeee9d7]
 const BORDE=[0xded6c4],ARENA=[0xcdbb9e,0xd1c5b4,0xc7b99a],SENDA=[0xb09075,0xb27b6c]
 const RUA=[0xb7afa2,0xb4ada4]
 export function capaDe({r,g,b,ny,area,largo,sobre,contexto,tipo}){
@@ -86,7 +86,7 @@ export function capaDe({r,g,b,ny,area,largo,sobre,contexto,tipo}){
 }
 // 0.39: aceras de la villa. El color fija el material; el giro sale de la calle (real/aceras40.js).
 const PAVIMENTO=new Map([[0x9c9a96,N.losagris],[0xa19c97,N.bicolor],[0x94938f,N.losagris],[0x8d8c89,N.hidraulica],[0xb4b0a7,N.losa],[0x85837f,N.adoquin],
- [0x55595e,N.asfalto],[0x898983,N.hormigon],[0x9a9994,N.losagris],[0x77766f,N.hormigon]])
+ [0x55595e,N.asfalto],[0x767470,N.asfalto],[0x898983,N.hormigon],[0x9a9994,N.losagris],[0x77766f,N.hormigon]])
 let suelo=()=>0
 export const usarSuelo=f=>{suelo=f}
 const azar=n=>{n=Math.imul(n^n>>>15,2246822519);n=Math.imul(n^n>>>13,3266489917);return (n^n>>>16)>>>0}

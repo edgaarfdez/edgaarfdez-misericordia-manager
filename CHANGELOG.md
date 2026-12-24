@@ -1,3 +1,9 @@
+# Operación Viveiro Real · fase II · rama gráfica, sin versión
+
+Rama `claude/assets/viveiro-real-fase2`. Puente, Porta de Carlos V, Noriega Varela, conservatorio, avenida, puerto y Praza Maior. Documentación en `docs-viveiro-fase2/`.
+
+---
+
 # Operación Viveiro Fluido · rama de rendimiento, sin versión
 
 24 de diciembre de 2026. Rama `claude/viveiro-fluido`. Documentación en `docs-fluido/`.

@@ -6,6 +6,7 @@ import {altitud} from './altimetria'
 import {ambiente} from './ambiente31'
 import * as T from 'three'
 import {sectoresAgua,distanciaTramo} from './atlas31.mjs'
+import {herrajes42} from './fase2/puente42.js'
 import close from './ponte1.json'
 import far from './ponte0.json'
 // Textura propia, repetible, juntas y grano de granito. Un único atlas mipmapped.
@@ -71,6 +72,7 @@ export function masonry(m,bridge=false){
 export function ponte(batch,fine){
  const b=batch()
  for(const [name,colors,points,faces] of fine?close:far){
+  if(/^(Tablero|Balaustrada|Faroles)/.test(name))continue   // 0.42: tablero, barandilla y faroles reales en fase2/puente42.js
   const palette=colors.map(x=>parseInt(x,16))
   for(const [c,i,j,k] of faces){
    const a=points[i],v=points[j],w=points[k]
@@ -80,6 +82,7 @@ export function ponte(batch,fine){
    b.tri(a,v,w,palette[c])
   }
  }
+ herrajes42(b,fine)
  const m=masonry(b.mesh(),true);m.name='Ponte_Misericordia';return m
 }
 const dark={value:0},clock={value:0}
