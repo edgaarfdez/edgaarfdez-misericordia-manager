@@ -1,0 +1,3004 @@
+{
+ "TAPA_REGISTRO_RED": {
+  "nombre": "Tapa de registro redonda 60 cm",
+  "zona": "alcantarillas",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-TAPA_REGISTRO_RED_LOD0.glb",
+    "tri": 1720,
+    "kb": 57.3,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-TAPA_REGISTRO_RED_LOD1.glb",
+    "tri": 704,
+    "kb": 21.3,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-TAPA_REGISTRO_RED_LOD2.glb",
+    "tri": 172,
+    "kb": 6.3,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   0.84,
+   0.04,
+   0.84
+  ],
+  "min": [
+   -0.42,
+   -0.03,
+   -0.42
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "FUNDICION",
+   "HUECO"
+  ]
+ },
+ "TAPA_REGISTRO_CUAD": {
+  "nombre": "Tapa de registro cuadrada 60 cm",
+  "zona": "alcantarillas",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-TAPA_REGISTRO_CUAD_LOD0.glb",
+    "tri": 1028,
+    "kb": 55.6,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-TAPA_REGISTRO_CUAD_LOD1.glb",
+    "tri": 56,
+    "kb": 4.4,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-TAPA_REGISTRO_CUAD_LOD2.glb",
+    "tri": 44,
+    "kb": 3.0,
+    "prims": 1
+   }
+  ],
+  "medidas": [
+   0.72,
+   0.034,
+   0.72
+  ],
+  "min": [
+   -0.36,
+   -0.025,
+   -0.36
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "FUNDICION",
+   "HUECO"
+  ]
+ },
+ "TAPA_ACOMETIDA": {
+  "nombre": "Tapa de acometida 20 cm",
+  "zona": "alcantarillas",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-TAPA_ACOMETIDA_LOD0.glb",
+    "tri": 104,
+    "kb": 4.3,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-TAPA_ACOMETIDA_LOD1.glb",
+    "tri": 74,
+    "kb": 3.9,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-TAPA_ACOMETIDA_LOD2.glb",
+    "tri": 59,
+    "kb": 3.7,
+    "prims": 1
+   }
+  ],
+  "medidas": [
+   0.26,
+   0.023,
+   0.26
+  ],
+  "min": [
+   -0.13,
+   -0.016,
+   -0.13
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "FUNDICION"
+  ]
+ },
+ "SUMIDERO_REJA": {
+  "nombre": "Sumidero de reja 75 × 30 cm",
+  "zona": "alcantarillas",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-SUMIDERO_REJA_LOD0.glb",
+    "tri": 300,
+    "kb": 14.8,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-SUMIDERO_REJA_LOD1.glb",
+    "tri": 220,
+    "kb": 11.5,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-SUMIDERO_REJA_LOD2.glb",
+    "tri": 72,
+    "kb": 5.5,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   0.75,
+   0.084,
+   0.302
+  ],
+  "min": [
+   -0.375,
+   -0.08,
+   -0.151
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "FUNDICION",
+   "HUECO"
+  ]
+ },
+ "SUMIDERO_BUZON": {
+  "nombre": "Sumidero de buzón en bordillo, 80 cm",
+  "zona": "alcantarillas",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-SUMIDERO_BUZON_LOD0.glb",
+    "tri": 380,
+    "kb": 11.6,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-SUMIDERO_BUZON_LOD1.glb",
+    "tri": 188,
+    "kb": 9.1,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-SUMIDERO_BUZON_LOD2.glb",
+    "tri": 56,
+    "kb": 5.0,
+    "prims": 3
+   }
+  ],
+  "medidas": [
+   1.0,
+   0.29,
+   0.14
+  ],
+  "min": [
+   -0.5,
+   -0.15,
+   -0.015
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "FUNDICION",
+   "GRANITO",
+   "HUECO"
+  ]
+ },
+ "CANALETA_1M": {
+  "nombre": "Canaleta de desagüe, tramo de 1 m",
+  "zona": "alcantarillas",
+  "apoyo": "suelo",
+  "modulo": 1.0,
+  "lod": [
+   {
+    "archivo": "MM-URB-CANALETA_1M_LOD0.glb",
+    "tri": 444,
+    "kb": 20.1,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-CANALETA_1M_LOD1.glb",
+    "tri": 220,
+    "kb": 10.9,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-CANALETA_1M_LOD2.glb",
+    "tri": 24,
+    "kb": 3.0,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   1.0,
+   0.064,
+   0.16
+  ],
+  "min": [
+   -0.5,
+   -0.062,
+   -0.08
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "GALVANIZADO",
+   "HUECO"
+  ]
+ },
+ "BORDILLO_1M": {
+  "nombre": "Bordillo de granito, tramo de 1 m",
+  "zona": "bordillos",
+  "apoyo": "suelo",
+  "modulo": 1.0,
+  "lod": [
+   {
+    "archivo": "MM-URB-BORDILLO_1M_LOD0.glb",
+    "tri": 20,
+    "kb": 2.0,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-BORDILLO_1M_LOD1.glb",
+    "tri": 20,
+    "kb": 2.0,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-BORDILLO_1M_LOD2.glb",
+    "tri": 12,
+    "kb": 1.6,
+    "prims": 1
+   }
+  ],
+  "medidas": [
+   0.994,
+   0.26,
+   0.15
+  ],
+  "min": [
+   -0.497,
+   -0.12,
+   0.0
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "GRANITO"
+  ]
+ },
+ "BORDILLO_CURVO": {
+  "nombre": "Bordillo curvo de 90°, radio exterior 1 m",
+  "zona": "bordillos",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-BORDILLO_CURVO_LOD0.glb",
+    "tri": 144,
+    "kb": 5.2,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-BORDILLO_CURVO_LOD1.glb",
+    "tri": 72,
+    "kb": 3.2,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-BORDILLO_CURVO_LOD2.glb",
+    "tri": 60,
+    "kb": 2.9,
+    "prims": 1
+   }
+  ],
+  "medidas": [
+   1.0,
+   0.26,
+   1.0
+  ],
+  "min": [
+   0.0,
+   -0.12,
+   0.0
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "GRANITO"
+  ]
+ },
+ "BORDILLO_REBAJE": {
+  "nombre": "Bordillo de transición a vado, 1 m",
+  "zona": "bordillos",
+  "apoyo": "suelo",
+  "modulo": 1.0,
+  "lod": [
+   {
+    "archivo": "MM-URB-BORDILLO_REBAJE_LOD0.glb",
+    "tri": 12,
+    "kb": 1.7,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-BORDILLO_REBAJE_LOD1.glb",
+    "tri": 12,
+    "kb": 1.7,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-BORDILLO_REBAJE_LOD2.glb",
+    "tri": 12,
+    "kb": 1.7,
+    "prims": 1
+   }
+  ],
+  "medidas": [
+   1.0,
+   0.26,
+   0.15
+  ],
+  "min": [
+   -0.5,
+   -0.12,
+   0.0
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "GRANITO"
+  ]
+ },
+ "RIGOLA_1M": {
+  "nombre": "Rigola de hormigón, tramo de 1 m",
+  "zona": "bordillos",
+  "apoyo": "suelo",
+  "modulo": 1.0,
+  "lod": [
+   {
+    "archivo": "MM-URB-RIGOLA_1M_LOD0.glb",
+    "tri": 16,
+    "kb": 1.8,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-RIGOLA_1M_LOD1.glb",
+    "tri": 16,
+    "kb": 1.8,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-RIGOLA_1M_LOD2.glb",
+    "tri": 16,
+    "kb": 1.8,
+    "prims": 1
+   }
+  ],
+  "medidas": [
+   0.994,
+   0.084,
+   0.25
+  ],
+  "min": [
+   -0.497,
+   -0.08,
+   0.0
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "HORMIGON"
+  ]
+ },
+ "ALCORQUE": {
+  "nombre": "Alcorque con reja de fundición, 1 m",
+  "zona": "bordillos",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-ALCORQUE_LOD0.glb",
+    "tri": 620,
+    "kb": 23.3,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-ALCORQUE_LOD1.glb",
+    "tri": 460,
+    "kb": 17.9,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-ALCORQUE_LOD2.glb",
+    "tri": 220,
+    "kb": 9.7,
+    "prims": 3
+   }
+  ],
+  "medidas": [
+   1.0,
+   0.1,
+   1.0
+  ],
+  "min": [
+   -0.5,
+   -0.095,
+   -0.5
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "FUNDICION",
+   "GRANITO",
+   "TIERRA"
+  ]
+ },
+ "APARCABICIS": {
+  "nombre": "Aparcabicis en U",
+  "zona": "mobiliario",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-APARCABICIS_LOD0.glb",
+    "tri": 664,
+    "kb": 15.3,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-APARCABICIS_LOD1.glb",
+    "tri": 220,
+    "kb": 8.2,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-APARCABICIS_LOD2.glb",
+    "tri": 120,
+    "kb": 5.3,
+    "prims": 1
+   }
+  ],
+  "medidas": [
+   0.14,
+   0.834,
+   0.94
+  ],
+  "min": [
+   -0.07,
+   -0.05,
+   -0.47
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "GALVANIZADO"
+  ]
+ },
+ "CANALON_1M": {
+  "nombre": "Canalón semicircular, tramo de 1 m",
+  "zona": "canalones",
+  "apoyo": "fachada",
+  "modulo": 1.0,
+  "lod": [
+   {
+    "archivo": "MM-URB-CANALON_1M_LOD0.glb",
+    "tri": 364,
+    "kb": 12.7,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-CANALON_1M_LOD1.glb",
+    "tri": 268,
+    "kb": 9.9,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-CANALON_1M_LOD2.glb",
+    "tri": 28,
+    "kb": 2.3,
+    "prims": 1
+   }
+  ],
+  "medidas": [
+   1.0,
+   0.107,
+   0.162
+  ],
+  "min": [
+   -0.5,
+   -0.074,
+   0.002
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "GALVANIZADO"
+  ]
+ },
+ "CANALON_ESQUINA": {
+  "nombre": "Canalón, ángulo exterior de 90°",
+  "zona": "canalones",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-CANALON_ESQUINA_LOD0.glb",
+    "tri": 104,
+    "kb": 4.5,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-CANALON_ESQUINA_LOD1.glb",
+    "tri": 104,
+    "kb": 4.5,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-CANALON_ESQUINA_LOD2.glb",
+    "tri": 104,
+    "kb": 4.5,
+    "prims": 1
+   }
+  ],
+  "medidas": [
+   0.413,
+   0.077,
+   0.413
+  ],
+  "min": [
+   -0.25,
+   -0.065,
+   -0.25
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "GALVANIZADO"
+  ]
+ },
+ "BAJANTE_1M": {
+  "nombre": "Bajante Ø 80 mm, tramo de 1 m",
+  "zona": "canalones",
+  "apoyo": "fachada",
+  "modulo": 1.0,
+  "lod": [
+   {
+    "archivo": "MM-URB-BAJANTE_1M_LOD0.glb",
+    "tri": 252,
+    "kb": 10.6,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-BAJANTE_1M_LOD1.glb",
+    "tri": 132,
+    "kb": 6.1,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-BAJANTE_1M_LOD2.glb",
+    "tri": 30,
+    "kb": 2.2,
+    "prims": 1
+   }
+  ],
+  "medidas": [
+   0.094,
+   1.0,
+   0.115
+  ],
+  "min": [
+   -0.047,
+   0.0,
+   -0.003
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "GALVANIZADO"
+  ]
+ },
+ "BAJANTE_CODO": {
+  "nombre": "Codo de unión canalón–bajante",
+  "zona": "canalones",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-BAJANTE_CODO_LOD0.glb",
+    "tri": 320,
+    "kb": 8.6,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-BAJANTE_CODO_LOD1.glb",
+    "tri": 160,
+    "kb": 4.9,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-BAJANTE_CODO_LOD2.glb",
+    "tri": 80,
+    "kb": 4.2,
+    "prims": 1
+   }
+  ],
+  "medidas": [
+   0.104,
+   0.36,
+   0.117
+  ],
+  "min": [
+   -0.052,
+   -0.4,
+   0.025
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "GALVANIZADO"
+  ]
+ },
+ "BAJANTE_PIE": {
+  "nombre": "Protección de bajante en fundición, 2 m",
+  "zona": "canalones",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-BAJANTE_PIE_LOD0.glb",
+    "tri": 568,
+    "kb": 18.4,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-BAJANTE_PIE_LOD1.glb",
+    "tri": 296,
+    "kb": 10.6,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-BAJANTE_PIE_LOD2.glb",
+    "tri": 80,
+    "kb": 3.9,
+    "prims": 1
+   }
+  ],
+  "medidas": [
+   0.15,
+   2.002,
+   0.179
+  ],
+  "min": [
+   -0.075,
+   -0.002,
+   0.002
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "FUNDICION"
+  ]
+ },
+ "CHIMENEA": {
+  "nombre": "Chimenea de ladrillo con sombrerete",
+  "zona": "cubierta",
+  "apoyo": "cubierta",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-CHIMENEA_LOD0.glb",
+    "tri": 672,
+    "kb": 16.9,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-CHIMENEA_LOD1.glb",
+    "tri": 288,
+    "kb": 12.0,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-CHIMENEA_LOD2.glb",
+    "tri": 96,
+    "kb": 7.5,
+    "prims": 3
+   }
+  ],
+  "medidas": [
+   0.76,
+   1.48,
+   0.62
+  ],
+  "min": [
+   -0.38,
+   0.0,
+   -0.31
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "HORMIGON",
+   "HUECO",
+   "LADRILLO"
+  ]
+ },
+ "SHUNT_VENTILACION": {
+  "nombre": "Salida de ventilación giratoria",
+  "zona": "cubierta",
+  "apoyo": "cubierta",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-SHUNT_VENTILACION_LOD0.glb",
+    "tri": 952,
+    "kb": 32.6,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-SHUNT_VENTILACION_LOD1.glb",
+    "tri": 540,
+    "kb": 22.1,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-SHUNT_VENTILACION_LOD2.glb",
+    "tri": 78,
+    "kb": 4.6,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   0.366,
+   0.745,
+   0.366
+  ],
+  "min": [
+   -0.183,
+   -0.1,
+   -0.183
+  ],
+  "nodos": [
+   "PIEZA",
+   "ASPIRADOR"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "GALVANIZADO"
+  ]
+ },
+ "CLARABOYA": {
+  "nombre": "Ventana de tejado 78 × 118 cm",
+  "zona": "cubierta",
+  "apoyo": "cubierta",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-CLARABOYA_LOD0.glb",
+    "tri": 76,
+    "kb": 5.9,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-CLARABOYA_LOD1.glb",
+    "tri": 76,
+    "kb": 5.9,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-CLARABOYA_LOD2.glb",
+    "tri": 76,
+    "kb": 5.9,
+    "prims": 3
+   }
+  ],
+  "medidas": [
+   0.78,
+   0.11,
+   1.18
+  ],
+  "min": [
+   -0.39,
+   -0.015,
+   -0.59
+  ],
+  "nodos": [
+   "PIEZA",
+   "HOJA"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "CRISTAL",
+   "MADERA_CLARA"
+  ]
+ },
+ "ANTENA_TV": {
+  "nombre": "Antena de televisión con mástil de 2,4 m",
+  "zona": "antenas",
+  "apoyo": "cubierta",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-ANTENA_TV_LOD0.glb",
+    "tri": 1018,
+    "kb": 37.7,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-ANTENA_TV_LOD1.glb",
+    "tri": 732,
+    "kb": 31.5,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-ANTENA_TV_LOD2.glb",
+    "tri": 164,
+    "kb": 9.8,
+    "prims": 3
+   }
+  ],
+  "medidas": [
+   1.0,
+   2.436,
+   1.225
+  ],
+  "min": [
+   -0.5,
+   0.0,
+   -0.275
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "GALVANIZADO",
+   "PLASTICO_NEGRO"
+  ]
+ },
+ "ANTENA_PARABOLICA": {
+  "nombre": "Antena parabólica de 80 cm",
+  "zona": "antenas",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-ANTENA_PARABOLICA_LOD0.glb",
+    "tri": 1476,
+    "kb": 30.2,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-ANTENA_PARABOLICA_LOD1.glb",
+    "tri": 432,
+    "kb": 12.6,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-ANTENA_PARABOLICA_LOD2.glb",
+    "tri": 164,
+    "kb": 6.9,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   0.8,
+   0.706,
+   0.859
+  ],
+  "min": [
+   -0.4,
+   -0.228,
+   0.0
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "GALVANIZADO",
+   "PLASTICO_BLANCO"
+  ]
+ },
+ "VENTANA_2H": {
+  "nombre": "Ventana de dos hojas 1,20 × 1,30 m",
+  "zona": "ventanas",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-VENTANA_2H_LOD0.glb",
+    "tri": 480,
+    "kb": 18.2,
+    "prims": 6
+   },
+   {
+    "archivo": "MM-URB-VENTANA_2H_LOD1.glb",
+    "tri": 276,
+    "kb": 14.4,
+    "prims": 5
+   },
+   {
+    "archivo": "MM-URB-VENTANA_2H_LOD2.glb",
+    "tri": 132,
+    "kb": 9.6,
+    "prims": 5
+   }
+  ],
+  "medidas": [
+   1.3,
+   1.336,
+   0.185
+  ],
+  "min": [
+   -0.65,
+   -0.036,
+   -0.045
+  ],
+  "nodos": [
+   "PIEZA",
+   "HOJA_I",
+   "HOJA_D"
+  ],
+  "materiales": [
+   "CRISTAL",
+   "GALVANIZADO",
+   "MADERA_BLANCA"
+  ]
+ },
+ "VENTANA_GUILLOTINA": {
+  "nombre": "Ventana de guillotina con cuarterones 1,00 × 1,50 m",
+  "zona": "ventanas",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-VENTANA_GUILLOTINA_LOD0.glb",
+    "tri": 192,
+    "kb": 12.7,
+    "prims": 5
+   },
+   {
+    "archivo": "MM-URB-VENTANA_GUILLOTINA_LOD1.glb",
+    "tri": 192,
+    "kb": 12.7,
+    "prims": 5
+   },
+   {
+    "archivo": "MM-URB-VENTANA_GUILLOTINA_LOD2.glb",
+    "tri": 120,
+    "kb": 8.9,
+    "prims": 5
+   }
+  ],
+  "medidas": [
+   1.0,
+   1.5,
+   0.12
+  ],
+  "min": [
+   -0.5,
+   0.0,
+   -0.06
+  ],
+  "nodos": [
+   "PIEZA",
+   "HOJA_BAJA",
+   "HOJA_ALTA"
+  ],
+  "materiales": [
+   "CRISTAL",
+   "MADERA_BLANCA"
+  ]
+ },
+ "CONTRAVENTANA": {
+  "nombre": "Par de contraventanas de madera 1,20 × 1,30 m",
+  "zona": "persianas",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-CONTRAVENTANA_LOD0.glb",
+    "tri": 712,
+    "kb": 40.0,
+    "prims": 4
+   },
+   {
+    "archivo": "MM-URB-CONTRAVENTANA_LOD1.glb",
+    "tri": 160,
+    "kb": 10.8,
+    "prims": 4
+   },
+   {
+    "archivo": "MM-URB-CONTRAVENTANA_LOD2.glb",
+    "tri": 112,
+    "kb": 7.0,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   1.24,
+   1.3,
+   0.045
+  ],
+  "min": [
+   -0.62,
+   0.0,
+   0.006
+  ],
+  "nodos": [
+   "PIEZA",
+   "HOJA_I",
+   "HOJA_D"
+  ],
+  "materiales": [
+   "HIERRO",
+   "MADERA_VERDE"
+  ]
+ },
+ "PERSIANA_ENROLLABLE": {
+  "nombre": "Persiana enrollable con cajón y guías, 1,20 × 1,40 m",
+  "zona": "persianas",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-PERSIANA_ENROLLABLE_LOD0.glb",
+    "tri": 824,
+    "kb": 29.0,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-PERSIANA_ENROLLABLE_LOD1.glb",
+    "tri": 144,
+    "kb": 6.7,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-PERSIANA_ENROLLABLE_LOD2.glb",
+    "tri": 48,
+    "kb": 4.4,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   1.26,
+   1.58,
+   0.17
+  ],
+  "min": [
+   -0.63,
+   0.0,
+   -0.04
+  ],
+  "nodos": [
+   "PIEZA",
+   "LAMAS"
+  ],
+  "materiales": [
+   "ALUMINIO_BLANCO",
+   "PVC"
+  ]
+ },
+ "GALERIA_MODULO": {
+  "nombre": "Módulo de galería acristalada 1,10 × 2,60 m",
+  "zona": "galerias",
+  "apoyo": "fachada",
+  "modulo": 1.1,
+  "lod": [
+   {
+    "archivo": "MM-URB-GALERIA_MODULO_LOD0.glb",
+    "tri": 644,
+    "kb": 26.3,
+    "prims": 6
+   },
+   {
+    "archivo": "MM-URB-GALERIA_MODULO_LOD1.glb",
+    "tri": 356,
+    "kb": 21.6,
+    "prims": 6
+   },
+   {
+    "archivo": "MM-URB-GALERIA_MODULO_LOD2.glb",
+    "tri": 196,
+    "kb": 13.9,
+    "prims": 6
+   }
+  ],
+  "medidas": [
+   1.1,
+   2.6,
+   0.9
+  ],
+  "min": [
+   -0.55,
+   0.0,
+   -0.01
+  ],
+  "nodos": [
+   "PIEZA",
+   "HOJA_D",
+   "HOJA_I"
+  ],
+  "materiales": [
+   "CRISTAL",
+   "MADERA_BLANCA"
+  ]
+ },
+ "GALERIA_LATERAL": {
+  "nombre": "Cierre lateral de galería 0,85 × 2,60 m",
+  "zona": "galerias",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-GALERIA_LATERAL_LOD0.glb",
+    "tri": 144,
+    "kb": 9.4,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-GALERIA_LATERAL_LOD1.glb",
+    "tri": 144,
+    "kb": 9.4,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-GALERIA_LATERAL_LOD2.glb",
+    "tri": 96,
+    "kb": 6.8,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   0.07,
+   2.6,
+   0.85
+  ],
+  "min": [
+   -0.035,
+   0.0,
+   0.0
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "CRISTAL",
+   "MADERA_BLANCA"
+  ]
+ },
+ "BALCON_FORJA": {
+  "nombre": "Balcón de losa de granito y forja, 1,80 m",
+  "zona": "balcones",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-BALCON_FORJA_LOD0.glb",
+    "tri": 3388,
+    "kb": 104.2,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-BALCON_FORJA_LOD1.glb",
+    "tri": 904,
+    "kb": 37.8,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-BALCON_FORJA_LOD2.glb",
+    "tri": 616,
+    "kb": 29.3,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   1.9,
+   1.446,
+   0.68
+  ],
+  "min": [
+   -0.95,
+   -0.44,
+   0.0
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "GRANITO",
+   "HIERRO"
+  ]
+ },
+ "BALCON_CORRIDO_1M": {
+  "nombre": "Barandilla de balcón corrido, tramo de 1 m",
+  "zona": "balcones",
+  "apoyo": "fachada",
+  "modulo": 1.0,
+  "lod": [
+   {
+    "archivo": "MM-URB-BALCON_CORRIDO_1M_LOD0.glb",
+    "tri": 1836,
+    "kb": 56.1,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-BALCON_CORRIDO_1M_LOD1.glb",
+    "tri": 384,
+    "kb": 16.8,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-BALCON_CORRIDO_1M_LOD2.glb",
+    "tri": 248,
+    "kb": 12.9,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   1.021,
+   1.136,
+   0.68
+  ],
+  "min": [
+   -0.51,
+   -0.13,
+   0.0
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "GRANITO",
+   "HIERRO"
+  ]
+ },
+ "BALCON_VIDRIO": {
+  "nombre": "Balcón moderno de vidrio, 2,40 m",
+  "zona": "balcones",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-BALCON_VIDRIO_LOD0.glb",
+    "tri": 444,
+    "kb": 15.3,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-BALCON_VIDRIO_LOD1.glb",
+    "tri": 252,
+    "kb": 12.9,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-BALCON_VIDRIO_LOD2.glb",
+    "tri": 156,
+    "kb": 10.6,
+    "prims": 3
+   }
+  ],
+  "medidas": [
+   2.4,
+   1.25,
+   1.0
+  ],
+  "min": [
+   -1.2,
+   -0.18,
+   0.0
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "CRISTAL",
+   "HORMIGON"
+  ]
+ },
+ "PORTAL_MADERA": {
+  "nombre": "Portal de madera de dos hojas con montante 1,40 × 2,70 m",
+  "zona": "portales",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-PORTAL_MADERA_LOD0.glb",
+    "tri": 2732,
+    "kb": 67.1,
+    "prims": 7
+   },
+   {
+    "archivo": "MM-URB-PORTAL_MADERA_LOD1.glb",
+    "tri": 1328,
+    "kb": 49.7,
+    "prims": 7
+   },
+   {
+    "archivo": "MM-URB-PORTAL_MADERA_LOD2.glb",
+    "tri": 136,
+    "kb": 9.9,
+    "prims": 5
+   }
+  ],
+  "medidas": [
+   1.9,
+   3.05,
+   0.405
+  ],
+  "min": [
+   -0.95,
+   -0.07,
+   -0.065
+  ],
+  "nodos": [
+   "PIEZA",
+   "HOJA_I",
+   "HOJA_D"
+  ],
+  "materiales": [
+   "COBRE",
+   "CRISTAL_OSCURO",
+   "GRANITO",
+   "HIERRO",
+   "MADERA"
+  ]
+ },
+ "PORTAL_ALUMINIO": {
+  "nombre": "Portal de aluminio y vidrio 1,60 × 2,40 m",
+  "zona": "portales",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-PORTAL_ALUMINIO_LOD0.glb",
+    "tri": 188,
+    "kb": 12.5,
+    "prims": 6
+   },
+   {
+    "archivo": "MM-URB-PORTAL_ALUMINIO_LOD1.glb",
+    "tri": 172,
+    "kb": 12.2,
+    "prims": 6
+   },
+   {
+    "archivo": "MM-URB-PORTAL_ALUMINIO_LOD2.glb",
+    "tri": 164,
+    "kb": 11.8,
+    "prims": 6
+   }
+  ],
+  "medidas": [
+   1.7,
+   2.43,
+   0.4
+  ],
+  "min": [
+   -0.85,
+   -0.03,
+   -0.08
+  ],
+  "nodos": [
+   "PIEZA",
+   "HOJA"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "CRISTAL",
+   "GALVANIZADO",
+   "GRANITO"
+  ]
+ },
+ "PUERTA_GARAJE": {
+  "nombre": "Puerta de garaje seccional 2,50 × 2,20 m",
+  "zona": "portales",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-PUERTA_GARAJE_LOD0.glb",
+    "tri": 1576,
+    "kb": 33.1,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-PUERTA_GARAJE_LOD1.glb",
+    "tri": 232,
+    "kb": 11.9,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-PUERTA_GARAJE_LOD2.glb",
+    "tri": 76,
+    "kb": 5.7,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   2.62,
+   2.26,
+   0.1
+  ],
+  "min": [
+   -1.31,
+   0.0,
+   -0.05
+  ],
+  "nodos": [
+   "PIEZA",
+   "HOJA"
+  ],
+  "materiales": [
+   "ALUMINIO_BLANCO",
+   "ALUMINIO_GRIS",
+   "PLASTICO_NEGRO"
+  ]
+ },
+ "ESCAPARATE_MODULO": {
+  "nombre": "Módulo de escaparate 2,00 × 2,60 m",
+  "zona": "escaparates",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-ESCAPARATE_MODULO_LOD0.glb",
+    "tri": 506,
+    "kb": 16.6,
+    "prims": 5
+   },
+   {
+    "archivo": "MM-URB-ESCAPARATE_MODULO_LOD1.glb",
+    "tri": 155,
+    "kb": 11.1,
+    "prims": 5
+   },
+   {
+    "archivo": "MM-URB-ESCAPARATE_MODULO_LOD2.glb",
+    "tri": 68,
+    "kb": 6.4,
+    "prims": 4
+   }
+  ],
+  "medidas": [
+   2.0,
+   2.6,
+   0.74
+  ],
+  "min": [
+   -1.0,
+   0.0,
+   -0.66
+  ],
+  "nodos": [
+   "PIEZA",
+   "ANCLA_EXPOSICION"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "CRISTAL",
+   "GRANITO_OSCURO",
+   "LUZ_CALIDA",
+   "MADERA_CLARA"
+  ]
+ },
+ "PUERTA_COMERCIO": {
+  "nombre": "Puerta de comercio 0,95 × 2,60 m",
+  "zona": "escaparates",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-PUERTA_COMERCIO_LOD0.glb",
+    "tri": 180,
+    "kb": 11.3,
+    "prims": 5
+   },
+   {
+    "archivo": "MM-URB-PUERTA_COMERCIO_LOD1.glb",
+    "tri": 164,
+    "kb": 11.2,
+    "prims": 5
+   },
+   {
+    "archivo": "MM-URB-PUERTA_COMERCIO_LOD2.glb",
+    "tri": 156,
+    "kb": 10.7,
+    "prims": 5
+   }
+  ],
+  "medidas": [
+   0.95,
+   2.6,
+   0.127
+  ],
+  "min": [
+   -0.475,
+   0.0,
+   -0.045
+  ],
+  "nodos": [
+   "PIEZA",
+   "HOJA",
+   "ANCLA_CARTEL"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "CRISTAL",
+   "GALVANIZADO"
+  ]
+ },
+ "CIERRE_METALICO": {
+  "nombre": "Cierre metálico enrollable 2,00 × 2,60 m",
+  "zona": "escaparates",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-CIERRE_METALICO_LOD0.glb",
+    "tri": 884,
+    "kb": 26.0,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-CIERRE_METALICO_LOD1.glb",
+    "tri": 372,
+    "kb": 14.2,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-CIERRE_METALICO_LOD2.glb",
+    "tri": 48,
+    "kb": 4.3,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   2.07,
+   2.88,
+   0.26
+  ],
+  "min": [
+   -1.035,
+   0.0,
+   -0.08
+  ],
+  "nodos": [
+   "PIEZA",
+   "LAMAS"
+  ],
+  "materiales": [
+   "GALVANIZADO",
+   "HIERRO"
+  ]
+ },
+ "TOLDO_RECTO": {
+  "nombre": "Toldo de brazos extensibles 2,40 m",
+  "zona": "comercio",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-TOLDO_RECTO_LOD0.glb",
+    "tri": 642,
+    "kb": 19.7,
+    "prims": 4
+   },
+   {
+    "archivo": "MM-URB-TOLDO_RECTO_LOD1.glb",
+    "tri": 410,
+    "kb": 16.4,
+    "prims": 4
+   },
+   {
+    "archivo": "MM-URB-TOLDO_RECTO_LOD2.glb",
+    "tri": 110,
+    "kb": 8.0,
+    "prims": 4
+   }
+  ],
+  "medidas": [
+   2.5,
+   0.67,
+   1.522
+  ],
+  "min": [
+   -1.25,
+   -0.6,
+   0.01
+  ],
+  "nodos": [
+   "PIEZA",
+   "LONA"
+  ],
+  "materiales": [
+   "ALUMINIO_BLANCO",
+   "ALUMINIO_GRIS",
+   "TELA"
+  ]
+ },
+ "TOLDO_CAPOTA": {
+  "nombre": "Toldo de capota 1,60 m",
+  "zona": "comercio",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-TOLDO_CAPOTA_LOD0.glb",
+    "tri": 388,
+    "kb": 15.6,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-TOLDO_CAPOTA_LOD1.glb",
+    "tri": 252,
+    "kb": 11.6,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-TOLDO_CAPOTA_LOD2.glb",
+    "tri": 190,
+    "kb": 9.5,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   1.604,
+   0.788,
+   0.76
+  ],
+  "min": [
+   -0.802,
+   -0.16,
+   -0.001
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "GALVANIZADO",
+   "TELA"
+  ]
+ },
+ "BANDEROLA": {
+  "nombre": "Rótulo en banderola, sin texto ni marca",
+  "zona": "señalizacion",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-BANDEROLA_LOD0.glb",
+    "tri": 496,
+    "kb": 15.3,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-BANDEROLA_LOD1.glb",
+    "tri": 272,
+    "kb": 12.3,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-BANDEROLA_LOD2.glb",
+    "tri": 116,
+    "kb": 7.8,
+    "prims": 3
+   }
+  ],
+  "medidas": [
+   0.08,
+   0.57,
+   0.706
+  ],
+  "min": [
+   -0.04,
+   -0.16,
+   -0.006
+  ],
+  "nodos": [
+   "PIEZA",
+   "ROTULO",
+   "ANCLA_ROTULO_I",
+   "ANCLA_ROTULO_D"
+  ],
+  "materiales": [
+   "HIERRO",
+   "ROTULO"
+  ]
+ },
+ "ROTULO_FRONTAL": {
+  "nombre": "Bastidor de rótulo frontal 2,40 m, sin texto ni marca",
+  "zona": "señalizacion",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-ROTULO_FRONTAL_LOD0.glb",
+    "tri": 566,
+    "kb": 17.4,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-ROTULO_FRONTAL_LOD1.glb",
+    "tri": 311,
+    "kb": 14.1,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-ROTULO_FRONTAL_LOD2.glb",
+    "tri": 44,
+    "kb": 3.8,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   2.44,
+   0.607,
+   0.364
+  ],
+  "min": [
+   -1.22,
+   -0.02,
+   0.005
+  ],
+  "nodos": [
+   "PIEZA",
+   "ANCLA_ROTULO"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "HIERRO",
+   "ROTULO"
+  ]
+ },
+ "FAROL_PARED": {
+  "nombre": "Farol de pared",
+  "zona": "iluminacion",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-FAROL_PARED_LOD0.glb",
+    "tri": 420,
+    "kb": 18.0,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-FAROL_PARED_LOD1.glb",
+    "tri": 344,
+    "kb": 17.1,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-FAROL_PARED_LOD2.glb",
+    "tri": 230,
+    "kb": 12.7,
+    "prims": 3
+   }
+  ],
+  "medidas": [
+   0.226,
+   0.551,
+   0.513
+  ],
+  "min": [
+   -0.113,
+   -0.4,
+   0.001
+  ],
+  "nodos": [
+   "PIEZA",
+   "LUZ"
+  ],
+  "materiales": [
+   "CRISTAL",
+   "HIERRO",
+   "LUZ_CALIDA"
+  ]
+ },
+ "BUZONES": {
+  "nombre": "Panel de buzones de portal (8)",
+  "zona": "portales",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-BUZONES_LOD0.glb",
+    "tri": 2844,
+    "kb": 63.7,
+    "prims": 4
+   },
+   {
+    "archivo": "MM-URB-BUZONES_LOD1.glb",
+    "tri": 444,
+    "kb": 25.7,
+    "prims": 4
+   },
+   {
+    "archivo": "MM-URB-BUZONES_LOD2.glb",
+    "tri": 108,
+    "kb": 6.8,
+    "prims": 1
+   }
+  ],
+  "medidas": [
+   1.16,
+   0.68,
+   0.136
+  ],
+  "min": [
+   -0.58,
+   -0.34,
+   0.0
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "GALVANIZADO",
+   "HUECO",
+   "ROTULO"
+  ]
+ },
+ "PORTERO_AUTOMATICO": {
+  "nombre": "Placa de portero automático",
+  "zona": "portales",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-PORTERO_AUTOMATICO_LOD0.glb",
+    "tri": 672,
+    "kb": 20.6,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-PORTERO_AUTOMATICO_LOD1.glb",
+    "tri": 360,
+    "kb": 17.5,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-PORTERO_AUTOMATICO_LOD2.glb",
+    "tri": 12,
+    "kb": 1.7,
+    "prims": 1
+   }
+  ],
+  "medidas": [
+   0.13,
+   0.3,
+   0.02
+  ],
+  "min": [
+   -0.065,
+   -0.15,
+   0.0
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "GALVANIZADO",
+   "HUECO",
+   "PLASTICO_NEGRO"
+  ]
+ },
+ "ARMARIO_CONTADOR": {
+  "nombre": "Armario de contador",
+  "zona": "fachada",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-ARMARIO_CONTADOR_LOD0.glb",
+    "tri": 642,
+    "kb": 14.7,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-ARMARIO_CONTADOR_LOD1.glb",
+    "tri": 246,
+    "kb": 9.7,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-ARMARIO_CONTADOR_LOD2.glb",
+    "tri": 39,
+    "kb": 3.8,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   0.42,
+   0.55,
+   0.116
+  ],
+  "min": [
+   -0.21,
+   -0.275,
+   -0.01
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "CRISTAL_OSCURO",
+   "PLASTICO_BLANCO",
+   "PLASTICO_NEGRO"
+  ]
+ },
+ "CAJA_CABLES": {
+  "nombre": "Caja de derivación con cables, 1 m",
+  "zona": "fachada",
+  "apoyo": "fachada",
+  "modulo": 1.0,
+  "lod": [
+   {
+    "archivo": "MM-URB-CAJA_CABLES_LOD0.glb",
+    "tri": 444,
+    "kb": 13.4,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-CAJA_CABLES_LOD1.glb",
+    "tri": 252,
+    "kb": 9.9,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-CAJA_CABLES_LOD2.glb",
+    "tri": 132,
+    "kb": 6.8,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   1.0,
+   0.22,
+   0.071
+  ],
+  "min": [
+   -0.5,
+   -0.13,
+   -0.001
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "GALVANIZADO",
+   "PLASTICO_BLANCO",
+   "PLASTICO_NEGRO"
+  ]
+ },
+ "AIRE_ACONDICIONADO": {
+  "nombre": "Unidad exterior de climatización",
+  "zona": "fachada",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-AIRE_ACONDICIONADO_LOD0.glb",
+    "tri": 1498,
+    "kb": 46.2,
+    "prims": 4
+   },
+   {
+    "archivo": "MM-URB-AIRE_ACONDICIONADO_LOD1.glb",
+    "tri": 765,
+    "kb": 28.2,
+    "prims": 4
+   },
+   {
+    "archivo": "MM-URB-AIRE_ACONDICIONADO_LOD2.glb",
+    "tri": 121,
+    "kb": 8.2,
+    "prims": 3
+   }
+  ],
+  "medidas": [
+   0.876,
+   0.951,
+   0.4
+  ],
+  "min": [
+   -0.4,
+   -0.401,
+   0.0
+  ],
+  "nodos": [
+   "PIEZA",
+   "VENTILADOR"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "GALVANIZADO",
+   "PLASTICO_BLANCO",
+   "PLASTICO_NEGRO"
+  ]
+ },
+ "REJILLA_VENTILACION": {
+  "nombre": "Rejilla de ventilación 30 × 20 cm",
+  "zona": "fachada",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-REJILLA_VENTILACION_LOD0.glb",
+    "tri": 128,
+    "kb": 8.1,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-REJILLA_VENTILACION_LOD1.glb",
+    "tri": 92,
+    "kb": 6.2,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-REJILLA_VENTILACION_LOD2.glb",
+    "tri": 44,
+    "kb": 3.7,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   0.3,
+   0.2,
+   0.02
+  ],
+  "min": [
+   -0.15,
+   -0.1,
+   0.0
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "ALUMINIO_BLANCO",
+   "HUECO"
+  ]
+ },
+ "TENDEDERO": {
+  "nombre": "Tendedero de ventana 1,20 m",
+  "zona": "fachada",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-TENDEDERO_LOD0.glb",
+    "tri": 232,
+    "kb": 10.5,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-TENDEDERO_LOD1.glb",
+    "tri": 276,
+    "kb": 12.8,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-TENDEDERO_LOD2.glb",
+    "tri": 230,
+    "kb": 11.1,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   1.22,
+   0.235,
+   0.553
+  ],
+  "min": [
+   -0.61,
+   -0.225,
+   -0.003
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "GALVANIZADO",
+   "PLASTICO_VERDE"
+  ]
+ },
+ "JARDINERA_BALCON": {
+  "nombre": "Jardinera de balcón con geranios, 80 cm",
+  "zona": "jardineras",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-JARDINERA_BALCON_LOD0.glb",
+    "tri": 1106,
+    "kb": 86.4,
+    "prims": 4
+   },
+   {
+    "archivo": "MM-URB-JARDINERA_BALCON_LOD1.glb",
+    "tri": 519,
+    "kb": 41.7,
+    "prims": 4
+   },
+   {
+    "archivo": "MM-URB-JARDINERA_BALCON_LOD2.glb",
+    "tri": 226,
+    "kb": 19.4,
+    "prims": 4
+   }
+  ],
+  "medidas": [
+   0.889,
+   0.421,
+   0.354
+  ],
+  "min": [
+   -0.455,
+   0.0,
+   -0.066
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "CERAMICA",
+   "FLOR",
+   "HOJA",
+   "TIERRA"
+  ]
+ },
+ "MACETA_GRANDE": {
+  "nombre": "Macetón con arbusto",
+  "zona": "jardineras",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-MACETA_GRANDE_LOD0.glb",
+    "tri": 1704,
+    "kb": 109.8,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-MACETA_GRANDE_LOD1.glb",
+    "tri": 790,
+    "kb": 51.5,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-MACETA_GRANDE_LOD2.glb",
+    "tri": 339,
+    "kb": 24.2,
+    "prims": 3
+   }
+  ],
+  "medidas": [
+   0.818,
+   1.046,
+   0.798
+  ],
+  "min": [
+   -0.411,
+   0.0,
+   -0.409
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "CERAMICA",
+   "HOJA",
+   "TIERRA"
+  ]
+ },
+ "JARDINERA_GRANITO": {
+  "nombre": "Jardinera de granito 1,20 m",
+  "zona": "jardineras",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-JARDINERA_GRANITO_LOD0.glb",
+    "tri": 1829,
+    "kb": 141.1,
+    "prims": 4
+   },
+   {
+    "archivo": "MM-URB-JARDINERA_GRANITO_LOD1.glb",
+    "tri": 849,
+    "kb": 66.4,
+    "prims": 4
+   },
+   {
+    "archivo": "MM-URB-JARDINERA_GRANITO_LOD2.glb",
+    "tri": 366,
+    "kb": 29.6,
+    "prims": 4
+   }
+  ],
+  "medidas": [
+   1.2,
+   0.769,
+   0.517
+  ],
+  "min": [
+   -0.6,
+   0.0,
+   -0.256
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "FLOR",
+   "GRANITO",
+   "HOJA",
+   "TIERRA"
+  ]
+ },
+ "MESA_TERRAZA": {
+  "nombre": "Mesa de terraza Ø 60 cm",
+  "zona": "terrazas",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-MESA_TERRAZA_LOD0.glb",
+    "tri": 504,
+    "kb": 13.6,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-MESA_TERRAZA_LOD1.glb",
+    "tri": 300,
+    "kb": 10.6,
+    "prims": 1
+   },
+   {
+    "archivo": "MM-URB-MESA_TERRAZA_LOD2.glb",
+    "tri": 202,
+    "kb": 8.7,
+    "prims": 1
+   }
+  ],
+  "medidas": [
+   0.6,
+   0.75,
+   0.6
+  ],
+  "min": [
+   -0.3,
+   -0.0,
+   -0.3
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS"
+  ]
+ },
+ "SILLA_TERRAZA": {
+  "nombre": "Silla de terraza apilable",
+  "zona": "terrazas",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-SILLA_TERRAZA_LOD0.glb",
+    "tri": 904,
+    "kb": 21.3,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-SILLA_TERRAZA_LOD1.glb",
+    "tri": 444,
+    "kb": 16.6,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-SILLA_TERRAZA_LOD2.glb",
+    "tri": 214,
+    "kb": 10.4,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   0.476,
+   0.898,
+   0.538
+  ],
+  "min": [
+   -0.238,
+   -0.002,
+   -0.306
+  ],
+  "nodos": [
+   "PIEZA",
+   "ANCLA_ASIENTO"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "MIMBRE"
+  ]
+ },
+ "SOMBRILLA": {
+  "nombre": "Sombrilla de terraza de 2,5 m",
+  "zona": "terrazas",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-SOMBRILLA_LOD0.glb",
+    "tri": 508,
+    "kb": 17.5,
+    "prims": 4
+   },
+   {
+    "archivo": "MM-URB-SOMBRILLA_LOD1.glb",
+    "tri": 336,
+    "kb": 16.3,
+    "prims": 4
+   },
+   {
+    "archivo": "MM-URB-SOMBRILLA_LOD2.glb",
+    "tri": 46,
+    "kb": 5.1,
+    "prims": 3
+   }
+  ],
+  "medidas": [
+   2.5,
+   2.62,
+   2.5
+  ],
+  "min": [
+   -1.25,
+   0.0,
+   -1.25
+  ],
+  "nodos": [
+   "PIEZA",
+   "LONA"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "HORMIGON",
+   "TELA_CRUDA"
+  ]
+ },
+ "PIZARRA_MENU": {
+  "nombre": "Pizarra de caballete, sin texto",
+  "zona": "terrazas",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-PIZARRA_MENU_LOD0.glb",
+    "tri": 88,
+    "kb": 5.8,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-PIZARRA_MENU_LOD1.glb",
+    "tri": 88,
+    "kb": 5.8,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-PIZARRA_MENU_LOD2.glb",
+    "tri": 88,
+    "kb": 5.8,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   0.6,
+   0.983,
+   0.464
+  ],
+  "min": [
+   -0.3,
+   0.004,
+   -0.232
+  ],
+  "nodos": [
+   "PIEZA",
+   "ANCLA_CARTEL"
+  ],
+  "materiales": [
+   "MADERA_CLARA",
+   "PIZARRA"
+  ]
+ },
+ "BARRIL_MESA": {
+  "nombre": "Barril alto de terraza",
+  "zona": "terrazas",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-BARRIL_MESA_LOD0.glb",
+    "tri": 1380,
+    "kb": 40.2,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-BARRIL_MESA_LOD1.glb",
+    "tri": 690,
+    "kb": 21.0,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-BARRIL_MESA_LOD2.glb",
+    "tri": 322,
+    "kb": 13.6,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   0.7,
+   0.94,
+   0.696
+  ],
+  "min": [
+   -0.35,
+   0.0,
+   -0.348
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "HIERRO",
+   "MADERA_CLARA"
+  ]
+ },
+ "MAMPARA_TERRAZA": {
+  "nombre": "Mampara cortavientos 1,50 m",
+  "zona": "terrazas",
+  "apoyo": "suelo",
+  "modulo": 1.5,
+  "lod": [
+   {
+    "archivo": "MM-URB-MAMPARA_TERRAZA_LOD0.glb",
+    "tri": 948,
+    "kb": 20.2,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-MAMPARA_TERRAZA_LOD1.glb",
+    "tri": 372,
+    "kb": 12.9,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-MAMPARA_TERRAZA_LOD2.glb",
+    "tri": 84,
+    "kb": 6.2,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   1.5,
+   1.5,
+   0.45
+  ],
+  "min": [
+   -0.75,
+   0.0,
+   -0.225
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "CRISTAL"
+  ]
+ },
+ "CARRO_COMPRA": {
+  "nombre": "Carro de la compra",
+  "zona": "supermercado",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-CARRO_COMPRA_LOD0.glb",
+    "tri": 2144,
+    "kb": 83.5,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-CARRO_COMPRA_LOD1.glb",
+    "tri": 1776,
+    "kb": 75.0,
+    "prims": 3
+   },
+   {
+    "archivo": "MM-URB-CARRO_COMPRA_LOD2.glb",
+    "tri": 484,
+    "kb": 24.9,
+    "prims": 3
+   }
+  ],
+  "medidas": [
+   0.592,
+   1.015,
+   0.952
+  ],
+  "min": [
+   -0.296,
+   0.001,
+   -0.486
+  ],
+  "nodos": [
+   "PIEZA",
+   "ANCLA_MANOS"
+  ],
+  "materiales": [
+   "GALVANIZADO",
+   "PLASTICO_NEGRO",
+   "PLASTICO_ROJO"
+  ]
+ },
+ "CESTA_COMPRA": {
+  "nombre": "Cesta de la compra",
+  "zona": "supermercado",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-CESTA_COMPRA_LOD0.glb",
+    "tri": 1340,
+    "kb": 30.2,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-CESTA_COMPRA_LOD1.glb",
+    "tri": 572,
+    "kb": 20.5,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-CESTA_COMPRA_LOD2.glb",
+    "tri": 172,
+    "kb": 10.1,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   0.45,
+   0.362,
+   0.32
+  ],
+  "min": [
+   -0.225,
+   0.003,
+   -0.16
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "PLASTICO_NEGRO",
+   "PLASTICO_ROJO"
+  ]
+ },
+ "EXPOSITOR_FRUTA": {
+  "nombre": "Expositor de fruta de tres cajas",
+  "zona": "supermercado",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-EXPOSITOR_FRUTA_LOD0.glb",
+    "tri": 7980,
+    "kb": 158.9,
+    "prims": 5
+   },
+   {
+    "archivo": "MM-URB-EXPOSITOR_FRUTA_LOD1.glb",
+    "tri": 2796,
+    "kb": 94.0,
+    "prims": 5
+   },
+   {
+    "archivo": "MM-URB-EXPOSITOR_FRUTA_LOD2.glb",
+    "tri": 240,
+    "kb": 16.5,
+    "prims": 5
+   }
+  ],
+  "medidas": [
+   1.69,
+   1.021,
+   0.832
+  ],
+  "min": [
+   -0.845,
+   0.0,
+   -0.4
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "FRUTA_NARANJA",
+   "FRUTA_ROJA",
+   "FRUTA_VERDE",
+   "MADERA",
+   "MADERA_CLARA"
+  ]
+ },
+ "ESTANTERIA_SUPER": {
+  "nombre": "Góndola de supermercado de 1 m",
+  "zona": "supermercado",
+  "apoyo": "suelo",
+  "modulo": 1.0,
+  "lod": [
+   {
+    "archivo": "MM-URB-ESTANTERIA_SUPER_LOD0.glb",
+    "tri": 144,
+    "kb": 9.9,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-ESTANTERIA_SUPER_LOD1.glb",
+    "tri": 144,
+    "kb": 9.9,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-ESTANTERIA_SUPER_LOD2.glb",
+    "tri": 144,
+    "kb": 9.9,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   1.0,
+   1.9,
+   0.491
+  ],
+  "min": [
+   -0.5,
+   0.0,
+   -0.235
+  ],
+  "nodos": [
+   "PIEZA",
+   "ANCLA_BALDA_1",
+   "ANCLA_BALDA_2",
+   "ANCLA_BALDA_3",
+   "ANCLA_BALDA_4",
+   "ANCLA_BALDA_5"
+  ],
+  "materiales": [
+   "ALUMINIO_BLANCO",
+   "PLASTICO_ROJO"
+  ]
+ },
+ "CAJA_COBRO": {
+  "nombre": "Mueble de caja con cinta",
+  "zona": "supermercado",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-CAJA_COBRO_LOD0.glb",
+    "tri": 1256,
+    "kb": 28.3,
+    "prims": 6
+   },
+   {
+    "archivo": "MM-URB-CAJA_COBRO_LOD1.glb",
+    "tri": 480,
+    "kb": 18.6,
+    "prims": 6
+   },
+   {
+    "archivo": "MM-URB-CAJA_COBRO_LOD2.glb",
+    "tri": 92,
+    "kb": 9.4,
+    "prims": 6
+   }
+  ],
+  "medidas": [
+   0.66,
+   1.44,
+   2.16
+  ],
+  "min": [
+   -0.33,
+   0.0,
+   -1.08
+  ],
+  "nodos": [
+   "PIEZA",
+   "CINTA",
+   "ANCLA_CAJERO",
+   "ANCLA_CLIENTE"
+  ],
+  "materiales": [
+   "ALUMINIO_BLANCO",
+   "ALUMINIO_GRIS",
+   "CRISTAL_OSCURO",
+   "GALVANIZADO",
+   "PLASTICO_NEGRO"
+  ]
+ },
+ "PUERTA_AUTOMATICA": {
+  "nombre": "Puerta corredera automática 3,20 × 2,50 m",
+  "zona": "supermercado",
+  "apoyo": "fachada",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-PUERTA_AUTOMATICA_LOD0.glb",
+    "tri": 512,
+    "kb": 20.1,
+    "prims": 7
+   },
+   {
+    "archivo": "MM-URB-PUERTA_AUTOMATICA_LOD1.glb",
+    "tri": 320,
+    "kb": 17.6,
+    "prims": 7
+   },
+   {
+    "archivo": "MM-URB-PUERTA_AUTOMATICA_LOD2.glb",
+    "tri": 224,
+    "kb": 15.4,
+    "prims": 7
+   }
+  ],
+  "medidas": [
+   3.2,
+   2.5,
+   0.23
+  ],
+  "min": [
+   -1.6,
+   0.0,
+   -0.09
+  ],
+  "nodos": [
+   "PIEZA",
+   "HOJA_I",
+   "HOJA_D"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "CRISTAL",
+   "PLASTICO_NEGRO"
+  ]
+ },
+ "BANCADA_ESTACION": {
+  "nombre": "Bancada de espera de cuatro plazas",
+  "zona": "estacion",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-BANCADA_ESTACION_LOD0.glb",
+    "tri": 1548,
+    "kb": 40.3,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-BANCADA_ESTACION_LOD1.glb",
+    "tri": 1164,
+    "kb": 35.4,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-BANCADA_ESTACION_LOD2.glb",
+    "tri": 204,
+    "kb": 12.9,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   2.2,
+   0.864,
+   0.566
+  ],
+  "min": [
+   -1.1,
+   0.0,
+   -0.286
+  ],
+  "nodos": [
+   "PIEZA",
+   "ANCLA_ASIENTO_1",
+   "ANCLA_ASIENTO_2",
+   "ANCLA_ASIENTO_3",
+   "ANCLA_ASIENTO_4"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "GALVANIZADO"
+  ]
+ },
+ "PANEL_HORARIOS": {
+  "nombre": "Panel de información de andén, sin texto",
+  "zona": "estacion",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-PANEL_HORARIOS_LOD0.glb",
+    "tri": 348,
+    "kb": 11.2,
+    "prims": 4
+   },
+   {
+    "archivo": "MM-URB-PANEL_HORARIOS_LOD1.glb",
+    "tri": 156,
+    "kb": 8.7,
+    "prims": 4
+   },
+   {
+    "archivo": "MM-URB-PANEL_HORARIOS_LOD2.glb",
+    "tri": 60,
+    "kb": 6.5,
+    "prims": 4
+   }
+  ],
+  "medidas": [
+   1.51,
+   2.6,
+   0.125
+  ],
+  "min": [
+   -0.755,
+   0.0,
+   -0.06
+  ],
+  "nodos": [
+   "PIEZA",
+   "ANCLA_PANTALLA",
+   "ANCLA_CARTEL"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "PIZARRA",
+   "PLASTICO_NEGRO",
+   "ROTULO"
+  ]
+ },
+ "POSTE_DARSENA": {
+  "nombre": "Poste de dársena, sin número",
+  "zona": "estacion",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-POSTE_DARSENA_LOD0.glb",
+    "tri": 426,
+    "kb": 10.9,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-POSTE_DARSENA_LOD1.glb",
+    "tri": 171,
+    "kb": 7.2,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-POSTE_DARSENA_LOD2.glb",
+    "tri": 47,
+    "kb": 4.0,
+    "prims": 2
+   }
+  ],
+  "medidas": [
+   0.42,
+   2.71,
+   0.197
+  ],
+  "min": [
+   -0.21,
+   0.0,
+   -0.098
+  ],
+  "nodos": [
+   "PIEZA",
+   "ANCLA_NUMERO"
+  ],
+  "materiales": [
+   "ALUMINIO_GRIS",
+   "ROTULO"
+  ]
+ },
+ "TOPE_DARSENA": {
+  "nombre": "Tope de aparcamiento de autobús, 1,80 m",
+  "zona": "estacion",
+  "apoyo": "suelo",
+  "modulo": null,
+  "lod": [
+   {
+    "archivo": "MM-URB-TOPE_DARSENA_LOD0.glb",
+    "tri": 72,
+    "kb": 5.5,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-TOPE_DARSENA_LOD1.glb",
+    "tri": 72,
+    "kb": 5.5,
+    "prims": 2
+   },
+   {
+    "archivo": "MM-URB-TOPE_DARSENA_LOD2.glb",
+    "tri": 12,
+    "kb": 1.7,
+    "prims": 1
+   }
+  ],
+  "medidas": [
+   1.8,
+   0.142,
+   0.204
+  ],
+  "min": [
+   -0.9,
+   0.0,
+   -0.102
+  ],
+  "nodos": [
+   "PIEZA"
+  ],
+  "materiales": [
+   "HORMIGON",
+   "PINTURA_AMARILLA"
+  ]
+ }
+}

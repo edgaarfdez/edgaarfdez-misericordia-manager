@@ -1,0 +1,175 @@
+﻿id;bloque;nombre;categoria;estado;procedencia;medidas_m;tri_LOD0;tri_LOD1;tri_LOD2;tri_LOD3;maestro
+MM-VEH-T01;C;Brisa · turismo compacto, cinco puertas;vehiculo;"piloto validado; pendiente de aprobación";propio, 24-12-2026;2.087 x 1.46 x 4.083;103148;27836;2832;708;maestros/MM-VEH-T01.blend
+MM-VEH-F01;C;Faro · furgón mediano de carga;vehiculo;"piloto validado; pendiente de aprobación";propio, 24-12-2026;2.361 x 1.97 x 5.094;84232;24269;2832;708;maestros/MM-VEH-F01.blend
+MM-VEH-B01;C;Landro · autobús interurbano de 10,5 m;vehiculo;"piloto validado; pendiente de aprobación";propio, 24-12-2026;2.52 x 3.23 x 10.53;131493;55640;3678;980;maestros/MM-VEH-B01.blend
+MM-VEH-M01;C;Nordes · motocicleta naked de media cilindrada;vehiculo;"piloto validado; pendiente de aprobación";propio, 24-12-2026;0.945 x 1.284 x 2.05;37564;14494;4950;2146;maestros/MM-VEH-M01.blend
+MM-URB-TAPA_REGISTRO_RED;A;Tapa de registro redonda 60 cm;alcantarillas;"validado; pendiente de aprobación";propio, 24-12-2026;0.84 x 0.04 x 0.84;1720;704;172;;maestros/MM-URB-kit.blend
+MM-URB-TAPA_REGISTRO_CUAD;A;Tapa de registro cuadrada 60 cm;alcantarillas;"validado; pendiente de aprobación";propio, 24-12-2026;0.72 x 0.034 x 0.72;1028;56;44;;maestros/MM-URB-kit.blend
+MM-URB-TAPA_ACOMETIDA;A;Tapa de acometida 20 cm;alcantarillas;"validado; pendiente de aprobación";propio, 24-12-2026;0.26 x 0.023 x 0.26;104;74;59;;maestros/MM-URB-kit.blend
+MM-URB-SUMIDERO_REJA;A;Sumidero de reja 75 × 30 cm;alcantarillas;"validado; pendiente de aprobación";propio, 24-12-2026;0.75 x 0.084 x 0.302;300;220;72;;maestros/MM-URB-kit.blend
+MM-URB-SUMIDERO_BUZON;A;Sumidero de buzón en bordillo, 80 cm;alcantarillas;"validado; pendiente de aprobación";propio, 24-12-2026;1.0 x 0.29 x 0.14;380;188;56;;maestros/MM-URB-kit.blend
+MM-URB-CANALETA_1M;A;Canaleta de desagüe, tramo de 1 m;alcantarillas;"validado; pendiente de aprobación";propio, 24-12-2026;1.0 x 0.064 x 0.16;444;220;24;;maestros/MM-URB-kit.blend
+MM-URB-BORDILLO_1M;A;Bordillo de granito, tramo de 1 m;bordillos;"validado; pendiente de aprobación";propio, 24-12-2026;0.994 x 0.26 x 0.15;20;20;12;;maestros/MM-URB-kit.blend
+MM-URB-BORDILLO_CURVO;A;Bordillo curvo de 90°, radio exterior 1 m;bordillos;"validado; pendiente de aprobación";propio, 24-12-2026;1.0 x 0.26 x 1.0;144;72;60;;maestros/MM-URB-kit.blend
+MM-URB-BORDILLO_REBAJE;A;Bordillo de transición a vado, 1 m;bordillos;"validado; pendiente de aprobación";propio, 24-12-2026;1.0 x 0.26 x 0.15;12;12;12;;maestros/MM-URB-kit.blend
+MM-URB-RIGOLA_1M;A;Rigola de hormigón, tramo de 1 m;bordillos;"validado; pendiente de aprobación";propio, 24-12-2026;0.994 x 0.084 x 0.25;16;16;16;;maestros/MM-URB-kit.blend
+MM-URB-ALCORQUE;A;Alcorque con reja de fundición, 1 m;bordillos;"validado; pendiente de aprobación";propio, 24-12-2026;1.0 x 0.1 x 1.0;620;460;220;;maestros/MM-URB-kit.blend
+MM-URB-APARCABICIS;A;Aparcabicis en U;mobiliario;"validado; pendiente de aprobación";propio, 24-12-2026;0.14 x 0.834 x 0.94;664;220;120;;maestros/MM-URB-kit.blend
+MM-URB-CANALON_1M;A;Canalón semicircular, tramo de 1 m;canalones;"validado; pendiente de aprobación";propio, 24-12-2026;1.0 x 0.107 x 0.162;364;268;28;;maestros/MM-URB-kit.blend
+MM-URB-CANALON_ESQUINA;A;Canalón, ángulo exterior de 90°;canalones;"validado; pendiente de aprobación";propio, 24-12-2026;0.413 x 0.077 x 0.413;104;104;104;;maestros/MM-URB-kit.blend
+MM-URB-BAJANTE_1M;A;Bajante Ø 80 mm, tramo de 1 m;canalones;"validado; pendiente de aprobación";propio, 24-12-2026;0.094 x 1.0 x 0.115;252;132;30;;maestros/MM-URB-kit.blend
+MM-URB-BAJANTE_CODO;A;Codo de unión canalón–bajante;canalones;"validado; pendiente de aprobación";propio, 24-12-2026;0.104 x 0.36 x 0.117;320;160;80;;maestros/MM-URB-kit.blend
+MM-URB-BAJANTE_PIE;A;Protección de bajante en fundición, 2 m;canalones;"validado; pendiente de aprobación";propio, 24-12-2026;0.15 x 2.002 x 0.179;568;296;80;;maestros/MM-URB-kit.blend
+MM-URB-CHIMENEA;A;Chimenea de ladrillo con sombrerete;cubierta;"validado; pendiente de aprobación";propio, 24-12-2026;0.76 x 1.48 x 0.62;672;288;96;;maestros/MM-URB-kit.blend
+MM-URB-SHUNT_VENTILACION;A;Salida de ventilación giratoria;cubierta;"validado; pendiente de aprobación";propio, 24-12-2026;0.366 x 0.745 x 0.366;952;540;78;;maestros/MM-URB-kit.blend
+MM-URB-CLARABOYA;A;Ventana de tejado 78 × 118 cm;cubierta;"validado; pendiente de aprobación";propio, 24-12-2026;0.78 x 0.11 x 1.18;76;76;76;;maestros/MM-URB-kit.blend
+MM-URB-ANTENA_TV;A;Antena de televisión con mástil de 2,4 m;antenas;"validado; pendiente de aprobación";propio, 24-12-2026;1.0 x 2.436 x 1.225;1018;732;164;;maestros/MM-URB-kit.blend
+MM-URB-ANTENA_PARABOLICA;A;Antena parabólica de 80 cm;antenas;"validado; pendiente de aprobación";propio, 24-12-2026;0.8 x 0.706 x 0.859;1476;432;164;;maestros/MM-URB-kit.blend
+MM-URB-VENTANA_2H;A;Ventana de dos hojas 1,20 × 1,30 m;ventanas;"validado; pendiente de aprobación";propio, 24-12-2026;1.3 x 1.336 x 0.185;480;276;132;;maestros/MM-URB-kit.blend
+MM-URB-VENTANA_GUILLOTINA;A;Ventana de guillotina con cuarterones 1,00 × 1,50 m;ventanas;"validado; pendiente de aprobación";propio, 24-12-2026;1.0 x 1.5 x 0.12;192;192;120;;maestros/MM-URB-kit.blend
+MM-URB-CONTRAVENTANA;A;Par de contraventanas de madera 1,20 × 1,30 m;persianas;"validado; pendiente de aprobación";propio, 24-12-2026;1.24 x 1.3 x 0.045;712;160;112;;maestros/MM-URB-kit.blend
+MM-URB-PERSIANA_ENROLLABLE;A;Persiana enrollable con cajón y guías, 1,20 × 1,40 m;persianas;"validado; pendiente de aprobación";propio, 24-12-2026;1.26 x 1.58 x 0.17;824;144;48;;maestros/MM-URB-kit.blend
+MM-URB-GALERIA_MODULO;A;Módulo de galería acristalada 1,10 × 2,60 m;galerias;"validado; pendiente de aprobación";propio, 24-12-2026;1.1 x 2.6 x 0.9;644;356;196;;maestros/MM-URB-kit.blend
+MM-URB-GALERIA_LATERAL;A;Cierre lateral de galería 0,85 × 2,60 m;galerias;"validado; pendiente de aprobación";propio, 24-12-2026;0.07 x 2.6 x 0.85;144;144;96;;maestros/MM-URB-kit.blend
+MM-URB-BALCON_FORJA;A;Balcón de losa de granito y forja, 1,80 m;balcones;"validado; pendiente de aprobación";propio, 24-12-2026;1.9 x 1.446 x 0.68;3388;904;616;;maestros/MM-URB-kit.blend
+MM-URB-BALCON_CORRIDO_1M;A;Barandilla de balcón corrido, tramo de 1 m;balcones;"validado; pendiente de aprobación";propio, 24-12-2026;1.021 x 1.136 x 0.68;1836;384;248;;maestros/MM-URB-kit.blend
+MM-URB-BALCON_VIDRIO;A;Balcón moderno de vidrio, 2,40 m;balcones;"validado; pendiente de aprobación";propio, 24-12-2026;2.4 x 1.25 x 1.0;444;252;156;;maestros/MM-URB-kit.blend
+MM-URB-PORTAL_MADERA;A;Portal de madera de dos hojas con montante 1,40 × 2,70 m;portales;"validado; pendiente de aprobación";propio, 24-12-2026;1.9 x 3.05 x 0.405;2732;1328;136;;maestros/MM-URB-kit.blend
+MM-URB-PORTAL_ALUMINIO;A;Portal de aluminio y vidrio 1,60 × 2,40 m;portales;"validado; pendiente de aprobación";propio, 24-12-2026;1.7 x 2.43 x 0.4;188;172;164;;maestros/MM-URB-kit.blend
+MM-URB-PUERTA_GARAJE;A;Puerta de garaje seccional 2,50 × 2,20 m;portales;"validado; pendiente de aprobación";propio, 24-12-2026;2.62 x 2.26 x 0.1;1576;232;76;;maestros/MM-URB-kit.blend
+MM-URB-ESCAPARATE_MODULO;A;Módulo de escaparate 2,00 × 2,60 m;escaparates;"validado; pendiente de aprobación";propio, 24-12-2026;2.0 x 2.6 x 0.74;506;155;68;;maestros/MM-URB-kit.blend
+MM-URB-PUERTA_COMERCIO;A;Puerta de comercio 0,95 × 2,60 m;escaparates;"validado; pendiente de aprobación";propio, 24-12-2026;0.95 x 2.6 x 0.127;180;164;156;;maestros/MM-URB-kit.blend
+MM-URB-CIERRE_METALICO;A;Cierre metálico enrollable 2,00 × 2,60 m;escaparates;"validado; pendiente de aprobación";propio, 24-12-2026;2.07 x 2.88 x 0.26;884;372;48;;maestros/MM-URB-kit.blend
+MM-URB-TOLDO_RECTO;A;Toldo de brazos extensibles 2,40 m;comercio;"validado; pendiente de aprobación";propio, 24-12-2026;2.5 x 0.67 x 1.522;642;410;110;;maestros/MM-URB-kit.blend
+MM-URB-TOLDO_CAPOTA;A;Toldo de capota 1,60 m;comercio;"validado; pendiente de aprobación";propio, 24-12-2026;1.604 x 0.788 x 0.76;388;252;190;;maestros/MM-URB-kit.blend
+MM-URB-BANDEROLA;A;Rótulo en banderola, sin texto ni marca;señalizacion;"validado; pendiente de aprobación";propio, 24-12-2026;0.08 x 0.57 x 0.706;496;272;116;;maestros/MM-URB-kit.blend
+MM-URB-ROTULO_FRONTAL;A;Bastidor de rótulo frontal 2,40 m, sin texto ni marca;señalizacion;"validado; pendiente de aprobación";propio, 24-12-2026;2.44 x 0.607 x 0.364;566;311;44;;maestros/MM-URB-kit.blend
+MM-URB-FAROL_PARED;A;Farol de pared;iluminacion;"validado; pendiente de aprobación";propio, 24-12-2026;0.226 x 0.551 x 0.513;420;344;230;;maestros/MM-URB-kit.blend
+MM-URB-BUZONES;A;Panel de buzones de portal (8);portales;"validado; pendiente de aprobación";propio, 24-12-2026;1.16 x 0.68 x 0.136;2844;444;108;;maestros/MM-URB-kit.blend
+MM-URB-PORTERO_AUTOMATICO;A;Placa de portero automático;portales;"validado; pendiente de aprobación";propio, 24-12-2026;0.13 x 0.3 x 0.02;672;360;12;;maestros/MM-URB-kit.blend
+MM-URB-ARMARIO_CONTADOR;A;Armario de contador;fachada;"validado; pendiente de aprobación";propio, 24-12-2026;0.42 x 0.55 x 0.116;642;246;39;;maestros/MM-URB-kit.blend
+MM-URB-CAJA_CABLES;A;Caja de derivación con cables, 1 m;fachada;"validado; pendiente de aprobación";propio, 24-12-2026;1.0 x 0.22 x 0.071;444;252;132;;maestros/MM-URB-kit.blend
+MM-URB-AIRE_ACONDICIONADO;A;Unidad exterior de climatización;fachada;"validado; pendiente de aprobación";propio, 24-12-2026;0.876 x 0.951 x 0.4;1498;765;121;;maestros/MM-URB-kit.blend
+MM-URB-REJILLA_VENTILACION;A;Rejilla de ventilación 30 × 20 cm;fachada;"validado; pendiente de aprobación";propio, 24-12-2026;0.3 x 0.2 x 0.02;128;92;44;;maestros/MM-URB-kit.blend
+MM-URB-TENDEDERO;A;Tendedero de ventana 1,20 m;fachada;"validado; pendiente de aprobación";propio, 24-12-2026;1.22 x 0.235 x 0.553;232;276;230;;maestros/MM-URB-kit.blend
+MM-URB-JARDINERA_BALCON;A;Jardinera de balcón con geranios, 80 cm;jardineras;"validado; pendiente de aprobación";propio, 24-12-2026;0.889 x 0.421 x 0.354;1106;519;226;;maestros/MM-URB-kit.blend
+MM-URB-MACETA_GRANDE;A;Macetón con arbusto;jardineras;"validado; pendiente de aprobación";propio, 24-12-2026;0.818 x 1.046 x 0.798;1704;790;339;;maestros/MM-URB-kit.blend
+MM-URB-JARDINERA_GRANITO;A;Jardinera de granito 1,20 m;jardineras;"validado; pendiente de aprobación";propio, 24-12-2026;1.2 x 0.769 x 0.517;1829;849;366;;maestros/MM-URB-kit.blend
+MM-URB-MESA_TERRAZA;A;Mesa de terraza Ø 60 cm;terrazas;"validado; pendiente de aprobación";propio, 24-12-2026;0.6 x 0.75 x 0.6;504;300;202;;maestros/MM-URB-kit.blend
+MM-URB-SILLA_TERRAZA;A;Silla de terraza apilable;terrazas;"validado; pendiente de aprobación";propio, 24-12-2026;0.476 x 0.898 x 0.538;904;444;214;;maestros/MM-URB-kit.blend
+MM-URB-SOMBRILLA;A;Sombrilla de terraza de 2,5 m;terrazas;"validado; pendiente de aprobación";propio, 24-12-2026;2.5 x 2.62 x 2.5;508;336;46;;maestros/MM-URB-kit.blend
+MM-URB-PIZARRA_MENU;A;Pizarra de caballete, sin texto;terrazas;"validado; pendiente de aprobación";propio, 24-12-2026;0.6 x 0.983 x 0.464;88;88;88;;maestros/MM-URB-kit.blend
+MM-URB-BARRIL_MESA;A;Barril alto de terraza;terrazas;"validado; pendiente de aprobación";propio, 24-12-2026;0.7 x 0.94 x 0.696;1380;690;322;;maestros/MM-URB-kit.blend
+MM-URB-MAMPARA_TERRAZA;A;Mampara cortavientos 1,50 m;terrazas;"validado; pendiente de aprobación";propio, 24-12-2026;1.5 x 1.5 x 0.45;948;372;84;;maestros/MM-URB-kit.blend
+MM-URB-CARRO_COMPRA;A;Carro de la compra;supermercado;"validado; pendiente de aprobación";propio, 24-12-2026;0.592 x 1.015 x 0.952;2144;1776;484;;maestros/MM-URB-kit.blend
+MM-URB-CESTA_COMPRA;A;Cesta de la compra;supermercado;"validado; pendiente de aprobación";propio, 24-12-2026;0.45 x 0.362 x 0.32;1340;572;172;;maestros/MM-URB-kit.blend
+MM-URB-EXPOSITOR_FRUTA;A;Expositor de fruta de tres cajas;supermercado;"validado; pendiente de aprobación";propio, 24-12-2026;1.69 x 1.021 x 0.832;7980;2796;240;;maestros/MM-URB-kit.blend
+MM-URB-ESTANTERIA_SUPER;A;Góndola de supermercado de 1 m;supermercado;"validado; pendiente de aprobación";propio, 24-12-2026;1.0 x 1.9 x 0.491;144;144;144;;maestros/MM-URB-kit.blend
+MM-URB-CAJA_COBRO;A;Mueble de caja con cinta;supermercado;"validado; pendiente de aprobación";propio, 24-12-2026;0.66 x 1.44 x 2.16;1256;480;92;;maestros/MM-URB-kit.blend
+MM-URB-PUERTA_AUTOMATICA;A;Puerta corredera automática 3,20 × 2,50 m;supermercado;"validado; pendiente de aprobación";propio, 24-12-2026;3.2 x 2.5 x 0.23;512;320;224;;maestros/MM-URB-kit.blend
+MM-URB-BANCADA_ESTACION;A;Bancada de espera de cuatro plazas;estacion;"validado; pendiente de aprobación";propio, 24-12-2026;2.2 x 0.864 x 0.566;1548;1164;204;;maestros/MM-URB-kit.blend
+MM-URB-PANEL_HORARIOS;A;Panel de información de andén, sin texto;estacion;"validado; pendiente de aprobación";propio, 24-12-2026;1.51 x 2.6 x 0.125;348;156;60;;maestros/MM-URB-kit.blend
+MM-URB-POSTE_DARSENA;A;Poste de dársena, sin número;estacion;"validado; pendiente de aprobación";propio, 24-12-2026;0.42 x 2.71 x 0.197;426;171;47;;maestros/MM-URB-kit.blend
+MM-URB-TOPE_DARSENA;A;Tope de aparcamiento de autobús, 1,80 m;estacion;"validado; pendiente de aprobación";propio, 24-12-2026;1.8 x 0.142 x 0.204;72;72;12;;maestros/MM-URB-kit.blend
+MM-PRO-01;B;Protagonista, primera propuesta;protagonista;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;36844;15694;;;maestros/MM-PRO-01.blend
+MM-ROP-01;B;Conjunto 01 · hombre · cazadora y vaquero;conjunto;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;13128;5508;;;maestros/MM-ROP-conjuntos.blend
+MM-ROP-02;B;Conjunto 02 · hombre · camisa y chino;conjunto;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;13056;5478;;;maestros/MM-ROP-conjuntos.blend
+MM-ROP-03;B;Conjunto 03 · hombre · jersey y pantalon;conjunto;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;12976;5444;;;maestros/MM-ROP-conjuntos.blend
+MM-ROP-04;B;Conjunto 04 · robusto · camisa y vaquero;conjunto;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;13088;5491;;;maestros/MM-ROP-conjuntos.blend
+MM-ROP-05;B;Conjunto 05 · robusto · cazadora y chino;conjunto;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;13160;5523;;;maestros/MM-ROP-conjuntos.blend
+MM-ROP-06;B;Conjunto 06 · mujer · camisa y chino;conjunto;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;12872;5400;;;maestros/MM-ROP-conjuntos.blend
+MM-ROP-07;B;Conjunto 07 · mujer · jersey y vaquero;conjunto;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;12792;5365;;;maestros/MM-ROP-conjuntos.blend
+MM-ROP-08;B;Conjunto 08 · mujer · abrigo y pantalon;conjunto;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;12928;5424;;;maestros/MM-ROP-conjuntos.blend
+MM-ROP-09;B;Conjunto 09 · mayor · abrigo y pantalon;conjunto;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;13148;5516;;;maestros/MM-ROP-conjuntos.blend
+MM-ROP-10;B;Conjunto 10 · mayora · jersey y pantalon;conjunto;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;12784;5362;;;maestros/MM-ROP-conjuntos.blend
+MM-ROP-11;B;Conjunto 11 · adolescente · sudadera y vaquero;conjunto;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;12880;5403;;;maestros/MM-ROP-conjuntos.blend
+MM-ROP-12;B;Conjunto 12 · nino · sudadera y vaquero;conjunto;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;12876;5402;;;maestros/MM-ROP-conjuntos.blend
+MM-CAR-01;B;Rostro 01 · hombre · corto clasico;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;23716;8814;;;maestros/MM-CAR-01-20.blend
+MM-CAR-02;B;Rostro 02 · hombre · corto punta;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;22316;8392;;;maestros/MM-CAR-01-20.blend
+MM-CAR-03;B;Rostro 03 · hombre · rapado;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;17716;7013;;;maestros/MM-CAR-01-20.blend
+MM-CAR-04;B;Rostro 04 · hombre · peinado atras;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;25516;9354;;;maestros/MM-CAR-01-20.blend
+MM-CAR-05;B;Rostro 05 · hombre · rapado;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;17716;7013;;;maestros/MM-CAR-01-20.blend
+MM-CAR-06;B;Rostro 06 · hombre · corona;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;17516;6953;;;maestros/MM-CAR-01-20.blend
+MM-CAR-07;B;Rostro 07 · hombre · flequillo;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;25516;9352;;;maestros/MM-CAR-01-20.blend
+MM-CAR-08;B;Rostro 08 · hombre · calvo;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;8716;4313;;;maestros/MM-CAR-01-20.blend
+MM-CAR-09;B;Rostro 09 · hombre · corto clasico;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;23716;8814;;;maestros/MM-CAR-01-20.blend
+MM-CAR-10;B;Rostro 10 · robusto · corto clasico;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;23720;8815;;;maestros/MM-CAR-01-20.blend
+MM-CAR-11;B;Rostro 11 · robusto · corona;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;17520;6955;;;maestros/MM-CAR-01-20.blend
+MM-CAR-12;B;Rostro 12 · robusto · rapado;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;17720;7015;;;maestros/MM-CAR-01-20.blend
+MM-CAR-13;B;Rostro 13 · mujer · media melena;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;32216;11374;;;maestros/MM-CAR-01-20.blend
+MM-CAR-14;B;Rostro 14 · mujer · bob;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;29616;10595;;;maestros/MM-CAR-01-20.blend
+MM-CAR-15;B;Rostro 15 · mujer · largo liso;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;40016;13714;;;maestros/MM-CAR-01-20.blend
+MM-CAR-16;B;Rostro 16 · mujer · largo ondulado;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;42616;14495;;;maestros/MM-CAR-01-20.blend
+MM-CAR-17;B;Rostro 17 · mujer · moño;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;29716;12515;;;maestros/MM-CAR-01-20.blend
+MM-CAR-18;B;Rostro 18 · mujer · cola;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;30076;12874;;;maestros/MM-CAR-01-20.blend
+MM-CAR-19;B;Rostro 19 · mujer · pixie;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;25616;9394;;;maestros/MM-CAR-01-20.blend
+MM-CAR-20;B;Rostro 20 · mujer · moño;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;29716;12516;;;maestros/MM-CAR-01-20.blend
+MM-CAR-21;B;Rostro 21 · mujer · bob;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;29616;10594;;;maestros/MM-CAR-21-40.blend
+MM-CAR-22;B;Rostro 22 · mujer · moño;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;29716;12514;;;maestros/MM-CAR-21-40.blend
+MM-CAR-23;B;Rostro 23 · mujer · media melena;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;32216;11375;;;maestros/MM-CAR-21-40.blend
+MM-CAR-24;B;Rostro 24 · mujer · cola;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;30076;12874;;;maestros/MM-CAR-21-40.blend
+MM-CAR-25;B;Rostro 25 · mayor · corona;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;17508;6950;;;maestros/MM-CAR-21-40.blend
+MM-CAR-26;B;Rostro 26 · mayor · corto clasico;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;23708;8810;;;maestros/MM-CAR-21-40.blend
+MM-CAR-27;B;Rostro 27 · mayor · calvo;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;8708;4310;;;maestros/MM-CAR-21-40.blend
+MM-CAR-28;B;Rostro 28 · mayor · peinado atras;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;25508;9351;;;maestros/MM-CAR-21-40.blend
+MM-CAR-29;B;Rostro 29 · mayor · corona;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;17508;6950;;;maestros/MM-CAR-21-40.blend
+MM-CAR-30;B;Rostro 30 · mayora · corto mayor;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;26820;9757;;;maestros/MM-CAR-21-40.blend
+MM-CAR-31;B;Rostro 31 · mayora · bob;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;29620;10597;;;maestros/MM-CAR-21-40.blend
+MM-CAR-32;B;Rostro 32 · mayora · moño;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;29720;12516;;;maestros/MM-CAR-21-40.blend
+MM-CAR-33;B;Rostro 33 · mayora · corto mayor;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;26820;9757;;;maestros/MM-CAR-21-40.blend
+MM-CAR-34;B;Rostro 34 · mayora · pixie;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;25620;9397;;;maestros/MM-CAR-21-40.blend
+MM-CAR-35;B;Rostro 35 · adolescente · corto punta;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;22380;8420;;;maestros/MM-CAR-21-40.blend
+MM-CAR-36;B;Rostro 36 · adolescente · flequillo;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;25580;9380;;;maestros/MM-CAR-21-40.blend
+MM-CAR-37;B;Rostro 37 · adolescente · cola;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;30040;12860;;;maestros/MM-CAR-21-40.blend
+MM-CAR-38;B;Rostro 38 · nino · flequillo;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;25512;9352;;;maestros/MM-CAR-21-40.blend
+MM-CAR-39;B;Rostro 39 · nino · corto punta;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;22312;8391;;;maestros/MM-CAR-21-40.blend
+MM-CAR-40;B;Rostro 40 · nino · media melena;rostro;"candidato validado; pendiente de aprobación";propio sobre MakeHuman (CC0), 24-12-2026;;32112;11332;;;maestros/MM-CAR-21-40.blend
+MM-VIA-SEM_VEHICULO;A;Sem vehiculo;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.3 x 3.33 x 0.64;1064;476;200;;
+MM-VIA-SEM_PEATON;A;Sem peaton;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.3 x 2.78 x 0.64;1200;648;408;;
+MM-VIA-SENAL_R1;A;Senal r1;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.827 x 2.92 x 0.082;376;208;160;;
+MM-VIA-SENAL_R2;A;Senal r2;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.601 x 2.92 x 0.085;620;524;476;;
+MM-VIA-SENAL_R101;A;Senal r101;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.6 x 2.92 x 0.082;596;308;164;;
+MM-VIA-SENAL_R20;A;Senal r20;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.6 x 2.92 x 0.085;968;584;392;;
+MM-VIA-SENAL_R30;A;Senal r30;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.6 x 2.92 x 0.085;1020;636;444;;
+MM-VIA-SENAL_R50;A;Senal r50;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.6 x 2.92 x 0.085;960;576;384;;
+MM-VIA-SENAL_R307;A;Senal r307;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.6 x 2.92 x 0.084;796;412;220;;
+MM-VIA-SENAL_R308;A;Senal r308;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.6 x 2.92 x 0.084;784;400;208;;
+MM-VIA-SENAL_R400c;A;Senal r400c;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.6 x 2.92 x 0.082;608;320;176;;
+MM-VIA-SENAL_R402;A;Senal r402;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.6 x 2.92 x 0.082;812;524;380;;
+MM-VIA-SENAL_S13;A;Senal s13;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.6 x 2.92 x 0.084;520;336;288;;
+MM-VIA-SENAL_S17;A;Senal s17;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.6 x 2.92 x 0.083;440;280;232;;
+MM-VIA-SENAL_S19;A;Senal s19;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.6 x 2.92 x 0.083;716;556;508;;
+MM-VIA-FAROLA_BACULO;A;Farola baculo;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.4 x 8.05 x 2.38;1120;244;196;;
+MM-VIA-BANCO;A;Banco;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;1.8 x 0.849 x 0.53;516;180;120;;
+MM-VIA-PAPELERA;A;Papelera;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.524 x 1.05 x 0.42;292;148;100;;
+MM-VIA-CONTENEDOR_VERDE;A;Contenedor verde;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;1.56 x 1.371 x 1.008;472;328;36;;
+MM-VIA-CONTENEDOR_AMARILLO;A;Contenedor amarillo;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;1.56 x 1.371 x 1.008;472;328;36;;
+MM-VIA-BOLARDO;A;Bolardo;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.15 x 0.9 x 0.15;368;176;80;;
+MM-VIA-JARDINERA;A;Jardinera;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;1.2 x 0.506 x 0.6;72;24;24;;
+MM-VIA-REGISTRO;A;Registro;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.64 x 0.016 x 0.64;632;92;44;;
+MM-VIA-FUENTE;A;Fuente;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.46 x 1.0 x 0.63;176;56;56;;
+MM-VIA-MARQUESINA;A;Marquesina;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;3.9 x 2.485 x 1.5;144;144;144;;
+MM-VIA-BARANDILLA;A;Barandilla;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;2.056 x 1.026 x 0.056;560;440;100;;
+MM-VIA-PANEL_INFORMATIVO;A;Panel informativo;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;1.31 x 2.1 x 0.071;48;48;48;;
+MM-VIA-VALLA;A;Valla;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;2.25 x 1.06 x 0.55;580;484;104;;
+MM-VIA-BALDOSA_TACTIL;A;Baldosa tactil;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;0.4 x 0.044 x 0.4;1804;1036;12;;
+MM-VIA-VADO_PEATONAL;A;Vado peatonal;mobiliario viario;"existente, reutilizado; pendiente de aprobación";claude/assets/infraestructura-viaria · bd29ff1;3.8 x 0.127 x 1.7;4;4;4;;
+MM-CUE-HOMBRE;B;Cuerpo base · hombre;cuerpo;existente, reutilizado;claude/assets/animaciones-humanas · c517291;;;;;;
+MM-CUE-MUJER;B;Cuerpo base · mujer;cuerpo;existente, reutilizado;claude/assets/animaciones-humanas · c517291;;;;;;
+MM-CUE-ROBUSTO;B;Cuerpo base · robusto;cuerpo;existente, reutilizado;claude/assets/animaciones-humanas · c517291;;;;;;
+MM-CUE-MAYOR;B;Cuerpo base · mayor;cuerpo;existente, reutilizado;claude/assets/animaciones-humanas · c517291;;;;;;
+MM-CUE-MAYORA;B;Cuerpo base · mayora;cuerpo;existente, reutilizado;claude/assets/animaciones-humanas · c517291;;;;;;
+MM-CUE-ADOLESCENTE;B;Cuerpo base · adolescente;cuerpo;existente, reutilizado;claude/assets/animaciones-humanas · c517291;;;;;;
+MM-CUE-NINO;B;Cuerpo base · nino;cuerpo;existente, reutilizado;claude/assets/animaciones-humanas · c517291;;;;;;
+MM-ANI-BIBLIOTECA;B;143 animaciones humanas;animacion;"existente, reutilizado; no se rehace";claude/assets/animaciones-humanas · c517291;;;;;;
+MM-PAT-TUNICAS;D;Túnicas de la Cofradía;vestimenta;"existente; no se rehace; pendiente de aprobación";claude/assets/tunicas-cofradia · 15ee68e;;;;;;
+MM-PAT-ECCE-V4;D;Santísimo Ecce-Homo v4;imagen;"existente; maestro editable NO localizado; pendiente de aprobación";claude/assets-capilla · e12cdc6;;;;;;
+MM-PAT-TRONO-ECCE;D;Trono del Santísimo Ecce-Homo v1.1;trono;"existente; ancla de la imagen resuelta; varales por medir";claude/assets-trono-ecce-homo · 390afdf;;;;;;
+MM-PAT-TRONO-CLEMENCIA;D;Trono de la Clemencia;trono;"existente; pendiente de aprobación";claude/assets/trono-clemencia · f35196c;;;;;;
+MM-PAT-CORONA;D;Corona procesional de la Clemencia;orfebreria;"existente; se conserva";claude/assets/corona-clemencia · 219a6ef;;;;;;
+MM-PAT-CLEMENCIA-A;D;Clemencia, vestimenta procesional (23-12);imagen;BLOQUEADO: archivos no localizados;entrega por chat;;;;;;
+MM-PAT-CLEMENCIA-B;D;Clemencia, rostro posterior a 2009 (24-12);imagen;BLOQUEADO: archivos no localizados;entrega por chat;;;;;;
+MM-PAT-SANJUAN-V2;D;San Juan Evangelista v2;imagen;BLOQUEADO: archivos no localizados;entrega por chat;;;;;;
+MM-PAT-MAGDALENA-V2;D;Santa María Magdalena v2;imagen;BLOQUEADO: archivos no localizados;entrega por chat;;;;;;
+MM-PAT-SANJUAN-MAGDALENA-V1;D;San Juan y Magdalena v1;imagen;EXCLUIDO: versión rechazada;claude/assets/san-juan-magdalena · b1958b6;;;;;;
+MM-PAT-ECCE-SENTADO;D;Ecce-Homo sentado de Capilla 2.0;imagen;"EXCLUIDO: postura errónea; sigue en el juego";claude/capilla-interior-hiperrealista · 05d3bcf;;;;;;

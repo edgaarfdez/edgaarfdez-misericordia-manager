@@ -1,0 +1,3068 @@
+{
+ "MM-PRO-01": {
+  "clase": "protagonista",
+  "lod": {
+   "0": {
+    "tri": 36844,
+    "kb": 5325
+   },
+   "1": {
+    "tri": 15694,
+    "kb": 2172
+   }
+  },
+  "ficha": {
+   "id": "MM-PRO-01",
+   "talla": "hombre",
+   "genero": 1.0,
+   "edad": 0.545,
+   "peso": 0.48,
+   "musculo": 0.55,
+   "piel": "clara",
+   "pelo": "#33211a",
+   "corte": "corto_clasico",
+   "iris": "castano",
+   "barba": 0.55,
+   "sombra": 0.7,
+   "cejas": 1.1,
+   "arco": 0.35,
+   "entradas": 0.35,
+   "asim": 0.25,
+   "sem": 41,
+   "rasgos": {
+    "nose/nose-scale-vert": -0.35,
+    "nose/nose-scale-depth": -0.35,
+    "nose/nose-scale-horiz": -0.2,
+    "nose/nose-point-width": -0.3,
+    "mouth/mouth-angles": 0.6,
+    "mouth/mouth-lowerlip-volume": 0.25,
+    "chin/chin-width": 0.25,
+    "chin/chin-prominent": 0.25,
+    "chin/chin-bones": 0.25,
+    "cheek/cheek-bones": 0.25,
+    "eyes/eye-scale": 0.1,
+    "head/head-oval": 0.45,
+    "eyebrows/eyebrows-trans": -0.2,
+    "ears/ear-scale": -0.2
+   }
+  }
+ },
+ "MM-ROP-01": {
+  "clase": "conjunto",
+  "lod": {
+   "0": {
+    "tri": 13128,
+    "kb": 1016
+   },
+   "1": {
+    "tri": 5508,
+    "kb": 375
+   }
+  },
+  "talla": "hombre",
+  "conjunto": {
+   "arriba": [
+    "cazadora",
+    "#2b3a4a"
+   ],
+   "abajo": [
+    "vaquero",
+    "#27384f"
+   ],
+   "calzado": "#5b3f2b",
+   "suela": "#d6d0c4",
+   "sem": 30
+  }
+ },
+ "MM-ROP-02": {
+  "clase": "conjunto",
+  "lod": {
+   "0": {
+    "tri": 13056,
+    "kb": 961
+   },
+   "1": {
+    "tri": 5477,
+    "kb": 356
+   }
+  },
+  "talla": "hombre",
+  "conjunto": {
+   "arriba": [
+    "camisa",
+    "#dfe3e6"
+   ],
+   "abajo": [
+    "chino",
+    "#8a7a60"
+   ],
+   "calzado": "#3a2a20",
+   "suela": null,
+   "sem": 31
+  }
+ },
+ "MM-ROP-03": {
+  "clase": "conjunto",
+  "lod": {
+   "0": {
+    "tri": 12976,
+    "kb": 1051
+   },
+   "1": {
+    "tri": 5444,
+    "kb": 367
+   }
+  },
+  "talla": "hombre",
+  "conjunto": {
+   "arriba": [
+    "jersey",
+    "#5d2a2e"
+   ],
+   "abajo": [
+    "pantalon",
+    "#3a3c40"
+   ],
+   "calzado": "#231c18",
+   "suela": null,
+   "sem": 32
+  }
+ },
+ "MM-ROP-04": {
+  "clase": "conjunto",
+  "lod": {
+   "0": {
+    "tri": 13088,
+    "kb": 1122
+   },
+   "1": {
+    "tri": 5491,
+    "kb": 410
+   }
+  },
+  "talla": "robusto",
+  "conjunto": {
+   "arriba": [
+    "camisa",
+    "#c9c2b0",
+    "#7a3b32"
+   ],
+   "abajo": [
+    "vaquero",
+    "#2d4159"
+   ],
+   "calzado": "#4a3626",
+   "suela": null,
+   "sem": 33
+  }
+ },
+ "MM-ROP-05": {
+  "clase": "conjunto",
+  "lod": {
+   "0": {
+    "tri": 13160,
+    "kb": 913
+   },
+   "1": {
+    "tri": 5523,
+    "kb": 346
+   }
+  },
+  "talla": "robusto",
+  "conjunto": {
+   "arriba": [
+    "cazadora",
+    "#3f4638"
+   ],
+   "abajo": [
+    "chino",
+    "#5b5344"
+   ],
+   "calzado": "#2a2320",
+   "suela": null,
+   "sem": 34
+  }
+ },
+ "MM-ROP-06": {
+  "clase": "conjunto",
+  "lod": {
+   "0": {
+    "tri": 12872,
+    "kb": 1017
+   },
+   "1": {
+    "tri": 5400,
+    "kb": 379
+   }
+  },
+  "talla": "mujer",
+  "conjunto": {
+   "arriba": [
+    "camisa",
+    "#c9d3dc",
+    "#46648a"
+   ],
+   "abajo": [
+    "chino",
+    "#8a7a60"
+   ],
+   "calzado": "#dcdad4",
+   "suela": "#efeee9",
+   "sem": 35
+  }
+ },
+ "MM-ROP-07": {
+  "clase": "conjunto",
+  "lod": {
+   "0": {
+    "tri": 12792,
+    "kb": 1195
+   },
+   "1": {
+    "tri": 5365,
+    "kb": 408
+   }
+  },
+  "talla": "mujer",
+  "conjunto": {
+   "arriba": [
+    "jersey",
+    "#a4492f"
+   ],
+   "abajo": [
+    "vaquero",
+    "#33506f"
+   ],
+   "calzado": "#4a332a",
+   "suela": null,
+   "sem": 36
+  }
+ },
+ "MM-ROP-08": {
+  "clase": "conjunto",
+  "lod": {
+   "0": {
+    "tri": 12928,
+    "kb": 915
+   },
+   "1": {
+    "tri": 5424,
+    "kb": 350
+   }
+  },
+  "talla": "mujer",
+  "conjunto": {
+   "arriba": [
+    "abrigo",
+    "#6b5a48"
+   ],
+   "abajo": [
+    "pantalon",
+    "#26272b"
+   ],
+   "calzado": "#1f1814",
+   "suela": null,
+   "sem": 37
+  }
+ },
+ "MM-ROP-09": {
+  "clase": "conjunto",
+  "lod": {
+   "0": {
+    "tri": 13148,
+    "kb": 914
+   },
+   "1": {
+    "tri": 5516,
+    "kb": 350
+   }
+  },
+  "talla": "mayor",
+  "conjunto": {
+   "arriba": [
+    "abrigo",
+    "#4a4239"
+   ],
+   "abajo": [
+    "pantalon",
+    "#2f3136"
+   ],
+   "calzado": "#1f1814",
+   "suela": null,
+   "sem": 38
+  }
+ },
+ "MM-ROP-10": {
+  "clase": "conjunto",
+  "lod": {
+   "0": {
+    "tri": 12784,
+    "kb": 1015
+   },
+   "1": {
+    "tri": 5362,
+    "kb": 364
+   }
+  },
+  "talla": "mayora",
+  "conjunto": {
+   "arriba": [
+    "jersey",
+    "#5a4a6b"
+   ],
+   "abajo": [
+    "pantalon",
+    "#33323a"
+   ],
+   "calzado": "#241d1a",
+   "suela": null,
+   "sem": 39
+  }
+ },
+ "MM-ROP-11": {
+  "clase": "conjunto",
+  "lod": {
+   "0": {
+    "tri": 12880,
+    "kb": 1068
+   },
+   "1": {
+    "tri": 5403,
+    "kb": 376
+   }
+  },
+  "talla": "adolescente",
+  "conjunto": {
+   "arriba": [
+    "sudadera",
+    "#59616b"
+   ],
+   "abajo": [
+    "vaquero",
+    "#3c5577"
+   ],
+   "calzado": "#c4c0b6",
+   "suela": "#f0efe9",
+   "sem": 40
+  }
+ },
+ "MM-ROP-12": {
+  "clase": "conjunto",
+  "lod": {
+   "0": {
+    "tri": 12876,
+    "kb": 1043
+   },
+   "1": {
+    "tri": 5402,
+    "kb": 369
+   }
+  },
+  "talla": "nino",
+  "conjunto": {
+   "arriba": [
+    "sudadera",
+    "#b0532f"
+   ],
+   "abajo": [
+    "vaquero",
+    "#3c5577"
+   ],
+   "calzado": "#c4c0b6",
+   "suela": "#f0efe9",
+   "sem": 41
+  }
+ },
+ "MM-CAR-01": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 23716,
+    "kb": 2043
+   },
+   "1": {
+    "tri": 8814,
+    "kb": 904
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-01",
+   "talla": "hombre",
+   "genero": 0.9116759864993643,
+   "edad": 0.562,
+   "peso": 0.696,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "porcelana",
+   "pelo": "#6a3420",
+   "corte": "corto_clasico",
+   "iris": "miel",
+   "rasgos": {
+    "nose/nose-hump": 0.133,
+    "nose/nose-scale-horiz": 0.54,
+    "nose/nose-scale-vert": -0.124,
+    "nose/nose-scale-depth": -0.6,
+    "nose/nose-point-width": 0.262,
+    "nose/nose-point": -0.403,
+    "nose/nose-width1": -0.111,
+    "nose/nose-volume": -0.137,
+    "nose/nose-base": 0.262,
+    "mouth/mouth-scale-horiz": 0.237,
+    "mouth/mouth-lowerlip-volume": 0.597,
+    "mouth/mouth-upperlip-volume": 0.153,
+    "mouth/mouth-angles": 0.349,
+    "mouth/mouth-trans": -0.136,
+    "mouth/mouth-cupidsbow": -0.15,
+    "chin/chin-height": -0.481,
+    "chin/chin-prominent": 0.224,
+    "chin/chin-bones": 0.178,
+    "chin/chin-cleft": 0.288,
+    "cheek/cheek-bones": 0.208,
+    "cheek/cheek-volume": -0.284,
+    "cheek/cheek-inner": 0.183,
+    "eyes/eye-scale": 0.038,
+    "eyes/eye-height2": -0.077,
+    "eyes/eye-corner2": 0.069,
+    "eyes/eye-eyefold": -0.143,
+    "eyes/eye-bag": 0.132,
+    "eyebrows/eyebrows-trans": 0.228,
+    "eyebrows/eyebrows-angle": 0.034,
+    "forehead/forehead-scale-vert": -0.388,
+    "forehead/forehead-nubian": 0.165,
+    "ears/ear-scale": -0.061,
+    "ears/ear-wing": -0.191,
+    "head/head-square": 0.523
+   },
+   "asim": 0.35,
+   "cejas": 1.0,
+   "arco": 0.44,
+   "pecas": 0.0,
+   "sombra": 0.83,
+   "labios": false,
+   "entradas": 0.74,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 700
+  }
+ },
+ "MM-CAR-02": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 22316,
+    "kb": 1973
+   },
+   "1": {
+    "tri": 8392,
+    "kb": 881
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-02",
+   "talla": "hombre",
+   "genero": 0.9091750323311003,
+   "edad": 0.721,
+   "peso": 0.593,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "clara",
+   "pelo": "#5b534c",
+   "corte": "corto_punta",
+   "iris": "verde",
+   "rasgos": {
+    "nose/nose-hump": 0.614,
+    "nose/nose-scale-horiz": 0.411,
+    "nose/nose-scale-vert": 0.015,
+    "nose/nose-scale-depth": -0.355,
+    "nose/nose-point": 0.026,
+    "nose/nose-width1": -0.396,
+    "nose/nose-width3": -0.021,
+    "nose/nose-flaring": -0.446,
+    "nose/nose-base": -0.012,
+    "mouth/mouth-scale-horiz": -0.182,
+    "mouth/mouth-lowerlip-volume": 0.173,
+    "mouth/mouth-angles": 0.325,
+    "mouth/mouth-cupidsbow": -0.384,
+    "mouth/mouth-philtrum-volume": 0.407,
+    "chin/chin-prominent": -0.317,
+    "chin/chin-bones": -0.099,
+    "chin/chin-cleft": 0.371,
+    "cheek/cheek-bones": 0.224,
+    "cheek/cheek-volume": 0.216,
+    "eyes/eye-corner2": -0.011,
+    "eyes/eye-eyefold": -0.325,
+    "eyes/eye-bag": 0.037,
+    "forehead/forehead-scale-vert": 0.221,
+    "forehead/forehead-temple": 0.03,
+    "head/head-rectangular": 0.279
+   },
+   "asim": 0.35,
+   "cejas": 0.77,
+   "arco": 0.68,
+   "pecas": 0.0,
+   "sombra": 0.48,
+   "labios": false,
+   "entradas": 0.15,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 701
+  }
+ },
+ "MM-CAR-03": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 17716,
+    "kb": 1794
+   },
+   "1": {
+    "tri": 7013,
+    "kb": 824
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-03",
+   "talla": "hombre",
+   "genero": 0.9668140021747308,
+   "edad": 0.529,
+   "peso": 0.439,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "clara",
+   "pelo": "#3a271a",
+   "corte": "rapado",
+   "iris": "azul",
+   "rasgos": {
+    "nose/nose-hump": 0.427,
+    "nose/nose-scale-horiz": 0.361,
+    "nose/nose-scale-vert": -0.51,
+    "nose/nose-scale-depth": -0.637,
+    "nose/nose-point": 0.249,
+    "nose/nose-width1": -0.278,
+    "nose/nose-width3": 0.083,
+    "nose/nose-flaring": 0.153,
+    "nose/nose-volume": -0.162,
+    "nose/nose-base": -0.281,
+    "mouth/mouth-scale-horiz": -0.18,
+    "mouth/mouth-lowerlip-volume": 0.289,
+    "mouth/mouth-angles": 0.749,
+    "chin/chin-width": 0.32,
+    "chin/chin-height": -0.083,
+    "chin/chin-prominent": 0.231,
+    "cheek/cheek-bones": 0.086,
+    "cheek/cheek-volume": -0.334,
+    "cheek/cheek-inner": -0.211,
+    "eyes/eye-height2": 0.207,
+    "eyes/eye-corner2": -0.277,
+    "eyes/eye-eyefold": 0.305,
+    "eyes/eye-bag": -0.229,
+    "eyebrows/eyebrows-angle": 0.238,
+    "forehead/forehead-scale-vert": -0.383,
+    "forehead/forehead-temple": 0.157,
+    "head/head-rectangular": 0.372
+   },
+   "asim": 0.35,
+   "cejas": 1.05,
+   "arco": 0.21,
+   "pecas": 0.18,
+   "sombra": 0.27,
+   "labios": false,
+   "entradas": 0.78,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 702,
+   "barba": 0.58
+  }
+ },
+ "MM-CAR-04": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 25516,
+    "kb": 2139
+   },
+   "1": {
+    "tri": 9354,
+    "kb": 935
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-04",
+   "talla": "hombre",
+   "genero": 0.9989186833423296,
+   "edad": 0.611,
+   "peso": 0.357,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "clara",
+   "pelo": "#5e3e28",
+   "corte": "peinado_atras",
+   "iris": "castano",
+   "rasgos": {
+    "nose/nose-scale-horiz": -0.313,
+    "nose/nose-scale-vert": -0.297,
+    "nose/nose-scale-depth": -0.638,
+    "nose/nose-point-width": 0.418,
+    "nose/nose-point": -0.388,
+    "nose/nose-width1": 0.338,
+    "nose/nose-volume": 0.031,
+    "nose/nose-base": 0.382,
+    "mouth/mouth-scale-horiz": 0.307,
+    "mouth/mouth-lowerlip-volume": -0.397,
+    "mouth/mouth-upperlip-volume": 0.171,
+    "mouth/mouth-angles": 0.821,
+    "mouth/mouth-cupidsbow": -0.22,
+    "mouth/mouth-philtrum-volume": -0.143,
+    "chin/chin-width": -0.265,
+    "chin/chin-height": -0.383,
+    "chin/chin-prominent": -0.262,
+    "chin/chin-cleft": 0.123,
+    "cheek/cheek-bones": 0.283,
+    "cheek/cheek-volume": 0.15,
+    "cheek/cheek-inner": -0.306,
+    "eyes/eye-scale": -0.203,
+    "eyes/eye-height2": 0.422,
+    "eyes/eye-eyefold": 0.144,
+    "eyes/eye-bag": -0.391,
+    "eyebrows/eyebrows-trans": -0.163,
+    "eyebrows/eyebrows-angle": 0.487,
+    "forehead/forehead-scale-vert": 0.28,
+    "forehead/forehead-temple": -0.365,
+    "forehead/forehead-nubian": -0.398,
+    "ears/ear-scale": 0.281,
+    "ears/ear-wing": -0.251,
+    "head/head-square": 0.508
+   },
+   "asim": 0.35,
+   "cejas": 1.06,
+   "arco": 0.81,
+   "pecas": 0.4,
+   "sombra": 1.05,
+   "labios": false,
+   "entradas": 0.16,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 703
+  }
+ },
+ "MM-CAR-05": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 17716,
+    "kb": 1658
+   },
+   "1": {
+    "tri": 7013,
+    "kb": 784
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-05",
+   "talla": "hombre",
+   "genero": 0.9536911676432903,
+   "edad": 0.592,
+   "peso": 0.652,
+   "musculo": 0.5,
+   "origen": "african",
+   "mezcla": 0.85,
+   "piel": "morena",
+   "pelo": "#241812",
+   "corte": "rapado",
+   "iris": "negro",
+   "rasgos": {
+    "nose/nose-hump": 0.156,
+    "nose/nose-scale-vert": -0.314,
+    "nose/nose-scale-depth": -0.311,
+    "nose/nose-point": 0.229,
+    "nose/nose-width1": 0.19,
+    "nose/nose-flaring": -0.022,
+    "nose/nose-volume": 0.216,
+    "mouth/mouth-upperlip-volume": 0.367,
+    "mouth/mouth-angles": 0.822,
+    "mouth/mouth-trans": -0.142,
+    "chin/chin-prominent": -0.477,
+    "chin/chin-cleft": 0.465,
+    "cheek/cheek-bones": 0.157,
+    "cheek/cheek-volume": -0.569,
+    "cheek/cheek-inner": -0.184,
+    "eyes/eye-scale": -0.099,
+    "eyes/eye-height2": -0.201,
+    "eyes/eye-corner2": 0.045,
+    "eyes/eye-bag": 0.08,
+    "eyebrows/eyebrows-trans": -0.372,
+    "eyebrows/eyebrows-angle": -0.078,
+    "forehead/forehead-temple": 0.429,
+    "forehead/forehead-nubian": -0.074,
+    "ears/ear-scale": 0.271,
+    "head/head-diamond": 0.439
+   },
+   "asim": 0.35,
+   "cejas": 0.88,
+   "arco": 0.2,
+   "pecas": 0.0,
+   "sombra": 0.7,
+   "labios": false,
+   "entradas": 0.27,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 704
+  }
+ },
+ "MM-CAR-06": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 17516,
+    "kb": 1582
+   },
+   "1": {
+    "tri": 6953,
+    "kb": 764
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-06",
+   "talla": "hombre",
+   "genero": 0.9820306167017693,
+   "edad": 0.612,
+   "peso": 0.561,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "media",
+   "pelo": "#94703f",
+   "corte": "corona",
+   "iris": "azul",
+   "rasgos": {
+    "nose/nose-hump": 0.512,
+    "nose/nose-scale-vert": 0.327,
+    "nose/nose-scale-depth": 0.236,
+    "nose/nose-width1": -0.479,
+    "nose/nose-width3": -0.596,
+    "nose/nose-flaring": -0.398,
+    "nose/nose-volume": -0.09,
+    "nose/nose-base": 0.199,
+    "mouth/mouth-scale-horiz": -0.035,
+    "mouth/mouth-lowerlip-volume": 0.128,
+    "mouth/mouth-upperlip-volume": 0.184,
+    "mouth/mouth-angles": 0.78,
+    "mouth/mouth-trans": -0.275,
+    "mouth/mouth-cupidsbow": 0.124,
+    "mouth/mouth-philtrum-volume": 0.275,
+    "chin/chin-width": 0.278,
+    "chin/chin-height": 0.07,
+    "chin/chin-prominent": -0.027,
+    "chin/chin-bones": 0.357,
+    "chin/chin-cleft": 0.388,
+    "eyes/eye-scale": -0.081,
+    "eyes/eye-corner2": -0.202,
+    "eyes/eye-eyefold": -0.238,
+    "eyes/eye-bag": -0.437,
+    "eyebrows/eyebrows-trans": -0.258,
+    "eyebrows/eyebrows-angle": 0.277,
+    "forehead/forehead-temple": -0.476,
+    "forehead/forehead-nubian": -0.16,
+    "ears/ear-scale": 0.204,
+    "ears/ear-wing": 0.04,
+    "head/head-oval": 0.7
+   },
+   "asim": 0.35,
+   "cejas": 1.18,
+   "arco": 0.33,
+   "pecas": 0.0,
+   "sombra": 1.07,
+   "labios": false,
+   "entradas": 0.47,
+   "calva": 1.0,
+   "cubre": 1.0,
+   "sem": 705
+  }
+ },
+ "MM-CAR-07": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 25516,
+    "kb": 2143
+   },
+   "1": {
+    "tri": 9352,
+    "kb": 930
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-07",
+   "talla": "hombre",
+   "genero": 0.958092584161543,
+   "edad": 0.505,
+   "peso": 0.51,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "media",
+   "pelo": "#94703f",
+   "corte": "flequillo",
+   "iris": "miel",
+   "rasgos": {
+    "nose/nose-hump": -0.412,
+    "nose/nose-scale-vert": 0.214,
+    "nose/nose-scale-depth": 0.398,
+    "nose/nose-point-width": -0.234,
+    "nose/nose-width3": -0.192,
+    "nose/nose-flaring": -0.315,
+    "nose/nose-volume": -0.154,
+    "nose/nose-base": 0.341,
+    "mouth/mouth-lowerlip-volume": -0.145,
+    "mouth/mouth-angles": 0.325,
+    "mouth/mouth-trans": -0.23,
+    "mouth/mouth-philtrum-volume": 0.368,
+    "chin/chin-width": -0.41,
+    "chin/chin-height": -0.42,
+    "chin/chin-bones": 0.514,
+    "chin/chin-cleft": 0.04,
+    "cheek/cheek-bones": 0.336,
+    "cheek/cheek-inner": 0.213,
+    "eyes/eye-scale": -0.187,
+    "eyes/eye-corner2": -0.18,
+    "eyes/eye-bag": 0.043,
+    "eyebrows/eyebrows-angle": -0.28,
+    "forehead/forehead-scale-vert": 0.388,
+    "forehead/forehead-temple": 0.203,
+    "ears/ear-scale": -0.486,
+    "ears/ear-wing": 0.43,
+    "head/head-round": 0.655
+   },
+   "asim": 0.35,
+   "cejas": 1.05,
+   "arco": 0.41,
+   "pecas": 0.0,
+   "sombra": 0.37,
+   "labios": false,
+   "entradas": 0.01,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 706,
+   "barba": 0.58
+  }
+ },
+ "MM-CAR-08": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 8716,
+    "kb": 801
+   },
+   "1": {
+    "tri": 4313,
+    "kb": 394
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-08",
+   "talla": "hombre",
+   "genero": 0.9000135534158342,
+   "edad": 0.652,
+   "peso": 0.351,
+   "musculo": 0.5,
+   "origen": "asian",
+   "mezcla": 0.85,
+   "piel": "media",
+   "pelo": "#241812",
+   "corte": "calvo",
+   "iris": "negro",
+   "rasgos": {
+    "nose/nose-hump": -0.101,
+    "nose/nose-scale-horiz": -0.219,
+    "nose/nose-scale-depth": 0.034,
+    "nose/nose-point": 0.446,
+    "nose/nose-width1": -0.326,
+    "nose/nose-width3": 0.598,
+    "nose/nose-flaring": -0.436,
+    "nose/nose-volume": -0.585,
+    "mouth/mouth-scale-horiz": 0.594,
+    "mouth/mouth-lowerlip-volume": 0.646,
+    "mouth/mouth-upperlip-volume": 0.145,
+    "mouth/mouth-angles": 0.305,
+    "mouth/mouth-trans": -0.097,
+    "mouth/mouth-philtrum-volume": 0.284,
+    "chin/chin-width": -0.257,
+    "chin/chin-height": 0.1,
+    "chin/chin-prominent": 0.192,
+    "chin/chin-bones": -0.324,
+    "cheek/cheek-bones": 0.355,
+    "eyes/eye-scale": -0.242,
+    "eyes/eye-height2": 0.33,
+    "eyes/eye-corner2": -0.471,
+    "eyes/eye-bag": 0.044,
+    "eyebrows/eyebrows-trans": 0.213,
+    "eyebrows/eyebrows-angle": -0.419,
+    "forehead/forehead-scale-vert": 0.116,
+    "forehead/forehead-nubian": -0.087,
+    "ears/ear-wing": 0.103,
+    "head/head-oval": 0.526
+   },
+   "asim": 0.35,
+   "cejas": 1.03,
+   "arco": 0.27,
+   "pecas": 0.0,
+   "sombra": 0.97,
+   "labios": false,
+   "entradas": 0.09,
+   "calva": 1.0,
+   "cubre": 0.75,
+   "sem": 707
+  }
+ },
+ "MM-CAR-09": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 23716,
+    "kb": 2080
+   },
+   "1": {
+    "tri": 8814,
+    "kb": 918
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-09",
+   "talla": "hombre",
+   "genero": 0.997128453008924,
+   "edad": 0.609,
+   "peso": 0.435,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "porcelana",
+   "pelo": "#17110e",
+   "corte": "corto_clasico",
+   "iris": "verde",
+   "rasgos": {
+    "nose/nose-hump": -0.241,
+    "nose/nose-scale-horiz": 0.583,
+    "nose/nose-point-width": 0.4,
+    "nose/nose-width1": -0.178,
+    "nose/nose-width3": 0.256,
+    "nose/nose-flaring": 0.232,
+    "nose/nose-volume": -0.196,
+    "nose/nose-base": -0.11,
+    "mouth/mouth-scale-horiz": -0.444,
+    "mouth/mouth-lowerlip-volume": -0.396,
+    "mouth/mouth-angles": 0.672,
+    "mouth/mouth-trans": -0.116,
+    "chin/chin-height": -0.246,
+    "chin/chin-prominent": -0.478,
+    "chin/chin-bones": 0.162,
+    "chin/chin-cleft": -0.176,
+    "cheek/cheek-volume": -0.412,
+    "eyes/eye-height2": -0.385,
+    "eyes/eye-corner2": -0.267,
+    "eyes/eye-bag": 0.018,
+    "forehead/forehead-nubian": 0.132,
+    "ears/ear-scale": -0.212,
+    "ears/ear-wing": -0.487,
+    "head/head-square": 0.271
+   },
+   "asim": 0.35,
+   "cejas": 1.14,
+   "arco": 0.83,
+   "pecas": 0.7,
+   "sombra": 0.83,
+   "labios": false,
+   "entradas": 0.03,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 708
+  }
+ },
+ "MM-CAR-10": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 23720,
+    "kb": 2049
+   },
+   "1": {
+    "tri": 8815,
+    "kb": 904
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-10",
+   "talla": "robusto",
+   "genero": 0.9200880343866964,
+   "edad": 0.68,
+   "peso": 0.976,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "rosada",
+   "pelo": "#17110e",
+   "corte": "corto_clasico",
+   "iris": "azul",
+   "rasgos": {
+    "nose/nose-hump": -0.249,
+    "nose/nose-scale-horiz": -0.333,
+    "nose/nose-point-width": 0.451,
+    "nose/nose-point": 0.532,
+    "nose/nose-width3": 0.555,
+    "nose/nose-flaring": -0.319,
+    "nose/nose-volume": 0.236,
+    "nose/nose-base": 0.261,
+    "mouth/mouth-lowerlip-volume": 0.038,
+    "mouth/mouth-upperlip-volume": 0.024,
+    "mouth/mouth-angles": 0.279,
+    "mouth/mouth-trans": 0.111,
+    "mouth/mouth-philtrum-volume": 0.126,
+    "chin/chin-width": -0.598,
+    "chin/chin-height": -0.053,
+    "chin/chin-bones": -0.371,
+    "chin/chin-cleft": 0.404,
+    "cheek/cheek-bones": 0.103,
+    "cheek/cheek-volume": -0.064,
+    "cheek/cheek-inner": -0.045,
+    "eyes/eye-corner2": 0.347,
+    "eyes/eye-bag": -0.307,
+    "eyebrows/eyebrows-angle": -0.308,
+    "forehead/forehead-temple": 0.354,
+    "forehead/forehead-nubian": 0.302,
+    "ears/ear-scale": -0.182,
+    "head/head-oval": 0.368
+   },
+   "asim": 0.35,
+   "cejas": 1.09,
+   "arco": 0.76,
+   "pecas": 0.0,
+   "sombra": 0.4,
+   "labios": false,
+   "entradas": 0.06,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 709
+  }
+ },
+ "MM-CAR-11": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 17520,
+    "kb": 1679
+   },
+   "1": {
+    "tri": 6955,
+    "kb": 789
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-11",
+   "talla": "robusto",
+   "genero": 0.916164706652097,
+   "edad": 0.578,
+   "peso": 0.866,
+   "musculo": 0.5,
+   "origen": "african",
+   "mezcla": 0.3,
+   "piel": "tostada",
+   "pelo": "#17110e",
+   "corte": "corona",
+   "iris": "negro",
+   "rasgos": {
+    "nose/nose-hump": -0.333,
+    "nose/nose-scale-horiz": -0.491,
+    "nose/nose-scale-vert": -0.065,
+    "nose/nose-scale-depth": 0.04,
+    "nose/nose-point-width": -0.064,
+    "nose/nose-point": -0.4,
+    "nose/nose-width1": -0.376,
+    "nose/nose-width3": 0.141,
+    "nose/nose-flaring": 0.009,
+    "nose/nose-volume": -0.572,
+    "nose/nose-base": -0.119,
+    "mouth/mouth-scale-horiz": -0.099,
+    "mouth/mouth-lowerlip-volume": 0.481,
+    "mouth/mouth-upperlip-volume": -0.297,
+    "mouth/mouth-angles": 0.368,
+    "mouth/mouth-cupidsbow": -0.476,
+    "mouth/mouth-philtrum-volume": 0.232,
+    "chin/chin-prominent": -0.196,
+    "chin/chin-cleft": -0.206,
+    "cheek/cheek-volume": -0.228,
+    "eyes/eye-scale": -0.065,
+    "eyes/eye-corner2": 0.494,
+    "eyes/eye-eyefold": 0.098,
+    "eyes/eye-bag": 0.283,
+    "eyebrows/eyebrows-angle": 0.291,
+    "forehead/forehead-nubian": 0.031,
+    "head/head-diamond": 0.748
+   },
+   "asim": 0.35,
+   "cejas": 0.94,
+   "arco": 0.88,
+   "pecas": 0.68,
+   "sombra": 1.03,
+   "labios": false,
+   "entradas": 0.8,
+   "calva": 1.0,
+   "cubre": 1.0,
+   "sem": 710,
+   "barba": 0.8
+  }
+ },
+ "MM-CAR-12": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 17720,
+    "kb": 1801
+   },
+   "1": {
+    "tri": 7015,
+    "kb": 825
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-12",
+   "talla": "robusto",
+   "genero": 0.9197300932454965,
+   "edad": 0.621,
+   "peso": 0.773,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "porcelana",
+   "pelo": "#241812",
+   "corte": "rapado",
+   "iris": "verde",
+   "rasgos": {
+    "nose/nose-hump": 0.334,
+    "nose/nose-scale-horiz": -0.469,
+    "nose/nose-scale-vert": -0.076,
+    "nose/nose-scale-depth": -0.335,
+    "nose/nose-width3": -0.5,
+    "nose/nose-flaring": 0.082,
+    "nose/nose-volume": 0.274,
+    "mouth/mouth-scale-horiz": 0.297,
+    "mouth/mouth-lowerlip-volume": 0.503,
+    "mouth/mouth-upperlip-volume": 0.566,
+    "mouth/mouth-angles": 0.784,
+    "mouth/mouth-trans": 0.021,
+    "mouth/mouth-philtrum-volume": 0.439,
+    "chin/chin-width": -0.179,
+    "chin/chin-height": -0.338,
+    "chin/chin-bones": -0.26,
+    "chin/chin-cleft": 0.236,
+    "cheek/cheek-bones": 0.21,
+    "cheek/cheek-inner": -0.203,
+    "eyes/eye-scale": 0.018,
+    "eyes/eye-height2": 0.358,
+    "eyes/eye-corner2": -0.24,
+    "eyes/eye-bag": -0.083,
+    "eyebrows/eyebrows-angle": 0.017,
+    "forehead/forehead-scale-vert": -0.375,
+    "forehead/forehead-temple": 0.056,
+    "forehead/forehead-nubian": 0.24,
+    "ears/ear-scale": -0.253,
+    "head/head-rectangular": 0.397
+   },
+   "asim": 0.35,
+   "cejas": 1.05,
+   "arco": 0.27,
+   "pecas": 0.0,
+   "sombra": 0.53,
+   "labios": false,
+   "entradas": 0.3,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 711,
+   "barba": 0.62
+  }
+ },
+ "MM-CAR-13": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 32216,
+    "kb": 2496
+   },
+   "1": {
+    "tri": 11374,
+    "kb": 1036
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-13",
+   "talla": "mujer",
+   "genero": 0.05825310375128161,
+   "edad": 0.571,
+   "peso": 0.427,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "clara",
+   "pelo": "#3a271a",
+   "corte": "media_melena",
+   "iris": "verde",
+   "rasgos": {
+    "nose/nose-hump": -0.174,
+    "nose/nose-scale-vert": 0.322,
+    "nose/nose-scale-depth": -0.399,
+    "nose/nose-point-width": -0.462,
+    "nose/nose-width1": -0.137,
+    "nose/nose-width3": -0.593,
+    "nose/nose-flaring": 0.061,
+    "nose/nose-base": 0.094,
+    "mouth/mouth-scale-horiz": 0.457,
+    "mouth/mouth-upperlip-volume": 0.643,
+    "mouth/mouth-angles": 0.269,
+    "mouth/mouth-trans": 0.174,
+    "mouth/mouth-cupidsbow": -0.235,
+    "chin/chin-width": 0.022,
+    "chin/chin-height": 0.257,
+    "cheek/cheek-bones": -0.19,
+    "cheek/cheek-volume": 0.403,
+    "cheek/cheek-inner": -0.254,
+    "eyes/eye-scale": 0.029,
+    "eyes/eye-height2": 0.445,
+    "eyes/eye-corner2": 0.431,
+    "eyes/eye-eyefold": -0.398,
+    "eyebrows/eyebrows-trans": -0.183,
+    "forehead/forehead-scale-vert": -0.077,
+    "forehead/forehead-temple": -0.014,
+    "head/head-square": 0.335
+   },
+   "asim": 0.35,
+   "cejas": 1.17,
+   "arco": 0.39,
+   "pecas": 0.0,
+   "sombra": 0.36,
+   "labios": false,
+   "entradas": 0.49,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 712
+  }
+ },
+ "MM-CAR-14": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 29616,
+    "kb": 2331
+   },
+   "1": {
+    "tri": 10595,
+    "kb": 988
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-14",
+   "talla": "mujer",
+   "genero": 0.03080744298536284,
+   "edad": 0.711,
+   "peso": 0.375,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "rosada",
+   "pelo": "#5e3e28",
+   "corte": "bob",
+   "iris": "verde",
+   "rasgos": {
+    "nose/nose-hump": 0.254,
+    "nose/nose-scale-horiz": 0.345,
+    "nose/nose-scale-vert": -0.081,
+    "nose/nose-point-width": -0.372,
+    "nose/nose-point": -0.114,
+    "nose/nose-width3": 0.6,
+    "nose/nose-volume": -0.28,
+    "nose/nose-base": 0.286,
+    "mouth/mouth-scale-horiz": -0.164,
+    "mouth/mouth-lowerlip-volume": 0.394,
+    "mouth/mouth-upperlip-volume": 0.125,
+    "mouth/mouth-angles": 0.33,
+    "mouth/mouth-trans": 0.105,
+    "mouth/mouth-cupidsbow": -0.338,
+    "mouth/mouth-philtrum-volume": -0.052,
+    "chin/chin-height": -0.249,
+    "chin/chin-prominent": 0.466,
+    "chin/chin-bones": 0.041,
+    "cheek/cheek-bones": -0.598,
+    "cheek/cheek-inner": 0.064,
+    "eyes/eye-scale": 0.0,
+    "eyes/eye-height2": -0.15,
+    "eyes/eye-corner2": -0.144,
+    "eyebrows/eyebrows-angle": -0.258,
+    "forehead/forehead-scale-vert": 0.282,
+    "forehead/forehead-nubian": -0.373,
+    "ears/ear-wing": -0.39,
+    "head/head-diamond": 0.351
+   },
+   "asim": 0.35,
+   "cejas": 0.87,
+   "arco": 0.72,
+   "pecas": 0.0,
+   "sombra": 0.51,
+   "labios": true,
+   "entradas": 0.81,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 713
+  }
+ },
+ "MM-CAR-15": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 40016,
+    "kb": 2929
+   },
+   "1": {
+    "tri": 13714,
+    "kb": 1172
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-15",
+   "talla": "mujer",
+   "genero": 0.032467358032378976,
+   "edad": 0.55,
+   "peso": 0.613,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "porcelana",
+   "pelo": "#6a3420",
+   "corte": "largo_liso",
+   "iris": "castano",
+   "rasgos": {
+    "nose/nose-scale-vert": 0.259,
+    "nose/nose-point": -0.302,
+    "nose/nose-width3": -0.577,
+    "nose/nose-base": 0.411,
+    "mouth/mouth-scale-horiz": 0.205,
+    "mouth/mouth-upperlip-volume": 0.489,
+    "mouth/mouth-angles": 0.284,
+    "mouth/mouth-trans": -0.224,
+    "mouth/mouth-philtrum-volume": 0.077,
+    "chin/chin-width": 0.185,
+    "chin/chin-height": 0.048,
+    "chin/chin-bones": 0.468,
+    "chin/chin-cleft": -0.138,
+    "cheek/cheek-bones": -0.188,
+    "cheek/cheek-volume": -0.377,
+    "cheek/cheek-inner": 0.023,
+    "eyes/eye-scale": -0.06,
+    "eyes/eye-height2": 0.341,
+    "eyes/eye-corner2": -0.325,
+    "eyes/eye-bag": -0.08,
+    "eyebrows/eyebrows-trans": -0.354,
+    "eyebrows/eyebrows-angle": -0.451,
+    "forehead/forehead-temple": 0.313,
+    "ears/ear-scale": 0.223,
+    "head/head-oval": 0.417
+   },
+   "asim": 0.35,
+   "cejas": 0.99,
+   "arco": 0.51,
+   "pecas": 0.5,
+   "sombra": 0.94,
+   "labios": false,
+   "entradas": 0.27,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 714
+  }
+ },
+ "MM-CAR-16": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 42616,
+    "kb": 3158
+   },
+   "1": {
+    "tri": 14495,
+    "kb": 1283
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-16",
+   "talla": "mujer",
+   "genero": 0.0471795995662087,
+   "edad": 0.711,
+   "peso": 0.566,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "rosada",
+   "pelo": "#17110e",
+   "corte": "largo_ondulado",
+   "iris": "miel",
+   "rasgos": {
+    "nose/nose-hump": -0.422,
+    "nose/nose-scale-horiz": 0.002,
+    "nose/nose-scale-vert": 0.256,
+    "nose/nose-scale-depth": 0.269,
+    "nose/nose-point-width": -0.286,
+    "nose/nose-point": 0.487,
+    "nose/nose-width1": 0.115,
+    "nose/nose-width3": -0.14,
+    "nose/nose-flaring": -0.164,
+    "nose/nose-volume": -0.12,
+    "nose/nose-base": -0.182,
+    "mouth/mouth-scale-horiz": -0.303,
+    "mouth/mouth-lowerlip-volume": 0.092,
+    "mouth/mouth-angles": 0.616,
+    "mouth/mouth-trans": -0.124,
+    "mouth/mouth-cupidsbow": -0.474,
+    "mouth/mouth-philtrum-volume": -0.369,
+    "chin/chin-width": 0.231,
+    "chin/chin-bones": 0.543,
+    "cheek/cheek-bones": -0.244,
+    "cheek/cheek-volume": -0.438,
+    "eyes/eye-scale": -0.292,
+    "eyes/eye-height2": 0.426,
+    "eyes/eye-corner2": -0.227,
+    "eyes/eye-bag": -0.146,
+    "forehead/forehead-scale-vert": 0.158,
+    "forehead/forehead-temple": 0.081,
+    "forehead/forehead-nubian": 0.369,
+    "ears/ear-scale": -0.276,
+    "ears/ear-wing": -0.396,
+    "head/head-rectangular": 0.473
+   },
+   "asim": 0.35,
+   "cejas": 1.15,
+   "arco": 0.86,
+   "pecas": 0.28,
+   "sombra": 0.47,
+   "labios": false,
+   "entradas": 0.43,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 715
+  }
+ },
+ "MM-CAR-17": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 29716,
+    "kb": 2370
+   },
+   "1": {
+    "tri": 12515,
+    "kb": 1116
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-17",
+   "talla": "mujer",
+   "genero": 0.024481314442689167,
+   "edad": 0.668,
+   "peso": 0.714,
+   "musculo": 0.5,
+   "origen": "asian",
+   "mezcla": 0.85,
+   "piel": "media",
+   "pelo": "#17110e",
+   "corte": "moño",
+   "iris": "negro",
+   "rasgos": {
+    "nose/nose-hump": 0.606,
+    "nose/nose-scale-horiz": 0.157,
+    "nose/nose-scale-vert": 0.154,
+    "nose/nose-point-width": -0.084,
+    "nose/nose-width1": 0.379,
+    "nose/nose-width3": 0.259,
+    "nose/nose-flaring": 0.138,
+    "nose/nose-volume": 0.225,
+    "nose/nose-base": 0.138,
+    "mouth/mouth-angles": 0.48,
+    "mouth/mouth-philtrum-volume": 0.227,
+    "chin/chin-height": -0.006,
+    "chin/chin-prominent": 0.462,
+    "chin/chin-bones": -0.306,
+    "cheek/cheek-bones": 0.123,
+    "cheek/cheek-volume": 0.292,
+    "cheek/cheek-inner": -0.354,
+    "eyes/eye-corner2": 0.186,
+    "eyes/eye-bag": -0.287,
+    "eyebrows/eyebrows-trans": -0.116,
+    "eyebrows/eyebrows-angle": -0.133,
+    "forehead/forehead-scale-vert": -0.294,
+    "ears/ear-wing": 0.209,
+    "head/head-rectangular": 0.65
+   },
+   "asim": 0.35,
+   "cejas": 0.79,
+   "arco": 0.82,
+   "pecas": 0.0,
+   "sombra": 0.99,
+   "labios": false,
+   "entradas": 0.81,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 716
+  }
+ },
+ "MM-CAR-18": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 30076,
+    "kb": 2381
+   },
+   "1": {
+    "tri": 12874,
+    "kb": 1142
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-18",
+   "talla": "mujer",
+   "genero": 0.05917523977410924,
+   "edad": 0.54,
+   "peso": 0.608,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "clara",
+   "pelo": "#5e3e28",
+   "corte": "cola",
+   "iris": "miel",
+   "rasgos": {
+    "nose/nose-hump": 0.644,
+    "nose/nose-scale-horiz": -0.333,
+    "nose/nose-scale-vert": -0.204,
+    "nose/nose-scale-depth": 0.098,
+    "nose/nose-width1": -0.21,
+    "nose/nose-width3": -0.49,
+    "nose/nose-flaring": 0.474,
+    "nose/nose-volume": -0.44,
+    "nose/nose-base": 0.377,
+    "mouth/mouth-scale-horiz": 0.065,
+    "mouth/mouth-upperlip-volume": 0.155,
+    "mouth/mouth-angles": 0.296,
+    "mouth/mouth-trans": -0.152,
+    "mouth/mouth-cupidsbow": 0.294,
+    "mouth/mouth-philtrum-volume": 0.033,
+    "chin/chin-width": -0.258,
+    "chin/chin-height": 0.314,
+    "chin/chin-prominent": -0.385,
+    "chin/chin-cleft": 0.03,
+    "cheek/cheek-bones": -0.578,
+    "cheek/cheek-volume": 0.48,
+    "eyes/eye-scale": 0.22,
+    "eyes/eye-height2": 0.201,
+    "eyes/eye-corner2": -0.001,
+    "eyes/eye-bag": 0.18,
+    "eyebrows/eyebrows-trans": 0.371,
+    "eyebrows/eyebrows-angle": -0.392,
+    "ears/ear-scale": 0.283,
+    "ears/ear-wing": -0.22,
+    "head/head-diamond": 0.67
+   },
+   "asim": 0.35,
+   "cejas": 0.97,
+   "arco": 0.39,
+   "pecas": 0.5,
+   "sombra": 0.39,
+   "labios": true,
+   "entradas": 0.48,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 717
+  }
+ },
+ "MM-CAR-19": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 25616,
+    "kb": 2087
+   },
+   "1": {
+    "tri": 9394,
+    "kb": 915
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-19",
+   "talla": "mujer",
+   "genero": 0.021730293590199814,
+   "edad": 0.625,
+   "peso": 0.381,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "clara",
+   "pelo": "#94703f",
+   "corte": "pixie",
+   "iris": "castano",
+   "rasgos": {
+    "nose/nose-hump": -0.176,
+    "nose/nose-scale-depth": 0.062,
+    "nose/nose-point-width": -0.175,
+    "nose/nose-width3": 0.438,
+    "nose/nose-flaring": 0.125,
+    "nose/nose-volume": 0.135,
+    "nose/nose-base": 0.269,
+    "mouth/mouth-scale-horiz": 0.255,
+    "mouth/mouth-lowerlip-volume": 0.019,
+    "mouth/mouth-upperlip-volume": 0.343,
+    "mouth/mouth-angles": 0.271,
+    "mouth/mouth-philtrum-volume": -0.496,
+    "chin/chin-width": -0.069,
+    "chin/chin-height": 0.007,
+    "chin/chin-prominent": 0.271,
+    "cheek/cheek-bones": -0.075,
+    "cheek/cheek-volume": 0.649,
+    "eyes/eye-scale": 0.305,
+    "eyes/eye-height2": 0.133,
+    "eyes/eye-corner2": 0.423,
+    "eyes/eye-eyefold": -0.137,
+    "eyebrows/eyebrows-trans": -0.165,
+    "eyebrows/eyebrows-angle": 0.337,
+    "forehead/forehead-temple": -0.23,
+    "forehead/forehead-nubian": -0.004,
+    "ears/ear-wing": 0.01,
+    "head/head-oval": 0.277
+   },
+   "asim": 0.35,
+   "cejas": 0.78,
+   "arco": 0.6,
+   "pecas": 0.6,
+   "sombra": 1.01,
+   "labios": false,
+   "entradas": 0.59,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 718
+  }
+ },
+ "MM-CAR-20": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 29716,
+    "kb": 2301
+   },
+   "1": {
+    "tri": 12516,
+    "kb": 1095
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-20",
+   "talla": "mujer",
+   "genero": 0.04451611242076019,
+   "edad": 0.659,
+   "peso": 0.382,
+   "musculo": 0.5,
+   "origen": "african",
+   "mezcla": 0.85,
+   "piel": "oscura",
+   "pelo": "#17110e",
+   "corte": "moño",
+   "iris": "negro",
+   "rasgos": {
+    "nose/nose-scale-vert": -0.012,
+    "nose/nose-point": -0.468,
+    "nose/nose-width1": 0.239,
+    "nose/nose-width3": 0.063,
+    "nose/nose-flaring": -0.019,
+    "nose/nose-base": -0.217,
+    "mouth/mouth-scale-horiz": 0.578,
+    "mouth/mouth-lowerlip-volume": 0.692,
+    "mouth/mouth-upperlip-volume": 0.125,
+    "mouth/mouth-angles": 0.731,
+    "mouth/mouth-cupidsbow": -0.02,
+    "chin/chin-width": 0.416,
+    "chin/chin-prominent": -0.469,
+    "chin/chin-bones": -0.252,
+    "chin/chin-cleft": 0.099,
+    "cheek/cheek-bones": 0.335,
+    "cheek/cheek-inner": 0.397,
+    "eyes/eye-scale": -0.296,
+    "eyes/eye-height2": 0.087,
+    "eyes/eye-corner2": -0.299,
+    "eyes/eye-eyefold": 0.108,
+    "eyes/eye-bag": -0.163,
+    "eyebrows/eyebrows-trans": 0.264,
+    "forehead/forehead-scale-vert": -0.289,
+    "forehead/forehead-temple": -0.258,
+    "ears/ear-wing": 0.106,
+    "head/head-square": 0.328
+   },
+   "asim": 0.35,
+   "cejas": 1.18,
+   "arco": 0.54,
+   "pecas": 0.55,
+   "sombra": 1.05,
+   "labios": true,
+   "entradas": 0.13,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 719
+  }
+ },
+ "MM-CAR-21": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 29616,
+    "kb": 2349
+   },
+   "1": {
+    "tri": 10594,
+    "kb": 993
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-21",
+   "talla": "mujer",
+   "genero": 0.04679070788983651,
+   "edad": 0.593,
+   "peso": 0.529,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "oliva",
+   "pelo": "#17110e",
+   "corte": "bob",
+   "iris": "miel",
+   "rasgos": {
+    "nose/nose-hump": 0.401,
+    "nose/nose-scale-vert": -0.308,
+    "nose/nose-scale-depth": -0.341,
+    "nose/nose-point": 0.432,
+    "nose/nose-flaring": 0.038,
+    "mouth/mouth-scale-horiz": -0.467,
+    "mouth/mouth-lowerlip-volume": 0.019,
+    "mouth/mouth-angles": 0.456,
+    "mouth/mouth-trans": -0.155,
+    "mouth/mouth-philtrum-volume": 0.336,
+    "chin/chin-width": 0.349,
+    "chin/chin-prominent": 0.289,
+    "chin/chin-cleft": 0.417,
+    "cheek/cheek-bones": -0.461,
+    "cheek/cheek-volume": 0.006,
+    "cheek/cheek-inner": -0.02,
+    "eyes/eye-height2": 0.28,
+    "eyes/eye-eyefold": 0.495,
+    "eyes/eye-bag": -0.283,
+    "eyebrows/eyebrows-angle": 0.186,
+    "forehead/forehead-temple": -0.115,
+    "forehead/forehead-nubian": -0.302,
+    "ears/ear-wing": -0.198,
+    "head/head-round": 0.488
+   },
+   "asim": 0.35,
+   "cejas": 1.04,
+   "arco": 0.64,
+   "pecas": 0.0,
+   "sombra": 0.7,
+   "labios": true,
+   "entradas": 0.11,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 720
+  }
+ },
+ "MM-CAR-22": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 29716,
+    "kb": 2351
+   },
+   "1": {
+    "tri": 12514,
+    "kb": 1111
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-22",
+   "talla": "mujer",
+   "genero": 0.01910172925324903,
+   "edad": 0.727,
+   "peso": 0.658,
+   "musculo": 0.5,
+   "origen": "african",
+   "mezcla": 0.3,
+   "piel": "tostada",
+   "pelo": "#241812",
+   "corte": "moño",
+   "iris": "negro",
+   "rasgos": {
+    "nose/nose-scale-vert": 0.076,
+    "nose/nose-scale-depth": -0.441,
+    "nose/nose-point-width": 0.455,
+    "nose/nose-point": 0.221,
+    "nose/nose-width1": -0.066,
+    "nose/nose-width3": 0.105,
+    "nose/nose-flaring": 0.058,
+    "nose/nose-volume": -0.49,
+    "nose/nose-base": 0.1,
+    "mouth/mouth-lowerlip-volume": -0.251,
+    "mouth/mouth-upperlip-volume": 0.385,
+    "mouth/mouth-angles": 0.297,
+    "mouth/mouth-trans": -0.334,
+    "mouth/mouth-cupidsbow": -0.179,
+    "mouth/mouth-philtrum-volume": -0.337,
+    "chin/chin-width": -0.333,
+    "chin/chin-height": -0.233,
+    "chin/chin-prominent": -0.231,
+    "chin/chin-bones": -0.496,
+    "chin/chin-cleft": -0.132,
+    "cheek/cheek-volume": -0.009,
+    "cheek/cheek-inner": -0.133,
+    "eyes/eye-scale": -0.318,
+    "eyes/eye-height2": 0.207,
+    "eyes/eye-corner2": 0.046,
+    "eyes/eye-eyefold": -0.362,
+    "eyes/eye-bag": 0.225,
+    "eyebrows/eyebrows-trans": -0.187,
+    "forehead/forehead-scale-vert": -0.195,
+    "forehead/forehead-nubian": 0.0,
+    "ears/ear-scale": 0.368,
+    "ears/ear-wing": -0.471,
+    "head/head-square": 0.477
+   },
+   "asim": 0.35,
+   "cejas": 1.1,
+   "arco": 0.38,
+   "pecas": 0.25,
+   "sombra": 0.38,
+   "labios": false,
+   "entradas": 0.19,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 721
+  }
+ },
+ "MM-CAR-23": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 32216,
+    "kb": 2510
+   },
+   "1": {
+    "tri": 11375,
+    "kb": 1044
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-23",
+   "talla": "mujer",
+   "genero": 0.06789747398255096,
+   "edad": 0.601,
+   "peso": 0.708,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "porcelana",
+   "pelo": "#2f1f15",
+   "corte": "media_melena",
+   "iris": "miel",
+   "rasgos": {
+    "nose/nose-hump": -0.076,
+    "nose/nose-scale-vert": 0.017,
+    "nose/nose-scale-depth": -0.695,
+    "nose/nose-point-width": -0.382,
+    "nose/nose-point": 0.246,
+    "nose/nose-width3": -0.503,
+    "nose/nose-volume": 0.099,
+    "mouth/mouth-scale-horiz": 0.173,
+    "mouth/mouth-lowerlip-volume": -0.097,
+    "mouth/mouth-upperlip-volume": 0.491,
+    "mouth/mouth-angles": 0.675,
+    "mouth/mouth-trans": 0.337,
+    "mouth/mouth-cupidsbow": -0.437,
+    "mouth/mouth-philtrum-volume": -0.334,
+    "chin/chin-height": -0.336,
+    "chin/chin-prominent": -0.129,
+    "chin/chin-bones": -0.519,
+    "chin/chin-cleft": 0.208,
+    "cheek/cheek-volume": 0.036,
+    "eyes/eye-scale": 0.072,
+    "eyes/eye-height2": 0.089,
+    "eyes/eye-eyefold": 0.071,
+    "eyes/eye-bag": -0.33,
+    "eyebrows/eyebrows-angle": -0.423,
+    "forehead/forehead-scale-vert": -0.246,
+    "forehead/forehead-temple": 0.361,
+    "forehead/forehead-nubian": -0.233,
+    "ears/ear-scale": -0.38,
+    "ears/ear-wing": 0.09,
+    "head/head-invertedtriangular": 0.606
+   },
+   "asim": 0.35,
+   "cejas": 1.11,
+   "arco": 0.86,
+   "pecas": 0.34,
+   "sombra": 0.83,
+   "labios": true,
+   "entradas": 0.69,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 722
+  }
+ },
+ "MM-CAR-24": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 30076,
+    "kb": 2396
+   },
+   "1": {
+    "tri": 12874,
+    "kb": 1141
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-24",
+   "talla": "mujer",
+   "genero": 0.04483964746158967,
+   "edad": 0.545,
+   "peso": 0.404,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "clara",
+   "pelo": "#2f1f15",
+   "corte": "cola",
+   "iris": "castano",
+   "rasgos": {
+    "nose/nose-hump": 0.686,
+    "nose/nose-scale-horiz": -0.467,
+    "nose/nose-scale-vert": -0.076,
+    "nose/nose-scale-depth": -0.667,
+    "nose/nose-width1": -0.076,
+    "nose/nose-flaring": 0.179,
+    "nose/nose-base": -0.046,
+    "mouth/mouth-scale-horiz": -0.033,
+    "mouth/mouth-upperlip-volume": 0.297,
+    "mouth/mouth-angles": 0.791,
+    "mouth/mouth-cupidsbow": 0.435,
+    "chin/chin-height": -0.063,
+    "chin/chin-bones": -0.408,
+    "chin/chin-cleft": 0.04,
+    "cheek/cheek-bones": -0.438,
+    "cheek/cheek-volume": 0.264,
+    "cheek/cheek-inner": -0.15,
+    "eyes/eye-scale": 0.006,
+    "eyes/eye-corner2": 0.056,
+    "eyes/eye-bag": 0.022,
+    "eyebrows/eyebrows-trans": -0.399,
+    "forehead/forehead-temple": -0.039,
+    "forehead/forehead-nubian": -0.145,
+    "ears/ear-scale": 0.284,
+    "head/head-round": 0.34
+   },
+   "asim": 0.35,
+   "cejas": 1.07,
+   "arco": 0.26,
+   "pecas": 0.0,
+   "sombra": 0.49,
+   "labios": false,
+   "entradas": 0.58,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 723
+  }
+ },
+ "MM-CAR-25": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 17508,
+    "kb": 1587
+   },
+   "1": {
+    "tri": 6950,
+    "kb": 764
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-25",
+   "talla": "mayor",
+   "genero": 0.9599098467107378,
+   "edad": 0.885,
+   "peso": 0.412,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "porcelana",
+   "pelo": "#b5b0a8",
+   "corte": "corona",
+   "iris": "gris",
+   "rasgos": {
+    "nose/nose-hump": -0.048,
+    "nose/nose-point-width": -0.567,
+    "nose/nose-point": -0.474,
+    "mouth/mouth-scale-horiz": 0.447,
+    "mouth/mouth-upperlip-volume": -0.154,
+    "mouth/mouth-angles": 0.735,
+    "mouth/mouth-cupidsbow": 0.232,
+    "mouth/mouth-philtrum-volume": 0.263,
+    "chin/chin-bones": 0.269,
+    "cheek/cheek-bones": -0.296,
+    "cheek/cheek-volume": -0.587,
+    "cheek/cheek-inner": 0.297,
+    "eyes/eye-scale": 0.047,
+    "eyes/eye-corner2": -0.109,
+    "eyes/eye-eyefold": -0.4,
+    "eyes/eye-bag": 0.112,
+    "eyebrows/eyebrows-trans": -0.321,
+    "eyebrows/eyebrows-angle": 0.415,
+    "forehead/forehead-scale-vert": -0.31,
+    "forehead/forehead-temple": -0.391,
+    "ears/ear-wing": 0.307,
+    "head/head-round": 0.526
+   },
+   "asim": 0.35,
+   "cejas": 1.05,
+   "arco": 0.47,
+   "pecas": 0.0,
+   "sombra": 0.26,
+   "labios": false,
+   "entradas": 0.07,
+   "calva": 1.0,
+   "cubre": 1.0,
+   "sem": 724
+  }
+ },
+ "MM-CAR-26": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 23708,
+    "kb": 2040
+   },
+   "1": {
+    "tri": 8810,
+    "kb": 904
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-26",
+   "talla": "mayor",
+   "genero": 0.9547712662536327,
+   "edad": 0.93,
+   "peso": 0.352,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "rosada",
+   "pelo": "#6f6a64",
+   "corte": "corto_clasico",
+   "iris": "castano",
+   "rasgos": {
+    "nose/nose-hump": 0.158,
+    "nose/nose-scale-depth": 0.296,
+    "nose/nose-point-width": 0.18,
+    "nose/nose-point": -0.066,
+    "nose/nose-width1": -0.302,
+    "nose/nose-volume": 0.272,
+    "mouth/mouth-lowerlip-volume": -0.05,
+    "mouth/mouth-upperlip-volume": -0.163,
+    "mouth/mouth-angles": 0.541,
+    "mouth/mouth-cupidsbow": 0.267,
+    "mouth/mouth-philtrum-volume": -0.323,
+    "chin/chin-width": -0.106,
+    "chin/chin-height": -0.223,
+    "chin/chin-bones": -0.426,
+    "chin/chin-cleft": 0.005,
+    "cheek/cheek-bones": 0.658,
+    "cheek/cheek-volume": -0.558,
+    "eyes/eye-scale": 0.227,
+    "eyes/eye-height2": -0.122,
+    "eyes/eye-eyefold": 0.286,
+    "eyebrows/eyebrows-angle": -0.224,
+    "forehead/forehead-scale-vert": 0.291,
+    "forehead/forehead-nubian": 0.355,
+    "ears/ear-scale": -0.129,
+    "head/head-round": 0.456
+   },
+   "asim": 0.35,
+   "cejas": 0.88,
+   "arco": 0.36,
+   "pecas": 0.4,
+   "sombra": 1.01,
+   "labios": false,
+   "entradas": 0.83,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 725
+  }
+ },
+ "MM-CAR-27": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 8708,
+    "kb": 747
+   },
+   "1": {
+    "tri": 4310,
+    "kb": 378
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-27",
+   "talla": "mayor",
+   "genero": 0.9408422142866713,
+   "edad": 0.918,
+   "peso": 0.614,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "oliva",
+   "pelo": "#8d8882",
+   "corte": "calvo",
+   "iris": "gris",
+   "rasgos": {
+    "nose/nose-hump": -0.453,
+    "nose/nose-scale-horiz": 0.331,
+    "nose/nose-scale-depth": 0.123,
+    "nose/nose-point-width": -0.51,
+    "nose/nose-width1": -0.162,
+    "nose/nose-width3": -0.135,
+    "nose/nose-flaring": -0.362,
+    "nose/nose-volume": -0.268,
+    "nose/nose-base": 0.086,
+    "mouth/mouth-scale-horiz": 0.223,
+    "mouth/mouth-lowerlip-volume": 0.349,
+    "mouth/mouth-upperlip-volume": 0.413,
+    "mouth/mouth-angles": 0.7,
+    "mouth/mouth-cupidsbow": 0.436,
+    "mouth/mouth-philtrum-volume": -0.075,
+    "chin/chin-height": -0.309,
+    "chin/chin-prominent": 0.211,
+    "chin/chin-bones": -0.453,
+    "cheek/cheek-inner": -0.202,
+    "eyes/eye-scale": 0.268,
+    "eyes/eye-height2": 0.427,
+    "eyes/eye-corner2": -0.03,
+    "eyes/eye-eyefold": -0.015,
+    "eyes/eye-bag": -0.245,
+    "eyebrows/eyebrows-trans": 0.425,
+    "eyebrows/eyebrows-angle": -0.142,
+    "forehead/forehead-scale-vert": -0.168,
+    "forehead/forehead-temple": 0.213,
+    "ears/ear-scale": 0.272,
+    "ears/ear-wing": 0.249,
+    "head/head-invertedtriangular": 0.72
+   },
+   "asim": 0.35,
+   "cejas": 1.03,
+   "arco": 0.7,
+   "pecas": 0.0,
+   "sombra": 0.45,
+   "labios": false,
+   "entradas": 0.07,
+   "calva": 1.0,
+   "cubre": 0.25,
+   "sem": 726
+  }
+ },
+ "MM-CAR-28": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 25508,
+    "kb": 2096
+   },
+   "1": {
+    "tri": 9351,
+    "kb": 918
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-28",
+   "talla": "mayor",
+   "genero": 0.9759077231580167,
+   "edad": 0.871,
+   "peso": 0.544,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "porcelana",
+   "pelo": "#b5b0a8",
+   "corte": "peinado_atras",
+   "iris": "verde",
+   "rasgos": {
+    "nose/nose-hump": 0.22,
+    "nose/nose-scale-horiz": -0.157,
+    "nose/nose-scale-vert": 0.162,
+    "nose/nose-scale-depth": -0.056,
+    "nose/nose-point-width": 0.594,
+    "nose/nose-point": -0.301,
+    "nose/nose-width1": 0.061,
+    "nose/nose-flaring": -0.435,
+    "nose/nose-base": -0.029,
+    "mouth/mouth-lowerlip-volume": 0.055,
+    "mouth/mouth-upperlip-volume": 0.178,
+    "mouth/mouth-angles": 0.574,
+    "chin/chin-prominent": 0.438,
+    "chin/chin-bones": -0.024,
+    "chin/chin-cleft": -0.164,
+    "cheek/cheek-bones": -0.57,
+    "cheek/cheek-volume": 0.187,
+    "cheek/cheek-inner": 0.102,
+    "eyes/eye-height2": -0.291,
+    "eyes/eye-eyefold": -0.265,
+    "eyes/eye-bag": 0.085,
+    "eyebrows/eyebrows-trans": 0.004,
+    "eyebrows/eyebrows-angle": -0.233,
+    "forehead/forehead-scale-vert": -0.109,
+    "forehead/forehead-nubian": -0.29,
+    "ears/ear-wing": 0.399,
+    "head/head-triangular": 0.375
+   },
+   "asim": 0.35,
+   "cejas": 1.18,
+   "arco": 0.27,
+   "pecas": 0.0,
+   "sombra": 0.47,
+   "labios": false,
+   "entradas": 0.76,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 727
+  }
+ },
+ "MM-CAR-29": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 17508,
+    "kb": 1602
+   },
+   "1": {
+    "tri": 6950,
+    "kb": 771
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-29",
+   "talla": "mayor",
+   "genero": 0.99852495979594,
+   "edad": 0.885,
+   "peso": 0.619,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "clara",
+   "pelo": "#6f6a64",
+   "corte": "corona",
+   "iris": "castano",
+   "rasgos": {
+    "nose/nose-scale-horiz": 0.222,
+    "nose/nose-scale-vert": -0.079,
+    "nose/nose-scale-depth": 0.349,
+    "nose/nose-width1": 0.459,
+    "nose/nose-flaring": 0.347,
+    "nose/nose-volume": 0.022,
+    "nose/nose-base": 0.01,
+    "mouth/mouth-scale-horiz": 0.444,
+    "mouth/mouth-lowerlip-volume": 0.084,
+    "mouth/mouth-upperlip-volume": 0.689,
+    "mouth/mouth-angles": 0.379,
+    "mouth/mouth-trans": -0.221,
+    "mouth/mouth-philtrum-volume": -0.086,
+    "chin/chin-height": -0.205,
+    "chin/chin-cleft": -0.257,
+    "cheek/cheek-bones": 0.32,
+    "cheek/cheek-volume": -0.31,
+    "cheek/cheek-inner": 0.194,
+    "eyes/eye-height2": 0.018,
+    "eyes/eye-eyefold": -0.217,
+    "eyes/eye-bag": -0.437,
+    "eyebrows/eyebrows-trans": 0.262,
+    "eyebrows/eyebrows-angle": 0.478,
+    "forehead/forehead-scale-vert": -0.027,
+    "forehead/forehead-temple": -0.274,
+    "forehead/forehead-nubian": 0.322,
+    "ears/ear-scale": 0.167,
+    "head/head-diamond": 0.55
+   },
+   "asim": 0.35,
+   "cejas": 0.76,
+   "arco": 0.69,
+   "pecas": 0.0,
+   "sombra": 0.58,
+   "labios": false,
+   "entradas": 0.73,
+   "calva": 1.0,
+   "cubre": 1.0,
+   "sem": 728
+  }
+ },
+ "MM-CAR-30": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 26820,
+    "kb": 2208
+   },
+   "1": {
+    "tri": 9757,
+    "kb": 1001
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-30",
+   "talla": "mayora",
+   "genero": 0.07973663130836216,
+   "edad": 0.892,
+   "peso": 0.631,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "media",
+   "pelo": "#d3cfc8",
+   "corte": "corto_mayor",
+   "iris": "castano",
+   "rasgos": {
+    "nose/nose-scale-horiz": -0.209,
+    "nose/nose-scale-vert": 0.317,
+    "nose/nose-scale-depth": -0.491,
+    "nose/nose-point-width": 0.16,
+    "nose/nose-point": 0.591,
+    "nose/nose-width3": 0.212,
+    "nose/nose-flaring": 0.459,
+    "nose/nose-volume": 0.172,
+    "mouth/mouth-scale-horiz": 0.006,
+    "mouth/mouth-lowerlip-volume": 0.485,
+    "mouth/mouth-upperlip-volume": 0.553,
+    "mouth/mouth-angles": 0.7,
+    "mouth/mouth-trans": 0.009,
+    "mouth/mouth-cupidsbow": -0.109,
+    "mouth/mouth-philtrum-volume": 0.172,
+    "chin/chin-width": 0.562,
+    "chin/chin-height": 0.272,
+    "chin/chin-prominent": -0.17,
+    "chin/chin-cleft": -0.211,
+    "cheek/cheek-bones": 0.329,
+    "cheek/cheek-inner": 0.03,
+    "eyes/eye-scale": -0.28,
+    "eyes/eye-height2": 0.324,
+    "eyes/eye-corner2": 0.346,
+    "eyes/eye-eyefold": -0.239,
+    "eyes/eye-bag": -0.222,
+    "eyebrows/eyebrows-trans": -0.194,
+    "eyebrows/eyebrows-angle": -0.338,
+    "forehead/forehead-scale-vert": -0.304,
+    "forehead/forehead-temple": 0.13,
+    "ears/ear-scale": -0.401,
+    "head/head-diamond": 0.471
+   },
+   "asim": 0.35,
+   "cejas": 0.79,
+   "arco": 0.82,
+   "pecas": 0.0,
+   "sombra": 0.49,
+   "labios": false,
+   "entradas": 0.04,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 729
+  }
+ },
+ "MM-CAR-31": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 29620,
+    "kb": 2318
+   },
+   "1": {
+    "tri": 10597,
+    "kb": 986
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-31",
+   "talla": "mayora",
+   "genero": 0.026933478678955788,
+   "edad": 0.821,
+   "peso": 0.379,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "oliva",
+   "pelo": "#5a3a28",
+   "corte": "bob",
+   "iris": "castano",
+   "rasgos": {
+    "nose/nose-hump": -0.358,
+    "nose/nose-scale-horiz": -0.116,
+    "nose/nose-scale-vert": 0.16,
+    "nose/nose-scale-depth": 0.274,
+    "nose/nose-point-width": -0.498,
+    "nose/nose-point": 0.41,
+    "nose/nose-flaring": 0.273,
+    "nose/nose-volume": -0.598,
+    "mouth/mouth-upperlip-volume": -0.08,
+    "mouth/mouth-angles": 0.607,
+    "mouth/mouth-trans": 0.141,
+    "mouth/mouth-cupidsbow": -0.418,
+    "chin/chin-width": -0.247,
+    "chin/chin-height": 0.303,
+    "chin/chin-prominent": 0.266,
+    "chin/chin-bones": -0.585,
+    "chin/chin-cleft": -0.249,
+    "cheek/cheek-bones": 0.315,
+    "cheek/cheek-inner": -0.199,
+    "eyes/eye-scale": -0.239,
+    "eyes/eye-height2": 0.258,
+    "eyes/eye-eyefold": -0.279,
+    "eyes/eye-bag": -0.053,
+    "eyebrows/eyebrows-angle": -0.218,
+    "forehead/forehead-scale-vert": 0.244,
+    "forehead/forehead-temple": -0.453,
+    "forehead/forehead-nubian": 0.158,
+    "head/head-invertedtriangular": 0.745
+   },
+   "asim": 0.35,
+   "cejas": 0.99,
+   "arco": 0.89,
+   "pecas": 0.0,
+   "sombra": 0.3,
+   "labios": false,
+   "entradas": 0.75,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 730
+  }
+ },
+ "MM-CAR-32": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 29720,
+    "kb": 2369
+   },
+   "1": {
+    "tri": 12516,
+    "kb": 1121
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-32",
+   "talla": "mayora",
+   "genero": 0.022924913069157338,
+   "edad": 0.911,
+   "peso": 0.481,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "clara",
+   "pelo": "#5a3a28",
+   "corte": "moño",
+   "iris": "castano",
+   "rasgos": {
+    "nose/nose-hump": -0.089,
+    "nose/nose-scale-horiz": 0.46,
+    "nose/nose-scale-vert": 0.075,
+    "nose/nose-scale-depth": -0.187,
+    "nose/nose-point-width": -0.422,
+    "nose/nose-point": 0.458,
+    "nose/nose-width1": -0.148,
+    "nose/nose-flaring": -0.408,
+    "nose/nose-volume": -0.468,
+    "nose/nose-base": -0.321,
+    "mouth/mouth-scale-horiz": -0.048,
+    "mouth/mouth-upperlip-volume": 0.002,
+    "mouth/mouth-angles": 0.261,
+    "mouth/mouth-trans": -0.159,
+    "mouth/mouth-philtrum-volume": 0.146,
+    "chin/chin-width": 0.062,
+    "chin/chin-height": 0.135,
+    "chin/chin-prominent": -0.465,
+    "chin/chin-cleft": -0.062,
+    "cheek/cheek-bones": 0.558,
+    "cheek/cheek-volume": 0.238,
+    "cheek/cheek-inner": 0.039,
+    "eyes/eye-height2": -0.248,
+    "eyes/eye-corner2": -0.132,
+    "eyes/eye-eyefold": -0.142,
+    "eyebrows/eyebrows-trans": -0.228,
+    "eyebrows/eyebrows-angle": -0.303,
+    "forehead/forehead-scale-vert": -0.182,
+    "forehead/forehead-temple": -0.409,
+    "forehead/forehead-nubian": 0.175,
+    "ears/ear-scale": 0.103,
+    "ears/ear-wing": 0.343,
+    "head/head-rectangular": 0.486
+   },
+   "asim": 0.35,
+   "cejas": 0.87,
+   "arco": 0.9,
+   "pecas": 0.0,
+   "sombra": 0.66,
+   "labios": true,
+   "entradas": 0.66,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 731
+  }
+ },
+ "MM-CAR-33": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 26820,
+    "kb": 2235
+   },
+   "1": {
+    "tri": 9757,
+    "kb": 1010
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-33",
+   "talla": "mayora",
+   "genero": 0.014763333742544084,
+   "edad": 0.884,
+   "peso": 0.438,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "porcelana",
+   "pelo": "#d3cfc8",
+   "corte": "corto_mayor",
+   "iris": "castano",
+   "rasgos": {
+    "nose/nose-hump": 0.185,
+    "nose/nose-scale-horiz": -0.12,
+    "nose/nose-scale-vert": 0.261,
+    "nose/nose-scale-depth": 0.388,
+    "nose/nose-point": 0.322,
+    "nose/nose-width1": -0.457,
+    "nose/nose-flaring": -0.301,
+    "nose/nose-volume": 0.071,
+    "nose/nose-base": -0.396,
+    "mouth/mouth-scale-horiz": -0.012,
+    "mouth/mouth-upperlip-volume": 0.102,
+    "mouth/mouth-angles": 0.679,
+    "mouth/mouth-trans": -0.229,
+    "mouth/mouth-philtrum-volume": -0.267,
+    "chin/chin-height": -0.498,
+    "chin/chin-cleft": 0.403,
+    "cheek/cheek-bones": 0.426,
+    "cheek/cheek-volume": -0.645,
+    "cheek/cheek-inner": 0.364,
+    "eyes/eye-scale": -0.104,
+    "eyes/eye-corner2": 0.098,
+    "eyes/eye-eyefold": 0.107,
+    "eyes/eye-bag": 0.049,
+    "eyebrows/eyebrows-trans": 0.435,
+    "forehead/forehead-scale-vert": -0.064,
+    "forehead/forehead-temple": -0.164,
+    "forehead/forehead-nubian": 0.242,
+    "ears/ear-scale": 0.23,
+    "ears/ear-wing": -0.426,
+    "head/head-triangular": 0.668
+   },
+   "asim": 0.35,
+   "cejas": 0.93,
+   "arco": 0.74,
+   "pecas": 0.0,
+   "sombra": 0.82,
+   "labios": true,
+   "entradas": 0.08,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 732
+  }
+ },
+ "MM-CAR-34": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 25620,
+    "kb": 2118
+   },
+   "1": {
+    "tri": 9397,
+    "kb": 926
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-34",
+   "talla": "mayora",
+   "genero": 0.05224986152289003,
+   "edad": 0.831,
+   "peso": 0.557,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "rosada",
+   "pelo": "#6f6a64",
+   "corte": "pixie",
+   "iris": "verde",
+   "rasgos": {
+    "nose/nose-scale-depth": 0.086,
+    "nose/nose-point-width": 0.158,
+    "nose/nose-point": 0.261,
+    "nose/nose-width1": -0.103,
+    "nose/nose-width3": -0.172,
+    "nose/nose-flaring": -0.347,
+    "nose/nose-volume": -0.148,
+    "mouth/mouth-lowerlip-volume": 0.429,
+    "mouth/mouth-upperlip-volume": 0.125,
+    "mouth/mouth-angles": 0.287,
+    "mouth/mouth-trans": 0.342,
+    "mouth/mouth-cupidsbow": -0.469,
+    "mouth/mouth-philtrum-volume": 0.189,
+    "chin/chin-width": -0.273,
+    "chin/chin-height": 0.025,
+    "chin/chin-bones": 0.491,
+    "chin/chin-cleft": 0.221,
+    "cheek/cheek-bones": 0.204,
+    "cheek/cheek-volume": 0.211,
+    "eyes/eye-scale": 0.118,
+    "eyes/eye-corner2": -0.444,
+    "eyes/eye-eyefold": 0.478,
+    "eyes/eye-bag": -0.342,
+    "eyebrows/eyebrows-trans": -0.06,
+    "eyebrows/eyebrows-angle": 0.362,
+    "forehead/forehead-temple": -0.005,
+    "forehead/forehead-nubian": 0.257,
+    "ears/ear-scale": 0.283,
+    "ears/ear-wing": -0.412,
+    "head/head-square": 0.284
+   },
+   "asim": 0.35,
+   "cejas": 1.15,
+   "arco": 0.81,
+   "pecas": 0.6,
+   "sombra": 1.1,
+   "labios": false,
+   "entradas": 0.16,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 733
+  }
+ },
+ "MM-CAR-35": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 22380,
+    "kb": 1942
+   },
+   "1": {
+    "tri": 8420,
+    "kb": 870
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-35",
+   "talla": "adolescente",
+   "genero": 0.85,
+   "edad": 0.36,
+   "peso": 0.633,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "rosada",
+   "pelo": "#94703f",
+   "corte": "corto_punta",
+   "iris": "castano",
+   "rasgos": {
+    "nose/nose-hump": 0.248,
+    "nose/nose-scale-vert": -0.021,
+    "nose/nose-scale-depth": -0.131,
+    "nose/nose-point-width": -0.223,
+    "nose/nose-width1": 0.031,
+    "nose/nose-width3": 0.193,
+    "nose/nose-flaring": 0.015,
+    "nose/nose-volume": -0.266,
+    "mouth/mouth-scale-horiz": 0.201,
+    "mouth/mouth-lowerlip-volume": 0.11,
+    "mouth/mouth-upperlip-volume": -0.198,
+    "mouth/mouth-angles": 0.524,
+    "mouth/mouth-cupidsbow": 0.088,
+    "mouth/mouth-philtrum-volume": 0.014,
+    "chin/chin-width": -0.326,
+    "chin/chin-height": -0.341,
+    "chin/chin-prominent": 0.329,
+    "chin/chin-bones": -0.113,
+    "chin/chin-cleft": 0.126,
+    "cheek/cheek-bones": 0.326,
+    "cheek/cheek-volume": 0.0,
+    "eyes/eye-height2": 0.346,
+    "eyes/eye-corner2": -0.103,
+    "eyes/eye-eyefold": 0.016,
+    "eyes/eye-bag": -0.334,
+    "forehead/forehead-scale-vert": 0.004,
+    "forehead/forehead-temple": -0.294,
+    "ears/ear-scale": 0.215,
+    "head/head-oval": 0.313
+   },
+   "asim": 0.35,
+   "cejas": 0.78,
+   "arco": 0.72,
+   "pecas": 0.0,
+   "sombra": 0.4,
+   "labios": false,
+   "entradas": 0.24,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 734
+  }
+ },
+ "MM-CAR-36": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 25580,
+    "kb": 2102
+   },
+   "1": {
+    "tri": 9380,
+    "kb": 918
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-36",
+   "talla": "adolescente",
+   "genero": 0.15,
+   "edad": 0.391,
+   "peso": 0.644,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "oliva",
+   "pelo": "#4a3020",
+   "corte": "flequillo",
+   "iris": "gris",
+   "rasgos": {
+    "nose/nose-hump": 0.307,
+    "nose/nose-scale-horiz": -0.042,
+    "nose/nose-scale-vert": -0.239,
+    "nose/nose-point-width": 0.303,
+    "nose/nose-width3": 0.276,
+    "nose/nose-flaring": 0.224,
+    "nose/nose-base": 0.157,
+    "mouth/mouth-upperlip-volume": 0.125,
+    "mouth/mouth-angles": 0.567,
+    "mouth/mouth-trans": -0.139,
+    "mouth/mouth-cupidsbow": -0.101,
+    "mouth/mouth-philtrum-volume": -0.197,
+    "chin/chin-width": 0.149,
+    "chin/chin-prominent": 0.268,
+    "chin/chin-bones": 0.256,
+    "chin/chin-cleft": 0.341,
+    "cheek/cheek-bones": 0.343,
+    "cheek/cheek-volume": 0.331,
+    "cheek/cheek-inner": 0.029,
+    "eyes/eye-scale": 0.097,
+    "eyes/eye-corner2": -0.018,
+    "eyes/eye-eyefold": 0.245,
+    "eyes/eye-bag": 0.156,
+    "eyebrows/eyebrows-trans": 0.192,
+    "forehead/forehead-scale-vert": 0.237,
+    "forehead/forehead-nubian": -0.048,
+    "ears/ear-wing": -0.239,
+    "head/head-invertedtriangular": 0.517
+   },
+   "asim": 0.35,
+   "cejas": 1.1,
+   "arco": 0.75,
+   "pecas": 0.0,
+   "sombra": 0.82,
+   "labios": false,
+   "entradas": 0.88,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 735
+  }
+ },
+ "MM-CAR-37": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 30040,
+    "kb": 2397
+   },
+   "1": {
+    "tri": 12860,
+    "kb": 1144
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-37",
+   "talla": "adolescente",
+   "genero": 0.85,
+   "edad": 0.386,
+   "peso": 0.441,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "porcelana",
+   "pelo": "#4a3020",
+   "corte": "cola",
+   "iris": "castano",
+   "rasgos": {
+    "nose/nose-hump": 0.268,
+    "nose/nose-scale-horiz": 0.029,
+    "nose/nose-scale-vert": 0.208,
+    "nose/nose-point-width": -0.406,
+    "nose/nose-width1": -0.174,
+    "nose/nose-width3": 0.128,
+    "nose/nose-volume": -0.035,
+    "nose/nose-base": -0.217,
+    "mouth/mouth-scale-horiz": -0.137,
+    "mouth/mouth-lowerlip-volume": -0.103,
+    "mouth/mouth-angles": 0.422,
+    "mouth/mouth-cupidsbow": 0.127,
+    "mouth/mouth-philtrum-volume": -0.124,
+    "chin/chin-width": 0.276,
+    "chin/chin-height": -0.026,
+    "chin/chin-prominent": -0.239,
+    "chin/chin-bones": -0.4,
+    "cheek/cheek-bones": -0.331,
+    "cheek/cheek-inner": 0.06,
+    "eyes/eye-scale": -0.07,
+    "eyes/eye-height2": -0.059,
+    "eyes/eye-corner2": 0.11,
+    "eyes/eye-eyefold": 0.243,
+    "eyes/eye-bag": -0.021,
+    "eyebrows/eyebrows-trans": -0.023,
+    "forehead/forehead-scale-vert": -0.254,
+    "forehead/forehead-temple": 0.241,
+    "forehead/forehead-nubian": 0.097,
+    "ears/ear-scale": 0.136,
+    "ears/ear-wing": -0.251,
+    "head/head-triangular": 0.426
+   },
+   "asim": 0.35,
+   "cejas": 0.82,
+   "arco": 0.84,
+   "pecas": 0.44,
+   "sombra": 0.9,
+   "labios": false,
+   "entradas": 0.24,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 736
+  }
+ },
+ "MM-CAR-38": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 25512,
+    "kb": 1990
+   },
+   "1": {
+    "tri": 9352,
+    "kb": 858
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-38",
+   "talla": "nino",
+   "genero": 0.85,
+   "edad": 0.192,
+   "peso": 0.411,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "rosada",
+   "pelo": "#3a271a",
+   "corte": "flequillo",
+   "iris": "castano",
+   "rasgos": {
+    "nose/nose-hump": 0.236,
+    "nose/nose-scale-horiz": 0.046,
+    "nose/nose-scale-vert": 0.014,
+    "nose/nose-scale-depth": -0.122,
+    "nose/nose-point-width": -0.028,
+    "nose/nose-point": -0.213,
+    "nose/nose-width3": 0.077,
+    "nose/nose-flaring": 0.241,
+    "nose/nose-volume": -0.295,
+    "nose/nose-base": 0.081,
+    "mouth/mouth-lowerlip-volume": 0.087,
+    "mouth/mouth-upperlip-volume": 0.083,
+    "mouth/mouth-angles": 0.23,
+    "mouth/mouth-cupidsbow": -0.152,
+    "mouth/mouth-philtrum-volume": -0.214,
+    "chin/chin-width": -0.129,
+    "chin/chin-height": -0.163,
+    "chin/chin-prominent": 0.098,
+    "chin/chin-bones": 0.286,
+    "cheek/cheek-bones": 0.143,
+    "cheek/cheek-volume": -0.185,
+    "eyes/eye-scale": -0.049,
+    "eyes/eye-height2": 0.111,
+    "eyes/eye-corner2": -0.254,
+    "eyes/eye-eyefold": -0.119,
+    "eyes/eye-bag": -0.087,
+    "eyebrows/eyebrows-trans": -0.139,
+    "eyebrows/eyebrows-angle": -0.202,
+    "forehead/forehead-scale-vert": 0.009,
+    "forehead/forehead-temple": -0.259,
+    "ears/ear-scale": -0.214,
+    "ears/ear-wing": 0.274,
+    "head/head-round": 0.239
+   },
+   "asim": 0.35,
+   "cejas": 0.96,
+   "arco": 0.26,
+   "pecas": 0.0,
+   "sombra": 0.57,
+   "labios": false,
+   "entradas": 0.21,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 737
+  }
+ },
+ "MM-CAR-39": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 22312,
+    "kb": 1777
+   },
+   "1": {
+    "tri": 8391,
+    "kb": 794
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-39",
+   "talla": "nino",
+   "genero": 0.15,
+   "edad": 0.238,
+   "peso": 0.634,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "oliva",
+   "pelo": "#94703f",
+   "corte": "corto_punta",
+   "iris": "gris",
+   "rasgos": {
+    "nose/nose-scale-horiz": 0.273,
+    "nose/nose-scale-depth": 0.092,
+    "nose/nose-point-width": -0.03,
+    "nose/nose-width1": -0.16,
+    "nose/nose-width3": 0.093,
+    "nose/nose-volume": -0.178,
+    "nose/nose-base": 0.067,
+    "mouth/mouth-angles": 0.346,
+    "mouth/mouth-philtrum-volume": -0.113,
+    "chin/chin-height": -0.175,
+    "chin/chin-prominent": 0.072,
+    "chin/chin-bones": -0.16,
+    "chin/chin-cleft": -0.027,
+    "cheek/cheek-bones": -0.001,
+    "eyes/eye-scale": 0.154,
+    "eyes/eye-height2": 0.033,
+    "eyes/eye-corner2": 0.228,
+    "eyes/eye-eyefold": 0.035,
+    "eyes/eye-bag": -0.06,
+    "eyebrows/eyebrows-trans": 0.158,
+    "eyebrows/eyebrows-angle": -0.17,
+    "forehead/forehead-temple": -0.109,
+    "forehead/forehead-nubian": -0.134,
+    "ears/ear-scale": 0.195,
+    "ears/ear-wing": -0.065,
+    "head/head-invertedtriangular": 0.149
+   },
+   "asim": 0.35,
+   "cejas": 0.78,
+   "arco": 0.43,
+   "pecas": 0.0,
+   "sombra": 0.66,
+   "labios": false,
+   "entradas": 0.61,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 738
+  }
+ },
+ "MM-CAR-40": {
+  "clase": "rostro",
+  "lod": {
+   "0": {
+    "tri": 32112,
+    "kb": 2355
+   },
+   "1": {
+    "tri": 11332,
+    "kb": 968
+   }
+  },
+  "ficha": {
+   "id": "MM-CAR-40",
+   "talla": "nino",
+   "genero": 0.85,
+   "edad": 0.206,
+   "peso": 0.359,
+   "musculo": 0.5,
+   "origen": "caucasian",
+   "mezcla": 1.0,
+   "piel": "clara",
+   "pelo": "#2f1f15",
+   "corte": "media_melena",
+   "iris": "castano",
+   "rasgos": {
+    "nose/nose-scale-horiz": -0.038,
+    "nose/nose-scale-vert": -0.238,
+    "nose/nose-scale-depth": 0.141,
+    "nose/nose-width3": 0.327,
+    "nose/nose-flaring": 0.231,
+    "nose/nose-volume": 0.108,
+    "nose/nose-base": -0.112,
+    "mouth/mouth-scale-horiz": 0.28,
+    "mouth/mouth-angles": 0.235,
+    "mouth/mouth-trans": -0.149,
+    "mouth/mouth-cupidsbow": 0.152,
+    "mouth/mouth-philtrum-volume": 0.009,
+    "chin/chin-prominent": 0.228,
+    "chin/chin-cleft": 0.043,
+    "cheek/cheek-bones": 0.125,
+    "cheek/cheek-volume": -0.062,
+    "cheek/cheek-inner": -0.061,
+    "eyes/eye-scale": -0.07,
+    "eyes/eye-height2": 0.194,
+    "eyes/eye-eyefold": 0.016,
+    "eyebrows/eyebrows-trans": 0.125,
+    "forehead/forehead-scale-vert": 0.133,
+    "forehead/forehead-temple": 0.07,
+    "forehead/forehead-nubian": -0.142,
+    "ears/ear-scale": -0.074,
+    "ears/ear-wing": 0.157,
+    "head/head-triangular": 0.389
+   },
+   "asim": 0.35,
+   "cejas": 1.04,
+   "arco": 0.25,
+   "pecas": 0.0,
+   "sombra": 0.35,
+   "labios": false,
+   "entradas": 0.26,
+   "calva": 0.0,
+   "cubre": 1.0,
+   "sem": 739
+  }
+ }
+}
