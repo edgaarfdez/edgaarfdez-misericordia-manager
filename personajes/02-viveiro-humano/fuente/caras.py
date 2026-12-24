@@ -61,21 +61,22 @@ _vieja = pg.cabeza_glb
 def cabeza_expresiva(g, talla, f, N=1024, dens=1.):
     """La cabeza de Nueva Generación más dientes y lengua, todo con sus formas."""
     if not isinstance(g, CG): g.__class__ = CG
-    g.top = topologia(talla); g.formas = deltas(talla); r = _vieja(g, talla, f, N, dens); P = forma(talla, f); b = g.top["c"]["base"]; L = []; md, ml = g.mat("DIENTES", factor=(.42, .39, .33, 1), rug=.5), g.mat("LENGUA", factor=(.23, .065, .06, 1), rug=.5)
+    g.top = topologia(talla); g.formas = deltas(talla); r = _vieja(g, talla, f, N, dens); P = forma(talla, f); b = g.top["c"]["base"]; L = []; md, ml = g.mat("DIENTES", factor=(.86, .80, .68, 1), rug=.5), g.mat("LENGUA", factor=(.17, .045, .042, 1), rug=.5)
     S_ = g.top["S"]; mg = g.mat("ENCIAS", factor=(.40, .12, .11, 1), rug=.45); Q = {}
     for gr in ("helper-upper-teeth", "helper-lower-teeth", "helper-tongue"):
         F = [[i for i, _ in q] for n, q in b.faces if n == gr]; vi = np.unique(np.concatenate([np.array(x) for x in F])); k = dict(zip(vi, range(len(vi)))); Q[gr] = (vi, np.array([[k[x[0]], k[x[j]], k[x[j + 1]]] for x in F for j in range(1, len(x) - 1)]), P[vi])
     vi, _, v = Q["helper-lower-teeth"]; A = np.c_[np.ones(len(vi)), v[:, 1]]; aj = {n: np.linalg.lstsq(A, g.formas[n][vi], rcond=None)[0] for n in N_}; mandibula = lambda X: {n: np.c_[np.ones(len(X)), X[:, 1]] @ aj[n] for n in N_}      # giro de la mandíbula, por profundidad
     for gr, (vi, T, v) in Q.items():
         n_ = normales(v, T)
-        if gr == "helper-tongue": v = v + np.array([0, .011, -.0045]) * S_; L.append(dict(V=v, N=n_, T=T, W=en_cabeza(len(v)), mat=ml, ix=vi, D={n: d * [0, .9, .95] for n, d in mandibula(v).items()})); continue
+        if gr == "helper-tongue": v = v + np.array([0, .012, -.0065]) * S_; L.append(dict(V=v, N=n_, T=T, W=en_cabeza(len(v)), mat=ml, ix=vi, D={n: d * [0, .9, .95] for n, d in mandibula(v).items()})); continue
+        if "upper" in gr: v = v - np.array([0, .0015, .0040]) * S_; bz = v[:, 2].min(); v[v[:, 2] < bz + .0075 * S_, 2] = bz + .0012 * S_      # los incisivos asoman bajo el labio al abrir, con el borde parejo
         zc_ = v[T][:, :, 2].mean(1); enc = zc_ > v[:, 2].min() + .0095 * S_ if "upper" in gr else zc_ < v[:, 2].max() - .0085 * S_
         for q, m in ((~enc, md), (enc, mg)): u, i = np.unique(T[q], return_inverse=True); L.append(dict(V=v[u], N=n_[u], T=i.reshape(-1, 3), W=en_cabeza(len(u)), mat=m, ix=vi[u]))
     # fondo de la boca: cuenco oscuro detrás de los dientes; su mitad baja acompaña a la mandíbula
     su, ba = Q["helper-upper-teeth"][2], Q["helper-lower-teeth"][2]; d = np.vstack([su, ba]); hx, y0, y1, zc = np.abs(d[:, 0]).max(), d[:, 1].min(), d[:, 1].max(), (su[:, 2].min() + ba[:, 2].max()) / 2; hz = (d[:, 2].max() - d[:, 2].min()) * .47; nu, nv = 18, 7; V = []; T = []
     for i in range(nv + 1):
         a = np.pi / 2 * i / nv
-        for q in range(nu): b_ = 2 * np.pi * q / nu; V.append([hx * .90 * np.cos(a) ** .7 * np.cos(b_), y0 + (y1 - y0) * (.50 + .85 * np.sin(a) - .22 * np.cos(a) * np.sin(b_) ** 2), zc + hz * (1. if np.sin(b_) > 0 else 1.45) * np.cos(a) ** .7 * np.sin(b_)])
+        for q in range(nu): b_ = 2 * np.pi * q / nu; V.append([hx * .97 * np.cos(a) ** .7 * np.cos(b_), y0 + (y1 - y0) * (.50 + .85 * np.sin(a) - .22 * np.cos(a) * np.sin(b_) ** 2), zc + hz * (1. if np.sin(b_) > 0 else 1.45) * np.cos(a) ** .7 * np.sin(b_)])
     for i in range(nv):
         for q in range(nu): a, b_, c, e = i * nu + q, i * nu + (q + 1) % nu, (i + 1) * nu + (q + 1) % nu, (i + 1) * nu + q; T += [(a, b_, c), (a, c, e)]
     V, T = np.array(V), np.array(T); baja = np.clip((zc - V[:, 2]) / hz * 1.6 + .25, 0, 1)[:, None]; D = {n: q * baja for n, q in mandibula(V).items()}; L.append(dict(V=V, N=-normales(V, T), T=T, W=en_cabeza(len(V)), mat=g.mat("FONDO_BOCA", factor=(.022, .006, .006, 1), rug=1., doble=True), ix=None, D=D))

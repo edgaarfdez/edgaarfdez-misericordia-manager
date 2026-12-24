@@ -22,7 +22,7 @@ export class Humano extends Individuo{
  /** R: talla cargada. modelo: escena propia con el mismo esqueleto (protagonista, conjunto…); si falta, el cuerpo de la 1.0. */
  constructor(R,{modelo,semilla=Math.random()*1e6,...o}={}){
   super(modelo?{...R,modelos:{...R.modelos,propio:modelo}}:R,{...o,lod:modelo?'propio':o.lod??1})
-  this.capas=[];this.oyentes={};this.cara=new Cara(this.malla,semilla);if(!this.cara.tiene)this.cara=null;this.ojeada={y:0,p:0,k:0};this.objetivo=null;this.prio=0;this.pies={l:0,r:0};this.reposo={};for(const n in this.huesos)this.reposo[n]=this.huesos[n].quaternion.clone()}
+  this.capas=[];this.oyentes={};this.cara=new Cara(this.malla,semilla);if(!this.cara.tiene)this.cara=null;this.ojeada={y:0,p:0,k:0};this.objetivo=null;this.prio=0;this.pies={l:0,r:0};this.reposo={};for(const n in this.huesos)this.reposo[n]=this.huesos[n].quaternion.clone();this.L=Object.values(this.huesos).filter(h=>h.isBone&&h.name!=='Root').map(h=>({h,q:h.quaternion.clone(),p:h.position.clone(),mq:h.quaternion.clone(),mp:h.position.clone(),dq:new T.Quaternion(),dp:new T.Vector3()}));this.inercia=null}
  /** Añade una cabeza (rostro) al cuerpo: comparte huesos, así que se mueve con él. */
  ponCabeza(escena){const H=this.huesos;const L=[];escena.traverse(o=>{if(o.isSkinnedMesh)L.push(o)});for(const o of L){const m=o.clone();m.bind(new T.Skeleton(o.skeleton.bones.map(b=>H[b.name]),o.skeleton.boneInverses),o.bindMatrix);m.frustumCulled=false;this.malla.add(m)}this.cara=new Cara(this.malla);if(!this.cara.tiene)this.cara=null;return this}
  al(tipo,f){(this.oyentes[tipo]??=[]).push(f);return this}
@@ -32,7 +32,8 @@ export class Humano extends Individuo{
  pon(nombre,o={}){
   const f=this.R.fichas[nombre];if(!f){if(o.siFalta&&o.siFalta!==nombre)return this.pon(o.siFalta,{...o,siFalta:null});throw Error(`La talla ${this.R.talla} no tiene el clip ${nombre}`)}
   const p=PRIORIDAD[o.prioridad]??o.prioridad??PRIORIDAD_DE_FAMILIA[f.familia]??1;if(this.nombre&&p<this.prio&&!this.acabado&&!this.ficha.ciclo)return false
-  if(nombre!==this.nombre||!f.ciclo){this.tEv=o.inicio??-1e-6;this.prio=p}super.pon(nombre,o);if(this.cara&&this.cara.auto!==false)this.cara.siente(CARA_DE_CLIP[nombre]||this.animo||'neutra');return this}
+  if(nombre!==this.nombre||!f.ciclo){this.tEv=o.inicio??-1e-6;this.prio=p}
+  const antes=this.accion,mismo=nombre===this.nombre&&f.ciclo,d=o.fundido??.3;super.pon(nombre,{...o,fundido:0});if(antes&&!mismo)this.inercia=d>0?{t:0,d,nueva:true}:null;if(this.cara&&this.cara.auto!==false)this.cara.siente(CARA_DE_CLIP[nombre]||this.animo||'neutra');return this}
  /** Estado de ánimo de fondo: el que queda cuando el clip no trae el suyo. */
  siente(e,k=1){this.animo=e;this.cara?.siente(e,k);return this}
  /** Gesto por encima de lo que esté haciendo: andar y hablar, sentarse y saludar… zona: ver MASCARAS. */
@@ -44,8 +45,15 @@ export class Humano extends Individuo{
  get gesticula(){return this.capas.some(k=>!k.sale)}
  /** Mira a un punto del mundo (Vector3) o a otro Humano; null deja la mirada libre. */
  mira(q){this.objetivo=q;if(!q)this.cara?.vaga();return this}
+/** Cambio de clip por inercia: entra el nuevo entero y la diferencia con la postura que había se apaga sola. Aguanta que se cambie de idea a medio cambio. */
+ funde(dt){
+  for(const b of this.L){b.mq.copy(b.h.quaternion);b.mp.copy(b.h.position)}
+  const I=this.inercia;if(I){if(I.nueva){I.nueva=false;for(const b of this.L){b.dq.copy(b.h.quaternion).invert().premultiply(b.q);if(b.dq.w<0)b.dq.set(-b.dq.x,-b.dq.y,-b.dq.z,-b.dq.w);b.dp.copy(b.p).sub(b.h.position)}}
+   I.t+=dt;const u=Math.min(1,I.t/I.d),w=1-u*u*u*(u*(6*u-15)+10);if(u>=1)this.inercia=null;else for(const b of this.L){b.h.quaternion.premultiply(q1.identity().slerp(b.dq,w));b.h.position.addScaledVector(b.dp,w)}}
+  for(const b of this.L){b.q.copy(b.h.quaternion);b.p.copy(b.h.position)}}
  avanza(dt,mueve=true){
-  const t0=this.accion.time;const r=super.avanza(dt,mueve),f=this.ficha
+  for(const b of this.L){b.h.quaternion.copy(b.mq);b.h.position.copy(b.mp)}   // el mezclador solo escribe lo que cambia: se le devuelve su propia postura antes de seguir
+  const t0=this.accion.time;const r=super.avanza(dt,mueve),f=this.ficha;this.funde(dt)
   if(f.rumbo&&f.velocidad_m_s&&!this.R.raices[this.nombre]){const a=this.grupo.rotation.y+f.rumbo*Math.PI/180,d=f.velocidad_m_s*dt*this.ritmo;const x=Math.sin(a)*d,z=Math.cos(a)*d;if(mueve){this.grupo.position.x+=x-r.x;this.grupo.position.z+=z-r.z}r.x=x;r.z=z}
   this.eventos(t0,this.accion.time,f);this.aplicaCapas(dt);this.miraYa(dt);this.cara?.avanza(dt);return r}
  eventos(a,b,f){

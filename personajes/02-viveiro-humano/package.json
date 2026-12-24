@@ -3,8 +3,20 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "visor": "esbuild herramientas/visor.js --bundle --minify --format=iife --outfile=/tmp/visor.min.js"
+    "visor": "esbuild herramientas/visor.js --bundle --minify --format=iife --outfile=/tmp/visor.min.js",
+    "test": "NODE_PATH=$PWD/node_modules esbuild pruebas/motor.test.mjs --bundle --platform=node --format=esm --outfile=pruebas/_haz.mjs --log-level=error && node --test-reporter=spec pruebas/_haz.mjs"
   },
-  "dependencies": { "three": "^0.180.0" },
-  "devDependencies": { "esbuild": "^0.28.2", "gltf-validator": "^2.0.0-dev.3.10", "playwright-core": "^1.66.1", "@gltf-transform/core": "^4.2.0", "@gltf-transform/functions": "^4.2.0", "@gltf-transform/extensions": "^4.2.0", "meshoptimizer": "^0.25.0", "fflate": "^0.8.2" }
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "playwright-core": "^1.66.1",
+    "@gltf-transform/core": "^4.2.0",
+    "@gltf-transform/functions": "^4.2.0",
+    "@gltf-transform/extensions": "^4.2.0",
+    "meshoptimizer": "^0.25.0",
+    "fflate": "^0.8.2"
+  }
 }

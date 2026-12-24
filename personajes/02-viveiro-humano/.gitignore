@@ -3,3 +3,5 @@ package-lock.json
 __pycache__/
 *.pyc
 animaciones/_crudo.json
+pruebas/_haz.mjs
+laboratorio/publica/
