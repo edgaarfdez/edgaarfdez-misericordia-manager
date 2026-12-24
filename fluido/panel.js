@@ -26,7 +26,7 @@ export function crearPanel(leer,{alCambiar}={}){
   l.forEach((v,i)=>{ctx.fillStyle=v>50?'#ff6b5e':v>33.4?'#ffb35c':v>17.5?'#e8dc8a':'#86d6a3';const h=Math.min(H,v*k);ctx.fillRect(i,H-h,1,h)})
   const avisos=[];if(r&&r.p95>33.4)avisos.push('P95 por encima de 33 ms');if(u.cpu>16.7)avisos.push('CPU por encima de 16,7 ms: '+NOMBRE[SISTEMAS.reduce((a,b)=>u.sistemas[a]>u.sistemas[b]?a:b)])
   if(u.gpu>16.7)avisos.push('GPU por encima de 16,7 ms');if(u.llamadas>600)avisos.push('Más de 600 llamadas de dibujo');if(d.memoria>1500)avisos.push('Memoria JS por encima de 1,5 GB')
-  const f=(a,b)=>a.padEnd(33)+b
+  const f=(a,b)=>a.padEnd(46)+b
   texto.textContent=[
    r?f('FPS ahora / media',(1000/u.dt).toFixed(0)+' / '+r.fps+(r.bajo1?'   1 % bajo '+r.bajo1:'')):'Muévete para medir: el juego solo dibuja cuando hace falta',
    r?f('Fotograma media · P95 · P99',r.media+' · '+r.p95+' · '+r.p99+' ms'):'',

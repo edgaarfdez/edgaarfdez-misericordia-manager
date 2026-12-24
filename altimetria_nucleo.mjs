@@ -125,27 +125,26 @@ export function crearAltimetria(bytes, meta, unzlib) {
 export function desplazar(pos, rgb, anc, A, huecos = []) {
   const P = [], C = [], L = PASO_RED, { correccion, suelo } = A
   const push = (p, c) => { P.push(p[0], p[1], p[2]); C.push(c[0], c[1], c[2]) }
+  const vtx = (i) => [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]]
   const col = (i) => [rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2]]
   const libre = (p) => p[1] <= AGUA ? p : [p[0], p[1] + correccion(p[0], p[2]), p[2]]
   for (let t = 0; t < pos.length / 9; t++) {
-    const k = anc[3 * t], o = 9 * t
-    const ax = pos[o], ay = pos[o + 1], az = pos[o + 2], bx = pos[o + 3], by = pos[o + 4], bz = pos[o + 5], cx = pos[o + 6], cy = pos[o + 7], cz = pos[o + 8]
-    const nx = (by - ay) * (cz - az) - (bz - az) * (cy - ay)
-    const ny = (bz - az) * (cx - ax) - (bx - ax) * (cz - az)
-    const nz = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
+    const a = vtx(3 * t), b = vtx(3 * t + 1), c = vtx(3 * t + 2), ca = col(3 * t), cb = col(3 * t + 1), cc = col(3 * t + 2)
+    const k = anc[3 * t]
+    const nx = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1])
+    const ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])
+    const nz = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
     const nl = Math.hypot(nx, ny, nz) || 1, plano = Math.abs(ny) / nl > .35
-    if (!Number.isNaN(k)) {                                   // cuerpo rígido (casi toda la ciudad): sin objetos temporales
+    if (!Number.isNaN(k)) {                                   // cuerpo rígido
       // cimentación: solo en paramentos que atraviesan la rasante del modelo (no en obras enterradas: túneles)
-      const muro = !plano && (ay > Hmodelo(az) + .02 || by > Hmodelo(bz) + .02 || cy > Hmodelo(cz) + .02)
-      for (let i = o; i < o + 9; i += 3) {
-        const x = pos[i], y0 = pos[i + 1], z = pos[i + 2]
-        let y = y0 <= AGUA ? y0 : y0 + k
-        if (muro && y0 > AGUA && y0 <= Hmodelo(z) + .02) y = Math.min(y, suelo(x, z) + y0 - Hmodelo(z))
-        P.push(x, y, z); C.push(rgb[i], rgb[i + 1], rgb[i + 2])
+      const muro = !plano && [a, b, c].some(p => p[1] > Hmodelo(p[2]) + .02)
+      for (const [p, q] of [[a, ca], [b, cb], [c, cc]]) {
+        let y = p[1] <= AGUA ? p[1] : p[1] + k
+        if (muro && p[1] > AGUA && p[1] <= Hmodelo(p[2]) + .02) y = Math.min(y, suelo(p[0], p[2]) + p[1] - Hmodelo(p[2]))
+        push([p[0], y, p[2]], q)
       }
       continue
     }
-    const a = [ax, ay, az], b = [bx, by, bz], c = [cx, cy, cz], ca = col(3 * t), cb = col(3 * t + 1), cc = col(3 * t + 2)
     if (a[1] <= AGUA && b[1] <= AGUA && c[1] <= AGUA) { push(a, ca); push(b, cb); push(c, cc); continue }
     const enHueco = huecos.length && [a, b, c].every(p => p[1] > -3.2 && p[1] < .45)
     if (plano) { recortar(a, b, c, ca, L, enHueco ? (p, q) => acumular(p, q) : push, libre, suelo, A.esLlano); if (enHueco) vaciar(huecos, push); continue }

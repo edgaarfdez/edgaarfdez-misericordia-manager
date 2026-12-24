@@ -56,17 +56,24 @@ function preparar(m,g,p,orden){
  const B=g.index.array.BYTES_PER_ELEMENT
  m.userData.sectores=orden             // [{bounds,inicio,cuenta}]: colisión a escala humana y selección por rayo
  const F=new Float32Array(K*6);orden.forEach(({bounds:{min:a,max:b}},i)=>F.set([a.x,a.y,a.z,b.x,b.y,b.z],i*6))
- const lista={inicios:new Int32Array(K),cuantos:new Int32Array(K),n:0,total:0},dist=new Uint8Array(K),crudo=new Uint16Array(K),turno=new Uint16Array(K)
+ const lista={inicios:new Int32Array(K),cuantos:new Int32Array(K),n:0,total:0},dist=new Uint8Array(K),prof=new Float32Array(K),crudo=new Uint16Array(K),turno=new Uint16Array(K)
  function elegir(camara,cerca){
   matriz.multiplyMatrices(camara.projectionMatrix,camara.matrixWorldInverse).multiply(m.matrixWorld);frustum.setFromProjectionMatrix(matriz)
   let n=0
-  if(cerca)v.setFromMatrixPosition(camara.matrixWorld)
+  // De cerca a lejos: por distancia en perspectiva y por profundidad en isométrica, en 32 tandas
+  let ux=0,uy=0,uz=0,base=0,paso=.125
+  if(cerca){v.setFromMatrixPosition(camara.matrixWorld)
+   if(!camara.isPerspectiveCamera){const e=camara.matrixWorld.elements;ux=-e[8];uy=-e[9];uz=-e[10];base=1e9;let tope=-1e9
+    for(let i=0,o=0;i<K;i++,o+=6){const d=(ux>0?F[o]:F[o+3])*ux+(uy>0?F[o+1]:F[o+4])*uy+(uz>0?F[o+2]:F[o+5])*uz;prof[i]=d;if(d<base)base=d;if(d>tope)tope=d}
+    paso=31.9/Math.max(1,tope-base)}}
   for(let q=0;q<6;q++){const {normal:u,constant:c}=frustum.planes[q];PL[q*4]=u.x;PL[q*4+1]=u.y;PL[q*4+2]=u.z;PL[q*4+3]=c}
   if(cerca)CUBO.fill(0)
   fuera:for(let i=0,o=0;i<K;i++,o+=6){
    for(let q=0;q<24;q+=4)if(PL[q]*F[PL[q]>0?o+3:o]+PL[q+1]*F[PL[q+1]>0?o+4:o+1]+PL[q+2]*F[PL[q+2]>0?o+5:o+2]+PL[q+3]<0)continue fuera
    if(!cerca){turno[n++]=i;continue}
-   const x=Math.max(F[o]-v.x,0,v.x-F[o+3]),z=Math.max(F[o+2]-v.z,0,v.z-F[o+5]),d=Math.min(31,Math.sqrt(x*x+z*z)*.125|0)   // anillos de 8 m
+   let d
+   if(ux||uy||uz)d=(prof[i]-base)*paso|0
+   else{const x=Math.max(F[o]-v.x,0,v.x-F[o+3]),z=Math.max(F[o+2]-v.z,0,v.z-F[o+5]);d=Math.min(31,Math.sqrt(x*x+z*z)*.125|0)}   // anillos de 8 m
    dist[n]=d;crudo[n++]=i;CUBO[d+1]++
   }
   if(cerca){for(let i=1;i<33;i++)CUBO[i]+=CUBO[i-1];for(let i=0;i<n;i++)turno[CUBO[dist[i]]++]=crudo[i]}
@@ -76,7 +83,7 @@ function preparar(m,g,p,orden){
    fin=s.inicio+s.cuenta}
   lista.n=k+1;lista.total=suma;g.setDrawRange(0,suma);pendiente=lista
  }
- m.onBeforeRender=(r,scene,camara)=>elegir(camara,camara.isPerspectiveCamera)
+ m.onBeforeRender=(r,scene,camara)=>elegir(camara,true)
  m.onBeforeShadow=(r,o,camara,luz)=>elegir(luz,false)
  // Selección: solo las cajas que corta el rayo, dibujadas o no
  m.raycast=(caster,golpes)=>{

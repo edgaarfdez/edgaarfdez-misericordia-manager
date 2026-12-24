@@ -48,7 +48,8 @@ import grades from "./categorias.json";
 import extra from "./volumes.json";
 import * as T from "three";
 import data from "./mapa368.mjs";
-import { ALT, desplazar, rigido, rigidoHuella, rigidoEdificio, anclaPuente, suelo } from "./altimetria";
+import { ALT, rigido, rigidoHuella, rigidoEdificio, anclaPuente, suelo } from "./altimetria";
+import {desplazar} from './fluido/desplazar.js'
 usarSuelo(suelo);
 export const H = (z) => Math.max(0, z - 540) * 0.08;
 export function contains(x, z, p = data.edge) {

@@ -11,6 +11,7 @@ import {hornearOndas,recompilarAgua} from './agua.js'
 import {crearArbolado} from './arboles.js'
 import {resolver} from './presets.mjs'
 import {instalarFocos} from './focos.js'
+import {ordenar} from '../fluido/orden.js'
 import {crearRitmo} from './ritmo.mjs'
 // Invierno, primavera, verano y otoño: tinte moderado sobre el color de cada copa y pradera
 const TINTE=[[.98,.86,.74],[1.02,1.08,.86],[.98,1.02,.90],[1.34,.92,.58]]
@@ -99,7 +100,7 @@ export function motor(renderer,scene,{suelo}){
  function fotograma(ahora,dt,{j,min,menu,interior,reducido,x,z,radio,v,persp,ojo,rango,personas,interiorAbierto,seguido}){
   if(ajustes.adaptable&&!FIJA){ritmo.medir(ahora,ahora-previo,seguido);const e=String(ritmo.escala);if(renderer.domElement.dataset.escala!==e)renderer.domElement.dataset.escala=e}previo=ahora
   cielo.actualizar(menu||!j?MENU:j,menu?0:min??0,dt,reducido)
-  if(ahora-ultimoEquipo>600||scene.children.length!==hijos){equiparEscena(scene);ultimoEquipo=ahora;hijos=scene.children.length}
+  if(ahora-ultimoEquipo>600||scene.children.length!==hijos){equiparEscena(scene);ordenar(scene);ultimoEquipo=ahora;hijos=scene.children.length}
   if(actualizarFaroles())sucias=sucias||false
   const cambio=cielo.entorno(ahora),est=menu||!j?1:j.estacion??1
   U.estacion38.value.fromArray(TINTE[est]);U.vista38.value.z=reducido?0:1;arbolado.actualizar({estacion:est,v})

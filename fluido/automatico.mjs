@@ -11,7 +11,7 @@ export function crearAutomatico({lento=24,ventana=90,margen=5.5,espera=20000}={}
    if(m>lento&&escala<=minima+.01&&ahora-ultimo>3000){
     desde=null
     if(++malas<2||nivel<=0)return 0
-    if(ahora-ascenso<30000)subir=Math.min(subir*3,900000)
+    if(ahora-ascenso<30000)subir=Math.min(subir*3,3600000)
     malas=0;ultimo=ahora;return -1
    }
    if(m<=lento)malas=0

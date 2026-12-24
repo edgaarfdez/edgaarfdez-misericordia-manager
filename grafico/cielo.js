@@ -45,7 +45,7 @@ const mat=(suelo)=>new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthT
  gl_FragColor=vec4(c,1.);}`})
 export function crearCielo(renderer,scene,sol1,sol2,hemi){
  const domo=new T.Mesh(new T.SphereGeometry(900,48,24),mat(false))
- domo.name='Cielo';domo.frustumCulled=false;domo.renderOrder=-10;domo.visible=false;scene.add(domo)
+ domo.name='Cielo';domo.frustumCulled=false;domo.renderOrder=4;domo.visible=false;scene.add(domo)
  domo.onBeforeRender=(r,s,cam)=>{domo.position.copy(cam.position);domo.updateMatrixWorld()}
  // Entorno: cubo de cielo de 96 px → PMREM. Se rehace cuando la luz cambia de forma apreciable.
  const aux=new T.Scene();aux.add(new T.Mesh(new T.SphereGeometry(10,32,16),mat(true)))
