@@ -5,7 +5,7 @@ import {ajustarEntorno} from './entorno291'
 import {fuera,bateria} from './apoyo291'
 import mesh from './viario20.json'
 import {dentroNoriega,dentroHuerta} from './urbano25'
-import {resto40,fueraExplanada,enFrente,CAIDA} from './real/ambito40'
+import {resto40,fueraExplanada,enFrente,enPatio,CAIDA} from './real/ambito40'
 const losa=[0xbdb6a8,0xb7b0a2]
 // Posiciones milimétricas compartidas. Las dos salidas usan la misma rasante.
 // Transición de la sección de tablero (ponte14.py) a la calle del municipio.
@@ -40,6 +40,7 @@ export function viario(b,part,salida){
    }
    if(name!=='asfalto'&&enFrente((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))continue
    if(name!=='asfalto'&&!fueraExplanada((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))continue
+   if((name==='zona'||name==='jardin'||name==='verde')&&enPatio((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))continue
    if(name==='pintura'&&z40(v,i)>497)k=0x55595e
    // 0.25.0b: huerta de las Concepcionistas sin el bucle de servicio (césped).
    if(name!=='zona'&&name!=='jardin'&&dentroHuerta((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000)){
@@ -64,6 +65,7 @@ export function viario(b,part,salida){
   const [x,z,u,v,lo,hi]=w.slice(i,i+6)
   if(rebaje((x+u)/2000,(z+v)/2000))continue
   if(!fueraExplanada((x+u)/2000,(z+v)/2000)||enFrente((x+u)/2000,(z+v)/2000))continue
+  if(enPatio((x+u)/2000,(z+v)/2000))continue
   if(ajuste.pared(x,z,u,v))continue
   if(lo===61&&hi===198&&!resto40.dentro((x+u)/2000,(z+v)/2000))continue
   if(dentroHuerta((x+u)/2000,(z+v)/2000))continue

@@ -1,12 +1,12 @@
 calle,pavimento,certeza,superficie_m2
-Avenida de Ramón Canosa,bicolor,A,3119.8
+Avenida de Ramón Canosa,bicolor,A,2861.0
 Travesía da Marina,losa_gris,A,2780.3
+Estación y supermercado,losa_vial,B,2018.4
 Avenida Benito Galcerán,losa_vial,A,1931.5
 Rúa Rego das Flores,losa_vial,A,1225.4
 Avenida Nicolás Cora Montenegro,losa_vial,A,1208.9
-Avenida de Galicia,losa_gris,A,1134.2
-primary,losa_gris,B,1080.7
 Rúa Fernández Victorio,losa_casco,B,1038.0
+Avenida de Galicia,losa_gris,A,1035.5
 Rúa Pastor Díaz,losa_casco,B,1001.2
 Avenida de Cervantes,losa_casco,A,983.0
 Rúa Melitón Cortiñas,losa_casco,B,872.8
@@ -16,6 +16,7 @@ Rúa Rosalía de Castro,losa_casco,B,791.5
 Avenida Juan Garcia Navia Castrillón,losa_vial,C,744.8
 Rúa Almirante Chicarro,losa_casco,B,730.3
 Avenida de Lourdes,losa_casco,B,710.6
+primary,losa_gris,B,693.1
 Rúa Antonio Bas,losa_vial,C,685.9
 Rúa Díaz Freijo,losa_casco,B,682.3
 Rúa do Chamorro,hidraulica,C,593.8
@@ -53,4 +54,4 @@ pedestrian,losa_casco,B,65.9
 tertiary,losa_vial,C,59.3
 Travesía Alfolies,losa_casco,B,39.8
 Rúa Fausto Galdo,losa_casco,B,33.2
-residential,hidraulica,C,17.8
+residential,hidraulica,C,17.9

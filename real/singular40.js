@@ -1,7 +1,6 @@
 // Edificios singulares reconstruidos con referencias: Concello, estación de autobuses y supermercado.
-// Cotas absolutas del juego. Fuentes y grado de certeza en docs-real/FUENTES.md.
-import {altitud} from '../altimetria'
-import {prisma,T2} from './kit40'
+// Cotas absolutas del juego. Fuentes y grado de certeza en docs-viveiro-real/FUENTES.md.
+import {prisma} from './kit40'
 const PIZ=0x505664,PIZ2=0x596171,VID=0x456175,ESC=0x344954,BL=0xe9e6dc,MET=0x9aa0a3,FORJA=0x2c3135
 // Marco local: u a lo largo de la fachada, v hacia dentro, y absoluta
 function marco(b,O,a){
@@ -64,7 +63,7 @@ function concello(b){
 // --- Estación de autobuses. Origen en la esquina interior de las marquesinas; u hacia el oeste (cafetería), v hacia el sur ---
 const EO=[150.3,495],EA=Math.atan2(.43,-.903)      // u=(-.903,.43); v = u girado +90° → (-.43,-.903): se invierte con v negativo
 export function estacion40(b,fino){
- const M=marco(b,EO,EA),y=-.72,gris=0xd6d1c4,pila=0xc4bfb2,LAJA=[0x9a6b45,0x7f6a58,0xa88058,0x6f6a66,0x8d7a66]
+ const M=marco(b,EO,EA),y=-.55,gris=0xd6d1c4,pila=0xc4bfb2,LAJA=[0x9a6b45,0x7f6a58,0xa88058,0x6f6a66,0x8d7a66]
  const N=v=>-v,{P}=M,q=(A,B,C,D,k)=>M.q([A[0],A[1],-A[2]],[B[0],B[1],-B[2]],[C[0],C[1],-C[2]],[D[0],D[1],-D[2]],k),caja=(u,h,v,w,H,d,k)=>M.caja(u,h,-v,w,H,d,k)
  const R=y+7.15,U=d=>R-.268*Math.abs(d),BAJO=v=>y+3.45+.268*(16.7-v)      // cubierta alta y baja (pendiente medida: 15°)
  // Cubierta alta: dos alas con limahoya y limatesa
@@ -130,30 +129,27 @@ export function estacion40(b,fino){
   for(const [E,F,a,c] of [[D,C,hi,hi],[A,D,lo,hi],[B,C,lo,hi]]){const L=Math.hypot(F[0]-E[0],F[1]-E[1]),n=fino?Math.round(L/.45):1;for(let i=0;i<n;i++){const s=i/n,t=(i+1)/n,m=j=>[E[0]+(F[0]-E[0])*j,E[1]+(F[1]-E[1])*j],h=j=>a+(c-a)*j,H=j=>(a===lo?.22:1.05)+((c===lo?.22:1.05)-(a===lo?.22:1.05))*j,p=m(s),r=m(t);q([p[0],h(s)-H(s),p[1]],[r[0],h(t)-H(t),r[1]],[r[0],h(t),r[1]],[p[0],h(s),p[1]],i%2?ROJO:ROJ2)}}}
  mar([1.5,1.4],[1.5,38.2],[-5.3,38.2],[-5.3,-5.3]);mar([28,.4],[1.4,.4],[-5.3,-5.3],[28,-6.1])
  for(let i=0;i<7;i++)caja(-2.6,y-.6,3+i*5.8,.42,6.0,.42,0xaba79c);for(let i=0;i<4;i++)caja(4+i*7,y-.6,-3,.42,6.0,.42,0xaba79c);caja(-2.6,y-.6,-3,.45,6.1,.45,0xaba79c)
- // Bancos de espera entre pilares
+ // Bancos de espera entre pilares (sin foto del andén: provisionales, certeza C)
  for(let i=0;i<6;i++){const v=5.9+i*5.8;caja(-1.1,y+.38,v,.42,.06,2.4,0x9aa0a3);for(const d of [-.9,.9])caja(-1.1,y,v+d,.36,.4,.06,FORJA)}
  for(let i=0;i<3;i++){const u=7.5+i*7;caja(u,y+.38,-1.1,2.4,.06,.42,0x9aa0a3);for(const d of [-.9,.9])caja(u+d,y,-1.1,.06,.4,.36,FORJA)}
- // Andenes numerados: ocho postes con placa
- for(let i=0;i<6;i++)caja(-4.9,y-.2,4.5+i*5.8,.07,2.6,.07,0x5a5f63),caja(-4.9,y+2.1,4.5+i*5.8,.06,.42,.42,0x3f6da8)
- for(let i=0;i<3;i++)caja(6.5+i*7,y-.2,-5.2,.07,2.6,.07,0x5a5f63),caja(6.5+i*7,y+2.1,-5.2,.42,.42,.06,0x3f6da8)
  // Carpa blanca de la cafetería (ortofoto)
  {const c=[[115,513.8],[119,512.6],[122.6,521.6],[118.4,523.4]],h=y+2.5,m=[118.8,y+3.7,517.9];for(let i=0;i<4;i++){const A=c[i],B=c[(i+1)%4];b.tri([A[0],h,A[1]],[B[0],h,B[1]],m,0xeceae3);b.quad([A[0],h-.3,A[1]],[B[0],h-.3,B[1]],[B[0],h,B[1]],[A[0],h,A[1]],0xf4f2ec);b.block(A[0],y-.3,A[1],.08,h-y+.3,.08,0xc9ccca);if(i!==3)b.quad([A[0],y-.1,A[1]],[B[0],y-.1,B[1]],[B[0],y+.95,B[1]],[A[0],y+.95,A[1]],0x2f3336)}}
 }
 // --- Supermercado. Origen en la esquina suroeste del frente; u a lo largo del frente, v hacia dentro (negativa en el marco) ---
 export function super40(b,fino){
- const M=marco(b,[199.5,514.7],Math.atan2(-8.2,52.2)),y=.56,AZ=0x2a48b8,AZ2=0x3355c4,BLA=0xe4e2da,MAR=0x4a4038,GR=0x5a6066
+ const M=marco(b,[199.5,514.7],Math.atan2(-8.2,52.2)),y=.6,AZ=0x2a48b8,AZ2=0x3355c4,BLA=0xe4e2da,MAR=0x4a4038,GR=0x5a6066
  const q=(A,B,C,D,k)=>M.q([A[0],A[1],-A[2]],[B[0],B[1],-B[2]],[C[0],C[1],-C[2]],[D[0],D[1],-D[2]],k),caja=(u,h,v,w,H,d,k)=>M.caja(u,h,-v,w,H,d,k)
  const W=52.8,D=39.2,h1=2.75,T=y+6.1
  // Azul en paneles: dos tonos muy próximos y junta horizontal
  const azul=(A,B,y0,y1)=>{const L=Math.hypot(B[0]-A[0],B[1]-A[1]),n=Math.max(1,Math.round(L/(fino?2.4:12))),f=t=>[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t];for(let i=0;i<n;i++)for(let j=0;j<(fino?4:1);j++){const p=f(i/n),r=f((i+1)/n),m=fino?4:1,a=y0+(y1-y0)*j/m,c=y0+(y1-y0)*(j+1)/m;q([p[0],a,p[1]],[r[0],a,r[1]],[r[0],c,r[1]],[p[0],c,p[1]],(i+j)%2?AZ:AZ2)}}
- const pared=(A,B)=>{q([A[0],y-1.6,A[1]],[B[0],y-1.6,B[1]],[B[0],y+h1,B[1]],[A[0],y+h1,A[1]],BLA);azul(A,B,y+h1,T);const L=Math.hypot(B[0]-A[0],B[1]-A[1])}
+ const pared=(A,B)=>{q([A[0],y-1.6,A[1]],[B[0],y-1.6,B[1]],[B[0],y+h1,B[1]],[A[0],y+h1,A[1]],BLA);azul(A,B,y+h1,T)}
  pared([0,0],[0,D]);pared([W,D],[W,0]);pared([0,D],[13.5,D]);pared([13.5,D],[13.5,D+8.2]);pared([13.5,D+8.2],[31,D+8.2]);pared([31,D+8.2],[31,D]);pared([31,D],[W,D])
  // Ala izquierda: banda azul, cuatro ventanas, tres pilastras blancas y escaparates
- azul([0,0],[13,0],y+h1,T);for(const u of [2.2,4.9,7.6,10.3]){M.hueco(u,y+4.05,.95,.95,.0,{f:-.03,n:2,t:1,cristal:VID,marco:0x3a3f42})}
- for(const [u,w] of [[.55,1.1],[6.4,1.4],[12.3,1.5]])caja(u,y-.2,.1,w,h1+.2,.3,BLA);for(const [u,w] of [[3.4,4.6],[9.35,4.5]])M.hueco(u,y+.05,w,h1-.1,-.1,{f:-.02,n:4,t:0,cristal:ESC,marco:0x3a3f42})
+ azul([0,0],[13,0],y+h1,T);for(const u of [2.2,4.9,7.6,10.3]){M.hueco(u,y+4.05,.95,.95,0,{f:-.05,dir:-1,n:2,t:1,cristal:VID,marco:0x3a3f42})}
+ for(const [u,w] of [[.55,1.1],[6.4,1.4],[12.3,1.5]])caja(u,y-.2,.1,w,h1+.2,.3,BLA);for(const [u,w] of [[3.4,4.6],[9.35,4.5]])M.hueco(u,y+.05,w,h1-.1,-.1,{f:.02,dir:-1,n:4,t:0,cristal:ESC,marco:0x3a3f42})
  q([0,y-1.5,.05],[13,y-1.5,.05],[13,y+.06,.05],[0,y+.06,.05],0x8d8a82)
  // Ala derecha
- azul([41.3,0],[W,0],y+h1-.1,T-.1);q([41.3,y-1.5,0],[W,y-1.5,0],[W,y+h1-.1,0],[41.3,y+h1-.1,0],BLA);for(const u of [43.2,45.3,47.4,49.5]){M.hueco(u,y+4.0,.9,.95,0,{f:-.03,n:2,t:1,cristal:VID,marco:0x3a3f42});M.hueco(u,y+.95,.95,.95,0,{f:-.03,n:2,cristal:VID,marco:0x3a3f42})}
+ azul([41.3,0],[W,0],y+h1-.1,T-.1);q([41.3,y-1.5,0],[W,y-1.5,0],[W,y+h1-.1,0],[41.3,y+h1-.1,0],BLA);for(const u of [43.2,45.3,47.4,49.5]){M.hueco(u,y+4.0,.9,.95,0,{f:-.05,dir:-1,n:2,t:1,cristal:VID,marco:0x3a3f42});M.hueco(u,y+.95,.95,.95,0,{f:-.05,dir:-1,n:2,cristal:VID,marco:0x3a3f42})}
  // Muro cortina curvo del acceso: retícula marrón y banda translúcida
  const fr=t=>[13+28.3*t,-1.9*Math.sin(Math.PI*t)],n=fino?18:9,H=y+6.3,techo=t=>y+6.15+2.5*Math.sin(Math.PI*Math.min(1,.08+t*.92))
  for(let i=0;i<n;i++){
@@ -167,7 +163,7 @@ export function super40(b,fino){
   q([A[0],a,A[1]],[B[0],c,B[1]],[B[0],c+.35,z()],[A[0],a+.35,z()],GR);q([A[0],a-.34,A[1]],[B[0],c-.34,B[1]],[B[0],c-.2,1.2],[A[0],a-.2,1.2],0xd9d3c4);q([A[0],a-.36,A[1]-.03],[B[0],c-.36,B[1]-.03],[B[0],c+.08,B[1]-.03],[A[0],a+.08,A[1]-.03],MAR)}
  for(const t of [.3,.345,.56,.60,.78,.815]){const [u,v]=vis(t),[x,,z]=M.P(u,0,-v-.25);prisma({quad:b.quad,tri:b.tri},x,z,[[y-.5,.09],[h(t)-.3,.09]],0x4f463d,8)}
  // Panel del rótulo, sin marca: el texto lo pone rotulos39.js
- {const A=vis(.37),B=vis(.66),y0=y+8.95;q([A[0],y0,A[1]+.1],[B[0],y0-.5,B[1]+.1],[B[0],y0+1.9,B[1]+.1],[A[0],y0+2.4,A[1]+.1],0xb9b7b0);q([A[0],y0,A[1]+.28],[B[0],y0-.5,B[1]+.28],[B[0],y0+1.9,B[1]+.28],[A[0],y0+2.4,A[1]+.28],0x8f8d87);for(const s of [.02,.34,.66,.98])caja(A[0]+(B[0]-A[0])*s,y0-.9,A[1]+(B[1]-A[1])*s+.3,.1,3,.1,MAR)}
+ {const A=vis(.37),B=vis(.66),y0=y+8.95;q([A[0],y0,A[1]+.1],[B[0],y0,B[1]+.1],[B[0],y0+2.2,B[1]+.1],[A[0],y0+2.2,A[1]+.1],0xb9b7b0);q([A[0],y0,A[1]+.28],[B[0],y0,B[1]+.28],[B[0],y0+2.2,B[1]+.28],[A[0],y0+2.2,A[1]+.28],0x8f8d87);for(const s of [.02,.34,.66,.98])caja(A[0]+(B[0]-A[0])*s,y0-.9,A[1]+(B[1]-A[1])*s+.3,.1,3,.1,MAR)}
  // Cubierta plana, peto metálico y nave central sobreelevada con bóveda rebajada
  q([0,T-.25,0],[W,T-.25,0],[W,T-.25,D],[0,T-.25,D],GR);q([13.5,T-.25,D],[31,T-.25,D],[31,T-.25,D+8.2],[13.5,T-.25,D+8.2],GR)
  for(const [A,B] of [[[0,0],[13,0]],[[41.3,0],[W,0]],[[W,0],[W,D]],[[W,D],[31,D]],[[31,D],[31,D+8.2]],[[31,D+8.2],[13.5,D+8.2]],[[13.5,D+8.2],[13.5,D]],[[13.5,D],[0,D]],[[0,D],[0,0]]])q([A[0],T-.02,A[1]],[B[0],T-.02,B[1]],[B[0],T+.12,B[1]],[A[0],T+.12,A[1]],0x8fa6c4)
@@ -179,7 +175,6 @@ export function super40(b,fino){
  q([-1.6,y+2.95,3],[-1.6,y+2.95,30],[0,y+3.05,30],[0,y+3.05,3],0x9aa0a3);q([-1.6,y+2.8,3],[-1.6,y+2.8,30],[-1.6,y+3,30],[-1.6,y+3,3],0x7d8388)
  // Podio con barandilla en el frente izquierdo
  const RL=[[-1.5,-3.2],[12.8,-3.4]];for(let i=0;i<=9;i++)caja(RL[0][0]+(RL[1][0]-RL[0][0])*i/9,y-.5,-3.3,.05,1.5,.05,MET);for(const a of [.55,1])caja((RL[0][0]+RL[1][0])/2,y+a-.03,-3.3,14.3,.05,.05,MET)
- void W;void T2;void altitud
 }
 export function singular40(b,id,fino){
  if(id!=='104364177'&&id!=='151347026'&&id!=='768383852'&&id!=='129208828')return false

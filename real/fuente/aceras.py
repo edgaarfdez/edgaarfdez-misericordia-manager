@@ -13,7 +13,7 @@ from shapely import affinity,prepared
 R=os.path.dirname(os.path.abspath(__file__))+'/../../'
 V=json.load(open(R+'viario20.json'));C=json.load(open(R+'city.json'))
 IV=json.load(open(R+'infraestructura-viaria/catalogo/infraestructura.json'));PC=json.load(open(R+'infraestructura-viaria/catalogo/propuesta_calzada.json'))
-from calles_real import CALLES,EXPLANADA,CALZADA_EXTRA,EXCLUIR
+from calles_real import CALLES,EXPLANADA,CALZADA_EXTRA,EXCLUIR,QUITA,PLATAFORMAS
 def capa(tipos,hs=None):
     T=[]
     for n,c,h,v in V['surfaces']:
@@ -33,8 +33,10 @@ exp=Polygon(EXPLANADA);excl=unary_union([Polygon(p) for p in EXCLUIR]+[exp])
 print('uniendo…')
 ACERA=capa(['acera','rua','praza']);BORDE=capa(['borde']);CALZ=capa(['asfalto','parking','plazas','pintura'],[61])
 nueva=unary_union([Polygon(z['contorno'],z['huecos']).buffer(0) for z in PC['zonas']]+[Polygon(p) for p in CALZADA_EXTRA]).buffer(.03)
-P0=ACERA.union(BORDE);NC=nueva.intersection(P0).union(unary_union([Polygon(p) for p in CALZADA_EXTRA]).difference(capa(['asfalto']).buffer(-.02))).intersection(box(-700,330,700,1100).difference(exp)).difference(box(-135,300,-28,491.5))
+P0=ACERA.union(BORDE);NC=nueva.intersection(P0).union(unary_union([Polygon(p) for p in CALZADA_EXTRA]).difference(capa(['asfalto','parking'],[61]).buffer(-.02))).intersection(box(-700,330,700,1100).difference(exp)).difference(box(-135,300,-28,491.5))
 P=P0.intersection(VILLA).difference(NC).difference(excl)
+ZONAS=unary_union([Polygon(p) for p in CALZADA_EXTRA[1:]]+[Polygon(p[2]) for p in PLATAFORMAS]).buffer(.35)
+PLAT=unary_union([Polygon(p[2]) for p in PLATAFORMAS]);_q=unary_union([Polygon(p) for p in QUITA]);NC=NC.difference(PLAT).difference(_q);P=P.union(PLAT).difference(NC)
 P=unary_union([p for p in polis(P.buffer(-.05,join_style=2).buffer(.05,join_style=2)) if p.area>.3])
 ROAD=CALZ.union(NC).difference(P)
 # Plazas de aparcamiento medidas que caían sobre terreno sin firme: pasan a calzada
@@ -128,6 +130,14 @@ def tri(p):
     return v[ec.triangulate_float64(v,np.cumsum([len(x) for x in r],dtype=np.uint32))]
 lineas=unary_union([LineString(c) for c,_ in cadenas])
 PAV=P.difference(lineas.buffer(.15,cap_style=2,join_style=2));MATS=['losa_gris','bicolor','losa_vial','hidraulica','losa_casco','adoquin']
+def rejilla(g):   # las superficies grandes siguen la malla de 3 m del terreno, o este asomaría por ellas
+    r=[]
+    for p in polis(g):
+        if p.area<12:r.append(p);continue
+        x0,z0,x1,z1=p.bounds
+        for x in np.arange(math.floor(x0/1.5)*1.5,x1,1.5):
+            for z in np.arange(math.floor(z0/1.5)*1.5,z1,1.5):r+=polis(p.intersection(box(x,z,x+1.5,z+1.5)))
+    return unary_union([]) if not r else MultiPolygon([q for q in r if q.area>1e-4])
 grupos={};inv={}
 def mete(mat,ang,pl,var):
     for p in polis(pl):
@@ -136,6 +146,10 @@ def mete(mat,ang,pl,var):
             v=tri(q);k=(mat,round(ang,3));g=grupos.setdefault(k,[]);
             for x,z in v:g.append((round(x*1000),round(z*1000),hh(x,z) if var else ALTO))
 CELDA=lambda x,z:'?'
+for m,cert,pg in PLATAFORMAS:
+    pg=Polygon(pg);z=PAV.intersection(pg);j=MATS.index(m);r_=list(pg.minimum_rotated_rectangle.exterior.coords);a=math.atan2(r_[1][1]-r_[0][1],r_[1][0]-r_[0][0])
+    mete(j,a,rejilla(z.difference(zv)),False);mete(j,a,z.intersection(zv),False);I=inv.setdefault('Estación y supermercado',[m,cert,0]);I[2]+=z.area
+PAV=PAV.difference(PLAT)
 for i,cel in celdas:
     n,a,_=ejes[i];z=PAV.intersection(cel)
     if z.is_empty:continue
@@ -156,8 +170,8 @@ for c,cerr in cadenas:
 extra=[[],[]]
 LUGO=box(-420,575,-300,640)               # Praza de Lugo: aparcamiento de adoquín (Street View, ago 2026)
 for k,g in ((0,NC.difference(LUGO)),(1,NC.intersection(LUGO))):
-    for p in polis(g.buffer(.01)):extra[k]+=[w for x,z in tri(p) for w in (round(x*1000),round(z*1000))]
-json.dump(dict(materiales=MATS,pavimento=[[m,a,[w for t in v for w in t]] for (m,a),v in sorted(grupos.items())],bordillos=K,calzada=extra,vados=[[round(v['x'],3),round(v['z'],3),round(v['t'],4),round(v['w'],2),v['paso'],v['cert']] for v in VAD]),open(R+'real/aceras40.json','w'),separators=(',',':'))
+    for p in polis(rejilla(g.buffer(.01))):extra[k]+=[w for x,z in tri(p) for w in (round(x*1000),round(z*1000))]
+json.dump(dict(zonas=[[[round(a,2),round(b,2)] for a,b in p.exterior.coords[:-1]] for p in polis(ZONAS)],materiales=MATS,pavimento=[[m,a,[w for t in v for w in t]] for (m,a),v in sorted(grupos.items())],bordillos=K,calzada=extra,vados=[[round(v['x'],3),round(v['z'],3),round(v['t'],4),round(v['w'],2),v['paso'],v['cert']] for v in VAD]),open(R+'real/aceras40.json','w'),separators=(',',':'))
 with open(R+'real/fuente/inventario_aceras.csv','w') as f:
     w=csv.writer(f);w.writerow(['calle','pavimento','certeza','superficie_m2'])
     for n,(m,c,s) in sorted(inv.items(),key=lambda t:-t[1][2]):w.writerow([n,m,c,round(s,1)])

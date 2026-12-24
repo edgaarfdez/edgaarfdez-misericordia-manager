@@ -1,5 +1,6 @@
 // Ámbito de la reconstrucción de aceras: la villa. La orilla de la Misericordia (z<330) y el puente con sus
 // estribos (rectángulo) conservan su geometría. Mismo límite que audit/urbano/ambito.json.
+import datos from './aceras40.json'
 export const CAIDA=.137          // altura de bordillo: de la acera (198) a la calzada (61)
 const R=[-135,-28,497]           // x0, x1, z1 del corredor del puente
 export const EXPLANADA=[[-145.5,474],[-70.45,474],[-70.45,491.6],[-71.1,494.1],[-72.2,496.5],[-73.7,498.75],[-75.5,500.75],[-77.6,502.4],[-79.9,503.75],[-82.4,504.8],[-85.2,505.5],[-88.5,505.85],[-92,505.95],[-100.6,505.75],[-120,505.75],[-145.5,506]]
@@ -12,6 +13,9 @@ export function dentroPoligono(P,x,z){
 }
 export const fueraExplanada=(x,z)=>!dentroPoligono(EXPLANADA,x,z)&&!dentroPoligono(JARDIN,x,z)
 export const enFrente=(x,z)=>dentroPoligono(FRENTE,x,z)
+// Patio de la estación y entorno del supermercado: el firme se rehace entero, sin césped ni bordillos antiguos
+const ZONAS=datos.zonas.map(p=>[p,Math.min(...p.map(a=>a[0])),Math.max(...p.map(a=>a[0])),Math.min(...p.map(a=>a[1])),Math.max(...p.map(a=>a[1]))])
+export const enPatio=(x,z)=>ZONAS.some(([p,a,b,c,d])=>x>a&&x<b&&z>c&&z<d&&dentroPoligono(p,x,z))
 function corta(p,f){
  const o=[]
  for(let i=0;i<p.length;i++){
