@@ -1,3 +1,4 @@
+import {nodoConRasante} from './rasanteRed43.mjs'
 import {cerrarPaseos} from "./enlaces368.mjs"
 import {celda} from './atlas31.mjs'
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)
@@ -6,7 +7,7 @@ export const peticiones={rutas:0}
 export function validar(red,datos){
  if(red.nodos.size!==datos.n||red.aristas.length!==datos.e)throw Error('Regenerar pasos32.json')
  const filtro=new Set(datos.errores),nodos=new Map(),aristas=[],indice=new Map()
- const puntos=new Map([...red.nodos].map(([id,q],i)=>[id,{...q,y:i in datos.cotas?datos.cotas[i]/1000:q.y,salidas:[]}]))
+ const puntos=new Map([...red.nodos].map(([id,q],i)=>[id,nodoConRasante({...q,y:i in datos.cotas?datos.cotas[i]/1000:q.y})]))
  const incluir=(a,b,e)=>{
   const longitud=dist(a,b),pendiente=Math.abs(a.y-b.y)/Math.hypot(a.x-b.x,a.z-b.z)
   if(e.tipo!=='steps'&&pendiente>.25)return false
