@@ -4,6 +4,7 @@
 // y cada cámara dibuja solo sus tramos con WEBGL_multi_draw (una sola llamada). Las cajas cercanas van primero: menos
 // píxeles tapados que sombrear. La geometría no cambia: ni un triángulo se añade ni se pierde.
 import * as T from 'three'
+import {compactar} from './compactar.js'
 const caja=new T.Box3(),frustum=new T.Frustum(),matriz=new T.Matrix4(),v=new T.Vector3(),rayo=new T.Ray(),inversa=new T.Matrix4()
 let pendiente=null                       // tramos que consumirá el próximo drawElements
 const instalados=new WeakSet()
@@ -38,9 +39,10 @@ export function sectorizar(m,size=52){
  for(const s of orden){s.inicio=s.cursor=o;s.cuenta=s.n*3;o+=s.n*3;s.bounds=new T.Box3(new T.Vector3(s.x0-margen,s.y0-margen,s.z0-margen),new T.Vector3(s.x1+margen,s.y1+margen,s.z1+margen))}
  const total=p.count,I=total<65536?new Uint16Array(N):new Uint32Array(N)
  for(let t=0;t<nt;t++){const s=L[de[t]];for(let j=0;j<3;j++)I[s.cursor++]=at?at[t*3+j]:t*3+j}
- const B=I.BYTES_PER_ELEMENT,K=orden.length
+ const K=orden.length
  for(const s of L)for(const k of ['n','x0','y0','z0','x1','y1','z1','cursor','k','id'])delete s[k]
- g.setIndex(new T.BufferAttribute(I,1))
+ g.setIndex(new T.BufferAttribute(I,1));compactar(g)
+ const B=g.index.array.BYTES_PER_ELEMENT
  m.userData.sectores=orden             // [{bounds,inicio,cuenta}]: colisión a escala humana y selección por rayo
  const lista={inicios:new Int32Array(K),cuantos:new Int32Array(K),n:0,total:0},dist=new Float32Array(K),turno=new Uint16Array(K)
  function elegir(camara,cerca){

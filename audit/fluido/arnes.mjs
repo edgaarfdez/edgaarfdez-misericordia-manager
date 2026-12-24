@@ -21,13 +21,13 @@ export async function abrir(html,{q='high',dibujo=false,ancho=1600,alto=900,hash
   window.cola=[];window.requestAnimationFrame=f=>cola.push(f);window.__r=1000
   window.pintar=(n,ms=16.667)=>{for(let i=0;i<n;i++){__r+=ms;cola.splice(0).forEach(f=>f(__r))}}
   window.pulsar=k=>document.querySelector('[data-id="'+k+'"]').click()
-  const G=WebGL2RenderingContext.prototype,C=window.__gl={llamadas:0,tri:0,programas:0,subidas:0,bytes:0,pases:0,porPase:new Map(),pase:'-',estados:0}
+  const G=WebGL2RenderingContext.prototype,C=window.__gl={llamadas:0,tri:0,programas:0,subidas:0,bytes:0,pases:0,porPase:new Map(),pase:'-',estados:0,mudo:!dibujo}   // mudo se puede cambiar en marcha: carga y espera sin dibujar
   const cuenta=(modo,n,i=1)=>{C.llamadas++;const t=(modo===4?n/3:modo===5||modo===6?n-2:0)*i;C.tri+=t;const v=C.porPase.get(C.pase)??[0,0];v[0]++;v[1]+=t;C.porPase.set(C.pase,v)}
-  const envuelve=(k,f,ejecuta=true)=>{const o=G[k];G[k]=function(...a){f(...a);if(ejecuta)return o.apply(this,a)}}
-  envuelve('drawArrays',(m,o,n)=>cuenta(m,n),dibujo);envuelve('drawElements',(m,n)=>cuenta(m,n),dibujo)
-  envuelve('drawArraysInstanced',(m,o,n,i)=>cuenta(m,n,i),dibujo);envuelve('drawElementsInstanced',(m,n,t,o,i)=>cuenta(m,n,i),dibujo)
-  const ge=G.getExtension;G.getExtension=function(n){const e=ge.call(this,n);if(n==='WEBGL_multi_draw'&&e&&!e.__m){e.__m=true;const o=e.multiDrawElementsWEBGL.bind(e);e.multiDrawElementsWEBGL=(m,c,a,t,s,b,k)=>{let n=0;for(let i=0;i<k;i++)n+=c[i];cuenta(m,n);if(dibujo)o(m,c,a,t,s,b,k)}}return e}
-  if(!dibujo){G.blitFramebuffer=()=>{};G.clear=()=>{};G.generateMipmap=()=>{}}
+  const envuelve=(k,f,ejecuta=true)=>{const o=G[k];G[k]=function(...a){f(...a);if(ejecuta||!C.mudo)return o.apply(this,a)}}
+  envuelve('drawArrays',(m,o,n)=>cuenta(m,n),false);envuelve('drawElements',(m,n)=>cuenta(m,n),false)
+  envuelve('drawArraysInstanced',(m,o,n,i)=>cuenta(m,n,i),false);envuelve('drawElementsInstanced',(m,n,t,o,i)=>cuenta(m,n,i),false)
+  const ge=G.getExtension;G.getExtension=function(n){const e=ge.call(this,n);if(n==='WEBGL_multi_draw'&&e&&!e.__m){e.__m=true;const o=e.multiDrawElementsWEBGL.bind(e);e.multiDrawElementsWEBGL=(m,c,a,t,s,b,k)=>{let n=0;for(let i=0;i<k;i++)n+=c[i];cuenta(m,n);if(!C.mudo)o(m,c,a,t,s,b,k)}}return e}
+  for(const k of ['blitFramebuffer','clear','generateMipmap']){const o=G[k];G[k]=function(...a){if(!C.mudo)return o.apply(this,a)}}
   envuelve('useProgram',()=>C.programas++);envuelve('bindVertexArray',()=>C.estados++)
   for(const k of ['bufferData','bufferSubData'])envuelve(k,(t,a,b)=>{C.subidas++;const d=k==='bufferData'?a:b;C.bytes+=typeof d==='number'?0:d?.byteLength??0})
   window.__cero=()=>{C.llamadas=C.tri=C.programas=C.subidas=C.bytes=C.pases=C.estados=0;C.porPase.clear()}
