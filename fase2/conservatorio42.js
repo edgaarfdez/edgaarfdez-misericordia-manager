@@ -1,6 +1,6 @@
 // Conservatorio Profesional de Música: cuatro plantas, fábrica malva con bajo granate, huecos en bandas blancas, balcones de
 // balaustres, cuerpo central pareado hacia la Travesía da Mariña, cornisa con modillones y cubierta de teja a cuatro aguas con lucernario.
-// Alzados sur y oeste: Street View (ago 2026). Este: Street View desde el puente. Norte: solo se aprecia un paño claro con pocos huecos (aproximado).
+// Alzados sur y oeste: Street View (ago 2026). Este: fotografía de FirkinCat («Viveiro 11086», CC BY-SA 3.0, Wikimedia Commons), con los colores actuales. Norte: solo se aprecia un paño claro con pocos huecos (aproximado).
 import city from '../city.json'
 import {marco41,faldones,centro,bajo,viga} from '../mise41/taller41'
 import {caja,prisma} from '../real/kit40'
@@ -8,7 +8,7 @@ import {F41} from '../mise41/materiales41'
 import {F42} from './materiales42'
 import {suelo} from '../altimetria'
 const P=city.buildings.find(b=>b[0]==='172224249')[1],[NE,NO,SO,SE]=P           // orden de la huella: norte-este, norte-oeste, sur-oeste, sur-este
-const MALVA=0x927f82,GRANATE=0x6e3c44,BL=0xdcd8d0,BLS=0xc9c4ba,MAD=0x42291f,VID=0x2f3b44
+const MALVA=0x927f82,GRANATE=0x6e3c44,BL=0xdcd8d0,BLS=0xc9c4ba,MAD=0x42291f,VID=0x2f3b44,FE=0x22272a
 export function conservatorio42(b){
  const c=centro(P),y0=Math.max(...P.map(q=>suelo(...q)))+.16,yb=bajo(P)-.3,HC=12.35
  const F={pb:0,s1:3.45,p1:3.72,p2:6.92,p3:10.1}
@@ -43,7 +43,9 @@ export function conservatorio42(b){
  for(const [A,B,oeste] of [[NE,SE,0],[SO,NO,1]]){const M=marco41(b,A,B,c),L=M.L,H=[],E=Array.from({length:6},(_,i)=>L*(i+.62)/6.24),V=[]
   for(const u of E)for(const [y,w,a] of [[.55,1.05,2.05],[F.p1+.08,1.05,1.75],[F.p2+.08,1.05,1.75],[F.p3+.08,.95,1.35]]){V.push([u,y,w,a]);H.push({u,y:y0+y,w,h:a})}
   muro(M,L,H);bandas(M,L);cornisa(M,L);for(const u of E){M.caja(u,y0+5.55,.03,1.35,1.35,.06,BL);M.caja(u,y0+8.8,.03,1.35,1.3,.06,BL);M.caja(u,y0+2.7,.03,1.4,.75,.06,BL)}
-  for(const q of V)vano(M,...q);for(const u of E)for(const y of [F.p1,F.p2])if(oeste||y===F.p2&&0)balcon(M,u,y,1.75,.5);else{M.caja(u,y0+y-.16,.12,1.7,.2,.24,BL)}
+  for(const q of V)vano(M,...q);for(const u of E)for(const y of [F.p1,F.p2])if(oeste||y===F.p2)balcon(M,u,y,1.75,.5);else{ // primera planta al este: balcones de hierro
+   M.caja(u,y0+y-.16,.27,1.8,.18,.54,BL);for(const e of [.06,.94])M.caja(u,y0+y+e,.5,1.72,.04,.04,FE);for(const s of [-1,1])for(const e of [.06,.94])M.caja(u+s*.85,y0+y+e,.26,.04,.04,.48,FE);for(let i=0;i<=14;i++)M.caja(u-.85+1.7*i/14,y0+y+.06,.5,.022,.9,.022,FE);for(const s of [-1,1])for(let i=1;i<4;i++)M.caja(u+s*.85,y0+y+.06,.5*i/4,.022,.9,.022,FE)}
+  if(!oeste){const u=E[3],w=E[2];M.caja(u,y0+.02,.02,1.3,2.62,.05,0x1c1f21);M.caja(w,y0+.02,.02,1.7,2.62,.05,0x1c1f21);for(const [x,a] of [[u,1.14],[w,1.54]])M.caja(x,y0+.12,.05,a,2.42,.02,VID);for(const x of [u,w])M.caja(x,y0+.12,.07,.05,2.42,.03,0x1c1f21);M.caja((u+w)/2,y0+2.72,.08,(Math.abs(u-w)+2),.3,.16,BL)}
  }
  // --- Norte: paño claro con bajantes y pocos huecos
  {const M=marco41(b,NO,NE,c),L=M.L,H=[],V=[];for(const u of [L*.2,L*.8])for(const y of [F.p1+.1,F.p2+.1,F.p3+.1]){V.push([u,y,1,1.3]);H.push({u,y:y0+y,w:1,h:1.3})}V.push([L*.5,.02,1.4,2.3]);H.push({u:L*.5,y:y0+.02,w:1.4,h:2.3})

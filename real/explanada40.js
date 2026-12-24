@@ -19,25 +19,11 @@ export function explanada40(b,detalle=true){
   muro(b,q,p.y-.9,p.y-.045,0x77766f);const f=paralela(q,-.02);muro(b,f,p.y-.045,p.y,CANTO)
   for(let i=1;i<q.length;i++)b.quad([f[i-1][0],p.y+.001,f[i-1][1]],[q[i-1][0],p.y+.001,q[i-1][1]],[q[i][0],p.y+.001,q[i][1]],[f[i][0],p.y+.001,f[i][1]],CANTO)
  }
- // --- Rosa de los vientos y banda longitudinal (ortofoto: centro -123,8 / 496,2; radio 6,4 m) ---
- const X=-123.8,Z=496.2,y=(x,z)=>llano40(z)+.012,P=(r,t)=>[X+r*Math.cos(t),Z+r*Math.sin(t)]
- const corona=(r0,r1,a0,a1,k,n=2,h=0)=>{for(let i=0;i<n;i++){const u=a0+(a1-a0)*i/n,v=a0+(a1-a0)*(i+1)/n;plano(b,[P(r0,u),P(r1,u),P(r1,v),P(r0,v)],(x,z)=>y(x,z)+h,k)}}
- for(let i=0;i<48;i++)corona(5.05,6.4,i*T2/48,(i+1)*T2/48,[OSCURO,0x7a7b7c,0x747678][i%3],1)
- for(let i=0;i<32;i++)corona(3.35,5.05,i*T2/32,(i+1)*T2/32,i%4===1?0x8a8a88:i%4===3?0xa9a69e:CLARO,1)
- corona(3.05,3.35,0,T2,0x5f6163,40);corona(0,3.05,0,T2,CLARO,40)
- for(let i=0;i<8;i++){                                        // estrella de ocho puntas orientada al norte real
-  const t=giroNorte+i*T2/8,R=i%2?1.65:2.85,r=.52,h=(x,z)=>y(x,z)+(i%2?.004:.008)
-  plano(b,[P(0,0),P(r,t-T2/16),P(R,t)],h,0x4d5052);plano(b,[P(0,0),P(R,t),P(r,t+T2/16)],h,0x85868a)
- }
- const banda=(x0,z0,x1,z1,k)=>plano(b,[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],y,k)
- for(const [a,c] of [[-142.3,-129.9],[-117.7,-106.2]])for(const z of [492.25,499.65])for(let x=a;x<c-.01;x+=1.24)banda(x,z,Math.min(c,x+1.2),z+.36,0x7f8081)
- for(const x of [-142.3,-106.55])for(let z=492.6;z<499.6;z+=1.18)banda(x,z,x+.36,Math.min(499.65,z+1.14),0x7f8081)
- for(const [a,c] of [[-140.8,-130.3],[-117.3,-107.3]])for(let x=a;x<c;x+=.42)for(let j=0;j<3;j++)banda(x,495.55+j*.38,x+.34,495.86+j*.38,(Math.round(x*2.4)+j)%2?OSCURO:0x858686)
+ // 0.42: la rosa de los vientos, sus rectángulos, el círculo ocre, los cuatro bancos y sus farolas pasan a fase2/rosa42.js
+ const y=(x,z)=>llano40(z)+.012
  // --- Juegos pintados en amarillo: círculo y zona trapezoidal ---
- const AM=0xd9b04a;for(let i=0;i<24;i++)plano(b,[[-125.2,484.1],[-125.2+1.5*Math.cos(i*T2/24),484.1+1.5*Math.sin(i*T2/24)],[-125.2+1.5*Math.cos((i+1)*T2/24),484.1+1.5*Math.sin((i+1)*T2/24)]],y,AM)
+ const AM=0xcabf97   // pintura gastada (ortofoto PNOA)
  for(let i=0;i<4;i++){const u=i/4,v=(i+1)/4,A=t=>-100.9+1.5*t,C=t=>-95-1.3*t,z=t=>483.2+5.6*t;plano(b,[[A(u),z(u)],[C(u),z(u)],[C(v),z(v)],[A(v),z(v)]],y,AM)}
- // --- Bancos bajos de losa y tablón ---
- for(const [x,z] of [[-136,490.2],[-111.5,490.6],[-136.4,501.8],[-112,502.5]])bancoLosa(b,x,llano40(z),z)
  // --- Jardineras junto a la escalera (ortofoto) ---
  const jardinera=(x0,z0,x1,z1,y0,y1,h,n)=>{
   const p=[[x0,z0],[x1,z0],[x1,z1],[x0,z1],[x0,z0]];muro(b,p,y0,y1,CLARO);const q=[[x0+.16,z0+.16],[x1-.16,z0+.16],[x1-.16,z1-.16],[x0+.16,z1-.16],[x0+.16,z0+.16]]

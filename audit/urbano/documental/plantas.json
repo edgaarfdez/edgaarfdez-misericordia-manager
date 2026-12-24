@@ -533,7 +533,7 @@
 "cuerpo": 0,
 "catastro": 4,
 "foto": 3,
-"aplicada": 4
+"aplicada": 3
 },
 {
 "id": "195272449",
@@ -1136,6 +1136,30 @@
 "aplicada": 3
 },
 {
+"id": "195218477",
+"ref": "3253509",
+"cuerpo": 0,
+"catastro": 4,
+"foto": 3,
+"aplicada": 3
+},
+{
+"id": "195272519",
+"ref": "3254601",
+"cuerpo": 0,
+"catastro": 6,
+"foto": 4,
+"aplicada": 4
+},
+{
+"id": "195272491",
+"ref": "3254602",
+"cuerpo": 0,
+"catastro": 5,
+"foto": 4,
+"aplicada": 4
+},
+{
 "id": "195272483",
 "ref": "3354515",
 "cuerpo": 0,
@@ -1206,6 +1230,14 @@
 "catastro": 7,
 "foto": 6,
 "aplicada": 7
+},
+{
+"id": "195272518",
+"ref": "3354308",
+"cuerpo": 0,
+"catastro": 3,
+"foto": 2,
+"aplicada": 2
 },
 {
 "id": "196484028",

@@ -78,6 +78,7 @@ for a in lineas:
         if q in ex: d[q]=propio(ex[q])
     if 'pbn' in ex: d['pbn']=int(ex['pbn'])
     if 'arcos' in ex: d['arcos']=1
+    if 'plantas' in ex: d['plantas']=int(ex['plantas'])   # número de plantas comprobado en la calle (fase II)
     if 'mans' in ex: d['mans']=int(ex['mans'])
     e=sal.setdefault(i,dict(ref=ref,c=m,l=[],o=a[5]))
     if any(q['n']==n and q['j']==j for q in e['l']): aviso.append((a[0],a[1],'repetido'));continue
@@ -95,8 +96,10 @@ for i,e in sal.items():
     for n in {q['n'] for q in e['l']}:
         q=max((q for q in e['l'] if q['n']==n),key=lambda q:largo(cuerpos[i][n]['p'],q['j'])*(3 if q['o']=='foto' else 1))
         N,h=len(q['f']),cuerpos[i][n]['h']
+        fija=next((q['plantas'] for q in e['l'] if q['n']==n and 'plantas' in q),0)
+        if fija: N=fija
         if N==h: continue
-        cambia=q['o']=='foto' and 'duda' not in q and abs(N-h)==1
+        cambia=fija or q['o']=='foto' and 'duda' not in q and abs(N-h)==1
         disc.append(dict(id=i,ref=e['ref'],cuerpo=n,catastro=h,foto=N,aplicada=N if cambia else h))
         if cambia: e['h'][n]=N
     # fachada que fija la cota de la planta baja: la documentada con puerta y más larga

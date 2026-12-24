@@ -31,6 +31,7 @@ import {singular41,SINGULARES41} from './real/singular41'
 import {casa14,coronacion} from './marina14'
 import {radial} from './landro'
 import {ria31,ponte,masonry} from './landro'
+import {porta42} from './fase2/porta42'
 import {manzana,paseo12,copas,furniture,treeSites} from './tramos'
 import {parcela,paseo} from './siete'
 import {barrio,replaced} from './barrio'
@@ -300,7 +301,7 @@ function base() {
   return m;
 }
 export function fits(w, h) {
-  return w <= 3.9 && h <= 3.2 + Math.sqrt(4 - (w * w) / 4);
+  return w <= 2.8 && h <= 2.43 + Math.sqrt(2.1 - (w * w) / 4); // luz real del arco delantero: 2,9 m
 }
 export function gate(b) {
   const granito=0xb5a98f, arista=0xd3c2a3
@@ -631,7 +632,8 @@ export function urban(scene) {
     for(const [key,m] of coast)m.visible=near&&key===detail
     zona.visible=Math.hypot(x,z)<205+radius;orilla.visible=Math.hypot(x-40,z-90)<330+radius;orilla.userData.nivel?.(v);vila42.visible=Math.hypot(x+110,z-450)<330+radius;vila42.userData.nivel?.(v)
     if (!fixed.length) {
-      const deck=ponte(()=>batch({ancla:anclaPuente(),puente:true}),false),portal=masonry(gate(batch({contexto:'piedra',ancla:rigidoHuella(cuadro(-70.76,519.36,6),519.36,'media')})))
+      const deck=ponte(()=>batch({ancla:anclaPuente(),puente:true}),false),portal=porta42() // 0.42: frente real; gate() se conserva como versión anterior
+     
       deck.name="Ponte_Misericordia";portal.name="Porta_Carlos_V"
       fixed.push(base(),sectorizar(deck,16),portal);
       for(const [id,tris] of Object.entries(pitches)){

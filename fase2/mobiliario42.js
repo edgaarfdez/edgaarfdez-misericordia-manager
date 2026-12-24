@@ -5,6 +5,8 @@ import {caja,prisma} from '../real/kit40'
 import {viga} from '../mise41/taller41'
 import {F41} from '../mise41/materiales41'
 import {suelo} from '../altimetria'
+import {portaXZ} from './porta42'
+import {F42} from './materiales42'
 import {Y,YC,HIERRO,bacul42,proyector42,fernandina42,bolardo42,papelera42,tapa42,rejilla42} from './taller42'
 const PI=Math.PI
 const SUR=D.bordillos[1],lin=c=>{const o=[];for(let i=1;i<c.length;i+=3)o.push([c[i]/1000,c[i+1]/1000]);return o[0][0]<o.at(-1)[0]?o:o.reverse()}
@@ -18,9 +20,10 @@ export function mobiliario42(b){
   registro(x,y+4.6,z)}
  for(const x of [-116,-60.8,-36.4,-13,19.2,41]){const p=tras(x,.62);if(p)fernandina42(b,p[0],p[1])}
  for(let x=-58;x<-29;x+=2.5){if(Math.abs(x+36.4)<1)continue;const p=tras(x,.42);bolardo42(b,p[0],p[1])}
- // Barandilla del frente de la Porta de Carlos V, abierta delante del arco, y dos marmolillos
- for(const [x0,x1] of [[-80,-73.8],[-67.6,-60.6]]){const n=Math.round((x1-x0)/1.6);let a;for(let i=0;i<=n;i++){const p=tras(x0+(x1-x0)*i/n,.38),y=Y(p[0],p[1]),c=[p[0],y,p[1]];prisma(b,p[0],p[1],[[y-.05,.035],[y+.96,.03],[y+1,.045],[y+1.04,.01]],HIERRO,8);if(a)for(const e of [.5,.92])viga(b,[a[0],a[1]+e,a[2]],[c[0],c[1]+e,c[2]],.035,.035,HIERRO);a=c}}
- for(const [x,z] of [[-73.1,516.2],[-68.3,516.5]]){const y=Y(x,z);prisma(b,x,z,[[y-.05,.2],[y+.7,.16],[y+.78,.19],[y+.86,.13],[y+.92,.03]],F41.granito,10)}
+ // Frente de la Porta de Carlos V (fotografías CC BY-SA 2013 y 2025): cuatro marmolillos con cadena; barandilla solo ante la casa roja
+ for(const [x0,x1] of [[-65.2,-60.6]]){const n=Math.round((x1-x0)/1.6);let a;for(let i=0;i<=n;i++){const p=tras(x0+(x1-x0)*i/n,.38),y=Y(p[0],p[1]),c=[p[0],y,p[1]];prisma(b,p[0],p[1],[[y-.05,.035],[y+.96,.03],[y+1,.045],[y+1.04,.01]],HIERRO,8);if(a)for(const e of [.5,.92])viga(b,[a[0],a[1]+e,a[2]],[c[0],c[1]+e,c[2]],.035,.035,HIERRO);a=c}}
+ {const M=[4.62,1.63,-1.83,-4.7].map(a=>{const [x,z]=portaXZ(a,-3.05),y=Y(x,z);prisma(b,x,z,[[y-.08,.245],[y+.13,.245],[y+.16,.215],[y+.47,.19],[y+.49,.23],[y+.57,.22],[y+.6,.165],[y+.9,.135],[y+1.18,.115],[y+1.21,.15],[y+1.27,.15],[y+1.3,.08],[y+1.36,.09],[y+1.42,.105],[y+1.5,.085],[y+1.54,.02]],F42.marmolA,12);prisma(b,x,z,[[y+.88,.15],[y+.96,.147]],HIERRO,10);return [x,y+.92,z]})
+  for(const [p,q] of [[M[0],M[1]],[M[2],M[3]]]){let a;const n=26;for(let i=0;i<=n;i++){const t=i/n,c=[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t-.6*4*t*(1-t),p[2]+(q[2]-p[2])*t];if(a)viga(b,a,c,i%2?.05:.02,i%2?.02:.05,0x2b2d30);a=c}}}
  for(const x of [-128,-84,-28,6,33])papeleraS(b,x)
  for(const [x,z] of [[-52,507.4],[-49.4,508.4],[-20,511.1],[14,511.4],[-88.6,516.9],[-40,521.3],[8,523.4],[-214,522.9],[-150,518.2]])tapa42(b,x,z)
  for(const [x,z] of [[-66.4,507.1],[-56,514.8],[-120,512.6],[-12,514.2],[30,518],[-204,514.2],[-240,526.6],[-282,548.6],[4,482],[44,478],[70,498]])tapa42(b,x,z,true)
