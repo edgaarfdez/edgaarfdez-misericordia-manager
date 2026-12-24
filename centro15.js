@@ -409,11 +409,12 @@ export function export15(scene,batch,H){
  const b=batch();praza(b,H);const m=b.mesh();m.name='Centro15_Praza';scene.add(m)
 }
 import paving from './praza15.json'
+import {enPlaza} from './real/praza40'
 export function praza(b,H){
  praza16(b,H)
  for(const [j,v] of paving.entries()){
   const pt=i=>[v[i]/1000,H(v[i+1]/1000)+.014,v[i+1]/1000]
-  for(let i=0;i<v.length;i+=6)b.tri(pt(i),pt(i+2),pt(i+4),losa(v,i,j))
+  for(let i=0;i<v.length;i+=6)if(!enPlaza((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))b.tri(pt(i),pt(i+2),pt(i+4),losa(v,i,j))
  }
  // 0.25.0: posición del monumento según Google Maps (43.6624393, −7.5956267), al norte del centro de la plaza.
  const X=-38.1,Z=562.0,Y=H(Z),B=b.block,bronze=0x46534a
@@ -437,8 +438,8 @@ export function praza(b,H){
  lathe(0,-.045,[[6,.086,.117],[6.11,.156,.186],[6.29,.185,.19],[6.42,.12,.15],[6.47,0,0]],bronze)
  B(X-.32,Y+5.09,Z-.24,.41,.09,.36,0x656354,.24)
  b.anchor()
- // Faroles delante de la casa consistorial, fuera del pedestal.
- for(let x of [-67,-62,-48,-43,-38]){
+ // 0.39: los cinco faroles que había aquí no existen (panorámica de 2018); la plaza se alumbra desde las fachadas.
+ for(let x of []){
   const y=H(593)
   b.anchor(rigido(x,593))
   B(x,y,593,.19,3.84,.19,iron);B(x,y,593,.39,.54,.39,iron)

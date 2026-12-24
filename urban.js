@@ -19,6 +19,8 @@ import {viario,sectorizar} from './viarioP0'
 import {aceras40,giro40} from './real/aceras40'
 import {explanada40} from './real/explanada40'
 import {fueraExplanada,JARDIN} from './real/ambito40'
+import {praza40,enPlaza} from './real/praza40'
+import {singular40} from './real/singular40'
 import {casa14,coronacion} from './marina14'
 import {radial} from './landro'
 import {ria31,ponte,masonry} from './landro'
@@ -252,7 +254,7 @@ function base() {
   espacios27(b,H,objetos)
   espacios28(b,H,objetos)
   arboles26(objetos)
-  praza(b,H)
+  const pz=batch();praza(pz,H)
   const salida=batch({contexto:'pavimento'})
   viario(b,undefined,salida)
   paseo(b,H,data,objetos)
@@ -262,6 +264,8 @@ function base() {
   const calles40=pav.mesh();calles40.name='Aceras_reales';calles40.userData.suelo='aceras40';calles40.castShadow=false;surface.add(sectorizar(calles40,30))
   {const e=batch({contexto:'real'});e.flat(JARDIN,()=>.078,0x9a9994);const m=e.mesh();m.name='Enlosado_Noriega_Varela';m.userData.suelo='explanada40';m.castShadow=false;surface.add(sectorizar(m,24))}
   {const e=batch({modelo:true,contexto:'real'});explanada40(e);const m=e.mesh();m.name='Explanada_Noriega_Varela';m.userData.suelo='explanada40';surface.add(sectorizar(m,24))}
+  {const m=pz.mesh();m.name='Praza_Maior_monumento';m.userData.suelo='praza';surface.add(sectorizar(m,30))}
+  {const e=batch({modelo:true,contexto:'real'});praza40(e);const m=e.mesh();m.name='Praza_Maior';m.userData.suelo='praza40';surface.add(sectorizar(m,24))}
   const firme=salida.mesh()
   firme.name='Enlace_Travesia'
   firme.userData.suelo='base'
@@ -429,6 +433,7 @@ function district(rows, nivel, suelto = false) {
     opciones.inmueble=id
     b.anchor(p?.length>2?rigidoEdificio(p,z,h):rigido(x,z));
     if(id==="219485064"){ameixoa(b,p,h,fine);continue}
+    if(singular40(b,id,fine,nivel))continue
     if(estacion30(b,id,p,fine))continue
     if(id==='321495091')campo21(b,H,fine)
     if(lodeiro(b,id,H,fine)||este(b,id,H,fine))continue
@@ -818,7 +823,7 @@ export function mobiliario26(b){const B=b.block
     // El nodo OSM indica el cruce. Situar el soporte fuera del eje y del paso de peatones.
     const lateral=id==='1227767482'&&type==='traffic_signals'
     const [x,z]=signals[id] || (lateral?[-53.46,300.72]:[roadX,roadZ])
-    if(furniture.has(id)||id==='1840285245'||id==='2304997265'||type==='bench'&&!fueraExplanada(x,z))continue   // 0.25.0: recolocados sobre la rampa del muelle (urbano25.js)
+    if(furniture.has(id)||id==='1840285245'||id==='2304997265'||type==='bench'&&(!fueraExplanada(x,z)||enPlaza(x,z)))continue   // 0.25.0: recolocados sobre la rampa del muelle (urbano25.js)
     const y=H(z),B=b.block
     if(type==='bench'){
       for(const dx of [-.65,.65]) B(x+dx,y-.16,z,.1,.59,.4,iron)
