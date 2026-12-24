@@ -1,0 +1,22 @@
+{
+ "nodo": "ANCLA_CORONA",
+ "ejes": "Blender Z arriba, frente -Y",
+ "posicion_m": [
+  -0.01,
+  -0.05,
+  1.56
+ ],
+ "rotacion_eje_Y_grados": -3,
+ "rotacion_eje_X_grados": 0,
+ "gltf_posicion_m": [
+  -0.01,
+  1.56,
+  0.05
+ ],
+ "gltf_rotacion_eje_Z_grados": 3,
+ "ocultar": [
+  "Corona",
+  "Aro_de_Estrellas"
+ ],
+ "modelo": "claude/clemencia-reconstruccion-facial 1cfcbb0, clemencia-LOD0-geometria.glb"
+}
