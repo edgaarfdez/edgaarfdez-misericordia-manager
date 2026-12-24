@@ -12,7 +12,7 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
    ["import {pintarPasos} from './luz37'\n", ""],
    ["  pintarPasos(scene,suelo)\n  renderer.toneMapping=T.NeutralToneMapping\n  renderer.toneMappingExposure=1.09\n  if(location.hash==='#perfil37')window.perfil37=()=>({...renderer.info.render,...renderer.info.memory})\n", ""],
    // 0.36.12. Verificar los cambios precisos de visibilidad y precarga antes de reconstruir la firma histórica.
-   ["  });\n  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY,renderer,wake)\n  let consecutive = false,\n", "  });\n  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY)\n  let consecutive = false,\n"],
+   ["  });\n  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY,renderer,wake,camera)\n  let consecutive = false,\n", "  });\n  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY)\n  let consecutive = false,\n"],
    ["    fullRatio = 1;\n\n  const crowns = groups.town.children.filter((o) => o.isInstancedMesh);\n", "    fullRatio = 1;\n  const crowns = groups.town.children.filter((o) => o.isInstancedMesh);\n"],
    ["    renderer.setPixelRatio(next ? Math.min(fullRatio * 0.71, 0.72) : fullRatio);\n\n  }\n", "    renderer.setPixelRatio(next ? Math.min(fullRatio * 0.71, 0.72) : fullRatio);\n    for (const obj of crowns) obj.visible = !next;\n  }\n"],
    ["    }\n    groups.detail.visible = !inside && v < 120 && level > 0;\n    groups.house.visible = (!inside || v > 19) && now.elev > 0.1;\n", "    }\n    groups.detail.visible = !inside && v < 34 && level > 0;\n    groups.house.visible = (!inside || v > 19) && now.elev > 0.1;\n"],

@@ -1,0 +1,4052 @@
+{
+  "factor": 20,
+  "seed": 837,
+  "cantidad": 172,
+  "flota": 60,
+  "min": 10079.995,
+  "parados": 0,
+  "asfalto": 0,
+  "incidencias": {},
+  "noches": [
+    {
+      "casa": 48,
+      "calle": [
+        [
+          1,
+          "En camino",
+          "casa"
+        ],
+        [
+          2,
+          "En camino",
+          "casa"
+        ],
+        [
+          4,
+          "En camino",
+          "casa"
+        ],
+        [
+          5,
+          "En camino",
+          "casa"
+        ],
+        [
+          6,
+          "En camino",
+          "casa"
+        ],
+        [
+          8,
+          "En camino",
+          "casa"
+        ],
+        [
+          10,
+          "En camino",
+          "casa"
+        ],
+        [
+          11,
+          "En camino",
+          "casa"
+        ],
+        [
+          12,
+          "En camino",
+          "casa"
+        ],
+        [
+          13,
+          "En camino",
+          "casa"
+        ],
+        [
+          14,
+          "En camino",
+          "casa"
+        ],
+        [
+          15,
+          "En camino",
+          "casa"
+        ],
+        [
+          16,
+          "Entrada",
+          "casa"
+        ],
+        [
+          17,
+          "Entrada",
+          "casa"
+        ],
+        [
+          18,
+          "En camino",
+          "casa"
+        ],
+        [
+          19,
+          "En camino",
+          "casa"
+        ],
+        [
+          20,
+          "En camino",
+          "casa"
+        ],
+        [
+          21,
+          "En camino",
+          "casa"
+        ],
+        [
+          23,
+          "En camino",
+          "casa"
+        ],
+        [
+          24,
+          "Entrada",
+          "casa"
+        ],
+        [
+          25,
+          "Entrada",
+          "casa"
+        ],
+        [
+          26,
+          "En camino",
+          "casa"
+        ],
+        [
+          27,
+          "En camino",
+          "casa"
+        ],
+        [
+          29,
+          "En camino",
+          "casa"
+        ],
+        [
+          30,
+          "En camino",
+          "casa"
+        ],
+        [
+          31,
+          "Entrada",
+          "casa"
+        ],
+        [
+          32,
+          "En camino",
+          "casa"
+        ],
+        [
+          33,
+          "En camino",
+          "casa"
+        ],
+        [
+          34,
+          "En camino",
+          "casa"
+        ],
+        [
+          36,
+          "Entrada",
+          "casa"
+        ],
+        [
+          37,
+          "En camino",
+          "casa"
+        ],
+        [
+          39,
+          "En camino",
+          "casa"
+        ],
+        [
+          40,
+          "En camino",
+          "casa"
+        ],
+        [
+          41,
+          "En camino",
+          "casa"
+        ],
+        [
+          43,
+          "En camino",
+          "casa"
+        ],
+        [
+          44,
+          "En camino",
+          "casa"
+        ],
+        [
+          46,
+          "En camino",
+          "casa"
+        ],
+        [
+          47,
+          "En camino",
+          "casa"
+        ],
+        [
+          48,
+          "En camino",
+          "casa"
+        ],
+        [
+          49,
+          "Entrada",
+          "casa"
+        ],
+        [
+          53,
+          "En camino",
+          "casa"
+        ],
+        [
+          55,
+          "En camino",
+          "casa"
+        ],
+        [
+          58,
+          "En camino",
+          "casa"
+        ],
+        [
+          59,
+          "Entrada",
+          "casa"
+        ],
+        [
+          60,
+          "En camino",
+          "casa"
+        ],
+        [
+          61,
+          "En camino",
+          "casa"
+        ],
+        [
+          62,
+          "En camino",
+          "casa"
+        ],
+        [
+          65,
+          "En camino",
+          "casa"
+        ],
+        [
+          66,
+          "Entrada",
+          "casa"
+        ],
+        [
+          67,
+          "En camino",
+          "casa"
+        ],
+        [
+          68,
+          "En camino",
+          "casa"
+        ],
+        [
+          69,
+          "Entrada",
+          "casa"
+        ],
+        [
+          71,
+          "Entrada",
+          "casa"
+        ],
+        [
+          72,
+          "En camino",
+          "casa"
+        ],
+        [
+          73,
+          "Entrada",
+          "casa"
+        ],
+        [
+          75,
+          "En camino",
+          "casa"
+        ],
+        [
+          76,
+          "En camino",
+          "casa"
+        ],
+        [
+          79,
+          "Entrada",
+          "casa"
+        ],
+        [
+          80,
+          "Entrada",
+          "casa"
+        ],
+        [
+          81,
+          "En camino",
+          "casa"
+        ],
+        [
+          82,
+          "En camino",
+          "casa"
+        ],
+        [
+          83,
+          "En camino",
+          "casa"
+        ],
+        [
+          86,
+          "En camino",
+          "casa"
+        ],
+        [
+          87,
+          "Entrada",
+          "casa"
+        ],
+        [
+          88,
+          "En camino",
+          "casa"
+        ],
+        [
+          89,
+          "En camino",
+          "casa"
+        ],
+        [
+          90,
+          "En camino",
+          "casa"
+        ],
+        [
+          94,
+          "Entrada",
+          "casa"
+        ],
+        [
+          95,
+          "En camino",
+          "casa"
+        ],
+        [
+          96,
+          "En camino",
+          "casa"
+        ],
+        [
+          97,
+          "En camino",
+          "casa"
+        ],
+        [
+          99,
+          "En camino",
+          "casa"
+        ],
+        [
+          100,
+          "En camino",
+          "casa"
+        ],
+        [
+          101,
+          "En camino",
+          "casa"
+        ],
+        [
+          103,
+          "En camino",
+          "casa"
+        ],
+        [
+          104,
+          "En camino",
+          "casa"
+        ],
+        [
+          106,
+          "En camino",
+          "casa"
+        ],
+        [
+          108,
+          "En camino",
+          "casa"
+        ],
+        [
+          109,
+          "En camino",
+          "casa"
+        ],
+        [
+          110,
+          "En camino",
+          "casa"
+        ],
+        [
+          111,
+          "En camino",
+          "casa"
+        ],
+        [
+          115,
+          "En camino",
+          "casa"
+        ],
+        [
+          116,
+          "En camino",
+          "casa"
+        ],
+        [
+          117,
+          "En camino",
+          "casa"
+        ],
+        [
+          118,
+          "En camino",
+          "casa"
+        ],
+        [
+          121,
+          "En camino",
+          "casa"
+        ],
+        [
+          122,
+          "En camino",
+          "casa"
+        ],
+        [
+          123,
+          "En camino",
+          "casa"
+        ],
+        [
+          124,
+          "En camino",
+          "casa"
+        ],
+        [
+          125,
+          "En camino",
+          "casa"
+        ],
+        [
+          126,
+          "Entrada",
+          "casa"
+        ],
+        [
+          127,
+          "En camino",
+          "casa"
+        ],
+        [
+          129,
+          "En camino",
+          "casa"
+        ],
+        [
+          131,
+          "En camino",
+          "casa"
+        ],
+        [
+          132,
+          "En camino",
+          "casa"
+        ],
+        [
+          134,
+          "En camino",
+          "casa"
+        ],
+        [
+          135,
+          "En camino",
+          "casa"
+        ],
+        [
+          137,
+          "En camino",
+          "casa"
+        ],
+        [
+          138,
+          "En camino",
+          "casa"
+        ],
+        [
+          139,
+          "En camino",
+          "casa"
+        ],
+        [
+          141,
+          "En camino",
+          "casa"
+        ],
+        [
+          142,
+          "En camino",
+          "casa"
+        ],
+        [
+          144,
+          "En camino",
+          "casa"
+        ],
+        [
+          145,
+          "En camino",
+          "casa"
+        ],
+        [
+          146,
+          "Entrada",
+          "casa"
+        ],
+        [
+          149,
+          "En camino",
+          "casa"
+        ],
+        [
+          151,
+          "En camino",
+          "casa"
+        ],
+        [
+          152,
+          "En camino",
+          "casa"
+        ],
+        [
+          153,
+          "En camino",
+          "casa"
+        ],
+        [
+          155,
+          "En camino",
+          "casa"
+        ],
+        [
+          156,
+          "En camino",
+          "casa"
+        ],
+        [
+          157,
+          "En camino",
+          "casa"
+        ],
+        [
+          158,
+          "En camino",
+          "casa"
+        ],
+        [
+          159,
+          "En camino",
+          "casa"
+        ],
+        [
+          160,
+          "En camino",
+          "casa"
+        ],
+        [
+          163,
+          "En camino",
+          "casa"
+        ],
+        [
+          164,
+          "En camino",
+          "casa"
+        ],
+        [
+          166,
+          "En camino",
+          "casa"
+        ],
+        [
+          168,
+          "En camino",
+          "casa"
+        ],
+        [
+          169,
+          "En camino",
+          "casa"
+        ],
+        [
+          170,
+          "En camino",
+          "casa"
+        ],
+        [
+          171,
+          "Entrada",
+          "casa"
+        ],
+        [
+          172,
+          "En camino",
+          "casa"
+        ]
+      ]
+    },
+    {
+      "casa": 161,
+      "calle": [
+        [
+          1,
+          "En camino",
+          "casa"
+        ],
+        [
+          2,
+          "En camino",
+          "casa"
+        ],
+        [
+          4,
+          "En camino",
+          "casa"
+        ],
+        [
+          39,
+          "En camino",
+          "casa"
+        ],
+        [
+          63,
+          "Entrada",
+          "casa"
+        ],
+        [
+          68,
+          "En camino",
+          "casa"
+        ],
+        [
+          96,
+          "En camino",
+          "casa"
+        ],
+        [
+          132,
+          "En camino",
+          "casa"
+        ],
+        [
+          134,
+          "En camino",
+          "casa"
+        ],
+        [
+          153,
+          "En camino",
+          "casa"
+        ]
+      ]
+    },
+    {
+      "casa": 36,
+      "calle": [
+        [
+          1,
+          "En camino",
+          "casa"
+        ],
+        [
+          2,
+          "En camino",
+          "casa"
+        ],
+        [
+          5,
+          "En camino",
+          "casa"
+        ],
+        [
+          8,
+          "En camino",
+          "casa"
+        ],
+        [
+          10,
+          "En camino",
+          "casa"
+        ],
+        [
+          11,
+          "En camino",
+          "casa"
+        ],
+        [
+          12,
+          "En camino",
+          "casa"
+        ],
+        [
+          13,
+          "En camino",
+          "casa"
+        ],
+        [
+          14,
+          "En camino",
+          "casa"
+        ],
+        [
+          15,
+          "En camino",
+          "casa"
+        ],
+        [
+          16,
+          "En camino",
+          "casa"
+        ],
+        [
+          17,
+          "En camino",
+          "casa"
+        ],
+        [
+          18,
+          "En camino",
+          "casa"
+        ],
+        [
+          21,
+          "Entrada",
+          "casa"
+        ],
+        [
+          23,
+          "En camino",
+          "casa"
+        ],
+        [
+          24,
+          "En camino",
+          "casa"
+        ],
+        [
+          25,
+          "En camino",
+          "casa"
+        ],
+        [
+          26,
+          "En camino",
+          "casa"
+        ],
+        [
+          27,
+          "En camino",
+          "casa"
+        ],
+        [
+          28,
+          "En camino",
+          "casa"
+        ],
+        [
+          29,
+          "En camino",
+          "casa"
+        ],
+        [
+          30,
+          "En camino",
+          "casa"
+        ],
+        [
+          31,
+          "Entrada",
+          "casa"
+        ],
+        [
+          32,
+          "En camino",
+          "casa"
+        ],
+        [
+          33,
+          "En camino",
+          "casa"
+        ],
+        [
+          34,
+          "En camino",
+          "casa"
+        ],
+        [
+          36,
+          "Entrada",
+          "casa"
+        ],
+        [
+          37,
+          "En camino",
+          "casa"
+        ],
+        [
+          39,
+          "En camino",
+          "casa"
+        ],
+        [
+          40,
+          "En camino",
+          "casa"
+        ],
+        [
+          41,
+          "En camino",
+          "casa"
+        ],
+        [
+          43,
+          "En camino",
+          "casa"
+        ],
+        [
+          44,
+          "En camino",
+          "casa"
+        ],
+        [
+          45,
+          "En camino",
+          "casa"
+        ],
+        [
+          46,
+          "En camino",
+          "casa"
+        ],
+        [
+          47,
+          "En camino",
+          "casa"
+        ],
+        [
+          48,
+          "En camino",
+          "casa"
+        ],
+        [
+          49,
+          "En camino",
+          "casa"
+        ],
+        [
+          50,
+          "En camino",
+          "casa"
+        ],
+        [
+          51,
+          "En camino",
+          "casa"
+        ],
+        [
+          52,
+          "En camino",
+          "casa"
+        ],
+        [
+          53,
+          "En camino",
+          "casa"
+        ],
+        [
+          55,
+          "En camino",
+          "casa"
+        ],
+        [
+          56,
+          "En camino",
+          "casa"
+        ],
+        [
+          57,
+          "En camino",
+          "casa"
+        ],
+        [
+          59,
+          "En camino",
+          "casa"
+        ],
+        [
+          60,
+          "En camino",
+          "casa"
+        ],
+        [
+          61,
+          "En camino",
+          "casa"
+        ],
+        [
+          62,
+          "En camino",
+          "casa"
+        ],
+        [
+          65,
+          "En camino",
+          "casa"
+        ],
+        [
+          66,
+          "En camino",
+          "casa"
+        ],
+        [
+          67,
+          "Terraza",
+          "terraza"
+        ],
+        [
+          69,
+          "Entrada",
+          "casa"
+        ],
+        [
+          71,
+          "En camino",
+          "casa"
+        ],
+        [
+          72,
+          "En camino",
+          "casa"
+        ],
+        [
+          73,
+          "En camino",
+          "casa"
+        ],
+        [
+          75,
+          "En camino",
+          "casa"
+        ],
+        [
+          78,
+          "En camino",
+          "casa"
+        ],
+        [
+          79,
+          "En camino",
+          "casa"
+        ],
+        [
+          80,
+          "En camino",
+          "casa"
+        ],
+        [
+          81,
+          "En camino",
+          "casa"
+        ],
+        [
+          82,
+          "En camino",
+          "casa"
+        ],
+        [
+          83,
+          "En camino",
+          "casa"
+        ],
+        [
+          84,
+          "En camino",
+          "casa"
+        ],
+        [
+          85,
+          "En camino",
+          "casa"
+        ],
+        [
+          86,
+          "En camino",
+          "casa"
+        ],
+        [
+          87,
+          "En camino",
+          "casa"
+        ],
+        [
+          88,
+          "En camino",
+          "casa"
+        ],
+        [
+          89,
+          "En camino",
+          "casa"
+        ],
+        [
+          90,
+          "En camino",
+          "casa"
+        ],
+        [
+          91,
+          "En camino",
+          "casa"
+        ],
+        [
+          92,
+          "En camino",
+          "casa"
+        ],
+        [
+          94,
+          "En camino",
+          "casa"
+        ],
+        [
+          95,
+          "En camino",
+          "casa"
+        ],
+        [
+          96,
+          "En camino",
+          "casa"
+        ],
+        [
+          97,
+          "En camino",
+          "casa"
+        ],
+        [
+          99,
+          "En camino",
+          "casa"
+        ],
+        [
+          100,
+          "En camino",
+          "casa"
+        ],
+        [
+          101,
+          "En camino",
+          "casa"
+        ],
+        [
+          103,
+          "En camino",
+          "casa"
+        ],
+        [
+          104,
+          "En camino",
+          "casa"
+        ],
+        [
+          106,
+          "En camino",
+          "casa"
+        ],
+        [
+          107,
+          "En camino",
+          "casa"
+        ],
+        [
+          108,
+          "En camino",
+          "casa"
+        ],
+        [
+          109,
+          "En camino",
+          "casa"
+        ],
+        [
+          110,
+          "En camino",
+          "casa"
+        ],
+        [
+          111,
+          "En camino",
+          "casa"
+        ],
+        [
+          112,
+          "En camino",
+          "casa"
+        ],
+        [
+          113,
+          "En camino",
+          "casa"
+        ],
+        [
+          114,
+          "En camino",
+          "casa"
+        ],
+        [
+          115,
+          "En camino",
+          "casa"
+        ],
+        [
+          116,
+          "En camino",
+          "casa"
+        ],
+        [
+          117,
+          "En camino",
+          "casa"
+        ],
+        [
+          118,
+          "En camino",
+          "casa"
+        ],
+        [
+          119,
+          "En camino",
+          "casa"
+        ],
+        [
+          120,
+          "En camino",
+          "casa"
+        ],
+        [
+          121,
+          "En camino",
+          "casa"
+        ],
+        [
+          122,
+          "En camino",
+          "casa"
+        ],
+        [
+          123,
+          "En camino",
+          "casa"
+        ],
+        [
+          124,
+          "En camino",
+          "casa"
+        ],
+        [
+          126,
+          "Entrada",
+          "casa"
+        ],
+        [
+          127,
+          "En camino",
+          "casa"
+        ],
+        [
+          129,
+          "Entrada",
+          "casa"
+        ],
+        [
+          134,
+          "En camino",
+          "casa"
+        ],
+        [
+          135,
+          "En camino",
+          "casa"
+        ],
+        [
+          136,
+          "En camino",
+          "casa"
+        ],
+        [
+          137,
+          "En camino",
+          "casa"
+        ],
+        [
+          138,
+          "En camino",
+          "casa"
+        ],
+        [
+          141,
+          "En camino",
+          "casa"
+        ],
+        [
+          142,
+          "En camino",
+          "casa"
+        ],
+        [
+          143,
+          "En camino",
+          "casa"
+        ],
+        [
+          144,
+          "En camino",
+          "casa"
+        ],
+        [
+          145,
+          "En camino",
+          "casa"
+        ],
+        [
+          146,
+          "Entrada",
+          "casa"
+        ],
+        [
+          147,
+          "En camino",
+          "casa"
+        ],
+        [
+          148,
+          "En camino",
+          "casa"
+        ],
+        [
+          149,
+          "En camino",
+          "casa"
+        ],
+        [
+          151,
+          "En camino",
+          "casa"
+        ],
+        [
+          152,
+          "En camino",
+          "casa"
+        ],
+        [
+          153,
+          "En camino",
+          "casa"
+        ],
+        [
+          154,
+          "En camino",
+          "casa"
+        ],
+        [
+          155,
+          "Entrada",
+          "casa"
+        ],
+        [
+          156,
+          "En camino",
+          "casa"
+        ],
+        [
+          157,
+          "En camino",
+          "casa"
+        ],
+        [
+          158,
+          "En camino",
+          "casa"
+        ],
+        [
+          159,
+          "En camino",
+          "casa"
+        ],
+        [
+          160,
+          "Entrada",
+          "casa"
+        ],
+        [
+          163,
+          "En camino",
+          "casa"
+        ],
+        [
+          164,
+          "En camino",
+          "casa"
+        ],
+        [
+          167,
+          "En camino",
+          "casa"
+        ],
+        [
+          168,
+          "En camino",
+          "casa"
+        ],
+        [
+          169,
+          "En camino",
+          "casa"
+        ],
+        [
+          170,
+          "En camino",
+          "casa"
+        ],
+        [
+          171,
+          "En camino",
+          "casa"
+        ],
+        [
+          172,
+          "En camino",
+          "casa"
+        ]
+      ]
+    },
+    {
+      "casa": 161,
+      "calle": [
+        [
+          4,
+          "En camino",
+          "casa"
+        ],
+        [
+          63,
+          "Entrada",
+          "casa"
+        ],
+        [
+          67,
+          "En camino",
+          "casa"
+        ],
+        [
+          68,
+          "En camino",
+          "casa"
+        ],
+        [
+          75,
+          "En camino",
+          "casa"
+        ],
+        [
+          96,
+          "En camino",
+          "casa"
+        ],
+        [
+          132,
+          "En camino",
+          "casa"
+        ],
+        [
+          134,
+          "En camino",
+          "casa"
+        ],
+        [
+          153,
+          "En camino",
+          "casa"
+        ],
+        [
+          166,
+          "En camino",
+          "casa"
+        ]
+      ]
+    },
+    {
+      "casa": 36,
+      "calle": [
+        [
+          1,
+          "En camino",
+          "casa"
+        ],
+        [
+          2,
+          "En camino",
+          "casa"
+        ],
+        [
+          5,
+          "En camino",
+          "casa"
+        ],
+        [
+          6,
+          "En camino",
+          "casa"
+        ],
+        [
+          8,
+          "En camino",
+          "casa"
+        ],
+        [
+          10,
+          "En camino",
+          "casa"
+        ],
+        [
+          11,
+          "En camino",
+          "casa"
+        ],
+        [
+          12,
+          "En camino",
+          "casa"
+        ],
+        [
+          13,
+          "En camino",
+          "casa"
+        ],
+        [
+          14,
+          "En camino",
+          "casa"
+        ],
+        [
+          15,
+          "En camino",
+          "casa"
+        ],
+        [
+          16,
+          "En camino",
+          "casa"
+        ],
+        [
+          17,
+          "En camino",
+          "casa"
+        ],
+        [
+          18,
+          "En camino",
+          "casa"
+        ],
+        [
+          19,
+          "En camino",
+          "casa"
+        ],
+        [
+          23,
+          "En camino",
+          "casa"
+        ],
+        [
+          24,
+          "En camino",
+          "casa"
+        ],
+        [
+          25,
+          "En camino",
+          "casa"
+        ],
+        [
+          26,
+          "En camino",
+          "casa"
+        ],
+        [
+          27,
+          "En camino",
+          "casa"
+        ],
+        [
+          28,
+          "En camino",
+          "casa"
+        ],
+        [
+          30,
+          "En camino",
+          "casa"
+        ],
+        [
+          31,
+          "Entrada",
+          "casa"
+        ],
+        [
+          32,
+          "En camino",
+          "casa"
+        ],
+        [
+          33,
+          "En camino",
+          "casa"
+        ],
+        [
+          34,
+          "En camino",
+          "casa"
+        ],
+        [
+          36,
+          "Entrada",
+          "casa"
+        ],
+        [
+          37,
+          "En camino",
+          "casa"
+        ],
+        [
+          39,
+          "En camino",
+          "casa"
+        ],
+        [
+          40,
+          "En camino",
+          "casa"
+        ],
+        [
+          41,
+          "En camino",
+          "casa"
+        ],
+        [
+          43,
+          "En camino",
+          "casa"
+        ],
+        [
+          44,
+          "En camino",
+          "casa"
+        ],
+        [
+          45,
+          "En camino",
+          "casa"
+        ],
+        [
+          46,
+          "En camino",
+          "casa"
+        ],
+        [
+          47,
+          "En camino",
+          "casa"
+        ],
+        [
+          48,
+          "En camino",
+          "casa"
+        ],
+        [
+          49,
+          "En camino",
+          "casa"
+        ],
+        [
+          50,
+          "En camino",
+          "casa"
+        ],
+        [
+          51,
+          "En camino",
+          "casa"
+        ],
+        [
+          52,
+          "En camino",
+          "casa"
+        ],
+        [
+          53,
+          "En camino",
+          "casa"
+        ],
+        [
+          55,
+          "En camino",
+          "casa"
+        ],
+        [
+          56,
+          "En camino",
+          "casa"
+        ],
+        [
+          57,
+          "En camino",
+          "casa"
+        ],
+        [
+          58,
+          "En camino",
+          "casa"
+        ],
+        [
+          59,
+          "En camino",
+          "casa"
+        ],
+        [
+          60,
+          "En camino",
+          "casa"
+        ],
+        [
+          61,
+          "En camino",
+          "casa"
+        ],
+        [
+          62,
+          "En camino",
+          "casa"
+        ],
+        [
+          65,
+          "En camino",
+          "casa"
+        ],
+        [
+          66,
+          "Entrada",
+          "casa"
+        ],
+        [
+          69,
+          "Entrada",
+          "casa"
+        ],
+        [
+          71,
+          "En camino",
+          "casa"
+        ],
+        [
+          72,
+          "En camino",
+          "casa"
+        ],
+        [
+          73,
+          "En camino",
+          "casa"
+        ],
+        [
+          77,
+          "En camino",
+          "casa"
+        ],
+        [
+          78,
+          "En camino",
+          "casa"
+        ],
+        [
+          79,
+          "En camino",
+          "casa"
+        ],
+        [
+          80,
+          "En camino",
+          "casa"
+        ],
+        [
+          81,
+          "En camino",
+          "casa"
+        ],
+        [
+          82,
+          "En camino",
+          "casa"
+        ],
+        [
+          83,
+          "En camino",
+          "casa"
+        ],
+        [
+          84,
+          "En camino",
+          "casa"
+        ],
+        [
+          85,
+          "En camino",
+          "casa"
+        ],
+        [
+          86,
+          "En camino",
+          "casa"
+        ],
+        [
+          87,
+          "En camino",
+          "casa"
+        ],
+        [
+          88,
+          "En camino",
+          "casa"
+        ],
+        [
+          89,
+          "En camino",
+          "casa"
+        ],
+        [
+          90,
+          "En camino",
+          "casa"
+        ],
+        [
+          91,
+          "En camino",
+          "casa"
+        ],
+        [
+          92,
+          "En camino",
+          "casa"
+        ],
+        [
+          94,
+          "En camino",
+          "casa"
+        ],
+        [
+          95,
+          "Entrada",
+          "casa"
+        ],
+        [
+          97,
+          "En camino",
+          "casa"
+        ],
+        [
+          99,
+          "En camino",
+          "casa"
+        ],
+        [
+          100,
+          "En camino",
+          "casa"
+        ],
+        [
+          101,
+          "En camino",
+          "casa"
+        ],
+        [
+          103,
+          "En camino",
+          "casa"
+        ],
+        [
+          104,
+          "En camino",
+          "casa"
+        ],
+        [
+          106,
+          "En camino",
+          "casa"
+        ],
+        [
+          107,
+          "En camino",
+          "casa"
+        ],
+        [
+          108,
+          "En camino",
+          "casa"
+        ],
+        [
+          109,
+          "En camino",
+          "casa"
+        ],
+        [
+          110,
+          "En camino",
+          "casa"
+        ],
+        [
+          111,
+          "En camino",
+          "casa"
+        ],
+        [
+          112,
+          "En camino",
+          "casa"
+        ],
+        [
+          113,
+          "En camino",
+          "casa"
+        ],
+        [
+          114,
+          "En camino",
+          "casa"
+        ],
+        [
+          115,
+          "En camino",
+          "casa"
+        ],
+        [
+          116,
+          "En camino",
+          "casa"
+        ],
+        [
+          117,
+          "En camino",
+          "casa"
+        ],
+        [
+          118,
+          "En camino",
+          "casa"
+        ],
+        [
+          119,
+          "En camino",
+          "casa"
+        ],
+        [
+          120,
+          "En camino",
+          "casa"
+        ],
+        [
+          121,
+          "En camino",
+          "casa"
+        ],
+        [
+          122,
+          "En camino",
+          "casa"
+        ],
+        [
+          123,
+          "En camino",
+          "casa"
+        ],
+        [
+          124,
+          "En camino",
+          "casa"
+        ],
+        [
+          126,
+          "Entrada",
+          "casa"
+        ],
+        [
+          127,
+          "En camino",
+          "casa"
+        ],
+        [
+          128,
+          "Entrada",
+          "casa"
+        ],
+        [
+          129,
+          "Entrada",
+          "casa"
+        ],
+        [
+          134,
+          "En camino",
+          "casa"
+        ],
+        [
+          135,
+          "En camino",
+          "casa"
+        ],
+        [
+          136,
+          "En camino",
+          "casa"
+        ],
+        [
+          137,
+          "En camino",
+          "casa"
+        ],
+        [
+          138,
+          "En camino",
+          "casa"
+        ],
+        [
+          139,
+          "En camino",
+          "casa"
+        ],
+        [
+          141,
+          "En camino",
+          "casa"
+        ],
+        [
+          142,
+          "En camino",
+          "casa"
+        ],
+        [
+          143,
+          "En camino",
+          "casa"
+        ],
+        [
+          144,
+          "En camino",
+          "casa"
+        ],
+        [
+          145,
+          "En camino",
+          "casa"
+        ],
+        [
+          146,
+          "Entrada",
+          "casa"
+        ],
+        [
+          147,
+          "En camino",
+          "casa"
+        ],
+        [
+          148,
+          "En camino",
+          "casa"
+        ],
+        [
+          149,
+          "En camino",
+          "casa"
+        ],
+        [
+          150,
+          "En camino",
+          "casa"
+        ],
+        [
+          151,
+          "En camino",
+          "casa"
+        ],
+        [
+          152,
+          "En camino",
+          "casa"
+        ],
+        [
+          154,
+          "En camino",
+          "casa"
+        ],
+        [
+          155,
+          "Entrada",
+          "casa"
+        ],
+        [
+          156,
+          "En camino",
+          "casa"
+        ],
+        [
+          157,
+          "En camino",
+          "casa"
+        ],
+        [
+          158,
+          "En camino",
+          "casa"
+        ],
+        [
+          159,
+          "En camino",
+          "casa"
+        ],
+        [
+          160,
+          "En camino",
+          "casa"
+        ],
+        [
+          163,
+          "En camino",
+          "casa"
+        ],
+        [
+          164,
+          "En camino",
+          "casa"
+        ],
+        [
+          167,
+          "En camino",
+          "casa"
+        ],
+        [
+          169,
+          "En camino",
+          "casa"
+        ],
+        [
+          170,
+          "En camino",
+          "casa"
+        ],
+        [
+          171,
+          "En camino",
+          "casa"
+        ],
+        [
+          172,
+          "En camino",
+          "casa"
+        ]
+      ]
+    },
+    {
+      "casa": 163,
+      "calle": [
+        [
+          4,
+          "En camino",
+          "casa"
+        ],
+        [
+          67,
+          "En camino",
+          "casa"
+        ],
+        [
+          68,
+          "En camino",
+          "casa"
+        ],
+        [
+          75,
+          "En camino",
+          "casa"
+        ],
+        [
+          96,
+          "Entrada",
+          "casa"
+        ],
+        [
+          132,
+          "En camino",
+          "casa"
+        ],
+        [
+          153,
+          "En camino",
+          "casa"
+        ],
+        [
+          166,
+          "En camino",
+          "casa"
+        ]
+      ]
+    },
+    {
+      "casa": 39,
+      "calle": [
+        [
+          1,
+          "En camino",
+          "casa"
+        ],
+        [
+          2,
+          "En camino",
+          "casa"
+        ],
+        [
+          5,
+          "En camino",
+          "casa"
+        ],
+        [
+          6,
+          "En camino",
+          "casa"
+        ],
+        [
+          8,
+          "En camino",
+          "casa"
+        ],
+        [
+          10,
+          "En camino",
+          "casa"
+        ],
+        [
+          11,
+          "Terraza",
+          "terraza"
+        ],
+        [
+          12,
+          "En camino",
+          "casa"
+        ],
+        [
+          13,
+          "En camino",
+          "casa"
+        ],
+        [
+          14,
+          "En camino",
+          "casa"
+        ],
+        [
+          15,
+          "En camino",
+          "casa"
+        ],
+        [
+          16,
+          "En camino",
+          "casa"
+        ],
+        [
+          17,
+          "En camino",
+          "casa"
+        ],
+        [
+          18,
+          "En camino",
+          "casa"
+        ],
+        [
+          19,
+          "En camino",
+          "casa"
+        ],
+        [
+          23,
+          "En camino",
+          "casa"
+        ],
+        [
+          24,
+          "En camino",
+          "casa"
+        ],
+        [
+          25,
+          "En camino",
+          "casa"
+        ],
+        [
+          26,
+          "En camino",
+          "casa"
+        ],
+        [
+          27,
+          "En camino",
+          "casa"
+        ],
+        [
+          28,
+          "En camino",
+          "casa"
+        ],
+        [
+          29,
+          "En camino",
+          "casa"
+        ],
+        [
+          30,
+          "En camino",
+          "casa"
+        ],
+        [
+          32,
+          "En camino",
+          "casa"
+        ],
+        [
+          33,
+          "En camino",
+          "casa"
+        ],
+        [
+          34,
+          "En camino",
+          "casa"
+        ],
+        [
+          36,
+          "Entrada",
+          "casa"
+        ],
+        [
+          37,
+          "En camino",
+          "casa"
+        ],
+        [
+          39,
+          "En camino",
+          "casa"
+        ],
+        [
+          40,
+          "En camino",
+          "casa"
+        ],
+        [
+          41,
+          "En camino",
+          "casa"
+        ],
+        [
+          43,
+          "En camino",
+          "casa"
+        ],
+        [
+          44,
+          "En camino",
+          "casa"
+        ],
+        [
+          45,
+          "En camino",
+          "casa"
+        ],
+        [
+          46,
+          "En camino",
+          "casa"
+        ],
+        [
+          47,
+          "En camino",
+          "casa"
+        ],
+        [
+          48,
+          "En camino",
+          "casa"
+        ],
+        [
+          49,
+          "En camino",
+          "casa"
+        ],
+        [
+          50,
+          "En camino",
+          "casa"
+        ],
+        [
+          51,
+          "En camino",
+          "casa"
+        ],
+        [
+          52,
+          "En camino",
+          "casa"
+        ],
+        [
+          53,
+          "En camino",
+          "casa"
+        ],
+        [
+          55,
+          "En camino",
+          "casa"
+        ],
+        [
+          56,
+          "En camino",
+          "casa"
+        ],
+        [
+          57,
+          "En camino",
+          "casa"
+        ],
+        [
+          58,
+          "En camino",
+          "casa"
+        ],
+        [
+          59,
+          "En camino",
+          "casa"
+        ],
+        [
+          60,
+          "En camino",
+          "casa"
+        ],
+        [
+          61,
+          "En camino",
+          "casa"
+        ],
+        [
+          62,
+          "En camino",
+          "casa"
+        ],
+        [
+          65,
+          "En camino",
+          "casa"
+        ],
+        [
+          66,
+          "En camino",
+          "casa"
+        ],
+        [
+          69,
+          "Entrada",
+          "casa"
+        ],
+        [
+          71,
+          "En camino",
+          "casa"
+        ],
+        [
+          72,
+          "En camino",
+          "casa"
+        ],
+        [
+          73,
+          "En camino",
+          "casa"
+        ],
+        [
+          77,
+          "En camino",
+          "casa"
+        ],
+        [
+          78,
+          "En camino",
+          "casa"
+        ],
+        [
+          79,
+          "En camino",
+          "casa"
+        ],
+        [
+          80,
+          "En camino",
+          "casa"
+        ],
+        [
+          82,
+          "En camino",
+          "casa"
+        ],
+        [
+          83,
+          "En camino",
+          "casa"
+        ],
+        [
+          84,
+          "En camino",
+          "casa"
+        ],
+        [
+          85,
+          "En camino",
+          "casa"
+        ],
+        [
+          86,
+          "En camino",
+          "casa"
+        ],
+        [
+          87,
+          "En camino",
+          "casa"
+        ],
+        [
+          88,
+          "En camino",
+          "casa"
+        ],
+        [
+          89,
+          "En camino",
+          "casa"
+        ],
+        [
+          90,
+          "En camino",
+          "casa"
+        ],
+        [
+          91,
+          "En camino",
+          "casa"
+        ],
+        [
+          92,
+          "En camino",
+          "casa"
+        ],
+        [
+          94,
+          "En camino",
+          "casa"
+        ],
+        [
+          95,
+          "En camino",
+          "casa"
+        ],
+        [
+          97,
+          "En camino",
+          "casa"
+        ],
+        [
+          99,
+          "En camino",
+          "casa"
+        ],
+        [
+          100,
+          "En camino",
+          "casa"
+        ],
+        [
+          101,
+          "En camino",
+          "casa"
+        ],
+        [
+          103,
+          "En camino",
+          "casa"
+        ],
+        [
+          104,
+          "En camino",
+          "casa"
+        ],
+        [
+          106,
+          "En camino",
+          "casa"
+        ],
+        [
+          107,
+          "En camino",
+          "casa"
+        ],
+        [
+          108,
+          "En camino",
+          "casa"
+        ],
+        [
+          109,
+          "En camino",
+          "casa"
+        ],
+        [
+          110,
+          "En camino",
+          "casa"
+        ],
+        [
+          111,
+          "En camino",
+          "casa"
+        ],
+        [
+          113,
+          "En camino",
+          "casa"
+        ],
+        [
+          114,
+          "En camino",
+          "casa"
+        ],
+        [
+          115,
+          "En camino",
+          "casa"
+        ],
+        [
+          116,
+          "En camino",
+          "casa"
+        ],
+        [
+          117,
+          "En camino",
+          "casa"
+        ],
+        [
+          118,
+          "En camino",
+          "casa"
+        ],
+        [
+          119,
+          "En camino",
+          "casa"
+        ],
+        [
+          120,
+          "En camino",
+          "casa"
+        ],
+        [
+          121,
+          "En camino",
+          "casa"
+        ],
+        [
+          122,
+          "En camino",
+          "casa"
+        ],
+        [
+          123,
+          "En camino",
+          "casa"
+        ],
+        [
+          124,
+          "En camino",
+          "casa"
+        ],
+        [
+          126,
+          "Entrada",
+          "casa"
+        ],
+        [
+          127,
+          "En camino",
+          "casa"
+        ],
+        [
+          128,
+          "Entrada",
+          "casa"
+        ],
+        [
+          129,
+          "Entrada",
+          "casa"
+        ],
+        [
+          134,
+          "En camino",
+          "casa"
+        ],
+        [
+          135,
+          "En camino",
+          "casa"
+        ],
+        [
+          136,
+          "En camino",
+          "casa"
+        ],
+        [
+          137,
+          "En camino",
+          "casa"
+        ],
+        [
+          138,
+          "En camino",
+          "casa"
+        ],
+        [
+          139,
+          "En camino",
+          "casa"
+        ],
+        [
+          141,
+          "En camino",
+          "casa"
+        ],
+        [
+          142,
+          "En camino",
+          "casa"
+        ],
+        [
+          143,
+          "En camino",
+          "casa"
+        ],
+        [
+          144,
+          "En camino",
+          "casa"
+        ],
+        [
+          145,
+          "En camino",
+          "casa"
+        ],
+        [
+          147,
+          "En camino",
+          "casa"
+        ],
+        [
+          148,
+          "En camino",
+          "casa"
+        ],
+        [
+          149,
+          "En camino",
+          "casa"
+        ],
+        [
+          150,
+          "En camino",
+          "casa"
+        ],
+        [
+          151,
+          "En camino",
+          "casa"
+        ],
+        [
+          152,
+          "En camino",
+          "casa"
+        ],
+        [
+          154,
+          "En camino",
+          "casa"
+        ],
+        [
+          155,
+          "Entrada",
+          "casa"
+        ],
+        [
+          156,
+          "En camino",
+          "casa"
+        ],
+        [
+          157,
+          "En camino",
+          "casa"
+        ],
+        [
+          158,
+          "En camino",
+          "casa"
+        ],
+        [
+          159,
+          "En camino",
+          "casa"
+        ],
+        [
+          160,
+          "Entrada",
+          "casa"
+        ],
+        [
+          163,
+          "En camino",
+          "casa"
+        ],
+        [
+          164,
+          "En camino",
+          "casa"
+        ],
+        [
+          167,
+          "En camino",
+          "casa"
+        ],
+        [
+          169,
+          "En camino",
+          "casa"
+        ],
+        [
+          170,
+          "En camino",
+          "casa"
+        ],
+        [
+          171,
+          "En camino",
+          "casa"
+        ],
+        [
+          172,
+          "En camino",
+          "casa"
+        ]
+      ]
+    }
+  ],
+  "parking": {
+    "entradas": 1,
+    "salidas": 4
+  },
+  "bus": {
+    "capacidad": 18,
+    "id": "L1",
+    "tipo": "autobús",
+    "nombre": "Circular · horario simulado",
+    "s": 60.73846324123652,
+    "v": 5.2,
+    "puerta": 0,
+    "estado": "En ruta",
+    "destino": "Muelle",
+    "tiempo": 504.0000000000803,
+    "vueltas": 2,
+    "subidas": 15,
+    "bajadas": 12,
+    "espera": 0,
+    "darsena": null,
+    "volante": 0.0000546930782085999
+  },
+  "dias": [
+    {
+      "dia": 1,
+      "esperaMaximaPaso": 0,
+      "atascos": 0,
+      "residentesAntesDeLasCinco": 158,
+      "maxNoche": 139,
+      "contactos": 0,
+      "maxParado": 0.8,
+      "segundos": 13,
+      "colasCanceladas": 0,
+      "agotadas": 0,
+      "alternativas": 7,
+      "semaforos": 0,
+      "entradas": 0,
+      "salidas": 0,
+      "conversaciones": 1,
+      "viajes": 172,
+      "capilla": 0,
+      "bucles": 0,
+      "regresos": 175,
+      "desvios": 2,
+      "fallos": 0,
+      "esperasLargas": 2,
+      "recogidas": 0,
+      "asientos": 0,
+      "causas": [
+        {
+          "id": 11,
+          "t": 29.90000000000029,
+          "nodo": "calle:-72754:590960",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -72.60884080508522,
+          "z": 591.0095976933388,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.70000000000001
+        },
+        {
+          "id": 10,
+          "t": 29.95000000000029,
+          "nodo": "calle:-74290:592240",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -73.55091055885586,
+          "z": 592.1659314888431,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.70000000000001
+        },
+        {
+          "id": 14,
+          "t": 105.49999999999615,
+          "nodo": "calle:-55180:550824",
+          "meta": "calle:-66272:767744",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -55.92597102444997,
+          "z": 551.0339847621362,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        }
+      ],
+      "resueltas": 2,
+      "maxRecuperacion": 0.70000000000001,
+      "total": 172,
+      "activos": 32,
+      "enCasa": 139,
+      "bloqueados": 0,
+      "sinDestino": 0,
+      "proximidad": 0,
+      "maximo": 1,
+      "tiempo": 71.99999999999805
+    },
+    {
+      "dia": 2,
+      "esperaMaximaPaso": 0,
+      "atascos": 0,
+      "residentesAntesDeLasCinco": 165,
+      "maxNoche": 162,
+      "contactos": 0,
+      "maxParado": 0.8,
+      "segundos": 24,
+      "colasCanceladas": 0,
+      "agotadas": 0,
+      "alternativas": 7,
+      "semaforos": 0,
+      "entradas": 0,
+      "salidas": 0,
+      "conversaciones": 5,
+      "viajes": 208,
+      "capilla": 0,
+      "bucles": 0,
+      "regresos": 203,
+      "desvios": 5,
+      "fallos": 0,
+      "esperasLargas": 5,
+      "recogidas": 0,
+      "asientos": 1,
+      "causas": [
+        {
+          "id": 11,
+          "t": 29.90000000000029,
+          "nodo": "calle:-72754:590960",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -72.60884080508522,
+          "z": 591.0095976933388,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.70000000000001
+        },
+        {
+          "id": 10,
+          "t": 29.95000000000029,
+          "nodo": "calle:-74290:592240",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -73.55091055885586,
+          "z": 592.1659314888431,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.70000000000001
+        },
+        {
+          "id": 14,
+          "t": 105.49999999999615,
+          "nodo": "calle:-55180:550824",
+          "meta": "calle:-66272:767744",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -55.92597102444997,
+          "z": 551.0339847621362,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 96,
+          "t": 111.24999999999582,
+          "nodo": "calle:-23052:668690",
+          "meta": "calle:-17535:744445",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -22.604303402459884,
+          "z": 669.1875182124738,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 152,
+          "t": 121.94999999999521,
+          "nodo": "calle:-230080:563990",
+          "meta": "calle:-185212:685565",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -230.2074451780577,
+          "z": 564.8820711036497,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        }
+      ],
+      "resueltas": 5,
+      "maxRecuperacion": 0.70000000000001,
+      "total": 172,
+      "activos": 165,
+      "enCasa": 6,
+      "bloqueados": 0,
+      "sinDestino": 0,
+      "proximidad": 0,
+      "maximo": 3,
+      "tiempo": 143.9999999999985
+    },
+    {
+      "dia": 3,
+      "esperaMaximaPaso": 0,
+      "atascos": 0,
+      "residentesAntesDeLasCinco": 166,
+      "maxNoche": 142,
+      "contactos": 0,
+      "maxParado": 1,
+      "segundos": 40,
+      "colasCanceladas": 0,
+      "agotadas": 0,
+      "alternativas": 8,
+      "semaforos": 0,
+      "entradas": 0,
+      "salidas": 0,
+      "conversaciones": 6,
+      "viajes": 391,
+      "capilla": 0,
+      "bucles": 0,
+      "regresos": 384,
+      "desvios": 6,
+      "fallos": 0,
+      "esperasLargas": 7,
+      "recogidas": 1,
+      "asientos": 1,
+      "causas": [
+        {
+          "id": 11,
+          "t": 29.90000000000029,
+          "nodo": "calle:-72754:590960",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -72.60884080508522,
+          "z": 591.0095976933388,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.70000000000001
+        },
+        {
+          "id": 10,
+          "t": 29.95000000000029,
+          "nodo": "calle:-74290:592240",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -73.55091055885586,
+          "z": 592.1659314888431,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.70000000000001
+        },
+        {
+          "id": 14,
+          "t": 105.49999999999615,
+          "nodo": "calle:-55180:550824",
+          "meta": "calle:-66272:767744",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -55.92597102444997,
+          "z": 551.0339847621362,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 96,
+          "t": 111.24999999999582,
+          "nodo": "calle:-23052:668690",
+          "meta": "calle:-17535:744445",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -22.604303402459884,
+          "z": 669.1875182124738,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 152,
+          "t": 121.94999999999521,
+          "nodo": "calle:-230080:563990",
+          "meta": "calle:-185212:685565",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -230.2074451780577,
+          "z": 564.8820711036497,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 29,
+          "t": 185.15000000000785,
+          "nodo": "calle:-60904:551333",
+          "meta": "calle:-58996:551163",
+          "causa": "sin progreso",
+          "accion": "retroceso y enlace",
+          "x": -60.19098162143692,
+          "z": 550.8938229898569,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7000000000001592
+        },
+        {
+          "id": 75,
+          "t": 185.15000000000785,
+          "nodo": "calle:-58996:551163",
+          "meta": "calle:-62811:551502",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -58.853027386936475,
+          "z": 551.5119024063567,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7000000000001592
+        },
+        {
+          "id": 14,
+          "t": 246.85000000002188,
+          "nodo": "calle:-55180:550824",
+          "meta": "calle:-225434:583221",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -55.48126009701822,
+          "z": 550.9087801654842,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7000000000001592
+        }
+      ],
+      "resueltas": 7,
+      "maxRecuperacion": 0.7000000000001592,
+      "total": 172,
+      "activos": 29,
+      "enCasa": 142,
+      "bloqueados": 0,
+      "sinDestino": 0,
+      "proximidad": 0,
+      "maximo": 1,
+      "tiempo": 216.00000000001486
+    },
+    {
+      "dia": 4,
+      "esperaMaximaPaso": 0,
+      "atascos": 0,
+      "residentesAntesDeLasCinco": 169,
+      "maxNoche": 162,
+      "contactos": 0,
+      "maxParado": 1,
+      "segundos": 54,
+      "colasCanceladas": 0,
+      "agotadas": 0,
+      "alternativas": 8,
+      "semaforos": 0,
+      "entradas": 0,
+      "salidas": 0,
+      "conversaciones": 8,
+      "viajes": 431,
+      "capilla": 0,
+      "bucles": 0,
+      "regresos": 413,
+      "desvios": 8,
+      "fallos": 0,
+      "esperasLargas": 9,
+      "recogidas": 1,
+      "asientos": 1,
+      "causas": [
+        {
+          "id": 11,
+          "t": 29.90000000000029,
+          "nodo": "calle:-72754:590960",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -72.60884080508522,
+          "z": 591.0095976933388,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.70000000000001
+        },
+        {
+          "id": 10,
+          "t": 29.95000000000029,
+          "nodo": "calle:-74290:592240",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -73.55091055885586,
+          "z": 592.1659314888431,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.70000000000001
+        },
+        {
+          "id": 14,
+          "t": 105.49999999999615,
+          "nodo": "calle:-55180:550824",
+          "meta": "calle:-66272:767744",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -55.92597102444997,
+          "z": 551.0339847621362,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 96,
+          "t": 111.24999999999582,
+          "nodo": "calle:-23052:668690",
+          "meta": "calle:-17535:744445",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -22.604303402459884,
+          "z": 669.1875182124738,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 152,
+          "t": 121.94999999999521,
+          "nodo": "calle:-230080:563990",
+          "meta": "calle:-185212:685565",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -230.2074451780577,
+          "z": 564.8820711036497,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 29,
+          "t": 185.15000000000785,
+          "nodo": "calle:-60904:551333",
+          "meta": "calle:-58996:551163",
+          "causa": "sin progreso",
+          "accion": "retroceso y enlace",
+          "x": -60.19098162143692,
+          "z": 550.8938229898569,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7000000000001592
+        },
+        {
+          "id": 75,
+          "t": 185.15000000000785,
+          "nodo": "calle:-58996:551163",
+          "meta": "calle:-62811:551502",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -58.853027386936475,
+          "z": 551.5119024063567,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7000000000001592
+        },
+        {
+          "id": 14,
+          "t": 246.85000000002188,
+          "nodo": "calle:-55180:550824",
+          "meta": "calle:-225434:583221",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -55.48126009701822,
+          "z": 550.9087801654842,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7000000000001592
+        },
+        {
+          "id": 41,
+          "t": 271.1500000000274,
+          "nodo": "calle:-51000:575000",
+          "meta": "calle:-66137:763822",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -51.16698524947634,
+          "z": 574.6178146021888,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6500000000001478
+        },
+        {
+          "id": 10,
+          "t": 320.5500000000386,
+          "nodo": "calle:-72820:560550",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -72.96740480824229,
+          "z": 561.5183872375873,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6500000000001478
+        }
+      ],
+      "resueltas": 9,
+      "maxRecuperacion": 0.7000000000001592,
+      "total": 172,
+      "activos": 162,
+      "enCasa": 9,
+      "bloqueados": 0,
+      "sinDestino": 0,
+      "proximidad": 0,
+      "maximo": 2,
+      "tiempo": 288.0000000000312
+    },
+    {
+      "dia": 5,
+      "esperaMaximaPaso": 0,
+      "atascos": 0,
+      "residentesAntesDeLasCinco": 171,
+      "maxNoche": 143,
+      "contactos": 0,
+      "maxParado": 1,
+      "segundos": 65,
+      "colasCanceladas": 0,
+      "agotadas": 0,
+      "alternativas": 9,
+      "semaforos": 0,
+      "entradas": 0,
+      "salidas": 0,
+      "conversaciones": 9,
+      "viajes": 614,
+      "capilla": 0,
+      "bucles": 0,
+      "regresos": 596,
+      "desvios": 9,
+      "fallos": 0,
+      "esperasLargas": 11,
+      "recogidas": 1,
+      "asientos": 1,
+      "causas": [
+        {
+          "id": 11,
+          "t": 29.90000000000029,
+          "nodo": "calle:-72754:590960",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -72.60884080508522,
+          "z": 591.0095976933388,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.70000000000001
+        },
+        {
+          "id": 10,
+          "t": 29.95000000000029,
+          "nodo": "calle:-74290:592240",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -73.55091055885586,
+          "z": 592.1659314888431,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.70000000000001
+        },
+        {
+          "id": 14,
+          "t": 105.49999999999615,
+          "nodo": "calle:-55180:550824",
+          "meta": "calle:-66272:767744",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -55.92597102444997,
+          "z": 551.0339847621362,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 96,
+          "t": 111.24999999999582,
+          "nodo": "calle:-23052:668690",
+          "meta": "calle:-17535:744445",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -22.604303402459884,
+          "z": 669.1875182124738,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 152,
+          "t": 121.94999999999521,
+          "nodo": "calle:-230080:563990",
+          "meta": "calle:-185212:685565",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -230.2074451780577,
+          "z": 564.8820711036497,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 29,
+          "t": 185.15000000000785,
+          "nodo": "calle:-60904:551333",
+          "meta": "calle:-58996:551163",
+          "causa": "sin progreso",
+          "accion": "retroceso y enlace",
+          "x": -60.19098162143692,
+          "z": 550.8938229898569,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7000000000001592
+        },
+        {
+          "id": 75,
+          "t": 185.15000000000785,
+          "nodo": "calle:-58996:551163",
+          "meta": "calle:-62811:551502",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -58.853027386936475,
+          "z": 551.5119024063567,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7000000000001592
+        },
+        {
+          "id": 14,
+          "t": 246.85000000002188,
+          "nodo": "calle:-55180:550824",
+          "meta": "calle:-225434:583221",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -55.48126009701822,
+          "z": 550.9087801654842,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7000000000001592
+        },
+        {
+          "id": 41,
+          "t": 271.1500000000274,
+          "nodo": "calle:-51000:575000",
+          "meta": "calle:-66137:763822",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -51.16698524947634,
+          "z": 574.6178146021888,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6500000000001478
+        },
+        {
+          "id": 10,
+          "t": 320.5500000000386,
+          "nodo": "calle:-72820:560550",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -72.96740480824229,
+          "z": 561.5183872375873,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6500000000001478
+        },
+        {
+          "id": 8,
+          "t": 326.05000000003986,
+          "nodo": "calle:-71314:530349",
+          "meta": "calle:-71221:528356",
+          "causa": "peatón 37",
+          "accion": "retroceso y enlace",
+          "x": -72.04567050604953,
+          "z": 529.1238330987785,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6500000000001478
+        },
+        {
+          "id": 14,
+          "t": 391.15000000005466,
+          "nodo": "calle:-55180:550824",
+          "meta": "calle:-225434:583221",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -56.05303128943047,
+          "z": 551.0697575040368,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.9000000000002046
+        }
+      ],
+      "resueltas": 11,
+      "maxRecuperacion": 0.7000000000001592,
+      "total": 172,
+      "activos": 28,
+      "enCasa": 143,
+      "bloqueados": 0,
+      "sinDestino": 0,
+      "proximidad": 0,
+      "maximo": 2,
+      "tiempo": 360.0000000000476
+    },
+    {
+      "dia": 6,
+      "esperaMaximaPaso": 0,
+      "atascos": 0,
+      "residentesAntesDeLasCinco": 171,
+      "maxNoche": 164,
+      "contactos": 0,
+      "maxParado": 1,
+      "segundos": 80,
+      "colasCanceladas": 0,
+      "agotadas": 0,
+      "alternativas": 9,
+      "semaforos": 0,
+      "entradas": 0,
+      "salidas": 0,
+      "conversaciones": 12,
+      "viajes": 653,
+      "capilla": 0,
+      "bucles": 0,
+      "regresos": 627,
+      "desvios": 13,
+      "fallos": 0,
+      "esperasLargas": 15,
+      "recogidas": 1,
+      "asientos": 2,
+      "causas": [
+        {
+          "id": 11,
+          "t": 29.90000000000029,
+          "nodo": "calle:-72754:590960",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -72.60884080508522,
+          "z": 591.0095976933388,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.70000000000001
+        },
+        {
+          "id": 10,
+          "t": 29.95000000000029,
+          "nodo": "calle:-74290:592240",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -73.55091055885586,
+          "z": 592.1659314888431,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.70000000000001
+        },
+        {
+          "id": 14,
+          "t": 105.49999999999615,
+          "nodo": "calle:-55180:550824",
+          "meta": "calle:-66272:767744",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -55.92597102444997,
+          "z": 551.0339847621362,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 96,
+          "t": 111.24999999999582,
+          "nodo": "calle:-23052:668690",
+          "meta": "calle:-17535:744445",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -22.604303402459884,
+          "z": 669.1875182124738,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 152,
+          "t": 121.94999999999521,
+          "nodo": "calle:-230080:563990",
+          "meta": "calle:-185212:685565",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -230.2074451780577,
+          "z": 564.8820711036497,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 29,
+          "t": 185.15000000000785,
+          "nodo": "calle:-60904:551333",
+          "meta": "calle:-58996:551163",
+          "causa": "sin progreso",
+          "accion": "retroceso y enlace",
+          "x": -60.19098162143692,
+          "z": 550.8938229898569,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7000000000001592
+        },
+        {
+          "id": 75,
+          "t": 185.15000000000785,
+          "nodo": "calle:-58996:551163",
+          "meta": "calle:-62811:551502",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -58.853027386936475,
+          "z": 551.5119024063567,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7000000000001592
+        },
+        {
+          "id": 14,
+          "t": 246.85000000002188,
+          "nodo": "calle:-55180:550824",
+          "meta": "calle:-225434:583221",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -55.48126009701822,
+          "z": 550.9087801654842,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7000000000001592
+        },
+        {
+          "id": 41,
+          "t": 271.1500000000274,
+          "nodo": "calle:-51000:575000",
+          "meta": "calle:-66137:763822",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -51.16698524947634,
+          "z": 574.6178146021888,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6500000000001478
+        },
+        {
+          "id": 10,
+          "t": 320.5500000000386,
+          "nodo": "calle:-72820:560550",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -72.96740480824229,
+          "z": 561.5183872375873,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6500000000001478
+        },
+        {
+          "id": 8,
+          "t": 326.05000000003986,
+          "nodo": "calle:-71314:530349",
+          "meta": "calle:-71221:528356",
+          "causa": "peatón 37",
+          "accion": "retroceso y enlace",
+          "x": -72.04567050604953,
+          "z": 529.1238330987785,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6500000000001478
+        },
+        {
+          "id": 14,
+          "t": 391.15000000005466,
+          "nodo": "calle:-55180:550824",
+          "meta": "calle:-225434:583221",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -56.05303128943047,
+          "z": 551.0697575040368,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.9000000000002046
+        },
+        {
+          "id": 112,
+          "t": 416.20000000006036,
+          "nodo": "calle:-228655:562800",
+          "meta": "calle:-156389:674541",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -229.25841219912857,
+          "z": 563.9280588501739,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7500000000001705
+        },
+        {
+          "id": 152,
+          "t": 416.20000000006036,
+          "nodo": "calle:-230080:563990",
+          "meta": "calle:-194737:651700",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -230.64980435292054,
+          "z": 564.4377365805129,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6500000000001478
+        },
+        {
+          "id": 80,
+          "t": 419.75000000006116,
+          "nodo": "calle:-241547:573101",
+          "meta": "calle:-126770:660200",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -241.39305905528823,
+          "z": 572.5079386185045,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6500000000001478
+        }
+      ],
+      "resueltas": 15,
+      "maxRecuperacion": 0.9000000000002046,
+      "total": 172,
+      "activos": 162,
+      "enCasa": 9,
+      "bloqueados": 0,
+      "sinDestino": 0,
+      "proximidad": 0,
+      "maximo": 2,
+      "tiempo": 432.00000000006395
+    },
+    {
+      "dia": 7,
+      "esperaMaximaPaso": 0,
+      "atascos": 0,
+      "residentesAntesDeLasCinco": 56,
+      "maxNoche": 52,
+      "contactos": 0,
+      "maxParado": 1,
+      "segundos": 87,
+      "colasCanceladas": 0,
+      "agotadas": 0,
+      "alternativas": 9,
+      "semaforos": 0,
+      "entradas": 0,
+      "salidas": 0,
+      "conversaciones": 12,
+      "viajes": 835,
+      "capilla": 0,
+      "bucles": 0,
+      "regresos": 809,
+      "desvios": 13,
+      "fallos": 0,
+      "esperasLargas": 16,
+      "recogidas": 1,
+      "asientos": 2,
+      "causas": [
+        {
+          "id": 11,
+          "t": 29.90000000000029,
+          "nodo": "calle:-72754:590960",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -72.60884080508522,
+          "z": 591.0095976933388,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.70000000000001
+        },
+        {
+          "id": 10,
+          "t": 29.95000000000029,
+          "nodo": "calle:-74290:592240",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -73.55091055885586,
+          "z": 592.1659314888431,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.70000000000001
+        },
+        {
+          "id": 14,
+          "t": 105.49999999999615,
+          "nodo": "calle:-55180:550824",
+          "meta": "calle:-66272:767744",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -55.92597102444997,
+          "z": 551.0339847621362,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 96,
+          "t": 111.24999999999582,
+          "nodo": "calle:-23052:668690",
+          "meta": "calle:-17535:744445",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -22.604303402459884,
+          "z": 669.1875182124738,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 152,
+          "t": 121.94999999999521,
+          "nodo": "calle:-230080:563990",
+          "meta": "calle:-185212:685565",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -230.2074451780577,
+          "z": 564.8820711036497,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6999999999999602
+        },
+        {
+          "id": 29,
+          "t": 185.15000000000785,
+          "nodo": "calle:-60904:551333",
+          "meta": "calle:-58996:551163",
+          "causa": "sin progreso",
+          "accion": "retroceso y enlace",
+          "x": -60.19098162143692,
+          "z": 550.8938229898569,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7000000000001592
+        },
+        {
+          "id": 75,
+          "t": 185.15000000000785,
+          "nodo": "calle:-58996:551163",
+          "meta": "calle:-62811:551502",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -58.853027386936475,
+          "z": 551.5119024063567,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7000000000001592
+        },
+        {
+          "id": 14,
+          "t": 246.85000000002188,
+          "nodo": "calle:-55180:550824",
+          "meta": "calle:-225434:583221",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -55.48126009701822,
+          "z": 550.9087801654842,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7000000000001592
+        },
+        {
+          "id": 41,
+          "t": 271.1500000000274,
+          "nodo": "calle:-51000:575000",
+          "meta": "calle:-66137:763822",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -51.16698524947634,
+          "z": 574.6178146021888,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6500000000001478
+        },
+        {
+          "id": 10,
+          "t": 320.5500000000386,
+          "nodo": "calle:-72820:560550",
+          "meta": "calle:-73739:580356",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -72.96740480824229,
+          "z": 561.5183872375873,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6500000000001478
+        },
+        {
+          "id": 8,
+          "t": 326.05000000003986,
+          "nodo": "calle:-71314:530349",
+          "meta": "calle:-71221:528356",
+          "causa": "peatón 37",
+          "accion": "retroceso y enlace",
+          "x": -72.04567050604953,
+          "z": 529.1238330987785,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6500000000001478
+        },
+        {
+          "id": 14,
+          "t": 391.15000000005466,
+          "nodo": "calle:-55180:550824",
+          "meta": "calle:-225434:583221",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -56.05303128943047,
+          "z": 551.0697575040368,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.9000000000002046
+        },
+        {
+          "id": 112,
+          "t": 416.20000000006036,
+          "nodo": "calle:-228655:562800",
+          "meta": "calle:-156389:674541",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -229.25841219912857,
+          "z": 563.9280588501739,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.7500000000001705
+        },
+        {
+          "id": 152,
+          "t": 416.20000000006036,
+          "nodo": "calle:-230080:563990",
+          "meta": "calle:-194737:651700",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -230.64980435292054,
+          "z": 564.4377365805129,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6500000000001478
+        },
+        {
+          "id": 80,
+          "t": 419.75000000006116,
+          "nodo": "calle:-241547:573101",
+          "meta": "calle:-126770:660200",
+          "causa": "sin progreso",
+          "accion": "desvío al destino",
+          "x": -241.39305905528823,
+          "z": 572.5079386185045,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 0.6500000000001478
+        },
+        {
+          "id": 8,
+          "t": 472.7000000000732,
+          "nodo": "calle:-71314:530349",
+          "meta": "calle:-71221:528356",
+          "causa": "sin progreso",
+          "accion": "ceder y reorientarse",
+          "x": -72.04468194778727,
+          "z": 529.0827473829073,
+          "intentos": 1,
+          "resolucion": "avance",
+          "segundos": 1.350000000000307
+        }
+      ],
+      "resueltas": 16,
+      "maxRecuperacion": 1.350000000000307,
+      "total": 172,
+      "activos": 28,
+      "enCasa": 143,
+      "bloqueados": 0,
+      "sinDestino": 0,
+      "proximidad": 0,
+      "maximo": 1,
+      "tiempo": 504.0000000000803
+    }
+  ],
+  "esperaPaso": 0,
+  "maxPaso": 0,
+  "dt": 0.05,
+  "recargas": 7,
+  "bytes": 332780,
+  "animos": {
+    "Motivado": 20736,
+    "Tranquilo": 7690,
+    "Feliz": 58262
+  },
+  "actividades": {
+    "En camino": 35191,
+    "Entrada": 1873,
+    "Conduciendo": 352,
+    "Durmiendo": 15850,
+    "Esperando": 17,
+    "Descanso": 541,
+    "Desayunando": 1572,
+    "Aseo": 799,
+    "Descansando": 26925,
+    "Conversando": 137,
+    "Comiendo": 1441,
+    "Trabajo": 129,
+    "Salida": 1448,
+    "Terraza": 124,
+    "Paseo": 1,
+    "Estudiando": 74,
+    "Trabajando": 204,
+    "De visita": 10
+  },
+  "pares": 8,
+  "vuelven": 171,
+  "salto": 0,
+  "maxPasos": 0.1415232000000556,
+  "contactos": 0,
+  "muestra": 504,
+  "maxParado": 1,
+  "alarmas": [],
+  "trafico": {
+    "entradas": 170,
+    "perdidos": 0,
+    "aparcamientos": 1,
+    "recogidas": 1,
+    "bucles": 0,
+    "alertas": 0,
+    "servicios": 1,
+    "reacciones": 1,
+    "maxCola": 0.05,
+    "atasco": 0,
+    "huérfanos": 0
+  },
+  "salidas": 110,
+  "segundos": 87.22703004700001
+}
