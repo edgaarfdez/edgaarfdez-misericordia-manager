@@ -507,6 +507,7 @@ export function world(canvas, onSelect, marker) {
       persp = modoCamara !== 'iso' && !menu && !inside,
       e = persp ? now.elev : Math.max(.22, now.elev),
       requested = now.v * (height < 500 ? 1.11 : 1) * Math.max(1, 1.03 / aspect);
+    city.horizonte.visible=persp   // relieve del IGN alrededor del mapa: solo a pie de calle
     const shift = menu && aspect > 1 ? -0.115 * aspect : 0;
     bias += reduce
       ? targetBias - bias
@@ -531,7 +532,7 @@ export function world(canvas, onSelect, marker) {
     camera.updateProjectionMatrix();camera.updateMatrixWorld();
     activa=camera
     if(persp&&a41&&!a41.acabada)activa=a41.camara
-    else if(persp&&ojo41){const c=lente.camara,o=ojo41;c.position.set(o.x,o.y,o.z);c.fov=o.fov||60;c.aspect=aspect;c.near=.08;c.far=2600;c.lookAt(o.u,o.k,o.w);c.updateProjectionMatrix();c.updateMatrixWorld();activa=c}
+    else if(persp&&ojo41){const c=lente.camara,o=ojo41;c.position.set(o.x,o.y,o.z);c.fov=o.fov||60;c.aspect=aspect;c.near=.08;c.far=14000;c.lookAt(o.u,o.k,o.w);c.updateProjectionMatrix();c.updateMatrixWorld();activa=c}
     else if(persp){lente.colocar(modoCamara==='tercera'?'calle':modoCamara,{x:f.x,y:now.y,z:f.z,v:now.v,a,e,aspect,dt});activa=lente.camara}
     const chapelOpen=roofs.activo("capilla")
     for(const [key,depth] of [["ArcoEntrada",2.65],["ArcoAltar",-3.6]]){

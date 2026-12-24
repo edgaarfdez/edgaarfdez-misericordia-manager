@@ -1,7 +1,8 @@
 // Aceras de la villa (0.39). Datos: real/fuente/aceras.py y marcas.py. Cada calle lleva su pavimento y su despiece
 // girado; el bordillo es una pieza de 15 cm con canto achaflanado, juntas cada metro, rigola y vados reales.
-import datos from './aceras40.json'
-import marcas from './marcas40.json'
+// Fase II (0.42): dentro de su ámbito el suelo lo dibuja fase2/suelo42.js; aquí llega ya recortado
+import datos from '../fase2/aceras42.json'
+import marcas from '../fase2/marcas42.json'
 import {point} from '../viarioP0'
 import {CAIDA} from './ambito40'
 const COLOR={losa_gris:0x9c9a96,bicolor:0xa19c97,losa_vial:0x94938f,hidraulica:0x8d8c89,losa_casco:0xb4b0a7,adoquin:0x85837f}
@@ -39,7 +40,7 @@ export function aceras40(b,bor=b,asiento=()=>0){
   const k=COLOR[datos.materiales[m]]
   for(let i=0;i<v.length;i+=9)pega(b,[[v[i],v[i+1],v[i+2]],[v[i+3],v[i+4],v[i+5]],[v[i+6],v[i+7],v[i+8]]],k)
  }
- datos.calzada.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)pega(b,[[v[i],v[i+1],61],[v[i+2],v[i+3],61],[v[i+4],v[i+5],61]],c?0x85837f:0x55595e)})
+ datos.calzada.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)pega(b,[[v[i],v[i+1],61],[v[i+2],v[i+3],61],[v[i+4],v[i+5],61]],c?0x85837f:0x767470)})
  for(const [cerrado,rigola,v] of datos.bordillos){
   const n=v.length/3,q=i=>[v[i*3],v[i*3+1]],N=[]
   // normal interior (hacia la acera) a inglete en cada vértice

@@ -71,7 +71,7 @@ export function explanada40(b,detalle=true){
  // --- Postes y farolas ---
  posteAlto(b,-98.8,hF(-98.8),505.2,{a:-.9});posteAlto(b,-78.4,-.05,503.1,{focos:2,alto:8.2,a:.7});posteAlto(b,-131.8,-.93,505.3,{a:-1.2})
  for(const [x,z,a] of [[-104.6,482.4,1.2],[-88,483.2,1.6]]){prisma(b,x,z,[[-1.07,.12],[-.9,.075],[4.7,.05],[4.72,.02]],0x565c60);caja(b,x+Math.cos(a)*.45,4.62,z+Math.sin(a)*.45,1.2,.07,.26,0x565c60,a,false);caja(b,x+Math.cos(a)*.7,4.605,z+Math.sin(a)*.7,.55,.012,.2,0xffe6bc,a,false)}
- for(const x of [-124,-112,-90,-77]){const z=muelle(x)+1,y=base(x,z);prisma(b,x,z,[[y,.17],[y+.42,.15],[y+.5,.075],[y+1.5,.05],[y+3.1,.045],[y+3.2,.09]],0x2c3135);for(const [h,w,k] of [[3.2,.2,0x2c3135],[3.26,.3,0xffefc9],[3.64,.42,0x2c3135],[3.7,.14,0x2c3135]])caja(b,x,y+h,z,w,k===0xffefc9?.38:.07,w,k)}
+ // 0.42: se retiran los cuatro faroles del pretil; Street View (ago 2026) no los muestra
 }
 // Suelo de paso: cota real sobre terrazas y rampa, para quien consulte transitable()
 export const cotaExplanada=(x,z)=>suelo(x,z)

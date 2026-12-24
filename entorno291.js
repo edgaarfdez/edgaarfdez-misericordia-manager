@@ -4,7 +4,7 @@ export const pasos291=[
   [-60.09,5.59,Math.atan2(32.06,81.18),6],
   [-109.67,23.07,Math.atan2(2,43.36),8.3]
 ]
-const firme=0x55595e, pintura=0xf3efe0, losa=0xcbbfac, granito=0xded6c4
+const firme=0x767470, pintura=0xf3efe0, losa=0xcbbfac, granito=0xded6c4
 const A=[-42.1,22.35],B=[-21.45,27.7], ang=Math.atan2(B[1]-A[1],B[0]-A[0])
 const diametro=8.2
 const anillo=r=>[A,B].flatMap(([x,z],k)=>Array.from({length:17},(_,j)=>{

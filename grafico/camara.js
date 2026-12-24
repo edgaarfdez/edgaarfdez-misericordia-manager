@@ -27,7 +27,7 @@ export function crearLente({suelo,limite}){
    libre=r<libre?r:Math.min(r,libre+(r-libre)*(1-Math.exp(-(dt||.05)*5))) // entra de golpe, se aleja suave
    if(!calle)libre=r
    c.position.copy(objetivo).addScaledVector(d,libre);c.position.y=Math.max(c.position.y,suelo(c.position.x,c.position.z)+.4)
-   c.lookAt(objetivo);c.near=T.MathUtils.clamp(libre*.05,.12,8);c.far=2600;c.updateProjectionMatrix();c.updateMatrixWorld()
+   c.lookAt(objetivo);c.near=T.MathUtils.clamp(libre*.05,.12,8);c.far=14000;c.updateProjectionMatrix();c.updateMatrixWorld()
    return {objetivo,distancia:libre}
   }}
 }
