@@ -20,9 +20,11 @@ import {viejo41,mar41,tierra41,asiento41} from './mise41/ambito41'
 import {orilla41} from './mise41/orilla41'
 import {aceras40,giro40} from './real/aceras40'
 import {explanada40} from './real/explanada40'
+import {explanadas41} from './real/explanadas41'
 import {fueraExplanada,JARDIN} from './real/ambito40'
 import {praza40,enPlaza} from './real/praza40'
 import {singular40} from './real/singular40'
+import {singular41,SINGULARES41} from './real/singular41'
 import {casa14,coronacion} from './marina14'
 import {radial} from './landro'
 import {ria31,ponte,masonry} from './landro'
@@ -270,8 +272,10 @@ function base() {
   const bord=bor.mesh();bord.name='Bordillos_reales';bord.userData.suelo='aceras40';bord.castShadow=false;surface.add(sectorizar(bord,30))
   const calles40=pav.mesh();calles40.name='Aceras_reales';calles40.userData.suelo='aceras40';calles40.castShadow=false;surface.add(sectorizar(calles40,30))
   {const e=batch({contexto:'real'});e.flat(JARDIN,()=>.078,0x9a9994);const m=e.mesh();m.name='Enlosado_Noriega_Varela';m.userData.suelo='explanada40';m.castShadow=false;surface.add(sectorizar(m,24))}
+  {const e=batch({contexto:'real'});explanadas41(e);const m=e.mesh();m.name='Explanadas_supermercado_estacion';m.userData.suelo='aceras40';m.castShadow=false;surface.add(sectorizar(m,24))}
   {const e=batch({modelo:true,contexto:'real'});explanada40(e);const m=e.mesh();m.name='Explanada_Noriega_Varela';m.userData.suelo='explanada40';surface.add(sectorizar(m,24))}
   {const m=pz.mesh();m.name='Praza_Maior_monumento';m.userData.suelo='praza';surface.add(sectorizar(m,30))}
+  {const e=batch({modelo:true,contexto:'mise',inmueble:'singular41'});singular41(e);const m=e.mesh();m.name='Singulares_villa';surface.add(sectorizar(m,24))}
   {const e=batch({modelo:true,contexto:'real'});praza40(e);const m=e.mesh();m.name='Praza_Maior';m.userData.suelo='praza40';surface.add(sectorizar(m,24))}
   const firme=salida.mesh()
   firme.name='Enlace_Travesia'
@@ -440,6 +444,7 @@ function district(rows, nivel, suelto = false) {
     opciones.inmueble=id
     b.anchor(p?.length>2?rigidoEdificio(p,z,h):rigido(x,z));
     if(id==="219485064"){ameixoa(b,p,h,fine);continue}
+    if(SINGULARES41.has(id))continue                  // se dibujan una sola vez en Singulares_villa
     if(singular40(b,id,fine,nivel))continue
     if(estacion30(b,id,p,fine))continue
     if(id==='321495091')campo21(b,H,fine)
