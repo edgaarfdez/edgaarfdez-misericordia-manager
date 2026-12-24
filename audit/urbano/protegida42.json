@@ -1,6 +1,6 @@
 {
- "triangulos": 931632,
- "firma": "3d19ff3b25ec906e0476e8a7751f7e82647e1bb1f33e6966bd3cdf7f2af5d886",
+ "triangulos": 931652,
+ "firma": "9d949e5136213c0ee507fc3db26c31f89b7eec33d8786d34e93753c6cfaac444",
  "objetos": {
   "Horizonte_IGN/MeshStandardMaterial#ffffff": {
    "triangulos": 24,
@@ -39,8 +39,8 @@
    "firma": "c0290a19a213d5edc1af406f4a9bc6cd056f13d38ed3eddb9f826a361706963d"
   },
   "zona40/Viveiro_fase2/territorio38#ffffff": {
-   "triangulos": 4322,
-   "firma": "01643ea3dd43b56986dedaad389212c4b2de4413ae0317c9beda422d9743532e"
+   "triangulos": 4342,
+   "firma": "cd9f4c5d71ae78a6f054fbbd14f79e7eda22a44f0a896836271df07502bc7296"
   },
   "zona40/base/agua38#ffffff": {
    "triangulos": 12,
