@@ -1,3 +1,15 @@
+# Incidencias gráficas de 0.38.1-alpha.1
+
+Detalle en `docs-grafico/LIMITACIONES.md`.
+
+1. Alto no llega a 60 imágenes por segundo a resolución fija en la capilla ni en panorámica en un Mac M3. La resolución adaptable lo compensa.
+2. Santa María, San Francisco y Concepcionistas no tienen foco nocturno: falta una referencia verificada.
+3. Varias calles del casco quedan oscuras de noche porque el modelo no tiene farolas en ellas.
+4. Sin probar en móviles ni en tarjetas gráficas de PC.
+5. Los modelos de personas y vehículos desentonan a pie de calle.
+
+---
+
 # Incidencias de la candidata 0.37.0-alpha.1
 
 No fusionar aún. Consultar CURRENT_STATE.md y audit/evidencia37. Se conservan MOVILIDAD-03612.md y las notas previas.

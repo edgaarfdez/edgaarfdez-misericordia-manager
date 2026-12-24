@@ -85,6 +85,11 @@ const FRAG=/* glsl */`
     base=mix(base,base*vec3(.80,.86,.68),pared*norte*smoothstep(.55,.82,r2.r)*pie*.6);
     rug38=min(1.,rug38+.06*pie);
    }
+   if(P.y<-3.1&&(capa==1||capa==2||capa==10||capa==12)){
+    // Franja de marea en pilas y muros: piedra oscurecida y verdín, a la misma cota que en la versión anterior
+    float mz=1.-smoothstep(-4.21,-3.35,P.y+.065*sin(vUv38.x*8.)+(r2.g-.5)*.5);
+    base*=mix(vec3(1.),vec3(.50,.51,.44),mz);base=mix(base,vec3(.045,.055,.025),mz*smoothstep(.52,.78,r2.b)*.45);rug38=mix(rug38,rug38*.62,mz);
+   }
    if(capa==3||capa==4){ // liquen y verdín en cubiertas, por zonas
     float l=smoothstep(.60,.84,r1.g*.6+r2.b*.4);base=mix(base,mix(base*1.12,vec3(.24,.23,.13),.5),l*.30);
    }
