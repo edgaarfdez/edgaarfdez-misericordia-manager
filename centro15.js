@@ -417,26 +417,10 @@ export function praza(b,H){
   for(let i=0;i<v.length;i+=6)if(!enPlaza((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))b.tri(pt(i),pt(i+2),pt(i+4),losa(v,i,j))
  }
  // 0.25.0: posición del monumento según Google Maps (43.6624393, −7.5956267), al norte del centro de la plaza.
- const X=-38.1,Z=562.0,Y=H(Z),B=b.block,bronze=0x46534a
+ const X=-38.1,Z=562.0,B=b.block
  // Todas las piezas del bronce y el pedestal comparten la misma cota.
  b.anchor(rigido(X,Z))
- for(const [w,y,h,k] of [[3.52,-.17,.39,stone],[3.1,.22,.21,0xc3b59f],[2.65,.43,.32,stone],[2.2,.75,.22,0x94846f],[1.88,.97,2.52,0xac9d8b],[2.05,3.49,.18,0x958777],[2.27,3.67,.24,stone],[1.76,3.91,.16,bronze]])B(X,Y+y,Z,w,h,w,k)
- B(X,Y+1.6,Z-.96,.94,1.32,.08,bronze)
- // Silueta de la escultura de Pastor Díaz, con levita y libro.
- function lathe(cx,cz,rs,k){
-  for(let j=1;j<rs.length;j++)for(let m=0;m<10;m++){
-   const pt=(i,t)=>[X+cx+rs[i][1]*Math.cos(t*Math.PI/5),Y+rs[i][0],Z+cz+rs[i][2]*Math.sin(t*Math.PI/5)]
-   if(rs[j][1])b.quad(pt(j-1,m),pt(j,m),pt(j,m+1),pt(j-1,m+1),k);else b.tri(pt(j-1,m),pt(j,m),pt(j-1,m+1),k)
-  }
- }
- for(const s of [-1,1]){
-  B(X+.16*s,Y+4.07,Z+s*.11,.23,.14,.42,bronze)
-  lathe(.16*s,.1*s,[[4.16,.09,.11],[4.63,.119,.135],[5.16,.14,.17]],bronze)
-  lathe(.36*s,-.07,[[5.08,.078,.09],[5.42,.105,.15],[5.83,.11,.14],[5.92,.025,.02]],bronze)
- }
- lathe(0,.04,[[4.55,.39,.245],[5.19,.288,.19],[5.68,.342,.237],[5.87,.39,.202],[6,.113,.1],[6.06,.115,.1]],bronze)
- lathe(0,-.045,[[6,.086,.117],[6.11,.156,.186],[6.29,.185,.19],[6.42,.12,.15],[6.47,0,0]],bronze)
- B(X-.32,Y+5.09,Z-.24,.41,.09,.36,0x656354,.24)
+ // 0.42: el monumento a Pastor Díaz pasa a fase2/monumento42.js, medido en fotografías
  b.anchor()
  // 0.39: los cinco faroles que había aquí no existen (panorámica de 2018); la plaza se alumbra desde las fachadas.
  for(let x of []){

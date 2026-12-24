@@ -27,7 +27,7 @@
 3055615 0.5 e2bf86S w EPPE/gBBg/gVVg foto puerta=4a3a30
 3055617 0.2 b59f7cP m EE/bbb=/VVV foto
 3055618 0.2 efeee8- w PEED/G/G/G/G foto pb=4a3f38
-3055619 0.4 c2ad8aP w EPEEE/LLLLL/VgVgV/VVVVV foto marco=a8916c
+3055619 0.4 c2ad8aP w EPEEE/BBBBB/BgBgB/WWWWW foto reja=e9e8e2 ult=e4e2da marco=a8916c
 3055619 0.5 c2ad8aP w E/B/V/V foto
 3055620 0.2 c9b896P w VD/bb~/G foto
 3055621 0.1 eceae4S n VD/VV/B.B foto ? puerta=2c2a28

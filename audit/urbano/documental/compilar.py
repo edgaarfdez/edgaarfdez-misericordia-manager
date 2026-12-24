@@ -83,6 +83,19 @@ for a in lineas:
     e=sal.setdefault(i,dict(ref=ref,c=m,l=[],o=a[5]))
     if any(q['n']==n and q['j']==j for q in e['l']): aviso.append((a[0],a[1],'repetido'));continue
     e['l'].append(d)
+# 0.42: el granito del casco es menos amarillo de lo que se transcribió (fotografías CC BY-SA de la Porta de Carlos V y Street View).
+# Solo al sur de la ría (z > 500): la orilla de la Misericordia no cambia.
+import colorsys
+def granito(k,m=.55):
+    h,l,v=colorsys.rgb_to_hls((k>>16)/255,(k>>8&255)/255,(k&255)/255);return sum(round(c*255)<<d for c,d in zip(colorsys.hls_to_rgb(h,l,v*m),(16,8,0)))
+SUR={i for i,C in cuerpos.items() if all(q[1]>500 for r in C for q in r['p'])}
+for i,e in sal.items():
+    if i not in SUR: continue
+    for q in e['l']:
+        if q['a'] in 'PR': q['c']=granito(q['c'])
+        for m in ('marco','pb','zoc'):
+            if m in q and colorsys.rgb_to_hls((q[m]>>16)/255,(q[m]>>8&255)/255,(q[m]&255)/255)[2]>.12 and .05<colorsys.rgb_to_hls((q[m]>>16)/255,(q[m]>>8&255)/255,(q[m]&255)/255)[0]<.16: q[m]=granito(q[m])
+        if q['a'] in 'PSR' and 'marco' not in q: q['marco']=granito(0xb0a18a if q['a']=='S' else 0xa8967c)
 # Un color compartido por dos acabados impediría distinguir piedra, ladrillo y revoco: el segundo se desplaza 1/255 de azul.
 usos={}
 for e in sal.values():
