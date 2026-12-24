@@ -161,7 +161,7 @@ export function world(canvas, onSelect, marker) {
     now = { ...goal },
     ray = new T.Raycaster();
   // Consola de captura y diagnóstico: solo con #captura en la dirección
-  if(/captura|medir/.test(location.hash))window.__cap={T,scene,renderer,camera,get activa(){return activa},modo:m=>{modoCamara=m},goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake,ojo:p=>{ojo41=p;wake()},get tercera(){return tercera}}
+  if(/captura|medir/.test(location.hash))window.__cap={T,scene,renderer,camera,get activa(){return activa},modo:m=>{modoCamara=m},goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake,ojo:p=>{ojo41=p;wake()},get tercera(){return tercera},get vida(){return peaton}}
   function resize() {
     width = innerWidth;
     height = innerHeight;

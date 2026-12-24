@@ -9,7 +9,7 @@ for(const [k,l] of L){await p.pose(l);await p.asentar();fila('iso '+k,await medi
 if(!solo){await p.pose(PANORAMICA);await p.asentar();fila('iso panorámica',await medir(p,60))}
 await p.pose(LUGARES.plaza);await p.asentar();await p.aPie()
 for(const [k,l] of L){await p.pose(l,{modo:'pie'});await p.asentar();fila('pie '+k,await medir(p,n,"c.tercera.puntero;"))}
-if(!solo){ // travesía de extremo a extremo andando deprisa: carga de sectores
+if(!solo||o.includes('--travesia')){ // travesía de extremo a extremo andando deprisa: carga de sectores
  const via=[[0,16],[-20,120],[-64,310],[-64,490],[-71,530],[-51,575],[-31,612],[60,620]]
  await p.evaluate(v=>{window.__via=v},via);await p.pose({pie:[0,16,0]},{modo:'pie'});await p.asentar()
  fila('pie travesía',await medir(p,1200,"const v=__via,f=i/1200*(v.length-1),k=Math.floor(f),u=f-k,a=v[k],b=v[Math.min(k+1,v.length-1)];c.tercera.pos.set(a[0]+(b[0]-a[0])*u,c.suelo(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u),a[1]+(b[1]-a[1])*u)"))
