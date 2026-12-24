@@ -1,0 +1,87 @@
+[
+ {
+  "prueba": "Identificadores únicos",
+  "resultado": "correcto",
+  "detalle": "1059 identificadores; repetidos: []"
+ },
+ {
+  "prueba": "Campos obligatorios",
+  "resultado": "correcto",
+  "detalle": "celda, certeza, fuente y coordenadas en todos los elementos"
+ },
+ {
+  "prueba": "UTM y juego concuerdan",
+  "resultado": "correcto",
+  "detalle": "diferencia máxima 0.7 cm"
+ },
+ {
+  "prueba": "Las 64 cuadrículas constan",
+  "resultado": "correcto",
+  "detalle": "{'pendiente: falta ortofoto': 6, 'sin viario': 19, 'auditada': 26, 'parcial': 13}"
+ },
+ {
+  "prueba": "Plazas sin solape",
+  "resultado": "correcto",
+  "detalle": "0 parejas con más del 12 % de solape: []"
+ },
+ {
+  "prueba": "Pasos de peatones sin duplicar",
+  "resultado": "correcto",
+  "detalle": "34 pasos; solapes: []"
+ },
+ {
+  "prueba": "Ninguna plaza ocupa un paso",
+  "resultado": "correcto",
+  "detalle": "[]"
+ },
+ {
+  "prueba": "Franjas paralelas al tráfico y paso transversal",
+  "resultado": "correcto",
+  "detalle": "ángulo menor de 55° en: []"
+ },
+ {
+  "prueba": "Marcas asociadas a un carril",
+  "resultado": "correcto",
+  "detalle": "sin vía a menos de 14 m: []"
+ },
+ {
+  "prueba": "Los dos extremos de cada paso llegan a acera en el juego",
+  "resultado": "aviso",
+  "detalle": "31 de 34; revisar ['PP10', 'PP15', 'PP17']"
+ },
+ {
+  "prueba": "Plazas con vía de acceso",
+  "resultado": "correcto",
+  "detalle": "673 de 673; sin vía cercana en el juego: {}"
+ },
+ {
+  "prueba": "Ninguna señal sin verificar se instancia",
+  "resultado": "correcto",
+  "detalle": "81 propuestas, todas con instanciar=false"
+ },
+ {
+  "prueba": "GLB reimportados",
+  "resultado": "correcto",
+  "detalle": "120 archivos, 2.7 MB, 23428 triángulos de marcas; []"
+ },
+ {
+  "prueba": "Niveles de detalle decrecientes",
+  "resultado": "correcto",
+  "detalle": "[]"
+ },
+ {
+  "prueba": "Luces separadas por cabeza",
+  "resultado": "correcto",
+  "detalle": "cada estado tiene su nodo emisivo"
+ },
+ {
+  "prueba": "Apoyo sobre el suelo que dibuja el juego",
+  "resultado": "correcto",
+  "detalle": "12680 de 12746 muestras apoyadas (−0,5 a +6 cm). Las 66 restantes, máximo 17 cm, junto a bordillos"
+ },
+ {
+  "prueba": "Semáforos visibles desde el carril y la acera opuesta",
+  "resultado": "correcto",
+  "detalle": "20 de 20 líneas de visión libres; []"
+ }
+]
