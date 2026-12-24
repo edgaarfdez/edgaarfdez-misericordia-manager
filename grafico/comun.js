@@ -20,7 +20,9 @@ export const U={
  vista38:{value:new T.Vector4(1,60,1,1)},
  estacion38:{value:new T.Vector3(1,1,1)},
  sombraMovil38:{value:null},matMovil38:{value:new T.Matrix4()},pesoMovil38:{value:0},
- penumbra38:{value:1}
+ penumbra38:{value:1},
+ // profundidad de las dos cascadas solares, con comparación por hardware
+ cascada1_38:{value:null},cascada2_38:{value:null}
 }
 export const repartir=s=>{for(const k in U)s.uniforms[k]=U[k]}
 // Nivel de cada ajuste gráfico (0 bajo … 3 ultra). Lo cambia grafico/presets.js.

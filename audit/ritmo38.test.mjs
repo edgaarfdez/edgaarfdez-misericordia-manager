@@ -16,3 +16,6 @@ test('El dibujo a demanda y las pausas no se confunden con lentitud',()=>{
  const r=crearRitmo();let t=0;for(let i=0;i<500;i++){t+=90;r.medir(t,90,false)}assert.equal(r.escala,1)
  for(let i=0;i<200;i++){t+=900;r.medir(t,900,true)}assert.equal(r.escala,1)
 })
+test('Un tirón aislado de carga no reduce la resolución',()=>{
+ const r=crearRitmo();let t=0;for(let i=0;i<600;i++){const ms=i%12===0?150:16.7;t+=ms;r.medir(t,ms,true)}assert.equal(r.escala,1)
+})
