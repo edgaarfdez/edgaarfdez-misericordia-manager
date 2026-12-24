@@ -184,7 +184,7 @@
 3353936 0.5 a09078R w D.D./VVVV foto puerta=2e2a28
 3353937 0.7 e0dc7c- n VDV foto
 3353938 0.3 f0eee8- n DVDV/BBBB/BBBB foto
-3353939 0.8 cdb98a- m DE/bb=/bb= foto ?
+3353939 1.0 cdb98a- m DE/bb=/bb= foto ?
 3353940 0.3 e4e5e7- n EEE/WVW/WVW/WVW/WVW/WVW foto pb=8a8b8e
 3353940 0.2 e4e5e7- n EEEE/WVVW/WVVW/WVVW/WVVW/WVVW foto pb=8a8b8e
 3353942 0.2 efeeea- w EEEE/bbbb=/G/G foto ?
@@ -194,7 +194,7 @@
 3353946 0.2 b5a58cP w EE/bb=/G/G/G foto ? reja=e6e6e4
 3353947 0.4 cfd3da- w EEDE/WWWW/WVVW/WVVW/WVVW/WVVW foto pb=3a3836
 3353947 0.2 cfd3da- w E/W/B/B/B/B foto pb=3a3836
-3353948 0.3 efefee- n D/V/V foto ?
+3353948 1.2 efefee- n D/V/V foto ?
 3353949 0.6 b59a6cP w DK/VV/G/G foto puerta=e9e7e0
 3353950 0.3 d9d0bc- w ED/V./VV^/VV^/VV^ foto pb=6a6a90 marco=7fae6c
 3353951 0.3 b08a3a- w DE/W^/W^/W^ foto pb=d9d5cc marco=b08a3a
@@ -230,7 +230,7 @@
 3354306 0.2 e6e0d2S w E/B./G foto
 3354306 0.3 e6e0d2S w EDEDE/BVBVB/G foto ?
 3354309 0.3 d9d2c4S w E/VV/bb=/G foto
-3354310 0.6 c9a668P m DEED/BVVB/VAAV foto ?
+3354310 0.6 c9b68cP m DEED/BVVB/VAAV foto ?
 3354312 0.3 e9e4d8- w DE/G/G/G foto pb=9c8f7c
 3354313 0.1 eeede8- w EDE/G/G/G/G/G foto pb=6f6a64
 3354314 0.3 f0f0ec- n EEE/VVV/VVV/VVV/VVV foto
@@ -499,7 +499,7 @@
 3456315 0.2 b5a58cP m PV/bb=/bb= foto
 3456316 0.0 d9d2c4S a DE/VV/bb= foto alero=m
 3456317 0.1 d9d2c4S m VP/LL/bb= foto alero=m
-3456318 0.0 e6e4de- w EP/LL/bb~ foto puerta=4a2f26
+3456318 1.0 e6e4de- w EP/LL/bb~ foto puerta=4a2f26
 3456319 0.0 d9d2c4S g D/B~ foto
 3456320 0.0 d9d2c4S w DP/VV/VV foto
 3456321 0.0 d9d2c4S w PEV/VVV/VVV foto
@@ -620,7 +620,7 @@
 3352401:196529864 0.0 ebe9e2- w VDVV/V.WW/V.WW/V.WW foto pb=a89d86
 3352401:196529864 0.18 ebe9e2- w VVVDV/WVWVWV/WVWVWV/WVWVWV foto pb=a89d86
 3352402:196529871 0.4 dfbc62- w PEKEPEE/TVVTVVV/TVVTVVV/TVVTVVV/TVVTVVV foto pb=a39c8e
-3354311:195272453 0.7 b99c62P m EAE/BBB/VVV foto ?
+3354311:195272453 0.5 b3a27cP m EEAEE/BBBBB foto
 3354515:195272483 0.0 9a9282R n .P/V. foto ?
 3354521:195272502 0.4 f0eee6S m VVDEVP/VVVVVV/vvvvvv foto marco=a89368
 3354521:195272502 0.3 f0eee6S m VDV/VVV/vvv foto marco=a89368
@@ -632,7 +632,7 @@
 3452218:196529858 0.0 cdc3ae- n EPEEPE/WVWVVV/.X.X.X./.X.X.X./.X.X.X./.X.X.X./.X.X.X. foto
 3452218:196529858 0.1 cdc3ae- n P/V/X/X/X/X/X foto
 3452220:196864904 0.4 efefec- w PK/LL/gT foto zoc=8f9296 puerta=4a3026
-3452229:196864350 0.3 e3c64e- w EDVVK/VVWWV/VVWgV/VVWgV/VVWgV/VVWgV/.VV.. foto ? marco=ecd984
+3452229:196864350 3.4 e3c64e- w EDVVK/VVWWV/VVWgV/VVWgV/VVWgV/VVWgV/.VV.. foto ? marco=ecd984
 3452230:196864371 0.3 c9c8c2- w DD/VV/bb=/VV/VV/VV foto ? pb=6a655c
 3452235:321495094 0.0 bdbab2- n TEEE/WWWW foto marco=a9a69e
 3454104:194787254 0.0 f0ead4S w VVD/VV.V/bbb= foto alero=m marco=a39a88 puerta=e6e2d8

@@ -19,6 +19,9 @@ for k,v in json.load(open('tramos.json')).items():
     cuerpos.setdefault(k,[dict(p=r['p'],s=r['s'],h=r['h'],f='tramos') for r in v])
 for k,v in json.load(open('ribeira14.json'))['build'].items():
     if k!='151347627': cuerpos.setdefault(k,[dict(p=v['p'],s=v['s'],h=v['h'],f='ribeira14')])
+# 0.39: inmuebles partidos en cuerpos según el Catastro (audit/arquitectura/cuerpos.py)
+for k,v in json.load(open('cuerpos39.json')).items():
+    cuerpos[k]=[dict(p=r['p'],s=r['s'],h=r['h'],f='cuerpos39') for r in v]
 parcela={k:v[0][:7] for k,v in json.load(open('catastro39.json')).items()}
 porref=defaultdict(list)
 for i,c in ids.items():
@@ -79,6 +82,12 @@ for a in lineas:
     e=sal.setdefault(i,dict(ref=ref,c=m,l=[],o=a[5]))
     if any(q['n']==n and q['j']==j for q in e['l']): aviso.append((a[0],a[1],'repetido'));continue
     e['l'].append(d)
+# Un color compartido por dos acabados impediría distinguir piedra, ladrillo y revoco: el segundo se desplaza 1/255 de azul.
+usos={}
+for e in sal.values():
+    for q in e['l']:
+        t=q['a'] if q['a'] in 'PRL' else '-'
+        while usos.setdefault(q['c'],t)!=t: q['c']+=1 if q['c']&255<255 else -9
 # plantas por cuerpo: la foto manda si la fachada se ve entera y solo difiere en una planta del dato oficial
 disc=[]
 for i,e in sal.items():

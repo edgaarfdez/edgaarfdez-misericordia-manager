@@ -22,7 +22,7 @@ export function parcela(b,id,H,fine){
    for(const tri of tris)b.tri(...tri.map(k=>[face[k][0],top+face[k][2],face[k][1]]),PIZARRAS[+String(id).slice(-3)%4])
   }
   if(fine&&b.nivel===2){
-   const G=(j)=>describe(id,orden,j,generica&&s[j]?{t,h,L:1.4,s:s[j],c,step}:null)
+   const G=(j)=>describe(id,orden,j,generica&&s[j]?{t,h,L:1.4,previa:true,s:s[j],c,step}:null)
    cubierta(b,{p,s:s.map((v,j)=>v&&(v===2||G(j))?v:0),r,top,id,vuelo:p.map((_,j)=>/^G+[=~#]?$|\^/.test(G(j)?.f.at(-1)??'')?.82:.38),madera:G(s.indexOf(2))?.alero})
   }
   if(peak[2]>.85&&h>1&&!villa){

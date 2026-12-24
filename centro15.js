@@ -12,6 +12,8 @@ import casco from './fg18.json'
 import fg from './fg17.json'
 import {lotes,casaPraza,praza16} from './patrimonio16'
 import stock from './centro15.json'
+import partidos from './cuerpos39.json'
+const reales={...real,...partidos}
 const white=0xf9f6ec, stone=0xb3a38b, slate=0x46505a, iron=0x32363c, glass=0x3e5361
 export const signals={'1970232369':[53,524.12],'4512038535':[58,515.74],'7999569865':[70.1,530.38]}
 export function centro(b,id,H,fine){
@@ -20,8 +22,8 @@ export function centro(b,id,H,fine){
  if(id==='187975700'){muroValado(b,H,fine);return true}   // 0.25.0: muro, no vivienda
  if(id==='206371442'){quiosco(b);return true}               // 0.25.0: quiosco de música, no torre
  if(south[id]){if(id==='r8113888')lannion(b,H);const k=b.cota,filas=revisar(id,south[id]);for(const r of filas)cuerpo(b,id,H,fine,r,filas);b.anchor(k);return true}
- if(real[id]){
-  const k=b.cota,filas=revisar(id,real[id])
+ if(reales[id]){
+  const k=b.cota,filas=revisar(id,reales[id])
   for(const row of filas)cuerpo(b,id,H,fine,row,filas)
   b.anchor(k)
   if(id==='90000000008')prado(b,H)
@@ -48,7 +50,7 @@ function cuerpo(b,id,H,fine,part,cuerpos){
  }
  const pr=principal(p,s),generica=!(market||town||lib||['musica','muralla','anexo','nave'].includes(t)||id==='195272502'||casco[id]&&i===31)
  if(fine&&b.nivel===2&&t!=='muralla'&&!market){
-  const G=j=>describe(id,orden,j,generica&&s[j]?{t,h,L:1.4,s:s[j],c,step,pr:pr===j}:null)
+  const G=j=>describe(id,orden,j,generica&&s[j]?{t,h,L:1.4,previa:true,s:s[j],c,step,pr:pr===j}:null)
   cubierta(b,{p,s:s.map((v,j)=>v&&(v===2||G(j))?v:0),r,top,id,vuelo:p.map((_,j)=>/^G+[=~#]?$|\^/.test(G(j)?.f.at(-1)??'')?.82:.38),madera:G(s.indexOf(2))?.alero})
  }
  const wood=[7,14,18,44,55,98].includes(i)?0x714438:[16,37,48,69].includes(i)?0x3c5852:white

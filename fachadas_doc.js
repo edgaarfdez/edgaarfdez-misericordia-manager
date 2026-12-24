@@ -19,10 +19,13 @@ export function conDocumento(id,filas){
 // Las medianeras vistas no llevan el color de la fachada: en las fotos son enfoscado viejo, cemento o placa ondulada.
 // El tono concreto de cada una es una aproximación por época de construcción.
 const viejas=[0xcfcabc,0xc4beb0,0xd6d1c4,0xbdb7a8],nuevas=[0xc9c2ae,0xb7b7b1,0xd6cfba,0xc2bcab]
+// La piedra vista solo se da por buena en el frente que la foto enseña: los demás lados de esas casas van en revoco neutro (inferido).
+const REVOCO=0xe2ddd1
+const enPiedra=id=>{const l=datos[id]?.l;return !!l?.length&&l.every(q=>'PRL'.includes(q.a))}
 export function muro(id,n,j,c,s){
  const q=datos[id]?.l.find(q=>q.n===n&&q.j===j)
  if(q)return q.c
- return s===0?(ano(id)<1950?viejas:nuevas)[Number(id.replace(/\D/g,''))%4]:c
+ return s===0?(ano(id)<1950?viejas:nuevas)[Number(id.replace(/\D/g,''))%4]:enPiedra(id)?REVOCO:c
 }
 const PESO={E:1.25,K:1.35,W:1.15,T:1.2,D:1.05,R:1.3,'.':.85,v:.85}
 const ES_PUERTA=/[PDA]/
@@ -40,8 +43,9 @@ const inferidas=new Map()
 export function describe(id,n,j,g){
  const q=datos[id]?.l.find(e=>e.n===n&&e.j===j)
  if(q||!g?.s)return q
+ if(g.previa)return tipologia(id,g)   // consulta de la cubierta, sin el largo real: no se guarda
  const k=id+':'+n+':'+j
- if(!inferidas.has(k))inferidas.set(k,tipologia(id,g))
+ if(!inferidas.has(k))inferidas.set(k,tipologia(id,enPiedra(id)?{...g,c:REVOCO,t:g.t==='canteria'?'':g.t}:g))
  return inferidas.get(k)
 }
 describe.datos=datos

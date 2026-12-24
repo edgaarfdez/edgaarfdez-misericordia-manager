@@ -19,13 +19,13 @@ function perfil(r,g,b){
  }
  return v
 }
-// Fachadas que la documentación describe en piedra vista (P sillería, R mampostería) y nunca en revoco.
+// Fachadas que la documentación describe en piedra vista (P sillería, R mampostería, L ladrillo) y nunca en revoco.
 const piedra=new Map()
 {
  const revoco=new Set()
  for(const d of Object.values(fachadas))for(const l of d.l??[]){
   const c=l.c;if(c==null)continue
-  if(l.a==='P'||l.a==='R')piedra.set(c,l.a);else revoco.add(c)
+  if(l.a==='P'||l.a==='R'||l.a==='L')piedra.set(c,l.a);else revoco.add(c)
  }
  for(const c of revoco)piedra.delete(c)
 }
@@ -75,7 +75,7 @@ export function capaDe({r,g,b,ny,area,largo,sobre,contexto,tipo}){
  }
  if(ny<.5&&area>1.1){
   const doc=piedra.get(hex)
-  if(doc)return doc==='R'?N.mamposteria:N.silleria
+  if(doc)return doc==='R'?N.mamposteria:doc==='L'?N.ladrillo:N.silleria
  }
  if(petreo&&area<1.1)return N.granito
  if(v<.34&&s<.3)return N.metal
