@@ -44,7 +44,8 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   let j=0,k=0
   for(const p of gente.viviendas){
    p.abierta=Math.min(1,Math.max(0,(p.abierta||0)+(usando.has(p.id)?1:-1)*delta*1.9))
-   if(visible({x:p.x,z:p.z,y:p.q.y+1},3)){
+   // 0.39: las fachadas ya tienen su portal. Esta hoja animada solo se dibuja mientras un vecino la abre.
+   if(p.abierta&&visible({x:p.x,z:p.z,y:p.q.y+1},3)){
     puertas.instanceMatrix.array.set(matrices.subarray(k*64,k*64+64),j*64)
     puertas.instanceColor.array.set(tintas.subarray(k*12,k*12+12),j*12)
     if(p.abierta){
