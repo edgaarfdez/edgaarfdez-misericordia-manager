@@ -2,7 +2,7 @@
 import json, os, shutil, subprocess, sys
 A = os.path.dirname(os.path.abspath(__file__)); V2 = os.path.join(A, ".."); V1 = os.path.join(V2, "..", "01-movimiento-humano"); NG = os.path.join(V2, "..", "..", "assets", "nueva-generacion", "personas"); S = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(A, "publica")); T = ("hombre", "mujer", "robusto", "mayor", "mayora", "adolescente", "nino")
 shutil.rmtree(S + "/datos", ignore_errors=True); os.makedirs(S + "/datos/modelos", exist_ok=True); c = lambda a, b: (os.makedirs(os.path.dirname(f"{S}/datos/{b}"), exist_ok=True), shutil.copyfile(a, f"{S}/datos/{b}"))
-subprocess.run(["node_modules/.bin/esbuild", "laboratorio/lab.js", "--bundle", "--minify", "--format=iife", f"--outfile={S}/app.js", "--log-level=error"], cwd=V2, check=True, env={**os.environ, "NODE_PATH": os.path.abspath(V2 + "/node_modules")}); shutil.copyfile(A + "/index.html", S + "/index.html")
+subprocess.run(["node_modules/.bin/esbuild", "laboratorio/lab.js", "--bundle", "--minify", "--alias:three=" + os.path.abspath(V2 + "/node_modules/three"), "--format=iife", f"--outfile={S}/app.js", "--log-level=error"], cwd=V2, check=True, env={**os.environ, "NODE_PATH": os.path.abspath(V2 + "/node_modules")}); shutil.copyfile(A + "/index.html", S + "/index.html")
 P = json.load(open(NG + "/personas.json")); ropa = {}; [ropa.setdefault(d["talla"], []).append(k) for k, d in P.items() if d["clase"] == "conjunto"]; Q = {"MM-PRO-01": dict(talla="hombre")}; n = {}
 for k, d in P.items():
     if "-CAR-" not in k: continue
