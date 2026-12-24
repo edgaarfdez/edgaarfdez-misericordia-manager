@@ -1,0 +1,66 @@
+﻿cuadrícula,inmuebles,A,B,C,D,S,con incidencia de asiento,observación
+A1,13,6,4,0,0,3,1,
+A2,6,5,0,1,0,0,0,
+A3,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+A4,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+A5,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+A6,4,0,0,4,0,0,0,
+A7,1,0,0,1,0,0,0,
+A8,12,5,6,1,0,0,0,
+B1,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+B2,2,2,0,0,0,0,0,
+B3,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+B4,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+B5,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+B6,1,0,0,1,0,0,1,
+B7,4,1,1,1,1,0,0,
+B8,9,5,2,2,0,0,1,
+C1,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+C2,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+C3,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+C4,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+C5,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+C6,2,0,0,0,0,2,0,
+C7,4,1,2,0,1,0,1,
+C8,6,3,0,2,0,1,2,
+D1,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+D2,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+D3,1,0,0,1,0,0,0,
+D4,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+D5,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+D6,33,23,8,2,0,0,0,
+D7,8,6,1,1,0,0,2,
+D8,15,9,4,1,1,0,1,
+E1,1,0,0,0,0,1,1,
+E2,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+E3,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+E4,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+E5,6,3,2,1,0,0,0,
+E6,75,57,15,3,0,0,0,
+E7,93,56,19,17,1,0,1,
+E8,16,10,5,1,0,0,0,
+F1,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+F2,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+F3,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+F4,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+F5,18,8,7,2,0,1,0,
+F6,94,67,23,3,1,0,2,
+F7,31,22,7,2,0,0,0,
+F8,18,12,2,1,0,3,0,
+G1,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+G2,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+G3,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+G4,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+G5,41,24,15,1,1,0,0,
+G6,107,75,28,3,1,0,0,
+G7,63,37,22,1,1,2,2,
+G8,5,2,1,0,0,2,1,
+H1,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+H2,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+H3,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+H4,0,0,0,0,0,0,0,sin edificios en el inventario del juego
+H5,9,9,0,0,0,0,1,
+H6,15,12,1,1,1,0,0,
+H7,1,0,0,0,0,1,0,
+H8,1,0,0,0,0,1,0,
+borde,8,4,3,1,0,0,0,

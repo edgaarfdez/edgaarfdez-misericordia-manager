@@ -230,7 +230,7 @@
 3354306 0.2 e6e0d2S w E/B./G foto
 3354306 0.3 e6e0d2S w EDEDE/BVBVB/G foto ?
 3354309 0.3 d9d2c4S w E/VV/bb=/G foto
-3354310 0.6 c9b68cP m DEED/BVVB/VAAV foto ?
+3354310 0.6 c9b68cP m DVED/VLV~/VVV foto ?
 3354312 0.3 e9e4d8- w DE/G/G/G foto pb=9c8f7c
 3354313 0.1 eeede8- w EDE/G/G/G/G/G foto pb=6f6a64
 3354314 0.3 f0f0ec- n EEE/VVV/VVV/VVV/VVV foto
@@ -575,7 +575,7 @@
 2736724:327488758 0.2 ecebe6- w PV foto
 2736746:237997689 0.0 efeee6- w V.DVV/gWgWW foto
 2736749:198778975 2.6 d9ae40- w EP/WV/WV/WV/WV/WV foto
-2736750:198778982 9.7 dba01f- n ...D./G/G/G/G/G foto ? gal=2a3a36
+2736750:198778982 9.7 dba01f- n ...D./...../Bggg/Bggg/Bggg/Bggg foto ? gal=2b3236
 2736750:198778982 7.8 dba01f- n KD./VVVV/VVVV/VVVV/VVVV/VVVV foto ? reja=2a3a36
 2736750:198778982 1.5 dba01f- n ....K/vVvVvV/vVvVvV/vVvVvV/vVvVvV foto ?
 2736751:237997679 1.5 ece2c0- m AVK/.bbV=/WW foto ? puerta=7a4a2c
