@@ -7,8 +7,8 @@ from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 import shapely
 from py_straight_skeleton import compute_skeleton
-IDS=['195272453','195079963','195079965','196523785','196864348','196864350']
-# Descartados: 195079975 y 195080003 (la foto muestra seis plantas a la calle donde el Catastro da 4 y 1), 196484011 (huella dispar),
+IDS=['195272453','195079963','195079965','196523785','196864348']
+# Descartados: 196864350 (17 m de desnivel: el asiento de cada cuerpo no está documentado), 195079975 y 195080003 (la foto muestra seis plantas a la calle donde el Catastro da 4 y 1), 196484011 (huella dispar),
 # 194787244 y 195272523 (otro generador), 196526936 y 196865778 (este27, manzanas con patio).
 d=json.load(open(sys.argv[1]));cat=json.load(open('catastro39.json'));lad=json.load(open('lados.json'))
 src={}

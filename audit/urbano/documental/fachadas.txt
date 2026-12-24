@@ -632,7 +632,7 @@
 3452218:196529858 0.0 cdc3ae- n EPEEPE/WVWVVV/.X.X.X./.X.X.X./.X.X.X./.X.X.X./.X.X.X. foto
 3452218:196529858 0.1 cdc3ae- n P/V/X/X/X/X/X foto
 3452220:196864904 0.4 efefec- w PK/LL/gT foto zoc=8f9296 puerta=4a3026
-3452229:196864350 3.4 e3c64e- w EDVVK/VVWWV/VVWgV/VVWgV/VVWgV/VVWgV/.VV.. foto ? marco=ecd984
+3452229:196864350 0.3 e3c64e- w EDVVK/VVWWV/VVWgV/VVWgV/VVWgV/VVWgV/.VV.. foto ? marco=ecd984
 3452230:196864371 0.3 c9c8c2- w DD/VV/bb=/VV/VV/VV foto ? pb=6a655c
 3452235:321495094 0.0 bdbab2- n TEEE/WWWW foto marco=a9a69e
 3454104:194787254 0.0 f0ead4S w VVD/VV.V/bbb= foto alero=m marco=a39a88 puerta=e6e2d8
