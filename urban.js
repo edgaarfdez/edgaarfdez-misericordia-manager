@@ -109,8 +109,9 @@ export function batch(opciones = {}) {
   function tri(a, b, c, k) {
     if (!colors.has(k)) colors.set(k, new T.Color(k).toArray());
     const col = colors.get(k);
-    pos.push(...a, ...b, ...c);
-    rgb.push(...col, ...col, ...col);
+    pos.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+    const [cr, cg, cb] = col;
+    rgb.push(cr, cg, cb, cr, cg, cb, cr, cg, cb);
     if (exacto) exa[anc.length / 3] = true;
     if (typeof fijo === "function") anc.push(fijo(a[0], a[2]), fijo(b[0], b[2]), fijo(c[0], c[2]));
     else anc.push(fijo, fijo, fijo);
@@ -193,12 +194,10 @@ export function batch(opciones = {}) {
   // Huecos y zócalos calculados sobre la rasante real (asiento.js): se trasladan con su cuerpo tal cual.
   function asentados() {
     const P = [], C = [], n = anc.length / 3;
-    const anadir = (v, w) => { for (let k = 0; k < v.length; k++) { P.push(v[k]); C.push(w[k]) } };
     for (let t = 0, d = 0; t < n; t = d) {        // por tandas, conservando el orden de los triángulos
       while (d < n && !!exa[d] === !!exa[t]) d++;
-      const p = pos.slice(t * 9, d * 9), c = rgb.slice(t * 9, d * 9);
-      if (exa[t]) { for (let k = 1; k < p.length; k += 3) p[k] += anc[t * 3 + (k - 1) / 3]; anadir(p, c) }
-      else { const f = desplazar(p, c, anc.slice(t * 3, d * 3), ALT, opciones.huecos); anadir(f.pos, f.rgb) }
+      if (exa[t]) { for (let v = t * 3; v < d * 3; v++) { const i = v * 3; P.push(pos[i], pos[i + 1] + anc[v], pos[i + 2]); C.push(rgb[i], rgb[i + 1], rgb[i + 2]) } }
+      else { const f = desplazar(pos.slice(t * 9, d * 9), rgb.slice(t * 9, d * 9), anc.slice(t * 3, d * 3), ALT, opciones.huecos); for (let k = 0; k < f.pos.length; k++) { P.push(f.pos[k]); C.push(f.rgb[k]) } }
     }
     return { pos: P, rgb: C };
   }
@@ -414,7 +413,7 @@ export function gate(b) {
   m.rotation.y = -0.052;
   return m;
 }
-function district(rows, nivel) {
+function district(rows, nivel, suelto = false) {
   const fine=nivel>0,opciones={lote:true,nivel:+nivel}
   let b = batch(opciones),
     B = b.block;
@@ -531,7 +530,7 @@ function district(rows, nivel) {
     }
 
   }
-  const result=b.mesh();return result.geometry.attributes.position.count>1800?sectorizar(result,14):result;
+  const result=b.mesh();return !suelto&&result.geometry.attributes.position.count>1800?sectorizar(result,14):result;
 }
 export const ANCLAS = new Map();
 export function urban(scene) {
@@ -544,6 +543,22 @@ export function urban(scene) {
     active = new Map();
   // Solo guardar la variante alternativa de los últimos sectores visitados.
   const reserva=new Map()
+  // Detalle completo: la manzana se levanta edificio a edificio dentro del plazo de cada fotograma y se une al acabar.
+  // Mientras tanto sigue a la vista su versión anterior.
+  let obra=null
+  function montar(id,rows,plazo){
+    if(obra?.id!==id)obra={id,i:0,partes:[]}
+    do{obra.partes.push(district([rows[obra.i++]],2,true).geometry)}while(obra.i<rows.length&&performance.now()<plazo)
+    if(obra.i<rows.length)return null
+    const {partes}=obra,g=new T.BufferGeometry(),total=partes.reduce((a,q)=>a+q.attributes.position.count,0);obra=null
+    for(const k in partes[0].attributes){
+      const a=partes[0].attributes[k],v=new a.array.constructor(total*a.itemSize);let o=0
+      for(const q of partes){v.set(q.attributes[k].array,o);o+=q.attributes[k].array.length}
+      g.setAttribute(k,new T.BufferAttribute(v,a.itemSize,a.normalized))
+    }
+    const m=new T.Mesh(g,compartido38());m.userData.contexto='edificio';m.castShadow=m.receiveShadow=true;m.userData.altimetria=true
+    return total>1800?sectorizar(m,14):m
+  }
   function retirar(key,m){
     scene.remove(m)
     reserva.set(key+':'+m.userData.fine,m)
@@ -643,6 +658,9 @@ export function urban(scene) {
     const A=api.ajustes,plazo=A?.progresivo?performance.now()+A.progresivo:Infinity;api.pendiente=false
     // Las manzanas más próximas se generan primero; el resto entra en los fotogramas siguientes, sin parones
     const orden=A?.progresivo?[...tiles].sort((p,q)=>Math.hypot(p[1].x-x,p[1].z-z)-Math.hypot(q[1].x-x,q[1].z-z)):tiles
+    const mejoras=[]
+    const vestido=(m,t,fine)=>{if(fine&&((t.z>550&&t.x> -72&&t.x<270)||(t.x>70&&t.x<275&&t.z<120)))dress(m);if(fine)pizarra(m);m.userData.fine=fine;return m}
+    const poner=(key,m)=>{const old=active.get(key);if(old)retirar(key,old);scene.add(m);active.set(key,m);changed=true}
     for (let [key, t] of orden) {
       let dist = Math.hypot(t.x - x, t.z - z),
         old = active.get(key),
@@ -660,20 +678,24 @@ export function urban(scene) {
         continue;
       }
       if (old?.userData.fine === fine) continue;
+      // El detalle completo es siempre una mejora sobre algo ya visible: nunca deja un solar vacío mientras se levanta.
+      if (fine===2 && plazo<Infinity && !reserva.has(key+':2')) { mejoras.push([key,t]); if(old?.userData.fine===1)continue; fine=1 }
       if (performance.now() > plazo && !reserva.has(key+':'+fine)) { api.pendiente = true; continue }
       const id=key+':'+fine
       let m=reserva.get(id)
       if(m)reserva.delete(id)
       else{
-       m = district(t.rows, fine); if(fine&&((t.z>550&&t.x> -72&&t.x<270)||(t.x>70&&t.x<275&&t.z<120)))dress(m);
-       if(fine)pizarra(m)
-       m.userData.fine = fine
+       m = vestido(district(t.rows, fine), t, fine)
       }
-      if(old)retirar(key,old)
-      scene.add(m);
-      active.set(key, m);
-      changed = true;
+      poner(key,m)
     }
+    if(mejoras.length){
+      if(!api.pendiente&&performance.now()<plazo){
+        const [key,t]=mejoras.find(([k])=>obra?.id===k)??mejoras[0],m=montar(key,t.rows,plazo)
+        if(m){poner(key,vestido(m,t,2));mejoras.length--}
+      }
+      if(mejoras.length)api.pendiente=true
+    }else obra=null
     return changed;
   }
   // Interior recorrible de Santa María do Campo (se crea al entrar por primera vez).
