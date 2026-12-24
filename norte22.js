@@ -1,5 +1,7 @@
 import { rigido } from './altimetria'
 import {asentar,frente,zocaloCalle,umbral} from './asiento'
+import {documentada,muroPropio,describe,muro} from './fachadas_doc'
+import {cubierta,remates,vuelos,PIZARRAS} from './constructivo'
 import D from './norte22.json'
 import {ShapeUtils,Vector2} from 'three'
 const glass=0x456175,white=0xf2eee3,iron=0x454947,stone=0xb3a99a
@@ -8,9 +10,9 @@ function roof(b,row,i,fine){
  const {r,y}=row
  for(const [j,F] of r.entries()){
   const p=F.map(([x,z,d])=>[x,y+d,z])
-  const color=i===8?0xb9bdb6:i===5?[0x82858a,0x999994,0x73767a][j%3]:i===18?0x72787e:[0x535964,0x666970,0x596171][j%3]
+  const color=i===8?0xb9bdb6:i===5?[0x82858a,0x999994,0x73767a][j%3]:i===18?0x72787e:PIZARRAS[i%4]
   for(const tri of ShapeUtils.triangulateShape(F.map(([x,z])=>new Vector2(x,z)),[]))b.tri(...tri.map(k=>p[k]),color)
-  if(fine)F.forEach(([x,z,d],k)=>{
+  if(fine&&b.nivel!==2)F.forEach(([x,z,d],k)=>{
    const [u,v,h]=F[(k+1)%F.length]
    if(d<.05||h<.05||x>u||Math.abs(d-h)>.04||Math.hypot(u-x,v-z)<.6)return
    b.block((x+u)/2,y+d-.045,(z+v)/2,Math.hypot(u-x,v-z),.115,.17,0x4b525b,Math.atan2(v-z,u-x))
@@ -37,6 +39,8 @@ export function norte(b,id,H,fine,part='todo'){
   const paso=i===5?3.12:i===18?2.9:i===7?3.3:3
   if(i!==17&&i!==11&&i!==13)asentar(b,id,filas[orden],filas,f=>f.y-paso*f.h,paso)
   if(part!=='fachada')roof(b,row,i,fine)
+  const G=j=>describe(id,orden,j,null)
+  if(fine&&b.nivel===2&&part!=='fachada')cubierta(b,{p:row.s.map(([x,z])=>[x,z]),s:row.s.map((e,j)=>G(j)||e[4]===2?1:0),r:row.r,top:row.y,id,vuelo:vuelos(row.s.length,G)})
   if(part==='cubierta')continue
   const {s,h,y}=row
   let entry=s.reduce((best,e,j)=>e[4]===2&&(best<0||length(e)>length(s[best]))?j:best,-1)
@@ -51,7 +55,8 @@ export function norte(b,id,H,fine,part='todo'){
    const F=frente(b,x,z,u,v,y-step*h,step,h),floor=F.g
    const wall=colors[i],trim=i===0?0x965341:i===1?0x344c79:i===5?0x914f45:i===15?0xf0d2b6:0xe9e5d9
    const top=i===17?floor(L/2)+2.25:y
-   b.quad([x,H(z)-.23,z],[u,H(v)-.23,v],[u,top,v],[x,top,z],wall)
+   if(!muroPropio(b,id,orden,j,null,fine))b.quad([x,H(z)-.23,z],[u,H(v)-.23,v],[u,top,v],[x,top,z],muro(id,orden,j,wall,i===17||i===5?1:side))
+   if(documentada(b,id,orden,j,{pt:P,F,L,h,step,top,a},fine)){if(fine)remates(b,P,F,L,top,G(j),true);continue}
    if(!side||L<.45)continue
    if(i===17||i===11||i===13){
     B(L/2,top-.12,0,L,.14,.29,0x7d786b)

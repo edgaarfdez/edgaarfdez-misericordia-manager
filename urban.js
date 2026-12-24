@@ -1,3 +1,4 @@
+import {rotulos} from './rotulos39'
 import {vestir,usarSuelo} from './grafico/superficies'
 import {extraerCopas} from './grafico/copas.mjs'
 import {material38,compartido38} from './grafico/material'
@@ -202,7 +203,7 @@ export function batch(opciones = {}) {
     return { pos: P, rgb: C };
   }
   const anchor = (v = NaN) => { fijo = v; };
-  return { tri, quad, flat, block, mesh, anchor, exacto: (v) => { exacto = v }, get cota() { return fijo } };
+  return { nivel: opciones.nivel ?? 0, tri, quad, flat, block, mesh, anchor, exacto: (v) => { exacto = v }, get cota() { return fijo } };
 }
 function base() {
   let b = batch({ huecos: HUECOS, jardin:true });
@@ -413,8 +414,8 @@ export function gate(b) {
   m.rotation.y = -0.052;
   return m;
 }
-function district(rows, fine) {
-  const opciones={lote:true}
+function district(rows, nivel) {
+  const fine=nivel>0,opciones={lote:true,nivel:+nivel}
   let b = batch(opciones),
     B = b.block;
   for (let [id, p, x, z, h, f, t, name] of rows) {
@@ -536,6 +537,7 @@ export const ANCLAS = new Map();
 export function urban(scene) {
   const api = { ajustes: null, pendiente: false }
   let zoomBridge;const coast=new Map()
+  const letreros=rotulos();if(letreros)scene.add(letreros)
   const zona=barrio(scene,batch);
   const tiles = new Map(),
     fixed = [],
@@ -637,13 +639,18 @@ export function urban(scene) {
     if(zoomBridge)zoomBridge.visible=high
     fixed[1].visible=visible&&!high
     let changed = false;
+    if(letreros)letreros.visible=v<230&&level>0
     const A=api.ajustes,plazo=A?.progresivo?performance.now()+A.progresivo:Infinity;api.pendiente=false
     // Las manzanas más próximas se generan primero; el resto entra en los fotogramas siguientes, sin parones
     const orden=A?.progresivo?[...tiles].sort((p,q)=>Math.hypot(p[1].x-x,p[1].z-z)-Math.hypot(q[1].x-x,q[1].z-z)):tiles
     for (let [key, t] of orden) {
       let dist = Math.hypot(t.x - x, t.z - z),
         old = active.get(key),
-        fine = A?.fino ? dist < A.fino[0] + (old?.userData.fine ? 30 : 0) && v < A.fino[1] + (old?.userData.fine ? 25 : 0) : dist < (level ? 118 : 85) + (old?.userData.fine ? 30 : 0) && v < (level ? 190 : 115) + (old?.userData.fine ? 25 : 0) + (level && dist<95 ? (95-dist)*.72 : 0);
+        medio = A?.fino ? dist < A.fino[0] + (old?.userData.fine ? 30 : 0) && v < A.fino[1] + (old?.userData.fine ? 25 : 0) : dist < (level ? 118 : 85) + (old?.userData.fine ? 30 : 0) && v < (level ? 190 : 115) + (old?.userData.fine ? 25 : 0) + (level && dist<95 ? (95-dist)*.72 : 0),
+        // Tercer nivel: volumen completo (huecos rehundidos, galerías, forja, aleros) solo en las manzanas próximas.
+        cerca = A?.fino ? A.fino[0] >= 1e4 ? [165, 240] : A.fino[0] < 100 ? null : [A.fino[0] * .4, A.fino[1] * .42] : level ? [80, 110] : null,
+        hist = old?.userData.fine === 2,
+        fine = !medio ? 0 : cerca && dist < cerca[0] + (hist ? 22 : 0) && v < cerca[1] + (hist ? 18 : 0) ? 2 : 1;
       if (dist > 135 + radius + (old ? 26 : 0)) {
         if (old) {
           retirar(key,old)

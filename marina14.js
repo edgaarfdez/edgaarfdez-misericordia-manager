@@ -1,12 +1,14 @@
 import ground from './viario18.json'
 import * as T from 'three'
 import {asentar,frente,zocaloCalle,umbral} from './asiento'
+import {documentada,muroPropio,describe,muro} from './fachadas_doc'
+import {cubierta,remates,vuelos,PIZARRAS} from './constructivo'
 import gis from './ribeira14.json'
 const white=0xf2eee3,blue=0x304550,metal=0x33403e,stone=0xaf9e87
 export function casa14(b,id,fine){
  const row=gis.build[id]
  if(!row)return false
- const {p,s,h,roof}=row,cruz=id==='151347627',muelle=id==='192763329',hall=cruz||muelle
+ const {p,s,roof}=row,h=describe.datos[id]?.h?.[0]??row.h,cruz=id==='151347627',muelle=id==='192763329',hall=cruz||muelle
  const c=({151347627:0xac6a51,192763329:0xe9e9dc,195272518:0xe6d6b8,196483977:0xeae3d5,196483981:0xb6a287,196484022:0xf2dcad,196484028:0xe7d8c6})[id]
  const H=cruz?4.7:muelle?6.6:h*3.08+.48
  // La Cruz Roja (orilla de la Misericordia) conserva íntegra su geometría anterior.
@@ -14,14 +16,18 @@ export function casa14(b,id,fine){
  if(libre)asentar(b,id,{p,s,h:hall?1:h},[{p,s,h:hall?1:h}],()=>0,step)
  roof.forEach((face,i)=>{
   const t=T.ShapeUtils.triangulateShape(face.map(([x,z])=>new T.Vector2(x,z)),[])
-  for(const f of t)b.tri(...f.map(k=>[face[k][0],H+face[k][2],face[k][1]]),cruz?0x924e39:muelle?0xabb1ac:0x454954+(i%3)*0x080808)
+  for(const f of t)b.tri(...f.map(k=>[face[k][0],H+face[k][2],face[k][1]]),cruz?0x924e39:muelle?0xabb1ac:PIZARRAS[i%4])
  })
+ const G=j=>describe(id,0,j,null)
+ if(fine&&b.nivel===2&&!hall)cubierta(b,{p,s:s.map((v,j)=>G(j)||v===2?1:0),r:roof,top:H,id,vuelo:vuelos(p.length,G)})
  p.forEach(([x,z],j)=>{
   const [u,v]=p[(j+1)%p.length],L=Math.hypot(u-x,v-z),a=Math.atan2(v-z,u-x)
   const pt=(l,y,d)=>[x+Math.cos(a)*l+Math.sin(a)*d,y,z+Math.sin(a)*l-Math.cos(a)*d]
   const panel=(l,y,d,w,h,k)=>b.quad(pt(l-w/2,y,d),pt(l+w/2,y,d),pt(l+w/2,y+h,d),pt(l-w/2,y+h,d),k)
   const box=(l,y,d,w,h,D,k)=>b.block(...pt(l,y,d),w,h,D,k,a)
-  panel(L/2,-.26,0,L,H+.26,c)
+  const F0=libre&&!hall&&L>.05?frente(b,x,z,u,v,0,step,h):null
+  if(!(F0&&L>1.3&&muroPropio(b,id,0,j,null,fine)))panel(L/2,-.26,0,L,H+.26,F0?muro(id,0,j,c,s[j]):c)
+  if(F0&&L>1.3&&documentada(b,id,0,j,{pt,F:F0,L,h,step,top:H,a},fine)){if(fine)remates(b,pt,F0,L,H,describe(id,0,j,null),true);return}
   if(!s[j])return
   const n=Math.max(1,Math.round(L/(hall?3.4:2.55))),w=L/n
   const F=libre?frente(b,x,z,u,v,0,step,hall?1:h):null

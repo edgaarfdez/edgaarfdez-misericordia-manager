@@ -3,6 +3,7 @@
 // Los lados sin descripción siguen con la tipología anterior del inventario.
 import datos from './fachadas_doc.json'
 import {umbral,zocaloCalle} from './asiento'
+import {detallada,tipologia,ano} from './constructivo'
 const granito=0xb3a38b,sombra=0x46505a
 const vidrio=[0x344651,0x556b77,0x45535d,0x40515f]
 export const documentado=id=>datos[id]
@@ -15,8 +16,15 @@ export function conDocumento(id,filas){
   return r
  })
 }
-export const muro=(id,n,j,c)=>datos[id]?.l.find(q=>q.n===n&&q.j===j)?.c??c
-const PESO={E:1.25,K:1.35,W:1.15,T:1.2,D:1.05,'.':.85,v:.85}
+// Las medianeras vistas no llevan el color de la fachada: en las fotos son enfoscado viejo, cemento o placa ondulada.
+// El tono concreto de cada una es una aproximación por época de construcción.
+const viejas=[0xcfcabc,0xc4beb0,0xd6d1c4,0xbdb7a8],nuevas=[0xc9c2ae,0xb7b7b1,0xd6cfba,0xc2bcab]
+export function muro(id,n,j,c,s){
+ const q=datos[id]?.l.find(q=>q.n===n&&q.j===j)
+ if(q)return q.c
+ return s===0?(ano(id)<1950?viejas:nuevas)[Number(id.replace(/\D/g,''))%4]:c
+}
+const PESO={E:1.25,K:1.35,W:1.15,T:1.2,D:1.05,R:1.3,'.':.85,v:.85}
 const ES_PUERTA=/[PDA]/
 // Filas de una fachada de h plantas; las plantas que la foto no aclara repiten la planta tipo.
 function plantas(q,h){
@@ -27,8 +35,20 @@ function plantas(q,h){
  }
  return f
 }
-export function documentada(b,id,n,j,g,fine){
+// Descripción del lado: la transcrita de foto o, si el generador lo pide (g.s), la que corresponde a su tipología.
+const inferidas=new Map()
+export function describe(id,n,j,g){
  const q=datos[id]?.l.find(e=>e.n===n&&e.j===j)
+ if(q||!g?.s)return q
+ const k=id+':'+n+':'+j
+ if(!inferidas.has(k))inferidas.set(k,tipologia(id,g))
+ return inferidas.get(k)
+}
+describe.datos=datos
+// Con detalle completo la fachada levanta su propio muro, con los huecos recortados: el generador no debe dibujarlo.
+export const muroPropio=(b,id,n,j,g,fine)=>!!(fine&&b.nivel===2&&describe(id,n,j,g))
+export function documentada(b,id,n,j,g,fine){
+ const q=describe(id,n,j,g)
  if(!q)return false
  const {pt,F,L,h,step,top}=g,y0=F.y(0),piedra=q.a==='P'||q.a==='S'||q.a==='R'
  const marco=q.marco??(q.a==='S'?0xb0a18a:q.a==='P'||q.a==='R'?0xa8967c:0xd9d3c6),madera=q.k,gal=q.gal??(q.k===0x6e4530||q.k===0x33343a?0xe9e6de:q.k)
@@ -37,6 +57,10 @@ export function documentada(b,id,n,j,g,fine){
  const rect=(l,y,d,w,hh,col)=>b.quad(pt(l-w/2,y,d),pt(l+w/2,y,d),pt(l+w/2,y+hh,d),pt(l-w/2,y+hh,d),col)
  // Planta que está a pie de calle en este frente.
  const base=Math.max(F.min,Math.min(h-1,F.calle(L/2,0))),filas=plantas(q,h-base)
+ if(fine&&b.nivel===2){
+  const ff=documentado(id)?.frente
+  return detallada(b,id,n,j,g,{...q,principal:ff?ff[0]===n&&ff[1]===j:q.tipo},filas,base)
+ }
  b.exacto(true)
  // Bajo de otro material
  if(q.pb!=null){
@@ -88,14 +112,14 @@ export function documentada(b,id,n,j,g,fine){
    const cal=F.calle(l),bajo=r===0
    if(!bajo&&f<cal||F.tapado(l,y+1))return
    // Un bajo cuya acera sube una planta se abre en la planta que da a la calle; en las puertas, siempre.
-   const fy=bajo&&(ES_PUERTA.test(c)||c==='K'||c==='E')?cal:f
+   const fy=bajo&&(ES_PUERTA.test(c)||c==='K'||c==='E'||c==='R')?cal:f
    if(bajo&&fy<cal)return
    const Y=y0+step*fy,tch=fy===h-1?top-.32:Y+step,vd=vidrio[(f+k+j)%4]
-   if(bajo&&'PDAKE'.includes(c)){
-    const aw=Math.min(w-.24,c==='P'?1.12:c==='D'?1.5:c==='A'?1.45:c==='K'?2.7:2.3)
-    const G=F.alta(l,aw),ht=Math.min(c==='E'?2.5:c==='K'?2.6:2.55,tch-.36-G-.05)
+   if(bajo&&'PDAKER'.includes(c)){
+    const aw=Math.min(w-.24,c==='P'?1.12:c==='D'?1.5:c==='A'?1.45:c==='K'?2.7:c==='R'?w-.55:Math.max(2.3,Math.min(w-.5,3.4)))
+    const G=F.alta(l,aw),ht=Math.min(c==='E'?2.5:c==='K'?2.6:c==='R'?2.95:2.55,tch-.36-G-.05)
     if(aw<.55||ht<1.7)return
-    const e=G+.05,col=c==='E'?vd:hoja,esPuerta=c!=='E'&&c!=='K'
+    const e=G+.05,col=c==='E'||c==='R'?vd:hoja,esPuerta='PDA'.includes(c)
     if(fine){rect(l,e-.06,.034,aw+(piedra?.46:.24),ht+(piedra?.3:.2),marco)}
     rect(l,e,.06,aw,ht,col)
     if(esPuerta){if(fine)umbral(b,box,pt,F,l,aw,e,id,granito);else entrada++}
@@ -116,7 +140,7 @@ export function documentada(b,id,n,j,g,fine){
      if(aw>1.25)rect(l,e,.078,.045,t,0x3a2e26)
      for(const s of aw>1.25?[-.25,.25]:[0])for(const [z,o] of [[.16,.74],[1.02,t-1.2]])if(o>.25)rect(l+s*aw,e+z,.07,aw*(aw>1.25?.34:.66),o,(hoja&0xfefefe)>>1)
     }
-    if(c==='A')arco(l,e+ht-.44,aw,.44,.082,piedra?marco:q.pb??q.c)
+    if(c==='A'||c==='R')arco(l,e+ht-.44,aw,.44,.082,piedra?marco:q.pb??q.c)
     return
    }
    if(c==='g'&&f>F.max){galeria(l,Math.min(w-.12,3.1),y,techo,Math.max(2,Math.round(Math.min(w-.12,3.1)/.72)));return}

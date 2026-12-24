@@ -1,5 +1,6 @@
 import {asentar,frente,zocaloCalle,umbral,cuerpos as revisar,principal} from './asiento'
-import {documentada,muro} from './fachadas_doc'
+import {documentada,muro,muroPropio,describe} from './fachadas_doc'
+import {cubierta,bajante,buhardillas,PIZARRAS} from './constructivo'
 import {fachadaCentro,retorno,lateralGaleria,losa} from './frentes30'
 import {rigido} from './altimetria'
 import {casa21,export21} from './chamorro'
@@ -43,7 +44,12 @@ function cuerpo(b,id,H,fine,part,cuerpos){
  for(const [j,face] of r.entries()){
   const vs=face.map(([x,z])=>new T.Vector2(x,z))
   for(const tri of T.ShapeUtils.triangulateShape(vs,[]))
-   b.tri(...tri.map(k=>[face[k][0],top+face[k][2]*(market?.45:1),face[k][1]]),[0x4c535e,0x59616a,0x535a61,0x434a52][(j+i)%4])
+   b.tri(...tri.map(k=>[face[k][0],top+face[k][2]*(market?.45:1),face[k][1]]),PIZARRAS[+String(id).slice(-3)%4])
+ }
+ const pr=principal(p,s),generica=!(market||town||lib||['musica','muralla','anexo','nave'].includes(t)||id==='195272502'||casco[id]&&i===31)
+ if(fine&&b.nivel===2&&t!=='muralla'&&!market){
+  const G=j=>describe(id,orden,j,generica&&s[j]?{t,h,L:1.4,s:s[j],c,step,pr:pr===j}:null)
+  cubierta(b,{p,s:s.map((v,j)=>v&&(v===2||G(j))?v:0),r,top,id,vuelo:p.map((_,j)=>/^G+[=~#]?$|\^/.test(G(j)?.f.at(-1)??'')?.82:.38),madera:G(s.indexOf(2))?.alero})
  }
  const wood=[7,14,18,44,55,98].includes(i)?0x714438:[16,37,48,69].includes(i)?0x3c5852:white
  if(row.hole)row.hole.forEach(([x,z],j)=>{
@@ -58,8 +64,9 @@ function cuerpo(b,id,H,fine,part,cuerpos){
   const band=(y,d,hh,col)=>box(L/2,y,d/2,L,hh,d,col)
   const bottom=Math.min(H(z),H(v))-.27
   const F=frente(b,x,z,u,v,suelo0,step,h)
-  const body=market?0x96baba:lib?0xc1ac8e:muro(id,orden,j,c)
-  b.quad(pt(0,bottom,0),pt(L,bottom,0),pt(L,top,0),pt(0,top,0),body)
+  const body=market?0x96baba:lib?0xc1ac8e:muro(id,orden,j,c,generica?s[j]:1)
+  const g0=generica?{t,h,L,s:s[j],c,step,pr:pr===j}:null
+  if(!(s[j]&&L>=1.3&&!market&&muroPropio(b,id,orden,j,g0,fine)))b.quad(pt(0,bottom,0),pt(L,bottom,0),pt(L,top,0),pt(0,top,0),body)
   if(market){
    const burgundy=0x5d3632, trim=0xece9df
    band(top-.26,.38,.26,trim);band(top,.58,.14,slate)
@@ -87,7 +94,10 @@ function cuerpo(b,id,H,fine,part,cuerpos){
    box(L/2,y+3.68,.36,W+.82,.24,.84,trim)
    return
   }
-  if(documentada(b,id,orden,j,{pt,F,L,h,step,top,a},fine))return
+  if(s[j]&&L>=1.3&&documentada(b,id,orden,j,{...g0,pt,F,L,h,step,top,a},fine)){
+   if(fine&&b.nivel===2&&s[j]===2&&L>2.2){bajante(b,pt,F,.14,top);const m=describe(id,orden,j,null)?.mans;if(m)buhardillas(b,pt,F,L,top,m,describe(id,orden,j,null))}
+   return
+  }
   if(id==="195272502"&&j===4){casaPraza({L,H,rect,box,band,top});return}
   if(t==='musica'){
    if(!fine){for(let f=0;f<h;f++) {const y=top-(h-f)*step;rect(L/2,y,.04,L,.25,0xf3e7d8);for(let m=0;m<6;m++){const l=L*(m+.5)/6;rect(l,y+.31,.04,2,2.88,0xf3e7d8);rect(l,y+.49,.08,1.58,2.47,iron)}}return}

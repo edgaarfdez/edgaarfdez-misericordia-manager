@@ -1,6 +1,7 @@
 import lotes from './siete.json'
 import {asentar,frente,zocaloCalle,umbral,cuerpos} from './asiento'
-import {documentada,muro} from './fachadas_doc'
+import {documentada,muro,muroPropio,describe} from './fachadas_doc'
+import {cubierta,bajante,buhardillas,PIZARRAS} from './constructivo'
 import * as T from 'three'
 import {dress} from './canteria'
 const blanco=0xf9f6ec, granito=0xb9a999, hierro=0x32353a, pizarra=0x505560
@@ -13,11 +14,16 @@ export function parcela(b,id,H,fine){
   const step=villa?4.2:torre?2.85:teatro?3.65:3.04
   const base=H(p.reduce((a,v)=>a+v[1],0)/p.length),top=base+h*step+.48
   asentar(b,id,fila,filas,f=>H(f.p.reduce((a,v)=>a+v[1],0)/f.p.length),step)
+  const generica=!villa&&!teatro
   let peak=[0,0,-1]
   for(const [j,face] of r.entries()){
    for(const v of face)if(v[2]>peak[2])peak=v
    const tris=T.ShapeUtils.triangulateShape(face.map(([x,z])=>new T.Vector2(x,z)),[])
-   for(const tri of tris)b.tri(...tri.map(k=>[face[k][0],top+face[k][2],face[k][1]]),[0x535966,0x646875,0x555869,0x464d5a][j%4])
+   for(const tri of tris)b.tri(...tri.map(k=>[face[k][0],top+face[k][2],face[k][1]]),PIZARRAS[+String(id).slice(-3)%4])
+  }
+  if(fine&&b.nivel===2){
+   const G=(j)=>describe(id,orden,j,generica&&s[j]?{t,h,L:1.4,s:s[j],c,step}:null)
+   cubierta(b,{p,s:s.map((v,j)=>v&&(v===2||G(j))?v:0),r,top,id,vuelo:p.map((_,j)=>/^G+[=~#]?$|\^/.test(G(j)?.f.at(-1)??'')?.82:.38),madera:G(s.indexOf(2))?.alero})
   }
   if(peak[2]>.85&&h>1&&!villa){
    let [x,z,l]=peak
@@ -30,13 +36,17 @@ export function parcela(b,id,H,fine){
    const pos=(l,y,d)=>[x+C*l+S*d,y,z+S*l-C*d]
    const box=(l,y,d,w,hh,depth,col)=>b.block(...pos(l,y,d),w,hh,depth,col,a)
    const panel=(l,y,d,w,hh,col)=>b.quad(pos(l-w/2,y,d),pos(l+w/2,y,d),pos(l+w/2,y+hh,d),pos(l-w/2,y+hh,d),col)
-   b.quad([x,H(z)-.65,z],[u,H(v)-.65,v],[u,top,v],[x,top,z],muro(id,orden,j,c))
+   const g0=generica?{t:t==='torre'?'torre':t,h,L,s:s[j],c,step}:null
+   if(!(s[j]&&L>=1.18&&muroPropio(b,id,orden,j,g0,fine)))b.quad([x,H(z)-.65,z],[u,H(v)-.65,v],[u,top,v],[x,top,z],muro(id,orden,j,c,villa||teatro?1:s[j]))
    if(!s[j]||L<1.18)return
    const front=s[j]===2,wood=[47,48,53,60,61,72].includes(i)?0x71433a:[52,80,81].includes(i)?0x426658:blanco
    const n=Math.max(1,Math.round(L/(villa?3.65:torre?3.24:t==='franja'?3.8:2.56))),w=L/n
    const g=t==='galeria'&&front
    const F=frente(b,x,z,u,v,base,step,h),calleB=t==='torre'?.8:.72
-   if(documentada(b,id,orden,j,{pt:pos,F,L,h,step,top,a},fine))return
+   if(documentada(b,id,orden,j,{...g0,pt:pos,F,L,h,step,top,a},fine)){
+    if(fine&&b.nivel===2&&front&&L>2.2){bajante(b,pos,F,.14,top);const m=describe(id,orden,j,null)?.mans;if(m)buhardillas(b,pos,F,L,top,m,describe(id,orden,j,null))}
+    return
+   }
    zocaloCalle(b,pos,F,.014,granito,.45,calleB)
    if(fine){
     box(L/2,top-.24,.095,L,.21,.26,torre?granito:blanco)

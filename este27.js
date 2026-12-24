@@ -1,6 +1,8 @@
 import {superficie} from './superficies29'
 import {rigido} from './altimetria'
 import {asentar,frente,umbral} from './asiento'
+import {documentada,muroPropio,describe,muro} from './fachadas_doc'
+import {cubierta,remates,vuelos,PIZARRAS} from './constructivo'
 import D from './este27.json'
 import {ShapeUtils,Vector2} from 'three'
 const glass=0x456175,white=0xf2eee3,iron=0x454947,stone=0xb3a99a
@@ -8,9 +10,9 @@ function roof(b,row,i,fine){
  const {r,y}=row
  for(const [j,F] of r.entries()){
   const p=F.map(([x,z,d])=>[x,y+d,z])
-  const color=[0x555962,0x64666c,0x595d62,0x636469][j%4]
+  const color=PIZARRAS[i%4]
   for(const tri of ShapeUtils.triangulateShape(F.map(([x,z])=>new Vector2(x,z)),[]))b.tri(...tri.map(k=>p[k]),color)
-  if(fine)F.forEach(([x,z,d],k)=>{
+  if(fine&&b.nivel!==2)F.forEach(([x,z,d],k)=>{
    const [u,v,h]=F[(k+1)%F.length]
    if(d<.05||h<.05||x>u||Math.abs(d-h)>.04||Math.hypot(u-x,v-z)<.6)return
    b.block((x+u)/2,y+d-.045,(z+v)/2,Math.hypot(u-x,v-z),.115,.17,0x4b525b,Math.atan2(v-z,u-x))
@@ -37,6 +39,8 @@ export function este(b,id,H,fine,part='todo'){
  for(const [orden,row] of m.b.entries()){
   asentar(b,id,filas[orden],filas,planta,3.02)
   if(part!=='fachada')roof(b,row,i,fine)
+  const G=j=>describe(id,orden,j,null)
+  if(fine&&b.nivel===2&&part!=='fachada')cubierta(b,{p:row.s.map(([x,z])=>[x,z]),s:row.s.map((e,j)=>G(j)||e[4]===2?1:0),r:row.r,top:row.y,id,vuelo:vuelos(row.s.length,G)})
   if(part==='cubierta')continue
   const {s,h,y}=row
   // Remate bajo la huella ya existente en el corte norte, sin extender el terreno.
@@ -50,7 +54,8 @@ export function este(b,id,H,fine,part='todo'){
    const R=(l,Y,d,w,H,k)=>b.quad(P(l-w/2,Y,d),P(l+w/2,Y,d),P(l+w/2,Y+H,d),P(l-w/2,Y+H,d),k)
    const y0=planta(row),F=frente(b,x,z,u,v,y0,3.02,h),ground=F.g
    const front=side===2, old=[26,27,29,30,31,37,38,42,43].includes(i),trim=old?0x80533b:i===35?0x982e28:white
-   b.quad([x,H(z)-.23,z],[u,H(v)-.23,v],[u,y,v],[x,y,z],m.color)
+   if(!muroPropio(b,id,orden,j,null,fine))b.quad([x,H(z)-.23,z],[u,H(v)-.23,v],[u,y,v],[x,y,z],muro(id,orden,j,m.color,side))
+   if(documentada(b,id,orden,j,{pt:P,F,L,h,step:h===1?3.1:3.02,top:y,a},fine)){if(fine)remates(b,P,F,L,y,G(j),true);continue}
    if(!side||L<.58)continue
    B(L/2,y-.13,.035,L,.14,.21,old?0x756658:0x888684)
    if(L<1.6)continue

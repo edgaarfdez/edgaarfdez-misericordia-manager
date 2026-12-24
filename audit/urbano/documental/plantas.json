@@ -536,6 +536,14 @@
 "aplicada": 4
 },
 {
+"id": "195272449",
+"ref": "3354505",
+"cuerpo": 0,
+"catastro": 5,
+"foto": 4,
+"aplicada": 4
+},
+{
 "id": "195272504",
 "ref": "3354506",
 "cuerpo": 0,
@@ -1064,11 +1072,155 @@
 "aplicada": 5
 },
 {
+"id": "194776981",
+"ref": "3555819",
+"cuerpo": 0,
+"catastro": 4,
+"foto": 3,
+"aplicada": 4
+},
+{
 "id": "196864363",
 "ref": "3653907",
 "cuerpo": 0,
 "catastro": 4,
 "foto": 3,
 "aplicada": 4
+},
+{
+"id": "198778972",
+"ref": "2736709",
+"cuerpo": 3,
+"catastro": 8,
+"foto": 7,
+"aplicada": 8
+},
+{
+"id": "198778981",
+"ref": "2736713",
+"cuerpo": 4,
+"catastro": 7,
+"foto": 4,
+"aplicada": 7
+},
+{
+"id": "198778982",
+"ref": "2736750",
+"cuerpo": 7,
+"catastro": 7,
+"foto": 6,
+"aplicada": 7
+},
+{
+"id": "321487270",
+"ref": "0024020",
+"cuerpo": 0,
+"catastro": 3,
+"foto": 2,
+"aplicada": 3
+},
+{
+"id": "196529865",
+"ref": "3251806",
+"cuerpo": 0,
+"catastro": 2,
+"foto": 3,
+"aplicada": 3
+},
+{
+"id": "196529863",
+"ref": "3251827",
+"cuerpo": 0,
+"catastro": 2,
+"foto": 3,
+"aplicada": 3
+},
+{
+"id": "195272453",
+"ref": "3354311",
+"cuerpo": 0,
+"catastro": 5,
+"foto": 3,
+"aplicada": 5
+},
+{
+"id": "195272483",
+"ref": "3354515",
+"cuerpo": 0,
+"catastro": 3,
+"foto": 2,
+"aplicada": 3
+},
+{
+"id": "196864350",
+"ref": "3452229",
+"cuerpo": 0,
+"catastro": 8,
+"foto": 7,
+"aplicada": 8
+},
+{
+"id": "194941731",
+"ref": "3454421",
+"cuerpo": 0,
+"catastro": 5,
+"foto": 3,
+"aplicada": 5
+},
+{
+"id": "196865782",
+"ref": "3456502",
+"cuerpo": 0,
+"catastro": 8,
+"foto": 7,
+"aplicada": 8
+},
+{
+"id": "196526934",
+"ref": "3456507",
+"cuerpo": 3,
+"catastro": 8,
+"foto": 7,
+"aplicada": 8
+},
+{
+"id": "196526943",
+"ref": "3556706",
+"cuerpo": 0,
+"catastro": 1,
+"foto": 2,
+"aplicada": 1
+},
+{
+"id": "196526936",
+"ref": "3556707",
+"cuerpo": 0,
+"catastro": 9,
+"foto": 7,
+"aplicada": 9
+},
+{
+"id": "196865778",
+"ref": "3563216",
+"cuerpo": 0,
+"catastro": 7,
+"foto": 6,
+"aplicada": 7
+},
+{
+"id": "196865783",
+"ref": "3563219",
+"cuerpo": 0,
+"catastro": 7,
+"foto": 6,
+"aplicada": 7
+},
+{
+"id": "196484028",
+"ref": "3354316",
+"cuerpo": 0,
+"catastro": 4,
+"foto": 3,
+"aplicada": 3
 }
 ]
