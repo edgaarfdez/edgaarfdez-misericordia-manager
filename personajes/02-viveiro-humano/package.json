@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "visor": "esbuild herramientas/visor.js --bundle --minify --format=iife --outfile=/tmp/visor.min.js",
-    "test": "NODE_PATH=$PWD/node_modules esbuild pruebas/motor.test.mjs --bundle --alias:three=$PWD/node_modules/three --platform=node --format=esm --outfile=pruebas/_haz.mjs --log-level=error && node --test-reporter=spec pruebas/_haz.mjs"
+    "test": "NODE_PATH=$PWD/node_modules esbuild pruebas/motor.test.mjs --bundle --alias:three/addons=./node_modules/three/examples/jsm --alias:three=./node_modules/three --platform=node --format=esm --outfile=pruebas/_haz.mjs --log-level=error && node --test-reporter=spec pruebas/_haz.mjs"
   },
   "dependencies": {
     "three": "^0.180.0"
