@@ -1,0 +1,452 @@
+[
+ {
+  "modelo": "orilla_villa",
+  "triangulos_origen": 3106,
+  "triangulos_glb": 3106,
+  "materiales": 13,
+  "dimensiones_m": [
+   16.51,
+   10.66,
+   15.7
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -17.71,
+   0,
+   -3.34
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_nave_blanca",
+  "triangulos_origen": 1410,
+  "triangulos_glb": 1410,
+  "materiales": 11,
+  "dimensiones_m": [
+   18.93,
+   5.98,
+   29.54
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -30.22,
+   0,
+   -3.86
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_talleres",
+  "triangulos_origen": 2230,
+  "triangulos_glb": 2214,
+  "materiales": 22,
+  "dimensiones_m": [
+   27.79,
+   9.6,
+   32.2
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -43.38,
+   0,
+   -9.19
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_nave_trasera",
+  "triangulos_origen": 378,
+  "triangulos_glb": 378,
+  "materiales": 9,
+  "dimensiones_m": [
+   18.0,
+   5.96,
+   20.48
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -57.31,
+   0,
+   -19.27
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_casona",
+  "triangulos_origen": 4973,
+  "triangulos_glb": 4973,
+  "materiales": 15,
+  "dimensiones_m": [
+   21.81,
+   11.41,
+   19.87
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -73.7,
+   0,
+   -12.55
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_esquina",
+  "triangulos_origen": 8024,
+  "triangulos_glb": 8024,
+  "materiales": 13,
+  "dimensiones_m": [
+   15.28,
+   12.92,
+   15.65
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -80.62,
+   0,
+   7.08
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_cine",
+  "triangulos_origen": 3369,
+  "triangulos_glb": 3366,
+  "materiales": 33,
+  "dimensiones_m": [
+   48.87,
+   10.95,
+   31.91
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -104.06,
+   0,
+   -27.8
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_canteria",
+  "triangulos_origen": 3942,
+  "triangulos_glb": 3942,
+  "materiales": 22,
+  "dimensiones_m": [
+   16.62,
+   9.93,
+   15.6
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   19.07,
+   0,
+   23.92
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_galeria",
+  "triangulos_origen": 1868,
+  "triangulos_glb": 1868,
+  "materiales": 12,
+  "dimensiones_m": [
+   14.12,
+   9.35,
+   15.02
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   29.8,
+   0,
+   19.26
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_garaje",
+  "triangulos_origen": 134,
+  "triangulos_glb": 134,
+  "materiales": 6,
+  "dimensiones_m": [
+   7.1,
+   4.08,
+   6.28
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   35.9,
+   0,
+   13.19
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_aulas",
+  "triangulos_origen": 7944,
+  "triangulos_glb": 7944,
+  "materiales": 14,
+  "dimensiones_m": [
+   84.83,
+   6.51,
+   45.46
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   43.42,
+   0,
+   56.08
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_pabellon",
+  "triangulos_origen": 7480,
+  "triangulos_glb": 7480,
+  "materiales": 14,
+  "dimensiones_m": [
+   56.83,
+   9.94,
+   41.21
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   21.68,
+   0,
+   93.94
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_colegio",
+  "triangulos_origen": 19694,
+  "triangulos_glb": 19694,
+  "materiales": 16,
+  "dimensiones_m": [
+   51.62,
+   14.04,
+   46.76
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   17,
+   0,
+   142.9
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_escuela",
+  "triangulos_origen": 3848,
+  "triangulos_glb": 3848,
+  "materiales": 13,
+  "dimensiones_m": [
+   31.08,
+   8.03,
+   29.99
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   66,
+   0,
+   87.46
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_cruz_roja",
+  "triangulos_origen": 1710,
+  "triangulos_glb": 1710,
+  "materiales": 14,
+  "dimensiones_m": [
+   24.33,
+   8.02,
+   26.68
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -29.59,
+   0,
+   210.82
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_ies",
+  "triangulos_origen": 14887,
+  "triangulos_glb": 14887,
+  "materiales": 12,
+  "dimensiones_m": [
+   55.09,
+   11.69,
+   40.15
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   150.95,
+   0,
+   61.4
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_poli",
+  "triangulos_origen": 2416,
+  "triangulos_glb": 2416,
+  "materiales": 15,
+  "dimensiones_m": [
+   60.11,
+   10.51,
+   50.16
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   225.79,
+   0,
+   45.95
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_suelo",
+  "triangulos_origen": 173569,
+  "triangulos_glb": 172600,
+  "materiales": 21,
+  "dimensiones_m": [
+   774.83,
+   24.06,
+   409.02
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -107.13,
+   0,
+   94.51
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_cierres",
+  "triangulos_origen": 33334,
+  "triangulos_glb": 32434,
+  "materiales": 26,
+  "dimensiones_m": [
+   348.86,
+   5.06,
+   302.89
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   87.61,
+   0,
+   80.66
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_paseo",
+  "triangulos_origen": 83188,
+  "triangulos_glb": 82572,
+  "materiales": 22,
+  "dimensiones_m": [
+   765.79,
+   16.15,
+   288.45
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -102.02,
+   0,
+   158.78
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "orilla_mobiliario",
+  "triangulos_origen": 12710,
+  "triangulos_glb": 12206,
+  "materiales": 26,
+  "dimensiones_m": [
+   386.23,
+   10.35,
+   341.42
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   70.96,
+   0,
+   117.42
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "villa_pabellon_piedra",
+  "triangulos_origen": 11018,
+  "triangulos_glb": 10490,
+  "materiales": 16,
+  "dimensiones_m": [
+   24.96,
+   9.55,
+   15.93
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -27.18,
+   0,
+   501.87
+  ],
+  "osm": "192763329"
+ },
+ {
+  "modelo": "villa_praza_de_abastos",
+  "triangulos_origen": 5350,
+  "triangulos_glb": 5350,
+  "materiales": 11,
+  "dimensiones_m": [
+   31.99,
+   12.02,
+   28.23
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   78.06,
+   0,
+   547.43
+  ],
+  "osm": "190079009"
+ },
+ {
+  "modelo": "villa_oficina_turismo",
+  "triangulos_origen": 1325,
+  "triangulos_glb": 1082,
+  "materiales": 15,
+  "dimensiones_m": [
+   11.7,
+   6.18,
+   25.58
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   213.05,
+   0,
+   571.82
+  ],
+  "osm": "192005996"
+ },
+ {
+  "modelo": "villa_centro_benito_galceran",
+  "triangulos_origen": 11398,
+  "triangulos_glb": 11398,
+  "materiales": 13,
+  "dimensiones_m": [
+   64.12,
+   14.33,
+   54.17
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   258.76,
+   0,
+   645.09
+  ],
+  "osm": "189575313"
+ }
+]

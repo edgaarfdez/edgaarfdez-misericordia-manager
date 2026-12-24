@@ -150,5 +150,11 @@ export function caminante(red,perfil={},origen=inicio){
   }
   return pos
  }
- return {ir,avanzar,guardar,cancelar(){cola=[];destino=null},get punto(){return pos},get cola(){return cola},get destino(){return destino},get nodo(){return nodo}}
+ // 0.39 · tercera persona: el jugador sale de la red y se mueve libremente; el nodo más próximo queda como origen de la siguiente ruta
+ function situar(x,y,z){
+  pos={x,y,z};cola=[];destino=null
+  if(Math.hypot(nodo.x-x,nodo.z-z)>1.6){const n=red.cerca(x,z,9,null,nodo.grupo);if(n){nodo=extremo=n}}
+  fraccion=0
+ }
+ return {ir,avanzar,guardar,situar,cancelar(){cola=[];destino=null},get punto(){return pos},get cola(){return cola},get destino(){return destino},get nodo(){return nodo}}
 }

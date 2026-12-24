@@ -49,7 +49,7 @@ export function parasol40(b,x,y,z,l,k=0xf1efe8){
 }
 export const TERRAZAS=[
  {id:'a-resaca',local:'A Resaca',acceso:[-29.5,565.6],x0:-45.6,x1:-36.4,z0:566.9,z1:573,cols:3,filas:2,l:3.0,silla:0x7a6a55,evidencia:'ortofoto PNOA (toldos blancos) y panorámica 2018 (sillas apiladas, toldo del local)'},
- {id:'praza-alta',local:'por confirmar (Restaurante Bar A Praza o La Plaza)',acceso:[-31,592.6],x0:-46.1,x1:-38.4,z0:589.1,z1:594.6,cols:2,filas:2,l:2.75,silla:0x5b6066,evidencia:'ortofoto PNOA (toldos blancos) y panorámica 2018 (sillas apiladas)'}]
+ {id:'praza-alta',local:'café del edificio 196484010, a la izquierda del anexo del Concello (certeza B)',edificio:'196484010',acceso:[-31,592.6],x0:-46.1,x1:-38.4,z0:589.1,z1:594.6,cols:2,filas:2,l:2.75,silla:0x5b6066,evidencia:'ortofoto PNOA (toldos blancos) y panorámicas de octubre de 2018: bajo de café iluminado y sillas apiladas en la esquina del anexo'}]
 export function praza40(b,fino=true,lugares){
  // Calles perimetrales, a la cota del MDT
  losas(b,PLAZA[0],PLAZA[2],W,PLAZA[3],raso);losas(b,W,PLAZA[2],X1,559.2,raso);losas(b,X1,PLAZA[2],PLAZA[1],PLAZA[3],raso)

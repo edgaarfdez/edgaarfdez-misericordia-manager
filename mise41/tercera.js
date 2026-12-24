@@ -1,0 +1,225 @@
+// Exploración en tercera persona (0.39 α). El jugador camina libremente; la cámara va detrás, gira 360° y no
+// atraviesa fachadas. La simulación sigue corriendo igual: aquí solo se mueve al presidente y se dibuja.
+// Ver docs-misericordia-real/CAMARA-TERCERA-PERSONA.md
+import * as T from 'three'
+import {crearColision,ESCALON} from './colision.js'
+import {AJUSTES41,LIMITES41} from './ajustes.js'
+import {crearJugador,crearVecinos,marcha} from './avatar/humanos.js'
+const ANDAR=1.55,PRISA=2.3,CORRER=3.55,RADIO=.27,CAIDA=.65,ORILLA=-3.45,PITCH=[-.62,1.18]
+const TAU=Math.PI*2,lim=(v,a,b)=>Math.min(b,Math.max(a,v)),suave=(k,dt)=>1-Math.exp(-k*dt),corto=a=>Math.atan2(Math.sin(a),Math.cos(a)),curva=t=>t*t*t*(t*(6*t-15)+10)
+export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,puntos=[],prefs={},vida,alSalir,alAccion,textos}){
+ const cam=new T.PerspectiveCamera(62,1,.06,2600);cam.userData.mitad=9
+ const col=crearColision(scene,{fuera:()=>[vida()?.grupo,grupo]})
+ const aj={...AJUSTES41};for(const k in aj)if(Number.isFinite(prefs['t41_'+k]))aj[k]=prefs['t41_'+k]
+ const pos=new T.Vector3(),vel=new T.Vector2(),pivote=new T.Vector3(),teclas=new Set()
+ let modo='no',giro=0,yaw=0,pitch=.2,dist=aj.distancia,libre=aj.distancia,sinTecho=0,trans=null,jugador=null,vecinos=null,cargando=false,pie=0,vy=0,siempre=false,fovExtra=0,rapidez=0,rampa=0,yAnt=0,cerca=null,capturado=false,arrastre=null,tactil=false
+ const toque={mov:null,mira:null,x:0,y:0,pinza:0},mando={x:0,y:0,rx:0,ry:0,correr:false,antes:[]}
+ // ---- Interfaz -------------------------------------------------------------------------------
+ const ui=document.createElement('section');ui.id='tercera41';ui.hidden=true;ui.setAttribute('aria-label',t('Exploración a pie','Exploración a pé'))
+ ui.innerHTML='<output class="lugar41" aria-live="polite"></output><button class="accion41" data-id="accion41" hidden></button><p class="ayuda41"></p><div class="palanca41" hidden><i></i></div><button class="correr41" data-id="correr41" hidden></button>'
+ document.body.append(ui)
+ const [lugar,accion,ayuda,palanca,bCorrer]=ui.children
+ bCorrer.textContent=t('Correr','Correr');bCorrer.onclick=()=>{siempre=!siempre;bCorrer.setAttribute('aria-pressed',String(siempre))}
+ accion.onclick=()=>actuar()
+ const textoAyuda=()=>{ayuda.textContent=tactil?t('Arrastra a la izquierda para andar y a la derecha para mirar','Arrastra á esquerda para andar e á dereita para mirar'):t('WASD o flechas: andar · Mayús: correr · ratón: mirar · rueda: distancia · V: vista de gestión','WASD ou frechas: andar · Maiús: correr · rato: mirar · roda: distancia · V: vista de xestión')}
+ let borraAyuda=0
+ function mostrarAyuda(){textoAyuda();ayuda.classList.add('visible');clearTimeout(borraAyuda);borraAyuda=setTimeout(()=>ayuda.classList.remove('visible'),9000)}
+ // ---- Entrada --------------------------------------------------------------------------------
+ const activo=()=>modo!=='no'&&!document.body.classList.contains('home')
+ const escribe=e=>/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName||'')
+ const MAPA={KeyW:'f',ArrowUp:'f',KeyS:'b',ArrowDown:'b',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r',ShiftLeft:'run',ShiftRight:'run'}
+ function baja(e){
+  if(!activo()||escribe(e)||e.ctrlKey||e.metaKey||e.altKey)return
+  const k=MAPA[e.code]
+  if(k){teclas.add(k);if(tactil){tactil=false;pintarTactil()}e.preventDefault();e.stopImmediatePropagation();wake();return}
+  if(e.code==='KeyV'&&!e.repeat){e.stopImmediatePropagation();alSalir();return}
+  if(e.code==='KeyC'&&!e.repeat){yaw=giro+Math.PI;e.stopImmediatePropagation();wake();return}
+  if(e.code==='KeyR'&&!e.repeat){bCorrer.click();e.stopImmediatePropagation();return}
+  if(e.code==='KeyE'&&!e.repeat){actuar();e.stopImmediatePropagation();return}
+  if(e.code==='KeyH'&&!e.repeat){mostrarAyuda();e.stopImmediatePropagation();return}
+  if(['KeyQ','Space','Enter'].includes(e.code)&&e.target===document.body)e.stopImmediatePropagation()
+ }
+ const sube=e=>{const k=MAPA[e.code];if(k)teclas.delete(k)}
+ const suelta=()=>{teclas.clear();arrastre=null;toque.mov=toque.mira=null;toque.x=toque.y=0;palanca.hidden=true}
+ function mirar(dx,dy,k=.0024){yaw=corto(yaw-dx*k*aj.sensibilidad);pitch=lim(pitch+(aj.invertir?-1:1)*dy*k*aj.sensibilidad,...PITCH);wake()}
+ function raton(e){if(!activo())return;if(document.pointerLockElement===canvas)mirar(e.movementX,e.movementY)}
+ const pide=()=>{if(aj.captura&&!tactil&&document.pointerLockElement!==canvas)try{canvas.requestPointerLock?.()?.catch?.(()=>{})}catch{}}
+ addEventListener('keydown',baja,true);addEventListener('keyup',sube,true);addEventListener('blur',suelta);document.addEventListener('mousemove',raton)
+ // El lienzo entrega aquí sus eventos mientras se explora (ver world.js)
+ const punteros=new Map()
+ const puntero={
+  down(e){
+   if(e.pointerType==='touch'){if(!tactil){tactil=true;pintarTactil()}
+    punteros.set(e.pointerId,e)
+    if(e.clientX<innerWidth*.42&&!toque.mov){toque.mov=e.pointerId;toque.ox=e.clientX;toque.oy=e.clientY;palanca.hidden=false;palanca.style.left=e.clientX+'px';palanca.style.top=e.clientY+'px';palanca.firstChild.style.transform=''}
+    else if(!toque.mira)toque.mira=e.pointerId
+    return}
+   if(e.button===0||e.button===2){arrastre={x:e.clientX,y:e.clientY};pide()}
+  },
+  move(e){
+   if(e.pointerType==='touch'){
+    const a=punteros.get(e.pointerId);if(!a)return
+    if(e.pointerId===toque.mov){const dx=e.clientX-toque.ox,dy=e.clientY-toque.oy,l=Math.hypot(dx,dy)||1,m=Math.min(1,l/54);toque.x=dx/l*m;toque.y=dy/l*m;palanca.firstChild.style.transform=`translate(${dx/l*m*40}px,${dy/l*m*40}px)`;wake()}
+    else if(e.pointerId===toque.mira)mirar(e.clientX-a.clientX,e.clientY-a.clientY,.0052)
+    punteros.set(e.pointerId,e);return}
+   if(arrastre&&document.pointerLockElement!==canvas){mirar(e.clientX-arrastre.x,e.clientY-arrastre.y,.0042);arrastre={x:e.clientX,y:e.clientY}}
+  },
+  up(e){punteros.delete(e.pointerId);if(e.pointerId===toque.mov){toque.mov=null;toque.x=toque.y=0;palanca.hidden=true}if(e.pointerId===toque.mira)toque.mira=null;arrastre=null},
+  wheel(e){dist=lim(dist*Math.exp(lim(e.deltaY*.0012,-.3,.3)),...LIMITES41.distancia);aj.distancia=dist;guardarAjuste('distancia',dist);wake()}
+ }
+ let guardaT=0;const guardarAjuste=(k,v)=>{prefs['t41_'+k]=v;clearTimeout(guardaT);guardaT=setTimeout(()=>prefs.__guardar41?.(),600)}
+ function pintarTactil(){bCorrer.hidden=!tactil;textoAyuda()}
+ // Mando con distribución estándar: palanca izquierda anda, derecha mira, gatillo o B corre, A actúa, Y cambia de vista
+ function leerMando(dt){
+  const g=[...(navigator.getGamepads?.()||[])].find(p=>p&&p.connected&&p.mapping==='standard');if(!g){mando.x=mando.y=0;mando.correr=false;return}
+  const z=v=>Math.abs(v)<.16?0:(v-Math.sign(v)*.16)/.84
+  mando.x=z(g.axes[0]);mando.y=z(g.axes[1]);const rx=z(g.axes[2]),ry=z(g.axes[3])
+  if(rx||ry)mirar(rx*Math.abs(rx)*1100*dt,ry*Math.abs(ry)*760*dt)
+  mando.correr=g.buttons[7]?.value>.3||g.buttons[1]?.pressed
+  const pulsa=i=>g.buttons[i]?.pressed&&!mando.antes[i]
+  if(pulsa(0))actuar();if(pulsa(3))alSalir()
+  mando.antes=g.buttons.map(b=>b.pressed)
+ }
+ // ---- Interacción ----------------------------------------------------------------------------
+ function buscar(){
+  let r=null,m=1e9
+  for(const p of puntos){const d=Math.hypot(p.x-pos.x,p.z-pos.z);if(d<(p.radio||2.6)&&d<m){m=d;r={tipo:'punto',p}}}
+  if(!r)for(const [n] of vida()?.cercanos?.(pos,1.9)||[]){r={tipo:'persona',n};break}
+  const id=r&&(r.p?.id||'n'+r.n.id);if(id===(cerca&&(cerca.p?.id||'n'+cerca.n.id)))return
+  cerca=r;accion.hidden=!r
+  if(r)accion.textContent=(tactil?'':'E · ')+(r.p?t(...r.p.texto):t('Hablar con ','Falar con ')+(r.n.nombre?.split(' ')[0]||t('vecino','veciño')))
+ }
+ function actuar(){if(!cerca)return;document.exitPointerLock?.();suelta();alAccion(cerca)}
+ let calle='';function rotular(){const n=textos?.(pos.x,pos.z)||'';if(n===calle)return;calle=n;lugar.textContent=n}
+ // ---- Movimiento -----------------------------------------------------------------------------
+ const cota=(x,z,y)=>{const s=col.suelo(x,z,y+ESCALON);return s===null&&!col.bloques.size?transitable(x,z).y+.078:s}
+ function paso(h,dx,dz){
+  // Un paso corto: aparta de los muros y solo avanza si hay suelo al otro lado
+  const ok=(x,z)=>{const g=cota(x,z,pos.y);return g!==null&&g>pos.y-CAIDA&&g>ORILLA?g:null}
+  const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.12))
+  for(let i=0;i<n;i++){
+   let ax=dx/n,az=dz/n,hecho=false
+   for(const [ux,uz] of [[ax,az],[ax,0],[0,az]]){
+    if(!ux&&!uz)continue
+    const q=col.apartar(pos.x+ux,pos.z+uz,pos.y,RADIO),g=ok(q.x,q.z)
+    if(g===null)continue
+    const c=vida()?.estorbo?.(q.x,q.z,pos.y)
+    if(c){q.x+=c.x;q.z+=c.z;const r=col.apartar(q.x,q.z,pos.y,RADIO);if(ok(r.x,r.z)===null)continue;q.x=r.x;q.z=r.z}
+    pos.x=q.x;pos.z=q.z;pie=cota(pos.x,pos.z,pos.y)??g;pos.y=Math.max(pos.y,pie-ESCALON);hecho=true;break
+   }
+   if(!hecho)break
+   // sube el escalón de inmediato para el siguiente tramo; el dibujo lo suaviza
+   if(pie>pos.y)pos.y=pie
+  }
+ }
+ function mover(dt){
+  leerMando(dt)
+  let x=(teclas.has('r')?1:0)-(teclas.has('l')?1:0)+toque.x+mando.x,y=(teclas.has('b')?1:0)-(teclas.has('f')?1:0)+toque.y+mando.y
+  const l=Math.hypot(x,y),m=Math.min(1,l);if(l>1){x/=l;y/=l}
+  const corre=teclas.has('run')!==siempre||mando.correr
+  const meta=m<.05?0:corre?CORRER*Math.max(.7,m):m<.62?ANDAR*.75:m<.98?ANDAR:ANDAR+(.0)
+  // adelante es alejarse de la cámara
+  const s=Math.sin(yaw),c=Math.cos(yaw),wx=(x*c+y*s),wz=(-x*s+y*c),k=suave(meta?9:12,dt)
+  vel.x+=((l>.05?wx/(Math.hypot(wx,wz)||1):0)*meta-vel.x)*k;vel.y+=((l>.05?wz/(Math.hypot(wx,wz)||1):0)*meta-vel.y)*k
+  if(!meta&&vel.length()<.05)vel.set(0,0)
+  const ax=pos.x,az=pos.z,ay=pos.y
+  if(vel.lengthSq()>0)paso(dt,vel.x*dt,vel.y*dt)
+  // bajada: cae hasta el suelo
+  const g=cota(pos.x,pos.z,pos.y+.05);if(g!==null){pie=g;if(pos.y>g+.002){vy-=9.8*dt;pos.y=Math.max(g,pos.y+vy*dt)}else{pos.y=g;vy=0}}
+  const real=dt?Math.hypot(pos.x-ax,pos.z-az)/dt:0;rapidez+=(Math.min(real,CORRER*1.1)-rapidez)*suave(14,dt)
+  const pend=real>.3?(pos.y-ay)/(real*dt):0;rampa+=(pend-rampa)*suave(5,dt)
+  if(meta&&vel.length()>.2){const d=corto(Math.atan2(vel.x,vel.y)-giro);giro=corto(giro+d*suave(rapidez>2.6?9:12,dt))}
+  if(real>.02||meta)vida()?.situar41?.(pos,giro,rapidez)
+ }
+ // ---- Cámara ---------------------------------------------------------------------------------
+ const dir=new T.Vector3(),der=new T.Vector3(),ojo=new T.Vector3(),mira=new T.Vector3(),SOND=[[0,0],[.2,.12],[-.2,.12],[.2,-.12],[-.2,-.12]]
+ let yCam=0,iniciado=false
+ function colocar(dt,aspect){
+  yCam=iniciado?yCam+(pos.y-yCam)*suave(Math.abs(pos.y-yCam)>.6?30:11,dt):pos.y;iniciado=true
+  const estrecho=aspect<1,e=lim(pitch,...PITCH)
+  dir.set(Math.sin(yaw)*Math.cos(e),Math.sin(e),Math.cos(yaw)*Math.cos(e));der.set(Math.cos(yaw),0,-Math.sin(yaw))
+  // pivote sobre el hombro; si hay un muro pegado al costado, se recoge hacia la cabeza
+  const h=estrecho?aj.hombro*.4:aj.hombro,hl=Math.max(0,col.rayo(pos.x,yCam+aj.altura,pos.z,Math.sign(h)*der.x,0,Math.sign(h)*der.z,Math.abs(h)+.24)-.24)
+  const px=pos.x+der.x*Math.sign(h)*Math.min(Math.abs(h),hl),pz=pos.z+der.z*Math.sign(h)*Math.min(Math.abs(h),hl)
+  pivote.set(px,yCam+aj.altura,pz)
+  const pedida=lim(dist*(estrecho?1.18:1),...LIMITES41.distancia);let r=pedida
+  for(const [a,b] of SOND){const q=col.rayo(pivote.x+der.x*a*.5,pivote.y+b*.5,pivote.z+der.z*a*.5,dir.x+der.x*a/pedida,dir.y+b/pedida,dir.z+der.z*a/pedida,pedida+.25);r=Math.min(r,q-.22)}
+  r=Math.max(.32,r)
+  if(r<libre){libre=r;sinTecho=.28}else if((sinTecho-=dt)<=0)libre+=(r-libre)*suave(4.2,dt)   // entra de golpe, sale con calma
+  ojo.copy(pivote).addScaledVector(dir,libre)
+  const g=transitable(ojo.x,ojo.z).y+.22;if(ojo.y<g&&g-ojo.y<2)ojo.y=g
+  fovExtra+=((rapidez>2.8?3.5:0)*(prefs.reduce?0:1)-fovExtra)*suave(3,dt)
+  mira.copy(pivote).addScaledVector(dir,-6)
+  return {fov:lim(aj.fov+(estrecho?10:0),45,96)+fovExtra}
+ }
+ const A={p:new T.Vector3(),m:new T.Vector3()}
+ function aplicar(p,m,fov,aspect,near=.06){cam.position.copy(p);cam.fov=fov;cam.aspect=aspect;cam.near=near;cam.far=2600;cam.lookAt(m);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
+ // Pose de perspectiva muy alejada y cerrada que encuadra lo mismo que la isométrica
+ const F0=9
+ function poseIso(n,q){const e=Math.max(.22,n.elev),d=n.v*.5/Math.tan(F0*Math.PI/360);q.m.set(n.x,n.y,n.z);q.p.set(Math.sin(n.a)*Math.cos(e),Math.sin(e),Math.cos(n.a)*Math.cos(e)).multiplyScalar(d).add(q.m);return d}
+ function fundido(k,iso,fov,aspect){
+  // k: 0 = isométrica, 1 = tercera persona. La distancia se interpola en escala logarítmica y el campo de visión la acompaña
+  const d0=poseIso(iso,A),d1=Math.max(.4,ojo.distanceTo(mira)),u=curva(k)
+  const e0=Math.max(.22,iso.elev),a0=iso.a,a1=a0+corto(yaw-a0),e1=lim(pitch,...PITCH),a=a0+(a1-a0)*u,e=e0+(e1-e0)*u**3   // la elevación baja al final: la cámara llega por encima de los tejados
+  const mx=T.MathUtils.lerp(iso.x,mira.x,u),my=T.MathUtils.lerp(iso.y,mira.y,u),mz=T.MathUtils.lerp(iso.z,mira.z,u)
+  const f=Math.exp(T.MathUtils.lerp(Math.log(F0),Math.log(fov),u));let d=Math.exp(T.MathUtils.lerp(Math.log(d0),Math.log(d1),u))
+  if(d<26&&u>.5)d=Math.max(d1,Math.min(d,col.rayo(mx,my,mz,Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e),d+.4)-.3))
+  A.m.set(mx,my,mz);A.p.set(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)).multiplyScalar(d).add(A.m)
+  const g=transitable(A.p.x,A.p.z).y+.4;if(A.p.y<g)A.p.y=g
+  aplicar(A.p,A.m,f,aspect,Math.max(.06,d*.02))
+ }
+ // ---- Ciclo ----------------------------------------------------------------------------------
+ async function cargar(){
+  if(jugador||cargando)return;cargando=true
+  try{
+   jugador=await crearJugador(vida()?.personal?.u);jugador.grupo.name='Jugador41';jugador.grupo.visible=false;grupo.add(jugador.grupo);wake()
+   if(prefs.t41_vecinos!==0)vecinos=await crearVecinos(grupo)
+  }catch(e){console.error('Personaje en tercera persona:',e)}finally{cargando=false;wake()}
+ }
+ function entrar(iso,{reducido=false,donde}={}){
+  const v=vida();if(!v)return false
+  const p=donde||v.origen41();pos.set(p.x,p.y,p.z);col.preparar(pos.x,pos.z,true)
+  let g=col.suelo(pos.x,pos.z,p.y+1.2);if(g===null)g=p.y;pos.y=g;pie=g;vy=0;vel.set(0,0);rapidez=rampa=0
+  const q=col.apartar(pos.x,pos.z,pos.y,RADIO);if(col.suelo(q.x,q.z,pos.y+ESCALON)!==null){pos.x=q.x;pos.z=q.z}
+  // Entra con el mismo rumbo que la vista de gestión; si detrás hay un muro, mira hacia donde ya miraba el personaje
+  yaw=corto(iso.a);if(col.rayo(pos.x,pos.y+aj.altura,pos.z,Math.sin(yaw),.12,Math.cos(yaw),3)<1.9)yaw=corto((p.giro??giro)+Math.PI)
+  giro=corto(yaw+Math.PI);pitch=.17;dist=aj.distancia;libre=dist;iniciado=false
+  cargar();v.ocultar41(true);v.situar41(pos,giro,0);ui.hidden=false;mostrarAyuda();cerca=null;accion.hidden=true;calle='';pintarTactil();document.body.classList.add('explora41')
+  trans=reducido?null:{t:0,de:0,a:1,dur:1.35,iso:{...iso}};modo='si';wake();return true
+ }
+ function salir(iso,{reducido=false}={}){
+  if(modo==='no')return
+  document.exitPointerLock?.();suelta();ui.hidden=true;document.body.classList.remove('explora41')
+  if(reducido){fin();return}
+  trans={t:0,de:1,a:0,dur:1.1,iso};modo='saliendo';wake()
+ }
+ function fin(){modo='no';trans=null;if(jugador)jugador.grupo.visible=false;vecinos?.ocultar();vida()?.ocultar41(false)}
+ function fotograma(dt,aspect){
+  dt=Math.min(.09,Math.max(0,dt))
+  const pausa=document.body.classList.contains('home')
+  if(modo==='si'&&!pausa)mover(trans?0:dt)
+  col.preparar(pos.x,pos.z,false,vel.x*.6,vel.y*.6)
+  const {fov}=colocar(dt,aspect)
+  if(jugador){
+   const j=jugador.grupo;j.visible=!(libre<.62&&!trans)
+   j.position.set(pos.x,yCam,pos.z);j.rotation.y=giro
+   marcha(jugador,rapidez,rampa);jugador.avanza(dt,false)
+   if(rapidez<2&&Math.abs(rampa)<.38)jugador.asienta((x,z)=>col.suelo(x,z,pos.y+.4)??pos.y,.24)
+  }
+  if(trans){
+   trans.t+=dt/trans.dur;const k=lim(trans.t,0,1);fundido(trans.a?k:1-k,trans.iso,fov,aspect)
+   if(trans.t>=1){trans=null;if(modo==='saliendo'){fin();return {camara:cam,acabada:true}}}
+  }else aplicar(ojo,mira,fov,aspect,libre<1?.045:.08)
+  if(modo==='si'){buscar();rotular()}
+  return {camara:cam,acabada:false}
+ }
+ return {fotograma,entrar,salir,puntero,col,ajustes:aj,limites:LIMITES41,cam,
+  ajustar(k,v){aj[k]=v;if(k==='distancia')dist=v;guardarAjuste(k,v);wake()},
+  get modo(){return modo},get activa(){return modo!=='no'},get pos(){return pos},get yaw(){return yaw},get pitch(){return pitch},get giro(){return giro},get transicion(){return !!trans},
+  get vecinos(){return modo==='si'||modo==='saliendo'?vecinos:null},get listo(){return !!jugador},get distancia(){return libre},get cerca(){return cerca},
+  // Para pruebas y capturas: colocación directa y paso de simulación sin pintar
+  poner(p){if(p.x!=null){pos.x=p.x;pos.z=p.z;col.preparar(pos.x,pos.z,true);pos.y=p.y??(col.suelo(p.x,p.z,(transitable(p.x,p.z).y)+1.2)??transitable(p.x,p.z).y);pie=pos.y;iniciado=false;vida()?.situar41(pos,giro,0)}
+   if(p.yaw!=null)yaw=p.yaw;if(p.pitch!=null)pitch=p.pitch;if(p.giro!=null)giro=p.giro;if(p.dist!=null)dist=libre=p.dist;trans=null;wake()},
+  andar(dx,dz,h=.05){const a=pos.x,b=pos.z;vel.set(dx,dz);col.preparar(pos.x,pos.z,true);paso(h,dx*h,dz*h);const g=cota(pos.x,pos.z,pos.y+.05);if(g!==null)pos.y=g;return Math.hypot(pos.x-a,pos.z-b)},
+  destruir(){removeEventListener('keydown',baja,true);removeEventListener('keyup',sube,true);removeEventListener('blur',suelta);document.removeEventListener('mousemove',raton);ui.remove()}}
+}

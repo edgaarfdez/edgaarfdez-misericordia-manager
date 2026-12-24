@@ -35,6 +35,8 @@ import {
   House,
   DoorOpen,
   Eye,
+  PersonStanding,
+  Map as MapIcon,
 } from "lucide";
 import { balance, CATALOG, CATEGORIES } from "./engine.mjs";
 import { fresh, events, play, verify } from "./simulation.mjs";
@@ -305,9 +307,11 @@ function enter(m) {
   document.body.classList.toggle("home", m);
   if(m&&game.vida?.id===state?.presidente.id)game.vida?.guardarPos()
   game.menu(m);
-  if(!m)game.carrera({t,perfil:state.presidente,config:prefs,estado:()=>state,abrir:open,iluminar:game.illuminate,noticia:notify,persistir,guardar:guardarPosicion,contacto(id,n){
+  if(!m)game.carrera({t,perfil:state.presidente,config:prefs,estado:()=>state,abrir:open,cambio(m){prefs.camara38=m;settings();if(!home)draw()},iluminar:game.illuminate,noticia:notify,persistir,guardar:guardarPosicion,contacto(id,n){
     personaActual=n;open(id)
   }})
+  prefs.__guardar41=settings;
+  if(!m&&(prefs.camara38==='tercera'||prefs.camara38==='calle')){prefs.camara38='tercera';game.camara('tercera')}
   draw();
 }
 function offset() {
@@ -418,6 +422,8 @@ function draw() {
       "",
       true,
     );
+    const a_pie=game.camara()==='tercera'
+    button(cam,a_pie?t('Vista de gestión (V)','Vista de xestión (V)'):t('Explorar a pie (V)','Explorar a pé (V)'),a_pie?MapIcon:PersonStanding,()=>{const m=game.camara()==='tercera'?'iso':'tercera';close();game.camara(m);prefs.camara38=m;settings();draw()},'explorar41',a_pie?'active':'',true);
     button(cam, "Girar", RotateCw, () => game.rotate(), "rotate", "", true);
     button(
       cam,
@@ -1263,6 +1269,7 @@ function cents(i) {
     : NaN;
 }
 addEventListener("keydown", (e) => {
+  if(e.code==='KeyV'&&!e.repeat&&!home&&!e.ctrlKey&&!e.metaKey&&!/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName||'')&&game.camara()!=='tercera')$('[data-id="explorar41"]')?.click();
   if (e.key === "Escape") close();
 });
 try {
@@ -1275,7 +1282,7 @@ try {
     pin,
   );
   game.quality(prefs.q,prefs);
-  if(prefs.camara38)game.camara(prefs.camara38);
+  if(prefs.camara38==='persp')game.camara('persp');
   game.reduce(prefs.reduce);
   enter(true);
 } catch (e) {

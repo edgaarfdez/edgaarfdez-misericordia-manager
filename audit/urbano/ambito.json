@@ -214,5 +214,46 @@
   "archivos": [
    "urbano25.js"
   ]
+ },
+ "autorizado41": {
+  "nota": "Orden «Operación Misericordia Real» (24-12-2026): Edgar autoriza intervenir en las 18 cuadrículas de la orilla de la Misericordia. protegida41.json es la huella del estado anterior (8ad1e59) con la orilla (z<303) firmada aparte. Solo pueden diferir los objetos de esta lista: el puente y todo el interior patrimonial de la capilla (retablo, imágenes, bóveda, coro, sacristía) siguen exigiéndose idénticos. base = 67 triángulos de enlace con el paseo en z 299–303.",
+  "objetos": [
+   "base/territorio38#ffffff",
+   "zona41/Cierre_CEIP_Lois_Tobio/territorio38#ffffff",
+   "zona41/Cierre_Misericordia/MeshStandardMaterial#ffffff",
+   "zona41/Misericordia C1 C2 B1/MeshLambertMaterial#594637",
+   "zona41/Misericordia C1 C2 B1/territorio38#ffffff",
+   "zona41/Orilla_Misericordia/MeshBasicMaterial#ffffff",
+   "zona41/Orilla_Misericordia/MeshStandardMaterial#ffffff",
+   "zona41/Orilla_Misericordia/territorio38#ffffff",
+   "zona41/Parque_infantil_Misericordia/territorio38#ffffff",
+   "zona41/base/territorio38#ffffff",
+   "zona41/inmueble 151347627 detalle/territorio38#ffffff",
+   "zona41/inmueble 151347627 lejano/territorio38#ffffff",
+   "zona41/inmueble 186051496 detalle/territorio38#ffffff",
+   "zona41/inmueble 186051496 lejano/territorio38#ffffff",
+   "zona41/inmueble 186051617 detalle/territorio38#ffffff",
+   "zona41/inmueble 186051617 lejano/territorio38#ffffff",
+   "zona41/inmueble 585356339 detalle/territorio38#ffffff",
+   "zona41/inmueble 585356339 lejano/territorio38#ffffff",
+   "zona41/paseo12/territorio38#ffffff",
+   "zona41/shell/MeshStandardMaterial#ffffff",
+   "zona41/streets/MeshStandardMaterial#ffffff",
+   "zona41/streets/glass#233440",
+   "zona41/town/MeshStandardMaterial#ffffff",
+   "zona41/town/glow#ffe6bf",
+   "zona41/town/stone#ffffff"
+  ],
+  "archivos": [
+   "barrio.js",
+   "jardin.js",
+   "model.js",
+   "tramos.js",
+   "urbano25.js",
+   "viarioP0.js",
+   "district.js",
+   "urban.js",
+   "world.js"
+  ]
  }
 }

@@ -6,14 +6,16 @@ import letreros40 from './real/letreros40.json'   // rótulos genéricos de esta
 import {U} from './grafico/comun.js'
 const COL=4,ALTO=48,ANCHO=512,TINTAS=[['#23282b','#f1ece0'],['#efe9da','#3a2f28'],['#4a1f24','#f0dfc0'],['#1f3a35','#ece6d4'],['#6b4a30','#f5ead2'],['#2a3550','#eef0ee'],['#dcd6c6','#22384a']]
 const LETRA=['600 30px Georgia,serif','700 28px Arial,sans-serif','italic 600 31px Georgia,serif','600 28px "Trebuchet MS",sans-serif']
+// 0.41: las cadenas y marcas comerciales pasan a un rótulo genérico según su actividad. comercios39.json conserva el dato de OSM sin tocar.
+const CADENAS={BBVA:'Banco','Banco Santander':'Banco',Abanca:'Banco','Banco Sabadell':'Banco',Dia:'Supermercado',Minymas:'Supermercado',Mango:'Moda',Esprit:'Moda',Inside:'Moda',R:'Telefonía',Movistar:'Telefonía',holaMOBI:'Telefonía','Adeslas SegurCaixa':'Seguros',Generali:'Seguros',Luckia:'Salón de juego',Hotpoint:'Complementos','Oro Express':'Compro oro',Yoiglo:'Heladería',Depidel:'Estética',Enervi:'Energía'}
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 export function rotulos(){
  if(typeof document==='undefined')return null
  const lista=[...comercios,...letreros40].filter(c=>c[9]>.18&&c[8]>1),filas=Math.ceil(lista.length/COL),c=document.createElement('canvas')
  c.width=COL*ANCHO;c.height=T.MathUtils.ceilPowerOfTwo(filas*ALTO)
  const g=c.getContext('2d'),pos=[],uv=[],nor=[]
- lista.forEach(([nombre,,id,x,y,z,nx,nz,w,alto,,,propio],i)=>{
-  const h=hash(nombre),[fondo,tinta]=propio??TINTAS[h%TINTAS.length],u=i%COL*ANCHO,v=Math.floor(i/COL)*ALTO
+ lista.forEach(([dato,,id,x,y,z,nx,nz,w,alto,,,propio],i)=>{
+  const nombre=CADENAS[dato]??dato,h=hash(dato),[fondo,tinta]=propio??TINTAS[h%TINTAS.length],u=i%COL*ANCHO,v=Math.floor(i/COL)*ALTO
   g.fillStyle=fondo;g.fillRect(u,v,ANCHO,ALTO)
   g.strokeStyle=tinta;g.globalAlpha=.35;if(!propio)g.strokeRect(u+4.5,v+4.5,ANCHO-9,ALTO-9);g.globalAlpha=1
   g.font=LETRA[propio?.[2]??(h>>>4)%LETRA.length];g.fillStyle=tinta;g.textAlign='center';g.textBaseline='middle'

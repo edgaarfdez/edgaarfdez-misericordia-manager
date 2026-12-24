@@ -1,5 +1,6 @@
 // Opciones gráficas de la 0.38: perfil, siete ajustes independientes y tipo de cámara.
 import {AJUSTES,PERFILES} from './grafico/presets.mjs'
+import {AJUSTES41} from './mise41/ajustes.js'
 const GL={'Sombras':'Sombras','Reflejos':'Reflexos','Vegetación':'Vexetación','Distancia de visión':'Distancia de visión','Texturas':'Texturas','Postprocesado':'Posprocesado','Resolución':'Resolución',
  'No':'Non','Básicas':'Básicas','Suaves':'Suaves','Penumbra física':'Penumbra física','Cielo':'Ceo','Cielo y ría':'Ceo e ría','Ría y charcos':'Ría e pozas','Máximos':'Máximos','Simple':'Simple','Media':'Media','Completa':'Completa','Máxima':'Máxima',
  'Corta':'Curta','Larga':'Longa','Total':'Total','512 con mezcla':'512 con mestura','Mínimo':'Mínimo','Suavizado':'Suavizado','Suavizado y oclusión':'Suavizado e oclusión','Completo':'Completo','Nativa':'Nativa'}
@@ -21,6 +22,16 @@ export function opciones38({prefs,field,game,settings,open,id,t}){
  }
  const ad=field(t('Resolución adaptable','Resolución adaptable'),Number(prefs.adaptable38??1),'select',[[1,t('Sí','Si')],[0,t('No','Non')]])
  ad.dataset.id='adaptable38';ad.onchange=()=>{prefs.adaptable38=Number(ad.value);aplicar()}
- const cam=field(t('Cámara','Cámara'),prefs.camara38??'iso','select',[['iso',t('Isométrica','Isométrica')],['persp',t('Ciudad en perspectiva','Cidade en perspectiva')],['calle',t('A pie de calle','A pé de rúa')]])
- cam.dataset.id='camara38';cam.onchange=()=>{prefs.camara38=cam.value;settings();game.camara(cam.value)}
+ const cam=field(t('Cámara','Cámara'),prefs.camara38==='calle'?'tercera':prefs.camara38??'iso','select',[['iso',t('Isométrica (gestión)','Isométrica (xestión)')],['persp',t('Ciudad en perspectiva','Cidade en perspectiva')],['tercera',t('Tercera persona (explorar a pie)','Terceira persoa (explorar a pé)')]])
+ cam.dataset.id='camara38';cam.onchange=()=>{prefs.camara38=cam.value;settings();game.camara(cam.value);open(id)}
+ // 0.39 · ajustes de la tercera persona. Se guardan con el resto de preferencias, aparte de la partida.
+ const v=k=>prefs['t41_'+k]??AJUSTES41[k],pon=(k,n)=>{prefs['t41_'+k]=n;game.tercera?.ajustar?.(k,n);settings()}
+ const lista=(k,titulo,valores)=>{const s=field(titulo,v(k),'select',valores.some(([n])=>n===v(k))?valores:[[v(k),String(Math.round(v(k)*100)/100)],...valores]);s.dataset.id='t41-'+k;s.onchange=()=>pon(k,Number(s.value))}
+ lista('fov',t('A pie · campo de visión','A pé · campo de visión'),[[50,'50°'],[56,'56°'],[62,'62°'],[70,'70°'],[80,'80°'],[90,'90°']])
+ lista('distancia',t('A pie · distancia','A pé · distancia'),[[2,t('Cerca','Preto')],[3.6,t('Normal','Normal')],[5.2,t('Lejos','Lonxe')],[7.5,t('Muy lejos','Moi lonxe')]])
+ lista('altura',t('A pie · altura de la cámara','A pé · altura da cámara'),[[1.3,t('Baja','Baixa')],[1.52,t('Normal','Normal')],[1.8,t('Alta','Alta')]])
+ lista('hombro',t('A pie · lado','A pé · lado'),[[.32,t('Hombro derecho','Ombro dereito')],[0,t('Centrada','Centrada')],[-.32,t('Hombro izquierdo','Ombro esquerdo')]])
+ lista('sensibilidad',t('A pie · sensibilidad','A pé · sensibilidade'),[[.5,t('Lenta','Lenta')],[1,t('Normal','Normal')],[1.5,t('Rápida','Rápida')],[2.2,t('Muy rápida','Moi rápida')]])
+ lista('invertir',t('A pie · invertir eje vertical','A pé · inverter eixe vertical'),[[0,t('No','Non')],[1,t('Sí','Si')]])
+ lista('captura',t('A pie · ratón','A pé · rato'),[[1,t('Capturar al hacer clic','Capturar ao premer')],[0,t('Arrastrar para mirar','Arrastrar para mirar')]])
 }

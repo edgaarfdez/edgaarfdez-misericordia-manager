@@ -787,3 +787,13 @@
 3555805:194776560 * e2aa8c- w ..K/VBG/VBG/VBG vec ? pb=ebeae6 marco=9b9b98
 3254602:195272512 * bcae92P w E/GG/GG/GG/GG vec ?
 3455501:195034738 * efeee9S w D/B/B/V vec ? puerta=9a7446
+# Operación Misericordia Real (0.41): leídas en Google Street View el 24-12-2026 (tomas de jun 2016 y ago 2026; solo consulta).
+3253801:172224249 * 8f7f88- m EEEPDV/LLLLLL~/LLLLLL~/VVVVVV foto marco=efede6 zoc=ded9cd
+3454202:194787258 * efeee8- m DEP/LL=/G^/VV vec ? pb=a8967c
+3455112:196483996 * b9b0a0- w D.K/WWW/WWW^ foto zoc=8f887c
+3455112:196484006 * eceae4- w VVVV/VVVV/VVVV vec marco=b3a896
+3558305:183962560 * ebdfbd- w VVVV/V.W./V.W./V.W. vec ? marco=433530 zoc=877f73
+3653911:196864348 * cbc6bc- w K...../WWWW^/WWWW^/WWWW^/WWWW^ vec ? pb=dedbd0 marco=b98a75
+3655110:321487275 * f1f1ee- w DVVV/VVVV/VVVV vec ? marco=ab9c82 zoc=c9b99a
+3658652:196865779 3.3 eadfc8- w V.V..V.V..V.V./LLWWLLWWLLWWLL/LLWWLLWWLLWWLL/LLWWLLWWLLWWLL/LLWWLLWWLLWWLL foto marco=c9bda6
+3658652:196865779 0.5 eadfc8- w ..P..../LLWWLLLL/LLWWLLLL/LLWWLLLL/LLWWLLLL/........ foto marco=c9bda6 pb=ecd9bf

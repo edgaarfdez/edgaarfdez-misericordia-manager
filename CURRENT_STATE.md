@@ -1,3 +1,11 @@
+# Operación Misericordia Real · 24 de diciembre de 2026
+
+Rama `claude/assets/misericordia-real`, sobre `claude/assets/viveiro-real` (8ad1e59). Reconstruye la orilla de la Misericordia y añade la vista a pie en tercera persona. **Sin fusionar; Edgar debe autorizarlo.** Empezar por `docs-misericordia-real/INFORME.md`; Astra, por `docs-misericordia-real/ART_HANDOFF.md`.
+
+La versión del juego no cambia de número. Lo que sigue es el estado anterior.
+
+---
+
 # Operación Viveiro Real · 24 de diciembre de 2026
 
 Rama `claude/assets/viveiro-real`, sobre `claude/assets/viveiro-arquitectura`. Rehace aceras de la villa, explanada de Noriega Varela, Praza Maior, Concello, estación de autobuses y supermercado. Sin fusionar. Empezar por `docs-viveiro-real/INFORME.md`; Astra, por `docs-viveiro-real/ART_HANDOFF.md`.

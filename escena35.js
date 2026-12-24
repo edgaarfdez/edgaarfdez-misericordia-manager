@@ -4,6 +4,7 @@ import * as T from 'three'
 import {personaje35,vehiculo35} from './figuras35.js'
 import {equipamiento35} from './mobiliario35.js'
 import {asiento40} from './real/calzada40.js'
+import {enlace41} from './mise41/enlace.js'
 
 const unidad=new T.Vector3(1,1,1),vertical=new T.Vector3(0,1,0)
 const pi=Math.PI
@@ -136,9 +137,11 @@ export function escena35(grupo,config={}){
   const lejos=cam.v>(Number(config.distancia35)||260)
   const calidad=[.73,.91,1,1.22][level]||1
   const lod=(p,d)=>lejos?2:cam.v<d*calidad&&Math.abs(p.x-cam.x)+Math.abs(p.z-cam.z)<2.6*d?0:1
+  const h41=enlace41.vecinos;h41?.abrir()   // vista a pie: vecinos próximos con esqueleto
   for(const n of gente.gente){
    const p=n.a.punto
    if(n.dentro&&!n.interior||!visible(p,2))continue
+   if(h41&&!n.sentado&&!n.banco36&&!n.interior&&Math.hypot(p.x-enlace41.x,p.z-enlace41.z)<enlace41.radio&&h41.emitir(n,{x:p.x,y:p.y-asiento40(n,p.x,p.z),z:p.z},n.giro||0,Math.max(0,n.v||0),dt)){exponer(n,p);continue}
    personaje35(api,n,p,j,dt,reloj,lod(p,detalleP),exponer(n,p))
   }
   if(gente.bus){
@@ -155,6 +158,7 @@ export function escena35(grupo,config={}){
    if(!visible(a.p,3))continue
    vehiculo35(api,a,j,reloj,lod(a.p,detalleV),exponer(a,a.p))
   }
+  h41?.cerrar(dt)
   if(!lejos)equipamiento35(api,gente.asientos,visitas.puertas,visible,cam.v<detalleV)
   for(const m of lotes.values()){
    const acabadoCerca=acabado[m.name.slice('Cidade · '.length)]

@@ -1,9 +1,10 @@
+import {viejo41} from './mise41/ambito41'
 import {anotarCopa} from './grafico/copas.mjs'
 import {suelo} from './altimetria'
 import * as T from 'three'
 
 export function jardin(group,batch,local,rand,materialize){
- const b=batch(),slate=0x5c6066,walk=0xc6bfb1,grass=0x819251,paint=0xedece2,iron=0x343936
+ const b=batch({omite:viejo41}),slate=0x5c6066,walk=0xc6bfb1,grass=0x819251,paint=0xedece2,iron=0x343936
  const path=a=>Array.from({length:a.length/2},(_,i)=>local(a.slice(i*2,i*2+2)))
 
  function line(p,y,t,w,k){
@@ -71,7 +72,7 @@ export function jardin(group,batch,local,rand,materialize){
    }
   }
  }
- for(let [u,v,r] of [[271,506,6.1],[291,412,4],[283,384,4],[280,344,4],[296,313,2.7],[361,482,3],[396,515,3],[396,485,3.8],[147,638,4.5],[88,663,3],[43,701,5],[6,642,4],[21,589,5],[12,504,4],[58,579,3],[493,678,4.6],[472,676,4.5],[544,412,5],[526,483,3],[523,534,3.7],[747,610,3.6],[686,618,2.6],[186,491,1.9],[379,649,1.6],[404,657,1.9],[202,475,2.5]])tree(...local([u,v]),r,2.1+r*1.72)
+ for(let [u,v,r] of [[271,506,6.1],[291,412,4],[283,384,4],[280,344,4],[296,313,2.7],[361,482,3],[396,515,3],[396,485,3.8],[147,638,4.5],[88,663,3],[43,701,5],[6,642,4],[21,589,5],[12,504,4],[58,579,3],[493,678,4.6],[472,676,4.5],[544,412,5],[526,483,3],[523,534,3.7],[747,610,3.6],[686,618,2.6],[186,491,1.9],[379,649,1.6],[404,657,1.9],[202,475,2.5]]){const p=local([u,v]);if(!viejo41(...p))tree(...p,r,2.1+r*1.72)}
  let branch=new T.InstancedMesh(new T.CylinderGeometry(.42,1,1,7),new T.MeshLambertMaterial({color:0x594637}),branches.length),o=new T.Object3D()
  branches.forEach(([a,b,r],i)=>{
   let A=new T.Vector3(...a),B=new T.Vector3(...b)

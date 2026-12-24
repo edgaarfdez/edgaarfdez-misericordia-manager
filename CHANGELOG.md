@@ -1,3 +1,15 @@
+# Operación Misericordia Real · rama gráfica, sin versión
+
+24 de diciembre de 2026. Rama `claude/assets/misericordia-real`. Documentación en `docs-misericordia-real/`.
+
+- Orilla de la Misericordia reconstruida: calles, 17 edificios, cierres, paseo, escollera, mobiliario y paseo de poniente.
+- Vista a pie en tercera persona (tecla V), alternable con la isométrica sin reiniciar el mundo.
+- Praza de Abastos, pabellón de piedra, Oficina de Turismo y centro de Benito Galcerán rehechos. 196865779 con sus alturas reales.
+- Aparcamiento del supermercado y dársena de la estación sin huecos de hierba.
+- Las cadenas comerciales muestran rótulos genéricos.
+
+---
+
 # Operación Viveiro Real · rama gráfica, sin versión
 
 24 de diciembre de 2026. Documentación en `docs-viveiro-real/`.

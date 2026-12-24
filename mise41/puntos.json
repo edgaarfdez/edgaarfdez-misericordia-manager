@@ -1,0 +1,202 @@
+[
+{
+"id": "capilla-puerta",
+"lugar": "Capela da Misericordia",
+"z": 11.6,
+"radio": 3.2,
+"zona": 14,
+"texto": [
+"Capilla de la Misericordia",
+"Capela da Misericordia"
+],
+"accion": "place"
+},
+{
+"id": "pazo-reja",
+"lugar": "Pazo da Misericordia",
+"x": 24.6,
+"z": 3.2,
+"radio": 2.4,
+"texto": [
+"Reja del Pazo da Misericordia",
+"Reixa do Pazo da Misericordia"
+],
+"aviso": [
+"El patio del Pazo se abre en los actos de la Cofradía.",
+"O patio do Pazo ábrese nos actos da Confraría."
+]
+},
+{
+"id": "cine-entrada",
+"lugar": "Cines",
+"x": -118.3,
+"z": -20.6,
+"radio": 2.6,
+"zona": 13,
+"texto": [
+"Entrada de los cines",
+"Entrada dos cines"
+],
+"aviso": [
+"Los cines están cerrados ahora. Punto preparado para sesiones y taquilla.",
+"Os cines están pechados agora. Punto preparado para sesións e despacho."
+]
+},
+{
+"id": "cruzroja-puerta",
+"lugar": "Cruz Roja",
+"x": -19.6,
+"z": 208.9,
+"radio": 2.6,
+"zona": 17,
+"texto": [
+"Puerta de la Cruz Roja",
+"Porta da Cruz Vermella"
+],
+"aviso": [
+"Sede local de la Cruz Roja. Punto preparado para voluntariado y servicios en procesiones.",
+"Sede local da Cruz Vermella. Punto preparado para voluntariado e servizos nas procesións."
+]
+},
+{
+"id": "ceip-puerta",
+"lugar": "Colexio",
+"x": 35.9,
+"z": 145.3,
+"radio": 2.8,
+"zona": 12,
+"texto": [
+"Entrada del colegio",
+"Entrada do colexio"
+],
+"aviso": [
+"El colegio abre en horario lectivo. Punto preparado para rutinas escolares.",
+"O colexio abre en horario lectivo. Punto preparado para rutinas escolares."
+]
+},
+{
+"id": "ceip-cancela",
+"lugar": "Colexio",
+"x": 82.3,
+"z": 137.6,
+"radio": 2.2,
+"texto": [
+"Cancelas del recinto escolar",
+"Cancelas do recinto escolar"
+],
+"aviso": [
+"Acceso peatonal al recinto escolar por el Paseo.",
+"Acceso peonil ao recinto escolar polo Paseo."
+]
+},
+{
+"id": "infantil-puerta",
+"lugar": "Escola infantil",
+"x": 68.7,
+"z": 99.6,
+"radio": 2.6,
+"zona": 12,
+"texto": [
+"Entrada de la escuela infantil",
+"Entrada da escola infantil"
+],
+"aviso": [
+"La escuela infantil abre por la mañana.",
+"A escola infantil abre pola mañá."
+]
+},
+{
+"id": "aulas-puerta",
+"lugar": "Centro de aulas",
+"x": -10.9,
+"z": 65.2,
+"radio": 2.8,
+"texto": [
+"Puerta del centro de aulas",
+"Porta do centro de aulas"
+],
+"aviso": [
+"Recinto cerrado fuera del horario lectivo.",
+"Recinto pechado fóra do horario lectivo."
+]
+},
+{
+"id": "ies-porton",
+"lugar": "Instituto",
+"x": 168.9,
+"z": 96.6,
+"radio": 2.6,
+"texto": [
+"Portón del instituto",
+"Portón do instituto"
+],
+"aviso": [
+"El instituto abre en horario lectivo.",
+"O instituto abre en horario lectivo."
+]
+},
+{
+"id": "poli-puerta",
+"lugar": "Polideportivo",
+"x": 220.6,
+"z": 74.6,
+"radio": 2.6,
+"zona": 16,
+"texto": [
+"Polideportivo",
+"Polideportivo"
+],
+"aviso": [
+"Punto preparado para entrenamientos y torneos.",
+"Punto preparado para adestramentos e torneos."
+]
+},
+{
+"id": "pergola",
+"lugar": "Paseo Marítimo",
+"x": 104.2,
+"z": 142.6,
+"radio": 3,
+"zona": 9,
+"texto": [
+"Pérgola del paseo",
+"Pérgola do paseo"
+],
+"aviso": [
+"Buen sitio para descansar mirando la ría.",
+"Bo sitio para descansar mirando a ría."
+]
+},
+{
+"id": "muelle",
+"lugar": "Peirao da Misericordia",
+"x": 38.6,
+"z": 203.4,
+"radio": 2.4,
+"zona": 6,
+"texto": [
+"Rampa del muelle",
+"Rampla do peirao"
+],
+"aviso": [
+"Rampa de acceso a la ría. Cubierta con la pleamar.",
+"Rampla de acceso á ría. Cuberta coa preamar."
+]
+},
+{
+"id": "parque-juegos",
+"lugar": "Parque infantil",
+"x": -24.5,
+"z": -37.5,
+"radio": 3,
+"zona": 10,
+"texto": [
+"Juegos del parque",
+"Xogos do parque"
+],
+"aviso": [
+"Zona de juegos detrás del Pazo da Misericordia.",
+"Zona de xogos detrás do Pazo da Misericordia."
+]
+}
+]

@@ -775,3 +775,18 @@ header button[data-id=buzon37]{color:#ffdc95;padding:6px;min-width:32px}
 @media(min-width:751px){body:has(aside:not([hidden])) #acciones33{display:none}}
 body aside :is(p,label,.row,input,select),body aside button:not(.tabs37 button),body.home #menu button{font-size:calc(15px * var(--escala37,1));line-height:1.35}
 body aside .tabs37 button{font-size:calc(13px * var(--escala37,1));overflow-wrap:anywhere}
+/* 0.39 · exploración en tercera persona */
+#tercera41{position:fixed;inset:0;pointer-events:none;z-index:6;font-weight:600;color:#f4f7f8}
+#tercera41 .lugar41{position:absolute;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:#0a1c29b8;font-size:14px;max-width:80vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tercera41 .lugar41:empty{display:none}
+#tercera41 .accion41{position:absolute;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);pointer-events:auto;background:#0a1c29e6;border:1px solid #ffda90;border-radius:999px;padding:10px 18px;color:#ffe9bd;min-height:44px}
+#tercera41 .accion41[hidden],#tercera41 .correr41[hidden],#tercera41 .palanca41[hidden]{display:none}
+#tercera41 .ayuda41{position:absolute;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;padding:7px 14px;border-radius:10px;background:#0a1c29b8;font-size:13px;font-weight:500;max-width:92vw;text-align:center;opacity:0;transition:opacity .4s}
+#tercera41 .ayuda41.visible{opacity:1}
+#tercera41 .correr41{position:absolute;right:calc(18px + env(safe-area-inset-right));bottom:calc(150px + env(safe-area-inset-bottom));pointer-events:auto;width:72px;height:72px;border-radius:50%;background:#0a1c29b8;border:1px solid #c8edff55}
+#tercera41 .correr41[aria-pressed=true]{background:#2b6d66e0;border-color:#75ede0}
+#tercera41 .palanca41{position:absolute;width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;background:#0a1c2966;border:1px solid #c8edff55}
+#tercera41 .palanca41 i{position:absolute;left:33px;top:33px;width:50px;height:50px;border-radius:50%;background:#c8edff66}
+.explora41 #paseo32,.explora41 #pin{display:none!important}
+body.explora41 #play>header,body.explora41 #play>nav,body.explora41 #acciones33,body.explora41 #play>.pin,body.explora41 #vivo34,body.explora41 .vivo34,body.explora41>footer,body.explora41 #shade{display:none!important}
+@media (prefers-reduced-motion:reduce){#tercera41 .ayuda41{transition:none}}

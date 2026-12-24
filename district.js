@@ -75,9 +75,10 @@ export function district({ box, put, ball, col, street, mats, layer }) {
   // Batería perpendicular junto a la capilla. Se centra el conjunto para que no
   // invadan la calzada y quedan centrados en sus plazas (2,52 m entre ejes).
   for (let i of [1, 3, 4, 7, 8]) {
-    const z=-11.74-i*2.52
+    // 0.41: posición real de la batería, junto al muro de la Travesía (ortofoto PNOA). Antes ocupaba la acera.
+    const z=-28.8-i*2.52
     // Plano de apoyo único a partir de las cuatro ruedas, sin deformar la carrocería.
-    const X=31.65, Y=.04, a=1.30, d=.82
+    const X=30+(z+28.8)*.146, Y=-.059, a=1.30, d=.82
     const h=(u,v)=>suelo(X+u*a,z+v*d)
     const A=h(-1,-1), B=h(1,-1), C=h(-1,1), D=h(1,1)
     const normal=new T.Vector3((A+C-B-D)/(4*a),1,(A+B-C-D)/(4*d)).normalize()
