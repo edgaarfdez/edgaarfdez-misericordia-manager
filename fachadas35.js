@@ -55,7 +55,7 @@ function proyectar(x,z,luz){
 // 0.38: posición de cada luminaria dibujada en el territorio, para iluminar de verdad fachadas y suelo.
 export const farolas38=new Map()
 farolas38.version=0
-function registrarFarola(x,y,z){
+export function registrarFarola(x,y,z){
  const k=Math.round(x*1.2)+','+Math.round(z*1.2),f=farolas38.get(k)
  if(f){f.y=Math.max(f.y,y);return}
  farolas38.set(k,{x,y,z});farolas38.version++

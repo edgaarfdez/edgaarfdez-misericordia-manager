@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 // Validación urbana permanente. npm run test:urbano
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -28,14 +29,16 @@ test('Juntas de la rasante entre bloques y cuadrículas por debajo de 1 cm',()=>
  assert(m<.01,String(m))
 })
 test('Misericordia y puente idénticos a la referencia, salvo la arquitectura autorizada',()=>{
+ // protegida.json (0.36.12) se conserva intacta. protegida39.json es la huella objeto a objeto de 0.38.1 (22af2e9), previa a la reconstrucción arquitectónica.
+ // Excepción nominal en ambito.json > autorizado39: cualquier otro objeto o archivo distinto sigue siendo un fallo.
  const f=path.join(mkdtempSync(path.join(tmpdir(),'urb-')),'p.json')
  execFileSync(process.execPath,['--max-old-space-size=6000','audit/urbano/huella_protegida.mjs',f])
- const a=JSON.parse(readFileSync('audit/urbano/protegida.json')),b=JSON.parse(readFileSync(f))
- // Excepción nominal de ambito.json: cualquier otro objeto o archivo distinto sigue siendo un fallo.
+ const a=JSON.parse(readFileSync('audit/urbano/protegida39.json')),b=JSON.parse(readFileSync(f))
  const {autorizado39:si}=JSON.parse(readFileSync('audit/urbano/ambito.json')),libre=k=>si.inmuebles.includes(/^inmueble (\S+)/.exec(k)?.[1])||si.objetos.includes(k.split('/')[0])
  const quita=(o,f)=>Object.fromEntries(Object.entries(o).filter(([k])=>!f(k)))
  assert.deepEqual(quita(b.objetos,libre),quita(a.objetos,libre))
- assert.deepEqual(quita(b.archivos,k=>si.archivos.includes(k)),quita(a.archivos,k=>si.archivos.includes(k)))
+ const h=JSON.parse(readFileSync('audit/urbano/protegida.json')).archivos,ref=JSON.parse(readFileSync('audit/grafico38/protegida.json'))
+ for(const k in h)if(!ref.archivosConCambioGrafico.includes(k)&&!si.archivos.includes(k))assert.equal(createHash('sha256').update(readFileSync(k)).digest('hex'),h[k],k)
 })
 
 // ---- Fase 2

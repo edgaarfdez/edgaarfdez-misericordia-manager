@@ -1,0 +1,6 @@
+{"t": 20.08548587700011, "errores": [], "heap": 1440000000, "patrimonio": "completo", "sim": 10331.300000000047, "pasos": 329, "n": 172, "fuera": 167, "coches": 58, "plazas": 76, "bloqueados": 0, "frames": 25}
+{"t": 65.7515441170001, "errores": [], "heap": 1440000000, "patrimonio": "completo", "sim": 11698.800000000047, "pasos": 389, "n": 172, "fuera": 166, "coches": 57, "plazas": 76, "bloqueados": 0, "frames": 26}
+{"t": 85.86430736800003, "errores": [], "heap": 1440000000, "patrimonio": "completo", "sim": 17211.600000000093, "pasos": 756, "n": 172, "fuera": 168, "coches": 52, "plazas": 76, "bloqueados": 0, "frames": 42}
+{"t": 106.20824014800019, "errores": [], "heap": 1440000000, "patrimonio": "completo", "sim": 22096.80000000028, "pasos": 1021, "n": 172, "fuera": 167, "coches": 52, "plazas": 76, "bloqueados": 0, "frames": 47}
+{"t": 126.34430061400008, "errores": [], "heap": 1440000000, "patrimonio": "completo", "sim": 28649.699999999953, "pasos": 1409, "n": 172, "fuera": 169, "coches": 52, "plazas": 76, "bloqueados": 0, "frames": 55}
+{"t": 146.42607180100003, "errores": [], "heap": 1440000000, "patrimonio": "completo", "sim": 31296.600000000093, "pasos": 1801, "n": 172, "fuera": 170, "coches": 52, "plazas": 76, "bloqueados": 0, "frames": 64}

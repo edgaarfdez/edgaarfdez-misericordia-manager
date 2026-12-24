@@ -1,3 +1,45 @@
+# Cambios de 0.38.1-alpha.1 · Revolución gráfica
+
+24 de diciembre de 2026. Rama `claude/revolucion-grafica-0380`. Documentación en `docs-grafico/`.
+
+**Nuevo**
+
+- Sol, luna y cielo reales para Viveiro según fecha y hora. Nubes con sombra, estrellas y transiciones de tiempo.
+- 16 materiales físicos generados por código, con humedad, desgaste y charcos que siguen el terreno.
+- Ventanas con interior, visillo y horario. Escaparates que alumbran la acera.
+- Farolas que iluminan de verdad. Las linternas del Puente de la Misericordia ya dan luz.
+- Iluminación de la Porta de Carlos V y de los arcos del puente, con referencia fotográfica.
+- Ría con profundidad, oleaje, espuma, marea y reflejo de la orilla.
+- Arbolado con hojas, viento y estaciones en los mismos puntos.
+- Cámara de ciudad en perspectiva y cámara a pie de calle. La isométrica sigue por defecto.
+- Perfiles Bajo, Medio, Alto y Ultra, siete ajustes y resolución adaptable.
+
+**Cambia**
+
+- Sombras en dos cascadas con penumbra según la distancia. Personas y vehículos tienen mapa propio.
+- Cadena de imagen en alto rango: oclusión, reflejo en mojado, destello contenido, mapa de tonos neutro y suavizado.
+- Los ajustes gráficos dejan «Perfil de ciudad» y pasan a «Calidad gráfica».
+- La resolución adaptable sustituye al recorte fijo durante el movimiento en Auto y Bajo.
+
+**Integra**
+
+- `astra/0380-viveiro-autonomo` (9675472) y `claude/assets/viveiro-urbano` (553c279).
+
+**No cambia**
+
+- Geometría de la Misericordia y del puente, altimetría, huellas, navegación, guardado y gestión.
+
+# 0.38.0-alpha.1 · Viveiro autónomo
+
+Rama de desarrollo `astra/0380-viveiro-autonomo`. No sustituye a la versión estable. Documentación técnica y recuperación en VIVEIRO-0380.md. Consultar Informe-0380.md antes de integrar.
+
+- Agenda individual por necesidades, horarios y lugares de la red. Recuperación escalonada y seguimiento del destino.
+- Índice de huellas de vehículos y filtros de polígonos, caché de portales y reutilización de grupos espaciales.
+- Reservas de aparcamiento con expiración y exclusión mutua entre el muelle, la L1 y el carril de retorno.
+- Perfiles de conducción y control de aforo del servicio ficticio. Se conserva la cabecera exterior.
+- Preparación de la capilla por etapas, lectura solapada, carga GLTF secuencial y compilación asíncrona de programas.
+- Atlas técnico por cuadrícula, panel optativo #debug38, pruebas de bloqueo artificial, saturación y transiciones.
+
 # Cambios del desarrollo 0.37.0-alpha.1
 
 El historial previo permanece en los documentos VIVEIRO, ESTADO y MOVILIDAD y en las ramas originales.

@@ -1,3 +1,4 @@
+import {obstaculos,registrar as incidente,seguimiento,agenda} from './autonomia38.mjs'
 import {peatonal,superficie} from './suelo3612.mjs'
 import {sentido,calzada} from './cruce3611.mjs'
 import {iniciales,rutina} from './necesidades3611.mjs'
@@ -31,7 +32,7 @@ const celda=p=>Math.floor(p.x/3)+4096*Math.floor(p.z/3)
 const offsets=[0,-1,1,-4096,4096,4095,4097,-4095,-4097]
 const tope=n=>Math.max(1,Math.min(600,Math.floor(n)||150))
 const colocacion=(q,giro,lado,frente)=>({x:q.x+Math.cos(giro)*lado+Math.sin(giro)*frente,y:q.y,z:q.z-Math.sin(giro)*lado+Math.cos(giro)*frente})
-export function vecinos(red,guardado,limite=150,bloqueo){
+export function vecinos(red,guardado,limite=150,bloqueo,seed=351993){
  red=peatonal(red)
  const gente=[],asientos=[],nodos=red.nodos,barrios=new Map(),index=new Map(),ocupados=new Set()
  const inicioRed=nodos.get(inicio),principal=inicioRed.grupo
@@ -75,7 +76,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
  mobiliario('terraza',-46.5,577.5,-.51)
  mobiliario('banco',-179,499,Math.PI)
  mobiliario('banco',-185.75,499,Math.PI)
- let tiempo=0,semilla=351993,objetivo=tope(limite)
+ let tiempo=0,semilla=seed>>>0,objetivo=tope(limite)
  const azar=()=>((semilla=Math.imul(1664525,semilla)+1013904223>>>0)/4294967296)
  const elegir=a=>a[Math.floor(azar()*a.length)]
  const metricas={colasCanceladas:0,agotadas:0,alternativas:0,semaforos:0,entradas:0,salidas:0,conversaciones:0,viajes:0,capilla:0,bucles:0,regresos:0,desvios:0,fallos:0,esperasLargas:0,recogidas:0,asientos:0}
@@ -248,6 +249,16 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   }
   const acto=localAbierto.find(p=>j.agenda?.some(a=>a.activa&&a.sitio===p.tipo))
   if(acto&&i%3)return visitar(n,acto.i)
+  if(!n.conductor&&!(n.agendaHasta>tiempo)){
+   const plaza=sitios.plaza
+   const plan=agenda(n,h,localAbierto,plaza?.grupo===q.grupo?dist(q,plaza):Infinity)
+   if(plan&&plan!==n.ultimo){
+    n.agendaHasta=tiempo+125
+    if(plan==='mercado')return visitar(n,localAbierto.find(p=>p.tipo===plan).i)
+    if(plan==='plaza'&&q!==plaza)return viaje(n,plaza,plan)
+    if(plan==='casa'&&n.casa!==q.id)return viaje(n,nodos.get(n.casa),plan)
+   }
+  }
   if(localAbierto.length&&(azar()<.3+(j.santa?.24:0)||n.rol==='cofrade'))return visitar(n,elegir(localAbierto).i)
   if(q.z>450&&j.lluvia<.5&&h>8&&h<21&&n.ultimo!=='terraza'&&n.ultimo!=='banco'&&(azar()<(j.verano?.44:.23)||b?.asiento!=null)){
    if(buscarAsiento(n,b?.asiento!=null?asientos[b.asiento].tipo:n.edad>=66?'banco':'terraza'))return
@@ -406,7 +417,8 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    encuentro(n,b,tiempo,15);metricas.conversaciones++
   }
  }
- const cercanos=[],activos=[]
+ const lotes=[]
+ const cercanos=[],indiceVial=obstaculos(),activos=indiceVial.todos
  function proximos(pos){
   cercanos.length=0
   const k=celda(pos)
@@ -443,10 +455,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
      const otra=red.ruta(n.nodo,n.meta,false,'desvio',q.id)
      n.esperaPasoDesde=null
      if(otra){n.ruta=otra.camino;n.indice=1;metricas.desvios++}
-     else{
-      const alternativa=nodos.get(n.nodo).salidas.find(([id])=>id!==q.id)
-      if(alternativa){liberar(n);viaje(n,nodos.get(alternativa[0]),'paseo');n.rodeoHasta=tiempo+5;metricas.alternativas++}
-     }
+
     }
     return
    }
@@ -466,17 +475,18 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    else if(sep>2.3)velocidad*=1.08
   }
   const origen=nodos.get(n.nodo),l=dist(q,origen)||1
-  const ceder=n.sinAvance>1||estancado>2.65||(n.bloqueo>.65&&n.bloqueo<3.6||estancado>2)&&cercaPrioritario()
+  const ceder=n.sinAvance>.85||estancado>1.85||(n.bloqueo>.65&&n.bloqueo<3.6||estancado>2)&&cercaPrioritario()
   function cercaPrioritario(){return proximos(pos).some(b=>b!==n&&!b.dentro&&(b.id??0)<n.id&&d2(pos,b.a.punto)<1.02)}
   const pasoLegal=origen.salidas.some(([id,,t])=>id===q.id&&t==='paso')
   if(pasoLegal&&!sent&&!enCruce&&superficie(pos.x,pos.z)!=='asfalto'&&activos.some(({car})=>{
+   if(d2(car.p,q)>361)return false
    const f=car.via.en(car.s+Math.min(14,car.v*2))
    return dist(car.p,q)<4||dist(f,q)<4
   })){n.estado='Paso de peatones';n.v=0;n.control=null;return}
   const ancho=origen.nivel==='tablero'?.47:atrio||ceder?1.12:.79
-  const margen=bordillo(q)?0:enCruce?.14:n.indice===n.ruta.length-1?.21:.36
+  const margen=bordillo(q)||estancado>1.1?0:enCruce?.14:n.indice===n.ruta.length-1?.21:.36
   const tx=q.x+margen*(q.z-origen.z)/l,tz=q.z-margen*(q.x-origen.x)/l
-  n.a.cruce=q
+  n.a.cruce=pasoLegal||sent||enCruce?q:null
   // La travesía de la senda OSM 396237308 abarca los dos sentidos.
   n.a.pasoP2=Math.abs(q.x-108.7)<1.55&&Math.abs(q.z+18.28)<3.15
   const d=Math.hypot(tx-pos.x,tz-pos.z)||1,dx=(tx-pos.x)/d,dz=(tz-pos.z)/d
@@ -498,7 +508,8 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   const v=Math.min(velocidad,n.v+dt*3.4),paso=Math.min(d,v*dt)
   let ox=0,oz=0
   // Preferencia por la derecha y giro progresivo. El segundo lado se prueba sólo si el primero no cabe.
-  const opciones=n.sinAvance>1.3?rescate:ceder?[0,.65,-.65,1.3,-1.3,1.65,-1.65,2.1,-2.1,2.65,-2.65,3.14]:atrio&&n.bloqueo>.5?[0,.65,-.65,1.3,-1.3,1.59,-1.59,2,-2]:lado?[lado*.53,0,lado*1.14,-lado*1.12,lado*1.55,-lado*1.55]:[0,.62,-.62,1.3,-1.3,1.55,-1.55]
+  const opciones=n.sinAvance>1.1?rescate:ceder?[0,.65,-.65,1.3,-1.3,1.65,-1.65,2.1,-2.1,2.65,-2.65,3.14]:atrio&&n.bloqueo>.5?[0,.65,-.65,1.3,-1.3,1.59,-1.59,2,-2]:lado?[lado*.53,0,lado*1.14,-lado*1.12,lado*1.55,-lado*1.55]:[0,.62,-.62,1.3,-1.3,1.55,-1.55]
+  let causa='límite de itinerario'
   for(const ang of opciones){
    const c=paso*Math.cos(ang),s=paso*Math.sin(ang)
    let x=pos.x+c*dx+s*dz,z=pos.z+c*dz-s*dx
@@ -522,19 +533,19 @@ export function vecinos(red,guardado,limite=150,bloqueo){
    for(const b of cerca){
     if(b===n||b.dentro)continue
     const a=b.a.punto,ll=(a.x-x)**2+(a.z-z)**2
-    if(ll<.59**2&&ll<=d2(a,pos)){libre=false;break}
+    if(ll<.59**2&&ll<=d2(a,pos)){causa="peatón "+(b.id??0);libre=false;break}
    }
    if(!libre)continue
-   for(const b of activos){
+   for(const b of indiceVial.en(x,z)){
     const car=b.car
     const p=car.p
-    if(Math.abs(x-p.x)>3||Math.abs(z-p.z)>3||Math.abs(pos.y-p.y)>1.65)continue
+    if(Math.abs(pos.y-p.y)>1.65)continue
     if(n.conductor&&car===auto)continue
     // Distancia al rectángulo orientado del vehículo. La rueda de una
     // bicicleta no debe bloquear a quien cruza delante de su manillar.
     const huella=(u,v)=>Math.max(Math.abs((u-p.x)*b.x+(v-p.z)*b.z)/b.largo,Math.abs((u-p.x)*b.z-(v-p.z)*b.x)/b.ancho)
     const l=huella(x,z)
-    if(l<1&&l<=huella(pos.x,pos.z)){libre=false;break}
+    if(l<1&&l<=huella(pos.x,pos.z)){causa="vehículo "+car.id;libre=false;break}
    }
    if(libre){ox=x-pos.x;oz=z-pos.z;break}
   }
@@ -554,19 +565,22 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   if(Math.max(n.bloqueo,estancado)>2.2+n.id%4*.18){
    n.control=null
    metricas.esperasLargas++
-   ;(metricas.causas??=[]).push({id:n.id,t:tiempo,nodo:n.nodo,meta:n.meta,causa:n.v?'sin progreso':'paso ocupado'})
-   if(metricas.causas.length>32)metricas.causas.shift()
-   const otra=red.ruta(n.nodo,n.meta,false,'desvio',q.id)
-   if(otra&&n.ultimoDesvio!==q.id&&!enCruce){
+   if(!n.incidencia)incidente(n,tiempo,metricas,n.v?'sin progreso':causa,'ceder y reorientarse')
+   const e=n.incidencia
+   e.intentos=(e.intentos||0)+1
+   const otra=!enCruce&&red.ruta(n.nodo,n.meta,false,'desvio',q.id)
+   if(otra&&n.ultimoDesvio!==q.id){
     n.ultimoDesvio=q.id;n.ruta=otra.camino;n.indice=0;metricas.desvios++
-   }
-   else if(!n.conductor&&!enCruce){
-    const salida=origen.salidas.find(([id])=>id!==q.id&&id!==n.atascoAnterior)
-      ??origen.salidas.find(([id])=>id!==q.id)
-    if(salida){
-     liberar(n);n.puerta=null;n.atascoAnterior=q.id;metricas.alternativas++
-     viaje(n,nodos.get(salida[0]),'paseo')
-     n.rodeoHasta=tiempo+5
+    e.accion='desvío al destino'
+   }else if(!n.conductor&&!enCruce){
+    // Retroceder por una arista válida y volver a enlazar el plan original.
+    // No liberar la plaza ni cambiar la actividad por un paseo.
+    for(const [id] of origen.salidas){
+     if(id===q.id||id===n.atascoAnterior)continue
+     const vuelta=red.ruta(id,n.meta)
+     if(!vuelta)continue
+     n.atascoAnterior=id;n.ruta=[n.nodo,...vuelta.camino];n.indice=0
+     e.accion='retroceso y enlace';metricas.alternativas++;break
     }
    }
    n.bloqueo=0
@@ -577,24 +591,27 @@ export function vecinos(red,guardado,limite=150,bloqueo){
   tiempo+=dt
   if(tope(cantidad)!==objetivo){objetivo=tope(cantidad);if(objetivo>gente.length)ampliar()}
   for(const p of portales)p.apertura=Math.max(0,Math.min(1,p.apertura+(p.usuario===null?-1:1)*dt*1.65))
-  index.clear();activos.length=0
+  index.clear();indiceVial.iniciar()
   let auto
   for(const c of coches){
    if(c.plaza==='P2'&&c.estado==='aparcado')auto=c
-   if(c.p){
-    const u=c.via.en(c.s-.75),v=c.via.en(c.s+.75),d=dist(u,v)||1
-    const ligera=['moto','bicicleta','ciclomotor'].includes(c.tipo)
-    activos.push({car:c,x:(v.x-u.x)/d,z:(v.z-u.z)/d,largo:ligera?1.44:2.79,ancho:ligera?.7:1.2})
-   }
+   indiceVial.incluir(c)
   }
+  if(vial.transporte)indiceVial.incluir(vial.transporte)
+  if(vial.muelle)for(const c of vial.muelle)indiceVial.incluir(c)
   function registrar(n){
    const k=celda(n.a.punto)
-   if(!index.has(k))index.set(k,[])
-   index.get(k).push(n)
+   let lote=index.get(k)
+   if(!lote){
+    lote=lotes[index.size]??=[]
+    lote.length=0;index.set(k,lote)
+   }
+   lote.push(n)
   }
   if(actor?.punto)registrar({a:actor})
   for(const n of gente)if(!n.dentro)registrar(n)
   for(const n of gente){
+   if(n.incidencia)seguimiento(n,tiempo,metricas)
    // Ritmo por entidad, independiente del encuadre. En el interior basta un minuto.
    n.deltaVital=(n.deltaVital||0)+dt
    if(n.deltaVital+1e-8>=(n.dentro?1:.5)){
@@ -711,6 +728,7 @@ export function vecinos(red,guardado,limite=150,bloqueo){
  if(guardado?.version===1&&Array.isArray(guardado.gente)&&guardado.gente.length<=600&&guardado.gente.every(n=>nodos.has(n.nodo)&&nodos.has(n.casa)&&nodos.has(n.centro)&&(!n.meta||nodos.has(n.meta)))){
   tiempo=guardado.tiempo;semilla=guardado.semilla;objetivo=guardado.objetivo
   Object.assign(metricas,guardado.metricas)
+  for(const n of guardado.gente)if(n.incidencia)n.incidencia=metricas.causas?.find(e=>e.id===n.id&&e.t===n.incidencia.t)??n.incidencia
   portales.forEach((p,i)=>{[p.usuario,p.apertura]=guardado.puertas[i]})
   for(const {siguiente,...dato} of guardado.gente){
    const n={...dato,a:{punto:punto(dato.a.punto)},amigos:[...dato.amigos],ruta:[],indice:0}

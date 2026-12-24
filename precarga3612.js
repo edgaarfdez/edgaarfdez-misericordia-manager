@@ -9,6 +9,7 @@ export async function completar(lib,renderer,wake){
    try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
   }
  }catch(e){console.warn(e)}
+ try{
  for(const k of keys){
   await pausa()
   const mat=lib.get(k),def=lib.def(k)
@@ -40,6 +41,6 @@ export async function completar(lib,renderer,wake){
   mat.color.set(def.color);mat.needsUpdate=true
   wake()
  }
- worker?.terminate()
+ }finally{worker?.terminate()}
  document.documentElement.dataset.texturas='completo'
 }

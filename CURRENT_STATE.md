@@ -1,3 +1,13 @@
+# Misericordia Manager 0.38.1-alpha.1 · 24 de diciembre de 2026
+
+Rama `claude/revolucion-grafica-0380`. Parte de `astra/0380-viveiro-autonomo` (9675472) y suma la geometría urbana y el motor gráfico de Claude. No está fusionada con main, develop ni con las ramas de Astra. Empezar por `docs-grafico/ART_HANDOFF.md`.
+
+Jugar: abrir `Misericordia.html`. Compilar: `npm ci` y `npm run build`. Pruebas: `npm test`, `npm run test:urbano` y `npm run test:grafico`.
+
+Lo que sigue es el estado de la versión de Astra, sin cambios.
+
+---
+
 # Misericordia Manager 0.37.0-alpha.1 · 23 de diciembre de 2026
 
 Rama de desarrollo `astra/0370-cofradia-cobra-vida`. Base recuperable `astra/movilidad-03612` en 8bff7d58ed9700a3b122482c0bd1f429119bf728. La rama develop apuntaba a 4bd31ec20785fd01b7006091fa19d9e0605b9d00. No fusionar en producción. La compilación previa del paquete 03612 coincide con el SHA-256 documentado (173a70867b37b9747c1e1a10d431b36842f828fbe33be96f4bf87fd9d78b467e).

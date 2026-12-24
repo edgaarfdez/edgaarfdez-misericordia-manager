@@ -3,7 +3,7 @@
 export const AJUSTES={
  sombras38:['Sombras',['No','Básicas','Suaves','Penumbra física']],
  reflejos38:['Reflejos',['Cielo','Cielo y ría','Ría y charcos','Máximos']],
- vegetacion38:['Vegetación',['Simple','Media','Completa','Con hierba']],
+ vegetacion38:['Vegetación',['Simple','Media','Completa','Máxima']],
  distancia38:['Distancia de visión',['Corta','Media','Larga','Total']],
  texturas38:['Texturas',['256','512','512 con mezcla','1024']],
  post38:['Postprocesado',['Mínimo','Suavizado','Suavizado y oclusión','Completo']],

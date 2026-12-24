@@ -2,14 +2,57 @@
 // Los segmentos descartados se conservan para inspección, nunca se conectan por proximidad.
 import {celda,distanciaTramo} from './atlas31.mjs'
 const pie=new Set(['footway','pedestrian','steps','path'])
-const dentro=(x,z,p)=>p.reduce((r,[a,b],i)=>{
- const [u,v]=p[(i+1)%p.length]
- return (z<b)!==(z<v)&&x<a+(u-a)*(z-b)/(v-b)?!r:r
-},false)
+// Misma regla par/impar, sin crear un cierre por cada punto.
+function dentro(x,z,p){
+ let r=false
+ for(let i=0;i<p.length;i++){
+  const a=p[i],u=p[(i+1)%p.length]
+  if((z<a[1])!==(z<u[1])&&x<a[0]+(u[0]-a[0])*(z-a[1])/(u[1]-a[1]))r=!r
+ }
+ return r
+}
+// La ría se consulta en cada paso del ciudadano. Un segmento sólo
+// puede contribuir al rayo horizontal si abarca la ordenada del punto.
+export function agua38(p){
+ const bandas=new Map()
+ for(let i=0;i<p.length;i++){
+  const [a,b]=p[i],[u,v]=p[(i+1)%p.length]
+  if(b===v)continue
+  for(let k=Math.floor(Math.min(b,v)/8);k<=Math.floor(Math.max(b,v)/8);k++){
+   if(!bandas.has(k))bandas.set(k,[])
+   bandas.get(k).push({a,b,u,v})
+  }
+ }
+ return (x,z)=>{
+  let r=false
+  const aristas=bandas.get(Math.floor(z/8))
+  if(aristas)for(const e of aristas)
+   if((z<e.b)!==(z<e.v)&&x<e.a+(e.u-e.a)*(z-e.b)/(e.v-e.b))r=!r
+  return r
+ }
+}
 const redondea=x=>Math.round(x*1000)/1000
 const clave=(x,z,n)=>n+':'+Math.round(1000*x)+':'+Math.round(1000*z)
 const casilla=(x,z)=>Math.floor(x/16)+1024*Math.floor(z/16)
+// Filtrado exacto por envolvente antes de calcular distancias a los bordes.
+export function huella38(p){
+ const xs=p.map(a=>a[0]),zs=p.map(a=>a[1])
+ const x0=Math.min(...xs)-.29,x1=Math.max(...xs)+.29
+ const z0=Math.min(...zs)-.29,z1=Math.max(...zs)+.29
+ const lados=p.map((a,i)=>{
+  const b=p[(i+1)%p.length]
+  return {a,b,x0:Math.min(a[0],b[0])-.29,x1:Math.max(a[0],b[0])+.29,
+   z0:Math.min(a[1],b[1])-.29,z1:Math.max(a[1],b[1])+.29}
+ })
+ return (x,z)=>{
+  if(x<x0||x>x1||z<z0||z>z1)return false
+  if(dentro(x,z,p))return true
+  for(const l of lados)if(x>=l.x0&&x<=l.x1&&z>=l.z0&&z<=l.z1&&distanciaTramo(x,z,l.a,l.b)<.28)return true
+  return false
+ }
+}
 export function movilidad({data,extra,planta,transitable,terreno,puente,pasos,SM,SF}){
+ const agua=agua38(data.sea)
  const obstaculos=new Map(),edificios=new Map(),nodos=new Map(),aristas=[],rechazos=[],vehiculos=[]
  function indexar(p,test,r){
   const u=p.map(q=>q[0]),v=p.map(q=>q[1])
@@ -23,18 +66,19 @@ export function movilidad({data,extra,planta,transitable,terreno,puente,pasos,SM
  for(const [id,p] of [...data.buildings,...extra.models,['186001860',planta['186001860']]]){
   if(p.length<3)continue
   edificios.set('ed:'+id,p)
+  const invadeHuella=huella38(p)
   // La huella 151332587 incluye el arco. Dejar libre solo el eje de María
   // Sarmiento comprobado con la geometría de Porta_Carlos_V, sin abrir los machones.
   indexar(p,(x,z)=>{
    if(id==='151332587'&&Math.abs(x+70.76+.086*(z-519.36))<.82)return false
-   return dentro(x,z,p)||p.some((a,i)=>distanciaTramo(x,z,a,p[(i+1)%p.length])<.28)
+   return invadeHuella(x,z)
   },.3)
  }
  for(const [u,v,r] of [...data.items.map(([,t,x,z])=>[x,z,t==='bench'?1.25:.49]),...data.trees.map(([x,z])=>[x,z,.48])])
   indexar([[u,v]],(x,z)=>(x-u)**2+(z-v)**2<r*r,r)
  function bloqueo(x,z,nivel){
   if(!celda(x,z))return 'límite'
-  if(nivel==='calle'&&dentro(x,z,data.sea))return 'agua'
+  if(nivel==='calle'&&agua(x,z))return 'agua'
   if(obstaculos.get(casilla(x,z))?.some(test=>test(x,z)))return 'obstáculo'
   return null
  }

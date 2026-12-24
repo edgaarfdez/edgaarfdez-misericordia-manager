@@ -35,33 +35,31 @@ const SOMBRA=/* glsl */`
  #ifndef MUESTRAS38
  #define MUESTRAS38 10
  #endif
- #define BLOQ38 (MUESTRAS38/2)
- float blanda38(sampler2D m,vec2 tam,float sesgo,vec4 c,float metros,vec3 ax,vec3 ay){
-  c.xyz/=c.w;c.z+=sesgo;
-  // Plano del receptor: en una pared rasante cada muestra se compara con la cota de su propio punto
-  float det=ax.x*ay.y-ax.y*ay.x;
-  vec2 pl=abs(det)>1e-14?vec2(ay.y*ax.z-ax.y*ay.z,ax.x*ay.z-ay.x*ax.z)/det:vec2(0.);pl=clamp(pl,vec2(-1.6),vec2(1.6));
-  float g=6.2831853*ign38(gl_FragCoord.xy);vec2 px=1./tam;float n=float(MUESTRAS38);
-  #if MUESTRAS38 > 5
-   float pen=1.6;int total=4;
-   if(metros<.24){ // vista próxima: penumbra según la distancia al objeto que tapa. De lejos la penumbra no llega a un téxel.
-   float b=0.,k=0.,busca=clamp(.55/metros,2.,11.)*penumbra38;
-   for(int i=0;i<BLOQ38;i++){vec2 o=vogel38(i,float(BLOQ38),g)*busca*px;float d=unpackRGBAToDepth(textureLod(m,c.xy+o,0.));if(d<c.z+min(0.,dot(o,pl))-.00004){b+=d;k+=1.;}}
-   // Pleno sol o plena sombra: bastan cuatro muestras (conservan la sombra de un barrote fino). El filtro ancho solo se paga en la penumbra.
-   bool borde=k>.5&&k<float(BLOQ38)-.5;
-   if(borde){pen=clamp((c.z-b/k)*sombra38.x*.015*penumbra38/metros,1.9,busca);total=MUESTRAS38;}}
-  #else
-   float pen=1.5;int total=MUESTRAS38;
-  #endif
-  float s=0.;n=float(total);
-  for(int i=0;i<MUESTRAS38;i++){if(i>=total)break;vec2 o=vogel38(i,n,g)*pen*px;s+=step(c.z+min(0.,dot(o,pl)),unpackRGBAToDepth(textureLod(m,c.xy+o,0.)));}
+ uniform highp sampler2DShadow cascada1_38,cascada2_38;
+#define BLOQ38 6
+ // La comparación la hace la propia GPU sobre la profundidad, con filtro bilineal: cada muestra vale por cuatro y no deja grano.
+ float filtra38(highp sampler2DShadow m,vec3 c,vec2 pl,vec2 px,float pen,float g,int total){
+  float s=0.,n=float(total);
+  for(int i=0;i<MUESTRAS38;i++){if(i>=total)break;vec2 o=vogel38(i,n,g)*pen*px;s+=textureLod(m,vec3(c.xy+o,c.z+min(0.,dot(o,pl))),0.);}
   return s/n;}
+ vec2 plano38s(vec3 ax,vec3 ay){ // plano del receptor: en una pared rasante cada muestra se compara con la cota de su propio punto
+  float det=ax.x*ay.y-ax.y*ay.x;return abs(det)>1e-14?clamp(vec2(ay.y*ax.z-ax.y*ay.z,ax.x*ay.z-ay.x*ax.z)/det,vec2(-1.6),vec2(1.6)):vec2(0.);}
  float solar38(vec4 a,vec4 b,vec3 px,vec3 py,vec3 qx,vec3 qy,DirectionalLightShadow A,DirectionalLightShadow B){
-  vec3 p=a.xyz/a.w,q=b.xyz/b.w;float s=1.;
+  vec3 p=a.xyz/a.w,q=b.xyz/b.w;float g=6.2831853*ign38(gl_FragCoord.xy);
   vec2 e=abs(p.xy-.5);float dentro=max(e.x,e.y);
-  if(dentro<.49&&p.z<1.)s=blanda38(directionalShadowMap[0],A.shadowMapSize,A.shadowBias,a,sombra38.y,px,py);
-  else{vec2 f=abs(q.xy-.5);float d=max(f.x,f.y);if(d<.495&&q.z<1.)s=mix(blanda38(directionalShadowMap[1],B.shadowMapSize,B.shadowBias,b,sombra38.z,qx,qy),1.,smoothstep(.44,.495,d));}
-  return s;}
+  if(dentro<.49&&p.z<1.){
+   p.z+=A.shadowBias;vec2 pl=plano38s(px,py),t=1./A.shadowMapSize;float pen=1.5;int total=4;
+   #if MUESTRAS38 > 5
+   if(sombra38.y<.24){ // vista próxima: penumbra según la distancia al objeto que tapa
+    float d=0.,k=0.,busca=clamp(.55/sombra38.y,2.,11.)*penumbra38;
+    for(int i=0;i<BLOQ38;i++){vec2 o=vogel38(i,float(BLOQ38),g)*busca*t;float z=unpackRGBAToDepth(textureLod(directionalShadowMap[0],p.xy+o,0.));if(z<p.z+min(0.,dot(o,pl))-.00004){d+=z;k+=1.;}}
+    if(k>.5&&k<float(BLOQ38)-.5){pen=clamp((p.z-d/k)*sombra38.x*.015*penumbra38/sombra38.y,1.5,busca);total=MUESTRAS38;}
+   }
+   #endif
+   return filtra38(cascada1_38,p,pl,t,pen,g,total);
+  }
+  vec2 f=abs(q.xy-.5);float d=max(f.x,f.y);if(d>=.495||q.z>=1.)return 1.;
+  q.z+=B.shadowBias;return mix(filtra38(cascada2_38,q,plano38s(qx,qy),1./B.shadowMapSize,1.5,g,4),1.,smoothstep(.44,.495,d));}
  #endif
 `
 // Las coordenadas de sombra se calculan por píxel desde la posición del mundo: ocho interpolantes menos por vértice.
@@ -148,7 +146,7 @@ C.aomap_fragment=C.aomap_fragment+`
   #else
    // Materiales sencillos (personas, mobiliario): la misma luz de cielo y rebote, sin mapa de entorno
    vec3 cie38=mix(horizonte38*.42+solCol38*max(0.,solDir38.y)*.05,mix(horizonte38,cenit38,.45),.5+.5*normalM38.y);
-   reflectedLight.indirectDiffuse=(reflectedLight.indirectDiffuse+diffuseColor.rgb*cie38*1.15)*mix(.25,1.,vis38f);
+   reflectedLight.indirectDiffuse=(reflectedLight.indirectDiffuse+diffuseColor.rgb*cie38*1.45)*mix(.25,1.,vis38f);
   #endif
  }
 #endif

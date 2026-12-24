@@ -106,7 +106,7 @@ export function world(canvas, onSelect, marker) {
     cortar: () => [groups.base, groups.shell, groups.nave, groups.ribs, groups.ArcoEntrada, groups.ArcoAltar, groups.grille],
     mostrar: () => [groups.inside, groups.nave, groups.ribs, groups.grille, groups.ArcoEntrada, groups.ArcoAltar, groups.EcceHomo],
   });
-  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY,renderer,wake)
+  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY,renderer,wake,camera)
   let consecutive = false,
     raf = 0,
     lost = false;
@@ -517,7 +517,7 @@ export function world(canvas, onSelect, marker) {
     const detalle=sincronizarCapilla(roofs.activo('capilla'),night,level)
     canvas.dataset.interior=detalle?'modulo':'base'
     grafico.fotograma(t,dt,{j:ambiente.objetivo,min:ambiente.min,menu,interior:inside,reducido:reduce,x:f.x,z:f.z,radio:f.radius,v,rango:range,personas:peaton?.grupo,persp,ojo:activa.position,interiorAbierto:chapelOpen||roofs.activo("santa-maria"),seguido:consecutive&&!menu})
-    motionLOD(interactive);
+    motionLOD(interactive&&!grafico.ajustes.adaptable); // la resolución adaptable sustituye al recorte fijo durante el movimiento
     if (interactive) {
       interactive = dirty && !reduce && !peaton?.enRuta;
       wake();

@@ -54,14 +54,15 @@ const FRAG=/* glsl */`
    float esc=PERIODO[capa];vec2 uv=vUv38.xy*esc+vec2(az38(sem),az38(sem+31.))*step(.5,ISO[capa]);
    vec2 dx=dFdx(uv),dy=dFdy(uv);float w=float(capa);
    vec4 A=textureGrad(texA38,vec3(uv,w),dx,dy);
-   #if NIVEL38 > 0
-   vec4 B=textureGrad(texB38,vec3(uv,w),dx,dy);
-   #else
    vec4 B=vec4(.5,.5,.86,1.);
+   #if NIVEL38 > 0
+   // A más de 150 m de encuadre un píxel supera la junta entre sillares: relieve y segunda muestra no aportan nada
+   bool cerca38=vista38.x<.5||vista38.y<150.;
+   if(cerca38)B=textureGrad(texB38,vec3(uv,w),dx,dy);
    #endif
    #if NIVEL38 > 1
    // Mezcla de dos muestras giradas en las superficies sin aparejo: elimina la repetición visible
-   if(ISO[capa]>.5){
+   if(cerca38&&ISO[capa]>.5){
     mat2 G=mat2(.7986,.6018,-.6018,.7986)*1.37;vec2 u2=G*uv+.37;
     float k=smoothstep(.42,.58,r2.g*.6+r1.b*.4);
     if(k>.01){vec4 A2=textureGrad(texA38,vec3(u2,w),G*dx,G*dy),B2=textureGrad(texB38,vec3(u2,w),G*dx,G*dy);
@@ -83,6 +84,11 @@ const FRAG=/* glsl */`
     float norte=smoothstep(.1,.9,-dot(N.xz,solDir38.xz)/max(.2,length(solDir38.xz)));
     base=mix(base,base*vec3(.80,.86,.68),pared*norte*smoothstep(.55,.82,r2.r)*pie*.6);
     rug38=min(1.,rug38+.06*pie);
+   }
+   if(P.y<-3.1&&(capa==1||capa==2||capa==10||capa==12)){
+    // Franja de marea en pilas y muros: piedra oscurecida y verdín, a la misma cota que en la versión anterior
+    float mz=1.-smoothstep(-4.21,-3.35,P.y+.065*sin(vUv38.x*8.)+(r2.g-.5)*.5);
+    base*=mix(vec3(1.),vec3(.50,.51,.44),mz);base=mix(base,vec3(.045,.055,.025),mz*smoothstep(.52,.78,r2.b)*.45);rug38=mix(rug38,rug38*.62,mz);
    }
    if(capa==3||capa==4){ // liquen y verdín en cubiertas, por zonas
     float l=smoothstep(.60,.84,r1.g*.6+r2.b*.4);base=mix(base,mix(base*1.12,vec3(.24,.23,.13),.5),l*.30);

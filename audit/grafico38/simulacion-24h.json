@@ -1,0 +1,135 @@
+{
+ "cantidad": 172,
+ "parados": 0,
+ "asfalto": 0,
+ "noches": [
+  {
+   "casa": 164,
+   "calle": [
+    [
+     1,
+     "Entrada",
+     "casa"
+    ],
+    [
+     2,
+     "En camino",
+     "casa"
+    ],
+    [
+     22,
+     "En camino",
+     "p2"
+    ],
+    [
+     74,
+     "En camino",
+     "casa"
+    ],
+    [
+     96,
+     "En camino",
+     "casa"
+    ],
+    [
+     104,
+     "En camino",
+     "casa"
+    ],
+    [
+     115,
+     "En camino",
+     "casa"
+    ],
+    [
+     153,
+     "En camino",
+     "casa"
+    ]
+   ]
+  }
+ ],
+ "parking": {
+  "entradas": 3,
+  "salidas": 3
+ },
+ "bus": {
+  "capacidad": 18,
+  "id": "L1",
+  "tipo": "autobús",
+  "nombre": "Circular · horario simulado",
+  "s": 0,
+  "v": 0,
+  "puerta": 0,
+  "estado": "Cabecera",
+  "destino": "Estación",
+  "tiempo": 1439.999999999238,
+  "vueltas": 3,
+  "subidas": 18,
+  "bajadas": 18,
+  "espera": 0,
+  "tramoCompartido": "L1",
+  "darsena": "L1 exterior",
+  "volante": 0.000260469128806957
+ },
+ "maxPaso": 0,
+ "recargas": 1,
+ "salto": 0,
+ "maxPasos": 0.1415232000000586,
+ "contactos": 0,
+ "muestra": 1440,
+ "maxParado": 4.7,
+ "trafico": {
+  "entradas": 247,
+  "perdidos": 0,
+  "aparcamientos": 1,
+  "recogidas": 1,
+  "bucles": 0,
+  "alertas": 0,
+  "servicios": 3,
+  "reacciones": 2,
+  "maxCola": 215.80000000001482,
+  "atasco": 0,
+  "huérfanos": 0
+ },
+ "salidas": 232,
+ "segundos": 31.131962437000002,
+ "dias": [
+  {
+   "dia": 1,
+   "esperaMaximaPaso": 0,
+   "atascos": 0,
+   "residentesAntesDeLasCinco": 169,
+   "maxNoche": 169,
+   "contactos": 0,
+   "maxParado": 4.7,
+   "segundos": 31,
+   "colasCanceladas": 2,
+   "agotadas": 0,
+   "alternativas": 17,
+   "semaforos": 0,
+   "entradas": 14,
+   "salidas": 14,
+   "conversaciones": 89,
+   "viajes": 901,
+   "capilla": 0,
+   "bucles": 0,
+   "regresos": 365,
+   "desvios": 148,
+   "fallos": 0,
+   "esperasLargas": 158,
+   "recogidas": 1,
+   "asientos": 17,
+   "resueltas": 154,
+   "maxRecuperacion": 5.799999999994725,
+   "total": 172,
+   "activos": 86,
+   "enCasa": 85,
+   "bloqueados": 0,
+   "sinDestino": 0,
+   "proximidad": 0,
+   "maximo": 2,
+   "tiempo": 1439.999999999238
+  }
+ ]
+}

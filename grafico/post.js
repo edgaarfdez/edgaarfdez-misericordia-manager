@@ -18,7 +18,7 @@ export function crearPost(renderer){
  // Oclusión: 3 direcciones × 4 pasos (6×5 en Ultra) sobre el horizonte de cada píxel, media resolución
  const mAO=pase(`uniform sampler2D zeta;uniform mat4 invP;uniform float orto;uniform vec2 tam;
   vec3 posV(vec2 q){float z=texture2D(zeta,q).r;vec2 n=q*2.-1.;return vec3((vec2(invP[0][0],invP[1][1])*n+vec2(invP[3][0],invP[3][1])*orto)*(orto>.5?1.:-z),z);}
-  uniform float radio;uniform float ms;
+  uniform float radio;uniform float ms,fuerza;
   float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
   void main(){
    vec3 p=posV(vu);if(p.z<-2400.){gl_FragColor=vec4(1.);return;}vec2 e=1./tam;
@@ -37,7 +37,7 @@ export function crearPost(renderer){
     }
     s+=max(0.,h1)+max(0.,h2);
    }
-   float ao=1.-s/(2.*float(DIRS));gl_FragColor=vec4(clamp(ao,0.,1.),p.z,0.,1.);}`,{zeta:{value:null},invP,orto,tam,radio,ms},{DIRS:3,PASOS:3})
+   float ao=1.-s/(2.*float(DIRS));gl_FragColor=vec4(pow(clamp(ao,0.,1.),fuerza),p.z,0.,1.);}`,{zeta:{value:null},invP,orto,tam,radio,ms,fuerza:{value:1}},{DIRS:3,PASOS:3})
  // Profundidad lineal a media resolución: la oclusión lee de aquí y no del búfer completo
  const mZ=pase(POS+'void main(){gl_FragColor=vec4(posV(vu).z,0.,0.,1.);}',{prof,invP,orto,tam})
  const mDes=pase(`uniform sampler2D t;uniform vec2 dirc;uniform float radio;
@@ -112,10 +112,10 @@ export function crearPost(renderer){
  function preparar(w,h){
   const q=calidad.post,f=[w,h,q,calidad.nivel].join();if(f===firma)return
   firma=f;liberar();ancho=w;alto=h
-  hdr=rt(w,h,{depthBuffer:true,samples:q>2?4:q>=1&&renderer.getPixelRatio()<1.3?4:2}) // en pantallas densas bastan dos muestras más el suavizado final
+  hdr=rt(w,h,{depthBuffer:true,samples:q>2&&w*h<5e6?4:2}) // resolver cuatro muestras HDR cuesta más que sombrear media escena: dos y suavizado final salvo en Ultra
   hdr.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType)
   ldr=rt(w,h,{type:T.UnsignedByteType})
-  if(q>=2){const k=.5;aoA=rt(w*k|0,h*k|0);aoB=rt(w*k|0,h*k|0);aoZ=rt(w*k|0,h*k|0,{format:T.RedFormat,type:T.FloatType,minFilter:T.NearestFilter,magFilter:T.NearestFilter})}
+  if(q>=2){const k=.5;const o={format:T.RGFormat};aoA=rt(w*k|0,h*k|0,o);aoB=rt(w*k|0,h*k|0,o);aoZ=rt(w*k|0,h*k|0,{format:T.RedFormat,type:T.FloatType,minFilter:T.NearestFilter,magFilter:T.NearestFilter})}
   if(calidad.reflejos>=2)ssr=rt(w/2|0,h/2|0)
   if(q>=2){let x=w>>1,y=h>>1;for(let i=0;i<(q>2?6:5)&&x>8&&y>8;i++){b.push(rt(x,y));x>>=1;y>>=1}}
   mAO.defines.DIRS=q>2?5:3;mAO.defines.PASOS=q>2?5:3;mSSR.defines.PASOS=q>2?30:18;mAO.needsUpdate=mSSR.needsUpdate=true
@@ -133,7 +133,8 @@ export function crearPost(renderer){
   vMundo.value.copy(camera.matrixWorld);renderer.shadowMap.enabled=false
   if(aoA){
    tam.value.set(aoA.width,aoA.height);radio.value=camera.isOrthographicCamera?T.MathUtils.clamp(metros*.035,.9,7):1.6
-   dib(mZ,aoZ);mAO.uniforms.zeta.value=aoZ.texture;dib(mAO,aoA);t.value=aoA.texture;dirc.value.set(1/aoA.width,0);dib(mDes,aoB);t.value=aoB.texture;dirc.value.set(0,1/aoA.height);dib(mDes,aoA)
+   dib(mZ,aoZ);mAO.uniforms.zeta.value=aoZ.texture;mAO.uniforms.fuerza.value=1+.9*(1-T.MathUtils.smoothstep(metros,14,80)) // de cerca, molduras y escudos en sombra necesitan más contacto
+   dib(mAO,aoA);t.value=aoA.texture;dirc.value.set(1/aoA.width,0);dib(mDes,aoB);t.value=aoB.texture;dirc.value.set(0,1/aoA.height);dib(mDes,aoA)
   }
   const mojado=U.clima38.value.x>.02||U.clima38.value.y>.02
   if(ssr&&mojado){tam.value.set(ssr.width,ssr.height);t.value=hdr.texture;dib(mSSR,ssr)}

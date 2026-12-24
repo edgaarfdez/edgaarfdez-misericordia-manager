@@ -83,7 +83,12 @@ export function motor(renderer,scene,{suelo}){
   calidadLuz.faroles=[1,2,3,4][calidad.nivel];calidadLuz.muestras=[4,4,10,18][calidad.sombras]||4
   renderer.shadowMap.enabled=calidad.sombras>0
   const tc=[0,1024,2048,4096][calidad.sombras],tl=[0,1024,2048,2048][calidad.sombras]
-  for(const [l,n] of [[cerca,tc],[lejos,tl]])if(n&&l.shadow.mapSize.x!==n){l.shadow.map?.dispose();l.shadow.map=null;l.shadow.mapSize.set(n,n)}
+  for(const [l,n] of [[cerca,tc],[lejos,tl]])if(n&&(l.shadow.mapSize.x!==n||!l.shadow.map)){
+   l.shadow.map?.depthTexture?.dispose();l.shadow.map?.dispose();l.shadow.mapSize.set(n,n)
+   const m=l.shadow.map=new T.WebGLRenderTarget(n,n,{minFilter:T.NearestFilter,magFilter:T.NearestFilter}),z=m.depthTexture=new T.DepthTexture(n,n,T.UnsignedIntType)
+   z.compareFunction=T.LessEqualCompare;z.minFilter=z.magFilter=T.LinearFilter;m.texture.name='Sol.shadowMap'
+   U[l===cerca?'cascada1_38':'cascada2_38'].value=z
+  }
   U.penumbra38.value=calidad.sombras>1?1:.6
   hornearTexturas(renderer,calidad.texturas)
   recompilar();recompilarAgua();arbolado.recompilar();scene.traverse(o=>{for(const m of [].concat(o.material??[]))if(m.userData?.g38&&!m.userData.territorio38&&m.defines?.GRAFICO38!=null){m.defines.FAROLES38=Math.min(2,calidadLuz.faroles);m.defines.MUESTRAS38=Math.min(8,calidadLuz.muestras);m.needsUpdate=true}})
@@ -92,7 +97,7 @@ export function motor(renderer,scene,{suelo}){
  }
  // Se llama una vez por fotograma antes de dibujar
  function fotograma(ahora,dt,{j,min,menu,interior,reducido,x,z,radio,v,persp,ojo,rango,personas,interiorAbierto,seguido}){
-  if(ajustes.adaptable&&!FIJA)ritmo.medir(ahora,ahora-previo,seguido);previo=ahora
+  if(ajustes.adaptable&&!FIJA){ritmo.medir(ahora,ahora-previo,seguido);const e=String(ritmo.escala);if(renderer.domElement.dataset.escala!==e)renderer.domElement.dataset.escala=e}previo=ahora
   cielo.actualizar(menu||!j?MENU:j,menu?0:min??0,dt,reducido)
   if(ahora-ultimoEquipo>600||scene.children.length!==hijos){equiparEscena(scene);ultimoEquipo=ahora;hijos=scene.children.length}
   if(actualizarFaroles())sucias=sucias||false
@@ -103,11 +108,14 @@ export function motor(renderer,scene,{suelo}){
   if(abierto>.01)atenuarSecciones(.62/estado.exposicion*(1-.62*estado.noche))
   const niebla=estado.bruma??0,pint=calidad.sombras>1?0:calidad.sombras?.45:1;for(const m of pintadas)if(m.opacity!==m.userData.opacidad*pint)m.opacity=m.userData.opacidad*pint
   U.vista38.value.set(persp?0:1,v,reducido?0:1,calidad.reflejos)
-  U.bruma38.value.set(.00020+.00016*estado.nubes+.0016*niebla,persp?.010:.006+.010*niebla,-4,persp?0:Math.max(0,rango-radio*(.9-.7*niebla)))
+  U.bruma38.value.set((.00020+.00016*estado.nubes)*(persp?1:.45)+.0016*niebla*(persp?1:.6-.32*T.MathUtils.smoothstep(v,150,420)),persp?.010:.006+.010*niebla,-4,persp?0:Math.max(0,rango-radio*(.9-.7*niebla)))
   cielo.domo.visible=!!persp;scene.background=persp?null:U.horizonte38.value;scene.fog.near=0;scene.fog.far=1e9
   sombras(ahora,{x,z,radio,persp,ojo});moviles(personas,{x,z,radio})
   return cambio
  }
+ // Precarga de programas (interior de la capilla): se compila con los mismos materiales y el mismo destino HDR que se usarán al dibujar
+ const compilar=renderer.compile,ensayo=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType})
+ renderer.compile=function(raiz,...a){equiparEscena(raiz);const d=renderer.getRenderTarget();renderer.setRenderTarget(ensayo);try{return compilar.call(renderer,raiz,...a)}finally{renderer.setRenderTarget(d)}}
  const pintar=(camera,metros)=>post.pintar(scene,camera,{escala:ajustes.adaptable&&!FIJA?ritmo.escala:1,exp:estado.exposicion,night:estado.noche,metros})
  return {cerca,lejos,hemi,estado,ajustar,fotograma,pintar,cielo,post,arbolado,get mapas(){return mapas},ensuciar(){sucias=true},get ajustes(){return ajustes},
   informe(){const t=texturasActuales();return {escala:ritmo.escala,texturas:t&&{lado:t.n,ms:Math.round(t.ms),MB:+(t.bytes/1048576).toFixed(1)},mapasMB:+(mapas.bytes/1048576).toFixed(1),postMB:+(post.bytes/1048576).toFixed(1),
