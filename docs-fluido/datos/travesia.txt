@@ -1,0 +1,4 @@
+base {"medias":{"ms":6.73,"vida":1.56,"colision":0.2,"tercera":0.39,"ciudad":1.27,"grafico":0.08,"pintar":2.88},"p50":4.7,"p95":17.6,"p99":43.4,"p999":99.2,"mas16":113,"mas33":30} []
+p9 {"medias":{"ms":6.36,"vida":1.36,"colision":0.21,"tercera":0.4,"ciudad":1.52,"grafico":0.1,"pintar":2.37},"p50":4.7,"p95":13.7,"p99":21.3,"p999":82.5,"mas16":44,"mas33":3} []
+base {"medias":{"ms":12.52,"vida":2.85,"colision":0.52,"tercera":0.79,"ciudad":4.31,"grafico":0.11,"pintar":3.78},"p50":5.5,"p95":24.3,"p99":120,"p999":949.8,"mas16":179,"mas33":66} []
+p9 {"medias":{"ms":7.17,"vida":1.49,"colision":0.23,"tercera":0.46,"ciudad":1.64,"grafico":0.1,"pintar":2.78},"p50":5.6,"p95":15.1,"p99":21.6,"p999":44,"mas16":62,"mas33":2} []

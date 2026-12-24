@@ -1,0 +1,8 @@
+base arranque 26422
+base capilla      {"heapMB":493,"geometriaMB":302,"geometrias":160,"texturas":79}
+base plaza        {"heapMB":661,"geometriaMB":425,"geometrias":301,"texturas":79}
+base tras vuelta  {"heapMB":726,"geometriaMB":441,"geometrias":294,"texturas":80}
+p9 arranque 9906
+p9 capilla      {"heapMB":400,"geometriaMB":235,"geometrias":160,"texturas":79}
+p9 plaza        {"heapMB":505,"geometriaMB":307,"geometrias":301,"texturas":79}
+p9 tras vuelta  {"heapMB":540,"geometriaMB":317,"geometrias":294,"texturas":80}

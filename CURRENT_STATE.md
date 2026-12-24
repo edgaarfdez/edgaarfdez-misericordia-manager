@@ -1,3 +1,11 @@
+# Operación Viveiro Fluido · 24 de diciembre de 2026
+
+Rama `claude/viveiro-fluido`: gráficos integrados, Misericordia Real y la optimización del motor. **Sin fusionar.** Empezar por `docs-fluido/CURRENT_STATE.md`; Astra, por `docs-fluido/HANDOFF.md`.
+
+Lo que sigue es el estado anterior.
+
+---
+
 # Operación Misericordia Real · 24 de diciembre de 2026
 
 Rama `claude/assets/misericordia-real`, sobre `claude/assets/viveiro-real` (8ad1e59). Reconstruye la orilla de la Misericordia y añade la vista a pie en tercera persona. **Sin fusionar; Edgar debe autorizarlo.** Empezar por `docs-misericordia-real/INFORME.md`; Astra, por `docs-misericordia-real/ART_HANDOFF.md`.

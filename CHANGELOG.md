@@ -1,3 +1,13 @@
+# Operación Viveiro Fluido · rama de rendimiento, sin versión
+
+24 de diciembre de 2026. Rama `claude/viveiro-fluido`. Documentación en `docs-fluido/`.
+
+- Arranque, subidas a la gráfica, memoria y tirones al cambiar de sector.
+- Panel F3, prueba guiada, perfil Muy bajo y perfil automático estable.
+- Sin retirar contenido.
+
+---
+
 # Operación Misericordia Real · rama gráfica, sin versión
 
 24 de diciembre de 2026. Rama `claude/assets/misericordia-real`. Documentación en `docs-misericordia-real/`.

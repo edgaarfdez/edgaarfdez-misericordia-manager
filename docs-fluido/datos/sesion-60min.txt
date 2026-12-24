@@ -1,0 +1,16 @@
+{"m":0,"heapMB":421,"geo":175,"tex":45,"prog":46,"objetos":1397,"dom":382}
+{"m":1,"media":6.3,"p99":20.3,"vecinos":300,"coches":41,"bloqueados":0,"hora":1024,"heapMB":516,"geo":322,"tex":64,"prog":70,"objetos":1479,"dom":382}
+{"m":2,"media":4.82,"p99":17.3,"vecinos":300,"coches":45,"bloqueados":0,"hora":1084,"heapMB":434,"geo":320,"tex":66,"prog":70,"objetos":1445,"dom":382}
+{"m":5,"media":5.74,"p99":17,"vecinos":300,"coches":52,"bloqueados":0,"hora":1264,"heapMB":511,"geo":368,"tex":69,"prog":101,"objetos":1495,"dom":382}
+{"m":10,"media":4.18,"p99":14.5,"vecinos":300,"coches":3,"bloqueados":0,"hora":1564,"heapMB":435,"geo":322,"tex":74,"prog":101,"objetos":1447,"dom":382}
+{"m":15,"media":4.58,"p99":13.8,"vecinos":300,"coches":31,"bloqueados":0,"hora":1864,"heapMB":512,"geo":368,"tex":80,"prog":101,"objetos":1495,"dom":382}
+{"m":20,"media":4.94,"p99":15.9,"vecinos":300,"coches":50,"bloqueados":0,"hora":2164,"heapMB":437,"geo":322,"tex":84,"prog":101,"objetos":1447,"dom":382}
+{"m":25,"media":5.11,"p99":14.8,"vecinos":300,"coches":23,"bloqueados":0,"hora":2464,"heapMB":512,"geo":380,"tex":90,"prog":101,"objetos":1521,"dom":382}
+{"m":30,"media":5.16,"p99":17,"vecinos":300,"coches":35,"bloqueados":0,"hora":2764,"heapMB":435,"geo":334,"tex":92,"prog":101,"objetos":1473,"dom":382}
+{"m":35,"media":5.89,"p99":19.9,"vecinos":300,"coches":2,"bloqueados":0,"hora":3064,"heapMB":510,"geo":380,"tex":92,"prog":101,"objetos":1521,"dom":382}
+{"m":40,"media":7.54,"p99":23.5,"vecinos":300,"coches":52,"bloqueados":0,"hora":3364,"heapMB":435,"geo":334,"tex":92,"prog":101,"objetos":1473,"dom":382}
+{"m":45,"media":6.73,"p99":18.9,"vecinos":300,"coches":45,"bloqueados":0,"hora":3664,"heapMB":511,"geo":380,"tex":92,"prog":101,"objetos":1521,"dom":382}
+{"m":50,"media":7.36,"p99":27.4,"vecinos":300,"coches":36,"bloqueados":0,"hora":3964,"heapMB":435,"geo":334,"tex":92,"prog":101,"objetos":1473,"dom":382}
+{"m":55,"media":5.6,"p99":16.4,"vecinos":300,"coches":28,"bloqueados":0,"hora":4264,"heapMB":511,"geo":380,"tex":92,"prog":101,"objetos":1521,"dom":382}
+{"m":60,"media":3.69,"p99":13.4,"vecinos":300,"coches":3,"bloqueados":0,"hora":4564,"heapMB":435,"geo":334,"tex":92,"prog":101,"objetos":1473,"dom":382}
+errores []

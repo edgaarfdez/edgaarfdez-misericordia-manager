@@ -1,0 +1,741 @@
+{
+ "html": "../w/p9.html",
+ "q": "high",
+ "entorno": "CPU del hilo principal, dibujo WebGL anulado",
+ "arranque": 11435,
+ "filas": {
+  "iso capilla": {
+   "media": 4.41,
+   "p50": 4,
+   "p95": 8.6,
+   "p99": 15.3,
+   "max": 17.8,
+   "largos": 2,
+   "llamadas": 116,
+   "triMil": 227,
+   "programas": 45,
+   "vaos": 115,
+   "KBsubidos": 215,
+   "basuraKB": 147,
+   "pases": {
+    "sombra móvil": [
+     23,
+     17
+    ],
+    "escena": [
+     76,
+     204
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "sombra": [
+     1,
+     7
+    ]
+   },
+   "geo": 152,
+   "tex": 45
+  },
+  "iso rotonda": {
+   "media": 3.79,
+   "p50": 2.9,
+   "p95": 7.3,
+   "p99": 11.5,
+   "max": 27.5,
+   "largos": 1,
+   "llamadas": 121,
+   "triMil": 257,
+   "programas": 43,
+   "vaos": 119,
+   "KBsubidos": 222,
+   "basuraKB": 116,
+   "pases": {
+    "sombra móvil": [
+     24,
+     17
+    ],
+    "escena": [
+     81,
+     232
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "sombra": [
+     1,
+     8
+    ]
+   },
+   "geo": 153,
+   "tex": 45
+  },
+  "iso cines": {
+   "media": 2.19,
+   "p50": 1.7,
+   "p95": 4,
+   "p99": 6.1,
+   "max": 18.2,
+   "largos": 1,
+   "llamadas": 48,
+   "triMil": 125,
+   "programas": 23,
+   "vaos": 47,
+   "KBsubidos": 165,
+   "basuraKB": 86,
+   "pases": {
+    "escena": [
+     31,
+     117
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "sombra móvil": [
+     1,
+     0
+    ],
+    "sombra": [
+     1,
+     7
+    ]
+   },
+   "geo": 154,
+   "tex": 46
+  },
+  "iso ria": {
+   "media": 2.09,
+   "p50": 1.7,
+   "p95": 3.8,
+   "p99": 7,
+   "max": 11.1,
+   "largos": 0,
+   "llamadas": 50,
+   "triMil": 400,
+   "programas": 23,
+   "vaos": 59,
+   "KBsubidos": 204,
+   "basuraKB": 101,
+   "pases": {
+    "escena": [
+     30,
+     347
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "reflejo": [
+     4,
+     43
+    ],
+    "sombra": [
+     1,
+     11
+    ]
+   },
+   "geo": 198,
+   "tex": 48
+  },
+  "iso puente": {
+   "media": 1.91,
+   "p50": 1.5,
+   "p95": 4,
+   "p99": 6.3,
+   "max": 8.8,
+   "largos": 0,
+   "llamadas": 48,
+   "triMil": 117,
+   "programas": 24,
+   "vaos": 52,
+   "KBsubidos": 228,
+   "basuraKB": 106,
+   "pases": {
+    "escena": [
+     28,
+     97
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "reflejo": [
+     3,
+     10
+    ],
+    "sombra": [
+     2,
+     10
+    ]
+   },
+   "geo": 248,
+   "tex": 53
+  },
+  "iso noriega": {
+   "media": 2.17,
+   "p50": 1.7,
+   "p95": 4,
+   "p99": 6.3,
+   "max": 18,
+   "largos": 1,
+   "llamadas": 53,
+   "triMil": 483,
+   "programas": 22,
+   "vaos": 55,
+   "KBsubidos": 213,
+   "basuraKB": 127,
+   "pases": {
+    "escena": [
+     32,
+     407
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "reflejo": [
+     5,
+     62
+    ],
+    "sombra": [
+     1,
+     13
+    ]
+   },
+   "geo": 254,
+   "tex": 55
+  },
+  "iso plaza": {
+   "media": 3.65,
+   "p50": 3.5,
+   "p95": 6.1,
+   "p99": 7.7,
+   "max": 14.8,
+   "largos": 0,
+   "llamadas": 180,
+   "triMil": 572,
+   "programas": 30,
+   "vaos": 142,
+   "KBsubidos": 251,
+   "basuraKB": 133,
+   "pases": {
+    "sombra móvil": [
+     69,
+     76
+    ],
+    "escena": [
+     94,
+     480
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "sombra": [
+     1,
+     16
+    ]
+   },
+   "geo": 308,
+   "tex": 56
+  },
+  "iso casco": {
+   "media": 2.95,
+   "p50": 2.7,
+   "p95": 5.3,
+   "p99": 6.9,
+   "max": 20.3,
+   "largos": 1,
+   "llamadas": 51,
+   "triMil": 351,
+   "programas": 22,
+   "vaos": 51,
+   "KBsubidos": 249,
+   "basuraKB": 73,
+   "pases": {
+    "sombra móvil": [
+     5,
+     16
+    ],
+    "escena": [
+     29,
+     318
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "sombra": [
+     1,
+     17
+    ]
+   },
+   "geo": 287,
+   "tex": 57
+  },
+  "iso francisco": {
+   "media": 1.96,
+   "p50": 1.4,
+   "p95": 4.6,
+   "p99": 8.1,
+   "max": 9.5,
+   "largos": 0,
+   "llamadas": 58,
+   "triMil": 358,
+   "programas": 22,
+   "vaos": 54,
+   "KBsubidos": 250,
+   "basuraKB": 57,
+   "pases": {
+    "escena": [
+     41,
+     345
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "sombra": [
+     2,
+     13
+    ]
+   },
+   "geo": 306,
+   "tex": 58
+  },
+  "iso estacion": {
+   "media": 4.09,
+   "p50": 3.9,
+   "p95": 7,
+   "p99": 8.4,
+   "max": 11,
+   "largos": 0,
+   "llamadas": 55,
+   "triMil": 322,
+   "programas": 24,
+   "vaos": 60,
+   "KBsubidos": 487,
+   "basuraKB": 76,
+   "pases": {
+    "sombra móvil": [
+     11,
+     94
+    ],
+    "escena": [
+     24,
+     193
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "reflejo": [
+     3,
+     28
+    ],
+    "sombra": [
+     1,
+     8
+    ]
+   },
+   "geo": 295,
+   "tex": 59
+  },
+  "iso panorámica": {
+   "media": 4.44,
+   "p50": 3.9,
+   "p95": 7.3,
+   "p99": 9.2,
+   "max": 9.2,
+   "largos": 0,
+   "llamadas": 171,
+   "triMil": 1187,
+   "programas": 29,
+   "vaos": 165,
+   "KBsubidos": 470,
+   "basuraKB": 377,
+   "pases": {
+    "escena": [
+     139,
+     1049
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "reflejo": [
+     18,
+     138
+    ]
+   },
+   "geo": 374,
+   "tex": 61
+  },
+  "pie capilla": {
+   "media": 3.82,
+   "p50": 3.5,
+   "p95": 6,
+   "p99": 8.3,
+   "max": 9.1,
+   "largos": 0,
+   "llamadas": 90,
+   "triMil": 279,
+   "programas": 41,
+   "vaos": 90,
+   "KBsubidos": 726,
+   "basuraKB": 86,
+   "pases": {
+    "escena": [
+     73,
+     270
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "sombra": [
+     2,
+     9
+    ]
+   },
+   "geo": 328,
+   "tex": 74
+  },
+  "pie rotonda": {
+   "media": 3.18,
+   "p50": 3,
+   "p95": 5.6,
+   "p99": 7.1,
+   "max": 15.4,
+   "largos": 0,
+   "llamadas": 140,
+   "triMil": 935,
+   "programas": 36,
+   "vaos": 132,
+   "KBsubidos": 734,
+   "basuraKB": 63,
+   "pases": {
+    "escena": [
+     107,
+     808
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "reflejo": [
+     15,
+     118
+    ],
+    "sombra": [
+     2,
+     9
+    ]
+   },
+   "geo": 328,
+   "tex": 75
+  },
+  "pie cines": {
+   "media": 1.99,
+   "p50": 1.6,
+   "p95": 3.3,
+   "p99": 4.8,
+   "max": 7,
+   "largos": 0,
+   "llamadas": 52,
+   "triMil": 184,
+   "programas": 28,
+   "vaos": 46,
+   "KBsubidos": 159,
+   "basuraKB": 123,
+   "pases": {
+    "reflejo": [
+     4,
+     22
+    ],
+    "escena": [
+     31,
+     154
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "sombra": [
+     2,
+     8
+    ]
+   },
+   "geo": 329,
+   "tex": 75
+  },
+  "pie ria": {
+   "media": 3.52,
+   "p50": 2.9,
+   "p95": 6.5,
+   "p99": 11,
+   "max": 19,
+   "largos": 1,
+   "llamadas": 146,
+   "triMil": 891,
+   "programas": 49,
+   "vaos": 145,
+   "KBsubidos": 735,
+   "basuraKB": 152,
+   "pases": {
+    "reflejo": [
+     16,
+     111
+    ],
+    "escena": [
+     113,
+     768
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "sombra": [
+     2,
+     11
+    ]
+   },
+   "geo": 358,
+   "tex": 78
+  },
+  "pie puente": {
+   "media": 3.94,
+   "p50": 3.8,
+   "p95": 6.7,
+   "p99": 8.9,
+   "max": 11.6,
+   "largos": 0,
+   "llamadas": 158,
+   "triMil": 910,
+   "programas": 51,
+   "vaos": 158,
+   "KBsubidos": 735,
+   "basuraKB": 92,
+   "pases": {
+    "escena": [
+     124,
+     789
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "reflejo": [
+     17,
+     111
+    ],
+    "sombra": [
+     2,
+     10
+    ]
+   },
+   "geo": 363,
+   "tex": 78
+  },
+  "pie noriega": {
+   "media": 2.49,
+   "p50": 2.1,
+   "p95": 4.4,
+   "p99": 7.3,
+   "max": 16.8,
+   "largos": 1,
+   "llamadas": 64,
+   "triMil": 468,
+   "programas": 26,
+   "vaos": 63,
+   "KBsubidos": 620,
+   "basuraKB": 44,
+   "pases": {
+    "escena": [
+     42,
+     396
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "reflejo": [
+     6,
+     59
+    ],
+    "sombra": [
+     2,
+     13
+    ]
+   },
+   "geo": 363,
+   "tex": 79
+  },
+  "pie plaza": {
+   "media": 2.94,
+   "p50": 2.4,
+   "p95": 4.7,
+   "p99": 7.4,
+   "max": 15.3,
+   "largos": 0,
+   "llamadas": 85,
+   "triMil": 727,
+   "programas": 26,
+   "vaos": 84,
+   "KBsubidos": 622,
+   "basuraKB": 79,
+   "pases": {
+    "escena": [
+     68,
+     709
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "sombra": [
+     2,
+     19
+    ]
+   },
+   "geo": 371,
+   "tex": 81
+  },
+  "pie casco": {
+   "media": 2.91,
+   "p50": 2.4,
+   "p95": 4.8,
+   "p99": 7,
+   "max": 15.3,
+   "largos": 0,
+   "llamadas": 85,
+   "triMil": 715,
+   "programas": 26,
+   "vaos": 81,
+   "KBsubidos": 625,
+   "basuraKB": 79,
+   "pases": {
+    "escena": [
+     69,
+     695
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "sombra": [
+     2,
+     20
+    ]
+   },
+   "geo": 371,
+   "tex": 82
+  },
+  "pie francisco": {
+   "media": 3.11,
+   "p50": 3,
+   "p95": 4.9,
+   "p99": 9.6,
+   "max": 18.5,
+   "largos": 1,
+   "llamadas": 104,
+   "triMil": 1005,
+   "programas": 26,
+   "vaos": 100,
+   "KBsubidos": 619,
+   "basuraKB": 66,
+   "pases": {
+    "escena": [
+     76,
+     866
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "reflejo": [
+     11,
+     124
+    ],
+    "sombra": [
+     2,
+     15
+    ]
+   },
+   "geo": 376,
+   "tex": 82
+  },
+  "pie estacion": {
+   "media": 5.45,
+   "p50": 5,
+   "p95": 9,
+   "p99": 12.6,
+   "max": 14,
+   "largos": 0,
+   "llamadas": 214,
+   "triMil": 925,
+   "programas": 48,
+   "vaos": 166,
+   "KBsubidos": 735,
+   "basuraKB": 73,
+   "pases": {
+    "escena": [
+     173,
+     798
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "reflejo": [
+     24,
+     114
+    ],
+    "sombra": [
+     2,
+     13
+    ]
+   },
+   "geo": 375,
+   "tex": 83
+  },
+  "pie travesía": {
+   "media": 7.48,
+   "p50": 5.9,
+   "p95": 15.7,
+   "p99": 22.8,
+   "max": 95.2,
+   "largos": 48,
+   "llamadas": 207,
+   "triMil": 1130,
+   "programas": 64,
+   "vaos": 191,
+   "KBsubidos": 847,
+   "basuraKB": 263,
+   "pases": {
+    "escena": [
+     151,
+     868
+    ],
+    "post": [
+     15,
+     0
+    ],
+    "sombra": [
+     22,
+     148
+    ],
+    "reflejo": [
+     19,
+     114
+    ]
+   },
+   "geo": 380,
+   "tex": 84
+  }
+ },
+ "errores": []
+}

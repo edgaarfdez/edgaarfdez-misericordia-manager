@@ -1,0 +1,5 @@
+{"_":"Límites por vista en perfil Alto. Los contadores son repetibles; los tiempos son del entorno sin GPU y llevan margen.",
+ "iso":{"llamadas":260,"triMil":800,"KBsubidos":700,"p95":16.7},
+ "iso panorámica":{"llamadas":260,"triMil":1500,"KBsubidos":900,"p95":16.7},
+ "pie":{"llamadas":300,"triMil":1300,"KBsubidos":1100,"p95":16.7},
+ "pie travesía":{"llamadas":320,"triMil":1500,"KBsubidos":1500,"p95":25}}

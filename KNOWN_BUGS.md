@@ -1,3 +1,9 @@
+# Limitaciones de Viveiro Fluido
+
+Ver `docs-fluido/KNOWN_BUGS.md`.
+
+---
+
 # Incidencias gráficas de 0.38.1-alpha.1
 
 Detalle en `docs-grafico/LIMITACIONES.md`.

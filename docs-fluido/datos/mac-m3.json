@@ -1,0 +1,188 @@
+{
+ "equipo": "Apple M3, Chrome 159, macOS",
+ "lienzo": "1800x999",
+ "perfil": "high, resolución fija",
+ "antes": "1f5e2c2",
+ "despues": "efb89e6",
+ "rafagas_ms_por_fotograma": [
+  [
+   "iso capilla",
+   8.65,
+   8.33
+  ],
+  [
+   "iso puente",
+   10.04,
+   9.3
+  ],
+  [
+   "iso plaza",
+   12.84,
+   10.49
+  ],
+  [
+   "iso noriega",
+   13.95,
+   11.35
+  ],
+  [
+   "iso francisco",
+   14.01,
+   10.28
+  ],
+  [
+   "iso estación",
+   9.91,
+   8.97
+  ],
+  [
+   "a pie capilla",
+   9.08,
+   8.34
+  ],
+  [
+   "a pie puente",
+   10.55,
+   9.24
+  ],
+  [
+   "a pie plaza",
+   11.63,
+   9.04
+  ],
+  [
+   "a pie noriega",
+   10.94,
+   8.63
+  ],
+  [
+   "a pie francisco",
+   12.53,
+   8.53
+  ],
+  [
+   "a pie estación",
+   11.19,
+   8.99
+  ]
+ ],
+ "con_sincronia": [
+  {
+   "vista": "iso capilla",
+   "fps_antes": "58,8",
+   "bajo1_antes": 19.5,
+   "max_ms_antes": 68.4,
+   "fps": "60,0",
+   "bajo1": 53.4,
+   "max_ms": 18.8
+  },
+  {
+   "vista": "iso puente",
+   "fps_antes": "58,8",
+   "bajo1_antes": 20.1,
+   "max_ms_antes": 50.0,
+   "fps": "60,0",
+   "bajo1": 53.5,
+   "max_ms": 18.7
+  },
+  {
+   "vista": "iso plaza",
+   "fps_antes": "60,0",
+   "bajo1_antes": 53.8,
+   "max_ms_antes": 18.6,
+   "fps": "59,8",
+   "bajo1": 42.4,
+   "max_ms": 33.3
+  },
+  {
+   "vista": "iso noriega",
+   "fps_antes": "60,0",
+   "bajo1_antes": 53.5,
+   "max_ms_antes": 18.7,
+   "fps": "60,0",
+   "bajo1": 53.7,
+   "max_ms": 18.7
+  },
+  {
+   "vista": "iso francisco",
+   "fps_antes": "60,0",
+   "bajo1_antes": 53.5,
+   "max_ms_antes": 18.7,
+   "fps": "60,0",
+   "bajo1": 53.6,
+   "max_ms": 18.7
+  },
+  {
+   "vista": "iso estación",
+   "fps_antes": "60,0",
+   "bajo1_antes": 53.5,
+   "max_ms_antes": 18.7,
+   "fps": "60,0",
+   "bajo1": 53.6,
+   "max_ms": 18.7
+  },
+  {
+   "vista": "a pie capilla",
+   "fps_antes": "57,8",
+   "bajo1_antes": 15.0,
+   "max_ms_antes": 116.2,
+   "fps": "60,0",
+   "bajo1": 53.5,
+   "max_ms": 18.7
+  },
+  {
+   "vista": "a pie puente",
+   "fps_antes": "60,0",
+   "bajo1_antes": 53.3,
+   "max_ms_antes": 18.8,
+   "fps": "60,0",
+   "bajo1": 53.5,
+   "max_ms": 18.7
+  },
+  {
+   "vista": "a pie plaza",
+   "fps_antes": "58,2",
+   "bajo1_antes": 29.0,
+   "max_ms_antes": 35.4,
+   "fps": "60,0",
+   "bajo1": 53.4,
+   "max_ms": 18.8
+  },
+  {
+   "vista": "a pie noriega",
+   "fps_antes": "57,8",
+   "bajo1_antes": 26.2,
+   "max_ms_antes": 48.0,
+   "fps": "60,0",
+   "bajo1": 53.5,
+   "max_ms": 18.7
+  },
+  {
+   "vista": "a pie francisco",
+   "fps_antes": "57,0",
+   "bajo1_antes": 21.6,
+   "max_ms_antes": 52.0,
+   "fps": "60,0",
+   "bajo1": 53.5,
+   "max_ms": 18.7
+  },
+  {
+   "vista": "a pie estación",
+   "fps_antes": "56,8",
+   "bajo1_antes": 22.3,
+   "max_ms_antes": 50.0,
+   "fps": "60,0",
+   "bajo1": 53.4,
+   "max_ms": 18.8
+  },
+  {
+   "vista": "a pie travesía",
+   "fps_antes": "59,8",
+   "bajo1_antes": 40.7,
+   "max_ms_antes": 50.0,
+   "fps": "60,0",
+   "bajo1": 53.4,
+   "max_ms": 18.8
+  }
+ ]
+}
