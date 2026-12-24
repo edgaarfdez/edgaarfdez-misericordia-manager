@@ -260,7 +260,8 @@ function base() {
   paseo(b,H,data,objetos)
   let surface = b.mesh();
   // 0.39: aceras, bordillos, vados y marcas viales de la villa
-  const pav=batch({contexto:'real',giro:giro40});aceras40(pav)
+  const pav=batch({contexto:'real',giro:giro40});const bor=batch({modelo:true,contexto:'real'});aceras40(pav,bor,rigido)
+  const bord=bor.mesh();bord.name='Bordillos_reales';bord.userData.suelo='aceras40';bord.castShadow=false;surface.add(sectorizar(bord,30))
   const calles40=pav.mesh();calles40.name='Aceras_reales';calles40.userData.suelo='aceras40';calles40.castShadow=false;surface.add(sectorizar(calles40,30))
   {const e=batch({contexto:'real'});e.flat(JARDIN,()=>.078,0x9a9994);const m=e.mesh();m.name='Enlosado_Noriega_Varela';m.userData.suelo='explanada40';m.castShadow=false;surface.add(sectorizar(m,24))}
   {const e=batch({modelo:true,contexto:'real'});explanada40(e);const m=e.mesh();m.name='Explanada_Noriega_Varela';m.userData.suelo='explanada40';surface.add(sectorizar(m,24))}

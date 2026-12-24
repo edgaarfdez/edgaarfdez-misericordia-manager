@@ -1,0 +1,65 @@
+﻿cuadrícula,estado,aceras antes (m²),de ellas en zona protegida (m²),pavimento reconstruido (m²),devuelto a calzada (m²),bordillo (m),vados
+A1,Auditada; zona protegida sin tocar,724,724,0,0,0,0
+A2,Auditada; zona protegida sin tocar,715,715,0,0,0,0
+A3,Auditada; zona protegida sin tocar,502,502,0,0,0,0
+A4,Sin aceras en los datos,0,0,0,0,0,0
+A5,Sin aceras en los datos,0,0,0,0,0,0
+A6,Reconstruida,759,0,724,0,412,0
+A7,Reconstruida,1398,0,1138,169,989,4
+A8,Reconstruida,1467,0,1395,221,728,4
+B1,Auditada; zona protegida sin tocar,1467,1467,0,0,0,0
+B2,Auditada; zona protegida sin tocar,414,414,0,0,0,0
+B3,Auditada; zona protegida sin tocar,617,617,0,0,0,0
+B4,Sin aceras en los datos,0,0,0,0,0,0
+B5,Sin aceras en los datos,0,0,0,0,0,0
+B6,Reconstruida,620,0,563,686,321,0
+B7,Reconstruida,1093,0,1111,16,704,2
+B8,Reconstruida,1240,0,1196,0,585,0
+C1,Auditada; zona protegida sin tocar,497,497,0,0,0,0
+C2,Auditada; zona protegida sin tocar,635,635,0,0,0,0
+C3,Auditada; zona protegida sin tocar,637,637,0,0,0,0
+C4,Sin aceras en los datos,0,0,0,0,0,0
+C5,Sin aceras en los datos,0,0,0,0,0,0
+C6,Reconstruida,1168,0,2210,2869,936,3
+C7,Reconstruida,1278,0,1384,11,620,3
+C8,Reconstruida,1139,0,1034,172,479,0
+D1,Auditada; zona protegida sin tocar,1233,1233,0,0,0,0
+D2,Auditada; zona protegida sin tocar,203,203,0,0,0,0
+D3,Auditada; zona protegida sin tocar,732,732,0,0,0,0
+D4,Auditada; zona protegida sin tocar,137,137,0,0,0,0
+D5,Auditada; zona protegida sin tocar,87,0,1,11,819,0
+D6,Reconstruida,1840,0,1821,146,1449,5
+D7,Reconstruida,1073,0,1153,0,159,0
+D8,Reconstruida,1310,0,1082,331,702,10
+E1,Auditada; zona protegida sin tocar,874,874,0,0,0,0
+E2,Sin aceras en los datos,0,0,0,0,0,0
+E3,Sin aceras en los datos,0,0,0,0,0,0
+E4,Sin aceras en los datos,0,0,0,0,0,0
+E5,Reconstruida salvo la parte protegida,724,203,410,164,229,0
+E6,Reconstruida,1750,0,1427,0,101,0
+E7,Reconstruida,1304,0,1642,0,67,0
+E8,Reconstruida,1266,0,1072,488,731,6
+F1,Auditada; zona protegida sin tocar,431,431,0,0,0,0
+F2,Sin aceras en los datos,0,0,0,0,0,0
+F3,Sin aceras en los datos,0,0,0,0,0,0
+F4,Sin aceras en los datos,0,0,0,0,0,0
+F5,Reconstruida salvo la parte protegida,2006,74,1801,291,373,0
+F6,Reconstruida,2137,0,2288,0,0,0
+F7,Reconstruida,1827,0,2132,0,24,0
+F8,Reconstruida,1070,0,1262,70,360,4
+G1,Auditada; zona protegida sin tocar,188,188,0,0,0,0
+G2,Sin aceras en los datos,0,0,0,0,0,0
+G3,Sin aceras en los datos,0,0,0,0,0,0
+G4,Sin aceras en los datos,0,0,0,0,0,0
+G5,Reconstruida,2010,0,2115,158,332,2
+G6,Reconstruida,1765,0,1701,176,200,3
+G7,Reconstruida,975,0,1023,82,295,0
+G8,Reconstruida,158,0,177,0,107,0
+H1,Auditada; zona protegida sin tocar,35,35,0,0,0,0
+H2,Sin aceras en los datos,0,0,0,0,0,0
+H3,Sin aceras en los datos,0,0,0,0,0,0
+H4,Sin aceras en los datos,0,0,0,0,0,0
+H5,Reconstruida,1675,0,1685,283,519,6
+H6,Reconstruida,1147,0,1029,106,635,4
+H7,Reconstruida,116,0,112,0,78,0
+H8,Reconstruida,361,0,356,0,30,0

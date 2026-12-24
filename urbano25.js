@@ -177,7 +177,7 @@ function inyectar(material, cond, key) {
   material.needsUpdate = true
 }
 // Suelo, muelles y bordillos existentes: se recortan entre −3,2 y 0,45 dentro de los rebajes.
-export function huecoSuelo(material) { inyectar(material, `q.y>-4.0&&q.y<${(1.6 + Math.max(0, PASO_ANCLA)).toFixed(2)}&&(${GLSL_RECTS()})||q.y<4.4&&p.x>-76.4&&p.x<-30.9&&p.y>556.1&&p.y<598.6`, 'hueco28') }
+export function huecoSuelo(material) { inyectar(material, `q.y>-4.0&&q.y<${(1.6 + Math.max(0, PASO_ANCLA)).toFixed(2)}&&(${GLSL_RECTS()})||q.y<5.2&&p.x>-76.4&&p.x<-30.9&&p.y>556.1&&p.y<598.6`, 'hueco28') }
 // Puente: solo se abre la boca del túnel (perfil del arco rebajado) en los paramentos del estribo.
 export function huecoPuente(material) {
   const P = PASO, zc = ((P.z0 + P.z1) / 2).toFixed(3), r = ((P.z1 - P.z0) / 2 + .02).toFixed(3)

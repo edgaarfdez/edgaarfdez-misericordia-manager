@@ -61,7 +61,7 @@ function concello(b){
  for(const u of [u0,u1])tri([u,T,0],[u===u0?u:36.37,T,u===u0?12.5:11.2],[u===u0?u:36.37,T+1.12,u===u0?12.5:11.2],horm)
 }
 // --- Estación de autobuses. Origen en la esquina interior de las marquesinas; u hacia el oeste (cafetería), v hacia el sur ---
-const EO=[150.3,495],EA=Math.atan2(.43,-.903)      // u=(-.903,.43); v = u girado +90° → (-.43,-.903): se invierte con v negativo
+export const EO=[150.3,495],EA=Math.atan2(.43,-.903)      // u=(-.903,.43); v = u girado +90° → (-.43,-.903): se invierte con v negativo
 export function estacion40(b,fino){
  const M=marco(b,EO,EA),y=-.55,gris=0xd6d1c4,pila=0xc4bfb2,LAJA=[0x9a6b45,0x7f6a58,0xa88058,0x6f6a66,0x8d7a66]
  const N=v=>-v,{P}=M,q=(A,B,C,D,k)=>M.q([A[0],A[1],-A[2]],[B[0],B[1],-B[2]],[C[0],C[1],-C[2]],[D[0],D[1],-D[2]],k),caja=(u,h,v,w,H,d,k)=>M.caja(u,h,-v,w,H,d,k)
@@ -83,6 +83,10 @@ export function estacion40(b,fino){
  q(pz(22.8,10.3,BAJO(10.3)),pz(35.3,10.3,BAJO(10.3)),pz(35.3,17,BAJO(17)),pz(22.8,17,BAJO(17)),PIZ)
  q(pz(11.8,23.6,BAJO(11.5)),pz(11.8,40,BAJO(11.5)),pz(17.3,40,BAJO(17)),pz(17.3,23.6,BAJO(17)),PIZ2);q(pz(11.8,35.9,BAJO(11.5)),pz(11.8,40,BAJO(11.5)),pz(8.6,40,BAJO(8.4)),pz(8.6,35.9,BAJO(8.4)),PIZ2)
  q(pz(8.6,35.9,BAJO(8.4)),pz(8.6,40,BAJO(8.4)),pz(-.2,40,BAJO(17.2)),pz(-.2,35.9,BAJO(17.2)),PIZ);q(pz(5.2,23.4,BAJO(11.8)),pz(5.2,36,BAJO(11.8)),pz(-.2,36,BAJO(17.2)),pz(-.2,23.4,BAJO(17.2)),PIZ)
+ // Hastiales donde la cubierta alta muere sobre las bajas, a los dos lados del vestíbulo
+ q([22.8,10.3,0].map((v,i)=>i===1?BAJO(10.3)-.1:i===2?10.3:v),[22.8,BAJO(17)-.1,17],[22.8,U(8.9),17],[22.8,U(2.3),10.3],gris);q([11.8,BAJO(11.5)-.1,23.6],[17,BAJO(16.7)-.1,23.6],[17,U(8.9),23.6],[11.8,U(3.8),23.6],gris);q([5.2,BAJO(11.8)-.1,23.4],[-.2,BAJO(17.2)-.1,23.4],[-.2,U(8.2),23.4],[5.2,U(2.8),23.4],gris)
+ q([23.1,y-.7,15.9],[23.1,y-.7,17.3],[23.1,y+4.3,17.3],[23.1,y+4.3,15.9],gris)
+ b.tri(...[[16.9,16.95,U(8.9)],[22.8,16.95,U(8.9)],[23.5,16.95,y+4.33]].map(([u,v,h])=>P(u,h,-v)),gris);q([16.6,y-.7,23.3],[16.6,y-.7,24.7],[16.6,y+4.4,24.7],[16.6,y+4.4,23.3],gris)
  // Piñón alto del ala sur
  for(const [u,U2] of [[4.6,8],[8,12.4]])q([u,BAJO(u<8?17-u:8.4)-.2,35.9],[U2,BAJO(U2<9?8.4:12)-.2,35.9],[U2,U(U2-8)-.05,35.9],[u,U(u-8)-.05,35.9],gris)
  for(const [a,c] of [[4.6,8],[8,12.4]])q([a,U(a-8)-.32,36.25],[c,U(c-8)-.32,36.25],[c,U(c-8)+.03,36.25],[a,U(a-8)+.03,36.25],0xe0dccf)
@@ -170,7 +174,7 @@ export function super40(b,fino){
  const u0=3.4,u1=46.6,v0=6.8,v1=36.6,B2=u=>T+1.1+1.35*Math.sin(Math.PI*(u-u0)/(u1-u0)),N=fino?20:10
  for(let i=0;i<N;i++){const a=u0+(u1-u0)*i/N,c=u0+(u1-u0)*(i+1)/N;q([a,B2(a),v0],[c,B2(c),v0],[c,B2(c),v1],[a,B2(a),v1],i%2?0x565c62:GR);for(const v of [v0,v1])q([a,T-.25,v],[c,T-.25,v],[c,B2(c),v],[a,B2(a),v],v===v0?0xb9bdb8:0x7d8388)}
  for(const u of [u0,u1])q([u,T-.25,v0],[u,T-.25,v1],[u,T+1.1,v1],[u,T+1.1,v0],0x7d8388)
- caja(8.3,T-.2,35.4,9.6,1.5,2.2,0xdfe1dd);for(let i=0;i<5;i++)for(const d of [-.5,.5]){const [x,,z]=M.P(4.5+i*1.9,0,-35.4-d);prisma({quad:b.quad,tri:b.tri},x,z,[[T+1.3,.4],[T+1.42,.4]],0x3a3f42,8)}
+ caja(8.3,T-.2,37.6,9.6,1.5,1.7,0xdfe1dd);for(let i=0;i<5;i++)for(const d of [-.5,.5]){const [x,,z]=M.P(4.5+i*1.9,0,-37.6-d);prisma({quad:b.quad,tri:b.tri},x,z,[[T+1.3,.4],[T+1.42,.4]],0x3a3f42,8)}
  // Marquesina del lateral oeste y puertas de carga
  q([-1.6,y+2.95,3],[-1.6,y+2.95,30],[0,y+3.05,30],[0,y+3.05,3],0x9aa0a3);q([-1.6,y+2.8,3],[-1.6,y+2.8,30],[-1.6,y+3,30],[-1.6,y+3,3],0x7d8388)
  // Podio con barandilla en el frente izquierdo
@@ -182,4 +186,16 @@ export function singular40(b,id,fino){
  b.anchor(0);b.exacto(true)
  if(id==='104364177')concello(b);else if(id==='151347026')estacion40(b,fino);else super40(b,fino)
  b.exacto(false);b.anchor();return true
+}
+// Puntos preparados para Astra: accesos, espera, embarque y puestos de parada (coordenadas del juego, sin lógica).
+export function puntos40(){
+ const punto=(O,a,u,v,y)=>{const c=Math.cos(a),s=Math.sin(a);return [+(O[0]+c*u-s*v).toFixed(2),y,+(O[1]+s*u+c*v).toFixed(2)]}
+ const E=(u,v,y=-.55)=>punto(EO,EA,u,-v,y),SO=[199.5,514.7],SA=Math.atan2(-8.2,52.2),S=(u,v,y=.6)=>punto(SO,SA,u,-v,y)
+ return {
+  estacion:{osm:'151347026',acceso_viajeros:{punto:E(21.7,22,-.5),certeza:'A (vestíbulo en chaflán, Street View ago 2026)'},cafeteria:{punto:E(28,17.2),certeza:'A'},
+   salida_a_andenes:[{punto:E(9.5,-.8),certeza:'C'},{punto:E(-.8,19.5),certeza:'C'}],
+   espera:[...Array.from({length:6},(_,i)=>E(-1.1,5.9+i*5.8)),...Array.from({length:3},(_,i)=>E(7.5+i*7,-1.1))],
+   embarque:[...Array.from({length:6},(_,i)=>({acera:E(-4.2,5.9+i*5.8),autobus:E(-11.5,5.9+i*5.8,-.95),largo_libre:13})),...Array.from({length:3},(_,i)=>({acera:E(7.5+i*7,-4.2),autobus:E(7.5+i*7,-11.5,-.95),largo_libre:13}))],
+   certeza_embarque:'B: la ortofoto muestra autobuses aparcados de punta contra las marquesinas; el número de dársenas es nuestro reparto',patio:'firme continuo de unos 15–25 m de ancho al norte y al este de las marquesinas (real/zonas40.json)'},
+  supermercado:{osm:'129208828',acceso:{punto:S(27,3.4),certeza:'B (muro cortina central; la hoja exacta no se distingue)'},carros:{punto:S(18,3.2),certeza:'C'},carga:{punto:S(22,49),certeza:'C (cuerpo norte)'}}}
 }

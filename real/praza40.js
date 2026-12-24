@@ -6,13 +6,14 @@ const LOSA=0xb4b0a7,CANTO=0x99968f,GRIS=0x9a9994
 const raso=(x,z)=>altitud(x,z)-4.37
 const tabla=(xs,ys,x)=>{if(x<=xs[0])return ys[0];for(let i=1;i<xs.length;i++)if(x<=xs[i])return ys[i-1]+(ys[i]-ys[i-1])*(x-xs[i-1])/(xs[i]-xs[i-1]);return ys.at(-1)}
 const Z=[562.2,566.5,571,575.5,580,582.4],O=[.70,.92,1.13,1.38,1.62,1.74],E=[.80,1.06,1.30,1.56,1.84,1.93]
+const XG=-39.6                                               // la última grada muere aquí contra la calle, que sube hacia el este
 export const W=-70.6,X1=-36.5,TX=-44.3                       // borde oeste, borde este y frente de la tarima
 export const centro40=(x,z)=>{const t=(x+68)/22;return tabla(Z,O,z)*(1-t)+tabla(Z,E,z)*t}
 const grada=(x,k,z)=>centro40(x,582.4)+.17*k+(z-582.4)*.05*(k<4?1:0)+(k===4?.225+(z-586.9)*.02:0)
 export const tarima40=z=>tabla([575.4,577,581,584,586.9],[2.04,2.12,2.36,2.55,2.76],z)
 // Cota pisable en cualquier punto de la plaza
 export function cota40(x,z){
- if(x<W||x>X1&&z<586.9||z<559.2)return raso(x,z)
+ if(x<W||x>X1&&z<586.9||z>=586.9&&x>XG||z<559.2)return raso(x,z)
  if(z<562.2)return Math.max(raso(x,558.8)+.02,centro40(x,562.2)-.18*Math.ceil((562.2-z)))
  if(x>TX&&z>575.4&&z<586.9)return tarima40(z)
  if(z<582.4)return centro40(x,z)
@@ -54,6 +55,7 @@ export function praza40(b,fino=true,lugares){
  losas(b,PLAZA[0],PLAZA[2],W,PLAZA[3],raso);losas(b,W,PLAZA[2],X1,559.2,raso);losas(b,X1,PLAZA[2],PLAZA[1],PLAZA[3],raso)
  // Tres peldaños del lado norte
  for(let k=2;k>=0;k--){const z=559.2+(2-k)+(k===2?0:0),y=(x)=>cota40(x,z+.5);losas(b,W,z,X1,z+1.001,x=>y(x));tabica(b,[W,z],[X1,z],x=>y(x),x=>k===2?raso(x,559.1):cota40(x,z-.5),10)}
+ tabica(b,[W,562.2],[X1,562.2],x=>centro40(x,562.2),x=>cota40(x,561.7),10)
  // Plataforma central, en rampa suave hacia el Concello
  losas(b,W,562.2,TX,582.4,centro40);losas(b,TX,562.2,X1,575.4,centro40)
  // Borde oeste: dos peldaños que se pierden cuesta arriba
@@ -61,7 +63,10 @@ export function praza40(b,fino=true,lugares){
  tabica(b,[W,559.2],[W,598.6],(x,z)=>cota40(W+.01,Math.min(z,598.5)),(x,z)=>raso(x,z),24);tabica(b,[W-.34,559.2],[W-.34,598.6],m,raso,24)
  muro(b,[[X1,559.2],[X1,563],[X1,567],[X1,571],[X1,575.4]],0,i=>cota40(X1-.01,[559.5,563,567,571,575.4][i]),0x8b887f)
  // Cuatro gradas delante del Concello
- for(let k=1;k<=4;k++){const z=582.4+(k-1)*1.5,x1=k<4?TX:X1,h=(x,v)=>grada(x,k,v);losas(b,W,z,x1,k<4?z+1.5:598.6,h);tabica(b,[W,z],[x1===X1?TX:x1,z],h,(x,v)=>k>1?grada(x,k-1,v):centro40(x,v),10)}
+ for(let k=1;k<=4;k++){const z=582.4+(k-1)*1.5,x1=k<4?TX:XG,h=(x,v)=>grada(x,k,v);losas(b,W,z,x1,k<4?z+1.5:598.6,h);tabica(b,[W,z],[x1===XG?TX:x1,z],h,(x,v)=>k>1?grada(x,k-1,v):centro40(x,v),10)}
+ losas(b,XG,586.9,X1,598.6,raso);for(let i=0;i<8;i++){const z=586.9+11.7*i/8,v=z+11.7/8,f=t=>grada(XG-.01,4,t);b.quad([XG,f(z)-.05,z],[XG,raso(XG,z),z],[XG,raso(XG,v),v],[XG,f(v)-.05,v],0x99968f)}
+ b.quad([TX,2.3,586.9],[XG,2.3,586.9],[XG,grada(XG,4,586.9),586.9],[TX,grada(TX,4,586.9),586.9],0x99968f)
+ b.quad([XG,2.5,586.9],[X1,2.5,586.9],[X1,raso(X1,587),586.9],[XG,raso(XG,587),586.9],0x99968f)
  // Tarima arbolada con tres peldaños al oeste y testero de granito al norte
  losas(b,TX,575.4,X1,586.9,(x,z)=>tarima40(z))
  for(let k=0;k<3;k++){

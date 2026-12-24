@@ -33,7 +33,8 @@ function pega(b,t,k,n=0){
  if(m<0||n>12)return arriba(b,...C,k)
  const p=t[m],q=t[(m+1)%3],r=t[(m+2)%3],c=medio(p,q);pega(b,[p,c,r],k,n+1);pega(b,[c,q,r],k,n+1)
 }
-export function aceras40(b){
+// bor: lote en cotas absolutas para el bordillo (piezas de 1 m: se asientan vértice a vértice, sin recortarlas contra la malla del terreno)
+export function aceras40(b,bor=b,asiento=()=>0){
  for(const [m,,v] of datos.pavimento){
   const k=COLOR[datos.materiales[m]]
   for(let i=0;i<v.length;i+=9)pega(b,[[v[i],v[i+1],v[i+2]],[v[i+3],v[i+4],v[i+5]],[v[i+6],v[i+7],v[i+8]]],k)
@@ -47,13 +48,13 @@ export function aceras40(b){
    const a=i?nor(i-1,i):cerrado?nor(n-2,n-1):nor(0,1),c=i<n-1?nor(i,i+1):cerrado?nor(0,1):nor(n-2,n-1)
    let m=[a[0]+c[0],a[1]+c[1]],l=Math.hypot(...m)||1;m=[m[0]/l,m[1]/l];const f=1/Math.max(.5,m[0]*c[0]+m[1]*c[1]);N.push([m[0]*f,m[1]*f])
   }
-  const P=(i,d,h,mas=0)=>cota(v[i*3]+N[i][0]*d*1000,v[i*3+1]+N[i][1]*d*1000,h,mas)
+  const P=(i,d,h,mas=0)=>{const p=cota(v[i*3]+N[i][0]*d*1000,v[i*3+1]+N[i][1]*d*1000,h,mas);p[1]+=asiento(p[0],p[2]);return p}
   for(let i=0;i<n-1;i++){
    const j=i+1,h=v[i*3+2],g=v[j*3+2],k=BORDILLO[(v[i*3]*7+v[i*3+1]*13>>9)%3+0]??BORDILLO[0]
-   b.quad(P(i,.02,h),P(i,.152,h),P(j,.152,g),P(j,.02,g),k)
-   b.quad(P(i,0,h-18),P(i,.02,h),P(j,.02,g),P(j,0,g-18),k)
-   b.quad(P(i,0,55),P(i,0,h-18),P(j,0,g-18),P(j,0,55),k)
-   if(rigola)b.quad(P(i,-.3,61,.006),P(i,0,61,.012),P(j,0,61,.012),P(j,-.3,61,.006),RIGOLA)
+   bor.quad(P(i,.02,h),P(i,.152,h),P(j,.152,g),P(j,.02,g),k)
+   bor.quad(P(i,0,h-18),P(i,.02,h),P(j,.02,g),P(j,0,g-18),k)
+   bor.quad(P(i,0,55),P(i,0,h-18),P(j,0,g-18),P(j,0,55),k)
+   if(rigola)bor.quad(P(i,-.3,61,.006),P(i,0,61,.012),P(j,0,61,.012),P(j,-.3,61,.006),RIGOLA)
   }
  }
  marcas.t.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)arriba(b,cota(v[i],v[i+1],61,.014),cota(v[i+2],v[i+3],61,.014),cota(v[i+4],v[i+5],61,.014),MARCA[c])})

@@ -1,0 +1,146 @@
+[
+ {
+  "modelo": "explanada_noriega_varela",
+  "triangulos_origen": 21516,
+  "triangulos_glb": 19976,
+  "materiales": 40,
+  "dimensiones_m": [
+   75.05,
+   13.35,
+   28.4
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -108,
+   0,
+   490
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "praza_maior",
+  "triangulos_origen": 13738,
+  "triangulos_glb": 13738,
+  "materiales": 27,
+  "dimensiones_m": [
+   46.65,
+   6.27,
+   42.5
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -53.6,
+   0,
+   577
+  ],
+  "osm": null
+ },
+ {
+  "modelo": "concello",
+  "triangulos_origen": 3236,
+  "triangulos_glb": 3236,
+  "materiales": 23,
+  "dimensiones_m": [
+   37.35,
+   13.3,
+   17.16
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -72.55,
+   0,
+   598.32
+  ],
+  "osm": "104364177"
+ },
+ {
+  "modelo": "concello_lejano",
+  "triangulos_origen": 3236,
+  "triangulos_glb": 3236,
+  "materiales": 23,
+  "dimensiones_m": [
+   37.35,
+   13.3,
+   17.16
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   -72.55,
+   0,
+   598.32
+  ],
+  "osm": "104364177"
+ },
+ {
+  "modelo": "estacion_autobuses",
+  "triangulos_origen": 4418,
+  "triangulos_glb": 4417,
+  "materiales": 44,
+  "dimensiones_m": [
+   56.55,
+   8.3,
+   50.62
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   150.3,
+   0,
+   495
+  ],
+  "osm": "151347026"
+ },
+ {
+  "modelo": "estacion_autobuses_lejano",
+  "triangulos_origen": 3948,
+  "triangulos_glb": 3947,
+  "materiales": 43,
+  "dimensiones_m": [
+   56.55,
+   8.3,
+   50.62
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   150.3,
+   0,
+   495
+  ],
+  "osm": "151347026"
+ },
+ {
+  "modelo": "supermercado",
+  "triangulos_origen": 2306,
+  "triangulos_glb": 2306,
+  "materiales": 23,
+  "dimensiones_m": [
+   58.4,
+   14.15,
+   55.16
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   199.5,
+   0,
+   514.7
+  ],
+  "osm": "129208828"
+ },
+ {
+  "modelo": "supermercado_lejano",
+  "triangulos_origen": 1426,
+  "triangulos_glb": 1426,
+  "materiales": 23,
+  "dimensiones_m": [
+   58.4,
+   14.15,
+   55.16
+  ],
+  "error_caja_m": 0.0,
+  "posicion_juego": [
+   199.5,
+   0,
+   514.7
+  ],
+  "osm": "129208828"
+ }
+]

@@ -1,3 +1,15 @@
+# Operación Viveiro Real · rama gráfica, sin versión
+
+24 de diciembre de 2026. Documentación en `docs-viveiro-real/`.
+
+- Aceras de la villa con bordillo real de 13,7 cm, vados y un pavimento por calle.
+- Explanada de Noriega Varela junto al puente, según la ortofoto.
+- Praza Maior con peldaños, gradas, tarima arbolada y terrazas. Concello con sus cinco ejes y el anexo de hormigón.
+- Estación de autobuses y supermercado reconstruidos. Sin marcas comerciales.
+- Retiradas las cinco farolas de la plaza, el césped de la estación y los colores del Concello que no existen en la realidad.
+
+---
+
 # Cambios de 0.38.1-alpha.1 · Revolución gráfica
 
 24 de diciembre de 2026. Rama `claude/revolucion-grafica-0380`. Documentación en `docs-grafico/`.

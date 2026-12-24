@@ -1,3 +1,11 @@
+# Operación Viveiro Real · 24 de diciembre de 2026
+
+Rama `claude/assets/viveiro-real`, sobre `claude/assets/viveiro-arquitectura`. Rehace aceras de la villa, explanada de Noriega Varela, Praza Maior, Concello, estación de autobuses y supermercado. Sin fusionar. Empezar por `docs-viveiro-real/INFORME.md`; Astra, por `docs-viveiro-real/ART_HANDOFF.md`.
+
+La versión del juego no cambia de número. Lo que sigue es el estado anterior.
+
+---
+
 # Misericordia Manager 0.38.1-alpha.1 · 24 de diciembre de 2026
 
 Rama `claude/revolucion-grafica-0380`. Parte de `astra/0380-viveiro-autonomo` (9675472) y suma la geometría urbana y el motor gráfico de Claude. No está fusionada con main, develop ni con las ramas de Astra. Empezar por `docs-grafico/ART_HANDOFF.md`.
