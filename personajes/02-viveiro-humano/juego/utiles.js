@@ -7,6 +7,7 @@ const rueda=(r,g=.02)=>G(o(new T.TorusGeometry(r,g,8,30),neg,0,0,0,0,P/2),o(cil(
 export const HACER={...H1,
  paraguas:()=>G(o(cil(.008,.008,.98,8),met,0,.36,0),o(new T.SphereGeometry(.56,20,8,0,P*2,0,P*.40),M(0x26364e,.8,0,{side:T.DoubleSide}),0,.36,0),o(new T.TorusGeometry(.03,.009,8,14,P),mad,0,-.13,.03,0,P/2,P)),
  bandeja:()=>G(o(cil(.19,.18,.012,26),met,0,0,.02,P/2),o(cil(.035,.028,.09,14),bla,.05,.05,.07,P/2),o(cil(.03,.026,.12,14),M(0xcfe3ea,.1,0,{transparent:true,opacity:.6}),-.06,-.03,.085,P/2)),
+ bandejaH:()=>{const g=new T.Group(),b=HACER.bandeja();b.rotation.x=-P/2;g.add(b);return g},
  movilH:()=>G(o(caja(.148,.072,.009),neg)),
  libro:()=>G(o(caja(.15,.215,.012),bla,-.072,0,.004,0,.22),o(caja(.15,.215,.012),bla,.072,0,.004,0,-.22),o(caja(.31,.23,.006),roj,0,0,-.012)),
  cuaderno:()=>G(o(caja(.21,.008,.29),bla)),boli:()=>G(o(cil(.004,.004,.14,8),azu)),

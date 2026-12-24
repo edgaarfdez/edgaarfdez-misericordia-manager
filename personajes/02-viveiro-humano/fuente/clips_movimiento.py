@@ -170,9 +170,9 @@ def _(t):
 def _(t): s = anda(t, "35_01", cabeza=4); return paraguas(s)
 def paraguas(s, w=1.):
     e = u3(s.R[:, IH["spine_03"]] @ np.array([.10, -.10, 1.])); agarra(s, "r", pecho(s, -.13, .24, -.03), e, dirp(s, .55, .80, .05), dirp(s, -.72, -.1, -.68), .014, w); return s
-@clip("andar_bandeja", M, "Camarero: anda con una bandeja sobre la mano izquierda", True, util="bandeja_l", tallas=ADULTOS)
+@clip("andar_bandeja", M, "Camarero: anda con una bandeja sobre la mano izquierda", True, util="bandejaH", tallas=ADULTOS)
 def _(t): s = anda(t, "07_01", cabeza=4, dur=1.05); cabeza_neutra(s, .5, 0); return bandeja(s)
-def bandeja(s): p = pecho(s, .30, .10, .17); mano(s, "l", p, dirp(s, .95, .30, .03), np.array([0, 0, 1.]), dirp(s, .20, .30, -.95)); dedos(s, "l", (4, 6), (6, 8), (0, 0)); return s
+def bandeja(s): p = pecho(s, .30, .10, .17); mano(s, "l", p, dirp(s, .95, .30, .03), np.array([0, 0, 1.]), dirp(s, .20, .30, -.95)); dedos(s, "l", (4, 6), (6, 8), (0, 0)); m = ap(s.R[:, IH["hand_l"]], np.array([.085, 0, 0]) * s.S); s.obj = s.cab("hand_l") + m + np.array([0, 0, .045]) * s.S; f = s.R[:, IH["spine_03"]] @ np.array([0, -1., 0]); a = np.arctan2(f[:, 0], -f[:, 1]); s.R[:, IH["objeto"]] = giro([0, 0, 1.], a) if np.ndim(a) else s.R[:, 0]; return s      # la bandeja va a nivel, apoyada en la palma
 @clip("pasear_perro", M, "Pasea con la correa en la mano derecha", True, util="correa_r")
 def _(t): s = anda(t, "142_13", 1., 12., T=(1., 1.6), cabeza=2); o = ruido(s.F, 221, 2); agarra(s, "r", pecho(s, -.20, .24, -.24) + ap(s.R[:, IH["spine_03"]], np.c_[.01 * o, -.03 * o, .012 * o]), dirp(s, 0, .3, .95), dirp(s, .15, .97, -.1), dirp(s, -.75, -.45, -.5), .012); return s
 @clip("andar_mano_adulto", M, "Adulto que lleva a un niño de la mano, a su izquierda", True, separacion_lateral=.52, tallas=("hombre", "mujer", "robusto", "mayor", "mayora"))
