@@ -135,7 +135,7 @@ export function crearArbolado(scene){
   actualizar({estacion=2,v=60}){
    if(copas.version!==version)construir()
    // Densidad: calidad, estación (caduco en invierno) y zoom. Lo que se quita en número se compensa en tamaño.
-   const q=[.34,.6,1,1][calidad.vegetacion],e=[.42,.92,1,.86][estacion]??1,z=v>420?.45:v>200?.7:1,f=[calidad.vegetacion,estacion,z].join()
+   const q=[.34,.6,1,1][calidad.vegetacion],e=[.42,.92,1,.86][estacion]??1,z=calidad.vegetacion>2?1:v>420?.45:v>200?.7:1,f=[calidad.vegetacion,estacion,z].join()
    if(f!==firma){firma=f;for(const l of lotes)if(l.isInstancedMesh)l.count=Math.max(6,Math.round(l.userData.total*q*e*z))}
   },
   recompilar(){for(const m of vivos)m.userData.definir()},

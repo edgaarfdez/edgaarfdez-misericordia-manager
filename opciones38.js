@@ -1,7 +1,7 @@
 // Opciones gráficas de la 0.38: perfil, siete ajustes independientes y tipo de cámara.
 import {AJUSTES,PERFILES} from './grafico/presets.mjs'
 const GL={'Sombras':'Sombras','Reflejos':'Reflexos','Vegetación':'Vexetación','Distancia de visión':'Distancia de visión','Texturas':'Texturas','Postprocesado':'Posprocesado','Resolución':'Resolución',
- 'No':'Non','Básicas':'Básicas','Suaves':'Suaves','Penumbra física':'Penumbra física','Cielo':'Ceo','Cielo y ría':'Ceo e ría','Ría y charcos':'Ría e pozas','Máximos':'Máximos','Simple':'Simple','Media':'Media','Completa':'Completa','Con hierba':'Con herba',
+ 'No':'Non','Básicas':'Básicas','Suaves':'Suaves','Penumbra física':'Penumbra física','Cielo':'Ceo','Cielo y ría':'Ceo e ría','Ría y charcos':'Ría e pozas','Máximos':'Máximos','Simple':'Simple','Media':'Media','Completa':'Completa','Máxima':'Máxima',
  'Corta':'Curta','Larga':'Longa','Total':'Total','512 con mezcla':'512 con mestura','Mínimo':'Mínimo','Suavizado':'Suavizado','Suavizado y oclusión':'Suavizado e oclusión','Completo':'Completo','Nativa':'Nativa'}
 export function opciones38({prefs,field,game,settings,open,id,t}){
  const tr=s=>t(s,GL[s]??s),aplicar=()=>{settings();game.quality(prefs.q,prefs)}

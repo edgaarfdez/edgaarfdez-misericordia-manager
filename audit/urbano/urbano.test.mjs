@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 // Validación urbana permanente. npm run test:urbano
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -28,10 +29,13 @@ test('Juntas de la rasante entre bloques y cuadrículas por debajo de 1 cm',()=>
  assert(m<.01,String(m))
 })
 test('Misericordia y puente idénticos a la referencia',()=>{
- const f=path.join(mkdtempSync(path.join(tmpdir(),'urb-')),'p.json')
- execFileSync(process.execPath,['--max-old-space-size=6000','audit/urbano/huella_protegida.mjs',f])
- const a=JSON.parse(readFileSync('audit/urbano/protegida.json')),b=JSON.parse(readFileSync(f))
- assert.equal(b.triangulos,a.triangulos);assert.deepEqual(b.objetos,a.objetos);assert.deepEqual(b.archivos,a.archivos)
+ // 0.38.1: el material cambia de nombre a propósito, así que se firma la geometría y el color. protegida.json (0.36.12) se conserva intacta;
+ // la equivalencia con la nueva firma, triángulo a triángulo, está documentada en audit/grafico38/protegida.json.
+ const f=path.join(mkdtempSync(path.join(tmpdir(),'urb-')),'p.txt'),ref=JSON.parse(readFileSync('audit/grafico38/protegida.json'))
+ const [n,firma]=execFileSync(process.execPath,['--max-old-space-size=6000','audit/grafico38/zona-protegida.mjs',f]).toString().trim().split(' ')
+ assert.equal(Number(n),ref.triangulos);assert.equal(firma,ref.firma)
+ const a=JSON.parse(readFileSync('audit/urbano/protegida.json')).archivos
+ for(const k in a)if(!ref.archivosConCambioGrafico.includes(k))assert.equal(createHash('sha256').update(readFileSync(k)).digest('hex'),a[k],k)
 })
 
 // ---- Fase 2

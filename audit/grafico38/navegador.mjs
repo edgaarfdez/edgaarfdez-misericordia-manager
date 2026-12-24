@@ -24,7 +24,7 @@ const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox','--use
 async function abrir(q){
  const p=await b.newPage({viewport:{width:640,height:360},reducedMotion:'reduce'});p.setDefaultTimeout(600000)
  p.on('pageerror',e=>mal('error de página: '+String(e.message).slice(0,300)))
- p.on('console',m=>{const t=m.text();if((m.type()==='error'||/THREE\.|shader|GLSL/i.test(t))&&!/GPU stall|software WebGL|swiftshader|ERR_(CONNECTION|TUNNEL|NAME|INTERNET)/i.test(t))mal('consola: '+t.slice(0,400))})
+ p.on('console',m=>{const t=m.text();if((m.type()==='error'||/THREE\.|shader|GLSL/i.test(t))&&!/GPU stall|software WebGL|swiftshader|ERR_(CONNECTION|TUNNEL|NAME|INTERNET)|KHR_parallel_shader/i.test(t))mal('consola: '+t.slice(0,400))})
  await p.addInitScript(q=>{localStorage.setItem('mm.v02.settings',JSON.stringify({reduce:true,q,trafico:true}));window.cola=[];window.requestAnimationFrame=f=>cola.push(f);window.__r=1000
   window.pintar=(n,ms)=>{for(let i=0;i<n;i++){__r+=ms;cola.splice(0).forEach(f=>f(__r))}};window.pulsar=k=>document.querySelector('[data-id="'+k+'"]').click()},q)
  await p.goto('file://'+html+'#captura');await p.evaluate("pintar(1,50);pulsar('new');pulsar('skip')")

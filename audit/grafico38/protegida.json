@@ -1,0 +1,17 @@
+{
+ "explicacion": "Zona protegida en 0.38.1: mismos triángulos y colores que la base 0ec859c. Únicas diferencias: 13.536 triángulos de copas y troncos poliédricos que ahora dibuja el arbolado instanciado en los mismos puntos y radios, y el color de vértice de 29 triángulos de agua en el borde del mapa (misma posición). Comprobado con audit/grafico38/zona-protegida.mjs --comparar.",
+ "triangulos": 897448,
+ "firma": "2926f184ec4400922b1a975280a299d7d02f89055e790991d01fd3e35e30ab56",
+ "base": {
+  "commit": "0ec859c",
+  "triangulos": 910984,
+  "firma": "53be8cd96d8a6836e6a707ff766de7defa0f8341858a5c176c2dbe79d8e4d8a9"
+ },
+ "archivosConCambioGrafico": [
+  "barrio.js",
+  "tramos.js",
+  "jardin.js",
+  "landro.js",
+  "interior33.js"
+ ]
+}
