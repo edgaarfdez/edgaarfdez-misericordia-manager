@@ -118,7 +118,7 @@ export function world(canvas, onSelect, marker) {
     cortar: () => [groups.base, groups.shell, groups.nave, groups.ribs, groups.ArcoEntrada, groups.ArcoAltar, groups.grille],
     mostrar: () => [groups.inside, groups.nave, groups.ribs, groups.grille, groups.ArcoEntrada, groups.ArcoAltar, groups.EcceHomo],
   });
-  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY,renderer,wake)
+  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY,renderer,wake,camera)
   let consecutive = false,
     raf = 0,
     lost = false;

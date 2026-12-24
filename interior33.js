@@ -27,7 +27,7 @@ function ajustarSolera(modulo,base){
 
 // La cubierta y el corte adaptativo siempre pertenecen a la ciudad.
 // La cota 0.30 del módulo es local, no la altura absoluta del terreno.
-export function adaptarCapilla(scene,groups,cota,renderer,wake){
+export function adaptarCapilla(scene,groups,cota,renderer,wake,camera){
  let modulo,fallo=false,activo=false,noche
  const interior=['inside','nave','ribs','grille','ArcoEntrada','ArcoAltar','EcceHomo']
  const suelo=groups.base.children.filter(m=>m.material?.name==='floor')
@@ -55,10 +55,18 @@ export function adaptarCapilla(scene,groups,cota,renderer,wake){
     if(typeof window!=='undefined'&&typeof document!=='undefined'){
      const marca=document.documentElement.dataset
      marca.patrimonio='cargando';const t=performance.now()
+     const calentar=async()=>{
+      if(!camera||!renderer?.compileAsync||activo||renderer.getContext().isContextLost())return
+      const t=performance.now()
+      await renderer.compileAsync(modulo,camera,scene)
+      performance.measure('Programas capilla',{start:t})
+     }
      import('./modules/capilla-interior/src/carga35.js')
       .then(({cargarPiezas})=>cargarPiezas(modulo))
       .then(result=>{
-       performance.measure("GLB capilla",{start:t});wake()
+       performance.measure("GLB capilla",{start:t})
+       if(activo)wake()
+       else calentar().catch(e=>console.warn('Precarga de programas',e))
        marca.patrimonio=Object.values(result).filter(a=>a.caras>0).length===3?'completo':'parcial'
       }).catch(e=>{marca.patrimonio='base';console.warn('Se conserva la capilla base',e)})
     }

@@ -42,19 +42,29 @@ export function cargarPiezas(root,archivos=ficheros,loader=new GLTFLoader()){
 }
 async function cargar(root, archivos=ficheros, loader=new GLTFLoader()){
   const estado = root.userData.resultadoPiezas ??= {}
-  await Promise.all(Object.entries(archivos).map(async ([id,leer])=>{
-    if(root.userData.patrimonio?.[id]) return
+  // Solapar la lectura, pero analizar un solo GLB cada vez. Al apagar
+  // el tejado evitar una segunda subida en el mismo fotograma.
+  const lecturas=Object.entries(archivos).filter(([id])=>!root.userData.patrimonio?.[id]).map(([id,leer])=>{
+    const inicio=performance.now()
+    const bytes=Promise.resolve().then(leer).then(m=>({m,fin:performance.now()}),error=>({error}))
+    return {id,inicio,bytes}
+  })
+  for(const [i,tarea] of lecturas.entries()){
+    const {id,inicio}=tarea
+    if(root.userData.patrimonio?.[id])continue
     try {
       // Una sola espera de precarga en el adaptador. No esperar un fotograma
       // completo entre piezas cuando el hilo de render ya está saturado.
-      const inicio=performance.now()
-      const {default: bytes} = await leer()
+      const lectura=await tarea.bytes
+      if(lectura.error)throw lectura.error
+      if(i&&typeof requestIdleCallback==='function')await new Promise(r=>requestIdleCallback(()=>r(),{timeout:100}))
+      const bytes=lectura.m.default
       const glb = bytes.byteOffset || bytes.byteLength !== bytes.buffer.byteLength
         ? bytes.slice().buffer : bytes.buffer
       const decodificado=performance.now()
       const {scene} = await loader.parseAsync(glb,'')
       if(typeof window!=='undefined'){
-        performance.measure('Binario '+id,{start:inicio,end:decodificado})
+        performance.measure('Binario '+id,{start:inicio,end:lectura.fin})
         performance.measure('GLTF '+id,{start:decodificado})
       }
       let caras=0
@@ -80,6 +90,6 @@ async function cargar(root, archivos=ficheros, loader=new GLTFLoader()){
       estado[id]={error:String(e)}
       console.warn('Se conserva el volumen anterior de '+id,e)
     }
-  }))
+  }
   return estado
 }
