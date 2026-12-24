@@ -34,7 +34,8 @@ test('La Travesía deja libre la rampa y la pista al sur del estribo',()=>{
  for(const [x,z] of [[-79,493],[-76,493],[-76,492],[-73,493],[-72.5,491]]){
   ray.ray.origin.set(x,14,z)
   assert.equal(ray.intersectObject(scene.getObjectByName('Enlace_Travesia')).length,0)
-  assert(ray.intersectObject(scene.getObjectByName('Paso_inferior_Ponte')).length>0)
+  // 0.39: en esos puntos el suelo lo da ahora la explanada reconstruida
+  assert(ray.intersectObjects(['Paso_inferior_Ponte','Explanada_Noriega_Varela','Xardins_Noriega_Varela'].map(n=>scene.getObjectByName(n)).filter(Boolean)).length>0,x+','+z)
  }
 })
 test('Bifurcación, menor salto entre nodos manteniendo el asiento de la casa',()=>{

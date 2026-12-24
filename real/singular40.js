@@ -10,7 +10,7 @@ function marco(b,O,a){
   caja(u,y,v,w,h,d,k){const [x,,z]=P(u,0,v);b.block(x,y,z,w,h,d,k,a)},
   // paño de fachada en v constante (o en u constante si lado=true), con huecos rectangulares [u,y,w,h]
   pano(u0,u1,y0,y1,v,k,H=[],lado=false){
-   const p=(u,y)=>lado?[v,y,u]:[u,y,v],us=[...new Set([u0,u1,...H.flatMap(h=>[h[0]-h[2]/2,h[0]+h[2]/2])])].filter(t=>t>=u0&&t<=u1).sort((m,n)=>m-n)
+   const p=(u,y)=>lado?[v,y,u]:[u,y,v],us=[...new Set([u0,u1,...Array.from({length:Math.floor((u1-u0)/2.5)},(_,i)=>u0+2.5*(i+1)).filter(t=>!H.some(h=>Math.abs(h[0]-t)<h[2]/2)),...H.flatMap(h=>[h[0]-h[2]/2,h[0]+h[2]/2])])].filter(t=>t>=u0&&t<=u1).sort((m,n)=>m-n)
    for(let i=1;i<us.length;i++){
     const m=(us[i]+us[i-1])/2,hs=H.filter(h=>Math.abs(h[0]-m)<h[2]/2).sort((g,h)=>g[1]-h[1]);let y=y0
     for(const h of [...hs,[0,y1,0,0]]){if(h[1]>y+.001)q(p(us[i-1],y),p(us[i],y),p(us[i],h[1]),p(us[i-1],h[1]),k);y=h[1]+h[3]}
@@ -55,10 +55,10 @@ function concello(b){
   for(const s of [0,1])caja(21.95+s*.85,h,.42,.06,a,.1,0xb9bcb9);caja(22.3,h+a*.5,.42,.9,.05,.1,0xb9bcb9)
  }
  for(const h of [3.05,6.2])caja((u0+u1)/2,y+h,-.004,u1-u0,.02,.02,0xb4aea0);for(const u of [25.3,30.4])caja(u,y-.5,-.004,.02,T-y,.02,0xb4aea0)
- for(const [u,v,U,W] of [[u0,0,u0,12.5],[u1,11.2,u1,0],[u1,11.2,u0,12.5]])q([u,y-1.2,v],[U,y-1.2,W],[U,T,W],[u,T,v],horm)
- for(const h of [3.72,6.85])for(let i=0;i<3;i++)hueco(2+3.4*i,y+h,2.6,1.2,u1,{lado:true,dir:-1,f:-.01,n:2,cristal:0x33404a,marco:0x3a3f42})
- q([u0-.1,T+.1,-.25],[u1+.25,T+.1,-.25],[u1+.25,T+1.15,11.4],[u0-.1,T+1.15,12.7],0x8b9296);caja((u0+u1)/2,T-.05,-.2,u1-u0+.3,.2,.2,0x6c7276)
- for(const u of [u0,u1])tri([u,T,0],[u,T,u===u0?12.5:11.2],[u,T+1.12,u===u0?12.5:11.2],horm)
+ for(const [u,v,U,W] of [[u0,0,u0,12.5],[36.37,11.2,u1,0],[36.37,11.2,u0,12.5]])q([u,y-1.2,v],[U,y-1.2,W],[U,T,W],[u,T,v],horm)
+ // Costado este sin foto: se deja liso (certeza C)
+ q([u0-.1,T+.1,-.25],[u1+.25,T+.1,-.25],[36.6,T+1.15,11.4],[u0-.1,T+1.15,12.7],0x8b9296);caja((u0+u1)/2,T-.05,-.2,u1-u0+.3,.2,.2,0x6c7276)
+ for(const u of [u0,u1])tri([u,T,0],[u===u0?u:36.37,T,u===u0?12.5:11.2],[u===u0?u:36.37,T+1.12,u===u0?12.5:11.2],horm)
 }
 // --- Estación de autobuses. Origen en la esquina interior de las marquesinas; u hacia el oeste (cafetería), v hacia el sur ---
 const EO=[150.3,495],EA=Math.atan2(.43,-.903)      // u=(-.903,.43); v = u girado +90° → (-.43,-.903): se invierte con v negativo
@@ -99,7 +99,7 @@ export function estacion40(b,fino){
  const bajante=(F,u,h)=>{F.caja(u,y,-.09,.1,h-y,.1,0xe4e1d8)}
  // Frente de la cafetería (v=16)
  {const {F,L}=fachada([34.7,16],[23.1,16],y+3.6,[{u:1.95,w:3.1,n:3},{u:5.35,w:1.6,n:2},{u:6.75,w:1.05,y:y+.05,h:2.6,n:1,m:0xf0eee6},{u:9.75,w:3.0,n:3,t:0}])
-  for(const u of [.12,3.85,7.75,L-.1])F.caja(u,y-.3,-.1,.32,3.9,.3,pila);for(const [u,w] of [[1.95,3.2],[5.3,1.7],[9.75,3]]){F.caja(u,y-.05,-.34,w,.5,.5,0xa6a29a)}
+  for(const u of [.12,3.85,7.75,L-.1])F.caja(u,y-.3,-.1,.32,3.9,.3,pila);for(const [u,w] of [[1.95,3.2],[5.3,1.7],[9.75,3]]){F.caja(u,y-.3,-.34,w,.75,.5,0xa6a29a)}
   F.caja(L/2,y+3.42,-.42,L+.4,.2,.14,0xe6e3da);for(const [u,w] of [[1.98,3.4],[5.8,3.4]])F.caja(u,y+3.02,-.05,w,.34,.12,0x26282b);F.caja(9.75,y+2.95,-.05,3,.42,.1,0xeae6da)
   for(const u of [.12,3.85])bajante(F,u+.25,y+3.4)}
  // Frente interior del ala sur (u=16.5): agencia, jardineras y aplacado de laja
@@ -119,7 +119,7 @@ export function estacion40(b,fino){
  q([16.6,y-.5,23.9],[16.6,y+4.4,23.9],[18.9,y+4.4,24.1],[18.9,y-.5,24.1],gris)
  // Testero oeste y frentes de andén (sin foto propia: huecos provisionales, certeza C)
  q([34.9,y-.6,-.6],[34.9,y-.6,16],[34.9,BAJO(16),16],[34.9,U(8.6),-.6],gris);b.tri(...[[34.9,U(8.6),-.6],[34.9,R-.05,8],[34.9,BAJO(16),16]].map(([a,h,c])=>P(a,h,-c)),gris)
- fachada([.2,39.5],[.2,.2],y+4.1,[4,9,14,19.5,25,30.5,35.5].map((u,i)=>({u,w:i===3?2.4:3,y:i===3?y+.05:y+.95,h:i===3?2.5:1.6,n:3})));fachada([.2,.2],[34.9,.2],y+4.1,[4,9.5,15,20.5,26,31].map((u,i)=>({u,w:i===1?2.4:3,y:i===1?y+.05:y+.95,h:i===1?2.5:1.6,n:3})))
+ fachada([.2,39.5],[.2,.2],y+4.1,[4,9,14,19.5,25,30.5,35.5].map((u,i)=>({u,w:i===3?2.4:3,y:i===3?y+.05:y+.95,h:i===3?2.5:1.6,n:3})));fachada([27,-.4],[34.9,-.4],y+4.1,[{u:4,w:3,y:y+.95,h:1.6,n:3}]);q([27,y-.7,-.4],[27,y-.7,0],[27,y+4.1,0],[27,y+4.1,-.4],gris);fachada([.2,0],[27,0],y+4.1,[4,9.5,15,20.5].map((u,i)=>({u,w:i===1?2.4:3,y:i===1?y+.05:y+.95,h:i===1?2.5:1.6,n:3})))
  // Chimenea forrada de pizarra con dos sombreretes
  {const [x,,z]=P(13.3,0,-35);b.block(x,BAJO(13)-.3,z,1.35,2.9,1.0,0x3f474d,EA);for(const d of [-.33,.33]){const [X,,Z]=P(13.3+d,0,-35);prisma({quad:b.quad,tri:b.tri},X,Z,[[BAJO(13)+2.6,.24],[BAJO(13)+2.95,.24],[BAJO(13)+3.0,.32],[BAJO(13)+3.1,.05]],0xa39a88,8)}}
  for(const [u,v] of [[25.6,8],[20.5,8],[14.8,8],[10,8],[8,12],[8,16.6],[8,21.2],[8,26],[8,30.6]]){const [x,,z]=P(u,0,-v);prisma({quad:b.quad,tri:b.tri},x,z,[[R-.15,.17],[R+.35,.17],[R+.37,.27],[R+.45,.04]],0xb9bdbc,6)}
@@ -142,12 +142,12 @@ export function super40(b,fino){
  const W=52.8,D=39.2,h1=2.75,T=y+6.1
  // Azul en paneles: dos tonos muy próximos y junta horizontal
  const azul=(A,B,y0,y1)=>{const L=Math.hypot(B[0]-A[0],B[1]-A[1]),n=Math.max(1,Math.round(L/(fino?2.4:12))),f=t=>[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t];for(let i=0;i<n;i++)for(let j=0;j<(fino?4:1);j++){const p=f(i/n),r=f((i+1)/n),m=fino?4:1,a=y0+(y1-y0)*j/m,c=y0+(y1-y0)*(j+1)/m;q([p[0],a,p[1]],[r[0],a,r[1]],[r[0],c,r[1]],[p[0],c,p[1]],(i+j)%2?AZ:AZ2)}}
- const pared=(A,B)=>{q([A[0],y-1.6,A[1]],[B[0],y-1.6,B[1]],[B[0],y+h1,B[1]],[A[0],y+h1,A[1]],BLA);azul(A,B,y+h1,T)}
+ const pared=(A,B)=>{const n=Math.ceil(Math.hypot(B[0]-A[0],B[1]-A[1])/2.4),f=t=>[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t];for(let i=0;i<n;i++){const a=f(i/n),c=f((i+1)/n);q([a[0],y-3,a[1]],[c[0],y-3,c[1]],[c[0],y+h1,c[1]],[a[0],y+h1,a[1]],BLA)}azul(A,B,y+h1,T)}
  pared([0,0],[0,D]);pared([W,D],[W,0]);pared([0,D],[13.5,D]);pared([13.5,D],[13.5,D+8.2]);pared([13.5,D+8.2],[31,D+8.2]);pared([31,D+8.2],[31,D]);pared([31,D],[W,D])
  // Ala izquierda: banda azul, cuatro ventanas, tres pilastras blancas y escaparates
  azul([0,0],[13,0],y+h1,T);for(const u of [2.2,4.9,7.6,10.3]){M.hueco(u,y+4.05,.95,.95,0,{f:-.05,dir:-1,n:2,t:1,cristal:VID,marco:0x3a3f42})}
- for(const [u,w] of [[.55,1.1],[6.4,1.4],[12.3,1.5]])caja(u,y-.2,.1,w,h1+.2,.3,BLA);for(const [u,w] of [[3.4,4.6],[9.35,4.5]])M.hueco(u,y+.05,w,h1-.1,-.1,{f:.02,dir:-1,n:4,t:0,cristal:ESC,marco:0x3a3f42})
- q([0,y-1.5,.05],[13,y-1.5,.05],[13,y+.06,.05],[0,y+.06,.05],0x8d8a82)
+ for(const [u,w] of [[.55,1.1],[6.4,1.4],[12.3,1.5]])caja(u,y-.2,.1,w,h1+.2,.3,BLA);for(const [u,w] of [[3.4,4.6],[9.35,4.5]])M.hueco(u,y+.05,w,h1-.1,0,{f:.02,dir:-1,n:4,t:0,cristal:ESC,marco:0x3a3f42})
+ q([0,y-1.5,0],[13,y-1.5,0],[13,y+.06,0],[0,y+.06,0],0x8d8a82)
  // Ala derecha
  azul([41.3,0],[W,0],y+h1-.1,T-.1);q([41.3,y-1.5,0],[W,y-1.5,0],[W,y+h1-.1,0],[41.3,y+h1-.1,0],BLA);for(const u of [43.2,45.3,47.4,49.5]){M.hueco(u,y+4.0,.9,.95,0,{f:-.05,dir:-1,n:2,t:1,cristal:VID,marco:0x3a3f42});M.hueco(u,y+.95,.95,.95,0,{f:-.05,dir:-1,n:2,cristal:VID,marco:0x3a3f42})}
  // Muro cortina curvo del acceso: retícula marrón y banda translúcida

@@ -55,7 +55,7 @@ test('Cada superficie recibe el material que le corresponde',()=>{
  assert.equal(c(0xaf9575,{contexto:'piedra'}),N.silleria);assert.equal(c(0xaf9575,{contexto:'piedra',area:.3}),N.granito)
  assert.equal(c(0xa79f8f,{contexto:'muro'}),N.mamposteria);assert.equal(c(0x9e4a30,{ny:.9}),N.teja)
  assert.equal(c(0x35444a,{tipo:1}),VIDRIO);assert.equal(c(0x344651,{tipo:2}),ESCAPARATE);assert.equal(c(0xffefbf,{tipo:3}),LUMINARIA)
- assert.equal(CAPAS.length,16);assert.equal(new Set(CAPAS.map(c=>c.id)).size,16)
+ assert.equal(CAPAS.length,19);assert.equal(new Set(CAPAS.map(c=>c.id)).size,19)   // 0.39: losagris, bicolor e hidraulica
 })
 function pared(x0,z0,w,h,ang,hex){
  const p=[],c=[],k=new T.Color(hex)

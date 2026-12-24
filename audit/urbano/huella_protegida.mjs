@@ -21,6 +21,8 @@ const {scene,city,T,district,mapData,extra,replaced}=m
 city.update(-64,406,80,2,1300)                      // puente en detalle
 for(const o of city.active.values())scene.remove(o)
 scene.updateMatrixWorld(true)
+// 0.39: jardines de Noriega Varela, explanada junto al puente y franja de contacto de calzada. Se firman aparte: el resto debe seguir idéntico.
+const Z40=JSON.parse(readFileSync(new URL('./ambito.json',import.meta.url))).autorizado40.zonas,dentro=(P,x,z)=>{let ok=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [a,b]=P[i],[c,d]=P[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)ok=!ok}return ok}
 const grupos=new Map(),v=new T.Vector3(),M=new T.Matrix4(),I=new T.Matrix4()
 function mete(raizObj,nombre){
  raizObj.traverse(o=>{
@@ -33,8 +35,9 @@ function mete(raizObj,nombre){
    for(let i=0;i<total;i+=3){
     const q=[0,1,2].map(k=>{const j=g?g.getX(i+k):i+k;v.fromBufferAttribute(p,j).applyMatrix4(M);return [v.x,v.y,v.z,c?c.getX(j):0,c?c.getY(j):0,c?c.getZ(j):0]})
     if(!protegido((q[0][0]+q[1][0]+q[2][0])/3,(q[0][2]+q[1][2]+q[2][2])/3))continue
-    if(!grupos.has(N))grupos.set(N,[])
-    grupos.get(N).push(q.map(w=>w.map(t=>Math.round(t*1e4)).join()).join(';'))
+    const G=Z40.some(P=>dentro(P,(q[0][0]+q[1][0]+q[2][0])/3,(q[0][2]+q[1][2]+q[2][2])/3))?'zona40/'+N:N
+    if(!grupos.has(G))grupos.set(G,[])
+    grupos.get(G).push(q.map(w=>w.map(t=>Math.round(t*1e4)).join()).join(';'))
    }
   }
  })

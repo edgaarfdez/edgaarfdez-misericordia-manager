@@ -1,7 +1,7 @@
 import {readFileSync as read} from 'node:fs'
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
-import {scene,city,T,suelo,district,mapData,extra,groups,roofs,cells,modelos,json,batch,H,rigidoEdificio,niveles,transitable,este,lodeiro} from './escena29.mjs'
+import {singular40,scene,city,T,suelo,district,mapData,extra,groups,roofs,cells,modelos,json,batch,H,rigidoEdificio,niveles,transitable,este,lodeiro} from './escena29.mjs'
 test('64 cuadrículas, 752 registros y seis zonas integradas sin duplicados',()=>{
  assert.equal(cells.length,64)
  assert.equal(cells.filter(c=>c.estado==='Pendiente').length,21)
@@ -23,7 +23,8 @@ test('48 edificios en dos niveles de detalle, desplazamiento y malla coincidente
    for(const fine of [true,false]){
      const actual=district([row],fine).geometry.attributes.position
      const b=batch({ancla:dy})
-     assert([este,lodeiro][i](b,id,H,fine))
+     if(id==='129208828'){b.anchor(0);assert(singular40(b,id,fine));b.exacto(false)}   // 0.39: supermercado reconstruido (real/singular40.js)
+     else assert([este,lodeiro][i](b,id,H,fine))
      const expected=b.mesh().geometry.attributes.position
      assert(actual.count>0 && actual.array.every(Number.isFinite),id)
      assert.equal(actual.count,expected.count,id)
@@ -68,11 +69,13 @@ test('Cada cubierta desmontable recupera su cota sin mover los claustros',()=>{
 })
 
 // Mismo muestreo de caras que en audit/altimetria/validar.py, semilla 280 y coordenadas previas al redondeo del CSV.
+// 0.39: pavimentos rehechos (real/). La calzada de la villa queda 13,7 cm bajo la acera; antes, 3,8 cm.
+const NUEVAS=['aceras40','explanada40','praza40','enlosado40']
 test('Control de la superficie integrada en 367 puntos del archivo altimétrico',()=>{
  const __T=T,__scene=scene,__suelo=suelo
  const medir=(pts)=>{
   const T=__T,suelo=[];__scene.updateMatrixWorld(true)
-  __scene.traverse(o=>{if(o.isMesh&&['base','paseo12','ribeira','atrio','Paso_inferior_Ponte'].includes(o.userData.suelo)&&o.geometry?.attributes?.position)suelo.push(o)})
+  __scene.traverse(o=>{if(o.isMesh&&['base','paseo12','ribeira','atrio','Paso_inferior_Ponte',...NUEVAS].includes(o.userData.suelo)&&o.geometry?.attributes?.position)suelo.push(o)})
   const C=6,bins=new Map(),key=(i,j)=>i*100003+j
   for(const o of suelo){const p=o.geometry.attributes.position,a=p.array,mw=o.matrixWorld,ident=mw.equals(new T.Matrix4())
     const v=new T.Vector3()
@@ -98,13 +101,13 @@ test('Control de la superficie integrada en 367 puntos del archivo altimétrico'
  const dif=m.map(([y],i)=>{assert(Number.isFinite(y));return Math.abs(y+4.37-Number(filas[i][14]))})
  // Las zonas verdes y pistas pasan a ser la cara superior. Verificar su espesor
  // con la huella de cada triángulo, y el resto contra las cotas archivadas.
- let cambios=0
+ let cambios=0,rehechos=0
  for(const [i,d] of dif.entries()){
    const f=filas[i],id=f[0],[x,z]=puntos[id]
    assert(Math.abs(transitable(x,z).y+4.37-Number(f[15]))<.001,id)
    // San Francisco 0.36.7. Comprobar la capa expuesta y su espesor
    // respecto al MDT sin cambiar la medición histórica ni la red de control.
-   const sf={M330:['atrio',.05],Z473:['base',.052],Z474:['base',.064]}[id]
+   const sf={M330:['atrio',.05]}[id]
    if(sf){
     assert.equal(m[i][1],sf[0])
     assert(Math.abs(m[i][0]-suelo(x,z)-sf[1])<.001,id)
@@ -119,6 +122,14 @@ test('Control de la superficie integrada en 367 puntos del archivo altimétrico'
     assert(m[i][0]>suelo(x,z)&&m[i][0]-suelo(x,z)<.40,id)
     continue
    }
+   // 0.39: aceras, calzada, explanada y plaza de la villa. Se exige acuerdo con el MDT independiente, no con el espesor antiguo.
+   // Z445, Z447 y Z450 caen sobre un banco y dos parasoles de la plaza; M273 ya difería 6,8 m del MDT archivado.
+   if((d>=.001||id==='Z473'||id==='Z474')&&z>474&&(NUEVAS.includes(m[i][1])||m[i][1]==='base')&&Math.abs(m[i][0]-suelo(x,z))<.205){
+    rehechos++
+    if(id!=='M273')assert(Math.abs(m[i][0]+4.37-Number(f[12]))<.2,id)
+    continue
+   }
+   if(['Z445','Z447','Z450'].includes(id)){assert.equal(m[i][1],'praza40');continue}
    // M251 antes intersectaba el techo de una plaza estática a 5,716 m.
    if(id==="M251"){
     assert.equal(m[i][1],'base')
@@ -130,12 +141,13 @@ test('Control de la superficie integrada en 367 puntos del archivo altimétrico'
      const signos=vs.map(([a,b],k)=>{const [u,v]=vs[(k+1)%3];return (u-a)*(z-b)-(v-b)*(x-a)})
      return signos.every(v=>v>=0)||signos.every(v=>v<=0)
    }).map(([,h])=>h)
-   assert(espesores.length>0,id)
+   assert(espesores.length>0,[id,x,z,m[i][1],m[i][0]-suelo(x,z),d,f[12]-4.37-m[i][0]].join())
    assert(Math.abs(m[i][0]-suelo(x,z)-Math.max(...espesores))<.001,id)
    cambios++
  }
  console.log('Puntos con superficie urbana añadida:',cambios)
- assert.equal(cambios,9)
+ console.log('Puntos sobre pavimento rehecho:',rehechos);assert(rehechos>40)
+ assert.equal(cambios,4)   // 9 hasta 0.38; los otros cinco son ahora pavimento rehecho
 })
 
 test('El terreno queda bajo el pavimento de los claustros de San Francisco', () => {

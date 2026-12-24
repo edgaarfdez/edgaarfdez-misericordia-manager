@@ -88,5 +88,5 @@ export function praza40(b,fino=true,lugares){
  {const x=-29.75,y0=raso(-30.6,566),a=562.7,c=569.3
   b.quad([x,y0+3.05,a],[x-1.55,y0+2.5,a],[x-1.55,y0+2.5,c],[x,y0+3.05,c],0xe7dfc8);b.quad([x-1.55,y0+2.5,a],[x-1.55,y0+2.26,a],[x-1.55,y0+2.26,c],[x-1.55,y0+2.5,c],0xd9cfb3)
   for(const z of [a,c])b.tri([x,y0+3.05,z],[x-1.55,y0+2.5,z],[x,y0+2.5,z],0xe0d7bd)
-  for(const z of [563.8,566,568.2]){const y=raso(-30.6,z);caja(b,-30.55,y+1.02,z,.42,.05,1.5,0x6b4a30);for(const d of [-.6,.6])caja(b,-30.55,y-.05,z+d,.07,1.07,.07,0x4a3524)}}
+  for(const z of [564.8,566.9]){const y=raso(-30.6,z);caja(b,-30.55,y+1.02,z,.42,.05,1.5,0x6b4a30);for(const d of [-.6,.6])caja(b,-30.55,y-.05,z+d,.07,1.07,.07,0x4a3524)}}
 }

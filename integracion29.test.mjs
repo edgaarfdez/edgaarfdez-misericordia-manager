@@ -178,7 +178,7 @@ test('48 edificios específicos · cubiertas rígidas y apoyos en el lote del ju
    usarModelo(false);const b=district([row],true).geometry.attributes.position
    assert.equal(a.count,b.count,id);assert(a.count>0,id)
    // Desde el asiento por fachada principal (asiento.js) cada cuerpo sube o baja en bloque con su propia ancla.
-   const anclas=[d,...[...(asientos.get(id)?.values()||[])].map(q=>q.k)]
+   const anclas=[d,...(id==='129208828'?[0]:[]),...[...(asientos.get(id)?.values()||[])].map(q=>q.k)]
    let contact=false,clear=false
    for(let i=0;i<b.count;i++){
     const X=b.getX(i),Z=b.getZ(i),Y=b.getY(i)

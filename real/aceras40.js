@@ -24,12 +24,21 @@ export function giro40(x,z){
  return 0
 }
 function arriba(b,A,B,C,k){((B[2]-A[2])*(C[0]-A[0])-(B[0]-A[0])*(C[2]-A[2])>0)?b.tri(A,B,C,k):b.tri(A,C,B,k)}
+// El pavimento sigue el terreno: cada arista se parte por la mitad mientras se separe más de 4 cm de él. La decisión
+// depende solo de la arista, así que los triángulos vecinos parten igual y no se abren grietas.
+const medio=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2,(p[2]+q[2])/2]
+function pega(b,t,k,n=0){
+ const C=t.map(p=>cota(...p));let m=-1,L=1
+ for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=((p[0]-q[0])**2+(p[1]-q[1])**2)/1e6;if(l<=L)continue;if(Math.abs(cota(...medio(p,q))[1]-(C[i][1]+C[(i+1)%3][1])/2)>.04){L=l;m=i}}
+ if(m<0||n>12)return arriba(b,...C,k)
+ const p=t[m],q=t[(m+1)%3],r=t[(m+2)%3],c=medio(p,q);pega(b,[p,c,r],k,n+1);pega(b,[c,q,r],k,n+1)
+}
 export function aceras40(b){
  for(const [m,,v] of datos.pavimento){
   const k=COLOR[datos.materiales[m]]
-  for(let i=0;i<v.length;i+=9)arriba(b,cota(v[i],v[i+1],v[i+2]),cota(v[i+3],v[i+4],v[i+5]),cota(v[i+6],v[i+7],v[i+8]),k)
+  for(let i=0;i<v.length;i+=9)pega(b,[[v[i],v[i+1],v[i+2]],[v[i+3],v[i+4],v[i+5]],[v[i+6],v[i+7],v[i+8]]],k)
  }
- datos.calzada.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)arriba(b,cota(v[i],v[i+1],61),cota(v[i+2],v[i+3],61),cota(v[i+4],v[i+5],61),c?0x85837f:0x55595e)})
+ datos.calzada.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)pega(b,[[v[i],v[i+1],61],[v[i+2],v[i+3],61],[v[i+4],v[i+5],61]],c?0x85837f:0x55595e)})
  for(const [cerrado,rigola,v] of datos.bordillos){
   const n=v.length/3,q=i=>[v[i*3],v[i*3+1]],N=[]
   // normal interior (hacia la acera) a inglete en cada vértice
