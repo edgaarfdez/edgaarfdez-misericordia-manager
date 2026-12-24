@@ -1,7 +1,13 @@
 ---
 name: mm-terrain3d
-description: "Terrain3D en Godot: terreno georreferenciado, regiones y mapas de altura; no para modificar directamente el juego web."
+description: 'Terrain3D en Godot: terreno georreferenciado, regiones y mapas de altura; no para modificar directamente el juego web. Usar cuando: Prototipo Godot.'
+metadata:
+  category: cartografia
+  agents: astra,claude
+  version: 2.0.0
+  status: actualizada
 ---
+
 
 # Terrain3D — Misericordia Manager
 
@@ -23,3 +29,29 @@ Fuente de referencia: https://github.com/TokisanGames/Terrain3D (consultar READM
 ## Criterio de aceptación
 
 Informe de errores de altura, capturas y exportación reproducible; no alterar cotas verificadas sin evidencia.
+
+## Objetivo y alcance
+Terrain3D en Godot: terreno georreferenciado, regiones y mapas de altura; no para modificar directamente el juego web.
+
+## Cuándo activar
+Prototipo Godot.
+## Ampliación técnica
+Importar mapa de alturas en coma flotante con escala vertical 1:1 y origen registrado.
+## Errores habituales
+- PNG de 8 bits para alturas (escalones).
+
+## Dependencias
+- Terrain3D — repositorio accesible y licencia leída el 24-12-2026; no instalado.
+
+## Fuentes oficiales
+- https://github.com/TokisanGames/Terrain3D
+
+## Licencias
+- Texto y scripts de esta skill: propios del proyecto Misericordia Manager (privado, sin licencia de redistribución).
+- Terrain3D: MIT.
+
+## Compatibilidad por agente
+- Responsable: Astra y Claude.
+- Claude Code: instalar en `.claude/skills/` (`node .agents/tools/install.mjs`).
+- Astra/Codex: lee `.agents/skills/` del repositorio; no probado en Astra desde este entorno.
+- Claude Web: subir la carpeta como skill; los scripts necesitan ejecución de código.

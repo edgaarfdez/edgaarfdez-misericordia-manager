@@ -1,7 +1,13 @@
 ---
 name: mm-blender-mcp
-description: "Automatiza Blender mediante su servidor MCP para modelar, inspeccionar y exportar patrimonio; no confundir con una dependencia del juego."
+description: 'Automatiza Blender mediante su servidor MCP para modelar, inspeccionar y exportar patrimonio; no confundir con una dependencia del juego. Usar cuando: Solo si hay un Blender abierto con el addon; si no, usar `bpy` en módulo (`pip install bpy==5.3.1`).'
+metadata:
+  category: integracion
+  agents: claude
+  version: 2.0.0
+  status: actualizada
 ---
+
 
 # Blender MCP — Misericordia Manager
 
@@ -23,3 +29,29 @@ Fuente de referencia: https://github.com/ahujasid/mcp-for-blender (consultar REA
 ## Criterio de aceptación
 
 Archivo de trabajo recuperable, exportación e inspección visual real; declarar si MCP no está conectado.
+
+## Objetivo y alcance
+Automatiza Blender mediante su servidor MCP para modelar, inspeccionar y exportar patrimonio; no confundir con una dependencia del juego.
+
+## Cuándo activar
+Solo si hay un Blender abierto con el addon; si no, usar `bpy` en módulo (`pip install bpy==5.3.1`).
+## Ampliación técnica
+El MCP ejecuta Python arbitrario dentro de Blender: revisar el código, trabajar sobre copia y no conectar en equipos con datos sensibles.
+## Errores habituales
+- Simular llamadas cuando el servidor no está conectado.
+
+## Dependencias
+- mcp-for-blender — repositorio accesible y licencia leída el 24-12-2026; no instalado.
+
+## Fuentes oficiales
+- https://github.com/ahujasid/mcp-for-blender
+
+## Licencias
+- Texto y scripts de esta skill: propios del proyecto Misericordia Manager (privado, sin licencia de redistribución).
+- mcp-for-blender: GPL-3.0.
+
+## Compatibilidad por agente
+- Responsable: Claude.
+- Claude Code: instalar en `.claude/skills/` (`node .agents/tools/install.mjs`).
+- Astra/Codex: lee `.agents/skills/` del repositorio; no probado en Astra desde este entorno.
+- Claude Web: subir la carpeta como skill; los scripts necesitan ejecución de código.

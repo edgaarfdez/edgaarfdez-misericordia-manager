@@ -1,7 +1,13 @@
 ---
 name: mm-mpfb2-characters
-description: "Creación de humanos y rigs en Blender con MPFB2 como alternativa a Humanoit; evaluar recursos y licencias."
+description: 'Creación de humanos y rigs en Blender con MPFB2 como alternativa a Humanoit; evaluar recursos y licencias. Usar cuando: Cuerpos nuevos o variedad facial.'
+metadata:
+  category: animaciones
+  agents: claude
+  version: 2.0.0
+  status: actualizada
 ---
+
 
 # MPFB2 — Misericordia Manager
 
@@ -23,3 +29,29 @@ Fuente de referencia: https://github.com/makehumancommunity/mpfb2 (consultar REA
 ## Criterio de aceptación
 
 Biblioteca de prueba con licencias y resultados de animación; no asumir uso libre de todos los assets.
+
+## Objetivo y alcance
+Creación de humanos y rigs en Blender con MPFB2 como alternativa a Humanoit; evaluar recursos y licencias.
+
+## Cuándo activar
+Cuerpos nuevos o variedad facial.
+## Ampliación técnica
+El código del addon es GPL y los assets base CC0; revisar cada paquete adicional. Exportar al esqueleto MM de 40 huesos; sin identidades reales.
+## Errores habituales
+- Cambiar la topología y romper LOD y pesos.
+
+## Dependencias
+- MPFB2 — repositorio accesible y licencia leída el 24-12-2026; no instalado aquí.
+
+## Fuentes oficiales
+- https://github.com/makehumancommunity/mpfb2
+
+## Licencias
+- Texto y scripts de esta skill: propios del proyecto Misericordia Manager (privado, sin licencia de redistribución).
+- MPFB2: código y recursos con licencias distintas (ver LICENSE.md).
+
+## Compatibilidad por agente
+- Responsable: Claude.
+- Claude Code: instalar en `.claude/skills/` (`node .agents/tools/install.mjs`).
+- Astra/Codex: lee `.agents/skills/` del repositorio; no probado en Astra desde este entorno.
+- Claude Web: subir la carpeta como skill; los scripts necesitan ejecución de código.

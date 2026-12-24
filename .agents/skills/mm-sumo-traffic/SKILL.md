@@ -1,7 +1,13 @@
 ---
 name: mm-sumo-traffic
-description: "Eclipse SUMO para validar flujos, cruces, colas y circulación de Viveiro fuera del videojuego."
+description: 'Eclipse SUMO para validar flujos, cruces, colas y circulación de Viveiro fuera del videojuego. Usar cuando: Validar flujos fuera del juego.'
+metadata:
+  category: trafico
+  agents: astra
+  version: 2.0.0
+  status: actualizada
 ---
+
 
 # Eclipse SUMO — Misericordia Manager
 
@@ -23,3 +29,29 @@ Fuente de referencia: https://github.com/eclipse-sumo/sumo (consultar README, do
 ## Criterio de aceptación
 
 Escenario reproducible, métricas de tráfico y correcciones propuestas con fuentes.
+
+## Objetivo y alcance
+Eclipse SUMO para validar flujos, cruces, colas y circulación de Viveiro fuera del videojuego.
+
+## Cuándo activar
+Validar flujos fuera del juego.
+## Ampliación técnica
+`netconvert --osm-files` sobre extracto OSM (ODbL); los flujos sin aforo son supuestos.
+## Errores habituales
+- Presentar simulación como datos reales.
+
+## Dependencias
+- Eclipse SUMO — repositorio accesible y licencia leída el 24-12-2026; no instalado.
+
+## Fuentes oficiales
+- https://github.com/eclipse-sumo/sumo
+
+## Licencias
+- Texto y scripts de esta skill: propios del proyecto Misericordia Manager (privado, sin licencia de redistribución).
+- Eclipse SUMO: EPL-2.0.
+
+## Compatibilidad por agente
+- Responsable: Astra.
+- Claude Code: instalar en `.claude/skills/` (`node .agents/tools/install.mjs`).
+- Astra/Codex: lee `.agents/skills/` del repositorio; no probado en Astra desde este entorno.
+- Claude Web: subir la carpeta como skill; los scripts necesitan ejecución de código.

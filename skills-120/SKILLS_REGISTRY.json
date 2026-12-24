@@ -1,0 +1,1593 @@
+{
+ "version": "2.0.0",
+ "total": 120,
+ "skills": [
+  {
+   "name": "ai-behavior-trees-utility-ai",
+   "category": "npc",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Engine-neutral behavior tree and utility AI code for NPCs in any language: Blackboard, reactive composites, decorators and response-curve scoring. Use when an enemy keeps chasing after losing sight, restarts its action every frame or flip-flops between choices. Not for FSMs, steering or pathfinding (`game-ai`) or Unreal BT, EQS and StateTree (`unreal-behavior-trees`).",
+   "sha256": "d16da2b8b09893d8fcfef715953aa535b254942fde1495d76cabddc7750d9731"
+  },
+  {
+   "name": "audio-design",
+   "category": "audio",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Engine-neutral game audio technique: bus layout, volume sliders in decibels, loudness, ducking music under dialogue, adaptive music and SFX variation, with Godot, Unity and FMOD/Wwise mappings. Use when mixing a game, making music react to combat, fixing repetitive footsteps or beat sync, or a mix that clips or pumps. Not for the Godot audio API (`godot-audio`).",
+   "sha256": "169206411d340601792e42cbc564622384a88fa120268ee892c298451de19788"
+  },
+  {
+   "name": "camera-systems",
+   "category": "animaciones",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Builds game camera rigs with engine-neutral math, Godot and Cinemachine 3 examples. Use for 2D follow, deadzones, look-ahead, orbit, first-person look, split-screen, jitter, bounds, clipping, or applying a shake offset on top of Camera2D follow. Not for shake timing, intensity and hit-stop (`game-feel`) or physics timestep jitter (`physics-tuning`).",
+   "sha256": "aaeebf4ac0aed2d1343c68dc2ca00ca474f379f681cf07eb121095b39550f9c6"
+  },
+  {
+   "name": "cartography",
+   "category": "cartografia",
+   "agent": "claude",
+   "status": "conservada",
+   "origin": "TerraLabAI/geoai-skills@fa3d4f7a7d",
+   "license": "MIT",
+   "alias": false,
+   "scripts": [
+    "scripts/choropleth_layout.py"
+   ],
+   "description": "Makes a map end to end, from purpose and audience to a checked export. Covers the frame CRS, data preparation, QGIS symbology through PyQGIS (graduated with natural breaks, quantiles or equal interval, categorized, rule-based, color ramps, opacity, blending, layer order, hillshade under a DEM), labels, print layouts (map, legend, scale bar, north arrow, credits, PDF and PNG export with DPI), web maps with MapLibre GL JS or Leaflet (vector tiles, PMTiles, attribution), and recipes for flood or hazard maps and land cover maps. Use when someone asks to make a map of something, style or symbolize a layer, build a choropleth or thematic map, add labels, set up a QGIS print layout, export a map to PDF or PNG, or publish a web map with MapLibre or Leaflet.",
+   "sha256": "d64613a7598d54ebabde900b3ed898dfb6706e2ac6005f713365805acab8909b"
+  },
+  {
+   "name": "create-game-assets",
+   "category": "patrimonio",
+   "agent": "claude",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [
+    "scripts/asset_report.py",
+    "scripts/build_preview_sheet.py"
+   ],
+   "description": "Plans, generates or sources, and validates consistent game art: style guides, sprites, pixel art, tilesets, icons and textures, with QA and licence records. Use when making or AI-generating game art, fixing fake transparency, or checking Steam AI disclosure. Not for engine import (`godot-tilemap`, `godot-animation`, `unity-tilemap-2d`), UI layout (`game-ui-ux`) or sound (`audio-design`).",
+   "sha256": "8e1cb79c932e4b4ed7b858671b407c5a192dbff778fdade3de6e78348abd87f3"
+  },
+  {
+   "name": "crs-and-measurements",
+   "category": "cartografia",
+   "agent": "claude",
+   "status": "conservada (redirección)",
+   "origin": "TerraLabAI/geoai-skills@fa3d4f7a7d",
+   "license": "MIT",
+   "alias": true,
+   "scripts": [
+    "scripts/check_measurement_crs.py",
+    "scripts/utm_epsg.py"
+   ],
+   "description": "Legacy entry point kept so existing links keep working. Its content now lives in the broader `gis-data` and `spatial-analysis` skills, which cover choosing a coordinate reference system (CRS), EPSG codes, reprojecting, axis order, and measuring distances or areas. Use when a request names this skill directly.",
+   "sha256": "ccd33c3040a429f1552899ee3d16448f78e8d91b3f5d73e047bae98031a201bc"
+  },
+  {
+   "name": "define-goal",
+   "category": "integracion",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "openai/skills@49f948faa9",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Help the user define a concrete, measurable goal before starting work, especially when they ask to use the goal tool, create a goal, set an objective, clarify success criteria, or turn a fuzzy intention into a quantitative outcome. Use this skill for goal creation and goal refinement only; it does not manage durable snapshots, decision logs, or long-running execution artifacts.",
+   "sha256": "708df89ff19cbae82a762efae036735d1914b5c7e44df1832e0b723f6cd9ee30"
+  },
+  {
+   "name": "dialogue-systems",
+   "category": "npc",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Implements branching dialogue in Ink, Yarn Spinner or JSON. Use for conversation trees, choices, conditions, variables, localization IDs, bark triggers, .ink or .yarn files, or dead ends. Not for writing lines of dialogue alone, visual-novel backlog and skip (`visual-novel`), quests (`rpg`) or text box widgets (`game-ui-ux`).",
+   "sha256": "261e011e1b75a7cabaf7f88e609d41b72cccd4b1daf1cc6482280ca7bbb3d24f"
+  },
+  {
+   "name": "game-ai",
+   "category": "npc",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Designs engine-neutral enemy and NPC AI: picks FSM, behavior tree, utility or GOAP, and builds perception, steering and A* pathfinding. Use for patrol and chase, \"find a path to the player\", agents stuck on corners or AI that sees through walls. Not for BT or utility code (`ai-behavior-trees-utility-ai`), Unreal AI (`unreal-behavior-trees`) or Unity NavMesh (`unity-navmesh`).",
+   "sha256": "5b36c3d22fbe60b3fdfd4baefaee4a8781cb1067a7ef7fa638cb04b4455491ca"
+  },
+  {
+   "name": "game-docs",
+   "category": "integracion",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [
+    "scripts/check_docs.py"
+   ],
+   "description": "Writes and maintains a game's design docs: a one-page GDD with a feature index and short feature notes, kept true to the code by a link and status checker. Use for \"draft a GDD\", \"spec out this mechanic\", or updating docs after a playtest or code change. Not for building a game when no docs were asked for (`prototype-fast`, `game-jam`), READMEs or level layouts (`level-design`).",
+   "sha256": "210b192c944357ca24dcc6ca8054a1138f1f60667d0d8a256d26f51fe1873294"
+  },
+  {
+   "name": "game-feel",
+   "category": "interfaz",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Adds engine-neutral juice to a working mechanic: trauma-based screen shake, hit-stop, eased tweens, squash and stretch, and knockback. Use when the game feels flat, weightless or not punchy, or hits and jumps should feel satisfying. Not for coyote time (`platformer`), input buffering (`input-systems`), camera follow (`camera-systems`) or HUD layout (`game-ui-ux`).",
+   "sha256": "74a224f05f994173f2f82097b0a5fc09a16cdba165ff5bb8033bed4af86cce6b"
+  },
+  {
+   "name": "game-loop",
+   "category": "arquitectura",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [
+    "scripts/game_loop.py"
+   ],
+   "description": "Builds a complete playable game from a short idea, or keeps playing and improving an existing game autonomously. Use for \"make me a game\", \"surprise me with a game\", Game Loop, or repeated build, playtest and polish requests in any engine. Not for coding an update/render loop, one focused fix, a throwaway prototype (prototype-fast), a jam deadline (game-jam) or browser QA alone (web-game-playtest).",
+   "sha256": "b7ee7cb1f1404101b319448fbd03879bfd139d94a5727c6067f32bd62e8438e2"
+  },
+  {
+   "name": "game-ui-ux",
+   "category": "interfaz",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Designs a game's HUD and menu flow. Use for scaling between screens, readable health bars, accessible controller navigation through submenus, event-driven HUDs and safe areas across devices. For one engine's widgets, layout properties, styling or focus APIs start with `godot-ui-control` or `roblox-ui`. Not for rebinding (`input-systems`) or button feedback (`game-feel`).",
+   "sha256": "094467853b1f376d26530e548da134835eee2cfc26d283938dc6540c2cf62260"
+  },
+  {
+   "name": "game-visuals",
+   "category": "iluminacion",
+   "agent": "claude",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Turns everyday requests for a game's look into lighting, materials, particles and rendering choices. Use for \"make it feel rainy\", \"sparkles in the air\", \"wet streets that reflect the signs\", light bouncing off walls, cinematic atmosphere, global illumination or ray-traced reflections on a target device. Not for drawing new assets (create-game-assets), shader math (shader-programming), or a known engine API fix such as a broken Niagara emitter (unreal-niagara).",
+   "sha256": "f5f5b2d60066723c761c85f034c153c78f2f18efcc7b7c943839dcdf2988746b"
+  },
+  {
+   "name": "geoprocessing-checklist",
+   "category": "cartografia",
+   "agent": "claude",
+   "status": "conservada (redirección)",
+   "origin": "TerraLabAI/geoai-skills@fa3d4f7a7d",
+   "license": "MIT",
+   "alias": true,
+   "scripts": [
+    "scripts/layer_report.py"
+   ],
+   "description": "Legacy entry point kept so existing links keep working. Its content now lives in the broader `spatial-analysis` and `qgis` skills, which cover ordering and checking geoprocessing steps (reproject, fix geometries, clip, buffer, dissolve, overlay). Use when a request names this skill directly.",
+   "sha256": "0d2a74c96bda3e2e22b66e707824d626c65bc872b65656ef94ec466a71a2969a"
+  },
+  {
+   "name": "gh-address-comments",
+   "category": "integracion",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "openai/skills@49f948faa9",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [
+    "scripts/fetch_comments.py"
+   ],
+   "description": "Help address review/issue comments on the open GitHub PR for the current branch using gh CLI; verify gh auth first and prompt the user to authenticate if not logged in.",
+   "sha256": "77389eefd3fb6584210668ca8e43f4b8de87e7722ddd953474bc9e24cdfaaedd"
+  },
+  {
+   "name": "gh-fix-ci",
+   "category": "integracion",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "openai/skills@49f948faa9",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [
+    "scripts/inspect_pr_checks.py"
+   ],
+   "description": "Use when a user asks to debug or fix failing GitHub PR checks that run in GitHub Actions; use `gh` to inspect checks and logs, summarize failure context, draft a fix plan, and implement only after explicit approval. Treat external providers (for example Buildkite) as out of scope and report only the details URL.",
+   "sha256": "7b326b4a2f0f5f85122144628ec02077e48841e0e0e82efce88b3415bcfb7c26"
+  },
+  {
+   "name": "gis-data",
+   "category": "cartografia",
+   "agent": "claude",
+   "status": "conservada",
+   "origin": "TerraLabAI/geoai-skills@fa3d4f7a7d",
+   "license": "MIT",
+   "alias": false,
+   "scripts": [
+    "scripts/attribution.py",
+    "scripts/check_measurement_crs.py",
+    "scripts/utm_epsg.py"
+   ],
+   "description": "Finds, downloads, loads, converts, reprojects, cleans and cites geospatial data, and checks it before use. Covers OpenStreetMap (Overpass, Geofabrik), Overture Maps (buildings, places, roads, divisions, addresses) with DuckDB or the overturemaps CLI, national sources (IGN BD TOPO, OS OpenMap Local), elevation (DEM) and imagery pointers, formats (GeoPackage, GeoParquet, Shapefile limits, GeoJSON, KML, CSV with lat/lon columns), CRS and EPSG choice, axis order, datum and vertical datum, GDAL/OGR commands (ogr2ogr, ogrinfo, gdalwarp, gdalinfo), licenses (ODbL, CDLA, CC BY, Etalab) and attribution lines. Use when someone needs building footprints, roads, POIs, boundaries or addresses for an area, asks where to get GIS data, wants to convert shapefile, GeoJSON, KML, CSV or GeoParquet, reproject vector data to another CRS, fix data in the wrong place (swapped lat/lon), pick an EPSG code, clean invalid geometries, or know whether they may use the data commercially and how to credit it.",
+   "sha256": "2eadbb1a37bf468dce251ecce3be1ed2eb8f793f0797de9037c0b5272e42b6d9"
+  },
+  {
+   "name": "godot-3d-essentials",
+   "category": "iluminacion",
+   "agent": "claude",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Godot 4 3D scene setup: Camera3D, lights, WorldEnvironment (sky, ambient, tonemap, fog), StandardMaterial3D, GridMap and local vs global transforms, with a headless scene check. Use when a 3D scene renders black or washed out, a mesh is invisible, or a child rotates on the wrong axis. Not for spatial shaders (`godot-shaders`), bodies and raycasts (`godot-physics`) or camera feel (`camera-systems`).",
+   "sha256": "48aa07902402f69c5561fa959c731ca5be6e6e70750ae092047b0d40f86b30db"
+  },
+  {
+   "name": "godot-animation",
+   "category": "animaciones",
+   "agent": "claude",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Godot 4 animation APIs: AnimationPlayer, AnimationTree state machines, AnimatedSprite2D and create_tween() Tweens, with a headless state test. Use when travel() does nothing, an animation will not play, a tween snaps back or the log says \"Animation not found\". Not for easing choices (`game-feel`), sprite art (`create-game-assets`) or Unity (`unity-animation`).",
+   "sha256": "4fccb651a5c448163bde7fa32706079257f76dd345bcab985ff3f9d2b00805e3"
+  },
+  {
+   "name": "godot-audio",
+   "category": "audio",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Godot 4 audio APIs: AudioStreamPlayer 2D and 3D, the bus layout, AudioServer volume and mute, polyphony, looping imports and playback position for beat sync. Use when wiring SFX, music or volume sliders in Godot, or a sound is silent, cut off, does not loop or ignores its bus. Not for engine-neutral mixing, ducking or adaptive music (`audio-design`).",
+   "sha256": "42d7193588b41a0da40d692ec0315a1fbdc03e3d5dce6afbfe409a2ebea0a433"
+  },
+  {
+   "name": "godot-export",
+   "category": "integracion",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Exports Godot 4 projects: templates, export_presets.cfg for desktop, Web and Android, command-line exports and web COOP/COEP headers. Use on \"No export template found\", a blank web build, a SharedArrayBuffer error or files missing after export. Not for tests in CI (`godot-gdscript-headless-testing`), store uploads (`steam-publish`, `itch-publish`) or netcode (`godot-multiplayer`).",
+   "sha256": "058d908c3245747ea54de07184fb9236f882ead52acc7ef2c5f8725fc9bcf885"
+  },
+  {
+   "name": "godot-gdscript",
+   "category": "interfaz",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "GDScript 2.0 for Godot 4: static typing, @export and @onready, await and coroutines, and porting 3.x code. Use for .gd parse errors (\"Cannot infer the type\"), a coroutine that never resumes, a null @onready variable or upgrade breakage. Not for signals (`godot-signals-groups`), scenes (`godot-nodes-scenes`), C# (`godot-csharp`) or CI tests (`godot-gdscript-headless-testing`).",
+   "sha256": "fc3bf777d66aebf3878e3f89333edad587efb55a67f9e7d960dae5991508da4a"
+  },
+  {
+   "name": "godot-gdscript-headless-testing",
+   "category": "calidad",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Runs Godot 4 GDScript tests with godot --headless and a SceneTree runner that exits non-zero on failure, so CI can gate merges. Owns Godot tests in CI. Use for GitHub Actions jobs or a headless run that hangs or exits 0 despite SCRIPT ERROR lines. Not for export in CI (`godot-export`), GDScript language (`godot-gdscript`) or Unity tests (`unity-csharp-scripting`).",
+   "sha256": "e1ec486aefeb38e9dfdf119903750f5adaab5e952601780b39b2f1467365f722"
+  },
+  {
+   "name": "godot-nodes-scenes",
+   "category": "interfaz",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [
+    "scripts/check_godot_project.py"
+   ],
+   "description": "Godot 4 scene-tree structure: reusable .tscn scenes, instantiate(), autoloads and a checker for broken res:// paths and uids. Use when spawning bullets or enemies, or on \"Node not found\", \"previously freed instance\" or scenes broken after files moved, even if the user only says the project broke. Not for GDScript syntax (`godot-gdscript`) or signals (`godot-signals-groups`).",
+   "sha256": "641873274443c30f91003929c19d57d77722e04219cc42bff863399850e5ff9d"
+  },
+  {
+   "name": "godot-physics",
+   "category": "fisicas",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Godot 4 physics API in 2D and 3D: body and Area types, collision_layer and mask bits, Area signals for hurtboxes, RayCast and space queries, and Jolt (3D default since 4.6). Use when objects pass through each other, body_entered never fires or a raycast hits itself. Not for engine-neutral jitter and tunnelling (`physics-tuning`) or CharacterBody movement (`godot-2d-movement`).",
+   "sha256": "eec64e8fe609e3e0caba5b87403f4c16d3cde92d23cad28485387a58c2e4cf51"
+  },
+  {
+   "name": "godot-resources",
+   "category": "interfaz",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Godot 4 data-driven design with custom Resources: class_name and @export fields, .tres files, shared references vs duplicate_deep(), uids and threaded loading. Use for items, stats or enemy configs as data, or when editing one enemy changes every enemy or a .tres stops loading. Not for save slots (`save-systems`) or the C# version (`godot-csharp`).",
+   "sha256": "e5f4b1ebebdc7d6bb0023d20e72f56f245495b27b2c664c913e555c7ecd6aed6"
+  },
+  {
+   "name": "godot-shaders",
+   "category": "iluminacion",
+   "agent": "claude",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Godot 4 Shading Language syntax and pipeline: canvas_item, spatial and particle shaders, built-ins, ShaderMaterial wiring, a headless compile check and 3.x porting. Use for a .gdshader, a SHADER ERROR, shader parameters set from GDScript, or an effect that looks washed out or sorts wrong. Not for effect maths such as dissolve or outline (`shader-programming`).",
+   "sha256": "1a88561039ffd26ffea2b50dfbcc367a5d1de4240b13c5770169781d5dd53e5c"
+  },
+  {
+   "name": "godot-signals-groups",
+   "category": "interfaz",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Godot 4 signals and node groups: typed signals, connect() with Callables, one-shot and deferred connections, event-bus autoloads and call_group broadcasts. Use when nodes must talk without hard references, a handler fires twice or never, or the log says \"already connected\". Not for GDScript syntax (`godot-gdscript`) or autoload setup (`godot-nodes-scenes`).",
+   "sha256": "3a407d20023b0109fee139fe7e00f1d9996f233ff5ad42443e64ddab09d20f5e"
+  },
+  {
+   "name": "godot-ui-control",
+   "category": "interfaz",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Godot 4 Control-node API for menus and HUDs: anchors, Containers, Theme and StyleBox, focus neighbours and stretch settings, with a headless layout check. Use when Godot UI overlaps or drifts on resize, buttons ignore the gamepad, or an invisible panel swallows clicks. Not for screen flow between menus (`game-ui-ux`) or rebinding (`input-systems`).",
+   "sha256": "e0434fde0ad08032e344470cc667ebde6c6191b53e9d17d9eec030282464aab0"
+  },
+  {
+   "name": "input-systems",
+   "category": "interfaz",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Engine-neutral input architecture with Godot InputMap code: named actions, stick deadzones, buffered presses and rebinding with conflict checks. Use for controller support or a rebind menu, or a drifting stick, WASD on AZERTY, or a dropped press. Not for coyote time (`platformer`) or Unity and Unreal input assets (`unity-input-system`, `unreal-enhanced-input`).",
+   "sha256": "52ce561ddf1fd5dd8ef0a899051ca8bcf3783f393173e49684f3db20d51bde7e"
+  },
+  {
+   "name": "jupyter-notebook",
+   "category": "integracion",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "openai/skills@49f948faa9",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [
+    "scripts/new_notebook.py"
+   ],
+   "description": "Use when the user asks to create, scaffold, or edit Jupyter notebooks (`.ipynb`) for experiments, explorations, or tutorials; prefer the bundled templates and run the helper script `new_notebook.py` to generate a clean starting notebook.",
+   "sha256": "62f102e8554b25716dccef0ffab4572d4e3eaf05ccc76562d33a065bc9c521fb"
+  },
+  {
+   "name": "level-design",
+   "category": "arquitectura",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Engine-neutral level design with Godot checks: player metrics from the real controller, key and ability gating with a soft-lock check, and pacing. Use when laying out a level or metroidvania gates, or players get lost or a key sits behind its own door. Not for generation (`procedural-gen`), painting tiles (`godot-tilemap`, `unity-tilemap-2d`) or jump tuning (`platformer`).",
+   "sha256": "c4ff58feaefbc16f07f168151299348744aa0d2e546ac7f8480063f65a838be9"
+  },
+  {
+   "name": "map-export-qa",
+   "category": "cartografia",
+   "agent": "claude",
+   "status": "conservada (redirección)",
+   "origin": "TerraLabAI/geoai-skills@fa3d4f7a7d",
+   "license": "MIT",
+   "alias": true,
+   "scripts": [],
+   "description": "Legacy entry point kept so existing links keep working. Its content now lives in the broader `cartography` skill, which cover checking a map before export, print or publication. Use when a request names this skill directly.",
+   "sha256": "f9a4df4e9ef1c8ddb57854ce62eda434b3ea4149eb161aaa8bf286e01d478510"
+  },
+  {
+   "name": "mm-adaptive-quality",
+   "category": "rendimiento",
+   "agent": "astra",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/governor.mjs"
+   ],
+   "description": "Perfiles de calidad gráfica adaptativa con histéresis según frame time y dispositivo. Usar al diseñar ajustes bajo/medio/alto/ultra o al soportar equipos modestos.",
+   "sha256": "e016f6074572c54eec0f68f3a6dc891789b881c59704dcfca2de9625d943bc19"
+  },
+  {
+   "name": "mm-animation-retargeting",
+   "category": "animaciones",
+   "agent": "claude",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/retarget.py"
+   ],
+   "description": "Retargeting de capturas (CMU, Mixamo, Rokoko) al esqueleto común de 40 huesos en Blender o three.js. Usar al incorporar movimientos nuevos.",
+   "sha256": "9fea0c5577de996230e54ea2a36ff9745ffbe1cedafc6f8778230694dcb76617"
+  },
+  {
+   "name": "mm-architectural-reconstruction",
+   "category": "patrimonio",
+   "agent": "claude",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/check-evidence.mjs"
+   ],
+   "description": "Reconstrucción arquitectónica basada en evidencias, con nivel de certeza por elemento y comparación con fotografías. Usar al modelar o corregir edificios reales de Viveiro.",
+   "sha256": "2348ddfcf90e6c208ba77eb3a650f7101991d03f649805480e7895871689972d"
+  },
+  {
+   "name": "mm-asset-streaming",
+   "category": "rendimiento",
+   "agent": "compartida",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Optimización de mundo 3D, streaming de cuadrículas, LOD, texturas KTX2/Basis y memoria de recursos. Usar cuando: Carga lenta, memoria alta, mapa nuevo, texturas grandes. Sustituye a una posible \"world streaming\": es la misma especialidad.",
+   "sha256": "62feb270e9aaa979d489773bd90d68678c0e9c8a1dc368ef373ddcbbd602bbce"
+  },
+  {
+   "name": "mm-blender-anything",
+   "category": "patrimonio",
+   "agent": "claude",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Evaluar Blender Anything para reconstruir espacios mediante vídeo propio autorizado; no inventar geometría oculta ni escala. Usar cuando: Evaluación desde vídeo propio; nunca como fuente de medidas.",
+   "sha256": "462d022bddc15b483c9bfbbf3a10de6a1d0151c9323ba24d9670a82298f62c5f"
+  },
+  {
+   "name": "mm-blender-mcp",
+   "category": "integracion",
+   "agent": "claude",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Automatiza Blender mediante su servidor MCP para modelar, inspeccionar y exportar patrimonio; no confundir con una dependencia del juego. Usar cuando: Solo si hay un Blender abierto con el addon; si no, usar `bpy` en módulo (`pip install bpy==5.3.1`).",
+   "sha256": "c64a1c0056e479f69d53fa207ced46e2728973e4a6e2f325955adb480a36bca3"
+  },
+  {
+   "name": "mm-blendergis-cartography",
+   "category": "cartografia",
+   "agent": "claude",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Importar MDT y cartografía real de Viveiro en Blender con BlenderGIS; preservar sistema de referencia y altimetría. Usar cuando: Importar MDT u ortofoto en Blender.",
+   "sha256": "9db64dcadcf8350468bb716fb866a151a60e532cc60b6573ade7ced8820f30b1"
+  },
+  {
+   "name": "mm-character-ik",
+   "category": "animaciones",
+   "agent": "compartida",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/two-bone.mjs"
+   ],
+   "description": "Cinemática inversa para pies en terreno, manos en objetos y mirada. Usar en pendientes, escaleras, picaportes, cirios, trono o saludos.",
+   "sha256": "bdf2c1ea0cb5569c1fd43d674d02138a5cb58bc6d84308828c283bd641c0fee9"
+  },
+  {
+   "name": "mm-character-rigging",
+   "category": "animaciones",
+   "agent": "claude",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/check-skin.mjs"
+   ],
+   "description": "Rigging y pesos de piel para personajes (Rigify o esqueleto MM de 40 huesos) sin deformaciones anatómicas. Usar al crear cuerpos, ropa o corregir skinning.",
+   "sha256": "500fc4b54837d9f01419636b55ed03ab9b051f99f4146f685769b4cb0bf2798f"
+  },
+  {
+   "name": "mm-cofradia-economy",
+   "category": "vida",
+   "agent": "astra",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Economía, gobierno, calendario y progresión de la gestión de cofradía; usar para diseñar presupuestos, decisiones y eventos del simulador. Usar cuando: Presupuesto, Junta, Asamblea, encargos.",
+   "sha256": "723aa93dd882efe73b4ba50f637d983b2ecc8e1d2893dc6ed759ba89019ab68b"
+  },
+  {
+   "name": "mm-colmap-photogrammetry",
+   "category": "patrimonio",
+   "agent": "claude",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Fotogrametría multivista COLMAP para patrimonio, capilla y tronos a partir de imágenes autorizadas. Usar cuando: Cobertura multivista suficiente.",
+   "sha256": "c1bc398737274541ed876751ba338caa46599b4b8745d381cdc2e7b9d71e9c1e"
+  },
+  {
+   "name": "mm-cross-agent-integration",
+   "category": "integracion",
+   "agent": "compartida",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/manifest.mjs"
+   ],
+   "description": "Entrega de assets entre Claude y Astra: manifiesto, ids, ejes, anclajes, estados y ramas. Usar al entregar o recibir recursos.",
+   "sha256": "633dfe3dcb3e031e3fec4ab7435a400b6dfcbb8f658e7e972bc6a1275decac2d"
+  },
+  {
+   "name": "mm-crowd-rendering",
+   "category": "npc",
+   "agent": "compartida",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/tiers.mjs"
+   ],
+   "description": "Multitudes: LOD de simulación y de animación, instanciado de personajes con esqueleto e impostores. Usar con muchos ciudadanos o en procesiones.",
+   "sha256": "551316273db4aa24197891e985f9022efc6846ca2e1ff0166c147c8f09fedd37"
+  },
+  {
+   "name": "mm-gltf-transform",
+   "category": "integracion",
+   "agent": "compartida",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Optimización y validación de GLB/glTF con glTF Transform; no modificar originales de patrimonio. Usar cuando: Antes de entregar cualquier GLB.",
+   "sha256": "b182a5546b6aea85e030ced39072e72e471f034204b7f26b7530243a3aaf10ce"
+  },
+  {
+   "name": "mm-godot-engine",
+   "category": "integracion",
+   "agent": "astra",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Prototipo nativo Godot, escenas, rendimiento y evaluación de migración desde el juego web; no migrar producción automáticamente. Usar cuando: Solo prototipos; migrar requiere autorización expresa de Edgar.",
+   "sha256": "dec1e2eaf7719605ab9c0aad0a7e0190c7c849987bc155167f2572682451b6ba"
+  },
+  {
+   "name": "mm-godot-mcp",
+   "category": "integracion",
+   "agent": "astra",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Automatización del editor Godot mediante MCP para escenas, ejecución y depuración; no añadir el servidor al ejecutable final. Usar cuando: Solo con editor Godot y servidor conectados.",
+   "sha256": "42c18842b3ea08ffd018afededa5dd0739c5146ac3e7e3eb6d744ec5bcce5aa1"
+  },
+  {
+   "name": "mm-godot-rapier-physics",
+   "category": "fisicas",
+   "agent": "astra",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Evaluación de extensión Godot Rapier Physics como alternativa a Jolt en prototipo nativo; no activar ambas indiscriminadamente. Usar cuando: Comparativa en prototipo Godot.",
+   "sha256": "0a1722051394c42eabe8f1a4aa12ed4be426d8d9d1d384843696a424ca62a7cd"
+  },
+  {
+   "name": "mm-gpu-optimization",
+   "category": "rendimiento",
+   "agent": "astra",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/instancing-bench.mjs"
+   ],
+   "description": "Reducir draw calls, triángulos, overdraw y coste de sombras, luces y reflejos en three.js. Usar cuando el límite medido es la GPU o el envío de llamadas.",
+   "sha256": "1c5de22459b10cf2dc54f15d39bbd7ab3bc203d9bb156a864c7215e54164c4f3"
+  },
+  {
+   "name": "mm-heritage-provenance",
+   "category": "patrimonio",
+   "agent": "compartida",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Control de referencias, licencias, escala y fidelidad del patrimonio, imágenes religiosas, tronos, vestimentas e interiores de Misericordia Manager. Usar cuando: Antes de modelar, texturizar, publicar o integrar cualquier elemento patrimonial.",
+   "sha256": "e71616acb7c2b41483547bf779b37028b6d353e221cc9696de2b401e9ced0952"
+  },
+  {
+   "name": "mm-hlod-occlusion",
+   "category": "rendimiento",
+   "agent": "compartida",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/cell-cull.mjs"
+   ],
+   "description": "LOD, HLOD, frustum culling y oclusión por celdas para la villa. Usar cuando se dibujan cosas lejanas u ocultas o al preparar niveles de detalle.",
+   "sha256": "ac8ff9ed94a90522253fd4d351fc42e192d50371e34bbe2ca01c14925d13e14f"
+  },
+  {
+   "name": "mm-humanoit-characters",
+   "category": "animaciones",
+   "agent": "claude",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Generación y evaluación de NPC con Humanoit: edades, ropa, rigs y animaciones; no asumir licencias de recursos externos. Usar cuando: Solo para evaluar; la vía probada del proyecto es MPFB2 + esqueleto MM.",
+   "sha256": "6d657539025365e937fd13963e373725a51742fc436ef5ed178c2f687f6cadf7"
+  },
+  {
+   "name": "mm-interior-streaming",
+   "category": "rendimiento",
+   "agent": "astra",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/gate.mjs"
+   ],
+   "description": "Carga y descarga de interiores accesibles (viviendas, capilla, templos) por proximidad y puerta, con histéresis. Usar al abrir interiores nuevos.",
+   "sha256": "72af7420ad95d4bea2bfcaebd3d9cb6b630cc26cb02411fa821fb90dacf391df"
+  },
+  {
+   "name": "mm-jolt-physics",
+   "category": "fisicas",
+   "agent": "astra",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Física 3D nativa con Jolt: cuerpos rígidos, colisiones y personaje; no usar para navegación ni introducirlo junto a otra física sin comparar. Usar cuando: Prototipo nativo.",
+   "sha256": "2f828af26c9437360dccadef934c34400ffb13c24a491a7217873b754fcf7520"
+  },
+  {
+   "name": "mm-jolt-physics-js",
+   "category": "fisicas",
+   "agent": "astra",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Evaluar Jolt Physics JS/WebAssembly en el juego web; alternativa a Rapier, no instalar ambos como requisito. Usar cuando: Comparar con Rapier en web.",
+   "sha256": "c49fe1bfbc732cc683ed42561838b5796c22822787baf9bc0a8153d035adf887"
+  },
+  {
+   "name": "mm-life-simulation",
+   "category": "vida",
+   "agent": "astra",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/needs.mjs"
+   ],
+   "description": "Necesidades, hogares, familias, empleo, ocio y economía del tiempo de ciudadanos autónomos. Usar al diseñar la vida cotidiana (más allá de horarios y rutas).",
+   "sha256": "5499c33a33cd19f6a667bafc4199ec44096644933a6f397f0302d2bbd58a1fd2"
+  },
+  {
+   "name": "mm-lighting-baking",
+   "category": "iluminacion",
+   "agent": "claude",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/bake-ao.py"
+   ],
+   "description": "Horneado de AO y lightmaps en Cycles y diseño de iluminación de interiores religiosos. Usar cuando la luz en tiempo real es cara o plana.",
+   "sha256": "ce4fd8d3e54792027a931777fc5f725ccde0a56d92594848e34e600551411979"
+  },
+  {
+   "name": "mm-memory-management",
+   "category": "rendimiento",
+   "agent": "astra",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/dispose-tree.mjs"
+   ],
+   "description": "Gestionar memoria JS y GPU, liberar recursos three.js, object pooling y diagnosticar fugas. Usar ante heap alto, cierres en móvil o crecimiento al entrar y salir de interiores.",
+   "sha256": "b2ab1df7cdbf45b502671c39240c3033dfc70616c7434e69a08eb7bc5171224d"
+  },
+  {
+   "name": "mm-meshoptimizer-assets",
+   "category": "rendimiento",
+   "agent": "compartida",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Simplificación y compresión de mallas con meshoptimizer; medir LOD y rendimiento sin perder detalle patrimonial. Usar cuando: Generar LOD o comprimir geometría.",
+   "sha256": "1e246630ca4133a1737083cae137a7fe748328d4bf8b2a20bc919c31c76bfc96"
+  },
+  {
+   "name": "mm-motion-library",
+   "category": "animaciones",
+   "agent": "compartida",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/check-clips.mjs"
+   ],
+   "description": "Catálogo de animaciones humanas: nombres, familias, bucles, transiciones, raíz y eventos. Usar al añadir, auditar o integrar clips.",
+   "sha256": "536bf80c95c904af8f1d8df18f1d19bd9232c3a09e28890df566dc044873640f"
+  },
+  {
+   "name": "mm-motion-matching",
+   "category": "animaciones",
+   "agent": "astra",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/match.mjs"
+   ],
+   "description": "Selección de pose por características (motion matching ligero) para locomoción. Usar solo si las transiciones por estados no bastan y hay datos suficientes.",
+   "sha256": "ab1cc563118e3479792eebe86c819c2ec433fe35de7e7e015751464094482458"
+  },
+  {
+   "name": "mm-mpfb2-characters",
+   "category": "animaciones",
+   "agent": "claude",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Creación de humanos y rigs en Blender con MPFB2 como alternativa a Humanoit; evaluar recursos y licencias. Usar cuando: Cuerpos nuevos o variedad facial.",
+   "sha256": "e59e28c1c6e51f2c7287467a81aec35c62f491f76dc5bf10fc73e1bc39a83880"
+  },
+  {
+   "name": "mm-npc-routines",
+   "category": "npc",
+   "agent": "astra",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Diseño de ciudadanos persistentes, actividades, rutinas sociales, navegación y recuperación de bloqueos. Usar al reparar NPC inmóviles o movimientos incoherentes. Usar cuando: NPC inmóviles, horarios, rutas, peatones. Ciclo: agenda → decisión → ruta → locomoción.",
+   "sha256": "72fae7f9ccf1fc0cad3ff2f6e3878f34c3e7b3c0920ce74e8897777ce21ce748"
+  },
+  {
+   "name": "mm-pbr-materials",
+   "category": "patrimonio",
+   "agent": "claude",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/lint-materials.mjs"
+   ],
+   "description": "Materiales PBR metallic-roughness para granito, madera, metales, dorados, policromía y pavimentos, con licencias y compresión KTX2. Usar al crear o auditar materiales.",
+   "sha256": "8449a68a9ef81275e9fc073758548b786552c635d907dc34aec17b6112b8e4b9"
+  },
+  {
+   "name": "mm-performance-profiling",
+   "category": "rendimiento",
+   "agent": "astra",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/frame-stats.mjs",
+    "scripts/medir-juego.mjs"
+   ],
+   "description": "Medir FPS, frame time, p95/p99, tiempos de carga, draw calls y memoria de Misericordia Manager. Usar antes y después de cualquier optimización o ante tirones.",
+   "sha256": "d600286a8fe99fdd47ad9fe3489de804112be5e25c2a5880f2e6c9ebab08a375"
+  },
+  {
+   "name": "mm-photorealistic-interiors",
+   "category": "patrimonio",
+   "agent": "claude",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/check-scale.py"
+   ],
+   "description": "Modelado y composición de interiores fotorrealistas con escala, texel density, color y cámaras comparables. Usar en capilla, sacristía, Casa de Hermandad y templos.",
+   "sha256": "2bdc977a18c9ea370e2739fc4f34f70300c253cf736bd7ebb22bfae9c0ae6ad4"
+  },
+  {
+   "name": "mm-procession-simulation",
+   "category": "vida",
+   "agent": "compartida",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Diseño y validación de la simulación procesional, preparación, cortejos, tronos, portadores e incidencias. Usar cuando: Cortejo, tronos, portadores, itinerario.",
+   "sha256": "cd7fb2e0fcdda5ce1c08ff0587525f2132aa76dd3d135f373ec0285a32932aff"
+  },
+  {
+   "name": "mm-ragdoll-physics",
+   "category": "fisicas",
+   "agent": "astra",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/chain-test.mjs"
+   ],
+   "description": "Ragdoll y respuesta física corporal con Rapier o Jolt. Usar solo para caídas o empujones, nunca para imágenes ni portadores en procesión.",
+   "sha256": "c84f534c293f07296c0e27fcbe928aa9aa38da12eb780d67ff73d865b572e5a2"
+  },
+  {
+   "name": "mm-rapier-physics",
+   "category": "fisicas",
+   "agent": "astra",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Prueba Rapier para física en el juego web o nativo: colisiones y personaje; no usar como sustituto de navmesh. Usar cuando: Colisiones y personaje en web.",
+   "sha256": "20c8a3afd06e31b6502975672786c2b1170365069abe2dde4964ae07b84ac159"
+  },
+  {
+   "name": "mm-recast-navigation-js",
+   "category": "npc",
+   "agent": "astra",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Navmesh peatonal web con Recast Navigation JS, rutas y multitudes; priorizar aceras, cruces, puertas y prevención de NPC bloqueados. Usar cuando: Evaluar navmesh frente a la red peatonal actual.",
+   "sha256": "a2fd9a6ca9caa94f80fa5d0ea1db3a44fc41d04db3b5485a766ac21cceb5ab6b"
+  },
+  {
+   "name": "mm-recast-navigation-native",
+   "category": "npc",
+   "agent": "astra",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Navegación nativa con Recast Navigation para prototipos; usar navegación integrada de Godot primero si cubre el caso. Usar cuando: Prototipo nativo sin la navegación de Godot.",
+   "sha256": "b1bf81bc81cb0ebabb36f901c7e31dcc664cc105dbbbf4a2dceb7571478021d1"
+  },
+  {
+   "name": "mm-religious-sculpture",
+   "category": "patrimonio",
+   "agent": "claude",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/ratios.mjs"
+   ],
+   "description": "Escultura religiosa digital, anatomía, proporciones, policromía, madera tallada, metales y dorados. Usar con el Ecce-Homo, la Clemencia, San Juan, la Magdalena o el retablo.",
+   "sha256": "9320d45d5fe7e5ee762dca9c01c7b94641064784b90e7fae7a97e7760e06b0a5"
+  },
+  {
+   "name": "mm-simulation-regression",
+   "category": "calidad",
+   "agent": "compartida",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Pruebas reproducibles de la simulación, regresiones jugables, rendimiento y criterios de aceptación de Misericordia Manager. Usar cuando: Todo cambio de lógica o integración. Cubre las pruebas automáticas de juego: no hay skill duplicada.",
+   "sha256": "9b38e065f8f1dd2ccdb2bb4d93dab262f9876eca19191e57e89f7bd5da6bc960"
+  },
+  {
+   "name": "mm-social-interactions",
+   "category": "vida",
+   "agent": "compartida",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/slots.mjs"
+   ],
+   "description": "Interacciones entre personajes: saludo, conversación, reserva de asientos y anclajes, relaciones. Usar al sincronizar dos o más personajes.",
+   "sha256": "e21e6fcb41d82d5c972a622074ba278875ac49ef0ec3f36847770086659aa0c9"
+  },
+  {
+   "name": "mm-sumo-traffic",
+   "category": "trafico",
+   "agent": "astra",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Eclipse SUMO para validar flujos, cruces, colas y circulación de Viveiro fuera del videojuego. Usar cuando: Validar flujos fuera del juego.",
+   "sha256": "084a9ca842a8eed3ef0c0067d5be61448bf3ec9d8732b3499c58a3e8f641c8d7"
+  },
+  {
+   "name": "mm-terrain-building-qa",
+   "category": "cartografia",
+   "agent": "compartida",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Verificación de terreno, cimentaciones, puertas, escaleras, aceras y encuentros altimétricos. Priorizar datos cartográficos contrastados. Usar cuando: Edificios flotantes o enterrados, puertas y escaleras mal encajadas.",
+   "sha256": "97e8975e3590a459e68537004b4f70e89c18c60d7f89f25c202f816208bd5bdb"
+  },
+  {
+   "name": "mm-terrain3d",
+   "category": "cartografia",
+   "agent": "compartida",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Terrain3D en Godot: terreno georreferenciado, regiones y mapas de altura; no para modificar directamente el juego web. Usar cuando: Prototipo Godot.",
+   "sha256": "e0718adb43ab0cc0a0f5f092d7706efe0c99fb5c20f1c7848fe783b13b08e55a"
+  },
+  {
+   "name": "mm-textile-embroidery",
+   "category": "patrimonio",
+   "agent": "claude",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/mask-to-normal.py"
+   ],
+   "description": "Tejidos, mantos, túnicas y bordados: trazado sobre referencia, relieve, mapas PBR y caída. Usar al modelar vestimentas de imágenes o cofrades.",
+   "sha256": "70dc03e3e8e69c9d583f0605cb4a0db5dd37ce2dd9f1dbaec30515cd8ff5b539"
+  },
+  {
+   "name": "mm-third-person-camera",
+   "category": "animaciones",
+   "agent": "astra",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/spring-arm.mjs"
+   ],
+   "description": "Cámara en tercera persona con seguimiento, brazo con colisión y transición desde la vista isométrica. Usar para la cámara a pie o de interiores.",
+   "sha256": "f0c15d68b5e0255a91c7df5f38b00ba44d696a97f44d66deba65632619688450"
+  },
+  {
+   "name": "mm-third-person-controller",
+   "category": "animaciones",
+   "agent": "compartida",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/kcc-test.mjs"
+   ],
+   "description": "Controlador de personaje en tercera persona con colisiones, pendientes, escaleras y estados de locomoción. Usar al crear o corregir el movimiento del jugador a pie.",
+   "sha256": "df0569dedb1c71308e74a236f253d31aee2da14f7cc052e7ec122adddedc0b2c"
+  },
+  {
+   "name": "mm-traffic-integration",
+   "category": "trafico",
+   "agent": "astra",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Circulación urbana realista, integración de peatones y vehículos, prioridades de paso, aparcamiento y prevención de atascos. Usar cuando: Vehículos, pasos, aparcamiento, atropellos o atascos.",
+   "sha256": "57e1ecc953cf54721843f68173eb0dc065d1e3839767aa1b120e21be18902a37"
+  },
+  {
+   "name": "mm-visual-regression",
+   "category": "calidad",
+   "agent": "compartida",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/diff.mjs"
+   ],
+   "description": "Regresión visual de escenas 3D con capturas deterministas y comparación por píxel. Usar antes de aceptar cambios de materiales, LOD, luces o geometría.",
+   "sha256": "a1c9ace089aaeb1b6e27fdfac46a0043bb380e1e4414350af48241779c636c16"
+  },
+  {
+   "name": "mm-weather-daynight",
+   "category": "iluminacion",
+   "agent": "compartida",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/sol.mjs"
+   ],
+   "description": "Ciclo día/noche, posición solar de Viveiro, meteorología y superficies mojadas. Usar al ajustar cielo, sol, lluvia, niebla o ventanas nocturnas.",
+   "sha256": "0e44eddd4d14509f4c6ac451774bdc7d375b96d66b6b757dfcbcb05873f53ec6"
+  },
+  {
+   "name": "mm-web-save-migrations",
+   "category": "integracion",
+   "agent": "astra",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Guardado de partidas web, IndexedDB, migraciones de esquema, exportación e importación local y recuperación de datos. Usar cuando: Cambios de esquema, partidas grandes, persistencia del mundo. Cubre la persistencia: no hay skill duplicada.",
+   "sha256": "429210b8727ec15f61788cd4fda5113f56cfdac2467792d445320f7fe14fe1b7"
+  },
+  {
+   "name": "mm-web-workers",
+   "category": "rendimiento",
+   "agent": "astra",
+   "status": "nueva",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [
+    "scripts/transfer-check.mjs"
+   ],
+   "description": "Sacar a Web Workers la decodificación, generación de texturas y geometría y cálculos pesados sin bloquear el hilo principal. Usar ante microparones de carga.",
+   "sha256": "7dc34ede092b7900a8372b3dce58f92a0ea1f69895a55b505dda4999aa98979a"
+  },
+  {
+   "name": "mm-worker-ecs-simulation",
+   "category": "npc",
+   "agent": "astra",
+   "status": "actualizada",
+   "origin": "proyecto",
+   "license": "privada (proyecto)",
+   "alias": false,
+   "scripts": [],
+   "description": "Arquitectura de simulación web, Web Workers y ECS para mejorar rendimiento sin reescribir innecesariamente el motor. Usar cuando: Simulación que consume > 4 ms por fotograma o necesita separar datos de dibujo. Cubre también la arquitectura ECS.",
+   "sha256": "5c1dd0d828a34286d657daac6f80f6fdad88fab9f423209b973fe02cb81f0f04"
+  },
+  {
+   "name": "open-imagery-finder",
+   "category": "cartografia",
+   "agent": "claude",
+   "status": "conservada (redirección)",
+   "origin": "TerraLabAI/geoai-skills@fa3d4f7a7d",
+   "license": "MIT",
+   "alias": true,
+   "scripts": [],
+   "description": "Legacy entry point kept so existing links keep working. Its content now lives in the broader `remote-sensing` and `gis-data` skills, which cover finding open satellite imagery, orthophotos and elevation data. Use when a request names this skill directly.",
+   "sha256": "948a5bb7b773428b9ae1de0eb745324ae5d9f473437ad448864ce92281b8fa2c"
+  },
+  {
+   "name": "open-map-data",
+   "category": "cartografia",
+   "agent": "claude",
+   "status": "conservada (redirección)",
+   "origin": "TerraLabAI/geoai-skills@fa3d4f7a7d",
+   "license": "MIT",
+   "alias": true,
+   "scripts": [
+    "scripts/attribution.py"
+   ],
+   "description": "Legacy entry point kept so existing links keep working. Its content now lives in the broader `gis-data` skill, which cover downloading open map data from OpenStreetMap, Overture or national sources, with licenses and attribution. Use when a request names this skill directly.",
+   "sha256": "418750dc9d06e93a80af173dd9f027d20ed10c86c82ec0aae1ba7138061a935e"
+  },
+  {
+   "name": "performance-optimization",
+   "category": "rendimiento",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Finds and fixes game frame-rate problems by measurement in Godot, Unity, Unreal or Roblox: CPU- vs GPU-bound, then the biggest fix (draw calls, pooling, GC spikes). Use for low FPS, stutter, a first-use hitch, or requests to optimize or profile. Not for build size (`unity-build-size`), physics jitter (`physics-tuning`) or network lag (`roblox-networking`, `godot-multiplayer`).",
+   "sha256": "e7013779f46d79bc33f3ab96e29ff44205b847455bb8fec572f3ab89bb1dc1b8"
+  },
+  {
+   "name": "physics-tuning",
+   "category": "fisicas",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Engine-neutral physics tuning with Godot checks: fixed timestep and interpolation, CCD against tunnelling, damping, solver iterations and collision layer matrices. Use when bodies jitter, fast objects pass through walls or physics feels floaty or wrong. Not for engine physics APIs (`godot-physics`, `unity-physics`, `roblox-physics`, `phaser-arcade-physics`) or jump feel (`platformer`).",
+   "sha256": "2786a2ed53a512e3e6abd855cccca27cecfa6457abbff362da8f70e0ba0db9b3"
+  },
+  {
+   "name": "playwright",
+   "category": "calidad",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "openai/skills@49f948faa9",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Use when the task requires automating a real browser from the terminal (navigation, form filling, snapshots, screenshots, data extraction, UI-flow debugging) via `playwright-cli` or the bundled wrapper script.",
+   "sha256": "0ffaabcc8e0990627c4725f18bf1c7955534a796c1c199e872909de2013ce6a8"
+  },
+  {
+   "name": "playwright-interactive",
+   "category": "calidad",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "openai/skills@49f948faa9",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Persistent browser and Electron interaction through `js_repl` for fast iterative UI debugging.",
+   "sha256": "f6c1155d923e6ae3ccc12abfef2266f119f8e9546df2ddeee1f5eb369845a0a1"
+  },
+  {
+   "name": "pyqgis-qgis4",
+   "category": "cartografia",
+   "agent": "claude",
+   "status": "conservada (redirección)",
+   "origin": "TerraLabAI/geoai-skills@fa3d4f7a7d",
+   "license": "MIT",
+   "alias": true,
+   "scripts": [],
+   "description": "Legacy entry point kept so existing links keep working. Its content now lives in the broader `qgis` skill, which cover writing PyQGIS code for QGIS 4 and QGIS 3. Use when a request names this skill directly.",
+   "sha256": "77f9fa804a87fa3ad258b79db16b8f433fd73c053d9d0075d7cda367a6eaeeda"
+  },
+  {
+   "name": "qgis",
+   "category": "cartografia",
+   "agent": "claude",
+   "status": "conservada",
+   "origin": "TerraLabAI/geoai-skills@fa3d4f7a7d",
+   "license": "MIT",
+   "alias": false,
+   "scripts": [
+    "scripts/layer_report.py"
+   ],
+   "description": "Works in QGIS step by step and checks each result. Inspects the project and layers first (CRS, geometry type, fields, extent, feature count), finds and runs Processing algorithms with processing.run, processing.algorithmHelp and qgis_process (headless, from a terminal, Codex or Claude Code), writes PyQGIS for QGIS 3 and QGIS 4 (Qt6), edits layers, saves projects, runs Processing chains, installs and writes plugins, and fixes common errors. Use when the user mentions QGIS, PyQGIS, qgis_process, Processing, a .qgz or .qgs project, the Python console, a QGIS plugin, a model or batch run, migrating to QGIS 4 or Qt6, or errors such as \"iface is not defined\", \"Couldn't load PyQGIS\", \"type object 'Qt' has no attribute\", \"no attribute exec_\", an invalid layer. Which analysis to run (buffers, joins, terrain, suitability) is in spatial-analysis.",
+   "sha256": "c5ac90a1cd9e96e35d02c22e1009410b8a3e419a9385920feed8ef95dfa7f9d9"
+  },
+  {
+   "name": "save-systems",
+   "category": "integracion",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Engine-neutral save and load with Godot and Python code: what to serialize, slots and autosave, atomic writes and versioned migration. Use for save/load or a continue button, or saves that corrupt after a crash or break after a patch. Not for Roblox DataStores (`roblox-datastores`), data assets (`godot-resources`, `unity-scriptableobjects`) or genre save screens (`rpg`, `visual-novel`).",
+   "sha256": "38d5dbe0a58cedd4fbcb81eb51cdd2eae46696b27837d145285a68297d323ebb"
+  },
+  {
+   "name": "screenshot",
+   "category": "calidad",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "openai/skills@49f948faa9",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [
+    "scripts/take_screenshot.py"
+   ],
+   "description": "Use when the user explicitly asks for a desktop or system screenshot (full screen, specific app or window, or a pixel region), or when tool-specific capture capabilities are unavailable and an OS-level capture is needed.",
+   "sha256": "081935a6a163277537d46365f49d6b4a3cb40b4748347e7e88759c5927fa8cf5"
+  },
+  {
+   "name": "security-best-practices",
+   "category": "calidad",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "openai/skills@49f948faa9",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Perform language and framework specific security best-practice reviews and suggest improvements. Trigger only when the user explicitly requests security best practices guidance, a security review/report, or secure-by-default coding help. Trigger only for supported languages (python, javascript/typescript, go). Do not trigger for general code review, debugging, or non-security tasks.",
+   "sha256": "7b3dae1ffc5434d890f3c65c8f552af52d0307fab3b35dec13013c9ca3844c4f"
+  },
+  {
+   "name": "shader-programming",
+   "category": "iluminacion",
+   "agent": "claude",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Engine-neutral shader technique in GLSL with HLSL equivalents: how dissolve, outline, fresnel rim and post effects work, and porting GLSL to HLSL. Use when the math of an effect is the question, or for specks or mobile shimmer. To write a shader in one engine, its skill alone is enough (`godot-shaders`, `threejs-materials-lighting`, `pixijs-rendering`). Not for particles (`unreal-niagara`).",
+   "sha256": "52e73b0acc33eeb0d3cf5b07c6686da16054decb7852792cc43d356b7b848d3f"
+  },
+  {
+   "name": "spatial-analysis",
+   "category": "cartografia",
+   "agent": "claude",
+   "status": "conservada",
+   "origin": "TerraLabAI/geoai-skills@fa3d4f7a7d",
+   "license": "MIT",
+   "alias": false,
+   "scripts": [
+    "scripts/check_measurement_crs.py",
+    "scripts/layer_report.py",
+    "scripts/utm_epsg.py"
+   ],
+   "description": "Runs vector and raster spatial analysis as ordered workflows with a check after each step, in QGIS Processing, qgis_process, PyQGIS, GeoPandas, Shapely or GDAL. Covers spatial joins and nearest neighbor, buffers and distances in a projected CRS, overlay, site suitability (multi-criteria weights, constraints, scoring), terrain from a DEM (slope, aspect, hillshade, viewshed), hydrology (fill sinks, flow accumulation, streams, watershed with GDAL, WhiteboxTools or GRASS), flood risk maps, zonal statistics, density, hotspots and clustering, and network accessibility (service areas, isochrones). Use when the user asks to buffer, clip, intersect, join by location, find the nearest, count points in polygons, compute slope or hillshade, delineate a watershed, make a flood map or a site suitability map, run zonal statistics, a heatmap, DBSCAN or K-means, or asks why a distance, area or overlay result looks wrong.",
+   "sha256": "6c69baa3bf34866d5279f7b72dac47ccae4ecce335a00838b4490e94e22e4736"
+  },
+  {
+   "name": "spatial-sql",
+   "category": "cartografia",
+   "agent": "claude",
+   "status": "conservada",
+   "origin": "TerraLabAI/geoai-skills@fa3d4f7a7d",
+   "license": "MIT",
+   "alias": false,
+   "scripts": [],
+   "description": "Writes and checks spatial SQL in PostGIS and DuckDB spatial. Covers SRID and ST_Transform before measuring, geometry vs geography, spatial indexes (GiST, R-tree) and the && operator, ST_DWithin instead of ST_Distance in WHERE, ST_Intersects vs ST_Contains vs ST_Within, nearest neighbor with <->, ST_MakeValid, ST_Subdivide, clustering (ST_ClusterDBSCAN, ST_ClusterKMeans), DuckDB ST_Read, GeoParquet and bbox filters on Overture data, axis order in DuckDB, loading data with ogr2ogr or shp2pgsql, and checking a query with EXPLAIN and counts. Use when the user writes SQL with ST_ functions, asks about PostGIS, PostgreSQL, Supabase or DuckDB spatial, a spatial join, points in polygons, distance or buffer queries, nearest neighbor, a slow spatial query, loading a shapefile or GeoPackage into a database, querying GeoParquet or Overture with SQL, or gets wrong distances or areas from SQL.",
+   "sha256": "2cb0f41a7771af57b4e1142d3eb2459cd4380d42b378cca023ba1e98c2562a20"
+  },
+  {
+   "name": "speech",
+   "category": "audio",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "openai/skills@49f948faa9",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [
+    "scripts/text_to_speech.py"
+   ],
+   "description": "Use when the user asks for text-to-speech narration or voiceover, accessibility reads, audio prompts, or batch speech generation via the OpenAI Audio API; run the bundled CLI (`scripts/text_to_speech.py`) with built-in voices and require `OPENAI_API_KEY` for live calls. Custom voice creation is out of scope.",
+   "sha256": "d6120efc03ea0e80204f687801cfaec8efc4519a3430b68e13e4ebd8e1c69b52"
+  },
+  {
+   "name": "threejs-3d-generator",
+   "category": "patrimonio",
+   "agent": "claude",
+   "status": "conservada",
+   "origin": "majidmanzarpour/threejs-game-skills@def2d5b252",
+   "license": "MIT",
+   "alias": false,
+   "scripts": [
+    "scripts/threejs_3d_asset.py"
+   ],
+   "description": "Generate, texture, rig, animate, decimate, convert, and download 3D assets for Three.js games via the Tripo OpenAPI v3. Use for text-to-3D, image-to-3D, game-ready GLB/FBX hero characters, creatures, vehicles, buildings, props, weapons, auto-rigging, animation retargeting, model retexturing, and smart low-poly decimation; not for procedural kits (threejs-aaa-graphics-builder) or real-time VFX (threejs-aaa-vfx-builder). Pair with threejs-image-generator for concepts first.",
+   "sha256": "68af745f255810e0e5160bd735c2a1a926ca449f27df94b530a84bc0a02b22b1"
+  },
+  {
+   "name": "threejs-aaa-graphics-builder",
+   "category": "iluminacion",
+   "agent": "claude",
+   "status": "conservada",
+   "origin": "majidmanzarpour/threejs-game-skills@def2d5b252",
+   "license": "MIT",
+   "alias": false,
+   "scripts": [],
+   "description": "Upgrade Three.js games from prototype visuals to premium browser graphics: art-direction critique, procedural hero/world model kits, PBR material and texture libraries, lighting and shadows, surface shaders (onBeforeCompile, skies, HDR bloom), LOD/instancing, render budgets, and the 10-category visual scorecard. Use when scenes look basic or need authored geometry, materials, lighting, or scoring; delegate complex combat, ability, spell, explosion, trail, and optical impact VFX to threejs-aaa-vfx-builder.",
+   "sha256": "754ff45a1c6ab30f9d2549ed30a1c4a7a7d3ef53b220a5eed22449b6d633a761"
+  },
+  {
+   "name": "threejs-aaa-vfx-builder",
+   "category": "iluminacion",
+   "agent": "claude",
+   "status": "conservada",
+   "origin": "majidmanzarpour/threejs-game-skills@def2d5b252",
+   "license": "MIT",
+   "alias": false,
+   "scripts": [],
+   "description": "Author AAA real-time Three.js game VFX: combat abilities, spells, weapon fire, melee slashes, explosions, shields, portals, boosts, and environmental FX. Covers 5-beat choreography, anti-circle 3D topology diversity, 2-pass HDR DepthTexture soft particles and contact rims, procedural noise/curl-flowmap atlases, NaN-safe stylized shaders, dynamic trails and fractal lightning, bone-anchored cast/muzzle anticipation, and optical shockwave/heat-haze/lensing/impact-frame post passes. Use when building or upgrading game VFX; not for base hero/world modeling (threejs-aaa-graphics-builder) or core gameplay/hitstop mechanics (threejs-gameplay-systems).",
+   "sha256": "c89f42e70de6ec546b90784e193a09de8add05a51589564f90c4030471b4dc7c"
+  },
+  {
+   "name": "threejs-audio-generator",
+   "category": "audio",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "majidmanzarpour/threejs-game-skills@def2d5b252",
+   "license": "MIT",
+   "alias": false,
+   "scripts": [
+    "scripts/threejs_audio_asset.py"
+   ],
+   "description": "Generate, convert, clean, and integrate audio for Three.js browser games with ElevenLabs: sound effects, looping ambience, music tracks and loops (menu, gameplay, boss, victory/defeat stingers), UI sounds, impact/weapon/vehicle audio, creature and boss stingers, announcer and dialogue TTS, voice conversion from a scratch performance, voice cleanup, audio manifests, and Web Audio integration.",
+   "sha256": "ce79f7127d75cead4106d15a50478ce9cc3f25a75422a0c93ed4632acc961ba6"
+  },
+  {
+   "name": "threejs-debug-profiler",
+   "category": "rendimiento",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "majidmanzarpour/threejs-game-skills@def2d5b252",
+   "license": "MIT",
+   "alias": false,
+   "scripts": [],
+   "description": "Debug and profile Three.js browser games: blank canvases, HDR bloom NaN blackouts, composer/depth feedback bugs, render and runtime errors, asset and audio loading, animation/retargeting bugs, resize, mobile input, plus performance profiling of draw calls, triangles, textures, memory, shader/VFX/post-processing cost, and bundle size. Use when diagnosing defects or optimizing frame times; not for greenfield feature authoring.",
+   "sha256": "3973ba906d2de0a6ef2cabb3f26de4a862cd08d1f93d99f3f50769542a0bb7ce"
+  },
+  {
+   "name": "threejs-game-director",
+   "category": "integracion",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "majidmanzarpour/threejs-game-skills@def2d5b252",
+   "license": "MIT",
+   "alias": false,
+   "scripts": [
+    "scripts/check_evidence.py"
+   ],
+   "description": "Entrypoint for building, upgrading, and finishing Three.js browser games. Routes work across the nine sibling threejs-* skills for gameplay, graphics, AAA VFX, UI, 3D/image/audio generation, debugging, and release. Use for any request to build, upgrade, polish, or ship a Three.js game as a whole, from a small arcade prototype to a premium release.",
+   "sha256": "de4137513f38866f367b6cf1a215c83093103c99df9f809b1f71017c660f4d77"
+  },
+  {
+   "name": "threejs-game-ui-designer",
+   "category": "interfaz",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "majidmanzarpour/threejs-game-skills@def2d5b252",
+   "license": "MIT",
+   "alias": false,
+   "scripts": [],
+   "description": "Design premium Three.js game UI: HUDs, menus, overlays, pause/win/lose screens, settings, icon controls, touch UI, typography, responsive layout, safe areas, text fit, and UI/world cohesion. Use for HUD and overlay layout or styling; not for 3D scene rendering, shaders, or VFX (threejs-aaa-graphics-builder, threejs-aaa-vfx-builder).",
+   "sha256": "98cc04b8dbcb7c300a46514fca2e01501b387becbd2b92fa5e3901906540da00"
+  },
+  {
+   "name": "threejs-gameplay-systems",
+   "category": "arquitectura",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "majidmanzarpour/threejs-game-skills@def2d5b252",
+   "license": "MIT",
+   "alias": false,
+   "scripts": [
+    "assets/threejs-vite-game/scripts/inspect-threejs-canvas.mjs",
+    "scripts/create_threejs_game.py"
+   ],
+   "description": "Build and iterate playable Three.js game systems: starter scaffold, architecture, design briefs, core loops, level and encounter design, entities, input, camera, collision and physics, scoring, objectives, and kinesthetic game feel (hitstop, trauma shake, FOV punch, squash-stretch). Use for first playable slices, new Vite/TS/Three.js setups, mechanics, physics, and feel; not for custom 3D VFX shaders (threejs-aaa-vfx-builder) or art/lighting passes (threejs-aaa-graphics-builder).",
+   "sha256": "b9c04382ae41c46c251765c9913112c17e6cfdb575fd62d6486cda6362b2926a"
+  },
+  {
+   "name": "threejs-gltf-loading",
+   "category": "integracion",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Loads glTF/GLB models into three.js r187 and plays their animations: GLTFLoader, DRACO, Meshopt and KTX2 decoders, AnimationMixer cross-fades and SkeletonUtils clones. Use when a model is invisible or tiny, decoder files 404, animations never play, or clones share one skeleton. Not for scene setup (`threejs-scene-setup`) or lighting (`threejs-materials-lighting`).",
+   "sha256": "ceb8749313037cf78605a04a0df1aa1d71d599c6e5c0cb75497b4da3e64c483c"
+  },
+  {
+   "name": "threejs-image-generator",
+   "category": "patrimonio",
+   "agent": "claude",
+   "status": "conservada",
+   "origin": "majidmanzarpour/threejs-game-skills@def2d5b252",
+   "license": "MIT",
+   "alias": false,
+   "scripts": [
+    "scripts/generate_image.py"
+   ],
+   "description": "Generate and edit 2D image assets for Three.js games with Google's Gemini image API: concept sheets, image-to-3D inputs, texture and material references, sky and background plates, decals, logos, icons, GUI art, title and menu art, and marketing stills. Use for 2D asset creation or image editing; not for runtime procedural VFX noise/flowmaps (threejs-aaa-vfx-builder) or 3D mesh generation (threejs-3d-generator).",
+   "sha256": "da0db13966b30c9d0dcd3df8037aef6d20c36ad49b21355b265e2e1d93e83cac"
+  },
+  {
+   "name": "threejs-materials-lighting",
+   "category": "iluminacion",
+   "agent": "claude",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Lights and shades three.js r187 scenes: standard, physical and unlit materials, lights, shadows, HDR environment lighting and tone mapping. Use when a mesh renders black or washed out, shadows are missing or full of acne, or EffectComposer darkens the image. Not for renderer setup (`threejs-scene-setup`), model loading (`threejs-gltf-loading`) or custom shaders (`shader-programming`).",
+   "sha256": "c7ae4f142b9d4d53ea64b874de78a235bc0fbfe988220f94f70a9a1874f86347"
+  },
+  {
+   "name": "threejs-qa-release",
+   "category": "calidad",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "majidmanzarpour/threejs-game-skills@def2d5b252",
+   "license": "MIT",
+   "alias": false,
+   "scripts": [
+    "scripts/inspect-threejs-canvas.mjs"
+   ],
+   "description": "Verify and release Three.js browser games: playtest QA, automated bot playtests, mobile and responsive checks, production builds, static-hosting base paths, debug gating, bundle review, screenshots, visual regression baselines, canvas-pixel inspection with measured metrics, and release risk reports.",
+   "sha256": "93bac8141c4ccb2618748f6f5b2266bad7609bb03a3a4118f3b4e5660c0e530e"
+  },
+  {
+   "name": "threejs-scene-setup",
+   "category": "arquitectura",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [],
+   "description": "Sets up and debugs a plain three.js r187 game or 3D scene: import maps, Scene, PerspectiveCamera and WebGLRenderer, setAnimationLoop with Timer, resize, OrbitControls and WebGPURenderer. Use on \"Failed to resolve module specifier three\", a black canvas or nothing animating. Not for GLB loading (`threejs-gltf-loading`), materials (`threejs-materials-lighting`) or React Three Fiber.",
+   "sha256": "fe374d2ac9cd4537d21cfbac64bd97bc28949de83df9ccb11535ea47bbdceb30"
+  },
+  {
+   "name": "transcribe",
+   "category": "audio",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "openai/skills@49f948faa9",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [
+    "scripts/transcribe_diarize.py"
+   ],
+   "description": "Transcribe audio files to text with optional diarization and known-speaker hints. Use when a user asks to transcribe speech from audio/video, extract text from recordings, or label speakers in interviews or meetings.",
+   "sha256": "f530021da9f377362ee4214e0bc689cbb5404640d2eb88ee272d51d61f530a09"
+  },
+  {
+   "name": "ui-ux-pro-max",
+   "category": "interfaz",
+   "agent": "astra",
+   "status": "conservada",
+   "origin": "nextlevelbuilder/ui-ux-pro-max-skill@80b938ed4c",
+   "license": "MIT",
+   "alias": false,
+   "scripts": [
+    "scripts/core.py",
+    "scripts/design_system.py",
+    "scripts/preview.py",
+    "scripts/reasoning_contract.py",
+    "scripts/search.py",
+    "scripts/tests/test_ambient_motion.py",
+    "scripts/tests/test_ansi_display_width.py",
+    "scripts/tests/test_catalog_refresh.py",
+    "scripts/tests/test_catalog_summary_line_endings.py",
+    "scripts/tests/test_chinese_script_locale.py",
+    "scripts/tests/test_cjk_search_aliases.py",
+    "scripts/tests/test_core.py",
+    "scripts/tests/test_core_data_quality.py",
+    "scripts/tests/test_data_contracts.py",
+    "scripts/tests/test_design_system_density.py",
+    "scripts/tests/test_design_system_mode.py",
+    "scripts/tests/test_design_system_preview.py",
+    "scripts/tests/test_design_system_stack.py",
+    "scripts/tests/test_design_system_tokens.py",
+    "scripts/tests/test_detect_page_type.py",
+    "scripts/tests/test_form_error_handling.py",
+    "scripts/tests/test_ime_composition.py",
+    "scripts/tests/test_map_guidance.py",
+    "scripts/tests/test_map_product_types.py",
+    "scripts/tests/test_native_desktop_stack_freshness.py",
+    "scripts/tests/test_persist_slug.py",
+    "scripts/tests/test_portuguese_search_aliases.py",
+    "scripts/tests/test_query_contract_order.py",
+    "scripts/tests/test_relevance_evaluator.py",
+    "scripts/tests/test_rtl_support.py",
+    "scripts/tests/test_search_cli_options.py",
+    "scripts/tests/test_skill_script_paths.py",
+    "scripts/tests/test_style_taxonomy.py",
+    "scripts/tests/test_text_layout_resilience.py",
+    "scripts/tests/test_web_stack_freshness.py",
+    "scripts/validate_data.py"
+   ],
+   "description": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 141 UX guidelines, 105 icons, 20 GSAP presets, 25 chart types, and 23 stacks.",
+   "sha256": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df"
+  },
+  {
+   "name": "web-game-playtest",
+   "category": "calidad",
+   "agent": "compartida",
+   "status": "conservada",
+   "origin": "gamedev-skills/awesome-gamedev-agent-skills@2edd54a2af",
+   "license": "Apache-2.0",
+   "alias": false,
+   "scripts": [
+    "scripts/playtest.mjs"
+   ],
+   "description": "Playtests a browser game through real inputs and verifies the result with screenshots, game state and browser errors. Use for a playable web build, a canvas smoke test, an automated game replay or checking a mobile tap, score or restart in Playwright. Not for building a whole game (game-loop), ordinary website QA or fixing Phaser physics (phaser-arcade-physics).",
+   "sha256": "342722fa287f2c35718cea076d2045a373ca95e183483ebd9e992532cb4a4c4b"
+  }
+ ]
+}

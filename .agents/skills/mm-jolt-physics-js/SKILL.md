@@ -1,7 +1,13 @@
 ---
 name: mm-jolt-physics-js
-description: "Evaluar Jolt Physics JS/WebAssembly en el juego web; alternativa a Rapier, no instalar ambos como requisito."
+description: 'Evaluar Jolt Physics JS/WebAssembly en el juego web; alternativa a Rapier, no instalar ambos como requisito. Usar cuando: Comparar con Rapier en web.'
+metadata:
+  category: fisicas
+  agents: astra
+  version: 2.0.0
+  status: actualizada
 ---
+
 
 # Jolt Physics JS — Misericordia Manager
 
@@ -23,3 +29,29 @@ Fuente de referencia: https://github.com/jrouwe/JoltPhysics.js (consultar README
 ## Criterio de aceptación
 
 Informe comparativo y prototipo reproducible; preservar mecanismo de física anterior.
+
+## Objetivo y alcance
+Evaluar Jolt Physics JS/WebAssembly en el juego web; alternativa a Rapier, no instalar ambos como requisito.
+
+## Cuándo activar
+Comparar con Rapier en web.
+## Ampliación técnica
+WASM: destruir objetos creados con `Jolt.destroy` para no fugar memoria; medir peso añadido al HTML.
+## Errores habituales
+- Mantener Rapier y Jolt en producción.
+
+## Dependencias
+- `jolt-physics` 1.1.2 — npm; versión y licencia leídas del registro el 24-12-2026.
+
+## Fuentes oficiales
+- https://github.com/jrouwe/JoltPhysics.js
+
+## Licencias
+- Texto y scripts de esta skill: propios del proyecto Misericordia Manager (privado, sin licencia de redistribución).
+- `jolt-physics` 1.1.2: MIT.
+
+## Compatibilidad por agente
+- Responsable: Astra.
+- Claude Code: instalar en `.claude/skills/` (`node .agents/tools/install.mjs`).
+- Astra/Codex: lee `.agents/skills/` del repositorio; no probado en Astra desde este entorno.
+- Claude Web: subir la carpeta como skill; los scripts necesitan ejecución de código.

@@ -1,7 +1,13 @@
 ---
 name: mm-godot-engine
-description: "Prototipo nativo Godot, escenas, rendimiento y evaluación de migración desde el juego web; no migrar producción automáticamente."
+description: 'Prototipo nativo Godot, escenas, rendimiento y evaluación de migración desde el juego web; no migrar producción automáticamente. Usar cuando: Solo prototipos; migrar requiere autorización expresa de Edgar.'
+metadata:
+  category: integracion
+  agents: astra
+  version: 2.0.0
+  status: actualizada
 ---
+
 
 # Godot — Misericordia Manager
 
@@ -23,3 +29,29 @@ Fuente de referencia: https://github.com/godotengine/godot (consultar README, do
 ## Criterio de aceptación
 
 Prototipo ejecutable, matriz de equivalencias y decisión documentada; preservar la versión web.
+
+## Objetivo y alcance
+Prototipo nativo Godot, escenas, rendimiento y evaluación de migración desde el juego web; no migrar producción automáticamente.
+
+## Cuándo activar
+Solo prototipos; migrar requiere autorización expresa de Edgar.
+## Ampliación técnica
+Las skills `godot-*` cubren la API; aquí solo la decisión y sus métricas.
+## Errores habituales
+- Introducir Godot en el juego web.
+
+## Dependencias
+- Godot — repositorio accesible y licencia leída el 24-12-2026; no instalado.
+
+## Fuentes oficiales
+- https://github.com/godotengine/godot
+
+## Licencias
+- Texto y scripts de esta skill: propios del proyecto Misericordia Manager (privado, sin licencia de redistribución).
+- Godot: MIT.
+
+## Compatibilidad por agente
+- Responsable: Astra.
+- Claude Code: instalar en `.claude/skills/` (`node .agents/tools/install.mjs`).
+- Astra/Codex: lee `.agents/skills/` del repositorio; no probado en Astra desde este entorno.
+- Claude Web: subir la carpeta como skill; los scripts necesitan ejecución de código.

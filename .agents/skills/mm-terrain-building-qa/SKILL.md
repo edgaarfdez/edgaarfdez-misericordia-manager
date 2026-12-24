@@ -1,7 +1,13 @@
 ---
 name: mm-terrain-building-qa
-description: "Verificación de terreno, cimentaciones, puertas, escaleras, aceras y encuentros altimétricos. Priorizar datos cartográficos contrastados."
+description: 'Verificación de terreno, cimentaciones, puertas, escaleras, aceras y encuentros altimétricos. Priorizar datos cartográficos contrastados. Usar cuando: Edificios flotantes o enterrados, puertas y escaleras mal encajadas.'
+metadata:
+  category: cartografia
+  agents: claude,astra
+  version: 2.0.0
+  status: actualizada
 ---
+
 
 # mm-terrain-building-qa — Misericordia Manager
 
@@ -16,3 +22,31 @@ Guía propia del proyecto. Aplicar las reglas de AGENTS.md y las decisiones apro
 ## Evidencia y aceptación
 
 Mapa de incidencias, cotas antes/después, fuentes, capturas y pruebas de acceso; separar corregido, parcial y pendiente.
+
+## Objetivo y alcance
+Verificación de terreno, cimentaciones, puertas, escaleras, aceras y encuentros altimétricos. Priorizar datos cartográficos contrastados.
+
+## Cuándo activar
+Edificios flotantes o enterrados, puertas y escaleras mal encajadas.
+## Ampliación técnica
+1. Muestrear cota bajo cada arista de huella (no solo el centroide); tolerancia 5 cm en umbrales.
+2. Comparar con `alturas.json`, `rasantes292.mjs` y MDT del IGN.
+## Ejemplo en Misericordia Manager
+Zona protegida Misericordia–puente: no alterar rasantes sin encargo.
+## Errores habituales
+- Alargar cimientos para tapar el error.
+
+## Dependencias
+- Ninguna externa.
+
+## Fuentes oficiales
+- Código y decisiones del propio repositorio.
+
+## Licencias
+- Texto y scripts de esta skill: propios del proyecto Misericordia Manager (privado, sin licencia de redistribución).
+
+## Compatibilidad por agente
+- Responsable: Claude y Astra.
+- Claude Code: instalar en `.claude/skills/` (`node .agents/tools/install.mjs`).
+- Astra/Codex: lee `.agents/skills/` del repositorio; no probado en Astra desde este entorno.
+- Claude Web: subir la carpeta como skill; los scripts necesitan ejecución de código.

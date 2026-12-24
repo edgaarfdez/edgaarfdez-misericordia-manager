@@ -1,7 +1,13 @@
 ---
 name: mm-blendergis-cartography
-description: "Importar MDT y cartografía real de Viveiro en Blender con BlenderGIS; preservar sistema de referencia y altimetría."
+description: 'Importar MDT y cartografía real de Viveiro en Blender con BlenderGIS; preservar sistema de referencia y altimetría. Usar cuando: Importar MDT u ortofoto en Blender.'
+metadata:
+  category: cartografia
+  agents: claude
+  version: 2.0.0
+  status: actualizada
 ---
+
 
 # BlenderGIS — Misericordia Manager
 
@@ -23,3 +29,29 @@ Fuente de referencia: https://github.com/domlysz/BlenderGIS (consultar README, d
 ## Criterio de aceptación
 
 Escena georreferenciada y tabla de discrepancias con fuente de cada cota.
+
+## Objetivo y alcance
+Importar MDT y cartografía real de Viveiro en Blender con BlenderGIS; preservar sistema de referencia y altimetría.
+
+## Cuándo activar
+Importar MDT u ortofoto en Blender.
+## Ampliación técnica
+Trabajar en ETRS89 / UTM 29N (EPSG:25829) con origen local y registrar el desplazamiento; comprobar compatibilidad del addon con Blender 5.x antes de instalar.
+## Errores habituales
+- Mezclar alturas elipsoidales y ortométricas.
+
+## Dependencias
+- BlenderGIS — repositorio accesible y licencia leída el 24-12-2026; no instalado.
+
+## Fuentes oficiales
+- https://github.com/domlysz/BlenderGIS
+
+## Licencias
+- Texto y scripts de esta skill: propios del proyecto Misericordia Manager (privado, sin licencia de redistribución).
+- BlenderGIS: GPL-3.0.
+
+## Compatibilidad por agente
+- Responsable: Claude.
+- Claude Code: instalar en `.claude/skills/` (`node .agents/tools/install.mjs`).
+- Astra/Codex: lee `.agents/skills/` del repositorio; no probado en Astra desde este entorno.
+- Claude Web: subir la carpeta como skill; los scripts necesitan ejecución de código.

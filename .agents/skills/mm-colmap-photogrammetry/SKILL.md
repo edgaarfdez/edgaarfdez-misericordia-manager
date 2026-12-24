@@ -1,7 +1,13 @@
 ---
 name: mm-colmap-photogrammetry
-description: "Fotogrametría multivista COLMAP para patrimonio, capilla y tronos a partir de imágenes autorizadas."
+description: 'Fotogrametría multivista COLMAP para patrimonio, capilla y tronos a partir de imágenes autorizadas. Usar cuando: Cobertura multivista suficiente.'
+metadata:
+  category: patrimonio
+  agents: claude
+  version: 2.0.0
+  status: actualizada
 ---
+
 
 # COLMAP — Misericordia Manager
 
@@ -23,3 +29,29 @@ Fuente de referencia: https://github.com/colmap/colmap (consultar README, docume
 ## Criterio de aceptación
 
 Datos de reconstrucción, informe de escala e incertidumbre; no inventar caras, ornamentos ni partes ocultas.
+
+## Objetivo y alcance
+Fotogrametría multivista COLMAP para patrimonio, capilla y tronos a partir de imágenes autorizadas.
+
+## Cuándo activar
+Cobertura multivista suficiente.
+## Ampliación técnica
+Solape ≥60 %, luz constante; reflejos de dorados y vidrio fallan: completar a mano. Sin CUDA la reconstrucción densa no está disponible en la vía estándar; probar `pycolmap` para poses.
+## Errores habituales
+- Escalar sin medida conocida.
+
+## Dependencias
+- COLMAP — repositorio accesible y licencia leída el 24-12-2026.
+
+## Fuentes oficiales
+- https://github.com/colmap/colmap
+
+## Licencias
+- Texto y scripts de esta skill: propios del proyecto Misericordia Manager (privado, sin licencia de redistribución).
+- COLMAP: BSD.
+
+## Compatibilidad por agente
+- Responsable: Claude.
+- Claude Code: instalar en `.claude/skills/` (`node .agents/tools/install.mjs`).
+- Astra/Codex: lee `.agents/skills/` del repositorio; no probado en Astra desde este entorno.
+- Claude Web: subir la carpeta como skill; los scripts necesitan ejecución de código.
