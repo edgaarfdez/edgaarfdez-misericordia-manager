@@ -28,8 +28,9 @@ Comprimir la carpeta de una skill y subirla desde la configuración de skills. N
 
 ## Actualizar y validar
 ```bash
-python3 tools/registry.py && python3 tools/docs.py
-npm test
+python3 tools/registry.py   # valida y regenera índice y registro
+npm test                    # pruebas; escribe tools/out/resultados.json
+python3 tools/docs.py       # informes (necesita los dos pasos anteriores)
 ```
 Medición del juego: `MM_JUEGO=ruta/Misericordia.html CHROMIUM=ruta/chromium npm test`.
 Para terceros, comparar con el commit fijado en su `UPSTREAM.md` antes de actualizar.

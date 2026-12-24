@@ -84,5 +84,6 @@ for r in reg: lic.setdefault((r['origin'].split('@')[0], r['license']), []).appe
 w('LICENSES.md', '# Licencias\n\nLos textos originales se conservan dentro de cada carpeta de tercero. Las propias son del proyecto y privadas; el repositorio es público, así que conviene que Edgar decida una licencia explícita.\n\n| Origen | Licencia | Skills |\n|---|---|---|\n' + ''.join(f'| {o} | {l} | {len(v)}: {", ".join(v)} |\n' for (o, l), v in sorted(lic.items())) + '\nLicencias de paquetes y herramientas: ver `DEPENDENCIES.md`.\n')
 print(len(reg), 'skills;', len(fallos), 'fallos;', len(avisos), 'avisos;', cnt, 'alias', sum(r['alias'] for r in reg))
 for x in fallos + avisos: print(' ', x)
+os.makedirs(f'{A}/tools/out', exist_ok=True)
 json.dump({'fallos': fallos, 'avisos': avisos}, open(f'{A}/tools/out/validacion.json', 'w'), ensure_ascii=False)
 sys.exit(1 if fallos else 0)
