@@ -1,0 +1,329 @@
+{
+ "sistema": "mm; X derecha del espectador, -Y frente, Z arriba; origen en el centro de los puntos",
+ "escala": "SUPUESTA: 56 mm entre pupilas en este sistema",
+ "a_modelo": "X_m = ((X_mm - b0)/k + a0)/1000",
+ "k": 0.9442207566333831,
+ "a0": [
+  -9.49862637588637,
+  -137.12079263012245,
+  1455.3957100595662
+ ],
+ "b0": [
+  0.8510394172596853,
+  -3.7640444582749386,
+  -1.8155811123506445
+ ],
+ "error_reproyeccion": "mediana 2,36 px; p90 7,0 px",
+ "camaras": {
+  "A": {
+   "foto": "CLEMENCIA3.JPG (blog, 18-06-2013)",
+   "recorte_px": [
+    908,
+    1210
+   ],
+   "rotacion_mundo_a_camara": [
+    [
+     0.971244,
+     -0.237956,
+     -0.007833
+    ],
+    [
+     -0.05539,
+     -0.257834,
+     0.9646
+    ],
+    [
+     -0.231552,
+     -0.936429,
+     -0.2636
+    ]
+   ],
+   "focal_px": 14846.9,
+   "punto_principal_px": [
+    548.5,
+    579.7
+   ],
+   "distancia_mm": 2361.8,
+   "px_por_mm": 6.286
+  },
+  "B": {
+   "foto": "CLEMENCIA5.JPG (blog, 2013)",
+   "recorte_px": [
+    908,
+    1210
+   ],
+   "rotacion_mundo_a_camara": [
+    [
+     0.824247,
+     -0.555435,
+     0.110042
+    ],
+    [
+     -0.276412,
+     -0.225082,
+     0.93431
+    ],
+    [
+     -0.49418,
+     -0.800519,
+     -0.339052
+    ]
+   ],
+   "focal_px": 9172.3,
+   "punto_principal_px": [
+    554.5,
+    594.4
+   ],
+   "distancia_mm": 1633.4,
+   "px_por_mm": 5.615
+  },
+  "C": {
+   "foto": "L1040859.JPG (blog, 15-09-2010)",
+   "recorte_px": [
+    908,
+    1210
+   ],
+   "rotacion_mundo_a_camara": [
+    [
+     0.921213,
+     -0.388751,
+     -0.015435
+    ],
+    [
+     -0.162576,
+     -0.42069,
+     0.892518
+    ],
+    [
+     -0.353461,
+     -0.81969,
+     -0.450747
+    ]
+   ],
+   "focal_px": 9029.3,
+   "punto_principal_px": [
+    445.8,
+    468.2
+   ],
+   "distancia_mm": 1800.3,
+   "px_por_mm": 5.015
+  },
+  "D": {
+   "foto": "Hebrea 2012 (3) (blog, 04-02-2012)",
+   "recorte_px": [
+    908,
+    1210
+   ],
+   "rotacion_mundo_a_camara": [
+    [
+     0.537134,
+     -0.843337,
+     -0.016419
+    ],
+    [
+     -0.253451,
+     -0.179932,
+     0.950467
+    ],
+    [
+     -0.804518,
+     -0.506366,
+     -0.310392
+    ]
+   ],
+   "focal_px": 10331.1,
+   "punto_principal_px": [
+    607.9,
+    691.8
+   ],
+   "distancia_mm": 1776.5,
+   "px_por_mm": 5.816
+  },
+  "G": {
+   "foto": "DSC_0051 (blog, 31-01-2010)",
+   "recorte_px": [
+    908,
+    1210
+   ],
+   "rotacion_mundo_a_camara": [
+    [
+     0.962491,
+     -0.270335,
+     -0.023017
+    ],
+    [
+     0.044007,
+     0.071843,
+     0.996445
+    ],
+    [
+     -0.26772,
+     -0.960082,
+     0.081045
+    ]
+   ],
+   "focal_px": 13246.5,
+   "punto_principal_px": [
+    482.2,
+    628.7
+   ],
+   "distancia_mm": 1935.8,
+   "px_por_mm": 6.843
+  },
+  "R": {
+   "foto": "clemencia-rostro.jpg (web oficial)",
+   "recorte_px": [
+    900,
+    1200
+   ],
+   "rotacion_mundo_a_camara": [
+    [
+     0.800044,
+     0.599937,
+     0.002495
+    ],
+    [
+     0.406866,
+     -0.545621,
+     0.732638
+    ],
+    [
+     0.440898,
+     -0.585127,
+     -0.680614
+    ]
+   ],
+   "focal_px": 9751.4,
+   "punto_principal_px": [
+    306.7,
+    564.5
+   ],
+   "distancia_mm": 1677.1,
+   "px_por_mm": 5.814
+  },
+  "E": {
+   "foto": "cartel procesión extraordinaria (blog, 29-11-2015)",
+   "recorte_px": [
+    908,
+    1210
+   ],
+   "rotacion_mundo_a_camara": [
+    [
+     0.296413,
+     -0.916554,
+     0.268454
+    ],
+    [
+     -0.386489,
+     0.141927,
+     0.911308
+    ],
+    [
+     -0.873364,
+     -0.373878,
+     -0.312169
+    ]
+   ],
+   "focal_px": 14182.7,
+   "punto_principal_px": [
+    649.6,
+    639.9
+   ],
+   "distancia_mm": 2278.1,
+   "px_por_mm": 6.226
+  },
+  "H": {
+   "foto": "DSC_0041 (blog, 22-02-2010)",
+   "recorte_px": [
+    908,
+    1210
+   ],
+   "rotacion_mundo_a_camara": [
+    [
+     0.993765,
+     0.10936,
+     -0.021724
+    ],
+    [
+     0.04025,
+     -0.170168,
+     0.984593
+    ],
+    [
+     0.103978,
+     -0.979328,
+     -0.173508
+    ]
+   ],
+   "focal_px": 10809.1,
+   "punto_principal_px": [
+    229.5,
+    632.6
+   ],
+   "distancia_mm": 1397.8,
+   "px_por_mm": 7.733
+  },
+  "P5": {
+   "foto": "MSC03294 (María Simón, 2026)",
+   "recorte_px": [
+    800,
+    1160
+   ],
+   "rotacion_mundo_a_camara": [
+    [
+     0.917047,
+     0.39876,
+     -0.004039
+    ],
+    [
+     0.126432,
+     -0.281125,
+     0.951306
+    ],
+    [
+     0.378207,
+     -0.872903,
+     -0.30822
+    ]
+   ],
+   "focal_px": 9588.0,
+   "punto_principal_px": [
+    327.9,
+    434.7
+   ],
+   "distancia_mm": 2055.5,
+   "px_por_mm": 4.665
+  },
+  "F": {
+   "foto": "Hebrea 2012 (1) (blog, 2012)",
+   "recorte_px": [
+    908,
+    1210
+   ],
+   "rotacion_mundo_a_camara": [
+    [
+     1.0,
+     -1.5e-05,
+     5.4e-05
+    ],
+    [
+     -5.6e-05,
+     -0.272743,
+     0.962087
+    ],
+    [
+     0.0,
+     -0.962087,
+     -0.272743
+    ]
+   ],
+   "focal_px": 15145.2,
+   "punto_principal_px": [
+    449.6,
+    689.6
+   ],
+   "distancia_mm": 2423.2,
+   "px_por_mm": 6.25
+  }
+ }
+}

@@ -1,0 +1,275 @@
+{
+ "retablo-imagineria": {
+  "maestro": {
+   "triangulos": 2323146,
+   "objetos": 38,
+   "materiales": 4,
+   "bytes_glb": 14670720,
+   "bytes_blend": 56867134
+  },
+  "caja_m": {
+   "min_xyz_blender": [
+    -1.8650000095367432,
+    -0.8600000143051147,
+    2.11899995803833
+   ],
+   "max_xyz_blender": [
+    1.8650000095367432,
+    -0.13500000536441803,
+    7.1479997634887695
+   ]
+  },
+  "LOD0": {
+   "triangulos_antes_de_reducir": 221215,
+   "triangulos": 135914,
+   "primitivas": 15,
+   "bytes": 6631436
+  },
+  "LOD1": {
+   "triangulos_antes_de_reducir": 99576,
+   "triangulos": 59902,
+   "primitivas": 15,
+   "bytes": 2955800
+  },
+  "LOD2": {
+   "triangulos_antes_de_reducir": 99576,
+   "triangulos": 25376,
+   "primitivas": 15,
+   "bytes": 1502432
+  }
+ },
+ "retablo": {
+  "maestro": {
+   "triangulos": 929264,
+   "objetos": 26,
+   "materiales": 9,
+   "bytes_glb": 8080172,
+   "bytes_blend": 20619700
+  },
+  "caja_m": {
+   "min_xyz_blender": [
+    -2.0480000972747803,
+    -0.8109999895095825,
+    0.9470000267028809
+   ],
+   "max_xyz_blender": [
+    2.0480000972747803,
+    0.010999999940395355,
+    6.139999866485596
+   ]
+  },
+  "LOD0": {
+   "triangulos_antes_de_reducir": 338992,
+   "triangulos": 133979,
+   "primitivas": 18,
+   "bytes": 6641192
+  },
+  "LOD1": {
+   "triangulos_antes_de_reducir": 108276,
+   "triangulos": 55892,
+   "primitivas": 18,
+   "bytes": 2887920
+  },
+  "LOD2": {
+   "triangulos_antes_de_reducir": 64736,
+   "triangulos": 21538,
+   "primitivas": 18,
+   "bytes": 1241060
+  }
+ },
+ "peana-ecce-homo": {
+  "maestro": {
+   "triangulos": 472,
+   "objetos": 1,
+   "materiales": 6,
+   "bytes_glb": 254312,
+   "bytes_blend": 103727
+  },
+  "caja_m": {
+   "min_xyz_blender": [
+    -0.7200000286102295,
+    -0.3400000035762787,
+    0.0
+   ],
+   "max_xyz_blender": [
+    0.4399999976158142,
+    0.8399999737739563,
+    0.4399999976158142
+   ]
+  },
+  "LOD0": {
+   "triangulos_antes_de_reducir": 472,
+   "triangulos": 372,
+   "primitivas": 2,
+   "bytes": 79400
+  },
+  "LOD1": {
+   "triangulos_antes_de_reducir": 472,
+   "triangulos": 372,
+   "primitivas": 2,
+   "bytes": 37176
+  },
+  "LOD2": {
+   "triangulos_antes_de_reducir": 472,
+   "triangulos": 372,
+   "primitivas": 2,
+   "bytes": 23348
+  }
+ },
+ "peana-clemencia": {
+  "maestro": {
+   "triangulos": 140,
+   "objetos": 1,
+   "materiales": 6,
+   "bytes_glb": 1987464,
+   "bytes_blend": 98687
+  },
+  "caja_m": {
+   "min_xyz_blender": [
+    -0.5680000185966492,
+    -0.42800000309944153,
+    0.0
+   ],
+   "max_xyz_blender": [
+    0.5680000185966492,
+    0.4699999988079071,
+    0.9649999737739563
+   ]
+  },
+  "LOD0": {
+   "triangulos_antes_de_reducir": 140,
+   "triangulos": 138,
+   "primitivas": 4,
+   "bytes": 545008
+  },
+  "LOD1": {
+   "triangulos_antes_de_reducir": 140,
+   "triangulos": 138,
+   "primitivas": 4,
+   "bytes": 198772
+  },
+  "LOD2": {
+   "triangulos_antes_de_reducir": 140,
+   "triangulos": 138,
+   "primitivas": 4,
+   "bytes": 75744
+  }
+ },
+ "ecce-homo": {
+  "maestro": {
+   "triangulos": 1407398,
+   "objetos": 12,
+   "materiales": 9,
+   "bytes_glb": 9595716,
+   "bytes_blend": 34502482
+  },
+  "caja_m": {
+   "min_xyz_blender": [
+    -0.5379999876022339,
+    -0.15600000321865082,
+    0.0
+   ],
+   "max_xyz_blender": [
+    0.21799999475479126,
+    0.9229999780654907,
+    1.565000057220459
+   ]
+  },
+  "LOD0": {
+   "triangulos_antes_de_reducir": 210137,
+   "triangulos": 138615,
+   "primitivas": 10,
+   "bytes": 4794240
+  },
+  "LOD1": {
+   "triangulos_antes_de_reducir": 135731,
+   "triangulos": 48000,
+   "primitivas": 10,
+   "bytes": 1555836
+  },
+  "LOD2": {
+   "triangulos_antes_de_reducir": 39345,
+   "triangulos": 13993,
+   "primitivas": 10,
+   "bytes": 560112
+  }
+ },
+ "clemencia": {
+  "maestro": {
+   "triangulos": 496610,
+   "objetos": 16,
+   "materiales": 11,
+   "bytes_glb": 5125664,
+   "bytes_blend": 12786012
+  },
+  "caja_m": {
+   "min_xyz_blender": [
+    -0.49399998784065247,
+    -0.3889999985694885,
+    0.0
+   ],
+   "max_xyz_blender": [
+    0.49399998784065247,
+    0.4620000123977661,
+    1.8289999961853027
+   ]
+  },
+  "LOD0": {
+   "triangulos_antes_de_reducir": 161320,
+   "triangulos": 109986,
+   "primitivas": 19,
+   "bytes": 4345352
+  },
+  "LOD1": {
+   "triangulos_antes_de_reducir": 98292,
+   "triangulos": 41990,
+   "primitivas": 18,
+   "bytes": 1688640
+  },
+  "LOD2": {
+   "triangulos_antes_de_reducir": 35766,
+   "triangulos": 12938,
+   "primitivas": 18,
+   "bytes": 584536
+  }
+ },
+ "altar": {
+  "maestro": {
+   "triangulos": 167530,
+   "objetos": 24,
+   "materiales": 16,
+   "bytes_glb": 4742420,
+   "bytes_blend": 2804181
+  },
+  "caja_m": {
+   "min_xyz_blender": [
+    -2.6019999980926514,
+    -2.871999979019165,
+    -0.017999999225139618
+   ],
+   "max_xyz_blender": [
+    2.6019999980926514,
+    0.0,
+    2.059999942779541
+   ]
+  },
+  "LOD0": {
+   "triangulos_antes_de_reducir": 75800,
+   "triangulos": 74464,
+   "primitivas": 35,
+   "bytes": 3759100
+  },
+  "LOD1": {
+   "triangulos_antes_de_reducir": 28704,
+   "triangulos": 25983,
+   "primitivas": 35,
+   "bytes": 1399752
+  },
+  "LOD2": {
+   "triangulos_antes_de_reducir": 18224,
+   "triangulos": 7913,
+   "primitivas": 35,
+   "bytes": 530420
+  }
+ }
+}

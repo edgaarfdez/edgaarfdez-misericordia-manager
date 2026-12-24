@@ -1,0 +1,6 @@
+CAJA cabeza-maestra [-0.077 -0.158  1.35 ] [0.061 0.042 1.599]
+CAJA clemencia-exposicion [-0.494 -0.389  0.   ] [0.494 0.462 1.829]
+CAJA clemencia-primer-plano [-0.222 -0.215  1.125] [0.211 0.061 1.829]
+CAJA clemencia-LOD0 [-0.494 -0.388 -0.   ] [0.494 0.461 1.829]
+CAJA clemencia-LOD1 [-0.495 -0.388  0.   ] [0.495 0.461 1.829]
+CAJA clemencia-LOD2 [-0.498 -0.388 -0.   ] [0.498 0.462 1.829]

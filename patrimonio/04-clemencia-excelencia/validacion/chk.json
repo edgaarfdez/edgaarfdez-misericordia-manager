@@ -1,0 +1,35 @@
+{
+ "pares_caras_cruzadas": {
+  "Ojo_D": 170,
+  "Ojo_I": 175,
+  "Toca_Tul": 128,
+  "Dientes": 252
+ },
+ "globo_sobre_parpado": {
+  "Ojo_D": {
+   "vertices_dentro_del_globo": 0,
+   "max_mm": 0
+  },
+  "Ojo_I": {
+   "vertices_dentro_del_globo": 0,
+   "max_mm": 0
+  }
+ },
+ "tocado_dentro_de_talla": {
+  "n": 6,
+  "max_mm": 0.25
+ },
+ "malla": {
+  "vertices": 58772,
+  "caras": 58476,
+  "no_variedad": 0,
+  "bordes_abiertos": 596,
+  "caras_area_nula": 0,
+  "aristas_plegadas": 86,
+  "normales_contiguas": 0
+ },
+ "aristas_plegadas_en_piel_visible": 12,
+ "asimetria_mm": {
+  "max": 0.0
+ }
+}

@@ -1,0 +1,37 @@
+puntos: {'A': 8158, 'B': 3720, 'C': 4203, 'D': 5904, 'F': 5504, 'E': 8796, 'H': 7624, 'G': 5878, 'P1': 1606, 'I': 717, 'P2': 960, 'P3': 1004, 'P4': 790, 'P5': 2151, 'R': 3296}
+P2-P3 116
+A-B 70
+P2-P4 69
+P3-P4 47
+P1-P5 21
+A-F 17
+F-E 17
+F-R 17
+C-G 16
+F-H 16
+H-G 16
+P3-P5 16
+A-E 15
+A-G 15
+F-G 15
+P2-P5 15
+A-C 0
+A-D 0
+A-H 0
+A-P1 0
+A-I 0
+A-P2 0
+A-P3 0
+A-P4 0
+A-P5 0
+Reconstruction:
+	num_rigs = 3
+	num_cameras = 3
+	num_frames = 3
+	num_reg_frames = 3
+	num_images = 3
+	num_points3D = 52
+	num_observations = 148
+	mean_track_length = 2.84615
+	mean_observations_per_image = 49.3333
+	mean_reprojection_error = 1.0774
