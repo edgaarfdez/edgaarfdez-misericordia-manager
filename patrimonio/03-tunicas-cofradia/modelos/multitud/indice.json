@@ -1,0 +1,464 @@
+{
+ "penitente_izq": {
+  "LOD2": {
+   "archivo": "penitente_izq-LOD2.bin",
+   "vertices": 1168,
+   "triangulos": 2021,
+   "fotogramas": 24,
+   "duracion_s": 1.6,
+   "minimo": [
+    -0.40265,
+    -0.01887,
+    -0.389
+   ],
+   "maximo": [
+    0.53748,
+    2.28885,
+    0.64161
+   ],
+   "bloques": {
+    "indices_u16": [
+     0,
+     12126
+    ],
+    "uv_f32": [
+     12128,
+     9344
+    ],
+    "posicion_u16x4": [
+     21472,
+     224256
+    ],
+    "normal_i8x4": [
+     245728,
+     112128
+    ]
+   },
+   "atlas": "penitente_hachon-atlas.jpg",
+   "normal": "penitente_hachon-normal.jpg"
+  },
+  "LOD3": {
+   "archivo": "penitente_izq-LOD3.bin",
+   "vertices": 291,
+   "triangulos": 459,
+   "fotogramas": 24,
+   "duracion_s": 1.6,
+   "minimo": [
+    -0.40265,
+    -0.01304,
+    -0.389
+   ],
+   "maximo": [
+    0.52968,
+    2.28809,
+    0.64161
+   ],
+   "bloques": {
+    "indices_u16": [
+     0,
+     2754
+    ],
+    "color_u8x3": [
+     2756,
+     873
+    ],
+    "posicion_u16x4": [
+     3632,
+     55872
+    ],
+    "normal_i8x4": [
+     59504,
+     27936
+    ]
+   },
+   "atlas": null,
+   "normal": null
+  },
+  "velocidad_m_s": 0.525
+ },
+ "penitente_der": {
+  "LOD2": {
+   "archivo": "penitente_der-LOD2.bin",
+   "vertices": 1168,
+   "triangulos": 2021,
+   "fotogramas": 24,
+   "duracion_s": 1.6,
+   "minimo": [
+    -0.53748,
+    -0.01887,
+    -0.389
+   ],
+   "maximo": [
+    0.40886,
+    2.28885,
+    0.64161
+   ],
+   "bloques": {
+    "indices_u16": [
+     0,
+     12126
+    ],
+    "uv_f32": [
+     12128,
+     9344
+    ],
+    "posicion_u16x4": [
+     21472,
+     224256
+    ],
+    "normal_i8x4": [
+     245728,
+     112128
+    ]
+   },
+   "atlas": "penitente_hachon-atlas.jpg",
+   "normal": "penitente_hachon-normal.jpg"
+  },
+  "LOD3": {
+   "archivo": "penitente_der-LOD3.bin",
+   "vertices": 291,
+   "triangulos": 459,
+   "fotogramas": 24,
+   "duracion_s": 1.6,
+   "minimo": [
+    -0.52968,
+    -0.01304,
+    -0.389
+   ],
+   "maximo": [
+    0.40886,
+    2.28809,
+    0.64161
+   ],
+   "bloques": {
+    "indices_u16": [
+     0,
+     2754
+    ],
+    "color_u8x3": [
+     2756,
+     873
+    ],
+    "posicion_u16x4": [
+     3632,
+     55872
+    ],
+    "normal_i8x4": [
+     59504,
+     27936
+    ]
+   },
+   "atlas": null,
+   "normal": null
+  },
+  "velocidad_m_s": 0.525
+ },
+ "portador_izq": {
+  "LOD2": {
+   "archivo": "portador_izq-LOD2.bin",
+   "vertices": 1148,
+   "triangulos": 1993,
+   "fotogramas": 24,
+   "duracion_s": 1.6,
+   "minimo": [
+    -0.35513,
+    -0.01228,
+    -0.30362
+   ],
+   "maximo": [
+    0.36129,
+    1.75617,
+    0.44045
+   ],
+   "bloques": {
+    "indices_u16": [
+     0,
+     11958
+    ],
+    "uv_f32": [
+     11960,
+     9184
+    ],
+    "posicion_u16x4": [
+     21144,
+     220416
+    ],
+    "normal_i8x4": [
+     241560,
+     110208
+    ]
+   },
+   "atlas": "portador-atlas.jpg",
+   "normal": "portador-normal.jpg"
+  },
+  "LOD3": {
+   "archivo": "portador_izq-LOD3.bin",
+   "vertices": 293,
+   "triangulos": 460,
+   "fotogramas": 24,
+   "duracion_s": 1.6,
+   "minimo": [
+    -0.35513,
+    -0.00514,
+    -0.30362
+   ],
+   "maximo": [
+    0.36129,
+    1.74817,
+    0.42957
+   ],
+   "bloques": {
+    "indices_u16": [
+     0,
+     2760
+    ],
+    "color_u8x3": [
+     2760,
+     879
+    ],
+    "posicion_u16x4": [
+     3640,
+     56256
+    ],
+    "normal_i8x4": [
+     59896,
+     28128
+    ]
+   },
+   "atlas": null,
+   "normal": null
+  },
+  "velocidad_m_s": 0.325
+ },
+ "portador_der": {
+  "LOD2": {
+   "archivo": "portador_der-LOD2.bin",
+   "vertices": 1148,
+   "triangulos": 1993,
+   "fotogramas": 24,
+   "duracion_s": 1.6,
+   "minimo": [
+    -0.35513,
+    -0.01228,
+    -0.30362
+   ],
+   "maximo": [
+    0.36129,
+    1.75617,
+    0.44045
+   ],
+   "bloques": {
+    "indices_u16": [
+     0,
+     11958
+    ],
+    "uv_f32": [
+     11960,
+     9184
+    ],
+    "posicion_u16x4": [
+     21144,
+     220416
+    ],
+    "normal_i8x4": [
+     241560,
+     110208
+    ]
+   },
+   "atlas": "portador-atlas.jpg",
+   "normal": "portador-normal.jpg"
+  },
+  "LOD3": {
+   "archivo": "portador_der-LOD3.bin",
+   "vertices": 293,
+   "triangulos": 460,
+   "fotogramas": 24,
+   "duracion_s": 1.6,
+   "minimo": [
+    -0.35513,
+    -0.00514,
+    -0.30362
+   ],
+   "maximo": [
+    0.36129,
+    1.74817,
+    0.42957
+   ],
+   "bloques": {
+    "indices_u16": [
+     0,
+     2760
+    ],
+    "color_u8x3": [
+     2760,
+     879
+    ],
+    "posicion_u16x4": [
+     3640,
+     56256
+    ],
+    "normal_i8x4": [
+     59896,
+     28128
+    ]
+   },
+   "atlas": null,
+   "normal": null
+  },
+  "velocidad_m_s": 0.325
+ },
+ "capuz_negro": {
+  "LOD2": {
+   "archivo": "capuz_negro-LOD2.bin",
+   "vertices": 1136,
+   "triangulos": 1981,
+   "fotogramas": 24,
+   "duracion_s": 1.6,
+   "minimo": [
+    -0.40265,
+    -0.01887,
+    -0.389
+   ],
+   "maximo": [
+    0.40886,
+    1.75913,
+    0.52735
+   ],
+   "bloques": {
+    "indices_u16": [
+     0,
+     11886
+    ],
+    "uv_f32": [
+     11888,
+     9088
+    ],
+    "posicion_u16x4": [
+     20976,
+     218112
+    ],
+    "normal_i8x4": [
+     239088,
+     109056
+    ]
+   },
+   "atlas": "capuz_negro-atlas.jpg",
+   "normal": "capuz_negro-normal.jpg"
+  },
+  "LOD3": {
+   "archivo": "capuz_negro-LOD3.bin",
+   "vertices": 290,
+   "triangulos": 459,
+   "fotogramas": 24,
+   "duracion_s": 1.6,
+   "minimo": [
+    -0.40265,
+    -0.01104,
+    -0.389
+   ],
+   "maximo": [
+    0.40886,
+    1.75151,
+    0.52735
+   ],
+   "bloques": {
+    "indices_u16": [
+     0,
+     2754
+    ],
+    "color_u8x3": [
+     2756,
+     870
+    ],
+    "posicion_u16x4": [
+     3628,
+     55680
+    ],
+    "normal_i8x4": [
+     59308,
+     27840
+    ]
+   },
+   "atlas": null,
+   "normal": null
+  },
+  "velocidad_m_s": 0.525
+ },
+ "cruz_guia": {
+  "LOD2": {
+   "archivo": "cruz_guia-LOD2.bin",
+   "vertices": 1345,
+   "triangulos": 2321,
+   "fotogramas": 24,
+   "duracion_s": 1.6,
+   "minimo": [
+    -0.44804,
+    -0.01228,
+    -0.40305
+   ],
+   "maximo": [
+    0.41556,
+    1.75635,
+    0.44045
+   ],
+   "bloques": {
+    "indices_u16": [
+     0,
+     13926
+    ],
+    "uv_f32": [
+     13928,
+     10760
+    ],
+    "posicion_u16x4": [
+     24688,
+     258240
+    ],
+    "normal_i8x4": [
+     282928,
+     129120
+    ]
+   },
+   "atlas": "cruz_guia-atlas.jpg",
+   "normal": "cruz_guia-normal.jpg"
+  },
+  "LOD3": {
+   "archivo": "cruz_guia-LOD3.bin",
+   "vertices": 296,
+   "triangulos": 460,
+   "fotogramas": 24,
+   "duracion_s": 1.6,
+   "minimo": [
+    -0.42183,
+    -0.00348,
+    -0.34962
+   ],
+   "maximo": [
+    0.39987,
+    1.73531,
+    0.42957
+   ],
+   "bloques": {
+    "indices_u16": [
+     0,
+     2760
+    ],
+    "color_u8x3": [
+     2760,
+     888
+    ],
+    "posicion_u16x4": [
+     3648,
+     56832
+    ],
+    "normal_i8x4": [
+     60480,
+     28416
+    ]
+   },
+   "atlas": null,
+   "normal": null
+  },
+  "velocidad_m_s": 0.325
+ }
+}

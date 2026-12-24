@@ -1,0 +1,680 @@
+{
+ "hombre": {
+  "estatura_m": 1.76,
+  "LOD": {
+   "0": {
+    "KB": 2892,
+    "triangulos": {
+     "Tunica": 14976,
+     "Tunica_Bajo_Capa": 12160,
+     "Vivos": 2172,
+     "Botones": 1000,
+     "Cingulo": 2972,
+     "Capuz_Capirote": 8320,
+     "Cordon_Capirote": 960,
+     "Escudo_Capirote": 192,
+     "Capuz_Caido": 8320,
+     "Capuz_Negro": 8320,
+     "Cordon_Caido": 960,
+     "Cordon_Negro": 960,
+     "Escudo_Portador": 192,
+     "Capuz_Caido_Largo": 8320,
+     "Cordon_Caido_Largo": 960,
+     "Escudo_Portador_Capa": 192,
+     "Capa": 8064,
+     "Medalla": 48,
+     "Medalla_Cordon": 46,
+     "Guantes": 3199,
+     "Munecas": 608,
+     "Zapatos": 1272,
+     "Pantalon": 392,
+     "Rostro_Ojos": 2632,
+     "Ojos": 288,
+     "Hachon": 770,
+     "Llama": 224,
+     "Mecha": 20
+    },
+    "variantes": {
+     "penitente": 38983,
+     "penitente_hachon": 39997,
+     "penitente_medalla": 40091,
+     "portador": 38983,
+     "cruz_guia": 44231,
+     "capuz_negro": 38791
+    }
+   },
+   "1": {
+    "KB": 745,
+    "triangulos": {
+     "Tunica": 3744,
+     "Tunica_Bajo_Capa": 3040,
+     "Cingulo": 746,
+     "Capuz_Capirote": 2080,
+     "Cordon_Capirote": 320,
+     "Escudo_Capirote": 48,
+     "Capuz_Caido": 2080,
+     "Capuz_Negro": 2080,
+     "Cordon_Caido": 320,
+     "Cordon_Negro": 320,
+     "Escudo_Portador": 48,
+     "Capuz_Caido_Largo": 2080,
+     "Cordon_Caido_Largo": 320,
+     "Escudo_Portador_Capa": 48,
+     "Capa": 2016,
+     "Medalla": 4,
+     "Medalla_Cordon": 46,
+     "Guantes": 698,
+     "Munecas": 199,
+     "Zapatos": 392,
+     "Pantalon": 96,
+     "Hachon": 76,
+     "Llama": 56,
+     "Mecha": 20
+    },
+    "variantes": {
+     "penitente": 8323,
+     "penitente_hachon": 8475,
+     "penitente_medalla": 8525,
+     "portador": 8323,
+     "cruz_guia": 9635,
+     "capuz_negro": 8275
+    }
+   },
+   "2": {
+    "KB": 217,
+    "triangulos": {
+     "Tunica": 936,
+     "Tunica_Bajo_Capa": 760,
+     "Cingulo": 192,
+     "Capuz_Capirote": 520,
+     "Escudo_Capirote": 12,
+     "Capuz_Caido": 520,
+     "Capuz_Negro": 520,
+     "Escudo_Portador": 12,
+     "Capuz_Caido_Largo": 520,
+     "Escudo_Portador_Capa": 12,
+     "Capa": 504,
+     "Guantes": 143,
+     "Zapatos": 136,
+     "Pantalon": 48,
+     "Hachon": 12,
+     "Llama": 16
+    },
+    "variantes": {
+     "penitente": 1987,
+     "penitente_hachon": 2015,
+     "penitente_medalla": 2015,
+     "portador": 1987,
+     "cruz_guia": 2315,
+     "capuz_negro": 1975
+    }
+   }
+  },
+  "animaciones_KB": 600
+ },
+ "mujer": {
+  "estatura_m": 1.64,
+  "LOD": {
+   "0": {
+    "KB": 2891,
+    "triangulos": {
+     "Tunica": 14976,
+     "Tunica_Bajo_Capa": 12160,
+     "Vivos": 2172,
+     "Botones": 960,
+     "Cingulo": 2972,
+     "Capuz_Capirote": 8320,
+     "Cordon_Capirote": 960,
+     "Escudo_Capirote": 192,
+     "Capuz_Caido": 8320,
+     "Capuz_Negro": 8320,
+     "Cordon_Caido": 960,
+     "Cordon_Negro": 960,
+     "Escudo_Portador": 192,
+     "Capuz_Caido_Largo": 8320,
+     "Cordon_Caido_Largo": 960,
+     "Escudo_Portador_Capa": 192,
+     "Capa": 8064,
+     "Medalla": 48,
+     "Medalla_Cordon": 46,
+     "Guantes": 3199,
+     "Munecas": 608,
+     "Zapatos": 1272,
+     "Pantalon": 392,
+     "Rostro_Ojos": 2604,
+     "Ojos": 288,
+     "Hachon": 770,
+     "Llama": 224,
+     "Mecha": 20
+    },
+    "variantes": {
+     "penitente": 38915,
+     "penitente_hachon": 39929,
+     "penitente_medalla": 40023,
+     "portador": 38915,
+     "cruz_guia": 44163,
+     "capuz_negro": 38723
+    }
+   },
+   "1": {
+    "KB": 746,
+    "triangulos": {
+     "Tunica": 3744,
+     "Tunica_Bajo_Capa": 3040,
+     "Cingulo": 746,
+     "Capuz_Capirote": 2080,
+     "Cordon_Capirote": 320,
+     "Escudo_Capirote": 48,
+     "Capuz_Caido": 2080,
+     "Capuz_Negro": 2080,
+     "Cordon_Caido": 320,
+     "Cordon_Negro": 320,
+     "Escudo_Portador": 48,
+     "Capuz_Caido_Largo": 2080,
+     "Cordon_Caido_Largo": 320,
+     "Escudo_Portador_Capa": 48,
+     "Capa": 2016,
+     "Medalla": 4,
+     "Medalla_Cordon": 46,
+     "Guantes": 697,
+     "Munecas": 199,
+     "Zapatos": 392,
+     "Pantalon": 96,
+     "Hachon": 76,
+     "Llama": 56,
+     "Mecha": 20
+    },
+    "variantes": {
+     "penitente": 8322,
+     "penitente_hachon": 8474,
+     "penitente_medalla": 8524,
+     "portador": 8322,
+     "cruz_guia": 9634,
+     "capuz_negro": 8274
+    }
+   },
+   "2": {
+    "KB": 217,
+    "triangulos": {
+     "Tunica": 936,
+     "Tunica_Bajo_Capa": 760,
+     "Cingulo": 192,
+     "Capuz_Capirote": 520,
+     "Escudo_Capirote": 12,
+     "Capuz_Caido": 520,
+     "Capuz_Negro": 520,
+     "Escudo_Portador": 12,
+     "Capuz_Caido_Largo": 520,
+     "Escudo_Portador_Capa": 12,
+     "Capa": 504,
+     "Guantes": 140,
+     "Zapatos": 136,
+     "Pantalon": 48,
+     "Hachon": 12,
+     "Llama": 16
+    },
+    "variantes": {
+     "penitente": 1984,
+     "penitente_hachon": 2012,
+     "penitente_medalla": 2012,
+     "portador": 1984,
+     "cruz_guia": 2312,
+     "capuz_negro": 1972
+    }
+   }
+  },
+  "animaciones_KB": 635
+ },
+ "robusto": {
+  "estatura_m": 1.78,
+  "LOD": {
+   "0": {
+    "KB": 2893,
+    "triangulos": {
+     "Tunica": 14976,
+     "Tunica_Bajo_Capa": 12160,
+     "Vivos": 2172,
+     "Botones": 1000,
+     "Cingulo": 2972,
+     "Capuz_Capirote": 8320,
+     "Cordon_Capirote": 960,
+     "Escudo_Capirote": 192,
+     "Capuz_Caido": 8320,
+     "Capuz_Negro": 8320,
+     "Cordon_Caido": 960,
+     "Cordon_Negro": 960,
+     "Escudo_Portador": 192,
+     "Capuz_Caido_Largo": 8320,
+     "Cordon_Caido_Largo": 960,
+     "Escudo_Portador_Capa": 192,
+     "Capa": 8064,
+     "Medalla": 48,
+     "Medalla_Cordon": 46,
+     "Guantes": 3200,
+     "Munecas": 608,
+     "Zapatos": 1272,
+     "Pantalon": 392,
+     "Rostro_Ojos": 2624,
+     "Ojos": 288,
+     "Hachon": 770,
+     "Llama": 224,
+     "Mecha": 20
+    },
+    "variantes": {
+     "penitente": 38976,
+     "penitente_hachon": 39990,
+     "penitente_medalla": 40084,
+     "portador": 38976,
+     "cruz_guia": 44224,
+     "capuz_negro": 38784
+    }
+   },
+   "1": {
+    "KB": 746,
+    "triangulos": {
+     "Tunica": 3744,
+     "Tunica_Bajo_Capa": 3040,
+     "Cingulo": 746,
+     "Capuz_Capirote": 2080,
+     "Cordon_Capirote": 320,
+     "Escudo_Capirote": 48,
+     "Capuz_Caido": 2080,
+     "Capuz_Negro": 2080,
+     "Cordon_Caido": 320,
+     "Cordon_Negro": 320,
+     "Escudo_Portador": 48,
+     "Capuz_Caido_Largo": 2080,
+     "Cordon_Caido_Largo": 320,
+     "Escudo_Portador_Capa": 48,
+     "Capa": 2016,
+     "Medalla": 4,
+     "Medalla_Cordon": 46,
+     "Guantes": 698,
+     "Munecas": 199,
+     "Zapatos": 392,
+     "Pantalon": 96,
+     "Hachon": 76,
+     "Llama": 56,
+     "Mecha": 20
+    },
+    "variantes": {
+     "penitente": 8323,
+     "penitente_hachon": 8475,
+     "penitente_medalla": 8525,
+     "portador": 8323,
+     "cruz_guia": 9635,
+     "capuz_negro": 8275
+    }
+   },
+   "2": {
+    "KB": 217,
+    "triangulos": {
+     "Tunica": 936,
+     "Tunica_Bajo_Capa": 760,
+     "Cingulo": 192,
+     "Capuz_Capirote": 520,
+     "Escudo_Capirote": 12,
+     "Capuz_Caido": 520,
+     "Capuz_Negro": 520,
+     "Escudo_Portador": 12,
+     "Capuz_Caido_Largo": 520,
+     "Escudo_Portador_Capa": 12,
+     "Capa": 504,
+     "Guantes": 147,
+     "Zapatos": 136,
+     "Pantalon": 48,
+     "Hachon": 12,
+     "Llama": 16
+    },
+    "variantes": {
+     "penitente": 1991,
+     "penitente_hachon": 2019,
+     "penitente_medalla": 2019,
+     "portador": 1991,
+     "cruz_guia": 2319,
+     "capuz_negro": 1979
+    }
+   }
+  },
+  "animaciones_KB": 616
+ },
+ "mayor": {
+  "estatura_m": 1.68,
+  "LOD": {
+   "0": {
+    "KB": 2892,
+    "triangulos": {
+     "Tunica": 14976,
+     "Tunica_Bajo_Capa": 12160,
+     "Vivos": 2172,
+     "Botones": 960,
+     "Cingulo": 2972,
+     "Capuz_Capirote": 8320,
+     "Cordon_Capirote": 960,
+     "Escudo_Capirote": 192,
+     "Capuz_Caido": 8320,
+     "Capuz_Negro": 8320,
+     "Cordon_Caido": 960,
+     "Cordon_Negro": 960,
+     "Escudo_Portador": 192,
+     "Capuz_Caido_Largo": 8320,
+     "Cordon_Caido_Largo": 960,
+     "Escudo_Portador_Capa": 192,
+     "Capa": 8064,
+     "Medalla": 48,
+     "Medalla_Cordon": 46,
+     "Guantes": 3199,
+     "Munecas": 608,
+     "Zapatos": 1272,
+     "Pantalon": 392,
+     "Rostro_Ojos": 2648,
+     "Ojos": 288,
+     "Hachon": 770,
+     "Llama": 224,
+     "Mecha": 20
+    },
+    "variantes": {
+     "penitente": 38959,
+     "penitente_hachon": 39973,
+     "penitente_medalla": 40067,
+     "portador": 38959,
+     "cruz_guia": 44207,
+     "capuz_negro": 38767
+    }
+   },
+   "1": {
+    "KB": 746,
+    "triangulos": {
+     "Tunica": 3744,
+     "Tunica_Bajo_Capa": 3040,
+     "Cingulo": 746,
+     "Capuz_Capirote": 2080,
+     "Cordon_Capirote": 320,
+     "Escudo_Capirote": 48,
+     "Capuz_Caido": 2080,
+     "Capuz_Negro": 2080,
+     "Cordon_Caido": 320,
+     "Cordon_Negro": 320,
+     "Escudo_Portador": 48,
+     "Capuz_Caido_Largo": 2080,
+     "Cordon_Caido_Largo": 320,
+     "Escudo_Portador_Capa": 48,
+     "Capa": 2016,
+     "Medalla": 4,
+     "Medalla_Cordon": 46,
+     "Guantes": 699,
+     "Munecas": 199,
+     "Zapatos": 392,
+     "Pantalon": 96,
+     "Hachon": 76,
+     "Llama": 56,
+     "Mecha": 20
+    },
+    "variantes": {
+     "penitente": 8324,
+     "penitente_hachon": 8476,
+     "penitente_medalla": 8526,
+     "portador": 8324,
+     "cruz_guia": 9636,
+     "capuz_negro": 8276
+    }
+   },
+   "2": {
+    "KB": 217,
+    "triangulos": {
+     "Tunica": 936,
+     "Tunica_Bajo_Capa": 760,
+     "Cingulo": 192,
+     "Capuz_Capirote": 520,
+     "Escudo_Capirote": 12,
+     "Capuz_Caido": 520,
+     "Capuz_Negro": 520,
+     "Escudo_Portador": 12,
+     "Capuz_Caido_Largo": 520,
+     "Escudo_Portador_Capa": 12,
+     "Capa": 504,
+     "Guantes": 146,
+     "Zapatos": 136,
+     "Pantalon": 48,
+     "Hachon": 12,
+     "Llama": 16
+    },
+    "variantes": {
+     "penitente": 1990,
+     "penitente_hachon": 2018,
+     "penitente_medalla": 2018,
+     "portador": 1990,
+     "cruz_guia": 2318,
+     "capuz_negro": 1978
+    }
+   }
+  },
+  "animaciones_KB": 616
+ },
+ "adolescente": {
+  "estatura_m": 1.6,
+  "LOD": {
+   "0": {
+    "KB": 2889,
+    "triangulos": {
+     "Tunica": 14976,
+     "Tunica_Bajo_Capa": 12160,
+     "Vivos": 2172,
+     "Botones": 920,
+     "Cingulo": 2972,
+     "Capuz_Capirote": 8320,
+     "Cordon_Capirote": 960,
+     "Escudo_Capirote": 192,
+     "Capuz_Caido": 8320,
+     "Capuz_Negro": 8320,
+     "Cordon_Caido": 960,
+     "Cordon_Negro": 960,
+     "Escudo_Portador": 192,
+     "Capuz_Caido_Largo": 8320,
+     "Cordon_Caido_Largo": 960,
+     "Escudo_Portador_Capa": 192,
+     "Capa": 8064,
+     "Medalla": 48,
+     "Medalla_Cordon": 46,
+     "Guantes": 3198,
+     "Munecas": 608,
+     "Zapatos": 1272,
+     "Pantalon": 392,
+     "Rostro_Ojos": 2596,
+     "Ojos": 288,
+     "Hachon": 770,
+     "Llama": 224,
+     "Mecha": 20
+    },
+    "variantes": {
+     "penitente": 38866,
+     "penitente_hachon": 39880,
+     "penitente_medalla": 39974,
+     "portador": 38866,
+     "cruz_guia": 44114,
+     "capuz_negro": 38674
+    }
+   },
+   "1": {
+    "KB": 746,
+    "triangulos": {
+     "Tunica": 3744,
+     "Tunica_Bajo_Capa": 3040,
+     "Cingulo": 746,
+     "Capuz_Capirote": 2080,
+     "Cordon_Capirote": 320,
+     "Escudo_Capirote": 48,
+     "Capuz_Caido": 2080,
+     "Capuz_Negro": 2080,
+     "Cordon_Caido": 320,
+     "Cordon_Negro": 320,
+     "Escudo_Portador": 48,
+     "Capuz_Caido_Largo": 2080,
+     "Cordon_Caido_Largo": 320,
+     "Escudo_Portador_Capa": 48,
+     "Capa": 2016,
+     "Medalla": 4,
+     "Medalla_Cordon": 46,
+     "Guantes": 697,
+     "Munecas": 199,
+     "Zapatos": 392,
+     "Pantalon": 96,
+     "Hachon": 76,
+     "Llama": 56,
+     "Mecha": 20
+    },
+    "variantes": {
+     "penitente": 8322,
+     "penitente_hachon": 8474,
+     "penitente_medalla": 8524,
+     "portador": 8322,
+     "cruz_guia": 9634,
+     "capuz_negro": 8274
+    }
+   },
+   "2": {
+    "KB": 217,
+    "triangulos": {
+     "Tunica": 936,
+     "Tunica_Bajo_Capa": 760,
+     "Cingulo": 192,
+     "Capuz_Capirote": 520,
+     "Escudo_Capirote": 12,
+     "Capuz_Caido": 520,
+     "Capuz_Negro": 520,
+     "Escudo_Portador": 12,
+     "Capuz_Caido_Largo": 520,
+     "Escudo_Portador_Capa": 12,
+     "Capa": 504,
+     "Guantes": 145,
+     "Zapatos": 136,
+     "Pantalon": 48,
+     "Hachon": 12,
+     "Llama": 16
+    },
+    "variantes": {
+     "penitente": 1989,
+     "penitente_hachon": 2017,
+     "penitente_medalla": 2017,
+     "portador": 1989,
+     "cruz_guia": 2317,
+     "capuz_negro": 1977
+    }
+   }
+  },
+  "animaciones_KB": 636
+ },
+ "nino": {
+  "estatura_m": 1.32,
+  "LOD": {
+   "0": {
+    "KB": 2887,
+    "triangulos": {
+     "Tunica": 14976,
+     "Tunica_Bajo_Capa": 12160,
+     "Vivos": 2172,
+     "Botones": 840,
+     "Cingulo": 2972,
+     "Capuz_Capirote": 8320,
+     "Cordon_Capirote": 960,
+     "Escudo_Capirote": 192,
+     "Capuz_Caido": 8320,
+     "Capuz_Negro": 8320,
+     "Cordon_Caido": 960,
+     "Cordon_Negro": 960,
+     "Escudo_Portador": 192,
+     "Capuz_Caido_Largo": 8320,
+     "Cordon_Caido_Largo": 960,
+     "Escudo_Portador_Capa": 192,
+     "Capa": 8064,
+     "Medalla": 48,
+     "Medalla_Cordon": 46,
+     "Guantes": 3200,
+     "Munecas": 608,
+     "Zapatos": 1272,
+     "Pantalon": 392,
+     "Rostro_Ojos": 2628,
+     "Ojos": 288,
+     "Hachon": 770,
+     "Llama": 224,
+     "Mecha": 20
+    },
+    "variantes": {
+     "penitente": 38820,
+     "penitente_hachon": 39834,
+     "penitente_medalla": 39928,
+     "portador": 38820,
+     "cruz_guia": 44068,
+     "capuz_negro": 38628
+    }
+   },
+   "1": {
+    "KB": 746,
+    "triangulos": {
+     "Tunica": 3744,
+     "Tunica_Bajo_Capa": 3040,
+     "Cingulo": 746,
+     "Capuz_Capirote": 2080,
+     "Cordon_Capirote": 320,
+     "Escudo_Capirote": 48,
+     "Capuz_Caido": 2080,
+     "Capuz_Negro": 2080,
+     "Cordon_Caido": 320,
+     "Cordon_Negro": 320,
+     "Escudo_Portador": 48,
+     "Capuz_Caido_Largo": 2080,
+     "Cordon_Caido_Largo": 320,
+     "Escudo_Portador_Capa": 48,
+     "Capa": 2016,
+     "Medalla": 4,
+     "Medalla_Cordon": 46,
+     "Guantes": 698,
+     "Munecas": 200,
+     "Zapatos": 392,
+     "Pantalon": 96,
+     "Hachon": 76,
+     "Llama": 56,
+     "Mecha": 20
+    },
+    "variantes": {
+     "penitente": 8324,
+     "penitente_hachon": 8476,
+     "penitente_medalla": 8526,
+     "portador": 8324,
+     "cruz_guia": 9636,
+     "capuz_negro": 8276
+    }
+   },
+   "2": {
+    "KB": 217,
+    "triangulos": {
+     "Tunica": 936,
+     "Tunica_Bajo_Capa": 760,
+     "Cingulo": 192,
+     "Capuz_Capirote": 520,
+     "Escudo_Capirote": 12,
+     "Capuz_Caido": 520,
+     "Capuz_Negro": 520,
+     "Escudo_Portador": 12,
+     "Capuz_Caido_Largo": 520,
+     "Escudo_Portador_Capa": 12,
+     "Capa": 504,
+     "Guantes": 144,
+     "Zapatos": 136,
+     "Pantalon": 48,
+     "Hachon": 12,
+     "Llama": 16
+    },
+    "variantes": {
+     "penitente": 1988,
+     "penitente_hachon": 2016,
+     "penitente_medalla": 2016,
+     "portador": 1988,
+     "cruz_guia": 2316,
+     "capuz_negro": 1976
+    }
+   }
+  },
+  "animaciones_KB": 636
+ }
+}
