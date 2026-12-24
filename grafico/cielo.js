@@ -59,7 +59,7 @@ export function crearCielo(renderer,scene,sol1,sol2,hemi){
   renderer.toneMapping=T.NoToneMapping;renderer.clippingPlanes=[]
   lente.update(renderer,aux);env=pmrem.fromCubemap(cubo.texture,env)
   renderer.toneMapping=tono;renderer.clippingPlanes=planos;renderer.setRenderTarget(destino)
-  scene.environment=env.texture;return true
+  scene.environment=env.texture;scene.environmentIntensity=1.30;return true // rebotes entre fachadas que un solo entorno no contiene
  }
  const dir=new T.Vector3(),dl=new T.Vector3(),c=new T.Color()
  // j: jornada del juego (fecha, hora, clima). dtMin: minutos de juego transcurridos. suave: transición de nubes.
@@ -90,12 +90,12 @@ export function crearCielo(renderer,scene,sol1,sol2,hemi){
   sol1.color.copy(U.solCol38.value);sol1.intensity=1;sol2.color.copy(sol1.color);sol2.intensity=1
   estado.dirLuz=dir
   // Resplandor difuso del alumbrado sobre la villa: evita el negro absoluto sin inventar farolas
-  hemi.intensity=noche*.085;hemi.color.setRGB(.62,.70,.88);hemi.groundColor.setRGB(.74,.60,.42)
+  hemi.intensity=noche*.15;hemi.color.setRGB(.62,.70,.88);hemi.groundColor.setRGB(.74,.60,.42)
   rumbo(m.az,m.alt,L.dir.value);L.luz.value=m.alt>-2?noche*m.fase*(1-gris):0;L.estrellas.value=noche*(1-gris)
   U.luz38.value.set(noche,j.hora,alumbrado(s.alt,n),n)
   U.clima38.value.set(estado.pelicula,estado.charco,estado.lluvia,j.viento)
   if(!reducido)U.tiempo38.value+=dt
-  estado.exposicion=p.exposicion*(1+.34*gris*(1-noche))
+  estado.exposicion=p.exposicion*(1+.62*gris*(1-noche))
   const bruma=j.clima===2?1:estado.lluvia*.55
   estado.bruma=(estado.bruma??bruma)+(bruma-(estado.bruma??bruma))*k
   estado.bruma=primera?bruma:estado.bruma

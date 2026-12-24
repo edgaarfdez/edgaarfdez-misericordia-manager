@@ -112,10 +112,10 @@ export function crearPost(renderer){
  function preparar(w,h){
   const q=calidad.post,f=[w,h,q,calidad.nivel].join();if(f===firma)return
   firma=f;liberar();ancho=w;alto=h
-  hdr=rt(w,h,{depthBuffer:true,samples:q>2?4:q>=1&&renderer.getPixelRatio()<1.3?4:2}) // en pantallas densas bastan dos muestras más el suavizado final
+  hdr=rt(w,h,{depthBuffer:true,samples:q>2?4:2}) // resolver cuatro muestras HDR cuesta más que sombrear media escena: dos y suavizado final salvo en Ultra
   hdr.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType)
   ldr=rt(w,h,{type:T.UnsignedByteType})
-  if(q>=2){const k=.5;aoA=rt(w*k|0,h*k|0);aoB=rt(w*k|0,h*k|0);aoZ=rt(w*k|0,h*k|0,{format:T.RedFormat,type:T.FloatType,minFilter:T.NearestFilter,magFilter:T.NearestFilter})}
+  if(q>=2){const k=.5;const o={format:T.RGFormat};aoA=rt(w*k|0,h*k|0,o);aoB=rt(w*k|0,h*k|0,o);aoZ=rt(w*k|0,h*k|0,{format:T.RedFormat,type:T.FloatType,minFilter:T.NearestFilter,magFilter:T.NearestFilter})}
   if(calidad.reflejos>=2)ssr=rt(w/2|0,h/2|0)
   if(q>=2){let x=w>>1,y=h>>1;for(let i=0;i<(q>2?6:5)&&x>8&&y>8;i++){b.push(rt(x,y));x>>=1;y>>=1}}
   mAO.defines.DIRS=q>2?5:3;mAO.defines.PASOS=q>2?5:3;mSSR.defines.PASOS=q>2?30:18;mAO.needsUpdate=mSSR.needsUpdate=true

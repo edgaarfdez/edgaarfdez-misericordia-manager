@@ -54,14 +54,15 @@ const FRAG=/* glsl */`
    float esc=PERIODO[capa];vec2 uv=vUv38.xy*esc+vec2(az38(sem),az38(sem+31.))*step(.5,ISO[capa]);
    vec2 dx=dFdx(uv),dy=dFdy(uv);float w=float(capa);
    vec4 A=textureGrad(texA38,vec3(uv,w),dx,dy);
-   #if NIVEL38 > 0
-   vec4 B=textureGrad(texB38,vec3(uv,w),dx,dy);
-   #else
    vec4 B=vec4(.5,.5,.86,1.);
+   #if NIVEL38 > 0
+   // A más de 150 m de encuadre un píxel supera la junta entre sillares: relieve y segunda muestra no aportan nada
+   bool cerca38=vista38.x<.5||vista38.y<150.;
+   if(cerca38)B=textureGrad(texB38,vec3(uv,w),dx,dy);
    #endif
    #if NIVEL38 > 1
    // Mezcla de dos muestras giradas en las superficies sin aparejo: elimina la repetición visible
-   if(ISO[capa]>.5){
+   if(cerca38&&ISO[capa]>.5){
     mat2 G=mat2(.7986,.6018,-.6018,.7986)*1.37;vec2 u2=G*uv+.37;
     float k=smoothstep(.42,.58,r2.g*.6+r1.b*.4);
     if(k>.01){vec4 A2=textureGrad(texA38,vec3(u2,w),G*dx,G*dy),B2=textureGrad(texB38,vec3(u2,w),G*dx,G*dy);

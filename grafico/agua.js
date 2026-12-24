@@ -41,33 +41,36 @@ export function materialAgua(){
    float racha=smoothstep(.30,.72,r.r*.62+r2.g*.38+(v-.35)*.5);
    mat2 G=mat2(.80,.60,-.60,.80);
    vec2 pd=p+(r2.gb-.5)*26.+(texture2D(ruido38,p*.061).rg-.5)*3.2; // deforma la retícula: el oleaje no se repite
-   vec4 a=texture2D(ondas38,pd/41.+vec2(.012,.004)*t),b=texture2D(ondas38,G*pd/17.3-vec2(.019,-.007)*t),c=texture2D(ondas38,pd.yx/5.1+vec2(-.035,.028)*t);
+   vec4 a=texture2D(ondas38,pd/41.+vec2(.012,.004)*t),b=texture2D(ondas38,G*pd/17.3-vec2(.019,-.007)*t),c=texture2D(ondas38,pd.yx/5.1+vec2(-.035,.028)*t),d2=texture2D(ondas38,G*G*pd.yx/28.7+vec2(.009,-.013)*t);
+   vec2 rz=texture2D(ruido38,G*p*.047+vec2(t*.006,0.)).rb; // trenes de olas: la altura varía de un sitio a otro
    float pq=1.-smoothstep(.03,.34,length(fwidth(p)));
-   vec2 g=a.xy*.42+b.xy*.48+a.zw*.22*pq+(b.zw*.36+c.zw*.32+c.xy*.24)*pq;
+   float lj=1.-smoothstep(.18,.62,length(fwidth(p))); // de lejos la retícula del oleaje se notaría: pasa a rugosidad
+   vec2 g=(a.xy*.36*mix(.25,1.,lj)*(.35+1.3*rz.x)+d2.yx*.34*mix(.12,1.,lj)*(1.55-1.2*rz.x)+b.xy*.40*lj*(.4+1.2*rz.y))+a.zw*.22*pq+(b.zw*.36+c.zw*.32+c.xy*.24)*pq;
    float amp=(.030+.135*v)*mix(.22,1.,racha)*smoothstep(.0,5.,costa+1.5);
    pend38=g*amp;
    // Lo que la lejanía no deja ver como ola se convierte en rugosidad del reflejo
-   float px=length(fwidth(p)),pierde=smoothstep(.10,1.5,px);
-   rugA=clamp(sqrt(.0022+.010*pierde+amp*amp*(.10+.62*pierde)),.045,.42);
+   float px=length(fwidth(p)),pierde=smoothstep(.06,.80,px);
+   rugA=clamp(sqrt(.0022+.022*pierde+amp*amp*(.10+.80*pierde)),.045,.46);
    if(ll>.03){vec2 q=p*1.7;for(int i=0;i<2;i++){vec2 k=floor(q),f=fract(q)-.5;float n=fract(sin(dot(k,vec2(17.1,41.7))+float(i))*43758.5),w=fract(t*(.9+.5*n)+n*9.),d=length(f);pend38+=f/max(d,.03)*sin((d-w*.5)*36.)*exp(-abs(d-w*.5)*13.)*(1.-w)*step(n,ll)*.16*(1.-pierde);q=q*1.37+5.1;}rugA=min(.45,rugA+.10*ll);}
    nA=normalize(vec3(-pend38.x,1.,-pend38.y));
    // Absorción y dispersión: arena visible en la orilla, verde de ría y centro oscuro
    float prof=max(.02,max(calado,min(5.2,(costa-1.5)*.085))+.10*(r2.r-.5));
    vec3 arena=vec3(.235,.196,.135)*(.80+.4*r2.b);
    vec3 k=exp(-vec3(1.05,.40,.46)*prof*1.5);
-   vec3 turbio=mix(vec3(.058,.092,.074),vec3(.026,.058,.066),smoothstep(6.,70.,costa+22.*(r.g-.5)));
+   vec3 turbio=mix(vec3(.066,.118,.098),vec3(.030,.082,.100),smoothstep(6.,70.,costa+22.*(r.g-.5)));
    turbio=mix(turbio,vec3(.050,.058,.044),.55*ll);
    vec3 agua=mix(turbio,arena,k);
-   float esp=smoothstep(.30,.0,abs(calado-.02+.05*(r2.a-.5)))*.5+smoothstep(1.1,.1,costa+.7*(r2.b-.5))*(.20+.5*v);
-   esp*=smoothstep(.46,.72,texture2D(ruido38,p*.23+pend38*.6+vec2(t*.01,0.)).b);
+   float esp=smoothstep(.13,.0,abs(calado-.03+.07*(r2.a-.5)))*.17*smoothstep(.42,.62,r2.r)+smoothstep(1.1,.1,costa+.7*(r2.b-.5))*(.20+.5*v);
+   float em=texture2D(ruido38,p*.23+pend38*.6+vec2(t*.01,0.)).b*.55+texture2D(ruido38,G*p*.083-vec2(0.,t*.006)).b*.45;
+   esp*=mix(smoothstep(.46,.66,em),.22,smoothstep(.08,.40,length(fwidth(p))));
    agua=mix(agua,vec3(.56,.58,.56),clamp(esp,0.,.75));rugA=mix(rugA,.6,clamp(esp,0.,.8));
    // Bajamar: fango y arena con brillo de película de agua, rizaduras y algas
    seco38=smoothstep(-.02,-.10,calado+.05*(r2.g-.5));
    vec4 A=texture(texA38,vec3(p/3.4,9.)),B=texture(texB38,vec3(p/3.4,9.));
    float alga=smoothstep(.56,.74,r2.r*.6+r.b*.4),humedo=smoothstep(-.42,-.02,calado);
-   vec3 barro=mix(vec3(.150,.122,.085),vec3(.285,.245,.175),smoothstep(-.1,-.6,calado))*A.rgb*2.;
+   vec3 barro=mix(vec3(.105,.090,.064),vec3(.190,.163,.115),smoothstep(-.1,-.9,calado))*A.rgb*2.*(.78+.44*r2.g);
    barro=mix(barro,vec3(.060,.070,.030),alga*.65);
-   diffuseColor.rgb=mix(agua,barro,seco38);rugA=mix(rugA,mix(.72,.20,humedo*.85),seco38);
+   diffuseColor.rgb=mix(agua,barro,seco38);rugA=mix(rugA,mix(.86,.42,humedo*.85),seco38);
    vec2 riz=((B.xy-.5)*1.2+vec2(cos(dot(p,vec2(5.1,2.2))+r2.r*15.))*.09)*(1.-smoothstep(.05,.4,px));
    nA=normalize(mix(nA,normalize(vec3(riz.x,1.,riz.y)),seco38));
   }`)

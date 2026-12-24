@@ -103,7 +103,7 @@ export function motor(renderer,scene,{suelo}){
   if(abierto>.01)atenuarSecciones(.62/estado.exposicion*(1-.62*estado.noche))
   const niebla=estado.bruma??0,pint=calidad.sombras>1?0:calidad.sombras?.45:1;for(const m of pintadas)if(m.opacity!==m.userData.opacidad*pint)m.opacity=m.userData.opacidad*pint
   U.vista38.value.set(persp?0:1,v,reducido?0:1,calidad.reflejos)
-  U.bruma38.value.set(.00020+.00016*estado.nubes+.0016*niebla,persp?.010:.006+.010*niebla,-4,persp?0:Math.max(0,rango-radio*(.9-.7*niebla)))
+  U.bruma38.value.set((.00020+.00016*estado.nubes)*(persp?1:.45)+.0016*niebla*(persp?1:.6),persp?.010:.006+.010*niebla,-4,persp?0:Math.max(0,rango-radio*(.9-.7*niebla)))
   cielo.domo.visible=!!persp;scene.background=persp?null:U.horizonte38.value;scene.fog.near=0;scene.fog.far=1e9
   sombras(ahora,{x,z,radio,persp,ojo});moviles(personas,{x,z,radio})
   return cambio

@@ -2,7 +2,7 @@
 // El color documentado de cada fachada sigue mandando: aquí solo se decide de qué está hecha la superficie.
 import * as T from 'three'
 import {N,VIDRIO,ESCAPARATE,LUMINARIA,HOJA,PINTURA} from './capas.mjs'
-import {superficieLote,registrarEscaparate} from '../fachadas35.js'
+import {superficieLote,registrarEscaparate,registrarFarola} from '../fachadas35.js'
 import fachadas from '../fachadas_doc.json' with {type:'json'}
 const s8=new T.Color()
 const cache=new Map()
@@ -101,7 +101,11 @@ export function vestir(g,{contexto='edificio',id}={}){
   const tipo=q[t*2]>>2,any=Math.abs(ny)
   let sobre=9
   if(any>.24&&contexto!=='suelo'&&contexto!=='pavimento')sobre=(p[i+1]+p[i+4]+p[i+7])/3-suelo((p[i]+p[i+3]+p[i+6])/3,(p[i+2]+p[i+5]+p[i+8])/3)
-  const k=capaDe({r:c[i],g:c[i+1],b:c[i+2],ny:any,area,sobre,contexto,tipo})
+  let k=capaDe({r:c[i],g:c[i+1],b:c[i+2],ny:any,area,sobre,contexto,tipo})
+  // Linternas del Puente de la Misericordia: el modelo las distingue por su color (ffdd92)
+  if(contexto==='puente'&&c[i]>.97&&Math.abs(c[i+1]-.723)<.02&&c[i+2]<.4){
+   k=LUMINARIA;registrarFarola((p[i]+p[i+3]+p[i+6])/3,(p[i+1]+p[i+4]+p[i+7])/3,(p[i+2]+p[i+5]+p[i+8])/3)
+  }
   // Dos triángulos del mismo paño comparten base: la junta de la piedra no se corta en la diagonal.
   const plano=any>.93||((contexto==='suelo'||contexto==='pavimento')&&any>.3)
   if(!(af===+plano&&nx*ax+ny*ay+nz*az>.99990)){

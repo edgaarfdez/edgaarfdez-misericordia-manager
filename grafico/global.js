@@ -148,7 +148,7 @@ C.aomap_fragment=C.aomap_fragment+`
   #else
    // Materiales sencillos (personas, mobiliario): la misma luz de cielo y rebote, sin mapa de entorno
    vec3 cie38=mix(horizonte38*.42+solCol38*max(0.,solDir38.y)*.05,mix(horizonte38,cenit38,.45),.5+.5*normalM38.y);
-   reflectedLight.indirectDiffuse=(reflectedLight.indirectDiffuse+diffuseColor.rgb*cie38*1.15)*mix(.25,1.,vis38f);
+   reflectedLight.indirectDiffuse=(reflectedLight.indirectDiffuse+diffuseColor.rgb*cie38*1.45)*mix(.25,1.,vis38f);
   #endif
  }
 #endif
