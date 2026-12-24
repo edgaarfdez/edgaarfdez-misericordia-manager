@@ -6,6 +6,7 @@
 //  · Muro de la Porta do Valado: lienzo de mampostería adosado a la torre, con plataforma y
 //    barandilla de acceso a la puerta alta (foto de Fernando Patacona, marzo de 2026). Sustituye a la
 //    casita genérica que el generador levantaba sobre la huella OSM 187975700.
+import {balaustrada} from './real/kit40'
 import {ingletes} from './litoral368.mjs'
 import { correccion, anclaPuente, registrarPlataforma } from './altimetria'
 const brick = 0x8f4b38, brick2 = 0x9c5641, coping = 0xb9b2a6, zinc = 0x9aa2a4, zinc2 = 0x838b8e,
@@ -161,7 +162,9 @@ export const HUECOS = [
 ]
 // Caras del estribo medidas con rayos sobre el modelo del puente: sur x = −70,15, norte x = −61,3.
 export const PASO = { suelo: -2.7, z0: 486.95, z1: 489.95, xs: -70.22, xn: -61.22, arranque: -1.35, clave: -.62 }
-const GLSL_RECTS = () => HUECOS.map(([a, b, c, d]) => `(p.x>${a.toFixed(2)}&&p.x<${b.toFixed(2)}&&p.y>${c.toFixed(2)}&&p.y<${d.toFixed(2)})`).join('||')
+// 0.39: el terreno base tampoco asoma entre las terrazas de la explanada (real/explanada40.js).
+const HUECOS40 = [[-103.4,-84,496.1,505.5],[-84.1,-80,496.1,503.9],[-80.1,-77.6,496.1,502.5],[-77.7,-75.5,496.1,500.9],[-75.6,-73.7,496.1,498.9],[-73.8,-72.1,496.1,496.8]]
+const GLSL_RECTS = () => [...HUECOS,...HUECOS40].map(([a, b, c, d]) => `(p.x>${a.toFixed(2)}&&p.x<${b.toFixed(2)}&&p.y>${c.toFixed(2)}&&p.y<${d.toFixed(2)})`).join('||')
 function inyectar(material, cond, key) {
   const prev = material.onBeforeCompile
   material.onBeforeCompile = (s, r) => {
@@ -199,7 +202,7 @@ export const rasanteNorte = x => { const t = t01((-31 - x) / 28), a = arranque(-
   registrarPlataforma('Túnel del paso inferior', (x, z) => en(Tn, x, z), () => PASO.suelo + PASO_ANCLA, 'inferior')
 }
 const muelleSur = x => 480.82 + (x + 72.56) * (4.13 / 116.22)
-export function pasoInferior(b) {
+export function pasoInferior(b, explanadaReal = true) {
   const P = PASO, y = P.suelo
   const slab = 0xb5ad9e, slab2 = 0xa9a192, wall = 0xa0957f, wall2 = 0x968b76, cope = 0xc7bfae, rail = 0x353b40, dark = 0x2c2a27
   // Rampa con losas: franjas de 1,2 m a lo largo de x (cota f(x)), entre z0(x) y z1.
@@ -257,6 +260,7 @@ export function pasoInferior(b) {
   // --- Plaza sur en rampa ---
   const [sx0, sx1, , sz1] = S
   const fS = rasanteSur
+  if (!explanadaReal) {
   rampa(sx0, sx1, x => muelleSur(x) + .45, sz1, fS)
   jardinMuro(sx0, -71.76, sz1)
   // pretil al río con bolas (Street View de Lamas 2018), siguiendo la rampa
@@ -286,6 +290,7 @@ export function pasoInferior(b) {
   { const x = -111.24, z = 489.96, f = fS(x)
     for (const dx of [-.65, .65]) b.block(x + dx, f - .16, z, .1, .59, .4, rail)
     b.block(x, f + .4, z, 1.78, .09, .48, 0xa9744d); b.block(x, f + .49, z + .21, 1.78, .4, .08, 0x906044) }
+  }
   // El enlosado superior sobresale de las caras del arco. Cerrar intradós,
   // canto y extremos en la propia rasante, y devolver el pasamanos sin cortar la acera.
   for(const [x,interior,zA,zB,dir] of [[-71.76,-70.22,490.09,496.2,-1],[-60.14,-61.22,490.75,491.6,1]]){
@@ -613,18 +618,19 @@ export function noriega(b, H) {
       // Continuidad con la cota interior del enlosado, sobre la franja erosionada del MDT.
       for(const [a0,a1] of [[.2,1.25],[1.25,2.45],[2.45,3.65],[3.65,4.85],[4.85,5.65]]){
         const losa=(t,w)=>punto(t,-w,.078*(5.65-w)/5.45)
-        b.quad(losa(u,a0),losa(v,a0),losa(v,a1),losa(u,a1),j%2?0xbdb6a8:0xb7b0a2)
+        b.quad(losa(u,a0),losa(v,a0),losa(v,a1),losa(u,a1),0x9a9994)
       }
       // Cara exterior en el cantil cartográfico. La albardilla sobresale
       // 6,5 cm a cada lado. El pie del paño alcanza la cota -4,72 m.
       for(const [w,c] of [[-.225,-.29],[.35,.415]]){
-        b.quad(punto(u,w,null),punto(v,w,null),punto(v,w,.8),punto(u,w,.8),j%2?0xb4ab99:0xafa692)
-        b.quad(punto(u,c,.8),punto(v,c,.8),punto(v,c,.92),punto(u,c,.92),0xc9c1b1)
-        b.quad(punto(u,w,.8),punto(v,w,.8),punto(v,c,.8),punto(u,c,.8),0x897f71)
+        b.quad(punto(u,w,null),punto(v,w,null),punto(v,w,0),punto(u,w,0),j%2?0x948b7b:0x8d8574)
+        b.quad(punto(u,c,0),punto(v,c,0),punto(v,c,.12),punto(u,c,.12),0xb3aa99)
+        b.quad(punto(u,w,0),punto(v,w,0),punto(v,c,0),punto(u,c,0),0x897f71)
       }
-      b.quad(punto(u,-.29,.92),punto(v,-.29,.92),punto(v,.415,.92),punto(u,.415,.92),0xd2cabb)
+      b.quad(punto(u,-.29,.12),punto(v,-.29,.12),punto(v,.415,.12),punto(u,.415,.12),0xb3aa99)
     }
-    for(let t=1;t<L;t+=4.5)bolaGranito(b,...punto(t,.0625,.92),.14,0xc9c1b1)
+    // 0.39: balaustrada de piedra en todo el frente (Street View, ago 2026); antes, pretil macizo con bolas
+    {const A=punto(0,.06,.12),C=punto(L,.06,.12);balaustrada(b,[[A[0],A[2]],[C[0],C[2]]],(x,z)=>{const t=Math.max(0,Math.min(L,(x-ax)*dx+(z-az)*dz));return h(t)+.12},{alto:.86,paso:.34,fino:false})}
     // La normal interior es (-dz,dx) solo para el recorrido creciente en X.
     for(let t=6;t<L;t+=14)farolMuelle(b,ax+dx*t+dz*1.6,h(t),az+dz*t-dx*1.6,iron)
     b.anchor()
@@ -634,14 +640,15 @@ export function noriega(b, H) {
     b.block(x, 0, z, .55, .95, .14, corten, a); b.block(x, .95, z - .05, .62, .04, .5, corten, a)
   }
   // cañones de la fragata Magdalena sobre cureña de madera (foto; posición aproximada)
-  for (const [x, z, a] of [[-163, 500.5, .25], [-163, 497.0, .25]]) {
+  for (const [x, z, a] of [[-242.6, 494.3, 1.75], [-234.2, 492.3, 1.75]]) {
     const c = Math.cos(a), s = Math.sin(a)
     b.block(x, 0, z, 1.5, .45, .8, 0x6b4a2e, a)
     for (const f of [-1, 1]) b.block(x + f * .45 * c, 0, z + f * .45 * s, .34, .34, .9, 0x4b3524, a + Math.PI / 2)
     for (let k = 0; k < 6; k++) b.block(x - c * (.6 - k * .38), .5, z - s * (.6 - k * .38), .4, .36 - k * .02, .36 - k * .02, 0x3d4a43, a)
   }
   // palmera canaria en el extremo sur (foto de Bellas 2019; posición aproximada)
-  { const x = -244, z = 511, h = 5.2
+  // 0.39: situada en la ortofoto PNOA; antes estaba a 9 m
+  { const x = -235.2, z = 510.6, h = 5.2
     for (let i = 0; i < 7; i++) b.block(x, i * h / 7, z, .7 - i * .02, h / 7 + .02, .7 - i * .02, i % 2 ? 0x6b5a45 : 0x5d4e3b, i * .4)
     for (let k = 0; k < 16; k++) {
       const t = 2 * Math.PI * k / 16, L = 3.2, ex = Math.cos(t) * L, ez = Math.sin(t) * L

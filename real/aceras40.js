@@ -1,0 +1,51 @@
+// Aceras de la villa (0.39). Datos: real/fuente/aceras.py y marcas.py. Cada calle lleva su pavimento y su despiece
+// girado; el bordillo es una pieza de 15 cm con canto achaflanado, juntas cada metro, rigola y vados reales.
+import datos from './aceras40.json'
+import marcas from './marcas40.json'
+import {point} from '../viarioP0'
+import {CAIDA} from './ambito40'
+const COLOR={losa_gris:0x9c9a96,bicolor:0xa19c97,losa_vial:0x94938f,hidraulica:0x8d8c89,losa_casco:0xb4b0a7,adoquin:0x85837f}
+const RIGOLA=0x898983,BORDILLO=[0x8f8d88,0x868480,0x99968f],MARCA=[0xf3efe0,0xc99a2e,0x3f6da8]
+// Cota de un punto con altura h en milímetros (198 = acera, 61 = calzada). Los vados toman valores intermedios.
+const cota=(x,z,h,mas=0)=>{const p=point(x,z,198);p[1]-=(198-h)/1000;p[1]+=mas;return p}
+// Giro del despiece: calle a la que pertenece el triángulo original que contiene el punto
+const indice=new Map(),clave=(x,z)=>Math.floor(x/4)+4096*Math.floor(z/4)
+for(const [,a,v] of datos.pavimento)for(let i=0;i<v.length;i+=9){
+ const t=[v[i]/1000,v[i+1]/1000,v[i+3]/1000,v[i+4]/1000,v[i+6]/1000,v[i+7]/1000,a+Math.PI/2]
+ for(let m=Math.floor(Math.min(t[0],t[2],t[4])/4);m<=Math.floor(Math.max(t[0],t[2],t[4])/4);m++)for(let n=Math.floor(Math.min(t[1],t[3],t[5])/4);n<=Math.floor(Math.max(t[1],t[3],t[5])/4);n++){
+  const k=m+4096*n;if(!indice.has(k))indice.set(k,[]);indice.get(k).push(t)
+ }
+}
+export function giro40(x,z){
+ for(const [a,b,c,d,e,f,g] of indice.get(clave(x,z))??[]){
+  const s=(c-a)*(z-b)-(d-b)*(x-a),t=(e-c)*(z-d)-(f-d)*(x-c),u=(a-e)*(z-f)-(b-f)*(x-e)
+  if((s>=-1e-6&&t>=-1e-6&&u>=-1e-6)||(s<=1e-6&&t<=1e-6&&u<=1e-6))return g
+ }
+ return 0
+}
+function arriba(b,A,B,C,k){((B[2]-A[2])*(C[0]-A[0])-(B[0]-A[0])*(C[2]-A[2])>0)?b.tri(A,B,C,k):b.tri(A,C,B,k)}
+export function aceras40(b){
+ for(const [m,,v] of datos.pavimento){
+  const k=COLOR[datos.materiales[m]]
+  for(let i=0;i<v.length;i+=9)arriba(b,cota(v[i],v[i+1],v[i+2]),cota(v[i+3],v[i+4],v[i+5]),cota(v[i+6],v[i+7],v[i+8]),k)
+ }
+ datos.calzada.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)arriba(b,cota(v[i],v[i+1],61),cota(v[i+2],v[i+3],61),cota(v[i+4],v[i+5],61),c?0x85837f:0x55595e)})
+ for(const [cerrado,rigola,v] of datos.bordillos){
+  const n=v.length/3,q=i=>[v[i*3],v[i*3+1]],N=[]
+  // normal interior (hacia la acera) a inglete en cada vértice
+  const nor=(i,j)=>{const a=q(i),c=q(j),l=Math.hypot(c[0]-a[0],c[1]-a[1])||1;return [-(c[1]-a[1])/l,(c[0]-a[0])/l]}
+  for(let i=0;i<n;i++){
+   const a=i?nor(i-1,i):cerrado?nor(n-2,n-1):nor(0,1),c=i<n-1?nor(i,i+1):cerrado?nor(0,1):nor(n-2,n-1)
+   let m=[a[0]+c[0],a[1]+c[1]],l=Math.hypot(...m)||1;m=[m[0]/l,m[1]/l];const f=1/Math.max(.5,m[0]*c[0]+m[1]*c[1]);N.push([m[0]*f,m[1]*f])
+  }
+  const P=(i,d,h,mas=0)=>cota(v[i*3]+N[i][0]*d*1000,v[i*3+1]+N[i][1]*d*1000,h,mas)
+  for(let i=0;i<n-1;i++){
+   const j=i+1,h=v[i*3+2],g=v[j*3+2],k=BORDILLO[(v[i*3]*7+v[i*3+1]*13>>9)%3+0]??BORDILLO[0]
+   b.quad(P(i,.02,h),P(i,.152,h),P(j,.152,g),P(j,.02,g),k)
+   b.quad(P(i,0,h-18),P(i,.02,h),P(j,.02,g),P(j,0,g-18),k)
+   b.quad(P(i,0,55),P(i,0,h-18),P(j,0,g-18),P(j,0,55),k)
+   if(rigola)b.quad(P(i,-.3,61,.006),P(i,0,61,.012),P(j,0,61,.012),P(j,-.3,61,.006),RIGOLA)
+  }
+ }
+ marcas.t.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)arriba(b,cota(v[i],v[i+1],61,.014),cota(v[i+2],v[i+3],61,.014),cota(v[i+4],v[i+5],61,.014),MARCA[c])})
+}

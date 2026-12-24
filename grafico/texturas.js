@@ -114,6 +114,21 @@ const MATERIAL=/* glsl */`
   }else if(capa==14){ // ladrillo 0,25 × 0,07
    vec4 a=aparejo(m,vec2(P),.07692,.25,.25,131.,loc);float j=smoothstep(.003,.009,a.x);
    h=.15+j*(.55+.14*(a.z-.5)+.12*(fino-.5));c=mix(vec3(1.18,1.2,1.2)*(.8+.2*n1),vec3(1.)*(.76+.46*a.y)*mix(vec3(1.06,.96,.92),vec3(.92,1.,1.04),a.z),j);r=.04;
+  }else if(capa==16){ // losa de granito gris, hiladas de 0,60 atravesadas a la calle
+   vec4 a=aparejo(m,vec2(P),.6,1.,.5,151.,loc);float bor=a.x+.004*(vr(u,140.,152.)-.5),j=smoothstep(.003,.012,bor);
+   vec3 g=granito(u,P*.6,153.);h=.12+j*(.56+.05*smoothstep(0.,.04,bor)+.14*(a.z-.5)+.08*(n1-.5)+.12*(fino-.5));
+   c=mix(vec3(.50,.49,.45),g*(.84+.30*a.y)*mix(vec3(1.03,1.,.96),vec3(.97,.99,1.03),a.z),j);
+   c*=1.-.16*smoothstep(.56,.8,fbm(u,6.,154.));r=mix(.08,-.04*a.z,j);
+  }else if(capa==17){ // baldosa bicolor a rompejunta
+   vec4 a=aparejo(m,vec2(P),.4,.6,.0,161.,loc);float j=smoothstep(.002,.008,a.x);
+   vec3 t=a.y>.56?vec3(1.10,.97,.90):vec3(.97,1.,1.);
+   h=.2+j*(.5+.08*(a.z-.5)+.12*(fino-.5));c=mix(vec3(.60,.58,.55),t*(.88+.22*a.z)*(1.+.16*(vr(u,P*90.,162.)-.5)),j);
+   c*=1.-.12*smoothstep(.56,.8,fbm(u,7.,163.));r=.03;
+  }else if(capa==18){ // baldosa hidráulica de cuatro pastillas
+   vec2 q=m/.2,f=fract(q),i=mod(floor(q),floor(P/.2+.5)),b=min(f,1.-f)*.2;float d=min(b.x,b.y),id=azar(i,171.);
+   vec2 f2=fract(q*2.),b2=min(f2,1.-f2)*.1;float d2=min(b2.x,b2.y),j=smoothstep(.001,.005,d),k=smoothstep(.002,.012,d2);
+   h=.2+j*(.28+.34*k+.08*(id-.5));c=vec3(1.)*(.86+.24*id)*mix(.62,1.,j)*mix(.82,1.,k)*(1.+.14*(fino-.5));
+   c*=1.-.18*smoothstep(.54,.8,fbm(u,5.,172.));r=.02;
   }else{ // corteza
    float s=vr2(u+vec2(.05*fbm(u,8.,141.),0.),vec2(22.,5.),142.),p=vr2(u,vec2(44.,10.),143.);
    h=.2+.6*smoothstep(.2,.8,.65*s+.35*p);c=vec3(.66+.62*h)*mix(vec3(1.),vec3(.86,1.06,.78),.4*smoothstep(.55,.8,n0));r=0.;
@@ -124,7 +139,7 @@ const MATERIAL=/* glsl */`
 const vert='out vec2 vu;void main(){vu=uv;gl_Position=vec4(position.xy,0.,1.);}'
 function material(fragment,uniforms){
  return new T.ShaderMaterial({glslVersion:T.GLSL3,depthTest:false,depthWrite:false,uniforms,vertexShader:vert,
-  fragmentShader:'precision highp float;precision highp int;precision highp sampler2DArray;in vec2 vu;out vec4 sal;uniform int capa;uniform float periodos[16],relieves[16],rugos[16];\n'+fragment})
+  fragmentShader:'precision highp float;precision highp int;precision highp sampler2DArray;in vec2 vu;out vec4 sal;uniform int capa;uniform float periodos['+CAPAS.length+'],relieves['+CAPAS.length+'],rugos['+CAPAS.length+'];\n'+fragment})
 }
 const objetivo=(n,capas)=>{
  const t=new T.WebGLArrayRenderTarget(n,n,capas,{depthBuffer:false,format:T.RGBAFormat,type:T.UnsignedByteType})

@@ -5,15 +5,17 @@ import {ajustarEntorno} from './entorno291'
 import {fuera,bateria} from './apoyo291'
 import mesh from './viario20.json'
 import {dentroNoriega,dentroHuerta} from './urbano25'
+import {resto40,fueraExplanada,enFrente,CAIDA} from './real/ambito40'
 const losa=[0xbdb6a8,0xb7b0a2]
 // Posiciones milimétricas compartidas. Las dos salidas usan la misma rasante.
 // Transición de la sección de tablero (ponte14.py) a la calle del municipio.
-function point(x,z,h){
+export function point(x,z,h){
  x/=1000;z/=1000
  const apron=Math.max(0,1-Math.max(0,309-z,z-491)/10)
- const y=h===198?.078+.120*apron-.026*Math.min(1,Math.max(0,(z-540)/5)):h===61?.04+.021*apron:h/1000
+ const y=h===198?.078+.120*apron-.026*Math.min(1,Math.max(0,(z-540)/5)):h===61?z<309?.04+.021*apron:.078+.120*apron-.026*Math.min(1,Math.max(0,(z-540)/5))-CAIDA:h/1000
  return [x,Math.max(0,z-540)*.08+y,z]
 }
+const z40=(v,i)=>Math.max(v[i+1],v[i+3],v[i+5])/1000
 export function viario(b,part,salida){
  const ajuste=ajustarEntorno(b,mesh,part)
  if(!part||part==='Calzadas')bateria(b)
@@ -31,6 +33,14 @@ export function viario(b,part,salida){
    let k=c,hh=h
    if(name==='borde'&&vado(v,i)){k=0x898983;hh=61}
    if(ajuste.trata(name,v,i))continue
+   // 0.39: las aceras de la villa vienen de real/aceras40.js y la explanada del puente, de real/explanada40.js
+   if((name==='acera'||name==='borde'||name==='rua'||name==='praza')&&z40(v,i)>330){
+    for(const q of resto40([0,2,4].map(j=>[v[i+j]/1000,v[i+j+1]/1000])))for(let j=2;j<q.length;j++)b.tri(point(q[0][0]*1000,q[0][1]*1000,hh),point(q[j-1][0]*1000,q[j-1][1]*1000,hh),point(q[j][0]*1000,q[j][1]*1000,hh),k)
+    continue
+   }
+   if(name!=='asfalto'&&enFrente((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))continue
+   if(name!=='asfalto'&&!fueraExplanada((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))continue
+   if(name==='pintura'&&z40(v,i)>497)k=0x55595e
    // 0.25.0b: huerta de las Concepcionistas sin el bucle de servicio (césped).
    if(name!=='zona'&&name!=='jardin'&&dentroHuerta((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000)){
     if(name==='pintura')continue
@@ -53,7 +63,9 @@ export function viario(b,part,salida){
  for(let i=0;i<w.length;i+=6){
   const [x,z,u,v,lo,hi]=w.slice(i,i+6)
   if(rebaje((x+u)/2000,(z+v)/2000))continue
+  if(!fueraExplanada((x+u)/2000,(z+v)/2000)||enFrente((x+u)/2000,(z+v)/2000))continue
   if(ajuste.pared(x,z,u,v))continue
+  if(lo===61&&hi===198&&!resto40.dentro((x+u)/2000,(z+v)/2000))continue
   if(dentroHuerta((x+u)/2000,(z+v)/2000))continue
   fuera([point(x,z,hi),point(x,z,lo),point(u,v,lo),point(u,v,hi)],q=>{
     for(let j=2;j<q.length;j++)b.tri(q[0],q[j-1],q[j],0xa79f8f)

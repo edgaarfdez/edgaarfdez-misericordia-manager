@@ -1,0 +1,56 @@
+calle,pavimento,certeza,superficie_m2
+Avenida de Ramón Canosa,bicolor,A,3119.8
+Travesía da Marina,losa_gris,A,2780.3
+Avenida Benito Galcerán,losa_vial,A,1931.5
+Rúa Rego das Flores,losa_vial,A,1225.4
+Avenida Nicolás Cora Montenegro,losa_vial,A,1208.9
+Avenida de Galicia,losa_gris,A,1134.2
+primary,losa_gris,B,1080.7
+Rúa Fernández Victorio,losa_casco,B,1038.0
+Rúa Pastor Díaz,losa_casco,B,1005.7
+Avenida de Cervantes,losa_casco,A,983.0
+Rúa Melitón Cortiñas,losa_casco,B,872.8
+Rúa Irmáns Vilar Ponte,losa_casco,B,839.7
+Rúa Lodeiro,losa_vial,C,830.7
+Rúa Rosalía de Castro,losa_casco,B,791.5
+Avenida Juan Garcia Navia Castrillón,losa_vial,C,744.8
+Rúa Almirante Chicarro,losa_casco,B,730.3
+Avenida de Lourdes,losa_casco,B,710.6
+Rúa Antonio Bas,losa_vial,C,685.9
+Rúa Díaz Freijo,losa_casco,B,682.3
+Rúa do Chamorro,hidraulica,C,593.8
+Rúa Teodoro de Quirós,losa_casco,B,581.4
+Rúa Alonso Pérez,hidraulica,C,567.1
+Rúa Maruja Mallo,losa_casco,B,562.7
+Praza de Lugo,adoquin,A,548.9
+Rúa Pedro Farto,losa_casco,B,542.9
+Rúa Jesús Noya,losa_vial,B,521.0
+Rúa Río dos Foles,losa_vial,C,518.0
+Rúa María de las Alas Pumariño,losa_casco,B,512.8
+Rúa Constanza de Castro,losa_casco,B,509.4
+Camiño Matadoiro,hidraulica,C,489.1
+Rúa Felipe Prieto,losa_casco,B,477.1
+Rúa Vicente Cociña,losa_casco,B,433.2
+Rúa Pérez das Mariñas,losa_casco,B,402.4
+Avenida de García Dóriga,hidraulica,A,394.3
+Praza Maior,losa_casco,A,370.5
+Travesía Rego das Flores,losa_casco,B,340.3
+Rúa Margarita Pardo de Cela,losa_casco,B,313.5
+Praza Juan Donapetry,losa_vial,B,309.0
+Praza de Lannion,losa_vial,C,299.5
+Rúa Juan García Junceda,losa_casco,B,280.1
+Rúa Pedro Fernández,losa_casco,B,271.4
+Rúa María Sarmiento,losa_casco,B,267.4
+Rúa Alfolies,losa_casco,B,254.2
+Rúa Campo de Urraca,hidraulica,C,251.9
+Camiño ao Real,hidraulica,C,215.3
+Praza da Fonte de Area,losa_casco,B,151.5
+Calexón do Muro,losa_casco,B,148.2
+Rúa Fausto Galdo,losa_casco,B,122.9
+Rúa 10 de Marzo,losa_casco,B,112.6
+Escalinata se San Francisco,losa_casco,B,111.5
+Gruta de Lourdes,losa_casco,B,99.3
+pedestrian,losa_casco,B,65.9
+tertiary,losa_vial,C,59.3
+Travesía Alfolies,losa_casco,B,39.8
+residential,hidraulica,C,17.8

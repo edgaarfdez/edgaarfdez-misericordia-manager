@@ -44,7 +44,7 @@ export function capaDe({r,g,b,ny,area,largo,sobre,contexto,tipo}){
  if(tipo===7)return N.metal
  if(tipo===8)return N.corteza
  const verde=h>62&&h<165&&s>.2
- const enSuelo=contexto==='suelo'||contexto==='pavimento'||contexto==='puente'||(ny>.86&&sobre<.45)
+ const enSuelo=contexto==='real'&&ny>.86&&sobre<.45||contexto==='suelo'||contexto==='pavimento'||contexto==='puente'||(ny>.86&&sobre<.45)
  if(enSuelo&&ny>.3){
   if(cerca(hex,MARCA))return PINTURA
   if(cerca(hex,ASFALTO)||(v<.42&&s<.2))return N.asfalto
@@ -83,12 +83,15 @@ export function capaDe({r,g,b,ny,area,largo,sobre,contexto,tipo}){
  if(s<.05&&v<.78)return N.hormigon
  return N.revoco
 }
+// 0.39: aceras de la villa. El color fija el material; el giro sale de la calle (real/aceras40.js).
+const PAVIMENTO=new Map([[0x9c9a96,N.losagris],[0xa19c97,N.bicolor],[0x94938f,N.losagris],[0x8d8c89,N.hidraulica],[0xb4b0a7,N.losa],[0x85837f,N.adoquin],
+ [0x55595e,N.asfalto],[0x898983,N.hormigon],[0x9a9994,N.losagris],[0x77766f,N.hormigon]])
 let suelo=()=>0
 export const usarSuelo=f=>{suelo=f}
 const azar=n=>{n=Math.imul(n^n>>>15,2246822519);n=Math.imul(n^n>>>13,3266489917);return (n^n>>>16)>>>0}
 const huella=id=>{let h=2166136261;for(const c of String(id??''))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 // Genera acabado35 (turnos y esquinas de vano, ya existente), capa38 y uv38 en metros sobre la propia superficie.
-export function vestir(g,{contexto='edificio',id}={}){
+export function vestir(g,{contexto='edificio',id,giro}={}){
  superficieLote(g)
  const p=g.attributes.position.array,n=g.attributes.normal.array,c=g.attributes.color.array,q=g.attributes.acabado35.array
  const total=g.attributes.position.count,capa=new Uint8Array(total*4),uv=new Float32Array(total*2)
@@ -101,7 +104,8 @@ export function vestir(g,{contexto='edificio',id}={}){
   const tipo=q[t*2]>>2,any=Math.abs(ny)
   let sobre=9
   if(any>.24&&contexto!=='suelo'&&contexto!=='pavimento')sobre=(p[i+1]+p[i+4]+p[i+7])/3-suelo((p[i]+p[i+3]+p[i+6])/3,(p[i+2]+p[i+5]+p[i+8])/3)
-  let k=capaDe({r:c[i],g:c[i+1],b:c[i+2],ny:any,area,sobre,contexto,tipo})
+  let k=contexto==='real'&&any>.5?PAVIMENTO.get(perfil(c[i],c[i+1],c[i+2]).hex):undefined
+  if(k===undefined)k=capaDe({r:c[i],g:c[i+1],b:c[i+2],ny:any,area,sobre,contexto,tipo})
   // Linternas del Puente de la Misericordia: el modelo las distingue por su color (ffdd92)
   if(contexto==='puente'&&c[i]>.97&&Math.abs(c[i+1]-.723)<.02&&c[i+2]<.4){
    k=LUMINARIA;registrarFarola((p[i]+p[i+3]+p[i+6])/3,(p[i+1]+p[i+4]+p[i+7])/3,(p[i+2]+p[i+5]+p[i+8])/3)
@@ -126,11 +130,12 @@ export function vestir(g,{contexto='edificio',id}={}){
    semilla=azar(Math.round((x0+x1)*5)*73856093^Math.round(y0*7)*19349663^Math.round((z0+z1)*5)*83492791)&255
    if(k===ESCAPARATE&&w>1&&alto>1&&any<.1)registrarEscaparate((x0+x1)/2,y0+alto*.62,(z0+z1)/2,nx,nz)
   }else semilla=lote?lote&255:azar(Math.round(p[i]/11)*73856093^Math.round(p[i+2]/11)*83492791)&255
+  const g40=plano&&giro?giro((p[i]+p[i+3]+p[i+6])/3,(p[i+2]+p[i+5]+p[i+8])/3):0,cg=Math.cos(g40),sg=Math.sin(g40)
   for(let j=0;j<3;j++){
    const v=t+j,m=i+3*j
    capa[v*4]=k;capa[v*4+1]=Math.min(255,w*20);capa[v*4+2]=Math.min(255,alto*20);capa[v*4+3]=semilla
-   uv[v*2]=p[m]*tx+p[m+2]*tz
-   uv[v*2+1]=plano?p[m+2]:p[m]*bx+p[m+1]*by+p[m+2]*bz
+   uv[v*2]=g40?p[m]*cg+p[m+2]*sg:p[m]*tx+p[m+2]*tz
+   uv[v*2+1]=g40?p[m+2]*cg-p[m]*sg:plano?p[m+2]:p[m]*bx+p[m+1]*by+p[m+2]*bz
   }
  }
  g.setAttribute('capa38',new T.BufferAttribute(capa,4))

@@ -3,6 +3,7 @@
 import * as T from 'three'
 import {personaje35,vehiculo35} from './figuras35.js'
 import {equipamiento35} from './mobiliario35.js'
+import {asiento40} from './real/calzada40.js'
 
 const unidad=new T.Vector3(1,1,1),vertical=new T.Vector3(0,1,0)
 const pi=Math.PI
@@ -100,6 +101,7 @@ export function escena35(grupo,config={}){
   situar(n,x,y,z,giro,rx=0,rz=0,w=1,h=1,d=1){
    sujeto=n
    q.setFromEuler(e.set(rx,giro,rz,'YXZ'))
+   y-=asiento40(n,x,z)   // 0.39: calzada a su cota real, 13,7 cm bajo la acera (solo dibujo)
    base.compose(t.set(x,y,z),q,w===1&&h===1&&d===1?unidad:s.set(w,h,d))
   },
   poner(k,c,x,y,z,w,h,d,rx=0,ry=0,rz=0){

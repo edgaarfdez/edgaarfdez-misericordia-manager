@@ -16,10 +16,10 @@ const VERT=`
 const FRAG_P=/* glsl */`
  precision highp sampler2DArray;
  flat varying vec4 vCapa38;varying vec4 vUv38;
- uniform sampler2DArray texA38,texB38;uniform sampler2D actividad38;uniform vec3 medias38[16];
- const float PERIODO[16]=float[16](${CAPAS.map(c=>(1/c.periodo).toFixed(5)).join()});
- const float PORO[16]=float[16](${CAPAS.map(c=>c.poro.toFixed(2)).join()});
- const float ISO[16]=float[16](${CAPAS.map(c=>c.iso.toFixed(1)).join()});
+ uniform sampler2DArray texA38,texB38;uniform sampler2D actividad38;uniform vec3 medias38[${CAPAS.length}];
+ const float PERIODO[${CAPAS.length}]=float[${CAPAS.length}](${CAPAS.map(c=>(1/c.periodo).toFixed(5)).join()});
+ const float PORO[${CAPAS.length}]=float[${CAPAS.length}](${CAPAS.map(c=>c.poro.toFixed(2)).join()});
+ const float ISO[${CAPAS.length}]=float[${CAPAS.length}](${CAPAS.map(c=>c.iso.toFixed(1)).join()});
  float rug38=.85,met38=0.,oc38=1.,esp38=0.;vec3 nor38,emi38=vec3(0.);float f038=.04;
  float az38(float n){return fract(sin(n*12.9898)*43758.5453);}
  // Habitación tras el cristal: cajón de 3 m de fondo con pared, techo, suelo y visillo
@@ -50,7 +50,7 @@ const FRAG=/* glsl */`
   float film=clima38.x*mix(.42,1.,arriba)*step(-.2,N.y),charco=clima38.y;
   vec3 base=diffuseColor.rgb;float pxv=fwidth(vUv38.x);
   vec4 r1=textureLod(ruido38,P.xz*.0137+P.y*.011,0.),r2=textureLod(ruido38,vUv38.xy*.071+sem*.013,0.);
-  if(capa<16){
+  if(capa<${CAPAS.length}){
    float esc=PERIODO[capa];vec2 uv=vUv38.xy*esc+vec2(az38(sem),az38(sem+31.))*step(.5,ISO[capa]);
    vec2 dx=dFdx(uv),dy=dFdy(uv);float w=float(capa);
    vec4 A=textureGrad(texA38,vec3(uv,w),dx,dy);
@@ -125,7 +125,7 @@ const FRAG=/* glsl */`
     onda.xz+=(textureLod(ruido38,P.xz*.5+tiempo38*.03,0.).rg-.5)*.03*clima38.w;
     nor38=normalize(mix(nor38,normalize(onda),nivel));esp38=nivel;
    }
-   esp38=max(esp38,film*arriba*(capa==5||capa==6||capa==7||capa==2?.32:.0)*smoothstep(.9,.4,rug38));
+   esp38=max(esp38,film*arriba*(capa==5||capa==6||capa==7||capa==2||capa>15?.32:.0)*smoothstep(.9,.4,rug38));
   }else if(capa==32||capa==33){
    // Vidrio: reflejo físico, estancia con profundidad, visillo, persiana y horario
    vec2 dim=max(vec2(cod.y,cod.z)/20.,vec2(.2)),v=vUv38.zw;float turno=sem/255.;

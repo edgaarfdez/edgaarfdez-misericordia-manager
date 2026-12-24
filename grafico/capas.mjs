@@ -17,7 +17,11 @@ export const CAPAS=[
  {id:'mamposteria', nombre:'Mampostería y muro de contención',periodo:3.2,normal:1.0,rug:.92,poro:.36,iso:0},
  {id:'metal',       nombre:'Metal pintado y forja',       periodo:1.0, normal:.4, rug:.46,poro:.05,iso:1},
  {id:'ladrillo',    nombre:'Ladrillo',                    periodo:2,   normal:.9, rug:.88,poro:.34,iso:0},
- {id:'corteza',     nombre:'Corteza y tronco',            periodo:1.4, normal:1.0,rug:.95,poro:.3, iso:0}
+ {id:'corteza',     nombre:'Corteza y tronco',            periodo:1.4, normal:1.0,rug:.95,poro:.3, iso:0},
+ // 0.39: pavimentos de acera leídos en Street View (real/fuente/calles_real.py)
+ {id:'losagris',    nombre:'Losa de granito gris 1,0 × 0,6',periodo:3, normal:.8, rug:.84,poro:.36,iso:0},
+ {id:'bicolor',     nombre:'Baldosa gris y rosada 0,6 × 0,4',periodo:4.8,normal:.7,rug:.86,poro:.36,iso:0},
+ {id:'hidraulica',  nombre:'Baldosa hidráulica 0,2 × 0,2',  periodo:1.6,normal:.9,rug:.88,poro:.38,iso:0}
 ]
 export const N=Object.fromEntries(CAPAS.map((c,i)=>[c.id,i]))
 // Códigos especiales que no llevan textura de la matriz
