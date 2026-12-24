@@ -22,4 +22,4 @@ export const CALZADA41=-.059,ACERA41=.078
 export const calzada41=z=>z<284?CALZADA41:CALZADA41+(.04-CALZADA41)*Math.min(1,(z-284)/15)
 
 export const mar41=(x,z)=>dentroPoligono(D.mar,x,z)   // franja de escollera: sin tierra ni cantil antiguos
-export const tierra41=D.tierra
+export const tierra41=D.tierras,asiento41=D.asiento   // asiento: base gris bajo el pavimento, para que ninguna junta deje ver hierba

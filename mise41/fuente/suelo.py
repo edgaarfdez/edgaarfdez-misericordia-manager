@@ -86,6 +86,7 @@ bord=CAL.boundary
 def franja(eje,d):return LineString(eje).buffer(d,cap_style=2,join_style=2)
 pr=lambda *p:LineString(list(p))
 usa('hidraulica',CAL.buffer(1.95,join_style=2).intersection(D1.union(box(20,-120,262,60))))
+usa('hidraulica',CAL.buffer(2.75,join_style=2).intersection(D1).intersection(box(-60,30,4,182)))
 usa('hidraulica',CAL.buffer(1.75).intersection(A1))
 usa('hidraulica',CAL.buffer(1.6).intersection(B1))
 usa('hidraulica',CAL.buffer(1.0).intersection(C1).intersection(box(-70,104,-20,299)))
@@ -210,8 +211,10 @@ def linea(pts,w=.12,c=0,trazo=None):
         s+=trazo[0]+trazo[1]
 def cebra(g,ang,paso=1.5,w=.55,borde=True):
     g=g.buffer(0);x0,y0,x1,y1=g.bounds;c=((x0+x1)/2,(y0+y1)/2);D=math.hypot(x1-x0,y1-y0);n=int(D/paso)+1
+    g=g.difference(unary_union(ISLAS[1:3]).buffer(.75))
     r=unary_union([barra((c[0]-math.sin(ang)*(i*paso),c[1]+math.cos(ang)*(i*paso)),ang,D*1.2,w) for i in range(-n,n+1)]).intersection(g)
-    pinta(r);borde and pinta(g.exterior.buffer(.07).intersection(g))
+    pinta(r)
+    for q in polis(g) if borde else []:pinta(q.exterior.buffer(.07).intersection(q))
 R1=lambda a,b:rumbo(1,a,b)
 cebra(pol(T(1,(636,545),(735,660),(690,682),(640,570))),R1((660,640),(735,560)));cebra(pol(T(1,(926,733),(1092,748),(930,808))),R1((930,800),(1000,735)));cebra(pol(T(1,(702,832),(740,804),(790,808),(814,842),(806,905),(784,886),(702,886))),R1((700,880),(800,820)));cebra(pol(T(1,(676,1318),(714,1312),(700,1388))),R1((676,1340),(712,1318)),1.0,.4)
 R6=lambda a,b:rumbo(6,a,b)
@@ -288,6 +291,21 @@ zv=unary_union([affinity.translate(affinity.rotate(box(-w-ALA,-1.6,w+ALA,1.6),ma
 MA={};giros={}
 RUM=[(LineString(eje),0),(LineString(avE),0),(LineString(NK),0),(LineString(kW),0),(LineString(T(1,(0,130),(300,150))),0),(LineString(T(1,(400,1400),(200,1950))),0),(LineString(T(1,(570,900),(430,1300))),0),(LineString(T(1,(760,1300),(765,1950))),0)]
 GRID=8
+def cose(p,paso=2):
+    # Puntos comunes cada 2 m en los bordes de celda: las celdas vecinas se parten igual y no se abre ninguna grieta
+    def anillo(r):
+        o=[]
+        for a,b in zip(r.coords,r.coords[1:]):
+            o.append(a[:2])
+            for k in (0,1):
+                if abs(a[k]-b[k])<1e-7 and abs(a[k]/GRID-round(a[k]/GRID))<1e-7:
+                    j=1-k;s=1 if b[j]>a[j] else -1;t=(math.floor(a[j]/paso)+1)*paso if s>0 else (math.ceil(a[j]/paso)-1)*paso
+                    while (b[j]-t)*s>1e-6:
+                        if abs(t-a[j])>1e-6:o.append((a[0],t) if k==0 else (t,a[1]))
+                        t+=s*paso
+                    break
+        return o
+    return Polygon(anillo(p.exterior),[anillo(i) for i in p.interiors])
 for mat,gs in out.items():
     g=unary_union(gs).difference(cin);t=MA.setdefault(mat,[])
     for p in polis(g):
@@ -297,7 +315,7 @@ for mat,gs in out.items():
                 for q in polis(p.intersection(box(i*GRID,j*GRID,(i+1)*GRID,(j+1)*GRID))):
                     a=q.difference(zv)
                     for s in polis(a):
-                        if s.area>.003:t+=[w for x,z in tri(s.simplify(.003)) for w in (round(x*1000),round(z*1000),78)]
+                        if s.area>.003:t+=[w for x,z in tri(cose(s)) for w in (round(x*1000),round(z*1000),78)]
                     v=q.intersection(zv)
                     if v.is_empty:continue
                     a0,b0,a1,b1=v.bounds;S=.4
@@ -311,7 +329,7 @@ for p in polis(CAL):
     for i in range(math.floor(x0/GRID),math.floor(x1/GRID)+1):
         for j in range(math.floor(z0/GRID),math.floor(z1/GRID)+1):
             for q in polis(p.intersection(box(i*GRID,j*GRID,(i+1)*GRID,(j+1)*GRID))):
-                if q.area>.003:ca+=[w for x,z in tri(q.simplify(.003)) for w in (round(x*1000),round(z*1000))]
+                if q.area>.003:ca+=[w for x,z in tri(cose(q)) for w in (round(x*1000),round(z*1000))]
 f=lambda p:[[round(a,2),round(b,2)] for a,b in p]
 MP=M.simplify(.05)
 import subprocess
@@ -330,7 +348,7 @@ for i in range(int(W.length/1.25)+1):
 def al(l,d):
     a=LineString(l).simplify(.05);q=a.parallel_offset(d,'left',join_style=2);r=a.parallel_offset(d,'right',join_style=2)
     return q if CAL.distance(q.interpolate(.5,normalized=True))>.5*d else r
-json.dump(dict(tierra=f(TI.exterior.coords[:-1]),mar=f(MAR0.simplify(.3).exterior.coords[:-1]),pie=PIE,kerbO=f(LineString(avW).simplify(.05).coords),farolas=f([al(avW,.55).interpolate(t).coords[0] for t in np.arange(8,al(avW,.55).length-4,29.6)]),ambito=f(MP.exterior.coords[:-1]),suelos=MA,calzada=ca,marcas=MAR,bordillos=cad,muroPaseo=f([p for p in muro_paseo if p[1]<309]),muroRia=f(muro_ria),platanos=f(PL),bancos=BANCOS,parterres=[f(p.exterior.coords[:-1]) for q in PARTERRES for p in polis(q)],islas=[f(p.exterior.coords[:-1]) for p in ISLAS],vados=[[round(w,3) for w in v] for v in VAD],
+json.dump(dict(tierra=f(max(polis(TI.difference(M)),key=lambda q:q.area).exterior.coords[:-1]),tierras=[f(q.exterior.coords[:-1]) for q in polis(TI.difference(M)) if q.area>2],asiento=[f(q.exterior.coords[:-1]) for q in polis(TI.intersection(M.simplify(.05))) if q.area>2],mar=f(MAR0.simplify(.3).exterior.coords[:-1]),pie=PIE,kerbO=f(LineString(avW).simplify(.05).coords),farolas=f([al(avW,.55).interpolate(t).coords[0] for t in np.arange(8,al(avW,.55).length-4,29.6)]),ambito=f(MP.exterior.coords[:-1]),suelos=MA,calzada=ca,marcas=MAR,bordillos=cad,muroPaseo=f([p for p in muro_paseo if p[1]<309]),muroRia=f(muro_ria),platanos=f(PL),bancos=BANCOS,parterres=[f(p.exterior.coords[:-1]) for q in PARTERRES for p in polis(q)],islas=[f(p.exterior.coords[:-1]) for p in ISLAS],vados=[[round(w,3) for w in v] for v in VAD],
  pasos=[dict(a=f([p['a']])[0],b=f([p['b']])[0],lugar=p['nota'],certeza=p['cert']) for p in PAS]),open(R+'mise41/suelo41.json','w'),separators=(',',':'))
 print({m:round(unary_union(g).area) for m,g in out.items()},'calzada',round(CAL.area),'bordillo',round(sum(LineString([(c[i],c[i+1]) for i in range(1,len(c),3)]).length for c in cad)/1000),'m',len(VAD),'vados',os.path.getsize(R+'mise41/suelo41.json')//1024,'KB')
 import pickle;pickle.dump(dict(out={k:unary_union(v) for k,v in out.items()},CAL=CAL,M=M,ED=ED),open('/tmp/suelo.pkl','wb'))

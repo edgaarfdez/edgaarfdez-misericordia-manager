@@ -16,7 +16,7 @@ import {especiales,templos} from './registro26'
 import {norte,espacios} from './norte22'
 import {campo21} from './chamorro'
 import {viario,sectorizar} from './viarioP0'
-import {viejo41,mar41,tierra41} from './mise41/ambito41'
+import {viejo41,mar41,tierra41,asiento41} from './mise41/ambito41'
 import {orilla41} from './mise41/orilla41'
 import {aceras40,giro40} from './real/aceras40'
 import {explanada40} from './real/explanada40'
@@ -217,7 +217,7 @@ function base() {
   let b = batch({ huecos: HUECOS, jardin:true });
   b.flat(data.edge,()=>-4.8,0x275662)
   const objetos=batch({contexto:'verde',omite:viejo41});mobiliario26(objetos)
-  data.land.forEach((p,i)=>b.flat(i?p:tierra41, (z) => -0.16, 0x999e76));   // 0.41: la tierra de la Misericordia termina en el pretil del paseo
+  data.land.forEach((p,i)=>{for(const q of i?[p]:tierra41)b.flat(q, (z) => -0.16, 0x999e76)});for(const q of asiento41)b.flat(q,()=>-.16,0x8b8880);   // 0.41: la tierra de la Misericordia termina en el pretil del paseo
   // Terrain east of the break in grade is clipped in the generator
   b.flat(data.hill, (z) => H(z) - 0.12, 0xb7ac94);
   fuente30(b)
@@ -620,7 +620,7 @@ export function urban(scene) {
       coast.set(detail,mesh);scene.add(mesh)
     }
     for(const [key,m] of coast)m.visible=near&&key===detail
-    zona.visible=Math.hypot(x,z)<205+radius;orilla.visible=Math.hypot(x-40,z-90)<330+radius
+    zona.visible=Math.hypot(x,z)<205+radius;orilla.visible=Math.hypot(x-40,z-90)<330+radius;orilla.userData.nivel?.(v)
     if (!fixed.length) {
       const deck=ponte(()=>batch({ancla:anclaPuente(),puente:true}),false),portal=masonry(gate(batch({contexto:'piedra',ancla:rigidoHuella(cuadro(-70.76,519.36,6),519.36,'media')})))
       deck.name="Ponte_Misericordia";portal.name="Porta_Carlos_V"

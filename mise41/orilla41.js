@@ -15,6 +15,8 @@ export function orilla41(batch,sectorizar){
  {const b=batch({modelo:true,contexto:'mise'});barreras41(b);const m=b.mesh();m.name='Orilla_barreras';m.castShadow=m.receiveShadow=false;m.material=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide});g.add(m)}
  arboles41()
  if(typeof document!=='undefined'){g.add(entramado(red));g.add(placas())}
+ // Nivel lejano: por encima de 300 m de encuadre estas piezas miden menos de un píxel; al acercarse ya están cargadas
+ const menudo=g.children.filter(m=>/mobiliario|bordillos|malla|barreras/.test(m.name));g.userData.nivel=v=>{for(const m of menudo)m.visible=v<300}
  return g
 }
 // Entramado electrosoldado: textura con alfa y mipmaps, así de lejos se atenúa en vez de desaparecer

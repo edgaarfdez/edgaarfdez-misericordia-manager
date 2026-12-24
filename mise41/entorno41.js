@@ -1,6 +1,7 @@
 // Cierres, paseo marítimo, mobiliario, arbolado y señales de la orilla de la Misericordia.
 // Posiciones: ortofoto PNOA (IGN) y triangulación sobre Street View (jul-ago 2026); certezas en docs-misericordia-real/.
 import {suelo} from '../altimetria'
+import {registrarFarola} from '../fachadas35'
 import {anotarCopa,anotarTronco} from '../grafico/copas.mjs'
 import {caja,prisma,mata,albardilla,balaustrada} from '../real/kit40'
 import {datos41 as D} from './suelo41'
@@ -100,13 +101,14 @@ export function paseo41(b){
  {const M=marco41(b,[40.5,199.5],[36,205.5]),y=terr(38,202);M.q([0,y,.3],[M.L,y,.3],[M.L,-3.6,13],[0,-3.6,13],0x9a958a);for(const u of [0,M.L])M.q([u,y,.3],[u,-3.6,13],[u,-4.8,13],[u,-4.8,.3],0x857f74)}
 }
 // --- Farolas, papeleras, contenedores, tapas ---
+// El motor atenúa la luz a 17 m: el foco se registra a 4,6 m para que el charco de luz llegue al suelo
 function baculo(b,x,z,a,h=9){const y=terr(x,z)+A,c=Math.cos(a),s=Math.sin(a);prisma(b,x,z,[[y-.1,.14],[y+.25,.13],[y+.3,.09],[y+h*.7,.06]],GALV,10)
  let p=[x,y+h*.7,z];for(let i=1;i<=8;i++){const t=i/8*Math.PI*.46,q=[x+c*2.1*(1-Math.cos(t))*1.15,y+h*.7+h*.3*Math.sin(t)/Math.sin(Math.PI*.46),z+s*2.1*(1-Math.cos(t))*1.15];viga(b,p,q,.09,.09,GALV);p=q}
- caja(b,p[0]+c*.35,p[1]-.09,p[2]+s*.35,.78,.14,.26,0x6b7073,a,false);caja(b,p[0]+c*.42,p[1]-.105,p[2]+s*.42,.52,.018,.18,0xffe6bc,a,false)}
-function moderna(b,x,z,a,h=8.5){const y=terr(x,z)+A;prisma(b,x,z,[[y-.05,.1],[y+h,.055]],0xdadcdb,10);caja(b,x+Math.cos(a)*.3,y+h-.02,z+Math.sin(a)*.3,.75,.1,.3,0x8b9092,a,false);caja(b,x+Math.cos(a)*.34,y+h-.035,z+Math.sin(a)*.34,.52,.018,.2,0xffe6bc,a,false)}
+ caja(b,p[0]+c*.35,p[1]-.09,p[2]+s*.35,.78,.14,.26,0x6b7073,a,false);caja(b,p[0]+c*.42,p[1]-.105,p[2]+s*.42,.52,.018,.18,0xffe6bc,a,false);registrarFarola(p[0]+c*.42,y+4.6,p[2]+s*.42)}
+function moderna(b,x,z,a,h=8.5){const y=terr(x,z)+A;prisma(b,x,z,[[y-.05,.1],[y+h,.055]],0xdadcdb,10);caja(b,x+Math.cos(a)*.3,y+h-.02,z+Math.sin(a)*.3,.75,.1,.3,0x8b9092,a,false);caja(b,x+Math.cos(a)*.34,y+h-.035,z+Math.sin(a)*.34,.52,.018,.2,0xffe6bc,a,false);registrarFarola(x+Math.cos(a)*.34,y+4.6,z+Math.sin(a)*.34)}
 function celosia(b,x,z,a){const y=terr(x,z)+A;for(const [i,d] of [[0,0],[1,.34],[2,.68]]){const g=a+i*2.1,u=x+Math.cos(g)*.16,v=z+Math.sin(g)*.16,U=x+Math.cos(g)*.34,W=z+Math.sin(g)*.34;viga(b,[u,y,v],[U,y+7.2-d,W],.075,.075,0xa8adb0)}
  for(let i=1;i<10;i++){const r=.16+.18*i/10;for(let j=0;j<3;j++){const g=a+j*2.1,h=a+(j+1)*2.1;viga(b,[x+Math.cos(g)*r,y+i*.68,z+Math.sin(g)*r],[x+Math.cos(h)*r,y+i*.68,z+Math.sin(h)*r],.03,.03,0xa8adb0)}}
- const c=Math.cos(a),s=Math.sin(a);prisma(b,x+c*.7,z+s*.7,[[y+7.0,.08],[y+7.12,.24],[y+7.35,.2],[y+7.5,.05]],0xe3e4e2,10);caja(b,x+c*.7,y+7.08,z+s*.7,.3,.03,.3,0xffe6bc,0,false)}
+ const c=Math.cos(a),s=Math.sin(a);prisma(b,x+c*.7,z+s*.7,[[y+7.0,.08],[y+7.12,.24],[y+7.35,.2],[y+7.5,.05]],0xe3e4e2,10);caja(b,x+c*.7,y+7.08,z+s*.7,.3,.03,.3,0xffe6bc,0,false);registrarFarola(x+c*.7,y+4.6,z+s*.7)}
 function contenedor(b,x,z,a,k=0x2d7a45){const y=terr(x,z)+calzada41(z);const c=Math.cos(a),s=Math.sin(a);caja(b,x,y+.18,z,1.35,.95,.95,k,a,false);caja(b,x,y+1.13,z,1.42,.1,1.02,0x246239,a,false);caja(b,x-s*.12,y+1.22,z+c*.12,1.3,.08,.7,0x246239,a,false);for(const i of [-1,1])for(const j of [-1,1])prisma(b,x+c*i*.55-s*j*.38,z+s*i*.55+c*j*.38,[[y,.09],[y+.18,.09]],0x26282a,6);for(let i=-2;i<=2;i++)caja(b,x+c*i*.27-s*.485,y+.25,z+s*i*.27+c*.485,.05,.8,.03,0x276d3d,a)}
 function papelera(b,x,z){const y=terr(x,z)+A;prisma(b,x,z,[[y,.17],[y+.08,.17],[y+.1,.2],[y+.78,.22],[y+.82,.24],[y+.86,.2]],0x3a4a42,10);prisma(b,x,z,[[y+.861,.17],[y+.862,.02]],0x14181a,10)}
 function bancoListones(b,x,z,a){const y=terr(x,z)+A,c=Math.cos(a),s=Math.sin(a);for(const d of [-.75,.75]){caja(b,x+c*d,y,z+s*d,.06,.44,.5,0x26292a,a);caja(b,x+c*d+s*.24,y+.42,z+s*d-c*.24,.05,.45,.05,0x26292a,a)}for(let i=0;i<5;i++)caja(b,x-s*(i-2)*.1,y+.43,z+c*(i-2)*.1,1.85,.035,.085,0x7c5234,a,false);for(let i=0;i<4;i++)caja(b,x+s*(.25+i*.012),y+.54+i*.1,z-c*(.25+i*.012),1.85,.08,.03,0x7c5234,a,false)}
