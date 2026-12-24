@@ -1,6 +1,7 @@
 // Suelo de la orilla de la Misericordia: calzadas, aceras, bordillos con vados, marcas, césped y paseo.
 // Datos: mise41/fuente/suelo.py (ortofoto PNOA y Street View). Cotas absolutas asentadas en el MDT del juego.
 import D from './suelo41.json'
+import PON from './poniente41.json'
 import {suelo} from '../altimetria'
 import {S41} from './materiales41'
 import {calzada41,ACERA41} from './ambito41'
@@ -27,11 +28,11 @@ export function giro41(x,z){
  return g
 }
 export function pavimento41(b){
- for(const [m,v] of Object.entries(D.suelos))for(let i=0;i<v.length;i+=9)pega(b,[[v[i],v[i+1],v[i+2]],[v[i+3],v[i+4],v[i+5]],[v[i+6],v[i+7],v[i+8]]],V,S41[m])
- const c=D.calzada;for(let i=0;i<c.length;i+=6)pega(b,[[c[i],c[i+1]],[c[i+2],c[i+3]],[c[i+4],c[i+5]]],(x,z)=>cal(x,z),S41.asfalto,0,.014)
+ for(const L of [D,PON]){for(const [m,v] of Object.entries(L.suelos))for(let i=0;i<v.length;i+=9)pega(b,[[v[i],v[i+1],v[i+2]],[v[i+3],v[i+4],v[i+5]],[v[i+6],v[i+7],v[i+8]]],V,S41[m])
+ const c=L.calzada;for(let i=0;i<c.length;i+=6)pega(b,[[c[i],c[i+1]],[c[i+2],c[i+3]],[c[i+4],c[i+5]]],(x,z)=>cal(x,z),S41.asfalto,0,.014)}
 }
 export function bordillos41(b){
- for(const c of D.bordillos){
+ for(const c of [...D.bordillos,...PON.bordillos]){
   const cerrado=c[0],v=c.slice(1),n=v.length/3,q=i=>[v[i*3],v[i*3+1]],N=[]
   const nor=(i,j)=>{const a=q(i),d=q(j),l=Math.hypot(d[0]-a[0],d[1]-a[1])||1;return [-(d[1]-a[1])/l,(d[0]-a[0])/l]}
   for(let i=0;i<n;i++){const a=i?nor(i-1,i):cerrado?nor(n-2,n-1):nor(0,1),d=i<n-1?nor(i,i+1):cerrado?nor(0,1):nor(n-2,n-1);let m=[a[0]+d[0],a[1]+d[1]],l=Math.hypot(...m)||1;m=[m[0]/l,m[1]/l];const f=1/Math.max(.5,m[0]*d[0]+m[1]*d[1]);N.push([m[0]*f,m[1]*f])}
@@ -44,7 +45,7 @@ export function bordillos41(b){
    b.quad(P(i,-.2,cal,.005),P(i,0,cal,.01),P(j,0,cal,.01),P(j,-.2,cal,.005),RIGOLA)
   }
  }
- D.marcas.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)pega(b,[[v[i],v[i+1]],[v[i+2],v[i+3]],[v[i+4],v[i+5]]],(x,z)=>cal(x,z,.017),MARCA[c],0,.008)})
+ for(const L of [D,PON])L.marcas.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)pega(b,[[v[i],v[i+1]],[v[i+2],v[i+3]],[v[i+4],v[i+5]]],(x,z)=>cal(x,z,.017),MARCA[c],0,.008)})
 }
 // Encintado de los parterres del paseo
 export function parterres41(b){for(const p of D.parterres)for(let i=0;i<p.length;i++){const a=p[i],c=p[(i+1)%p.length],L=Math.hypot(c[0]-a[0],c[1]-a[1]);if(L<.02)continue;const n=Math.max(1,Math.round(L/1.2));for(let j=0;j<n;j++){const q=t=>[a[0]+(c[0]-a[0])*t,a[1]+(c[1]-a[1])*t],[x,z]=q(j/n),[u,w]=q((j+1)/n),nx=-(w-z)/(L/n)*.055,nz=(u-x)/(L/n)*.055,y=suelo(x,z)+ACERA41,Y=suelo(u,w)+ACERA41,k=BORDILLO[(j+i)%3],h=.075

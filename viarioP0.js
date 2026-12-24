@@ -5,7 +5,7 @@ import {ajustarEntorno} from './entorno291'
 import {fuera,bateria} from './apoyo291'
 import mesh from './viario20.json'
 import {dentroNoriega,dentroHuerta} from './urbano25'
-import {viejo41,toca41,resto41} from './mise41/ambito41'
+import {viejo41,toca41,resto41,antiguo41,restos41} from './mise41/ambito41'
 import {resto40,fueraExplanada,enFrente,enPatio,CAIDA} from './real/ambito40'
 const losa=[0xbdb6a8,0xb7b0a2]
 // Posiciones milimétricas compartidas. Las dos salidas usan la misma rasante.
@@ -20,7 +20,7 @@ const z40=(v,i)=>Math.max(v[i+1],v[i+3],v[i+5])/1000
 export function viario(b,part,salida){
  const ajuste=ajustarEntorno(b,mesh,part)
  if(!part||part==='Calzadas')bateria(b)
- for(const [name,c,h,v] of mesh.surfaces){
+ for(const [orden,[name,c,h,v]] of [...mesh.surfaces,...restos41].entries()){
   if(name==="grada" && part!=="Calzadas"){
    for(let i=0;i<v.length;i+=6){
     const a=[0,2,4].map(j=>point(v[i+j],v[i+j+1],h)),y=(Math.floor(((a[0][2]+a[1][2]+a[2][2])/3-652)/1.5)*1.5+652.75-540)*.08+.052
@@ -34,10 +34,10 @@ export function viario(b,part,salida){
    let k=c,hh=h
    if(name==='borde'&&vado(v,i)){k=0x898983;hh=61}
    // Orilla de la Misericordia: el suelo lo dibuja mise41/suelo41.js; solo se conserva lo que cae fuera del ámbito
-   {const q=[0,2,4].map(j=>[v[i+j]/1000,v[i+j+1]/1000]);if(toca41(q)){
-    const c=[(q[0][0]+q[1][0]+q[2][0])/3,(q[0][1]+q[1][1]+q[2][1])/3];if(!(c[1]<299&&c[0]>-135&&!viejo41(...c))){for(const r of resto41(q))for(let j=2;j<r.length;j++)b.tri(point(r[0][0]*1000,r[0][1]*1000,hh),point(r[j-1][0]*1000,r[j-1][1]*1000,hh),point(r[j][0]*1000,r[j][1]*1000,hh),k)
+   {const q=[0,2,4].map(j=>[v[i+j]/1000,v[i+j+1]/1000]);const pon=antiguo41.has(orden+':'+i);if(toca41(q)){
+    const c=[(q[0][0]+q[1][0]+q[2][0])/3,(q[0][1]+q[1][1]+q[2][1])/3];if(!(c[1]<299&&c[0]>-135&&!viejo41(...c))){for(const r of resto41(q,pon))for(let j=2;j<r.length;j++)b.tri(point(r[0][0]*1000,r[0][1]*1000,hh),point(r[j-1][0]*1000,r[j-1][1]*1000,hh),point(r[j][0]*1000,r[j][1]*1000,hh),k)
     continue}
-   }}
+   }if(pon)continue}
    if(ajuste.trata(name,v,i))continue
    // 0.39: las aceras de la villa vienen de real/aceras40.js y la explanada del puente, de real/explanada40.js
    if((name==='acera'||name==='borde'||name==='rua'||name==='praza')&&z40(v,i)>330){

@@ -5,6 +5,7 @@ import {registrarFarola} from '../fachadas35'
 import {anotarCopa,anotarTronco} from '../grafico/copas.mjs'
 import {caja,prisma,mata,albardilla,balaustrada} from '../real/kit40'
 import {datos41 as D} from './suelo41'
+import PON from './poniente41.json'
 import {calzada41} from './ambito41'
 import {F41} from './materiales41'
 import {murete,malla,barrotes,pilar,hojaVerja,marco41,pasos,tramoDe,longitud,viga,interp,terr,GALV,FORJA} from './taller41'
@@ -144,6 +145,27 @@ export function mobiliario41(b){
 const R=(dx,dz)=>Math.atan2(dz,dx)
 export const SENALES=[[-12.3,75.6,'40',R(-.3,1)],[30.4,2.1,'40',R(.93,.36)],[34.3,-2.4,'stop',R(0,-1)],[-3.9,16.3,'prohibida',R(.95,.35)],[-67.4,27.9,'50',R(1,.1)],[-63.6,16.9,'prohibida',R(1,.5)],[-69,20.4,'ceda',R(-1,.2)],[-57.7,24.2,'rotonda',R(-1,.1)],
  [-16.4,24.2,'paso',R(.9,-.4)],[-23.4,27.2,'giro',R(1,-.2)],[-43.4,23.4,'giro',R(-1,.05)],[-31,32.0,'giro',R(.1,1)],[45.6,167.4,'30',R(.8,.6)],[98,139.6,'cebra',R(.86,-.5)],[92.4,130.8,'cebra',R(-.86,.5)],[4.8,199.9,'cebra',R(.6,-.7)],[-20.5,18.9,'ceda',R(.6,-.7)],[-19.6,62,'ceda',R(0,1)],[-46.6,246,'giro',R(.2,-1)]]
+// --- Paseo de poniente: balaustrada de hormigón calado, escollera, setos y farolas (PNOA y Street View, julio de 2026) ---
+export function poniente41(b){
+ const HC=0xa9a59b,HO=0x9b978d,p=PON.balaustrada,n=p.length
+ for(let i=0;i<n;i++){
+  const [x,z]=p[i],y=terr(x,z)+A,q=p[Math.min(i+1,n-1)],o=p[Math.max(0,i-1)],a=Math.atan2(q[1]-o[1],q[0]-o[0]);caja(b,x,y-.3,z,.24,1.12,.24,i%6?HC:HO,a);if(i%6===0)caja(b,x,y+.82,z,.32,.08,.32,HO,a)
+  if(i===n-1||Math.hypot(q[0]-x,q[1]-z)>3.2)continue
+  const Y=terr(...q)+A,P=(t,h)=>[x+(q[0]-x)*t,y+(Y-y)*t+h,z+(q[1]-z)*t];viga(b,P(0,.1),P(1,.1),.18,.16,HO);viga(b,P(0,.74),P(1,.74),.2,.12,HC)
+  // Aros enlazados entre los dos largueros
+  const N=Math.max(2,Math.round(Math.hypot(q[0]-x,q[1]-z)/.52));for(let k=0;k<N;k++)for(let j=0;j<8;j++){const c=g=>P((k+.5+Math.cos(g)*.5)/N,.43+Math.sin(g)*.26);viga(b,c(j*Math.PI/4),c((j+1)*Math.PI/4),.09,.07,HC)}
+ }
+ // Escollera al pie: bloques que siguen el talud del terreno
+ const r=v=>{const s=Math.sin(v*127.1+311.7)*43758.5453;return s-Math.floor(s)},K=[0x8f8b82,0x7d7a73,0xa09b90,0x6d6a64,0x86827a],F=5,W=i=>{const q=p[Math.min(i+1,n-1)],o=p[Math.max(0,i-1)],l=Math.hypot(q[0]-o[0],q[1]-o[1])||1;return [(q[1]-o[1])/l,-(q[0]-o[0])/l]}
+ const s=W(n>>1),sg=s[1]>0?1:-1,LARGO=p.map(([x,z],i)=>{const w=W(i);let d=4;while(d<13&&terr(x+w[0]*d*sg,z+w[1]*d*sg)>-3.9)d+=.5;return d}),Q=(i,j)=>{const [x,z]=p[i],w=W(i),d=.25+j*LARGO[i]/F+(j&&j<F?.4*(r(i*7+j*13)-.5):0),u=x+w[0]*d*sg,v=z+w[1]*d*sg;return [u,terr(u,v)+(j&&j<F?.05+.38*r(i*3+j*29):j?-.12:.02),v]}
+ for(let i=1;i<n;i++){if(Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1])>3.2)continue;for(let j=0;j<F;j++){b.tri(Q(i-1,j),Q(i,j),Q(i,j+1),K[Math.floor(r(i*17+j*5)*5)]);b.tri(Q(i-1,j),Q(i,j+1),Q(i-1,j+1),K[Math.floor(r(i*19+j*7)*5)])}}
+ for(let i=0;i<n;i++)for(let j=1;j<5;j+=2){const g=Q(i,j),t=.3+.32*r(i+j*3);prisma(b,g[0],g[2],[[g[1]-.25,t],[g[1]+.12,t*.92],[g[1]+.3*r(i*5+j)+.14,t*.45]],K[(i+j)%5],5,r(i)*6)}
+ for(const [x,z,a] of PON.farolas)baculo(b,x,z,a,9.5)
+}
+export function arbolesPoniente41(){
+ for(const h of PON.setos)for(let i=0;i<h.length;i++){const [x,z]=h[i],y=terr(x,z)+A;for(const d of [-.42,.42])anotarCopa(x+d*.35,y+.5+.07*Math.sin(i*2.1+d),z+d,.78,.58,.66,i%5===2?0x5d7a3a:0x4b6b34)}
+ for(const [i,[x,z]] of PON.arboles.entries()){const R=3.6+1.5*Math.abs(Math.sin(i*2.7));arbol(x,z,R,6+R*1.05,{k:[0x4a6b36,0x557a3d,0x3f6032][i%3],alto:.72})}
+}
 export function postes41(b){for(const [x,z,t] of SENALES){const y=terr(x,z);prisma(b,x,z,[[y-.1,.03],[y+(t==='giro'?1.35:2.75),.03]],GALV,8)}}
 // --- Arbolado: copa y porte de cada pie medido en la ortofoto ---
 const arbol=(x,z,R,H,{k=0x55733c,alto=.62,tr}={})=>{const y=suelo(x,z);anotarCopa(x,y+H-R*alto,z,R,R*alto,R,k);anotarTronco(x,y-.1,z,y+H-R*alto*.9,tr??(.1+R*.05),R)}

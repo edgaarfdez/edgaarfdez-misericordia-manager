@@ -3,17 +3,17 @@
 import * as T from 'three'
 import {suelo} from '../altimetria'
 import {pavimento41,bordillos41,parterres41,giro41} from './suelo41'
-import {cierres41,paseo41,barreras41,mobiliario41,arboles41,postes41,SENALES} from './entorno41'
+import {cierres41,paseo41,barreras41,mobiliario41,arboles41,postes41,poniente41,arbolesPoniente41,SENALES} from './entorno41'
 import {edificios41,ROTULOS} from './edificios41'
 import {U} from '../grafico/comun.js'
 export function orilla41(batch,sectorizar){
  const g=new T.Group();g.name='Orilla_Misericordia';const red=[]
  const lote=(nombre,f,celda,{sombra=true,...o}={})=>{const b=batch({modelo:true,contexto:'mise',...o});f(b);const m=b.mesh();m.name=nombre;m.castShadow=sombra;m.userData.suelo=/suelo|bordillos/.test(nombre)?'mise41':'mise41-alzado';if(!m.geometry.attributes.position.count)return;g.add(sectorizar(m,celda));return m}
  lote('Orilla_suelo',pavimento41,24,{sombra:false,giro:giro41});lote('Orilla_bordillos',b=>{bordillos41(b);parterres41(b)},30,{sombra:false})
- lote('Orilla_edificios',edificios41,20);lote('Orilla_cierres',b=>cierres41(b,red),20);lote('Orilla_paseo',paseo41,24);lote('Orilla_mobiliario',b=>{mobiliario41(b);postes41(b)},20)
+ lote('Orilla_edificios',edificios41,20);lote('Orilla_cierres',b=>cierres41(b,red),20);lote('Orilla_paseo',b=>{paseo41(b);poniente41(b)},24);lote('Orilla_mobiliario',b=>{mobiliario41(b);postes41(b)},20)
  // Barrera sin dibujo: solo la usa la colisión a pie
  {const b=batch({modelo:true,contexto:'mise'});barreras41(b);const m=b.mesh();m.name='Orilla_barreras';m.castShadow=m.receiveShadow=false;m.material=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide});g.add(m)}
- arboles41()
+ arboles41();arbolesPoniente41()
  if(typeof document!=='undefined'){g.add(entramado(red));g.add(placas())}
  // Nivel lejano: por encima de 300 m de encuadre estas piezas miden menos de un píxel; al acercarse ya están cargadas
  const menudo=g.children.filter(m=>/mobiliario|bordillos|malla|barreras/.test(m.name));g.userData.nivel=v=>{for(const m of menudo)m.visible=v<300}
