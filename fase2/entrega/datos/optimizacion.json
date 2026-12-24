@@ -1,0 +1,152 @@
+[
+ {
+  "modelo": "fase2_conservatorio.glb",
+  "triangulos": [
+   29912,
+   29912
+  ],
+  "llamadas": [
+   27,
+   1
+  ],
+  "kB": [
+   2272,
+   427
+  ]
+ },
+ {
+  "modelo": "fase2_mobiliario.glb",
+  "triangulos": [
+   10778,
+   10778
+  ],
+  "llamadas": [
+   16,
+   1
+  ],
+  "kB": [
+   946,
+   144
+  ]
+ },
+ {
+  "modelo": "fase2_monumento_pastor_diaz.glb",
+  "triangulos": [
+   1564,
+   1564
+  ],
+  "llamadas": [
+   5,
+   1
+  ],
+  "kB": [
+   144,
+   35
+  ]
+ },
+ {
+  "modelo": "fase2_ponte_varanda.glb",
+  "triangulos": [
+   7752,
+   7752
+  ],
+  "llamadas": [
+   2,
+   1
+  ],
+  "kB": [
+   587,
+   102
+  ]
+ },
+ {
+  "modelo": "fase2_porta_carlos_v.glb",
+  "triangulos": [
+   4350,
+   4350
+  ],
+  "llamadas": [
+   1,
+   1
+  ],
+  "kB": [
+   877,
+   547
+  ]
+ },
+ {
+  "modelo": "fase2_quiosco.glb",
+  "triangulos": [
+   8130,
+   8130
+  ],
+  "llamadas": [
+   20,
+   1
+  ],
+  "kB": [
+   607,
+   110
+  ]
+ },
+ {
+  "modelo": "fase2_remates.glb",
+  "triangulos": [
+   2590,
+   2590
+  ],
+  "llamadas": [
+   5,
+   1
+  ],
+  "kB": [
+   226,
+   38
+  ]
+ },
+ {
+  "modelo": "fase2_rosa_dos_ventos.glb",
+  "triangulos": [
+   1588,
+   1588
+  ],
+  "llamadas": [
+   18,
+   1
+  ],
+  "kB": [
+   149,
+   23
+  ]
+ },
+ {
+  "modelo": "fase2_suelo.glb",
+  "triangulos": [
+   21880,
+   21880
+  ],
+  "llamadas": [
+   15,
+   1
+  ],
+  "kB": [
+   1929,
+   342
+  ]
+ },
+ {
+  "modelo": "fase2_xardin_e_peirao.glb",
+  "triangulos": [
+   42551,
+   42551
+  ],
+  "llamadas": [
+   53,
+   1
+  ],
+  "kB": [
+   4027,
+   661
+  ]
+ }
+]

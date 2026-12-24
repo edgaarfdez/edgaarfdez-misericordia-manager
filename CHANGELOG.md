@@ -1,3 +1,9 @@
+# Operación Viveiro Real · fase II · rama gráfica, sin versión
+
+Rama `claude/assets/viveiro-real-fase2`. Puente, Porta de Carlos V, Noriega Varela, conservatorio, avenida, puerto y Praza Maior. Documentación en `docs-viveiro-fase2/`.
+
+---
+
 # Operación Misericordia Real · rama gráfica, sin versión
 
 24 de diciembre de 2026. Rama `claude/assets/misericordia-real`. Documentación en `docs-misericordia-real/`.
