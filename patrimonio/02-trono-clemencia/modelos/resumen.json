@@ -1,0 +1,62 @@
+{
+ "trono": {
+  "LOD0": {
+   "triangulos": 136466,
+   "nodos": 29,
+   "primitivas": 40,
+   "bytes": 12913596
+  },
+  "LOD1": {
+   "triangulos": 36096,
+   "nodos": 29,
+   "primitivas": 40,
+   "bytes": 4006804
+  },
+  "LOD2": {
+   "triangulos": 11238,
+   "nodos": 29,
+   "primitivas": 39,
+   "bytes": 1225596
+  }
+ },
+ "exorno": {
+  "LOD0": {
+   "triangulos": 62508,
+   "nodos": 10,
+   "primitivas": 10,
+   "bytes": 1658360
+  },
+  "LOD1": {
+   "triangulos": 22588,
+   "nodos": 10,
+   "primitivas": 10,
+   "bytes": 725088
+  },
+  "LOD2": {
+   "triangulos": 5482,
+   "nodos": 10,
+   "primitivas": 10,
+   "bytes": 123780
+  }
+ },
+ "maestro": {
+  "triangulos": 2934430,
+  "objetos": 132,
+  "mallas_unicas": 90,
+  "triangulos_unicos": 1746064,
+  "bytes_glb": 36286312,
+  "bytes_blend": 34792502,
+  "caja": [
+   [
+    -1.0959999561309814,
+    -2.9089999198913574,
+    -0.03999999910593033
+   ],
+   [
+    1.0959999561309814,
+    2.9089999198913574,
+    1.8639999628067017
+   ]
+  ]
+ }
+}
