@@ -1,8 +1,8 @@
 """Maestros editables de Blender (5.x, módulo bpy) y GLB a partir de real/fuente/exportar.mjs.
-python3 real/fuente/maestros.py <carpeta temporal>
+python3 real/fuente/maestros.py <carpeta temporal> [carpeta de entrega]
 Un objeto por color de origen, con material PBR; origen del conjunto en su esquina y posición del juego en propiedades."""
 import bpy,json,sys,os,numpy as np
-R=os.path.dirname(os.path.abspath(__file__))+'/../entrega/';S=json.load(open(sys.argv[1]+'/mallas.json'))
+R=(sys.argv[2].rstrip('/')+'/' if len(sys.argv)>2 else os.path.dirname(os.path.abspath(__file__))+'/../entrega/');S=json.load(open(sys.argv[1]+'/mallas.json'))
 VID={0x456175,0x344954,0x35444a,0x40525b,0x33404a,0x82959a,0x303a3e,0x9aa7a8};MET={0x9aa0a3,0x2c3135,0x5a5f63,0x6c7276,0x8c3a36,0x7a302d,0xa24a42}
 def lin(c):c/=255;return c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4
 def mat(k):

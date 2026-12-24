@@ -1,0 +1,377 @@
+[
+ {
+  "modelo": "orilla_aulas.glb",
+  "triangulos": [
+   7944,
+   7944
+  ],
+  "llamadas": [
+   14,
+   1
+  ],
+  "kB": [
+   537,
+   102
+  ]
+ },
+ {
+  "modelo": "orilla_canteria.glb",
+  "triangulos": [
+   3942,
+   3942
+  ],
+  "llamadas": [
+   22,
+   1
+  ],
+  "kB": [
+   289,
+   56
+  ]
+ },
+ {
+  "modelo": "orilla_casona.glb",
+  "triangulos": [
+   4973,
+   4973
+  ],
+  "llamadas": [
+   15,
+   1
+  ],
+  "kB": [
+   344,
+   67
+  ]
+ },
+ {
+  "modelo": "orilla_cierres.glb",
+  "triangulos": [
+   32434,
+   32434
+  ],
+  "llamadas": [
+   26,
+   1
+  ],
+  "kB": [
+   2630,
+   429
+  ]
+ },
+ {
+  "modelo": "orilla_cine.glb",
+  "triangulos": [
+   3366,
+   3366
+  ],
+  "llamadas": [
+   33,
+   1
+  ],
+  "kB": [
+   291,
+   49
+  ]
+ },
+ {
+  "modelo": "orilla_colegio.glb",
+  "triangulos": [
+   19694,
+   19694
+  ],
+  "llamadas": [
+   16,
+   1
+  ],
+  "kB": [
+   1456,
+   278
+  ]
+ },
+ {
+  "modelo": "orilla_cruz_roja.glb",
+  "triangulos": [
+   1710,
+   1710
+  ],
+  "llamadas": [
+   14,
+   1
+  ],
+  "kB": [
+   125,
+   26
+  ]
+ },
+ {
+  "modelo": "orilla_escuela.glb",
+  "triangulos": [
+   3848,
+   3848
+  ],
+  "llamadas": [
+   13,
+   1
+  ],
+  "kB": [
+   264,
+   52
+  ]
+ },
+ {
+  "modelo": "orilla_esquina.glb",
+  "triangulos": [
+   8024,
+   8024
+  ],
+  "llamadas": [
+   13,
+   1
+  ],
+  "kB": [
+   597,
+   116
+  ]
+ },
+ {
+  "modelo": "orilla_galeria.glb",
+  "triangulos": [
+   1868,
+   1868
+  ],
+  "llamadas": [
+   12,
+   1
+  ],
+  "kB": [
+   134,
+   28
+  ]
+ },
+ {
+  "modelo": "orilla_garaje.glb",
+  "triangulos": [
+   134,
+   134
+  ],
+  "llamadas": [
+   6,
+   1
+  ],
+  "kB": [
+   16,
+   5
+  ]
+ },
+ {
+  "modelo": "orilla_ies.glb",
+  "triangulos": [
+   14887,
+   14887
+  ],
+  "llamadas": [
+   12,
+   1
+  ],
+  "kB": [
+   1061,
+   201
+  ]
+ },
+ {
+  "modelo": "orilla_mobiliario.glb",
+  "triangulos": [
+   12206,
+   12206
+  ],
+  "llamadas": [
+   26,
+   1
+  ],
+  "kB": [
+   971,
+   152
+  ]
+ },
+ {
+  "modelo": "orilla_nave_blanca.glb",
+  "triangulos": [
+   1410,
+   1410
+  ],
+  "llamadas": [
+   11,
+   1
+  ],
+  "kB": [
+   105,
+   21
+  ]
+ },
+ {
+  "modelo": "orilla_nave_trasera.glb",
+  "triangulos": [
+   378,
+   378
+  ],
+  "llamadas": [
+   9,
+   1
+  ],
+  "kB": [
+   35,
+   8
+  ]
+ },
+ {
+  "modelo": "orilla_pabellon.glb",
+  "triangulos": [
+   7480,
+   7480
+  ],
+  "llamadas": [
+   14,
+   1
+  ],
+  "kB": [
+   559,
+   106
+  ]
+ },
+ {
+  "modelo": "orilla_paseo.glb",
+  "triangulos": [
+   29098,
+   29098
+  ],
+  "llamadas": [
+   17,
+   1
+  ],
+  "kB": [
+   2529,
+   471
+  ]
+ },
+ {
+  "modelo": "orilla_poli.glb",
+  "triangulos": [
+   2416,
+   2416
+  ],
+  "llamadas": [
+   15,
+   1
+  ],
+  "kB": [
+   180,
+   35
+  ]
+ },
+ {
+  "modelo": "orilla_suelo.glb",
+  "triangulos": [
+   159878,
+   159878
+  ],
+  "llamadas": [
+   21,
+   1
+  ],
+  "kB": [
+   15013,
+   2795
+  ]
+ },
+ {
+  "modelo": "orilla_talleres.glb",
+  "triangulos": [
+   2214,
+   2214
+  ],
+  "llamadas": [
+   21,
+   1
+  ],
+  "kB": [
+   169,
+   32
+  ]
+ },
+ {
+  "modelo": "orilla_villa.glb",
+  "triangulos": [
+   3106,
+   3106
+  ],
+  "llamadas": [
+   13,
+   1
+  ],
+  "kB": [
+   218,
+   44
+  ]
+ },
+ {
+  "modelo": "villa_centro_benito_galceran.glb",
+  "triangulos": [
+   11398,
+   11398
+  ],
+  "llamadas": [
+   13,
+   1
+  ],
+  "kB": [
+   766,
+   143
+  ]
+ },
+ {
+  "modelo": "villa_oficina_turismo.glb",
+  "triangulos": [
+   1082,
+   1082
+  ],
+  "llamadas": [
+   15,
+   1
+  ],
+  "kB": [
+   98,
+   20
+  ]
+ },
+ {
+  "modelo": "villa_pabellon_piedra.glb",
+  "triangulos": [
+   10490,
+   10490
+  ],
+  "llamadas": [
+   16,
+   1
+  ],
+  "kB": [
+   792,
+   159
+  ]
+ },
+ {
+  "modelo": "villa_praza_de_abastos.glb",
+  "triangulos": [
+   5350,
+   5350
+  ],
+  "llamadas": [
+   11,
+   1
+  ],
+  "kB": [
+   395,
+   80
+  ]
+ }
+]

@@ -9,9 +9,8 @@ const rot=(M,texto,u,y,v,w,h,o)=>{const p=M.P(u,y,v);ROTULOS.push([texto,p,Math.
 const cierra=(b,p,y,k)=>{const y0=bajo(p);for(let i=0;i<p.length;i++){const a=p[i],c=p[(i+1)%p.length];b.quad([a[0],y0,a[1]],[c[0],y0,c[1]],[c[0],y,c[1]],[a[0],y,a[1]],k)}}
 const zocalo=(M,y0,y,h,k,v=.05,u0=0,u1=M.L)=>M.caja((u0+u1)/2,y0,v/2,u1-u0,y+h-y0,v,k)
 const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i))
-export function edificios41(b){
- ROTULOS.length=0;for(const f of [villa,naveBlanca,talleres,naveTrasera,casona,esquina,cine,canteria,galeria,garaje,aulas,pabellon,colegio,escuela,cruzRoja,ies,poli])f(b)
-}
+export const PIEZAS41={villa,naveBlanca,talleres,naveTrasera,casona,esquina,cine,canteria,galeria,garaje,aulas,pabellon,colegio,escuela,cruzRoja,ies,poli}
+export function edificios41(b){ROTULOS.length=0;for(const f of Object.values(PIEZAS41))f(b)}
 // Villa: dos plantas blancas, alero marrón claro, ventanales de cuarterones y cubierta de pizarra a cuatro aguas
 function villa(b){
  const p=[[-25.05,-.61],[-14.35,3.66],[-10.31,-6.02],[-20.09,-10.33]],y=asiento(p,.35),y0=bajo(p),c=centro(p),T=y+6.3
