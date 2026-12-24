@@ -1,0 +1,38 @@
+{
+ "tunica-adolescente.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 37,
+  "triangulos": 0
+ },
+ "tunica-hombre.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 37,
+  "triangulos": 0
+ },
+ "tunica-mayor.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 37,
+  "triangulos": 0
+ },
+ "tunica-mujer.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 37,
+  "triangulos": 0
+ },
+ "tunica-nino.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 37,
+  "triangulos": 0
+ },
+ "tunica-robusto.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 37,
+  "triangulos": 0
+ }
+}

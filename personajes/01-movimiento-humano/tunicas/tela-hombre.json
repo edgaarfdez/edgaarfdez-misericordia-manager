@@ -1,0 +1,300 @@
+{
+"hombre": {
+"cirio_izq_andar": {
+"duracion_s": 1.6,
+"ciclo": true,
+"velocidad_m_s": 0.525,
+"puntos": 902,
+"fuera": 2,
+"max_mm": 7.2
+},
+"cirio_izq_parado": {
+"duracion_s": 5.0,
+"ciclo": true,
+"velocidad_m_s": 0.0,
+"puntos": 1824,
+"fuera": 0,
+"max_mm": 0.0
+},
+"trono_izq_andar": {
+"duracion_s": 1.6,
+"ciclo": true,
+"velocidad_m_s": 0.325,
+"puntos": 969,
+"fuera": 0,
+"max_mm": 0.0
+},
+"trono_izq_parado": {
+"duracion_s": 5.0,
+"ciclo": true,
+"velocidad_m_s": 0.0,
+"puntos": 1824,
+"fuera": 0,
+"max_mm": 0.0
+},
+"cirio_der_andar": {
+"duracion_s": 1.6,
+"ciclo": true,
+"velocidad_m_s": 0.525,
+"puntos": 902,
+"fuera": 2,
+"max_mm": 7.2
+},
+"cirio_der_parado": {
+"duracion_s": 5.0,
+"ciclo": true,
+"velocidad_m_s": 0.0,
+"puntos": 1824,
+"fuera": 0,
+"max_mm": 0.0
+},
+"trono_der_andar": {
+"duracion_s": 1.6,
+"ciclo": true,
+"velocidad_m_s": 0.325,
+"puntos": 969,
+"fuera": 0,
+"max_mm": 0.0
+},
+"trono_der_parado": {
+"duracion_s": 5.0,
+"ciclo": true,
+"velocidad_m_s": 0.0,
+"puntos": 1824,
+"fuera": 0,
+"max_mm": 0.0
+},
+"cruz_andar": {
+"duracion_s": 1.6,
+"ciclo": true,
+"velocidad_m_s": 0.525,
+"puntos": 906,
+"fuera": 2,
+"max_mm": 7.6
+},
+"cruz_parado": {
+"duracion_s": 5.0,
+"ciclo": true,
+"velocidad_m_s": 0.0,
+"puntos": 1824,
+"fuera": 0,
+"max_mm": 0.0
+},
+"farol_andar": {
+"duracion_s": 1.6,
+"ciclo": true,
+"velocidad_m_s": 0.525,
+"puntos": 902,
+"fuera": 2,
+"max_mm": 7.2
+},
+"farol_parado": {
+"duracion_s": 5.0,
+"ciclo": true,
+"velocidad_m_s": 0.0,
+"puntos": 1824,
+"fuera": 0,
+"max_mm": 0.0
+},
+"estandarte_andar": {
+"duracion_s": 1.6,
+"ciclo": true,
+"velocidad_m_s": 0.525,
+"puntos": 902,
+"fuera": 2,
+"max_mm": 7.2
+},
+"estandarte_parado": {
+"duracion_s": 5.0,
+"ciclo": true,
+"velocidad_m_s": 0.0,
+"puntos": 1824,
+"fuera": 0,
+"max_mm": 0.0
+},
+"trono_izq_levantar": {
+"duracion_s": 2.5,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 2943,
+"fuera": 0,
+"max_mm": 0.0
+},
+"trono_der_levantar": {
+"duracion_s": 2.5,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 2943,
+"fuera": 0,
+"max_mm": 0.0
+},
+"trono_izq_bajar": {
+"duracion_s": 2.5,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 2938,
+"fuera": 0,
+"max_mm": 0.0
+},
+"trono_der_bajar": {
+"duracion_s": 2.5,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 2938,
+"fuera": 0,
+"max_mm": 0.0
+},
+"cirio_izq_salida": {
+"duracion_s": 3.2,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 1500,
+"fuera": 1,
+"max_mm": 2.6
+},
+"cirio_der_salida": {
+"duracion_s": 3.2,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 1500,
+"fuera": 1,
+"max_mm": 2.6
+},
+"cirio_izq_llegada": {
+"duracion_s": 3.2,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 1489,
+"fuera": 1,
+"max_mm": 2.1
+},
+"cirio_der_llegada": {
+"duracion_s": 3.2,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 1489,
+"fuera": 1,
+"max_mm": 2.1
+},
+"trono_izq_salida": {
+"duracion_s": 3.2,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 1540,
+"fuera": 0,
+"max_mm": 0.0
+},
+"trono_der_salida": {
+"duracion_s": 3.2,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 1540,
+"fuera": 0,
+"max_mm": 0.0
+},
+"trono_izq_llegada": {
+"duracion_s": 3.2,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 1544,
+"fuera": 0,
+"max_mm": 0.0
+},
+"trono_der_llegada": {
+"duracion_s": 3.2,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 1544,
+"fuera": 0,
+"max_mm": 0.0
+},
+"tunica_andar": {
+"duracion_s": 1.6,
+"ciclo": true,
+"velocidad_m_s": 0.525,
+"puntos": 902,
+"fuera": 2,
+"max_mm": 7.2
+},
+"espera": {
+"duracion_s": 4.0333,
+"ciclo": true,
+"velocidad_m_s": 0.0,
+"puntos": 1488,
+"fuera": 0,
+"max_mm": 0.0
+},
+"rezar_de_pie": {
+"duracion_s": 6.0,
+"ciclo": true,
+"velocidad_m_s": 0.0,
+"puntos": 2160,
+"fuera": 0,
+"max_mm": 0.0
+},
+"misa_de_pie": {
+"duracion_s": 7.0,
+"ciclo": true,
+"velocidad_m_s": 0.0,
+"puntos": 2544,
+"fuera": 0,
+"max_mm": 0.0
+},
+"inclinacion": {
+"duracion_s": 2.4,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 864,
+"fuera": 0,
+"max_mm": 0.0
+},
+"golpe_pecho": {
+"duracion_s": 3.0,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 1104,
+"fuera": 0,
+"max_mm": 0.0
+},
+"santiguarse": {
+"duracion_s": 3.8,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 1392,
+"fuera": 0,
+"max_mm": 0.0
+},
+"persignarse": {
+"duracion_s": 6.4,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 2304,
+"fuera": 0,
+"max_mm": 0.0
+},
+"comulgar": {
+"duracion_s": 4.0,
+"ciclo": false,
+"velocidad_m_s": 0.0,
+"puntos": 1440,
+"fuera": 0,
+"max_mm": 0.0
+},
+"conversar_a": {
+"duracion_s": 5.8667,
+"ciclo": true,
+"velocidad_m_s": 0.0,
+"puntos": 2112,
+"fuera": 0,
+"max_mm": 0.0
+},
+"escuchar_a": {
+"duracion_s": 4.5,
+"ciclo": true,
+"velocidad_m_s": 0.0,
+"puntos": 1632,
+"fuera": 0,
+"max_mm": 0.0
+}
+}
+}

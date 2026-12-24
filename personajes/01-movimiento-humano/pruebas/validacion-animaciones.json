@@ -1,0 +1,170 @@
+{
+ "adolescente/desplazamiento.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 29,
+  "triangulos": 0
+ },
+ "adolescente/religiosa.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 52,
+  "triangulos": 0
+ },
+ "adolescente/social.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 19,
+  "triangulos": 0
+ },
+ "adolescente/vida.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 43,
+  "triangulos": 0
+ },
+ "hombre/desplazamiento.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 29,
+  "triangulos": 0
+ },
+ "hombre/religiosa.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 52,
+  "triangulos": 0
+ },
+ "hombre/social.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 19,
+  "triangulos": 0
+ },
+ "hombre/vida.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 43,
+  "triangulos": 0
+ },
+ "mayor/desplazamiento.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 29,
+  "triangulos": 0
+ },
+ "mayor/religiosa.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 52,
+  "triangulos": 0
+ },
+ "mayor/social.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 19,
+  "triangulos": 0
+ },
+ "mayor/vida.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 43,
+  "triangulos": 0
+ },
+ "mayora/desplazamiento.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 29,
+  "triangulos": 0
+ },
+ "mayora/religiosa.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 52,
+  "triangulos": 0
+ },
+ "mayora/social.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 19,
+  "triangulos": 0
+ },
+ "mayora/vida.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 43,
+  "triangulos": 0
+ },
+ "mujer/desplazamiento.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 29,
+  "triangulos": 0
+ },
+ "mujer/religiosa.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 52,
+  "triangulos": 0
+ },
+ "mujer/social.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 19,
+  "triangulos": 0
+ },
+ "mujer/vida.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 43,
+  "triangulos": 0
+ },
+ "nino/desplazamiento.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 29,
+  "triangulos": 0
+ },
+ "nino/religiosa.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 50,
+  "triangulos": 0
+ },
+ "nino/social.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 19,
+  "triangulos": 0
+ },
+ "nino/vida.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 39,
+  "triangulos": 0
+ },
+ "robusto/desplazamiento.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 29,
+  "triangulos": 0
+ },
+ "robusto/religiosa.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 52,
+  "triangulos": 0
+ },
+ "robusto/social.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 19,
+  "triangulos": 0
+ },
+ "robusto/vida.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 43,
+  "triangulos": 0
+ }
+}
