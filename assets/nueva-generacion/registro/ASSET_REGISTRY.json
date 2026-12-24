@@ -1,0 +1,5715 @@
+{
+ "version": "NG-1.0",
+ "fecha": "2026-12-24",
+ "recursos": [
+  {
+   "id": "MM-VEH-T01",
+   "bloque": "C",
+   "nombre": "Brisa · turismo compacto, cinco puertas",
+   "categoria": "vehiculo",
+   "estado": "piloto validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    2.087,
+    1.46,
+    4.083
+   ],
+   "maestro": "maestros/MM-VEH-T01.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "vehiculos/MM-VEH-T01_LOD0.glb",
+     "kb": 2826,
+     "triangulos": 103148,
+     "llamadas": 101
+    },
+    {
+     "lod": 1,
+     "archivo": "vehiculos/MM-VEH-T01_LOD1.glb",
+     "kb": 835,
+     "triangulos": 27836,
+     "llamadas": 87
+    },
+    {
+     "lod": 2,
+     "archivo": "vehiculos/MM-VEH-T01_LOD2.glb",
+     "kb": 86,
+     "triangulos": 2832,
+     "llamadas": 24
+    },
+    {
+     "lod": 3,
+     "archivo": "vehiculos/MM-VEH-T01_LOD3.glb",
+     "kb": 28,
+     "triangulos": 708,
+     "llamadas": 11
+    }
+   ]
+  },
+  {
+   "id": "MM-VEH-F01",
+   "bloque": "C",
+   "nombre": "Faro · furgón mediano de carga",
+   "categoria": "vehiculo",
+   "estado": "piloto validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    2.361,
+    1.97,
+    5.094
+   ],
+   "maestro": "maestros/MM-VEH-F01.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "vehiculos/MM-VEH-F01_LOD0.glb",
+     "kb": 2257,
+     "triangulos": 84232,
+     "llamadas": 87
+    },
+    {
+     "lod": 1,
+     "archivo": "vehiculos/MM-VEH-F01_LOD1.glb",
+     "kb": 720,
+     "triangulos": 24269,
+     "llamadas": 80
+    },
+    {
+     "lod": 2,
+     "archivo": "vehiculos/MM-VEH-F01_LOD2.glb",
+     "kb": 85,
+     "triangulos": 2832,
+     "llamadas": 24
+    },
+    {
+     "lod": 3,
+     "archivo": "vehiculos/MM-VEH-F01_LOD3.glb",
+     "kb": 27,
+     "triangulos": 708,
+     "llamadas": 11
+    }
+   ]
+  },
+  {
+   "id": "MM-VEH-B01",
+   "bloque": "C",
+   "nombre": "Landro · autobús interurbano de 10,5 m",
+   "categoria": "vehiculo",
+   "estado": "piloto validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    2.52,
+    3.23,
+    10.53
+   ],
+   "maestro": "maestros/MM-VEH-B01.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "vehiculos/MM-VEH-B01_LOD0.glb",
+     "kb": 3858,
+     "triangulos": 131493,
+     "llamadas": 107
+    },
+    {
+     "lod": 1,
+     "archivo": "vehiculos/MM-VEH-B01_LOD1.glb",
+     "kb": 1789,
+     "triangulos": 55640,
+     "llamadas": 94
+    },
+    {
+     "lod": 2,
+     "archivo": "vehiculos/MM-VEH-B01_LOD2.glb",
+     "kb": 121,
+     "triangulos": 3678,
+     "llamadas": 26
+    },
+    {
+     "lod": 3,
+     "archivo": "vehiculos/MM-VEH-B01_LOD3.glb",
+     "kb": 44,
+     "triangulos": 980,
+     "llamadas": 13
+    }
+   ]
+  },
+  {
+   "id": "MM-VEH-M01",
+   "bloque": "C",
+   "nombre": "Nordes · motocicleta naked de media cilindrada",
+   "categoria": "vehiculo",
+   "estado": "piloto validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.945,
+    1.284,
+    2.05
+   ],
+   "maestro": "maestros/MM-VEH-M01.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "vehiculos/MM-VEH-M01_LOD0.glb",
+     "kb": 852,
+     "triangulos": 37564,
+     "llamadas": 40
+    },
+    {
+     "lod": 1,
+     "archivo": "vehiculos/MM-VEH-M01_LOD1.glb",
+     "kb": 396,
+     "triangulos": 14494,
+     "llamadas": 40
+    },
+    {
+     "lod": 2,
+     "archivo": "vehiculos/MM-VEH-M01_LOD2.glb",
+     "kb": 160,
+     "triangulos": 4950,
+     "llamadas": 31
+    },
+    {
+     "lod": 3,
+     "archivo": "vehiculos/MM-VEH-M01_LOD3.glb",
+     "kb": 78,
+     "triangulos": 2146,
+     "llamadas": 20
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-TAPA_REGISTRO_RED",
+   "bloque": "A",
+   "nombre": "Tapa de registro redonda 60 cm",
+   "categoria": "alcantarillas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.84,
+    0.04,
+    0.84
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-TAPA_REGISTRO_RED_LOD0.glb",
+     "kb": 57,
+     "triangulos": 1720,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-TAPA_REGISTRO_RED_LOD1.glb",
+     "kb": 21,
+     "triangulos": 704,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-TAPA_REGISTRO_RED_LOD2.glb",
+     "kb": 6,
+     "triangulos": 172,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-TAPA_REGISTRO_CUAD",
+   "bloque": "A",
+   "nombre": "Tapa de registro cuadrada 60 cm",
+   "categoria": "alcantarillas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.72,
+    0.034,
+    0.72
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-TAPA_REGISTRO_CUAD_LOD0.glb",
+     "kb": 56,
+     "triangulos": 1028,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-TAPA_REGISTRO_CUAD_LOD1.glb",
+     "kb": 4,
+     "triangulos": 56,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-TAPA_REGISTRO_CUAD_LOD2.glb",
+     "kb": 3,
+     "triangulos": 44,
+     "llamadas": 1
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-TAPA_ACOMETIDA",
+   "bloque": "A",
+   "nombre": "Tapa de acometida 20 cm",
+   "categoria": "alcantarillas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.26,
+    0.023,
+    0.26
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-TAPA_ACOMETIDA_LOD0.glb",
+     "kb": 4,
+     "triangulos": 104,
+     "llamadas": 1
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-TAPA_ACOMETIDA_LOD1.glb",
+     "kb": 4,
+     "triangulos": 74,
+     "llamadas": 1
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-TAPA_ACOMETIDA_LOD2.glb",
+     "kb": 4,
+     "triangulos": 59,
+     "llamadas": 1
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-SUMIDERO_REJA",
+   "bloque": "A",
+   "nombre": "Sumidero de reja 75 × 30 cm",
+   "categoria": "alcantarillas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.75,
+    0.084,
+    0.302
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-SUMIDERO_REJA_LOD0.glb",
+     "kb": 15,
+     "triangulos": 300,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-SUMIDERO_REJA_LOD1.glb",
+     "kb": 11,
+     "triangulos": 220,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-SUMIDERO_REJA_LOD2.glb",
+     "kb": 6,
+     "triangulos": 72,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-SUMIDERO_BUZON",
+   "bloque": "A",
+   "nombre": "Sumidero de buzón en bordillo, 80 cm",
+   "categoria": "alcantarillas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.0,
+    0.29,
+    0.14
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-SUMIDERO_BUZON_LOD0.glb",
+     "kb": 12,
+     "triangulos": 380,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-SUMIDERO_BUZON_LOD1.glb",
+     "kb": 9,
+     "triangulos": 188,
+     "llamadas": 3
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-SUMIDERO_BUZON_LOD2.glb",
+     "kb": 5,
+     "triangulos": 56,
+     "llamadas": 3
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-CANALETA_1M",
+   "bloque": "A",
+   "nombre": "Canaleta de desagüe, tramo de 1 m",
+   "categoria": "alcantarillas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.0,
+    0.064,
+    0.16
+   ],
+   "apoyo": "suelo",
+   "modulo": 1.0,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-CANALETA_1M_LOD0.glb",
+     "kb": 20,
+     "triangulos": 444,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-CANALETA_1M_LOD1.glb",
+     "kb": 11,
+     "triangulos": 220,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-CANALETA_1M_LOD2.glb",
+     "kb": 3,
+     "triangulos": 24,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-BORDILLO_1M",
+   "bloque": "A",
+   "nombre": "Bordillo de granito, tramo de 1 m",
+   "categoria": "bordillos",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.994,
+    0.26,
+    0.15
+   ],
+   "apoyo": "suelo",
+   "modulo": 1.0,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-BORDILLO_1M_LOD0.glb",
+     "kb": 2,
+     "triangulos": 20,
+     "llamadas": 1
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-BORDILLO_1M_LOD1.glb",
+     "kb": 2,
+     "triangulos": 20,
+     "llamadas": 1
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-BORDILLO_1M_LOD2.glb",
+     "kb": 2,
+     "triangulos": 12,
+     "llamadas": 1
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-BORDILLO_CURVO",
+   "bloque": "A",
+   "nombre": "Bordillo curvo de 90°, radio exterior 1 m",
+   "categoria": "bordillos",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.0,
+    0.26,
+    1.0
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-BORDILLO_CURVO_LOD0.glb",
+     "kb": 5,
+     "triangulos": 144,
+     "llamadas": 1
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-BORDILLO_CURVO_LOD1.glb",
+     "kb": 3,
+     "triangulos": 72,
+     "llamadas": 1
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-BORDILLO_CURVO_LOD2.glb",
+     "kb": 3,
+     "triangulos": 60,
+     "llamadas": 1
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-BORDILLO_REBAJE",
+   "bloque": "A",
+   "nombre": "Bordillo de transición a vado, 1 m",
+   "categoria": "bordillos",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.0,
+    0.26,
+    0.15
+   ],
+   "apoyo": "suelo",
+   "modulo": 1.0,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-BORDILLO_REBAJE_LOD0.glb",
+     "kb": 2,
+     "triangulos": 12,
+     "llamadas": 1
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-BORDILLO_REBAJE_LOD1.glb",
+     "kb": 2,
+     "triangulos": 12,
+     "llamadas": 1
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-BORDILLO_REBAJE_LOD2.glb",
+     "kb": 2,
+     "triangulos": 12,
+     "llamadas": 1
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-RIGOLA_1M",
+   "bloque": "A",
+   "nombre": "Rigola de hormigón, tramo de 1 m",
+   "categoria": "bordillos",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.994,
+    0.084,
+    0.25
+   ],
+   "apoyo": "suelo",
+   "modulo": 1.0,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-RIGOLA_1M_LOD0.glb",
+     "kb": 2,
+     "triangulos": 16,
+     "llamadas": 1
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-RIGOLA_1M_LOD1.glb",
+     "kb": 2,
+     "triangulos": 16,
+     "llamadas": 1
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-RIGOLA_1M_LOD2.glb",
+     "kb": 2,
+     "triangulos": 16,
+     "llamadas": 1
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-ALCORQUE",
+   "bloque": "A",
+   "nombre": "Alcorque con reja de fundición, 1 m",
+   "categoria": "bordillos",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.0,
+    0.1,
+    1.0
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-ALCORQUE_LOD0.glb",
+     "kb": 23,
+     "triangulos": 620,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-ALCORQUE_LOD1.glb",
+     "kb": 18,
+     "triangulos": 460,
+     "llamadas": 3
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-ALCORQUE_LOD2.glb",
+     "kb": 10,
+     "triangulos": 220,
+     "llamadas": 3
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-APARCABICIS",
+   "bloque": "A",
+   "nombre": "Aparcabicis en U",
+   "categoria": "mobiliario",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.14,
+    0.834,
+    0.94
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-APARCABICIS_LOD0.glb",
+     "kb": 15,
+     "triangulos": 664,
+     "llamadas": 1
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-APARCABICIS_LOD1.glb",
+     "kb": 8,
+     "triangulos": 220,
+     "llamadas": 1
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-APARCABICIS_LOD2.glb",
+     "kb": 5,
+     "triangulos": 120,
+     "llamadas": 1
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-CANALON_1M",
+   "bloque": "A",
+   "nombre": "Canalón semicircular, tramo de 1 m",
+   "categoria": "canalones",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.0,
+    0.107,
+    0.162
+   ],
+   "apoyo": "fachada",
+   "modulo": 1.0,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-CANALON_1M_LOD0.glb",
+     "kb": 13,
+     "triangulos": 364,
+     "llamadas": 1
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-CANALON_1M_LOD1.glb",
+     "kb": 10,
+     "triangulos": 268,
+     "llamadas": 1
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-CANALON_1M_LOD2.glb",
+     "kb": 2,
+     "triangulos": 28,
+     "llamadas": 1
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-CANALON_ESQUINA",
+   "bloque": "A",
+   "nombre": "Canalón, ángulo exterior de 90°",
+   "categoria": "canalones",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.413,
+    0.077,
+    0.413
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-CANALON_ESQUINA_LOD0.glb",
+     "kb": 5,
+     "triangulos": 104,
+     "llamadas": 1
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-CANALON_ESQUINA_LOD1.glb",
+     "kb": 5,
+     "triangulos": 104,
+     "llamadas": 1
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-CANALON_ESQUINA_LOD2.glb",
+     "kb": 5,
+     "triangulos": 104,
+     "llamadas": 1
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-BAJANTE_1M",
+   "bloque": "A",
+   "nombre": "Bajante Ø 80 mm, tramo de 1 m",
+   "categoria": "canalones",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.094,
+    1.0,
+    0.115
+   ],
+   "apoyo": "fachada",
+   "modulo": 1.0,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-BAJANTE_1M_LOD0.glb",
+     "kb": 11,
+     "triangulos": 252,
+     "llamadas": 1
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-BAJANTE_1M_LOD1.glb",
+     "kb": 6,
+     "triangulos": 132,
+     "llamadas": 1
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-BAJANTE_1M_LOD2.glb",
+     "kb": 2,
+     "triangulos": 30,
+     "llamadas": 1
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-BAJANTE_CODO",
+   "bloque": "A",
+   "nombre": "Codo de unión canalón–bajante",
+   "categoria": "canalones",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.104,
+    0.36,
+    0.117
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-BAJANTE_CODO_LOD0.glb",
+     "kb": 9,
+     "triangulos": 320,
+     "llamadas": 1
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-BAJANTE_CODO_LOD1.glb",
+     "kb": 5,
+     "triangulos": 160,
+     "llamadas": 1
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-BAJANTE_CODO_LOD2.glb",
+     "kb": 4,
+     "triangulos": 80,
+     "llamadas": 1
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-BAJANTE_PIE",
+   "bloque": "A",
+   "nombre": "Protección de bajante en fundición, 2 m",
+   "categoria": "canalones",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.15,
+    2.002,
+    0.179
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-BAJANTE_PIE_LOD0.glb",
+     "kb": 18,
+     "triangulos": 568,
+     "llamadas": 1
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-BAJANTE_PIE_LOD1.glb",
+     "kb": 11,
+     "triangulos": 296,
+     "llamadas": 1
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-BAJANTE_PIE_LOD2.glb",
+     "kb": 4,
+     "triangulos": 80,
+     "llamadas": 1
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-CHIMENEA",
+   "bloque": "A",
+   "nombre": "Chimenea de ladrillo con sombrerete",
+   "categoria": "cubierta",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.76,
+    1.48,
+    0.62
+   ],
+   "apoyo": "cubierta",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-CHIMENEA_LOD0.glb",
+     "kb": 17,
+     "triangulos": 672,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-CHIMENEA_LOD1.glb",
+     "kb": 12,
+     "triangulos": 288,
+     "llamadas": 3
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-CHIMENEA_LOD2.glb",
+     "kb": 8,
+     "triangulos": 96,
+     "llamadas": 3
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-SHUNT_VENTILACION",
+   "bloque": "A",
+   "nombre": "Salida de ventilación giratoria",
+   "categoria": "cubierta",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.366,
+    0.745,
+    0.366
+   ],
+   "apoyo": "cubierta",
+   "modulo": null,
+   "nodos": [
+    "ASPIRADOR"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-SHUNT_VENTILACION_LOD0.glb",
+     "kb": 33,
+     "triangulos": 952,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-SHUNT_VENTILACION_LOD1.glb",
+     "kb": 22,
+     "triangulos": 540,
+     "llamadas": 3
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-SHUNT_VENTILACION_LOD2.glb",
+     "kb": 5,
+     "triangulos": 78,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-CLARABOYA",
+   "bloque": "A",
+   "nombre": "Ventana de tejado 78 × 118 cm",
+   "categoria": "cubierta",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.78,
+    0.11,
+    1.18
+   ],
+   "apoyo": "cubierta",
+   "modulo": null,
+   "nodos": [
+    "HOJA"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-CLARABOYA_LOD0.glb",
+     "kb": 6,
+     "triangulos": 76,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-CLARABOYA_LOD1.glb",
+     "kb": 6,
+     "triangulos": 76,
+     "llamadas": 3
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-CLARABOYA_LOD2.glb",
+     "kb": 6,
+     "triangulos": 76,
+     "llamadas": 3
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-ANTENA_TV",
+   "bloque": "A",
+   "nombre": "Antena de televisión con mástil de 2,4 m",
+   "categoria": "antenas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.0,
+    2.436,
+    1.225
+   ],
+   "apoyo": "cubierta",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-ANTENA_TV_LOD0.glb",
+     "kb": 38,
+     "triangulos": 1018,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-ANTENA_TV_LOD1.glb",
+     "kb": 32,
+     "triangulos": 732,
+     "llamadas": 3
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-ANTENA_TV_LOD2.glb",
+     "kb": 10,
+     "triangulos": 164,
+     "llamadas": 3
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-ANTENA_PARABOLICA",
+   "bloque": "A",
+   "nombre": "Antena parabólica de 80 cm",
+   "categoria": "antenas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.8,
+    0.706,
+    0.859
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-ANTENA_PARABOLICA_LOD0.glb",
+     "kb": 30,
+     "triangulos": 1476,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-ANTENA_PARABOLICA_LOD1.glb",
+     "kb": 13,
+     "triangulos": 432,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-ANTENA_PARABOLICA_LOD2.glb",
+     "kb": 7,
+     "triangulos": 164,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-VENTANA_2H",
+   "bloque": "A",
+   "nombre": "Ventana de dos hojas 1,20 × 1,30 m",
+   "categoria": "ventanas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.3,
+    1.336,
+    0.185
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [
+    "HOJA_I",
+    "HOJA_D"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-VENTANA_2H_LOD0.glb",
+     "kb": 18,
+     "triangulos": 480,
+     "llamadas": 6
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-VENTANA_2H_LOD1.glb",
+     "kb": 14,
+     "triangulos": 276,
+     "llamadas": 5
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-VENTANA_2H_LOD2.glb",
+     "kb": 10,
+     "triangulos": 132,
+     "llamadas": 5
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-VENTANA_GUILLOTINA",
+   "bloque": "A",
+   "nombre": "Ventana de guillotina con cuarterones 1,00 × 1,50 m",
+   "categoria": "ventanas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.0,
+    1.5,
+    0.12
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [
+    "HOJA_BAJA",
+    "HOJA_ALTA"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-VENTANA_GUILLOTINA_LOD0.glb",
+     "kb": 13,
+     "triangulos": 192,
+     "llamadas": 5
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-VENTANA_GUILLOTINA_LOD1.glb",
+     "kb": 13,
+     "triangulos": 192,
+     "llamadas": 5
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-VENTANA_GUILLOTINA_LOD2.glb",
+     "kb": 9,
+     "triangulos": 120,
+     "llamadas": 5
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-CONTRAVENTANA",
+   "bloque": "A",
+   "nombre": "Par de contraventanas de madera 1,20 × 1,30 m",
+   "categoria": "persianas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.24,
+    1.3,
+    0.045
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [
+    "HOJA_I",
+    "HOJA_D"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-CONTRAVENTANA_LOD0.glb",
+     "kb": 40,
+     "triangulos": 712,
+     "llamadas": 4
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-CONTRAVENTANA_LOD1.glb",
+     "kb": 11,
+     "triangulos": 160,
+     "llamadas": 4
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-CONTRAVENTANA_LOD2.glb",
+     "kb": 7,
+     "triangulos": 112,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-PERSIANA_ENROLLABLE",
+   "bloque": "A",
+   "nombre": "Persiana enrollable con cajón y guías, 1,20 × 1,40 m",
+   "categoria": "persianas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.26,
+    1.58,
+    0.17
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [
+    "LAMAS"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-PERSIANA_ENROLLABLE_LOD0.glb",
+     "kb": 29,
+     "triangulos": 824,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-PERSIANA_ENROLLABLE_LOD1.glb",
+     "kb": 7,
+     "triangulos": 144,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-PERSIANA_ENROLLABLE_LOD2.glb",
+     "kb": 4,
+     "triangulos": 48,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-GALERIA_MODULO",
+   "bloque": "A",
+   "nombre": "Módulo de galería acristalada 1,10 × 2,60 m",
+   "categoria": "galerias",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.1,
+    2.6,
+    0.9
+   ],
+   "apoyo": "fachada",
+   "modulo": 1.1,
+   "nodos": [
+    "HOJA_D",
+    "HOJA_I"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-GALERIA_MODULO_LOD0.glb",
+     "kb": 26,
+     "triangulos": 644,
+     "llamadas": 6
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-GALERIA_MODULO_LOD1.glb",
+     "kb": 22,
+     "triangulos": 356,
+     "llamadas": 6
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-GALERIA_MODULO_LOD2.glb",
+     "kb": 14,
+     "triangulos": 196,
+     "llamadas": 6
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-GALERIA_LATERAL",
+   "bloque": "A",
+   "nombre": "Cierre lateral de galería 0,85 × 2,60 m",
+   "categoria": "galerias",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.07,
+    2.6,
+    0.85
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-GALERIA_LATERAL_LOD0.glb",
+     "kb": 9,
+     "triangulos": 144,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-GALERIA_LATERAL_LOD1.glb",
+     "kb": 9,
+     "triangulos": 144,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-GALERIA_LATERAL_LOD2.glb",
+     "kb": 7,
+     "triangulos": 96,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-BALCON_FORJA",
+   "bloque": "A",
+   "nombre": "Balcón de losa de granito y forja, 1,80 m",
+   "categoria": "balcones",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.9,
+    1.446,
+    0.68
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-BALCON_FORJA_LOD0.glb",
+     "kb": 104,
+     "triangulos": 3388,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-BALCON_FORJA_LOD1.glb",
+     "kb": 38,
+     "triangulos": 904,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-BALCON_FORJA_LOD2.glb",
+     "kb": 29,
+     "triangulos": 616,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-BALCON_CORRIDO_1M",
+   "bloque": "A",
+   "nombre": "Barandilla de balcón corrido, tramo de 1 m",
+   "categoria": "balcones",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.021,
+    1.136,
+    0.68
+   ],
+   "apoyo": "fachada",
+   "modulo": 1.0,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-BALCON_CORRIDO_1M_LOD0.glb",
+     "kb": 56,
+     "triangulos": 1836,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-BALCON_CORRIDO_1M_LOD1.glb",
+     "kb": 17,
+     "triangulos": 384,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-BALCON_CORRIDO_1M_LOD2.glb",
+     "kb": 13,
+     "triangulos": 248,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-BALCON_VIDRIO",
+   "bloque": "A",
+   "nombre": "Balcón moderno de vidrio, 2,40 m",
+   "categoria": "balcones",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    2.4,
+    1.25,
+    1.0
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-BALCON_VIDRIO_LOD0.glb",
+     "kb": 15,
+     "triangulos": 444,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-BALCON_VIDRIO_LOD1.glb",
+     "kb": 13,
+     "triangulos": 252,
+     "llamadas": 3
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-BALCON_VIDRIO_LOD2.glb",
+     "kb": 11,
+     "triangulos": 156,
+     "llamadas": 3
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-PORTAL_MADERA",
+   "bloque": "A",
+   "nombre": "Portal de madera de dos hojas con montante 1,40 × 2,70 m",
+   "categoria": "portales",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.9,
+    3.05,
+    0.405
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [
+    "HOJA_I",
+    "HOJA_D"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-PORTAL_MADERA_LOD0.glb",
+     "kb": 67,
+     "triangulos": 2732,
+     "llamadas": 7
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-PORTAL_MADERA_LOD1.glb",
+     "kb": 50,
+     "triangulos": 1328,
+     "llamadas": 7
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-PORTAL_MADERA_LOD2.glb",
+     "kb": 10,
+     "triangulos": 136,
+     "llamadas": 5
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-PORTAL_ALUMINIO",
+   "bloque": "A",
+   "nombre": "Portal de aluminio y vidrio 1,60 × 2,40 m",
+   "categoria": "portales",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.7,
+    2.43,
+    0.4
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [
+    "HOJA"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-PORTAL_ALUMINIO_LOD0.glb",
+     "kb": 12,
+     "triangulos": 188,
+     "llamadas": 6
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-PORTAL_ALUMINIO_LOD1.glb",
+     "kb": 12,
+     "triangulos": 172,
+     "llamadas": 6
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-PORTAL_ALUMINIO_LOD2.glb",
+     "kb": 12,
+     "triangulos": 164,
+     "llamadas": 6
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-PUERTA_GARAJE",
+   "bloque": "A",
+   "nombre": "Puerta de garaje seccional 2,50 × 2,20 m",
+   "categoria": "portales",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    2.62,
+    2.26,
+    0.1
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [
+    "HOJA"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-PUERTA_GARAJE_LOD0.glb",
+     "kb": 33,
+     "triangulos": 1576,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-PUERTA_GARAJE_LOD1.glb",
+     "kb": 12,
+     "triangulos": 232,
+     "llamadas": 3
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-PUERTA_GARAJE_LOD2.glb",
+     "kb": 6,
+     "triangulos": 76,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-ESCAPARATE_MODULO",
+   "bloque": "A",
+   "nombre": "Módulo de escaparate 2,00 × 2,60 m",
+   "categoria": "escaparates",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    2.0,
+    2.6,
+    0.74
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [
+    "ANCLA_EXPOSICION"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-ESCAPARATE_MODULO_LOD0.glb",
+     "kb": 17,
+     "triangulos": 506,
+     "llamadas": 5
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-ESCAPARATE_MODULO_LOD1.glb",
+     "kb": 11,
+     "triangulos": 155,
+     "llamadas": 5
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-ESCAPARATE_MODULO_LOD2.glb",
+     "kb": 6,
+     "triangulos": 68,
+     "llamadas": 4
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-PUERTA_COMERCIO",
+   "bloque": "A",
+   "nombre": "Puerta de comercio 0,95 × 2,60 m",
+   "categoria": "escaparates",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.95,
+    2.6,
+    0.127
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [
+    "HOJA",
+    "ANCLA_CARTEL"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-PUERTA_COMERCIO_LOD0.glb",
+     "kb": 11,
+     "triangulos": 180,
+     "llamadas": 5
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-PUERTA_COMERCIO_LOD1.glb",
+     "kb": 11,
+     "triangulos": 164,
+     "llamadas": 5
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-PUERTA_COMERCIO_LOD2.glb",
+     "kb": 11,
+     "triangulos": 156,
+     "llamadas": 5
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-CIERRE_METALICO",
+   "bloque": "A",
+   "nombre": "Cierre metálico enrollable 2,00 × 2,60 m",
+   "categoria": "escaparates",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    2.07,
+    2.88,
+    0.26
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [
+    "LAMAS"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-CIERRE_METALICO_LOD0.glb",
+     "kb": 26,
+     "triangulos": 884,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-CIERRE_METALICO_LOD1.glb",
+     "kb": 14,
+     "triangulos": 372,
+     "llamadas": 3
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-CIERRE_METALICO_LOD2.glb",
+     "kb": 4,
+     "triangulos": 48,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-TOLDO_RECTO",
+   "bloque": "A",
+   "nombre": "Toldo de brazos extensibles 2,40 m",
+   "categoria": "comercio",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    2.5,
+    0.67,
+    1.522
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [
+    "LONA"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-TOLDO_RECTO_LOD0.glb",
+     "kb": 20,
+     "triangulos": 642,
+     "llamadas": 4
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-TOLDO_RECTO_LOD1.glb",
+     "kb": 16,
+     "triangulos": 410,
+     "llamadas": 4
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-TOLDO_RECTO_LOD2.glb",
+     "kb": 8,
+     "triangulos": 110,
+     "llamadas": 4
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-TOLDO_CAPOTA",
+   "bloque": "A",
+   "nombre": "Toldo de capota 1,60 m",
+   "categoria": "comercio",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.604,
+    0.788,
+    0.76
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-TOLDO_CAPOTA_LOD0.glb",
+     "kb": 16,
+     "triangulos": 388,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-TOLDO_CAPOTA_LOD1.glb",
+     "kb": 12,
+     "triangulos": 252,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-TOLDO_CAPOTA_LOD2.glb",
+     "kb": 10,
+     "triangulos": 190,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-BANDEROLA",
+   "bloque": "A",
+   "nombre": "Rótulo en banderola, sin texto ni marca",
+   "categoria": "señalizacion",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.08,
+    0.57,
+    0.706
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [
+    "ROTULO",
+    "ANCLA_ROTULO_I",
+    "ANCLA_ROTULO_D"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-BANDEROLA_LOD0.glb",
+     "kb": 15,
+     "triangulos": 496,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-BANDEROLA_LOD1.glb",
+     "kb": 12,
+     "triangulos": 272,
+     "llamadas": 3
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-BANDEROLA_LOD2.glb",
+     "kb": 8,
+     "triangulos": 116,
+     "llamadas": 3
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-ROTULO_FRONTAL",
+   "bloque": "A",
+   "nombre": "Bastidor de rótulo frontal 2,40 m, sin texto ni marca",
+   "categoria": "señalizacion",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    2.44,
+    0.607,
+    0.364
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [
+    "ANCLA_ROTULO"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-ROTULO_FRONTAL_LOD0.glb",
+     "kb": 17,
+     "triangulos": 566,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-ROTULO_FRONTAL_LOD1.glb",
+     "kb": 14,
+     "triangulos": 311,
+     "llamadas": 3
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-ROTULO_FRONTAL_LOD2.glb",
+     "kb": 4,
+     "triangulos": 44,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-FAROL_PARED",
+   "bloque": "A",
+   "nombre": "Farol de pared",
+   "categoria": "iluminacion",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.226,
+    0.551,
+    0.513
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [
+    "LUZ"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-FAROL_PARED_LOD0.glb",
+     "kb": 18,
+     "triangulos": 420,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-FAROL_PARED_LOD1.glb",
+     "kb": 17,
+     "triangulos": 344,
+     "llamadas": 3
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-FAROL_PARED_LOD2.glb",
+     "kb": 13,
+     "triangulos": 230,
+     "llamadas": 3
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-BUZONES",
+   "bloque": "A",
+   "nombre": "Panel de buzones de portal (8)",
+   "categoria": "portales",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.16,
+    0.68,
+    0.136
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-BUZONES_LOD0.glb",
+     "kb": 64,
+     "triangulos": 2844,
+     "llamadas": 4
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-BUZONES_LOD1.glb",
+     "kb": 26,
+     "triangulos": 444,
+     "llamadas": 4
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-BUZONES_LOD2.glb",
+     "kb": 7,
+     "triangulos": 108,
+     "llamadas": 1
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-PORTERO_AUTOMATICO",
+   "bloque": "A",
+   "nombre": "Placa de portero automático",
+   "categoria": "portales",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.13,
+    0.3,
+    0.02
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-PORTERO_AUTOMATICO_LOD0.glb",
+     "kb": 21,
+     "triangulos": 672,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-PORTERO_AUTOMATICO_LOD1.glb",
+     "kb": 17,
+     "triangulos": 360,
+     "llamadas": 3
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-PORTERO_AUTOMATICO_LOD2.glb",
+     "kb": 2,
+     "triangulos": 12,
+     "llamadas": 1
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-ARMARIO_CONTADOR",
+   "bloque": "A",
+   "nombre": "Armario de contador",
+   "categoria": "fachada",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.42,
+    0.55,
+    0.116
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-ARMARIO_CONTADOR_LOD0.glb",
+     "kb": 15,
+     "triangulos": 642,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-ARMARIO_CONTADOR_LOD1.glb",
+     "kb": 10,
+     "triangulos": 246,
+     "llamadas": 3
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-ARMARIO_CONTADOR_LOD2.glb",
+     "kb": 4,
+     "triangulos": 39,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-CAJA_CABLES",
+   "bloque": "A",
+   "nombre": "Caja de derivación con cables, 1 m",
+   "categoria": "fachada",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.0,
+    0.22,
+    0.071
+   ],
+   "apoyo": "fachada",
+   "modulo": 1.0,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-CAJA_CABLES_LOD0.glb",
+     "kb": 13,
+     "triangulos": 444,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-CAJA_CABLES_LOD1.glb",
+     "kb": 10,
+     "triangulos": 252,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-CAJA_CABLES_LOD2.glb",
+     "kb": 7,
+     "triangulos": 132,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-AIRE_ACONDICIONADO",
+   "bloque": "A",
+   "nombre": "Unidad exterior de climatización",
+   "categoria": "fachada",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.876,
+    0.951,
+    0.4
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [
+    "VENTILADOR"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-AIRE_ACONDICIONADO_LOD0.glb",
+     "kb": 46,
+     "triangulos": 1498,
+     "llamadas": 4
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-AIRE_ACONDICIONADO_LOD1.glb",
+     "kb": 28,
+     "triangulos": 765,
+     "llamadas": 4
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-AIRE_ACONDICIONADO_LOD2.glb",
+     "kb": 8,
+     "triangulos": 121,
+     "llamadas": 3
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-REJILLA_VENTILACION",
+   "bloque": "A",
+   "nombre": "Rejilla de ventilación 30 × 20 cm",
+   "categoria": "fachada",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.3,
+    0.2,
+    0.02
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-REJILLA_VENTILACION_LOD0.glb",
+     "kb": 8,
+     "triangulos": 128,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-REJILLA_VENTILACION_LOD1.glb",
+     "kb": 6,
+     "triangulos": 92,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-REJILLA_VENTILACION_LOD2.glb",
+     "kb": 4,
+     "triangulos": 44,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-TENDEDERO",
+   "bloque": "A",
+   "nombre": "Tendedero de ventana 1,20 m",
+   "categoria": "fachada",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.22,
+    0.235,
+    0.553
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-TENDEDERO_LOD0.glb",
+     "kb": 11,
+     "triangulos": 232,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-TENDEDERO_LOD1.glb",
+     "kb": 13,
+     "triangulos": 276,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-TENDEDERO_LOD2.glb",
+     "kb": 11,
+     "triangulos": 230,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-JARDINERA_BALCON",
+   "bloque": "A",
+   "nombre": "Jardinera de balcón con geranios, 80 cm",
+   "categoria": "jardineras",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.889,
+    0.421,
+    0.354
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-JARDINERA_BALCON_LOD0.glb",
+     "kb": 86,
+     "triangulos": 1106,
+     "llamadas": 4
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-JARDINERA_BALCON_LOD1.glb",
+     "kb": 42,
+     "triangulos": 519,
+     "llamadas": 4
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-JARDINERA_BALCON_LOD2.glb",
+     "kb": 19,
+     "triangulos": 226,
+     "llamadas": 4
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-MACETA_GRANDE",
+   "bloque": "A",
+   "nombre": "Macetón con arbusto",
+   "categoria": "jardineras",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.818,
+    1.046,
+    0.798
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-MACETA_GRANDE_LOD0.glb",
+     "kb": 110,
+     "triangulos": 1704,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-MACETA_GRANDE_LOD1.glb",
+     "kb": 51,
+     "triangulos": 790,
+     "llamadas": 3
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-MACETA_GRANDE_LOD2.glb",
+     "kb": 24,
+     "triangulos": 339,
+     "llamadas": 3
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-JARDINERA_GRANITO",
+   "bloque": "A",
+   "nombre": "Jardinera de granito 1,20 m",
+   "categoria": "jardineras",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.2,
+    0.769,
+    0.517
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-JARDINERA_GRANITO_LOD0.glb",
+     "kb": 141,
+     "triangulos": 1829,
+     "llamadas": 4
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-JARDINERA_GRANITO_LOD1.glb",
+     "kb": 66,
+     "triangulos": 849,
+     "llamadas": 4
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-JARDINERA_GRANITO_LOD2.glb",
+     "kb": 30,
+     "triangulos": 366,
+     "llamadas": 4
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-MESA_TERRAZA",
+   "bloque": "A",
+   "nombre": "Mesa de terraza Ø 60 cm",
+   "categoria": "terrazas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.6,
+    0.75,
+    0.6
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-MESA_TERRAZA_LOD0.glb",
+     "kb": 14,
+     "triangulos": 504,
+     "llamadas": 1
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-MESA_TERRAZA_LOD1.glb",
+     "kb": 11,
+     "triangulos": 300,
+     "llamadas": 1
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-MESA_TERRAZA_LOD2.glb",
+     "kb": 9,
+     "triangulos": 202,
+     "llamadas": 1
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-SILLA_TERRAZA",
+   "bloque": "A",
+   "nombre": "Silla de terraza apilable",
+   "categoria": "terrazas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.476,
+    0.898,
+    0.538
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [
+    "ANCLA_ASIENTO"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-SILLA_TERRAZA_LOD0.glb",
+     "kb": 21,
+     "triangulos": 904,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-SILLA_TERRAZA_LOD1.glb",
+     "kb": 17,
+     "triangulos": 444,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-SILLA_TERRAZA_LOD2.glb",
+     "kb": 10,
+     "triangulos": 214,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-SOMBRILLA",
+   "bloque": "A",
+   "nombre": "Sombrilla de terraza de 2,5 m",
+   "categoria": "terrazas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    2.5,
+    2.62,
+    2.5
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [
+    "LONA"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-SOMBRILLA_LOD0.glb",
+     "kb": 17,
+     "triangulos": 508,
+     "llamadas": 4
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-SOMBRILLA_LOD1.glb",
+     "kb": 16,
+     "triangulos": 336,
+     "llamadas": 4
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-SOMBRILLA_LOD2.glb",
+     "kb": 5,
+     "triangulos": 46,
+     "llamadas": 3
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-PIZARRA_MENU",
+   "bloque": "A",
+   "nombre": "Pizarra de caballete, sin texto",
+   "categoria": "terrazas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.6,
+    0.983,
+    0.464
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [
+    "ANCLA_CARTEL"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-PIZARRA_MENU_LOD0.glb",
+     "kb": 6,
+     "triangulos": 88,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-PIZARRA_MENU_LOD1.glb",
+     "kb": 6,
+     "triangulos": 88,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-PIZARRA_MENU_LOD2.glb",
+     "kb": 6,
+     "triangulos": 88,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-BARRIL_MESA",
+   "bloque": "A",
+   "nombre": "Barril alto de terraza",
+   "categoria": "terrazas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.7,
+    0.94,
+    0.696
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-BARRIL_MESA_LOD0.glb",
+     "kb": 40,
+     "triangulos": 1380,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-BARRIL_MESA_LOD1.glb",
+     "kb": 21,
+     "triangulos": 690,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-BARRIL_MESA_LOD2.glb",
+     "kb": 14,
+     "triangulos": 322,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-MAMPARA_TERRAZA",
+   "bloque": "A",
+   "nombre": "Mampara cortavientos 1,50 m",
+   "categoria": "terrazas",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.5,
+    1.5,
+    0.45
+   ],
+   "apoyo": "suelo",
+   "modulo": 1.5,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-MAMPARA_TERRAZA_LOD0.glb",
+     "kb": 20,
+     "triangulos": 948,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-MAMPARA_TERRAZA_LOD1.glb",
+     "kb": 13,
+     "triangulos": 372,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-MAMPARA_TERRAZA_LOD2.glb",
+     "kb": 6,
+     "triangulos": 84,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-CARRO_COMPRA",
+   "bloque": "A",
+   "nombre": "Carro de la compra",
+   "categoria": "supermercado",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.592,
+    1.015,
+    0.952
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [
+    "ANCLA_MANOS"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-CARRO_COMPRA_LOD0.glb",
+     "kb": 83,
+     "triangulos": 2144,
+     "llamadas": 3
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-CARRO_COMPRA_LOD1.glb",
+     "kb": 75,
+     "triangulos": 1776,
+     "llamadas": 3
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-CARRO_COMPRA_LOD2.glb",
+     "kb": 25,
+     "triangulos": 484,
+     "llamadas": 3
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-CESTA_COMPRA",
+   "bloque": "A",
+   "nombre": "Cesta de la compra",
+   "categoria": "supermercado",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.45,
+    0.362,
+    0.32
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-CESTA_COMPRA_LOD0.glb",
+     "kb": 30,
+     "triangulos": 1340,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-CESTA_COMPRA_LOD1.glb",
+     "kb": 20,
+     "triangulos": 572,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-CESTA_COMPRA_LOD2.glb",
+     "kb": 10,
+     "triangulos": 172,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-EXPOSITOR_FRUTA",
+   "bloque": "A",
+   "nombre": "Expositor de fruta de tres cajas",
+   "categoria": "supermercado",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.69,
+    1.021,
+    0.832
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-EXPOSITOR_FRUTA_LOD0.glb",
+     "kb": 159,
+     "triangulos": 7980,
+     "llamadas": 5
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-EXPOSITOR_FRUTA_LOD1.glb",
+     "kb": 94,
+     "triangulos": 2796,
+     "llamadas": 5
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-EXPOSITOR_FRUTA_LOD2.glb",
+     "kb": 17,
+     "triangulos": 240,
+     "llamadas": 5
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-ESTANTERIA_SUPER",
+   "bloque": "A",
+   "nombre": "Góndola de supermercado de 1 m",
+   "categoria": "supermercado",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.0,
+    1.9,
+    0.491
+   ],
+   "apoyo": "suelo",
+   "modulo": 1.0,
+   "nodos": [
+    "ANCLA_BALDA_1",
+    "ANCLA_BALDA_2",
+    "ANCLA_BALDA_3",
+    "ANCLA_BALDA_4",
+    "ANCLA_BALDA_5"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-ESTANTERIA_SUPER_LOD0.glb",
+     "kb": 10,
+     "triangulos": 144,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-ESTANTERIA_SUPER_LOD1.glb",
+     "kb": 10,
+     "triangulos": 144,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-ESTANTERIA_SUPER_LOD2.glb",
+     "kb": 10,
+     "triangulos": 144,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-CAJA_COBRO",
+   "bloque": "A",
+   "nombre": "Mueble de caja con cinta",
+   "categoria": "supermercado",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.66,
+    1.44,
+    2.16
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [
+    "CINTA",
+    "ANCLA_CAJERO",
+    "ANCLA_CLIENTE"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-CAJA_COBRO_LOD0.glb",
+     "kb": 28,
+     "triangulos": 1256,
+     "llamadas": 6
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-CAJA_COBRO_LOD1.glb",
+     "kb": 19,
+     "triangulos": 480,
+     "llamadas": 6
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-CAJA_COBRO_LOD2.glb",
+     "kb": 9,
+     "triangulos": 92,
+     "llamadas": 6
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-PUERTA_AUTOMATICA",
+   "bloque": "A",
+   "nombre": "Puerta corredera automática 3,20 × 2,50 m",
+   "categoria": "supermercado",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    3.2,
+    2.5,
+    0.23
+   ],
+   "apoyo": "fachada",
+   "modulo": null,
+   "nodos": [
+    "HOJA_I",
+    "HOJA_D"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-PUERTA_AUTOMATICA_LOD0.glb",
+     "kb": 20,
+     "triangulos": 512,
+     "llamadas": 7
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-PUERTA_AUTOMATICA_LOD1.glb",
+     "kb": 18,
+     "triangulos": 320,
+     "llamadas": 7
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-PUERTA_AUTOMATICA_LOD2.glb",
+     "kb": 15,
+     "triangulos": 224,
+     "llamadas": 7
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-BANCADA_ESTACION",
+   "bloque": "A",
+   "nombre": "Bancada de espera de cuatro plazas",
+   "categoria": "estacion",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    2.2,
+    0.864,
+    0.566
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [
+    "ANCLA_ASIENTO_1",
+    "ANCLA_ASIENTO_2",
+    "ANCLA_ASIENTO_3",
+    "ANCLA_ASIENTO_4"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-BANCADA_ESTACION_LOD0.glb",
+     "kb": 40,
+     "triangulos": 1548,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-BANCADA_ESTACION_LOD1.glb",
+     "kb": 35,
+     "triangulos": 1164,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-BANCADA_ESTACION_LOD2.glb",
+     "kb": 13,
+     "triangulos": 204,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-PANEL_HORARIOS",
+   "bloque": "A",
+   "nombre": "Panel de información de andén, sin texto",
+   "categoria": "estacion",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.51,
+    2.6,
+    0.125
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [
+    "ANCLA_PANTALLA",
+    "ANCLA_CARTEL"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-PANEL_HORARIOS_LOD0.glb",
+     "kb": 11,
+     "triangulos": 348,
+     "llamadas": 4
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-PANEL_HORARIOS_LOD1.glb",
+     "kb": 9,
+     "triangulos": 156,
+     "llamadas": 4
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-PANEL_HORARIOS_LOD2.glb",
+     "kb": 6,
+     "triangulos": 60,
+     "llamadas": 4
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-POSTE_DARSENA",
+   "bloque": "A",
+   "nombre": "Poste de dársena, sin número",
+   "categoria": "estacion",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    0.42,
+    2.71,
+    0.197
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [
+    "ANCLA_NUMERO"
+   ],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-POSTE_DARSENA_LOD0.glb",
+     "kb": 11,
+     "triangulos": 426,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-POSTE_DARSENA_LOD1.glb",
+     "kb": 7,
+     "triangulos": 171,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-POSTE_DARSENA_LOD2.glb",
+     "kb": 4,
+     "triangulos": 47,
+     "llamadas": 2
+    }
+   ]
+  },
+  {
+   "id": "MM-URB-TOPE_DARSENA",
+   "bloque": "A",
+   "nombre": "Tope de aparcamiento de autobús, 1,80 m",
+   "categoria": "estacion",
+   "estado": "validado; pendiente de aprobación",
+   "procedencia": "propio, 24-12-2026",
+   "medidas": [
+    1.8,
+    0.142,
+    0.204
+   ],
+   "apoyo": "suelo",
+   "modulo": null,
+   "nodos": [],
+   "maestro": "maestros/MM-URB-kit.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "urbano/MM-URB-TOPE_DARSENA_LOD0.glb",
+     "kb": 6,
+     "triangulos": 72,
+     "llamadas": 2
+    },
+    {
+     "lod": 1,
+     "archivo": "urbano/MM-URB-TOPE_DARSENA_LOD1.glb",
+     "kb": 6,
+     "triangulos": 72,
+     "llamadas": 2
+    },
+    {
+     "lod": 2,
+     "archivo": "urbano/MM-URB-TOPE_DARSENA_LOD2.glb",
+     "kb": 2,
+     "triangulos": 12,
+     "llamadas": 1
+    }
+   ]
+  },
+  {
+   "id": "MM-PRO-01",
+   "bloque": "B",
+   "nombre": "Protagonista, primera propuesta",
+   "categoria": "protagonista",
+   "cuerpo": "hombre",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-PRO-01.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/protagonista/MM-PRO-01_LOD0.glb",
+     "kb": 5325,
+     "triangulos": 36844,
+     "llamadas": 15
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/protagonista/MM-PRO-01_LOD1.glb",
+     "kb": 2172,
+     "triangulos": 15694,
+     "llamadas": 15
+    }
+   ]
+  },
+  {
+   "id": "MM-ROP-01",
+   "bloque": "B",
+   "nombre": "Conjunto 01 · hombre · cazadora y vaquero",
+   "categoria": "conjunto",
+   "cuerpo": "hombre",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-ROP-conjuntos.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/conjuntos/MM-ROP-01_LOD0.glb",
+     "kb": 1016,
+     "triangulos": 13128,
+     "llamadas": 6
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/conjuntos/MM-ROP-01_LOD1.glb",
+     "kb": 375,
+     "triangulos": 5508,
+     "llamadas": 6
+    }
+   ]
+  },
+  {
+   "id": "MM-ROP-02",
+   "bloque": "B",
+   "nombre": "Conjunto 02 · hombre · camisa y chino",
+   "categoria": "conjunto",
+   "cuerpo": "hombre",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-ROP-conjuntos.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/conjuntos/MM-ROP-02_LOD0.glb",
+     "kb": 961,
+     "triangulos": 13056,
+     "llamadas": 6
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/conjuntos/MM-ROP-02_LOD1.glb",
+     "kb": 357,
+     "triangulos": 5478,
+     "llamadas": 6
+    }
+   ]
+  },
+  {
+   "id": "MM-ROP-03",
+   "bloque": "B",
+   "nombre": "Conjunto 03 · hombre · jersey y pantalon",
+   "categoria": "conjunto",
+   "cuerpo": "hombre",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-ROP-conjuntos.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/conjuntos/MM-ROP-03_LOD0.glb",
+     "kb": 1051,
+     "triangulos": 12976,
+     "llamadas": 6
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/conjuntos/MM-ROP-03_LOD1.glb",
+     "kb": 368,
+     "triangulos": 5444,
+     "llamadas": 6
+    }
+   ]
+  },
+  {
+   "id": "MM-ROP-04",
+   "bloque": "B",
+   "nombre": "Conjunto 04 · robusto · camisa y vaquero",
+   "categoria": "conjunto",
+   "cuerpo": "robusto",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-ROP-conjuntos.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/conjuntos/MM-ROP-04_LOD0.glb",
+     "kb": 1123,
+     "triangulos": 13088,
+     "llamadas": 6
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/conjuntos/MM-ROP-04_LOD1.glb",
+     "kb": 410,
+     "triangulos": 5491,
+     "llamadas": 6
+    }
+   ]
+  },
+  {
+   "id": "MM-ROP-05",
+   "bloque": "B",
+   "nombre": "Conjunto 05 · robusto · cazadora y chino",
+   "categoria": "conjunto",
+   "cuerpo": "robusto",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-ROP-conjuntos.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/conjuntos/MM-ROP-05_LOD0.glb",
+     "kb": 914,
+     "triangulos": 13160,
+     "llamadas": 6
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/conjuntos/MM-ROP-05_LOD1.glb",
+     "kb": 347,
+     "triangulos": 5523,
+     "llamadas": 6
+    }
+   ]
+  },
+  {
+   "id": "MM-ROP-06",
+   "bloque": "B",
+   "nombre": "Conjunto 06 · mujer · camisa y chino",
+   "categoria": "conjunto",
+   "cuerpo": "mujer",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-ROP-conjuntos.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/conjuntos/MM-ROP-06_LOD0.glb",
+     "kb": 1018,
+     "triangulos": 12872,
+     "llamadas": 6
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/conjuntos/MM-ROP-06_LOD1.glb",
+     "kb": 380,
+     "triangulos": 5400,
+     "llamadas": 6
+    }
+   ]
+  },
+  {
+   "id": "MM-ROP-07",
+   "bloque": "B",
+   "nombre": "Conjunto 07 · mujer · jersey y vaquero",
+   "categoria": "conjunto",
+   "cuerpo": "mujer",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-ROP-conjuntos.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/conjuntos/MM-ROP-07_LOD0.glb",
+     "kb": 1196,
+     "triangulos": 12792,
+     "llamadas": 6
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/conjuntos/MM-ROP-07_LOD1.glb",
+     "kb": 409,
+     "triangulos": 5365,
+     "llamadas": 6
+    }
+   ]
+  },
+  {
+   "id": "MM-ROP-08",
+   "bloque": "B",
+   "nombre": "Conjunto 08 · mujer · abrigo y pantalon",
+   "categoria": "conjunto",
+   "cuerpo": "mujer",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-ROP-conjuntos.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/conjuntos/MM-ROP-08_LOD0.glb",
+     "kb": 916,
+     "triangulos": 12928,
+     "llamadas": 6
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/conjuntos/MM-ROP-08_LOD1.glb",
+     "kb": 350,
+     "triangulos": 5424,
+     "llamadas": 6
+    }
+   ]
+  },
+  {
+   "id": "MM-ROP-09",
+   "bloque": "B",
+   "nombre": "Conjunto 09 · mayor · abrigo y pantalon",
+   "categoria": "conjunto",
+   "cuerpo": "mayor",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-ROP-conjuntos.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/conjuntos/MM-ROP-09_LOD0.glb",
+     "kb": 914,
+     "triangulos": 13148,
+     "llamadas": 6
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/conjuntos/MM-ROP-09_LOD1.glb",
+     "kb": 351,
+     "triangulos": 5516,
+     "llamadas": 6
+    }
+   ]
+  },
+  {
+   "id": "MM-ROP-10",
+   "bloque": "B",
+   "nombre": "Conjunto 10 · mayora · jersey y pantalon",
+   "categoria": "conjunto",
+   "cuerpo": "mayora",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-ROP-conjuntos.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/conjuntos/MM-ROP-10_LOD0.glb",
+     "kb": 1015,
+     "triangulos": 12784,
+     "llamadas": 6
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/conjuntos/MM-ROP-10_LOD1.glb",
+     "kb": 365,
+     "triangulos": 5362,
+     "llamadas": 6
+    }
+   ]
+  },
+  {
+   "id": "MM-ROP-11",
+   "bloque": "B",
+   "nombre": "Conjunto 11 · adolescente · sudadera y vaquero",
+   "categoria": "conjunto",
+   "cuerpo": "adolescente",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-ROP-conjuntos.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/conjuntos/MM-ROP-11_LOD0.glb",
+     "kb": 1069,
+     "triangulos": 12880,
+     "llamadas": 6
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/conjuntos/MM-ROP-11_LOD1.glb",
+     "kb": 377,
+     "triangulos": 5403,
+     "llamadas": 6
+    }
+   ]
+  },
+  {
+   "id": "MM-ROP-12",
+   "bloque": "B",
+   "nombre": "Conjunto 12 · nino · sudadera y vaquero",
+   "categoria": "conjunto",
+   "cuerpo": "nino",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-ROP-conjuntos.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/conjuntos/MM-ROP-12_LOD0.glb",
+     "kb": 1044,
+     "triangulos": 12876,
+     "llamadas": 6
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/conjuntos/MM-ROP-12_LOD1.glb",
+     "kb": 370,
+     "triangulos": 5402,
+     "llamadas": 6
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-01",
+   "bloque": "B",
+   "nombre": "Rostro 01 · hombre · corto clasico",
+   "categoria": "rostro",
+   "cuerpo": "hombre",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-01_LOD0.glb",
+     "kb": 2043,
+     "triangulos": 23716,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-01_LOD1.glb",
+     "kb": 904,
+     "triangulos": 8814,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-02",
+   "bloque": "B",
+   "nombre": "Rostro 02 · hombre · corto punta",
+   "categoria": "rostro",
+   "cuerpo": "hombre",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-02_LOD0.glb",
+     "kb": 1973,
+     "triangulos": 22316,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-02_LOD1.glb",
+     "kb": 882,
+     "triangulos": 8392,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-03",
+   "bloque": "B",
+   "nombre": "Rostro 03 · hombre · rapado",
+   "categoria": "rostro",
+   "cuerpo": "hombre",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-03_LOD0.glb",
+     "kb": 1795,
+     "triangulos": 17716,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-03_LOD1.glb",
+     "kb": 824,
+     "triangulos": 7013,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-04",
+   "bloque": "B",
+   "nombre": "Rostro 04 · hombre · peinado atras",
+   "categoria": "rostro",
+   "cuerpo": "hombre",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-04_LOD0.glb",
+     "kb": 2140,
+     "triangulos": 25516,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-04_LOD1.glb",
+     "kb": 935,
+     "triangulos": 9354,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-05",
+   "bloque": "B",
+   "nombre": "Rostro 05 · hombre · rapado",
+   "categoria": "rostro",
+   "cuerpo": "hombre",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-05_LOD0.glb",
+     "kb": 1658,
+     "triangulos": 17716,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-05_LOD1.glb",
+     "kb": 785,
+     "triangulos": 7013,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-06",
+   "bloque": "B",
+   "nombre": "Rostro 06 · hombre · corona",
+   "categoria": "rostro",
+   "cuerpo": "hombre",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-06_LOD0.glb",
+     "kb": 1583,
+     "triangulos": 17516,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-06_LOD1.glb",
+     "kb": 765,
+     "triangulos": 6953,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-07",
+   "bloque": "B",
+   "nombre": "Rostro 07 · hombre · flequillo",
+   "categoria": "rostro",
+   "cuerpo": "hombre",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-07_LOD0.glb",
+     "kb": 2143,
+     "triangulos": 25516,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-07_LOD1.glb",
+     "kb": 930,
+     "triangulos": 9352,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-08",
+   "bloque": "B",
+   "nombre": "Rostro 08 · hombre · calvo",
+   "categoria": "rostro",
+   "cuerpo": "hombre",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-08_LOD0.glb",
+     "kb": 802,
+     "triangulos": 8716,
+     "llamadas": 8
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-08_LOD1.glb",
+     "kb": 395,
+     "triangulos": 4313,
+     "llamadas": 8
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-09",
+   "bloque": "B",
+   "nombre": "Rostro 09 · hombre · corto clasico",
+   "categoria": "rostro",
+   "cuerpo": "hombre",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-09_LOD0.glb",
+     "kb": 2081,
+     "triangulos": 23716,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-09_LOD1.glb",
+     "kb": 919,
+     "triangulos": 8814,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-10",
+   "bloque": "B",
+   "nombre": "Rostro 10 · robusto · corto clasico",
+   "categoria": "rostro",
+   "cuerpo": "robusto",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-10_LOD0.glb",
+     "kb": 2050,
+     "triangulos": 23720,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-10_LOD1.glb",
+     "kb": 904,
+     "triangulos": 8815,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-11",
+   "bloque": "B",
+   "nombre": "Rostro 11 · robusto · corona",
+   "categoria": "rostro",
+   "cuerpo": "robusto",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-11_LOD0.glb",
+     "kb": 1679,
+     "triangulos": 17520,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-11_LOD1.glb",
+     "kb": 790,
+     "triangulos": 6955,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-12",
+   "bloque": "B",
+   "nombre": "Rostro 12 · robusto · rapado",
+   "categoria": "rostro",
+   "cuerpo": "robusto",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-12_LOD0.glb",
+     "kb": 1802,
+     "triangulos": 17720,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-12_LOD1.glb",
+     "kb": 825,
+     "triangulos": 7015,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-13",
+   "bloque": "B",
+   "nombre": "Rostro 13 · mujer · media melena",
+   "categoria": "rostro",
+   "cuerpo": "mujer",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-13_LOD0.glb",
+     "kb": 2496,
+     "triangulos": 32216,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-13_LOD1.glb",
+     "kb": 1037,
+     "triangulos": 11374,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-14",
+   "bloque": "B",
+   "nombre": "Rostro 14 · mujer · bob",
+   "categoria": "rostro",
+   "cuerpo": "mujer",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-14_LOD0.glb",
+     "kb": 2331,
+     "triangulos": 29616,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-14_LOD1.glb",
+     "kb": 988,
+     "triangulos": 10595,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-15",
+   "bloque": "B",
+   "nombre": "Rostro 15 · mujer · largo liso",
+   "categoria": "rostro",
+   "cuerpo": "mujer",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-15_LOD0.glb",
+     "kb": 2929,
+     "triangulos": 40016,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-15_LOD1.glb",
+     "kb": 1172,
+     "triangulos": 13714,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-16",
+   "bloque": "B",
+   "nombre": "Rostro 16 · mujer · largo ondulado",
+   "categoria": "rostro",
+   "cuerpo": "mujer",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-16_LOD0.glb",
+     "kb": 3158,
+     "triangulos": 42616,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-16_LOD1.glb",
+     "kb": 1283,
+     "triangulos": 14495,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-17",
+   "bloque": "B",
+   "nombre": "Rostro 17 · mujer · moño",
+   "categoria": "rostro",
+   "cuerpo": "mujer",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-17_LOD0.glb",
+     "kb": 2371,
+     "triangulos": 29716,
+     "llamadas": 10
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-17_LOD1.glb",
+     "kb": 1117,
+     "triangulos": 12515,
+     "llamadas": 10
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-18",
+   "bloque": "B",
+   "nombre": "Rostro 18 · mujer · cola",
+   "categoria": "rostro",
+   "cuerpo": "mujer",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-18_LOD0.glb",
+     "kb": 2381,
+     "triangulos": 30076,
+     "llamadas": 10
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-18_LOD1.glb",
+     "kb": 1142,
+     "triangulos": 12874,
+     "llamadas": 10
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-19",
+   "bloque": "B",
+   "nombre": "Rostro 19 · mujer · pixie",
+   "categoria": "rostro",
+   "cuerpo": "mujer",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-19_LOD0.glb",
+     "kb": 2087,
+     "triangulos": 25616,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-19_LOD1.glb",
+     "kb": 916,
+     "triangulos": 9394,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-20",
+   "bloque": "B",
+   "nombre": "Rostro 20 · mujer · moño",
+   "categoria": "rostro",
+   "cuerpo": "mujer",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-01-20.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-20_LOD0.glb",
+     "kb": 2302,
+     "triangulos": 29716,
+     "llamadas": 10
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-20_LOD1.glb",
+     "kb": 1095,
+     "triangulos": 12516,
+     "llamadas": 10
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-21",
+   "bloque": "B",
+   "nombre": "Rostro 21 · mujer · bob",
+   "categoria": "rostro",
+   "cuerpo": "mujer",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-21_LOD0.glb",
+     "kb": 2349,
+     "triangulos": 29616,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-21_LOD1.glb",
+     "kb": 994,
+     "triangulos": 10594,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-22",
+   "bloque": "B",
+   "nombre": "Rostro 22 · mujer · moño",
+   "categoria": "rostro",
+   "cuerpo": "mujer",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-22_LOD0.glb",
+     "kb": 2352,
+     "triangulos": 29716,
+     "llamadas": 10
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-22_LOD1.glb",
+     "kb": 1112,
+     "triangulos": 12514,
+     "llamadas": 10
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-23",
+   "bloque": "B",
+   "nombre": "Rostro 23 · mujer · media melena",
+   "categoria": "rostro",
+   "cuerpo": "mujer",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-23_LOD0.glb",
+     "kb": 2511,
+     "triangulos": 32216,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-23_LOD1.glb",
+     "kb": 1045,
+     "triangulos": 11375,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-24",
+   "bloque": "B",
+   "nombre": "Rostro 24 · mujer · cola",
+   "categoria": "rostro",
+   "cuerpo": "mujer",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-24_LOD0.glb",
+     "kb": 2396,
+     "triangulos": 30076,
+     "llamadas": 10
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-24_LOD1.glb",
+     "kb": 1142,
+     "triangulos": 12874,
+     "llamadas": 10
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-25",
+   "bloque": "B",
+   "nombre": "Rostro 25 · mayor · corona",
+   "categoria": "rostro",
+   "cuerpo": "mayor",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-25_LOD0.glb",
+     "kb": 1588,
+     "triangulos": 17508,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-25_LOD1.glb",
+     "kb": 765,
+     "triangulos": 6950,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-26",
+   "bloque": "B",
+   "nombre": "Rostro 26 · mayor · corto clasico",
+   "categoria": "rostro",
+   "cuerpo": "mayor",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-26_LOD0.glb",
+     "kb": 2040,
+     "triangulos": 23708,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-26_LOD1.glb",
+     "kb": 904,
+     "triangulos": 8810,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-27",
+   "bloque": "B",
+   "nombre": "Rostro 27 · mayor · calvo",
+   "categoria": "rostro",
+   "cuerpo": "mayor",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-27_LOD0.glb",
+     "kb": 747,
+     "triangulos": 8708,
+     "llamadas": 8
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-27_LOD1.glb",
+     "kb": 378,
+     "triangulos": 4310,
+     "llamadas": 8
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-28",
+   "bloque": "B",
+   "nombre": "Rostro 28 · mayor · peinado atras",
+   "categoria": "rostro",
+   "cuerpo": "mayor",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-28_LOD0.glb",
+     "kb": 2097,
+     "triangulos": 25508,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-28_LOD1.glb",
+     "kb": 918,
+     "triangulos": 9351,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-29",
+   "bloque": "B",
+   "nombre": "Rostro 29 · mayor · corona",
+   "categoria": "rostro",
+   "cuerpo": "mayor",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-29_LOD0.glb",
+     "kb": 1602,
+     "triangulos": 17508,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-29_LOD1.glb",
+     "kb": 772,
+     "triangulos": 6950,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-30",
+   "bloque": "B",
+   "nombre": "Rostro 30 · mayora · corto mayor",
+   "categoria": "rostro",
+   "cuerpo": "mayora",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-30_LOD0.glb",
+     "kb": 2209,
+     "triangulos": 26820,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-30_LOD1.glb",
+     "kb": 1002,
+     "triangulos": 9757,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-31",
+   "bloque": "B",
+   "nombre": "Rostro 31 · mayora · bob",
+   "categoria": "rostro",
+   "cuerpo": "mayora",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-31_LOD0.glb",
+     "kb": 2318,
+     "triangulos": 29620,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-31_LOD1.glb",
+     "kb": 986,
+     "triangulos": 10597,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-32",
+   "bloque": "B",
+   "nombre": "Rostro 32 · mayora · moño",
+   "categoria": "rostro",
+   "cuerpo": "mayora",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-32_LOD0.glb",
+     "kb": 2369,
+     "triangulos": 29720,
+     "llamadas": 10
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-32_LOD1.glb",
+     "kb": 1122,
+     "triangulos": 12516,
+     "llamadas": 10
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-33",
+   "bloque": "B",
+   "nombre": "Rostro 33 · mayora · corto mayor",
+   "categoria": "rostro",
+   "cuerpo": "mayora",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-33_LOD0.glb",
+     "kb": 2236,
+     "triangulos": 26820,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-33_LOD1.glb",
+     "kb": 1011,
+     "triangulos": 9757,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-34",
+   "bloque": "B",
+   "nombre": "Rostro 34 · mayora · pixie",
+   "categoria": "rostro",
+   "cuerpo": "mayora",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-34_LOD0.glb",
+     "kb": 2119,
+     "triangulos": 25620,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-34_LOD1.glb",
+     "kb": 927,
+     "triangulos": 9397,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-35",
+   "bloque": "B",
+   "nombre": "Rostro 35 · adolescente · corto punta",
+   "categoria": "rostro",
+   "cuerpo": "adolescente",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-35_LOD0.glb",
+     "kb": 1943,
+     "triangulos": 22380,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-35_LOD1.glb",
+     "kb": 870,
+     "triangulos": 8420,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-36",
+   "bloque": "B",
+   "nombre": "Rostro 36 · adolescente · flequillo",
+   "categoria": "rostro",
+   "cuerpo": "adolescente",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-36_LOD0.glb",
+     "kb": 2103,
+     "triangulos": 25580,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-36_LOD1.glb",
+     "kb": 918,
+     "triangulos": 9380,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-37",
+   "bloque": "B",
+   "nombre": "Rostro 37 · adolescente · cola",
+   "categoria": "rostro",
+   "cuerpo": "adolescente",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-37_LOD0.glb",
+     "kb": 2397,
+     "triangulos": 30040,
+     "llamadas": 10
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-37_LOD1.glb",
+     "kb": 1144,
+     "triangulos": 12860,
+     "llamadas": 10
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-38",
+   "bloque": "B",
+   "nombre": "Rostro 38 · nino · flequillo",
+   "categoria": "rostro",
+   "cuerpo": "nino",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-38_LOD0.glb",
+     "kb": 1990,
+     "triangulos": 25512,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-38_LOD1.glb",
+     "kb": 858,
+     "triangulos": 9352,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-39",
+   "bloque": "B",
+   "nombre": "Rostro 39 · nino · corto punta",
+   "categoria": "rostro",
+   "cuerpo": "nino",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-39_LOD0.glb",
+     "kb": 1778,
+     "triangulos": 22312,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-39_LOD1.glb",
+     "kb": 794,
+     "triangulos": 8391,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-CAR-40",
+   "bloque": "B",
+   "nombre": "Rostro 40 · nino · media melena",
+   "categoria": "rostro",
+   "cuerpo": "nino",
+   "estado": "candidato validado; pendiente de aprobación",
+   "procedencia": "propio sobre MakeHuman (CC0), 24-12-2026",
+   "maestro": "maestros/MM-CAR-21-40.blend",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personas/rostros/MM-CAR-40_LOD0.glb",
+     "kb": 2356,
+     "triangulos": 32112,
+     "llamadas": 9
+    },
+    {
+     "lod": 1,
+     "archivo": "personas/rostros/MM-CAR-40_LOD1.glb",
+     "kb": 968,
+     "triangulos": 11332,
+     "llamadas": 9
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-SEM_VEHICULO",
+   "bloque": "A",
+   "nombre": "Sem vehiculo",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.3,
+    3.33,
+    0.64
+   ],
+   "nodos": [
+    "POSTE",
+    "CABEZA",
+    "LUZ_ROJO",
+    "LUZ_AMBAR",
+    "LUZ_VERDE"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/SEM_VEHICULO.glb",
+     "kb": 42.1,
+     "triangulos": 1064
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/SEM_VEHICULO_LOD1.glb",
+     "kb": 23.4,
+     "triangulos": 476
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/SEM_VEHICULO_LOD2.glb",
+     "kb": 14.1,
+     "triangulos": 200
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-SEM_PEATON",
+   "bloque": "A",
+   "nombre": "Sem peaton",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.3,
+    2.78,
+    0.64
+   ],
+   "nodos": [
+    "POSTE",
+    "CABEZA",
+    "FONDO_ROJO",
+    "LUZ_ROJO",
+    "FONDO_VERDE",
+    "LUZ_VERDE",
+    "PULSADOR"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/SEM_PEATON.glb",
+     "kb": 51.6,
+     "triangulos": 1200
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/SEM_PEATON_LOD1.glb",
+     "kb": 33.8,
+     "triangulos": 648
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/SEM_PEATON_LOD2.glb",
+     "kb": 26.5,
+     "triangulos": 408
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-SENAL_R1",
+   "bloque": "A",
+   "nombre": "Senal r1",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.827,
+    2.92,
+    0.082
+   ],
+   "nodos": [
+    "SENAL"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R1.glb",
+     "kb": 14.7,
+     "triangulos": 376
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R1_LOD1.glb",
+     "kb": 9.9,
+     "triangulos": 208
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R1_LOD2.glb",
+     "kb": 9.0,
+     "triangulos": 160
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-SENAL_R2",
+   "bloque": "A",
+   "nombre": "Senal r2",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.601,
+    2.92,
+    0.085
+   ],
+   "nodos": [
+    "SENAL",
+    "TEXTO"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R2.glb",
+     "kb": 26.9,
+     "triangulos": 620
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R2_LOD1.glb",
+     "kb": 23.8,
+     "triangulos": 524
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R2_LOD2.glb",
+     "kb": 23.0,
+     "triangulos": 476
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-SENAL_R101",
+   "bloque": "A",
+   "nombre": "Senal r101",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.6,
+    2.92,
+    0.082
+   ],
+   "nodos": [
+    "SENAL"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R101.glb",
+     "kb": 21.3,
+     "triangulos": 596
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R101_LOD1.glb",
+     "kb": 12.9,
+     "triangulos": 308
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R101_LOD2.glb",
+     "kb": 9.2,
+     "triangulos": 164
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-SENAL_R20",
+   "bloque": "A",
+   "nombre": "Senal r20",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.6,
+    2.92,
+    0.085
+   ],
+   "nodos": [
+    "SENAL",
+    "TEXTO"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R20.glb",
+     "kb": 33.6,
+     "triangulos": 968
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R20_LOD1.glb",
+     "kb": 22.9,
+     "triangulos": 584
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R20_LOD2.glb",
+     "kb": 18.1,
+     "triangulos": 392
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-SENAL_R30",
+   "bloque": "A",
+   "nombre": "Senal r30",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.6,
+    2.92,
+    0.085
+   ],
+   "nodos": [
+    "SENAL",
+    "TEXTO"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R30.glb",
+     "kb": 35.6,
+     "triangulos": 1020
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R30_LOD1.glb",
+     "kb": 24.9,
+     "triangulos": 636
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R30_LOD2.glb",
+     "kb": 20.1,
+     "triangulos": 444
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-SENAL_R50",
+   "bloque": "A",
+   "nombre": "Senal r50",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.6,
+    2.92,
+    0.085
+   ],
+   "nodos": [
+    "SENAL",
+    "TEXTO"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R50.glb",
+     "kb": 33.3,
+     "triangulos": 960
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R50_LOD1.glb",
+     "kb": 22.6,
+     "triangulos": 576
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R50_LOD2.glb",
+     "kb": 17.8,
+     "triangulos": 384
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-SENAL_R307",
+   "bloque": "A",
+   "nombre": "Senal r307",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.6,
+    2.92,
+    0.084
+   ],
+   "nodos": [
+    "SENAL"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R307.glb",
+     "kb": 27.6,
+     "triangulos": 796
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R307_LOD1.glb",
+     "kb": 16.3,
+     "triangulos": 412
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R307_LOD2.glb",
+     "kb": 11.2,
+     "triangulos": 220
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-SENAL_R308",
+   "bloque": "A",
+   "nombre": "Senal r308",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.6,
+    2.92,
+    0.084
+   ],
+   "nodos": [
+    "SENAL"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R308.glb",
+     "kb": 26.9,
+     "triangulos": 784
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R308_LOD1.glb",
+     "kb": 15.7,
+     "triangulos": 400
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R308_LOD2.glb",
+     "kb": 10.6,
+     "triangulos": 208
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-SENAL_R400c",
+   "bloque": "A",
+   "nombre": "Senal r400c",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.6,
+    2.92,
+    0.082
+   ],
+   "nodos": [
+    "SENAL"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R400c.glb",
+     "kb": 21.8,
+     "triangulos": 608
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R400c_LOD1.glb",
+     "kb": 13.4,
+     "triangulos": 320
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R400c_LOD2.glb",
+     "kb": 9.7,
+     "triangulos": 176
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-SENAL_R402",
+   "bloque": "A",
+   "nombre": "Senal r402",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.6,
+    2.92,
+    0.082
+   ],
+   "nodos": [
+    "SENAL"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R402.glb",
+     "kb": 28.9,
+     "triangulos": 812
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R402_LOD1.glb",
+     "kb": 20.5,
+     "triangulos": 524
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_R402_LOD2.glb",
+     "kb": 16.8,
+     "triangulos": 380
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-SENAL_S13",
+   "bloque": "A",
+   "nombre": "Senal s13",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.6,
+    2.92,
+    0.084
+   ],
+   "nodos": [
+    "SENAL"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_S13.glb",
+     "kb": 21.1,
+     "triangulos": 520
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_S13_LOD1.glb",
+     "kb": 16.2,
+     "triangulos": 336
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_S13_LOD2.glb",
+     "kb": 15.4,
+     "triangulos": 288
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-SENAL_S17",
+   "bloque": "A",
+   "nombre": "Senal s17",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.6,
+    2.92,
+    0.083
+   ],
+   "nodos": [
+    "SENAL",
+    "TEXTO"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_S17.glb",
+     "kb": 17.4,
+     "triangulos": 440
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_S17_LOD1.glb",
+     "kb": 13.1,
+     "triangulos": 280
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_S17_LOD2.glb",
+     "kb": 12.3,
+     "triangulos": 232
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-SENAL_S19",
+   "bloque": "A",
+   "nombre": "Senal s19",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.6,
+    2.92,
+    0.083
+   ],
+   "nodos": [
+    "SENAL",
+    "TEXTO"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_S19.glb",
+     "kb": 28.0,
+     "triangulos": 716
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_S19_LOD1.glb",
+     "kb": 23.7,
+     "triangulos": 556
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/SENAL_S19_LOD2.glb",
+     "kb": 22.8,
+     "triangulos": 508
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-FAROLA_BACULO",
+   "bloque": "A",
+   "nombre": "Farola baculo",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.4,
+    8.05,
+    2.38
+   ],
+   "nodos": [
+    "BACULO",
+    "LUZ"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/FAROLA_BACULO.glb",
+     "kb": 30.7,
+     "triangulos": 1120
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/FAROLA_BACULO_LOD1.glb",
+     "kb": 13.0,
+     "triangulos": 244
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/FAROLA_BACULO_LOD2.glb",
+     "kb": 12.2,
+     "triangulos": 196
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-BANCO",
+   "bloque": "A",
+   "nombre": "Banco",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    1.8,
+    0.849,
+    0.53
+   ],
+   "nodos": [
+    "CUERPO"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/BANCO.glb",
+     "kb": 25.1,
+     "triangulos": 516
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/BANCO_LOD1.glb",
+     "kb": 11.4,
+     "triangulos": 180
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/BANCO_LOD2.glb",
+     "kb": 8.2,
+     "triangulos": 120
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-PAPELERA",
+   "bloque": "A",
+   "nombre": "Papelera",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.524,
+    1.05,
+    0.42
+   ],
+   "nodos": [
+    "CUERPO"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/PAPELERA.glb",
+     "kb": 11.9,
+     "triangulos": 292
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/PAPELERA_LOD1.glb",
+     "kb": 8.3,
+     "triangulos": 148
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/PAPELERA_LOD2.glb",
+     "kb": 7.4,
+     "triangulos": 100
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-CONTENEDOR_VERDE",
+   "bloque": "A",
+   "nombre": "Contenedor verde",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    1.56,
+    1.371,
+    1.008
+   ],
+   "nodos": [
+    "CONTENEDOR"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/CONTENEDOR_VERDE.glb",
+     "kb": 22.5,
+     "triangulos": 472
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/CONTENEDOR_VERDE_LOD1.glb",
+     "kb": 16.6,
+     "triangulos": 328
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/CONTENEDOR_VERDE_LOD2.glb",
+     "kb": 3.8,
+     "triangulos": 36
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-CONTENEDOR_AMARILLO",
+   "bloque": "A",
+   "nombre": "Contenedor amarillo",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    1.56,
+    1.371,
+    1.008
+   ],
+   "nodos": [
+    "CONTENEDOR"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/CONTENEDOR_AMARILLO.glb",
+     "kb": 22.5,
+     "triangulos": 472
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/CONTENEDOR_AMARILLO_LOD1.glb",
+     "kb": 16.6,
+     "triangulos": 328
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/CONTENEDOR_AMARILLO_LOD2.glb",
+     "kb": 3.8,
+     "triangulos": 36
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-BOLARDO",
+   "bloque": "A",
+   "nombre": "Bolardo",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.15,
+    0.9,
+    0.15
+   ],
+   "nodos": [
+    "CUERPO"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/BOLARDO.glb",
+     "kb": 13.0,
+     "triangulos": 368
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/BOLARDO_LOD1.glb",
+     "kb": 7.4,
+     "triangulos": 176
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/BOLARDO_LOD2.glb",
+     "kb": 5.7,
+     "triangulos": 80
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-JARDINERA",
+   "bloque": "A",
+   "nombre": "Jardinera",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    1.2,
+    0.506,
+    0.6
+   ],
+   "nodos": [
+    "CUERPO"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/JARDINERA.glb",
+     "kb": 5.1,
+     "triangulos": 72
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/JARDINERA_LOD1.glb",
+     "kb": 2.9,
+     "triangulos": 24
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/JARDINERA_LOD2.glb",
+     "kb": 2.9,
+     "triangulos": 24
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-REGISTRO",
+   "bloque": "A",
+   "nombre": "Registro",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.64,
+    0.016,
+    0.64
+   ],
+   "nodos": [
+    "CUERPO"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/REGISTRO.glb",
+     "kb": 30.1,
+     "triangulos": 632
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/REGISTRO_LOD1.glb",
+     "kb": 3.9,
+     "triangulos": 92
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/REGISTRO_LOD2.glb",
+     "kb": 2.5,
+     "triangulos": 44
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-FUENTE",
+   "bloque": "A",
+   "nombre": "Fuente",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.46,
+    1.0,
+    0.63
+   ],
+   "nodos": [
+    "CUERPO"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/FUENTE.glb",
+     "kb": 9.8,
+     "triangulos": 176
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/FUENTE_LOD1.glb",
+     "kb": 5.5,
+     "triangulos": 56
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/FUENTE_LOD2.glb",
+     "kb": 5.5,
+     "triangulos": 56
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-MARQUESINA",
+   "bloque": "A",
+   "nombre": "Marquesina",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    3.9,
+    2.485,
+    1.5
+   ],
+   "nodos": [
+    "CUERPO",
+    "VIDRIO"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/MARQUESINA.glb",
+     "kb": 10.3,
+     "triangulos": 144
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/MARQUESINA_LOD1.glb",
+     "kb": 10.3,
+     "triangulos": 144
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/MARQUESINA_LOD2.glb",
+     "kb": 10.3,
+     "triangulos": 144
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-BARANDILLA",
+   "bloque": "A",
+   "nombre": "Barandilla",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    2.056,
+    1.026,
+    0.056
+   ],
+   "nodos": [
+    "CUERPO"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/BARANDILLA.glb",
+     "kb": 24.4,
+     "triangulos": 560
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/BARANDILLA_LOD1.glb",
+     "kb": 22.2,
+     "triangulos": 440
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/BARANDILLA_LOD2.glb",
+     "kb": 5.9,
+     "triangulos": 100
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-PANEL_INFORMATIVO",
+   "bloque": "A",
+   "nombre": "Panel informativo",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    1.31,
+    2.1,
+    0.071
+   ],
+   "nodos": [
+    "PANEL"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/PANEL_INFORMATIVO.glb",
+     "kb": 4.4,
+     "triangulos": 48
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/PANEL_INFORMATIVO_LOD1.glb",
+     "kb": 4.4,
+     "triangulos": 48
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/PANEL_INFORMATIVO_LOD2.glb",
+     "kb": 4.4,
+     "triangulos": 48
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-VALLA",
+   "bloque": "A",
+   "nombre": "Valla",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    2.25,
+    1.06,
+    0.55
+   ],
+   "nodos": [
+    "CUERPO"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/VALLA.glb",
+     "kb": 26.1,
+     "triangulos": 580
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/VALLA_LOD1.glb",
+     "kb": 24.5,
+     "triangulos": 484
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/VALLA_LOD2.glb",
+     "kb": 6.2,
+     "triangulos": 104
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-BALDOSA_TACTIL",
+   "bloque": "A",
+   "nombre": "Baldosa tactil",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    0.4,
+    0.044,
+    0.4
+   ],
+   "nodos": [
+    "BALDOSA_BOTONES"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/BALDOSA_TACTIL.glb",
+     "kb": 84.3,
+     "triangulos": 1804
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/BALDOSA_TACTIL_LOD1.glb",
+     "kb": 52.8,
+     "triangulos": 1036
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/BALDOSA_TACTIL_LOD2.glb",
+     "kb": 1.8,
+     "triangulos": 12
+    }
+   ]
+  },
+  {
+   "id": "MM-VIA-VADO_PEATONAL",
+   "bloque": "A",
+   "nombre": "Vado peatonal",
+   "categoria": "mobiliario viario",
+   "estado": "existente, reutilizado; pendiente de aprobación",
+   "procedencia": "claude/assets/infraestructura-viaria · bd29ff1",
+   "medidas": [
+    3.8,
+    0.127,
+    1.7
+   ],
+   "nodos": [
+    "VADO"
+   ],
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "infraestructura-viaria/glb/kit/VADO_PEATONAL.glb",
+     "kb": 1.3,
+     "triangulos": 4
+    },
+    {
+     "lod": 1,
+     "archivo": "infraestructura-viaria/glb/kit/VADO_PEATONAL_LOD1.glb",
+     "kb": 1.3,
+     "triangulos": 4
+    },
+    {
+     "lod": 2,
+     "archivo": "infraestructura-viaria/glb/kit/VADO_PEATONAL_LOD2.glb",
+     "kb": 1.3,
+     "triangulos": 4
+    }
+   ]
+  },
+  {
+   "id": "MM-CUE-HOMBRE",
+   "bloque": "B",
+   "nombre": "Cuerpo base · hombre",
+   "categoria": "cuerpo",
+   "estado": "existente, reutilizado",
+   "procedencia": "claude/assets/animaciones-humanas · c517291",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personajes/01-movimiento-humano/modelos/hombre-LOD0.glb"
+    },
+    {
+     "lod": 1,
+     "archivo": "personajes/01-movimiento-humano/modelos/hombre-LOD1.glb"
+    },
+    {
+     "lod": 2,
+     "archivo": "personajes/01-movimiento-humano/modelos/hombre-LOD2.glb"
+    }
+   ]
+  },
+  {
+   "id": "MM-CUE-MUJER",
+   "bloque": "B",
+   "nombre": "Cuerpo base · mujer",
+   "categoria": "cuerpo",
+   "estado": "existente, reutilizado",
+   "procedencia": "claude/assets/animaciones-humanas · c517291",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personajes/01-movimiento-humano/modelos/mujer-LOD0.glb"
+    },
+    {
+     "lod": 1,
+     "archivo": "personajes/01-movimiento-humano/modelos/mujer-LOD1.glb"
+    },
+    {
+     "lod": 2,
+     "archivo": "personajes/01-movimiento-humano/modelos/mujer-LOD2.glb"
+    }
+   ]
+  },
+  {
+   "id": "MM-CUE-ROBUSTO",
+   "bloque": "B",
+   "nombre": "Cuerpo base · robusto",
+   "categoria": "cuerpo",
+   "estado": "existente, reutilizado",
+   "procedencia": "claude/assets/animaciones-humanas · c517291",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personajes/01-movimiento-humano/modelos/robusto-LOD0.glb"
+    },
+    {
+     "lod": 1,
+     "archivo": "personajes/01-movimiento-humano/modelos/robusto-LOD1.glb"
+    },
+    {
+     "lod": 2,
+     "archivo": "personajes/01-movimiento-humano/modelos/robusto-LOD2.glb"
+    }
+   ]
+  },
+  {
+   "id": "MM-CUE-MAYOR",
+   "bloque": "B",
+   "nombre": "Cuerpo base · mayor",
+   "categoria": "cuerpo",
+   "estado": "existente, reutilizado",
+   "procedencia": "claude/assets/animaciones-humanas · c517291",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personajes/01-movimiento-humano/modelos/mayor-LOD0.glb"
+    },
+    {
+     "lod": 1,
+     "archivo": "personajes/01-movimiento-humano/modelos/mayor-LOD1.glb"
+    },
+    {
+     "lod": 2,
+     "archivo": "personajes/01-movimiento-humano/modelos/mayor-LOD2.glb"
+    }
+   ]
+  },
+  {
+   "id": "MM-CUE-MAYORA",
+   "bloque": "B",
+   "nombre": "Cuerpo base · mayora",
+   "categoria": "cuerpo",
+   "estado": "existente, reutilizado",
+   "procedencia": "claude/assets/animaciones-humanas · c517291",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personajes/01-movimiento-humano/modelos/mayora-LOD0.glb"
+    },
+    {
+     "lod": 1,
+     "archivo": "personajes/01-movimiento-humano/modelos/mayora-LOD1.glb"
+    },
+    {
+     "lod": 2,
+     "archivo": "personajes/01-movimiento-humano/modelos/mayora-LOD2.glb"
+    }
+   ]
+  },
+  {
+   "id": "MM-CUE-ADOLESCENTE",
+   "bloque": "B",
+   "nombre": "Cuerpo base · adolescente",
+   "categoria": "cuerpo",
+   "estado": "existente, reutilizado",
+   "procedencia": "claude/assets/animaciones-humanas · c517291",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personajes/01-movimiento-humano/modelos/adolescente-LOD0.glb"
+    },
+    {
+     "lod": 1,
+     "archivo": "personajes/01-movimiento-humano/modelos/adolescente-LOD1.glb"
+    },
+    {
+     "lod": 2,
+     "archivo": "personajes/01-movimiento-humano/modelos/adolescente-LOD2.glb"
+    }
+   ]
+  },
+  {
+   "id": "MM-CUE-NINO",
+   "bloque": "B",
+   "nombre": "Cuerpo base · nino",
+   "categoria": "cuerpo",
+   "estado": "existente, reutilizado",
+   "procedencia": "claude/assets/animaciones-humanas · c517291",
+   "archivos": [
+    {
+     "lod": 0,
+     "archivo": "personajes/01-movimiento-humano/modelos/nino-LOD0.glb"
+    },
+    {
+     "lod": 1,
+     "archivo": "personajes/01-movimiento-humano/modelos/nino-LOD1.glb"
+    },
+    {
+     "lod": 2,
+     "archivo": "personajes/01-movimiento-humano/modelos/nino-LOD2.glb"
+    }
+   ]
+  },
+  {
+   "id": "MM-ANI-BIBLIOTECA",
+   "bloque": "B",
+   "nombre": "143 animaciones humanas",
+   "categoria": "animacion",
+   "estado": "existente, reutilizado; no se rehace",
+   "procedencia": "claude/assets/animaciones-humanas · c517291",
+   "archivos": []
+  },
+  {
+   "id": "MM-PAT-TUNICAS",
+   "bloque": "D",
+   "nombre": "Túnicas de la Cofradía",
+   "categoria": "vestimenta",
+   "estado": "existente; no se rehace; pendiente de aprobación",
+   "procedencia": "claude/assets/tunicas-cofradia · 15ee68e",
+   "archivos": []
+  },
+  {
+   "id": "MM-PAT-ECCE-V4",
+   "bloque": "D",
+   "nombre": "Santísimo Ecce-Homo v4",
+   "categoria": "imagen",
+   "estado": "existente; maestro editable NO localizado; pendiente de aprobación",
+   "procedencia": "claude/assets-capilla · e12cdc6",
+   "archivos": []
+  },
+  {
+   "id": "MM-PAT-TRONO-ECCE",
+   "bloque": "D",
+   "nombre": "Trono del Santísimo Ecce-Homo v1.1",
+   "categoria": "trono",
+   "estado": "existente; ancla de la imagen resuelta; varales por medir",
+   "procedencia": "claude/assets-trono-ecce-homo · 390afdf",
+   "archivos": []
+  },
+  {
+   "id": "MM-PAT-TRONO-CLEMENCIA",
+   "bloque": "D",
+   "nombre": "Trono de la Clemencia",
+   "categoria": "trono",
+   "estado": "existente; pendiente de aprobación",
+   "procedencia": "claude/assets/trono-clemencia · f35196c",
+   "archivos": []
+  },
+  {
+   "id": "MM-PAT-CORONA",
+   "bloque": "D",
+   "nombre": "Corona procesional de la Clemencia",
+   "categoria": "orfebreria",
+   "estado": "existente; se conserva",
+   "procedencia": "claude/assets/corona-clemencia · 219a6ef",
+   "archivos": []
+  },
+  {
+   "id": "MM-PAT-CLEMENCIA-A",
+   "bloque": "D",
+   "nombre": "Clemencia, vestimenta procesional (23-12)",
+   "categoria": "imagen",
+   "estado": "BLOQUEADO: archivos no localizados",
+   "procedencia": "entrega por chat",
+   "archivos": []
+  },
+  {
+   "id": "MM-PAT-CLEMENCIA-B",
+   "bloque": "D",
+   "nombre": "Clemencia, rostro posterior a 2009 (24-12)",
+   "categoria": "imagen",
+   "estado": "BLOQUEADO: archivos no localizados",
+   "procedencia": "entrega por chat",
+   "archivos": []
+  },
+  {
+   "id": "MM-PAT-SANJUAN-V2",
+   "bloque": "D",
+   "nombre": "San Juan Evangelista v2",
+   "categoria": "imagen",
+   "estado": "BLOQUEADO: archivos no localizados",
+   "procedencia": "entrega por chat",
+   "archivos": []
+  },
+  {
+   "id": "MM-PAT-MAGDALENA-V2",
+   "bloque": "D",
+   "nombre": "Santa María Magdalena v2",
+   "categoria": "imagen",
+   "estado": "BLOQUEADO: archivos no localizados",
+   "procedencia": "entrega por chat",
+   "archivos": []
+  },
+  {
+   "id": "MM-PAT-SANJUAN-MAGDALENA-V1",
+   "bloque": "D",
+   "nombre": "San Juan y Magdalena v1",
+   "categoria": "imagen",
+   "estado": "EXCLUIDO: versión rechazada",
+   "procedencia": "claude/assets/san-juan-magdalena · b1958b6",
+   "archivos": []
+  },
+  {
+   "id": "MM-PAT-ECCE-SENTADO",
+   "bloque": "D",
+   "nombre": "Ecce-Homo sentado de Capilla 2.0",
+   "categoria": "imagen",
+   "estado": "EXCLUIDO: postura errónea; sigue en el juego",
+   "procedencia": "claude/capilla-interior-hiperrealista · 05d3bcf",
+   "archivos": []
+  }
+ ]
+}

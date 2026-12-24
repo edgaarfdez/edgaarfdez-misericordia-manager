@@ -1,0 +1,3 @@
+#!/bin/bash
+# ver.sh nivel cod vistas...
+rm -f /tmp/a.jpg; cd /home/claude/mm/ng/vehiculos && python3 genera.py $1 $2 && cd ../visor && G=$(ls ../vehiculos/glb/*$2_LOD${1:0:1}.glb | head -1) && G=$(realpath $G); shift 2; A=(); for v in "$@"; do A+=("$G:$v"); done; node foto.mjs /tmp/a.jpg ${AW:-900} ${AH:-540} ${AC:-2} "${A[@]}" 2>&1 | grep -v 404

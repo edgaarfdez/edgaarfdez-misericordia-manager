@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Taller de recursos</title>
+<meta name="claude:search" content="Visor 3D de recursos para revisar uno a uno los modelos de un videojuego: vehículos, piezas urbanas, rostros, ropa y protagonista. Se gira cada modelo, se abren puertas, se encienden luces, se cambia de color y de nivel de detalle y se combinan caras con ropa. Escenario de estudio en granito y rojo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@88,500;88,800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#141414);--ink:light-dark(#191817,#f1eee8);--mute:light-dark(#5d5953,#aaa49a);--line:light-dark(#d5d0c7,#34322f);--rojo:#a3161c;--piso:light-dark(#c9c6c0,#2a2a2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Archivo,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/320px minmax(0,1fr)}
+button,select,input{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:0 12px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{grid-column:1/-1;background:var(--rojo);color:#fff;padding:10px 16px;display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap}
+h1{font:800 24px/1.05 Archivo,system-ui,sans-serif;margin:0}nav{display:flex;gap:6px;overflow-x:auto}nav button{flex:none;background:transparent;border-color:#ffffff66;color:#fff}nav button[aria-pressed=true]{background:#fff;color:var(--rojo);border-color:#fff}
+</style>
+<header><h1>Taller de recursos</h1><nav id="nav" aria-label="Categorías"></nav></header>
+<style>
+aside{border-right:1px solid var(--line);display:flex;flex-direction:column}#busca{margin:12px;width:calc(100% - 24px)}ul{list-style:none;margin:0;padding:0 0 12px;overflow:auto;flex:1}li button{width:100%;border:0;border-radius:0;text-align:left;padding:8px 16px;border-top:1px solid var(--line)}li small{display:block;color:var(--mute);font-size:13px}li button[aria-pressed=true] small{color:#fff}
+</style>
+<aside><input id="busca" type="search" placeholder="Buscar" aria-label="Buscar recurso"><ul id="lista"></ul></aside>
+<style>
+main{position:relative;background:var(--piso);overflow:hidden;display:flex;flex-direction:column}#esc{flex:1;min-height:0;position:relative}canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none}
+#pie{background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:grid;gap:10px}#pie h2{font:800 20px/1.15 Archivo,system-ui,sans-serif;margin:0}#dat{margin:0;color:var(--mute);font-size:14px}#ctl{display:flex;flex-wrap:wrap;gap:8px}#col button{width:44px;padding:0}#col{display:flex;gap:6px;flex-wrap:wrap}
+#av{position:absolute;left:16px;top:12px;background:var(--bg);padding:6px 10px;border-radius:4px;font-size:14px}#av:empty{display:none}
+@media(max-width:760px){body{grid-template:auto 172px minmax(0,1fr)/minmax(0,1fr);height:auto;min-height:100%}aside{border-right:0;border-bottom:1px solid var(--line);height:172px}#busca{margin:8px 16px;width:calc(100% - 32px)}main{min-height:560px}#esc{min-height:320px}h1{font-size:20px}}
+</style>
+<main><div id="esc"><p id="av" role="status">Cargando el catálogo…</p></div><div id="pie"><div><h2 id="nom"></h2><p id="dat"></p></div><div id="col"></div><div id="ctl"></div></div></main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+const $=i=>document.getElementById(i), esc=$('esc'), carga=new GLTFLoader()
+const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=T.ACESFilmicToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;esc.append(r.domElement)
+const s=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.02,300),or=new OrbitControls(cam,r.domElement);or.enableDamping=true;or.maxPolarAngle=Math.PI/2+.05
+{const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d'),l=g.createLinearGradient(0,0,0,512);[[0,'#5d86b8'],[.4,'#b4c9dc'],[.495,'#e6e9ea'],[.505,'#6f6e6a'],[1,'#4b4a48']].forEach(q=>l.addColorStop(...q));g.fillStyle=l;g.fillRect(0,0,1024,512);const t=new T.CanvasTexture(c);t.mapping=T.EquirectangularReflectionMapping;t.colorSpace=T.SRGBColorSpace;s.environment=new T.PMREMGenerator(r).fromEquirectangular(t).texture;s.environmentIntensity=.85}
+const sol=new T.DirectionalLight('#fff2dd',2.6);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);sol.shadow.bias=-.0004;sol.shadow.normalBias=.008;s.add(sol,sol.target)
+const piso=new T.Mesh(new T.CircleGeometry(1,64),new T.ShadowMaterial({opacity:.35}));piso.rotation.x=-Math.PI/2;piso.receiveShadow=true;s.add(piso)
+const CATS=[['vehiculo','Vehículos'],['urbano','Piezas urbanas'],['rostro','Rostros'],['conjunto','Ropa'],['protagonista','Protagonista']], cat=x=>['vehiculo','rostro','conjunto','protagonista'].includes(x.c)?x.c:'urbano'
+let D=[],cual='vehiculo',act=null,grupo=null,mix=[],est={},turno=0;const reloj=new T.Clock(),guard=new Map()
+let lig=null
+const abre=async f=>{if(!guard.has(f)){if(/URB|LOD[23]/.test(f)){lig??=fetch('ligeros.json').then(q=>q.json()).then(l=>new Map(l.map(q=>[q.f,q.d])));const b=Uint8Array.from(atob((await lig).get(f)),c=>c.charCodeAt(0));guard.set(f,await carga.parseAsync(b.buffer,''))}else guard.set(f,await carga.loadAsync('m/'+f))}return guard.get(f)}
+const num=x=>x.toLocaleString('es-ES')
+function boton(t,f,on){const b=document.createElement('button');b.type='button';b.textContent=t;if(on!==undefined)b.setAttribute('aria-pressed',on);b.onclick=()=>f(b);return b}
+function nav(){$('nav').replaceChildren(...CATS.map(([k,t])=>boton(`${t} (${D.filter(x=>cat(x)===k).length})`,()=>{cual=k;nav();lista();ver(D.find(x=>cat(x)===k))},cual===k)))}
+function lista(){const q=$('busca').value.toLowerCase();$('lista').replaceChildren(...D.filter(x=>cat(x)===cual&&(x.n+x.id+x.c).toLowerCase().includes(q)).map(x=>{const li=document.createElement('li'),b=boton('',()=>ver(x),act===x),m=document.createElement('small');b.append(x.n);m.textContent=x.id;b.append(m);li.append(b);return li}))}
+async function ver(x,lod,encuadra=true){
+ const t=++turno;act=x;lista();const L=x.l.find(q=>q[0]===lod)||x.l[0];if(encuadra)est={};$('av').textContent='Cargando el modelo…';$('nom').textContent=x.n;$('dat').textContent=`${x.id} · detalle ${L[0]} · ${num(L[3])} triángulos · ${num(L[2])} KB${x.m?' · '+x.m.map(v=>v.toFixed(2).replace('.',',')).join(' × ')+' m':''}. ${x.e[0].toUpperCase()+x.e.slice(1)}.`
+ try{const p=[await abre(L[1])];if(est.ropa)p.push(await abre(est.ropa));const an=est.clip?await abre('hombre-'+est.clip[0]+'.glb'):null;if(t!==turno)return
+  if(grupo)s.remove(grupo);grupo=new T.Group();mix=[]
+  for(const g of p){g.scene.traverse(o=>{if(o.isMesh){o.castShadow=!o.material.transparent;o.receiveShadow=true;o.frustumCulled=false}if(o.isBone&&o.userData.q0){o.quaternion.copy(o.userData.q0);o.position.copy(o.userData.p0)}else if(o.isBone){o.userData.q0=o.quaternion.clone();o.userData.p0=o.position.clone()}});grupo.add(g.scene);if(an){const m=new T.AnimationMixer(g.scene);m.clipAction(an.animations.find(a=>a.name===est.clip[1])).play();mix.push(m)}}
+  s.add(grupo);aplica();if(encuadra)encuadre(x);$('av').textContent=''}catch(e){$('av').textContent='No se ha podido cargar este modelo. Prueba a recargar la página.';console.error(e)}
+ mandos(x,L[0])}
+function encuadre(x){const b=new T.Box3().setFromObject(grupo),c=b.getCenter(new T.Vector3()),R=b.getSize(new T.Vector3()).length()/2,cara=x.c==='rostro';const k=cara?.24:R;if(cara)c.y=b.max.y-.16
+ const d=k/Math.sin(15*Math.PI/180)*(cam.aspect<1?1.0/Math.max(cam.aspect,.6):.78);cam.position.set(c.x+d*.5,c.y+d*.2,c.z+d*.85);or.target.copy(c);piso.position.y=b.min.y-.002;piso.scale.setScalar(R*8);sol.position.copy(c).add(new T.Vector3(3,6,4).normalize().multiplyScalar(R*3));sol.target.position.copy(c);Object.assign(sol.shadow.camera,{left:-R*1.2,right:R*1.2,top:R*1.2,bottom:-R*1.2,near:.05,far:R*7});sol.shadow.camera.updateProjectionMatrix()}
+function aplica(){grupo.traverse(o=>{const u=o.userData;if(u.giro){u.o??={p:o.position.clone(),q:o.quaternion.clone()};o.position.copy(u.o.p);o.quaternion.copy(u.o.q)
+  if(est.abrir){const g=u.abre*Math.PI/180;if(u.desliza)o.position.add(new T.Vector3(...u.desliza));else if(u.abre!==undefined)u.giro==='X'?o.rotateX(g):o.rotateY(-g);else if(u.giro==='escala_y')o.scale.y=.12}else if(u.giro==='escala_y')o.scale.y=1
+  if(est.gira&&u.direccion&&u.giro==='X'&&act.id!=='MM-VEH-M01')o.rotateY(.5);if(est.gira&&u.eje)o.rotateOnAxis(new T.Vector3(...u.eje),.45);if(est.gira&&o.name==='VOLANTE')o.rotateZ(1.2)}
+  if(o.isMesh){const m=o.material;if(act.v&&act.t.includes(m.name)){const v=Object.values(act.v)[est.color||0];m.color.set([].concat(v)[act.t.indexOf(m.name)]??[].concat(v)[0])}
+   if(m.name.startsWith('LUZ_')){const on=est.luces;m.emissive.set(on?({LUZ_CRUCE:'#fff4dd',LUZ_DIURNA:'#e8f3ff',LUZ_POSICION:'#c0101a',LUZ_FRENO:'#ff1a1a',LUZ_INTERMITENTE:'#ff9a14',LUZ_MARCHA_ATRAS:'#ffffff',LUZ_CALIDA:'#ffd9a0'})[m.name]||'#000':'#000');m.emissiveIntensity=on?2.2:0}}})}
+function mandos(x,l){const C=[];for(const q of x.l)if(x.l.length>1)C.push(boton('Detalle '+q[0],()=>ver(x,q[0],false),q[0]===l))
+ const son=(t,k)=>boton(t,b=>{est[k]=!est[k];b.setAttribute('aria-pressed',!!est[k]);aplica()},!!est[k]);let tiene={};grupo?.traverse(o=>{const u=o.userData;if(u.abre!==undefined||u.desliza||u.giro==='escala_y')tiene.a=1;if(u.direccion||u.eje)tiene.g=1;if(o.isMesh&&o.material.name.startsWith('LUZ_'))tiene.l=1})
+ if(tiene.a)C.push(son('Abrir','abrir'));if(tiene.l)C.push(son('Luces','luces'));if(tiene.g)C.push(son('Girar ruedas','gira'))
+ if(x.c==='rostro'){const e=document.createElement('select');e.id='ropa';e.setAttribute('aria-label','Ropa para este rostro');e.append(new Option('Solo la cabeza',''),...D.filter(y=>y.c==='conjunto'&&y.q===x.q).map(y=>new Option(y.n,y.l[0][1])));e.value=est.ropa||'';e.onchange=()=>{est.ropa=e.value;ver(x,l,false)};C.push(e)}
+ if(x.q==='hombre'&&x.c!=='conjunto'&&(x.c!=='rostro'||est.ropa))for(const [t,c] of [['Quieto',null],['Andar',['desplazamiento','andar']],['Correr',['desplazamiento','correr']],['Sentado',['vida','sentado']]])C.push(boton(t,()=>{est.clip=c;ver(x,l,false)},String(est.clip||null)===String(c)))
+ C.push(boton('Copiar identificador',b=>navigator.clipboard.writeText(x.id).then(()=>b.textContent='Copiado').catch(()=>b.textContent=x.id)));$('ctl').replaceChildren(...C)
+ $('col').replaceChildren(...Object.entries(x.v||{}).map(([n,v],i)=>{const b=boton('',()=>{est.color=i;aplica()});b.setAttribute('aria-label',n);b.title=n;v=[].concat(v);b.style.background=v.length>1?`linear-gradient(${v[0]} 55%,${v[1]} 55%)`:v[0];return b}))}
+const med=new ResizeObserver(()=>{const w=esc.clientWidth,h=esc.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});med.observe(esc)
+r.setAnimationLoop(()=>{const d=reloj.getDelta();mix.forEach(m=>m.update(d));or.update();r.render(s,cam)})
+$('busca').oninput=lista
+D=await (await fetch('catalogo.json')).json();nav();ver(D[0])
+</script></body></html>

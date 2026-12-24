@@ -1,0 +1,1958 @@
+{
+ "MM-VEH-B01_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 131493,
+  "draw": 107
+ },
+ "MM-VEH-B01_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 55640,
+  "draw": 94
+ },
+ "MM-VEH-B01_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 3678,
+  "draw": 26
+ },
+ "MM-VEH-B01_LOD3.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 980,
+  "draw": 13
+ },
+ "MM-VEH-F01_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 84232,
+  "draw": 87
+ },
+ "MM-VEH-F01_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 24269,
+  "draw": 80
+ },
+ "MM-VEH-F01_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 2832,
+  "draw": 24
+ },
+ "MM-VEH-F01_LOD3.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 708,
+  "draw": 11
+ },
+ "MM-VEH-M01_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 37564,
+  "draw": 40
+ },
+ "MM-VEH-M01_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 14494,
+  "draw": 40
+ },
+ "MM-VEH-M01_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 4950,
+  "draw": 31
+ },
+ "MM-VEH-M01_LOD3.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 2146,
+  "draw": 20
+ },
+ "MM-VEH-T01_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 103148,
+  "draw": 101
+ },
+ "MM-VEH-T01_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 27836,
+  "draw": 87
+ },
+ "MM-VEH-T01_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 2832,
+  "draw": 24
+ },
+ "MM-VEH-T01_LOD3.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 708,
+  "draw": 11
+ },
+ "MM-URB-AIRE_ACONDICIONADO_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1498,
+  "draw": 4
+ },
+ "MM-URB-AIRE_ACONDICIONADO_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 765,
+  "draw": 4
+ },
+ "MM-URB-AIRE_ACONDICIONADO_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 121,
+  "draw": 3
+ },
+ "MM-URB-ALCORQUE_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 620,
+  "draw": 3
+ },
+ "MM-URB-ALCORQUE_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 460,
+  "draw": 3
+ },
+ "MM-URB-ALCORQUE_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 220,
+  "draw": 3
+ },
+ "MM-URB-ANTENA_PARABOLICA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1476,
+  "draw": 2
+ },
+ "MM-URB-ANTENA_PARABOLICA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 432,
+  "draw": 2
+ },
+ "MM-URB-ANTENA_PARABOLICA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 164,
+  "draw": 2
+ },
+ "MM-URB-ANTENA_TV_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1018,
+  "draw": 3
+ },
+ "MM-URB-ANTENA_TV_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 732,
+  "draw": 3
+ },
+ "MM-URB-ANTENA_TV_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 164,
+  "draw": 3
+ },
+ "MM-URB-APARCABICIS_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 664,
+  "draw": 1
+ },
+ "MM-URB-APARCABICIS_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 220,
+  "draw": 1
+ },
+ "MM-URB-APARCABICIS_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 120,
+  "draw": 1
+ },
+ "MM-URB-ARMARIO_CONTADOR_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 642,
+  "draw": 3
+ },
+ "MM-URB-ARMARIO_CONTADOR_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 246,
+  "draw": 3
+ },
+ "MM-URB-ARMARIO_CONTADOR_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 39,
+  "draw": 2
+ },
+ "MM-URB-BAJANTE_1M_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 252,
+  "draw": 1
+ },
+ "MM-URB-BAJANTE_1M_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 132,
+  "draw": 1
+ },
+ "MM-URB-BAJANTE_1M_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 30,
+  "draw": 1
+ },
+ "MM-URB-BAJANTE_CODO_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 320,
+  "draw": 1
+ },
+ "MM-URB-BAJANTE_CODO_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 160,
+  "draw": 1
+ },
+ "MM-URB-BAJANTE_CODO_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 80,
+  "draw": 1
+ },
+ "MM-URB-BAJANTE_PIE_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 568,
+  "draw": 1
+ },
+ "MM-URB-BAJANTE_PIE_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 296,
+  "draw": 1
+ },
+ "MM-URB-BAJANTE_PIE_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 80,
+  "draw": 1
+ },
+ "MM-URB-BALCON_CORRIDO_1M_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1836,
+  "draw": 2
+ },
+ "MM-URB-BALCON_CORRIDO_1M_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 384,
+  "draw": 2
+ },
+ "MM-URB-BALCON_CORRIDO_1M_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 248,
+  "draw": 2
+ },
+ "MM-URB-BALCON_FORJA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 3388,
+  "draw": 2
+ },
+ "MM-URB-BALCON_FORJA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 904,
+  "draw": 2
+ },
+ "MM-URB-BALCON_FORJA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 616,
+  "draw": 2
+ },
+ "MM-URB-BALCON_VIDRIO_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 444,
+  "draw": 3
+ },
+ "MM-URB-BALCON_VIDRIO_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 252,
+  "draw": 3
+ },
+ "MM-URB-BALCON_VIDRIO_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 156,
+  "draw": 3
+ },
+ "MM-URB-BANCADA_ESTACION_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1548,
+  "draw": 2
+ },
+ "MM-URB-BANCADA_ESTACION_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1164,
+  "draw": 2
+ },
+ "MM-URB-BANCADA_ESTACION_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 204,
+  "draw": 2
+ },
+ "MM-URB-BANDEROLA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 496,
+  "draw": 3
+ },
+ "MM-URB-BANDEROLA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 272,
+  "draw": 3
+ },
+ "MM-URB-BANDEROLA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 116,
+  "draw": 3
+ },
+ "MM-URB-BARRIL_MESA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1380,
+  "draw": 2
+ },
+ "MM-URB-BARRIL_MESA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 690,
+  "draw": 2
+ },
+ "MM-URB-BARRIL_MESA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 322,
+  "draw": 2
+ },
+ "MM-URB-BORDILLO_1M_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 20,
+  "draw": 1
+ },
+ "MM-URB-BORDILLO_1M_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 20,
+  "draw": 1
+ },
+ "MM-URB-BORDILLO_1M_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 12,
+  "draw": 1
+ },
+ "MM-URB-BORDILLO_CURVO_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 144,
+  "draw": 1
+ },
+ "MM-URB-BORDILLO_CURVO_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 72,
+  "draw": 1
+ },
+ "MM-URB-BORDILLO_CURVO_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 60,
+  "draw": 1
+ },
+ "MM-URB-BORDILLO_REBAJE_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 12,
+  "draw": 1
+ },
+ "MM-URB-BORDILLO_REBAJE_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 12,
+  "draw": 1
+ },
+ "MM-URB-BORDILLO_REBAJE_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 12,
+  "draw": 1
+ },
+ "MM-URB-BUZONES_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 2844,
+  "draw": 4
+ },
+ "MM-URB-BUZONES_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 444,
+  "draw": 4
+ },
+ "MM-URB-BUZONES_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 108,
+  "draw": 1
+ },
+ "MM-URB-CAJA_CABLES_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 444,
+  "draw": 3
+ },
+ "MM-URB-CAJA_CABLES_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 252,
+  "draw": 2
+ },
+ "MM-URB-CAJA_CABLES_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 132,
+  "draw": 2
+ },
+ "MM-URB-CAJA_COBRO_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1256,
+  "draw": 6
+ },
+ "MM-URB-CAJA_COBRO_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 480,
+  "draw": 6
+ },
+ "MM-URB-CAJA_COBRO_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 92,
+  "draw": 6
+ },
+ "MM-URB-CANALETA_1M_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 444,
+  "draw": 2
+ },
+ "MM-URB-CANALETA_1M_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 220,
+  "draw": 2
+ },
+ "MM-URB-CANALETA_1M_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 24,
+  "draw": 2
+ },
+ "MM-URB-CANALON_1M_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 364,
+  "draw": 1
+ },
+ "MM-URB-CANALON_1M_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 268,
+  "draw": 1
+ },
+ "MM-URB-CANALON_1M_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 28,
+  "draw": 1
+ },
+ "MM-URB-CANALON_ESQUINA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 104,
+  "draw": 1
+ },
+ "MM-URB-CANALON_ESQUINA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 104,
+  "draw": 1
+ },
+ "MM-URB-CANALON_ESQUINA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 104,
+  "draw": 1
+ },
+ "MM-URB-CARRO_COMPRA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 2144,
+  "draw": 3
+ },
+ "MM-URB-CARRO_COMPRA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1776,
+  "draw": 3
+ },
+ "MM-URB-CARRO_COMPRA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 484,
+  "draw": 3
+ },
+ "MM-URB-CESTA_COMPRA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1340,
+  "draw": 2
+ },
+ "MM-URB-CESTA_COMPRA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 572,
+  "draw": 2
+ },
+ "MM-URB-CESTA_COMPRA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 172,
+  "draw": 2
+ },
+ "MM-URB-CHIMENEA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 672,
+  "draw": 3
+ },
+ "MM-URB-CHIMENEA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 288,
+  "draw": 3
+ },
+ "MM-URB-CHIMENEA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 96,
+  "draw": 3
+ },
+ "MM-URB-CIERRE_METALICO_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 884,
+  "draw": 3
+ },
+ "MM-URB-CIERRE_METALICO_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 372,
+  "draw": 3
+ },
+ "MM-URB-CIERRE_METALICO_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 48,
+  "draw": 2
+ },
+ "MM-URB-CLARABOYA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 76,
+  "draw": 3
+ },
+ "MM-URB-CLARABOYA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 76,
+  "draw": 3
+ },
+ "MM-URB-CLARABOYA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 76,
+  "draw": 3
+ },
+ "MM-URB-CONTRAVENTANA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 712,
+  "draw": 4
+ },
+ "MM-URB-CONTRAVENTANA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 160,
+  "draw": 4
+ },
+ "MM-URB-CONTRAVENTANA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 112,
+  "draw": 2
+ },
+ "MM-URB-ESCAPARATE_MODULO_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 506,
+  "draw": 5
+ },
+ "MM-URB-ESCAPARATE_MODULO_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 155,
+  "draw": 5
+ },
+ "MM-URB-ESCAPARATE_MODULO_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 68,
+  "draw": 4
+ },
+ "MM-URB-ESTANTERIA_SUPER_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 144,
+  "draw": 2
+ },
+ "MM-URB-ESTANTERIA_SUPER_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 144,
+  "draw": 2
+ },
+ "MM-URB-ESTANTERIA_SUPER_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 144,
+  "draw": 2
+ },
+ "MM-URB-EXPOSITOR_FRUTA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 7980,
+  "draw": 5
+ },
+ "MM-URB-EXPOSITOR_FRUTA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 2796,
+  "draw": 5
+ },
+ "MM-URB-EXPOSITOR_FRUTA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 240,
+  "draw": 5
+ },
+ "MM-URB-FAROL_PARED_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 420,
+  "draw": 3
+ },
+ "MM-URB-FAROL_PARED_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 344,
+  "draw": 3
+ },
+ "MM-URB-FAROL_PARED_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 230,
+  "draw": 3
+ },
+ "MM-URB-GALERIA_LATERAL_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 144,
+  "draw": 2
+ },
+ "MM-URB-GALERIA_LATERAL_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 144,
+  "draw": 2
+ },
+ "MM-URB-GALERIA_LATERAL_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 96,
+  "draw": 2
+ },
+ "MM-URB-GALERIA_MODULO_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 644,
+  "draw": 6
+ },
+ "MM-URB-GALERIA_MODULO_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 356,
+  "draw": 6
+ },
+ "MM-URB-GALERIA_MODULO_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 196,
+  "draw": 6
+ },
+ "MM-URB-JARDINERA_BALCON_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1106,
+  "draw": 4
+ },
+ "MM-URB-JARDINERA_BALCON_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 519,
+  "draw": 4
+ },
+ "MM-URB-JARDINERA_BALCON_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 226,
+  "draw": 4
+ },
+ "MM-URB-JARDINERA_GRANITO_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1829,
+  "draw": 4
+ },
+ "MM-URB-JARDINERA_GRANITO_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 849,
+  "draw": 4
+ },
+ "MM-URB-JARDINERA_GRANITO_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 366,
+  "draw": 4
+ },
+ "MM-URB-MACETA_GRANDE_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1704,
+  "draw": 3
+ },
+ "MM-URB-MACETA_GRANDE_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 790,
+  "draw": 3
+ },
+ "MM-URB-MACETA_GRANDE_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 339,
+  "draw": 3
+ },
+ "MM-URB-MAMPARA_TERRAZA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 948,
+  "draw": 2
+ },
+ "MM-URB-MAMPARA_TERRAZA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 372,
+  "draw": 2
+ },
+ "MM-URB-MAMPARA_TERRAZA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 84,
+  "draw": 2
+ },
+ "MM-URB-MESA_TERRAZA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 504,
+  "draw": 1
+ },
+ "MM-URB-MESA_TERRAZA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 300,
+  "draw": 1
+ },
+ "MM-URB-MESA_TERRAZA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 202,
+  "draw": 1
+ },
+ "MM-URB-PANEL_HORARIOS_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 348,
+  "draw": 4
+ },
+ "MM-URB-PANEL_HORARIOS_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 156,
+  "draw": 4
+ },
+ "MM-URB-PANEL_HORARIOS_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 60,
+  "draw": 4
+ },
+ "MM-URB-PERSIANA_ENROLLABLE_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 824,
+  "draw": 2
+ },
+ "MM-URB-PERSIANA_ENROLLABLE_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 144,
+  "draw": 2
+ },
+ "MM-URB-PERSIANA_ENROLLABLE_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 48,
+  "draw": 2
+ },
+ "MM-URB-PIZARRA_MENU_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 88,
+  "draw": 2
+ },
+ "MM-URB-PIZARRA_MENU_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 88,
+  "draw": 2
+ },
+ "MM-URB-PIZARRA_MENU_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 88,
+  "draw": 2
+ },
+ "MM-URB-PORTAL_ALUMINIO_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 188,
+  "draw": 6
+ },
+ "MM-URB-PORTAL_ALUMINIO_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 172,
+  "draw": 6
+ },
+ "MM-URB-PORTAL_ALUMINIO_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 164,
+  "draw": 6
+ },
+ "MM-URB-PORTAL_MADERA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 2732,
+  "draw": 7
+ },
+ "MM-URB-PORTAL_MADERA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1328,
+  "draw": 7
+ },
+ "MM-URB-PORTAL_MADERA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 136,
+  "draw": 5
+ },
+ "MM-URB-PORTERO_AUTOMATICO_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 672,
+  "draw": 3
+ },
+ "MM-URB-PORTERO_AUTOMATICO_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 360,
+  "draw": 3
+ },
+ "MM-URB-PORTERO_AUTOMATICO_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 12,
+  "draw": 1
+ },
+ "MM-URB-POSTE_DARSENA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 426,
+  "draw": 2
+ },
+ "MM-URB-POSTE_DARSENA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 171,
+  "draw": 2
+ },
+ "MM-URB-POSTE_DARSENA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 47,
+  "draw": 2
+ },
+ "MM-URB-PUERTA_AUTOMATICA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 512,
+  "draw": 7
+ },
+ "MM-URB-PUERTA_AUTOMATICA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 320,
+  "draw": 7
+ },
+ "MM-URB-PUERTA_AUTOMATICA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 224,
+  "draw": 7
+ },
+ "MM-URB-PUERTA_COMERCIO_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 180,
+  "draw": 5
+ },
+ "MM-URB-PUERTA_COMERCIO_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 164,
+  "draw": 5
+ },
+ "MM-URB-PUERTA_COMERCIO_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 156,
+  "draw": 5
+ },
+ "MM-URB-PUERTA_GARAJE_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1576,
+  "draw": 3
+ },
+ "MM-URB-PUERTA_GARAJE_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 232,
+  "draw": 3
+ },
+ "MM-URB-PUERTA_GARAJE_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 76,
+  "draw": 2
+ },
+ "MM-URB-REJILLA_VENTILACION_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 128,
+  "draw": 2
+ },
+ "MM-URB-REJILLA_VENTILACION_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 92,
+  "draw": 2
+ },
+ "MM-URB-REJILLA_VENTILACION_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 44,
+  "draw": 2
+ },
+ "MM-URB-RIGOLA_1M_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 16,
+  "draw": 1
+ },
+ "MM-URB-RIGOLA_1M_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 16,
+  "draw": 1
+ },
+ "MM-URB-RIGOLA_1M_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 16,
+  "draw": 1
+ },
+ "MM-URB-ROTULO_FRONTAL_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 566,
+  "draw": 3
+ },
+ "MM-URB-ROTULO_FRONTAL_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 311,
+  "draw": 3
+ },
+ "MM-URB-ROTULO_FRONTAL_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 44,
+  "draw": 2
+ },
+ "MM-URB-SHUNT_VENTILACION_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 952,
+  "draw": 3
+ },
+ "MM-URB-SHUNT_VENTILACION_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 540,
+  "draw": 3
+ },
+ "MM-URB-SHUNT_VENTILACION_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 78,
+  "draw": 2
+ },
+ "MM-URB-SILLA_TERRAZA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 904,
+  "draw": 2
+ },
+ "MM-URB-SILLA_TERRAZA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 444,
+  "draw": 2
+ },
+ "MM-URB-SILLA_TERRAZA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 214,
+  "draw": 2
+ },
+ "MM-URB-SOMBRILLA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 508,
+  "draw": 4
+ },
+ "MM-URB-SOMBRILLA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 336,
+  "draw": 4
+ },
+ "MM-URB-SOMBRILLA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 46,
+  "draw": 3
+ },
+ "MM-URB-SUMIDERO_BUZON_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 380,
+  "draw": 3
+ },
+ "MM-URB-SUMIDERO_BUZON_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 188,
+  "draw": 3
+ },
+ "MM-URB-SUMIDERO_BUZON_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 56,
+  "draw": 3
+ },
+ "MM-URB-SUMIDERO_REJA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 300,
+  "draw": 2
+ },
+ "MM-URB-SUMIDERO_REJA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 220,
+  "draw": 2
+ },
+ "MM-URB-SUMIDERO_REJA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 72,
+  "draw": 2
+ },
+ "MM-URB-TAPA_ACOMETIDA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 104,
+  "draw": 1
+ },
+ "MM-URB-TAPA_ACOMETIDA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 74,
+  "draw": 1
+ },
+ "MM-URB-TAPA_ACOMETIDA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 59,
+  "draw": 1
+ },
+ "MM-URB-TAPA_REGISTRO_CUAD_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1028,
+  "draw": 2
+ },
+ "MM-URB-TAPA_REGISTRO_CUAD_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 56,
+  "draw": 2
+ },
+ "MM-URB-TAPA_REGISTRO_CUAD_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 44,
+  "draw": 1
+ },
+ "MM-URB-TAPA_REGISTRO_RED_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 1720,
+  "draw": 2
+ },
+ "MM-URB-TAPA_REGISTRO_RED_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 704,
+  "draw": 2
+ },
+ "MM-URB-TAPA_REGISTRO_RED_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 172,
+  "draw": 2
+ },
+ "MM-URB-TENDEDERO_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 232,
+  "draw": 2
+ },
+ "MM-URB-TENDEDERO_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 276,
+  "draw": 2
+ },
+ "MM-URB-TENDEDERO_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 230,
+  "draw": 2
+ },
+ "MM-URB-TOLDO_CAPOTA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 388,
+  "draw": 2
+ },
+ "MM-URB-TOLDO_CAPOTA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 252,
+  "draw": 2
+ },
+ "MM-URB-TOLDO_CAPOTA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 190,
+  "draw": 2
+ },
+ "MM-URB-TOLDO_RECTO_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 642,
+  "draw": 4
+ },
+ "MM-URB-TOLDO_RECTO_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 410,
+  "draw": 4
+ },
+ "MM-URB-TOLDO_RECTO_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 110,
+  "draw": 4
+ },
+ "MM-URB-TOPE_DARSENA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 72,
+  "draw": 2
+ },
+ "MM-URB-TOPE_DARSENA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 72,
+  "draw": 2
+ },
+ "MM-URB-TOPE_DARSENA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 12,
+  "draw": 1
+ },
+ "MM-URB-VENTANA_2H_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 480,
+  "draw": 6
+ },
+ "MM-URB-VENTANA_2H_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 276,
+  "draw": 5
+ },
+ "MM-URB-VENTANA_2H_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 132,
+  "draw": 5
+ },
+ "MM-URB-VENTANA_GUILLOTINA_LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 192,
+  "draw": 5
+ },
+ "MM-URB-VENTANA_GUILLOTINA_LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 192,
+  "draw": 5
+ },
+ "MM-URB-VENTANA_GUILLOTINA_LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "tri": 120,
+  "draw": 5
+ },
+ "MM-CAR-01_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 23716,
+  "draw": 9
+ },
+ "MM-CAR-01_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 8814,
+  "draw": 9
+ },
+ "MM-CAR-02_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 22316,
+  "draw": 9
+ },
+ "MM-CAR-02_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 8392,
+  "draw": 9
+ },
+ "MM-CAR-03_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 17716,
+  "draw": 9
+ },
+ "MM-CAR-03_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 7013,
+  "draw": 9
+ },
+ "MM-CAR-04_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 25516,
+  "draw": 9
+ },
+ "MM-CAR-04_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 9354,
+  "draw": 9
+ },
+ "MM-CAR-05_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 17716,
+  "draw": 9
+ },
+ "MM-CAR-05_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 7013,
+  "draw": 9
+ },
+ "MM-CAR-06_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 17516,
+  "draw": 9
+ },
+ "MM-CAR-06_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 6953,
+  "draw": 9
+ },
+ "MM-CAR-07_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 25516,
+  "draw": 9
+ },
+ "MM-CAR-07_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 9352,
+  "draw": 9
+ },
+ "MM-CAR-08_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 8716,
+  "draw": 8
+ },
+ "MM-CAR-08_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 4313,
+  "draw": 8
+ },
+ "MM-CAR-09_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 23716,
+  "draw": 9
+ },
+ "MM-CAR-09_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 8814,
+  "draw": 9
+ },
+ "MM-CAR-10_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 23720,
+  "draw": 9
+ },
+ "MM-CAR-10_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 8815,
+  "draw": 9
+ },
+ "MM-CAR-11_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 17520,
+  "draw": 9
+ },
+ "MM-CAR-11_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 6955,
+  "draw": 9
+ },
+ "MM-CAR-12_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 17720,
+  "draw": 9
+ },
+ "MM-CAR-12_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 7015,
+  "draw": 9
+ },
+ "MM-CAR-13_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 32216,
+  "draw": 9
+ },
+ "MM-CAR-13_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 11374,
+  "draw": 9
+ },
+ "MM-CAR-14_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 29616,
+  "draw": 9
+ },
+ "MM-CAR-14_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 10595,
+  "draw": 9
+ },
+ "MM-CAR-15_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 40016,
+  "draw": 9
+ },
+ "MM-CAR-15_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 13714,
+  "draw": 9
+ },
+ "MM-CAR-16_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 42616,
+  "draw": 9
+ },
+ "MM-CAR-16_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 14495,
+  "draw": 9
+ },
+ "MM-CAR-17_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 29716,
+  "draw": 10
+ },
+ "MM-CAR-17_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 12515,
+  "draw": 10
+ },
+ "MM-CAR-18_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 30076,
+  "draw": 10
+ },
+ "MM-CAR-18_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 12874,
+  "draw": 10
+ },
+ "MM-CAR-19_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 25616,
+  "draw": 9
+ },
+ "MM-CAR-19_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 9394,
+  "draw": 9
+ },
+ "MM-CAR-20_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 29716,
+  "draw": 10
+ },
+ "MM-CAR-20_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 12516,
+  "draw": 10
+ },
+ "MM-CAR-21_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 29616,
+  "draw": 9
+ },
+ "MM-CAR-21_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 10594,
+  "draw": 9
+ },
+ "MM-CAR-22_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 29716,
+  "draw": 10
+ },
+ "MM-CAR-22_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 12514,
+  "draw": 10
+ },
+ "MM-CAR-23_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 32216,
+  "draw": 9
+ },
+ "MM-CAR-23_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 11375,
+  "draw": 9
+ },
+ "MM-CAR-24_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 30076,
+  "draw": 10
+ },
+ "MM-CAR-24_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 12874,
+  "draw": 10
+ },
+ "MM-CAR-25_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 17508,
+  "draw": 9
+ },
+ "MM-CAR-25_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 6950,
+  "draw": 9
+ },
+ "MM-CAR-26_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 23708,
+  "draw": 9
+ },
+ "MM-CAR-26_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 8810,
+  "draw": 9
+ },
+ "MM-CAR-27_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 8708,
+  "draw": 8
+ },
+ "MM-CAR-27_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 4310,
+  "draw": 8
+ },
+ "MM-CAR-28_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 25508,
+  "draw": 9
+ },
+ "MM-CAR-28_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 9351,
+  "draw": 9
+ },
+ "MM-CAR-29_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 17508,
+  "draw": 9
+ },
+ "MM-CAR-29_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 6950,
+  "draw": 9
+ },
+ "MM-CAR-30_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 26820,
+  "draw": 9
+ },
+ "MM-CAR-30_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 9757,
+  "draw": 9
+ },
+ "MM-CAR-31_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 29620,
+  "draw": 9
+ },
+ "MM-CAR-31_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 10597,
+  "draw": 9
+ },
+ "MM-CAR-32_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 29720,
+  "draw": 10
+ },
+ "MM-CAR-32_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 12516,
+  "draw": 10
+ },
+ "MM-CAR-33_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 26820,
+  "draw": 9
+ },
+ "MM-CAR-33_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 9757,
+  "draw": 9
+ },
+ "MM-CAR-34_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 25620,
+  "draw": 9
+ },
+ "MM-CAR-34_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 9397,
+  "draw": 9
+ },
+ "MM-CAR-35_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 22380,
+  "draw": 9
+ },
+ "MM-CAR-35_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 8420,
+  "draw": 9
+ },
+ "MM-CAR-36_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 25580,
+  "draw": 9
+ },
+ "MM-CAR-36_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 9380,
+  "draw": 9
+ },
+ "MM-CAR-37_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 30040,
+  "draw": 10
+ },
+ "MM-CAR-37_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 12860,
+  "draw": 10
+ },
+ "MM-CAR-38_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 25512,
+  "draw": 9
+ },
+ "MM-CAR-38_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 9352,
+  "draw": 9
+ },
+ "MM-CAR-39_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 22312,
+  "draw": 9
+ },
+ "MM-CAR-39_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 8391,
+  "draw": 9
+ },
+ "MM-CAR-40_LOD0.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 32112,
+  "draw": 9
+ },
+ "MM-CAR-40_LOD1.glb": {
+  "errores": 0,
+  "avisos": 1,
+  "tri": 11332,
+  "draw": 9
+ },
+ "MM-ROP-01_LOD0.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 13128,
+  "draw": 6
+ },
+ "MM-ROP-01_LOD1.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 5508,
+  "draw": 6
+ },
+ "MM-ROP-02_LOD0.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 13056,
+  "draw": 6
+ },
+ "MM-ROP-02_LOD1.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 5478,
+  "draw": 6
+ },
+ "MM-ROP-03_LOD0.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 12976,
+  "draw": 6
+ },
+ "MM-ROP-03_LOD1.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 5444,
+  "draw": 6
+ },
+ "MM-ROP-04_LOD0.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 13088,
+  "draw": 6
+ },
+ "MM-ROP-04_LOD1.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 5491,
+  "draw": 6
+ },
+ "MM-ROP-05_LOD0.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 13160,
+  "draw": 6
+ },
+ "MM-ROP-05_LOD1.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 5523,
+  "draw": 6
+ },
+ "MM-ROP-06_LOD0.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 12872,
+  "draw": 6
+ },
+ "MM-ROP-06_LOD1.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 5400,
+  "draw": 6
+ },
+ "MM-ROP-07_LOD0.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 12792,
+  "draw": 6
+ },
+ "MM-ROP-07_LOD1.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 5365,
+  "draw": 6
+ },
+ "MM-ROP-08_LOD0.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 12928,
+  "draw": 6
+ },
+ "MM-ROP-08_LOD1.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 5424,
+  "draw": 6
+ },
+ "MM-ROP-09_LOD0.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 13148,
+  "draw": 6
+ },
+ "MM-ROP-09_LOD1.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 5516,
+  "draw": 6
+ },
+ "MM-ROP-10_LOD0.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 12784,
+  "draw": 6
+ },
+ "MM-ROP-10_LOD1.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 5362,
+  "draw": 6
+ },
+ "MM-ROP-11_LOD0.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 12880,
+  "draw": 6
+ },
+ "MM-ROP-11_LOD1.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 5403,
+  "draw": 6
+ },
+ "MM-ROP-12_LOD0.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 12876,
+  "draw": 6
+ },
+ "MM-ROP-12_LOD1.glb": {
+  "errores": 0,
+  "avisos": 2,
+  "tri": 5402,
+  "draw": 6
+ },
+ "MM-PRO-01_LOD0.glb": {
+  "errores": 0,
+  "avisos": 3,
+  "tri": 36844,
+  "draw": 15
+ },
+ "MM-PRO-01_LOD1.glb": {
+  "errores": 0,
+  "avisos": 3,
+  "tri": 15694,
+  "draw": 15
+ }
+}

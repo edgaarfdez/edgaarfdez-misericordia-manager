@@ -1,0 +1,2971 @@
+[
+ {
+  "sha": "d9565e43f9afcc924ac4040160a8690d7a22af2f",
+  "ramas": [
+   "claude/assets-capilla",
+   "claude/assets-trono-ecce-homo",
+   "claude/assets/animaciones-humanas",
+   "claude/assets/corona-clemencia",
+   "claude/assets/infraestructura-viaria",
+   "claude/assets/san-juan-magdalena",
+   "claude/assets/trono-clemencia",
+   "claude/assets/tunicas-cofradia",
+   "claude/assets/viveiro-arquitectura",
+   "claude/assets/viveiro-urbano",
+   "claude/capilla-interior-hiperrealista",
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor",
+   "claude/revolucion-grafica-0380"
+  ],
+  "rutas": [
+   "Misericordia-0100.blend"
+  ]
+ },
+ {
+  "sha": "3ca7d980a1871ef1bd6c55cbe7a2d84677719f6c",
+  "ramas": [
+   "claude/assets-capilla"
+  ],
+  "rutas": [
+   "assets/ecce-homo-v4/ecce-homo-v4-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "a87454c3fe45e47b8fcea006564d8f01706e6165",
+  "ramas": [
+   "claude/assets-capilla"
+  ],
+  "rutas": [
+   "assets/ecce-homo-v4/ecce-homo-v4-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "bde83e78444b7604c2993d6ab6f9eb07ca4d582c",
+  "ramas": [
+   "claude/assets-capilla"
+  ],
+  "rutas": [
+   "assets/ecce-homo-v4/ecce-homo-v4-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "316b4b31c7e586364d46b0e3434caa3ed78d9292",
+  "ramas": [
+   "claude/assets-capilla"
+  ],
+  "rutas": [
+   "assets/ecce-homo-v4/ecce-homo-v4-maestro.glb"
+  ]
+ },
+ {
+  "sha": "b931493c04432f88dd4afd98f296ad18fdc5a2ee",
+  "ramas": [
+   "claude/assets-trono-ecce-homo",
+   "claude/assets/corona-clemencia",
+   "claude/assets/infraestructura-viaria",
+   "claude/assets/trono-clemencia",
+   "claude/assets/tunicas-cofradia",
+   "claude/assets/viveiro-arquitectura",
+   "claude/assets/viveiro-urbano",
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor",
+   "claude/revolucion-grafica-0380"
+  ],
+  "rutas": [
+   "Patrimonio-Viveiro-0240.blend"
+  ]
+ },
+ {
+  "sha": "28617a3d033ed9d32d25dcec7cad33d710842ce2",
+  "ramas": [
+   "claude/assets-trono-ecce-homo",
+   "claude/assets/corona-clemencia",
+   "claude/assets/infraestructura-viaria",
+   "claude/assets/trono-clemencia",
+   "claude/assets/tunicas-cofradia",
+   "claude/assets/viveiro-arquitectura",
+   "claude/assets/viveiro-urbano",
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor",
+   "claude/revolucion-grafica-0380"
+  ],
+  "rutas": [
+   "Patrimonio-Viveiro-0240.glb"
+  ]
+ },
+ {
+  "sha": "9aaca300f09bbb58323dbb323a26c7b59bad8223",
+  "ramas": [
+   "claude/assets-trono-ecce-homo",
+   "claude/assets/corona-clemencia",
+   "claude/assets/infraestructura-viaria",
+   "claude/assets/trono-clemencia",
+   "claude/assets/tunicas-cofradia",
+   "claude/assets/viveiro-arquitectura",
+   "claude/assets/viveiro-urbano",
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor",
+   "claude/revolucion-grafica-0380"
+  ],
+  "rutas": [
+   "Patrimonio-Viveiro-0250.blend"
+  ]
+ },
+ {
+  "sha": "b9c102714aa162baa7a830723ba0d3592f5e5c89",
+  "ramas": [
+   "claude/assets-trono-ecce-homo",
+   "claude/assets/corona-clemencia",
+   "claude/assets/infraestructura-viaria",
+   "claude/assets/trono-clemencia",
+   "claude/assets/tunicas-cofradia",
+   "claude/assets/viveiro-arquitectura",
+   "claude/assets/viveiro-urbano",
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor",
+   "claude/revolucion-grafica-0380"
+  ],
+  "rutas": [
+   "Patrimonio-Viveiro-0250.glb"
+  ]
+ },
+ {
+  "sha": "198bcad5369317d59d84231b49f931849aa5a29d",
+  "ramas": [
+   "claude/assets-trono-ecce-homo",
+   "claude/assets/corona-clemencia",
+   "claude/assets/infraestructura-viaria",
+   "claude/assets/trono-clemencia",
+   "claude/assets/tunicas-cofradia",
+   "claude/assets/viveiro-arquitectura",
+   "claude/assets/viveiro-urbano",
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor",
+   "claude/revolucion-grafica-0380"
+  ],
+  "rutas": [
+   "entrega-0290/Misericordia-Viveiro-0290.blend"
+  ]
+ },
+ {
+  "sha": "e59ce3c6460610a07d1cc16e151e85235f36b859",
+  "ramas": [
+   "claude/assets-trono-ecce-homo"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-ecce-homo/modelos/maestro/trono-maestro-accesorios.glb"
+  ]
+ },
+ {
+  "sha": "7bc864d356ae79b5739420a567119bffa40a1391",
+  "ramas": [
+   "claude/assets-trono-ecce-homo"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-ecce-homo/modelos/maestro/trono-maestro-andas.glb"
+  ]
+ },
+ {
+  "sha": "0aa19fadd05bc6236b828e902a799ee08fcdcb3b",
+  "ramas": [
+   "claude/assets-trono-ecce-homo"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-ecce-homo/modelos/maestro/trono-maestro-angeles.glb"
+  ]
+ },
+ {
+  "sha": "a62b3ee509126235bc6e12635f770aee503481fb",
+  "ramas": [
+   "claude/assets-trono-ecce-homo"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-ecce-homo/modelos/maestro/trono-maestro-canasto.glb"
+  ]
+ },
+ {
+  "sha": "7cc882cbbf991fb3862646ec3a8b639a4256c028",
+  "ramas": [
+   "claude/assets-trono-ecce-homo"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-ecce-homo/modelos/maestro/trono-maestro-cartelas.glb"
+  ]
+ },
+ {
+  "sha": "1a7bf7f1c2b40542a0c7701b9c57f171db654dfd",
+  "ramas": [
+   "claude/assets-trono-ecce-homo"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-ecce-homo/modelos/maestro/trono-maestro-columnas.glb"
+  ]
+ },
+ {
+  "sha": "f627f7ef83abe1485d4a2f6ae9b0c25fed1a24d0",
+  "ramas": [
+   "claude/assets-trono-ecce-homo"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-ecce-homo/modelos/maestro/trono-maestro-flores.glb"
+  ]
+ },
+ {
+  "sha": "7a0a0da55c43c7e99c34648e228925e7c63a2c5e",
+  "ramas": [
+   "claude/assets-trono-ecce-homo"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-ecce-homo/modelos/maestro/trono-maestro-iluminacion.glb"
+  ]
+ },
+ {
+  "sha": "b35b81e8b3e4818a5d327bbebde462611f046253",
+  "ramas": [
+   "claude/assets-trono-ecce-homo"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-ecce-homo/modelos/maestro/trono-maestro-incensarios.glb"
+  ]
+ },
+ {
+  "sha": "a202028547ec0a019d50e2e80fde5bc395d0985b",
+  "ramas": [
+   "claude/assets-trono-ecce-homo"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-ecce-homo/modelos/maestro/trono-maestro-molduron.glb"
+  ]
+ },
+ {
+  "sha": "ab745695a038148d0b349d7e3bc77579cefb8961",
+  "ramas": [
+   "claude/assets-trono-ecce-homo"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-ecce-homo/modelos/maestro/trono-maestro-tablero_y_cajas.glb"
+  ]
+ },
+ {
+  "sha": "49a9979c97b9fa328ae057e707b4d44b60ab631e",
+  "ramas": [
+   "claude/assets-trono-ecce-homo"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-ecce-homo/modelos/trono-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "796918d8fbbdabbebb1efdd69f92cd03bcc96230",
+  "ramas": [
+   "claude/assets-trono-ecce-homo"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-ecce-homo/modelos/trono-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "6458b26080a307494562120525c45137d8bb5370",
+  "ramas": [
+   "claude/assets-trono-ecce-homo"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-ecce-homo/modelos/trono-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "44fe495751845cda997a3d132f6065f283912699",
+  "ramas": [
+   "claude/assets-trono-ecce-homo"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-ecce-homo/modelos/trono-colisiones.glb"
+  ]
+ },
+ {
+  "sha": "8f14c07817649d66159ee91e74fdd6e3f696a887",
+  "ramas": [
+   "claude/assets-trono-ecce-homo"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-ecce-homo/modelos/trono-edicion.blend"
+  ]
+ },
+ {
+  "sha": "8656bec2034e3224ca2bbb87c5c4719883224c54",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/adolescente/desplazamiento.glb"
+  ]
+ },
+ {
+  "sha": "642c9438c1d6de1ef1d57690e6f4154876022442",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/adolescente/religiosa.glb"
+  ]
+ },
+ {
+  "sha": "fa83a5b6eceb3e7b975707890eefebdf92ee8dc0",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/adolescente/social.glb"
+  ]
+ },
+ {
+  "sha": "f7821f82232762484022ab73cf5d862c604713b8",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/adolescente/vida.glb"
+  ]
+ },
+ {
+  "sha": "7da1e35eaa514abce92844671bddca91da5cf63e",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/hombre/desplazamiento.glb"
+  ]
+ },
+ {
+  "sha": "7688880167fc069ef89f19eb96a578e1a81c5ffe",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/hombre/religiosa.glb"
+  ]
+ },
+ {
+  "sha": "0713143a5f1e467d72be0ebf539f54a9f6e9646e",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/hombre/social.glb"
+  ]
+ },
+ {
+  "sha": "cf1a3055d89d9835a3e3f6bf4e7d07a5bffc6155",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/hombre/vida.glb"
+  ]
+ },
+ {
+  "sha": "067f6a67fd759454cb274b67966f8798e311b643",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/mayor/desplazamiento.glb"
+  ]
+ },
+ {
+  "sha": "53efc6fda4ebcfa7f25549114c84fa1b0809f8f8",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/mayor/religiosa.glb"
+  ]
+ },
+ {
+  "sha": "d0dd704f3503acc968ad2be3a5f3c6596069f95f",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/mayor/social.glb"
+  ]
+ },
+ {
+  "sha": "fd81cad2bcad96272e757b9857415573069b2d09",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/mayor/vida.glb"
+  ]
+ },
+ {
+  "sha": "9fd2badfaa40948642800f74eb85eb8171678ef0",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/mayora/desplazamiento.glb"
+  ]
+ },
+ {
+  "sha": "2c18d0bfc875505da2e0d7596653699c17f6903e",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/mayora/religiosa.glb"
+  ]
+ },
+ {
+  "sha": "32dfd08fd4984b7c153a0c720b149211f086bc44",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/mayora/social.glb"
+  ]
+ },
+ {
+  "sha": "2b689d5b81696928ab122546eff8e219742e104b",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/mayora/vida.glb"
+  ]
+ },
+ {
+  "sha": "50a7d0e63062a4876906bcfc8917ee6b3bf45733",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/mujer/desplazamiento.glb"
+  ]
+ },
+ {
+  "sha": "103bb89ef5175b25ef9e1367887597bd2289da59",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/mujer/religiosa.glb"
+  ]
+ },
+ {
+  "sha": "9de69e404ca6e5780ecb5fd8c0a581c487942061",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/mujer/social.glb"
+  ]
+ },
+ {
+  "sha": "151a16fd0d414ab8777a852fa8d17ec0b9a6afdf",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/mujer/vida.glb"
+  ]
+ },
+ {
+  "sha": "730af89c5f174f32a61b509c7793cf13e234f248",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/nino/desplazamiento.glb"
+  ]
+ },
+ {
+  "sha": "fd63754c33f61951385445bf1fadd43ad7e3cbd0",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/nino/religiosa.glb"
+  ]
+ },
+ {
+  "sha": "e507f1a60ce380ea92bd6aa80b725f323e854d85",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/nino/social.glb"
+  ]
+ },
+ {
+  "sha": "e4750deca7eb4a196e286021d803fee24a58bcea",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/nino/vida.glb"
+  ]
+ },
+ {
+  "sha": "4e351a213f16e015653adb4286a85144efa3a52b",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/robusto/desplazamiento.glb"
+  ]
+ },
+ {
+  "sha": "1228fb8bd7e6cf00803094f254cc7336dbde58db",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/robusto/religiosa.glb"
+  ]
+ },
+ {
+  "sha": "a66eb60cebe0c0d6649900e7920edd44563bb903",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/robusto/social.glb"
+  ]
+ },
+ {
+  "sha": "df8f9bcfa1c4927d4eb47be0404c2ad64c48a166",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/animaciones/robusto/vida.glb"
+  ]
+ },
+ {
+  "sha": "c4124c06b15d4c34094bed585b17121e7a4ea711",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/maestros/movimiento-adolescente.blend"
+  ]
+ },
+ {
+  "sha": "55f904a4881702dd869aec5a2cd319ea558b3676",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/maestros/movimiento-hombre.blend"
+  ]
+ },
+ {
+  "sha": "f50b83913136aeab09f6cfbaafd03dcf5458c68a",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/maestros/movimiento-mayor.blend"
+  ]
+ },
+ {
+  "sha": "db6569051362d1374299df05cdf0ac242e426146",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/maestros/movimiento-mayora.blend"
+  ]
+ },
+ {
+  "sha": "de30b3a222d9026d63df07b796a50dd6d4596b14",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/maestros/movimiento-mujer.blend"
+  ]
+ },
+ {
+  "sha": "6312e5cb767e6359ff2e43713c6bbe7993a6eac5",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/maestros/movimiento-nino.blend"
+  ]
+ },
+ {
+  "sha": "ebfd3113bd1d4241e5f4d2dd116b6f1b31c6f12f",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/maestros/movimiento-robusto.blend"
+  ]
+ },
+ {
+  "sha": "4fba7d1c701275feb4f678fac2eac0f4f0a2fdcb",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/adolescente-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "3a3fd7a4edec7612b4bd1d2ff4ea711e75717d05",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/adolescente-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "f291ee2ef272d9d9be93522b96e834b7fd7f4a99",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/adolescente-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "438d05b1b62c2501e2545817723a8d25f34453ca",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/hombre-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "e1d040de0b1d1ecb755446025e37027d242f9ff0",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/hombre-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "7cec6e18aa2d10790d83b641bffa85f3e7bbbec9",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/hombre-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "32867665923595a1dfd887f741a3b7b3ff02e2fe",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/mayor-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "881690fcd5eab29fe400e66b65bba9e7657c5f2f",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/mayor-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "7c2cbfadb50680cb67cea9b9dee05f36b965f376",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/mayor-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "83221963908076a582aaf3774687e8223af905cd",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/mayora-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "74f86f04feb9e4002a7efa840247698bc48e2149",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/mayora-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "6b3929c64b3550a7f59ccc062518a0459120dd5a",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/mayora-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "29df3c796764c6b5651d539ac16eeac7d2f2b218",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/mujer-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "6edccd303c7030409233fbb44ed88001b1d38e2f",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/mujer-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "04657d52546d2cc6eee632269c1dad18ed4c9d87",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/mujer-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "7c48398e41ef1c7d569e7e37c2bba38dc2aace04",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/nino-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "c3b6b78f96a47ff293519076c838d9adfd2665a8",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/nino-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "2894f71696eb5719228120622478ad2096a5bdd3",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/nino-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "156f6d8174738fe39eed9ecbaa66d946fdb200fe",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/robusto-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "54ba316235c422121a345db9097be9c4cfbb354f",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/robusto-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "7e8750f52b8911db51acbd5992fe7a0d57bf9518",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/modelos/robusto-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "2f54472f49c9e54fbdd0ad2296c8824569c7d998",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/tunicas/tunica-adolescente.glb"
+  ]
+ },
+ {
+  "sha": "3f1fa43227dbceae3f49423117b92288c087fbb2",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/tunicas/tunica-hombre.glb"
+  ]
+ },
+ {
+  "sha": "94a24a9846eca298139d31fa21e61f8b2c600a89",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/tunicas/tunica-mayor.glb"
+  ]
+ },
+ {
+  "sha": "39978044962996e9144de967174f88598760558a",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/tunicas/tunica-mujer.glb"
+  ]
+ },
+ {
+  "sha": "fd2753bccc74e73c579c4f495eaf66c7f9937869",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/tunicas/tunica-nino.glb"
+  ]
+ },
+ {
+  "sha": "6d78982d95aee0fe91d9398ab4382aa7c09a9865",
+  "ramas": [
+   "claude/assets/animaciones-humanas"
+  ],
+  "rutas": [
+   "personajes/01-movimiento-humano/tunicas/tunica-robusto.glb"
+  ]
+ },
+ {
+  "sha": "58cd4237e6d7071c7955e84a037b7751c74f268d",
+  "ramas": [
+   "claude/assets/corona-clemencia"
+  ],
+  "rutas": [
+   "patrimonio/03-corona-clemencia/modelos/corona-clemencia-LOD0.blend"
+  ]
+ },
+ {
+  "sha": "166cfc5ca76b1bd0616103df1211b1b79089f313",
+  "ramas": [
+   "claude/assets/corona-clemencia"
+  ],
+  "rutas": [
+   "patrimonio/03-corona-clemencia/modelos/corona-clemencia-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "fcc6eea3bb275d00e80ca59e072ec414cce2b93f",
+  "ramas": [
+   "claude/assets/corona-clemencia"
+  ],
+  "rutas": [
+   "patrimonio/03-corona-clemencia/modelos/corona-clemencia-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "4d01d7b72eaeee8205d672c61c266ea8108fc6a3",
+  "ramas": [
+   "claude/assets/corona-clemencia"
+  ],
+  "rutas": [
+   "patrimonio/03-corona-clemencia/modelos/corona-clemencia-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "35b2f66d410a13d2df60a0267b1aa150f7dc2e3a",
+  "ramas": [
+   "claude/assets/corona-clemencia"
+  ],
+  "rutas": [
+   "patrimonio/03-corona-clemencia/modelos/corona-clemencia-maestro.blend"
+  ]
+ },
+ {
+  "sha": "50e4175d76e94eea76e1b263d8abef0f7a8c9bf1",
+  "ramas": [
+   "claude/assets/corona-clemencia"
+  ],
+  "rutas": [
+   "patrimonio/03-corona-clemencia/modelos/corona-clemencia-maestro.glb"
+  ]
+ },
+ {
+  "sha": "15995fdd87dae2577833b52464728292151ce55a",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/BALDOSA_TACTIL.glb"
+  ]
+ },
+ {
+  "sha": "4aee9e4cd02431e672aefa93d78e6159db45bd96",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/BALDOSA_TACTIL_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "d4007f211ac01c3ee0645fb7dc51b9395bb92633",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/BALDOSA_TACTIL_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "213519a66ce121a809d09bd582453245eeb318f1",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/BANCO.glb"
+  ]
+ },
+ {
+  "sha": "fc9f8f61f86d2130e5d956d2b2f3f1f92e7fc989",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/BANCO_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "ccd7fc3790d12d470fa2f933470542c971458cbd",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/BANCO_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "86ea9f80b43029aefa81d6e291f67d1c192840d4",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/BARANDILLA.glb"
+  ]
+ },
+ {
+  "sha": "7f91f167b90ffe8c835e8bb4668fc8dd1b6c7846",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/BARANDILLA_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "0fe65f0e5ba95d15fc1f0e1b2a671f2c30924b5b",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/BARANDILLA_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "1e7b0b7044d860027411bb7f0f14e45998ddb4fe",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/BOLARDO.glb"
+  ]
+ },
+ {
+  "sha": "84b3b8b20bcdf049ae462ac23b3bbd5e2d8d862f",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/BOLARDO_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "962ac9c43a7ecade9224638b0db3d403f5a056e6",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/BOLARDO_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "a21df55da0823e5909c6a39e57d3cb353e000b2a",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/CONTENEDOR_AMARILLO.glb"
+  ]
+ },
+ {
+  "sha": "972ca1c80de35ddc2014bd05f23a185fb77208ee",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/CONTENEDOR_AMARILLO_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "cc5685f1fcae0f43c61b105c40846d79266f74b9",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/CONTENEDOR_AMARILLO_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "2582516cd2b0244ab7f586e023e7440490786f64",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/CONTENEDOR_VERDE.glb"
+  ]
+ },
+ {
+  "sha": "50ae3600691a9436b7896beb85629535fe6fb7da",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/CONTENEDOR_VERDE_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "c3beb3443766844d367d6dbb20a55ef5043593d1",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/CONTENEDOR_VERDE_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "11fe7f437bd530002ecbba41ad7355791b9d8908",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/FAROLA_BACULO.glb"
+  ]
+ },
+ {
+  "sha": "a6d854ac707ec5ad077d8cfdaf33fa7c305d24e5",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/FAROLA_BACULO_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "b916af8c50ab660a103da0b11a42b950377c4d13",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/FAROLA_BACULO_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "d8e211ae73526af548b7a173a293a8b9ef39b436",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/FUENTE.glb"
+  ]
+ },
+ {
+  "sha": "aa7cb67f1998f6cacda7649d6e883ef18490c0e7",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/FUENTE_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "7ac5b2161e5ed4724e3448d8638c68a69b4682ed",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/FUENTE_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "3e878712b2123d972f65a15325bfd78e1c15ff07",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/JARDINERA.glb"
+  ]
+ },
+ {
+  "sha": "733e920a132cb5460c46723e0e8f18a0b2f87952",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/JARDINERA_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "7a7bc863c0a4bf45a2c25633fda294eeb484aced",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/JARDINERA_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "e9e4be0171461543685f0db6f50e34c7c0697217",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/MARQUESINA.glb"
+  ]
+ },
+ {
+  "sha": "1861feaf304d5f958a15db6004b82ce90286e8d7",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/MARQUESINA_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "ceace701f72800385afd0b85073b027b27ea7b75",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/MARQUESINA_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "7259500304b840a960dff520100dd89b78607a68",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/PANEL_INFORMATIVO.glb"
+  ]
+ },
+ {
+  "sha": "ef78ee9ee1cfb1d99d39b70fd957e49e95f20766",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/PANEL_INFORMATIVO_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "30b361b20fa29f78a8743c822612daf33195c8ca",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/PANEL_INFORMATIVO_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "74934d17ea1a4159345a8c361d969458a4527de6",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/PAPELERA.glb"
+  ]
+ },
+ {
+  "sha": "559854431e186e2b5ed01a51ac90bfc1fee3b59a",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/PAPELERA_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "85b86f95dc2054b86005acc16c9e94968dbff10b",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/PAPELERA_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "221b89b870b8fa5244a2df953f17d6389a200060",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/REGISTRO.glb"
+  ]
+ },
+ {
+  "sha": "7559d66b5cbc9de56d2bc8bad32d410640c35133",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/REGISTRO_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "66a92fe2661386bae3f55c6e46d7541f5101b066",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/REGISTRO_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "9fdb955e99516c303aaabf2b186bc32ad6325c61",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SEM_PEATON.glb"
+  ]
+ },
+ {
+  "sha": "48dbf07f1c70489a288c1f8739c14a06b70ce0fe",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SEM_PEATON_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "87ed37fc5fcbaa11cdcb8bb30b50d586975b6803",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SEM_PEATON_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "2cbdaa0f15d97d7904878336333f915e31b405ba",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SEM_VEHICULO.glb"
+  ]
+ },
+ {
+  "sha": "afcfc84ce062f7982ad5cef738b58ddadc38dc3e",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SEM_VEHICULO_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "62bbec79583127260c2afbad2bd2d4a3c4e1951f",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SEM_VEHICULO_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "a295ee77715a7e6037723df0c84400506fe27ed2",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R1.glb"
+  ]
+ },
+ {
+  "sha": "5d1da1ad10aa359e3f09fedb2e6bbe84ad078d77",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R101.glb"
+  ]
+ },
+ {
+  "sha": "47381ac20aeee0fd26df76f96e55af7373fa0c8d",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R101_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "fa95be2cef7d2bf9753d031a3b11ed3d9e4b3697",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R101_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "a58067f35f6fda618904837fa91926d429c8ab5b",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R1_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "134285120557298b9ff35bd6f89bcaf3775ff8d7",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R1_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "e9f8720b1e2e5f03f95b4bf58b149a3b1968a607",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R2.glb"
+  ]
+ },
+ {
+  "sha": "6b0937bdbef69ac5d546533aceb94af980a0af91",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R20.glb"
+  ]
+ },
+ {
+  "sha": "1ea7ee0dceb1839312ca76da69a8a0b3555ab377",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R20_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "40fcf584c3560fd074d097ba4edb5ef08b83c8cd",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R20_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "e6433b3f074549754e9b93e1dd9618b04a853234",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R2_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "74d953d33c1830f159b24bcf38c20a496fd16189",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R2_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "e9bd9d1cb79b5aceb50b5de79957865ae261eadc",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R30.glb"
+  ]
+ },
+ {
+  "sha": "b93e7c609b355ebd0723d9b4f903297f9351991e",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R307.glb"
+  ]
+ },
+ {
+  "sha": "eecf4adf421ed74d6a526c8d4d969e83a7fe9eab",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R307_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "e2930f266ecc7b563e4f37948883092205cb202b",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R307_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "5d0706a12e67118535c4cb56dd7ee64a1518fc2a",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R308.glb"
+  ]
+ },
+ {
+  "sha": "efcfd6f0132f291ba2164d976775190511bc4940",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R308_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "e4c4e634fbb139a7524234b31df8f73db0596c57",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R308_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "f763f7d8db397a3c5ffad570a5f7ffda9f1c2c45",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R30_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "5c977ee8411539ddb3e063e9cdd767f48d9a2a66",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R30_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "4335ae050c6f044964d52dd3560cd5df5b4adb7e",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R400c.glb"
+  ]
+ },
+ {
+  "sha": "b7f79f1330c6761284b0d5a73732712144ddb386",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R400c_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "c971e5574492ef5182469ed4e6e01b2534fd7727",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R400c_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "f85a640b590f2d55193d5e4e49885599741a44a6",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R402.glb"
+  ]
+ },
+ {
+  "sha": "3b4f19a4bbe62649e3b5526b9a9d6ac5c6e7a7df",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R402_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "35b6dab8b516ee03b4ad592874061b162cf58a5e",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R402_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "58d05fa5c93c4407030d70a3cb7eb45747b49653",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R50.glb"
+  ]
+ },
+ {
+  "sha": "a9e84bf536ff86a80e2f89a4db59fbed0f7f5816",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R50_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "1223125d0faa45e43f8669dc82d62391b89b7f5a",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_R50_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "0bb7eb89655d925fa6aace3a4d9da73e6e5b2980",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_S13.glb"
+  ]
+ },
+ {
+  "sha": "0cfd6b0d052312071ee6b132cb689257ed2e839a",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_S13_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "97b834143074552bda4af24e30ef6c99dd3bcecd",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_S13_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "0cefe55b1cf1f2ca22ba0d5045ae5e087029912e",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_S17.glb"
+  ]
+ },
+ {
+  "sha": "dbdecdea0ebeec7a120a383e5048805fb9b171f7",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_S17_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "2e17804235361cd918fcca087e2f518f7da8b868",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_S17_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "d8f688dc483a121728813fa91b6cbfe4000208ce",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_S19.glb"
+  ]
+ },
+ {
+  "sha": "9865a2dbb237fe29238d61d7f57c4fd6660f1983",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_S19_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "9de8f979ea2fd04b25e9a4f92f75424dc81a84ef",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/SENAL_S19_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "7a55c683327c625cdc9cd033ee42825c91314662",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/VADO_PEATONAL.glb"
+  ]
+ },
+ {
+  "sha": "3243f6fc19f83485d9d4fd109f836969d6e17326",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/VADO_PEATONAL_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "6cd1cf783de23946deb6ea61ff299be84ea53212",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/VADO_PEATONAL_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "c289b338d45f81362d0018a567223c53cb0116ef",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/VALLA.glb"
+  ]
+ },
+ {
+  "sha": "d53256da88412ee3161c5a6b9ecf33138eb4dd32",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/VALLA_LOD1.glb"
+  ]
+ },
+ {
+  "sha": "6ab58b9690a3ef50210a3ad1f3417ce61229b2aa",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/kit/VALLA_LOD2.glb"
+  ]
+ },
+ {
+  "sha": "221b520a0cff9d4ec834e0033a1d4be834b8ca37",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_A7.glb"
+  ]
+ },
+ {
+  "sha": "c8361302d6c9cac42d064053cd1a08808073c233",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_A8.glb"
+  ]
+ },
+ {
+  "sha": "62474b8f777d1309ea81c7ec00d5dd2c1664f4b0",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_B6.glb"
+  ]
+ },
+ {
+  "sha": "2055be8ee16975961f61a543ed903258270c9dbb",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_B7.glb"
+  ]
+ },
+ {
+  "sha": "3bb0e64253cd37bbf3b7eca6f09fa102ba585352",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_C1.glb"
+  ]
+ },
+ {
+  "sha": "63bafec9edfe1c9fa8bff8ccf6aace3ebd6e028a",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_C2.glb"
+  ]
+ },
+ {
+  "sha": "96b260b5c2d99b271ce94ea0ffce969fada6c290",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_C3.glb"
+  ]
+ },
+ {
+  "sha": "b540174a10f572b674946fbbe7ca670355e650f5",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_C6.glb"
+  ]
+ },
+ {
+  "sha": "2d146e2ea926795ceafd146f043c667324cac32d",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_C7.glb"
+  ]
+ },
+ {
+  "sha": "41ae962342e04885a30e4c274323cc0156b34650",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_C8.glb"
+  ]
+ },
+ {
+  "sha": "b010ad5d50491db64eda33b85498566092a566b2",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_D1.glb"
+  ]
+ },
+ {
+  "sha": "9bab1e1a5eb407321807e46fdd85cb0f389fbd1b",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_D3.glb"
+  ]
+ },
+ {
+  "sha": "b76ba84db9ab4d5077c3599fbc1fb15e58af1678",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_D4.glb"
+  ]
+ },
+ {
+  "sha": "d941e3013e9252366fe6e50520ea898c55cbc03b",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_D5.glb"
+  ]
+ },
+ {
+  "sha": "b284309f58f8aeb8c145971bd9e0dd73c3636579",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_D6.glb"
+  ]
+ },
+ {
+  "sha": "dc2e4cc07133a8c4453c04f19f852bf4222a7340",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_D8.glb"
+  ]
+ },
+ {
+  "sha": "0ff122dadd059147a90b6858d170022e11c17578",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_E1.glb"
+  ]
+ },
+ {
+  "sha": "24cec494a5402856986c72a6a805f686c05a20f5",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_E5.glb"
+  ]
+ },
+ {
+  "sha": "4872e77183f9c3f8a47939b4e696210cdb8b8dae",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_E6.glb"
+  ]
+ },
+ {
+  "sha": "f000f58e28d7e55f29acc6b96e64eefb5501d368",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_E8.glb"
+  ]
+ },
+ {
+  "sha": "664e5f98b72ed285ccda924e081a6faf5b5f3aac",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_F1.glb"
+  ]
+ },
+ {
+  "sha": "db4c82a0d8cae58d59c07b65beb980f1e6b4a294",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_F5.glb"
+  ]
+ },
+ {
+  "sha": "6855f40c5fa7bd596480bb2bd424518e44e53d52",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_F8.glb"
+  ]
+ },
+ {
+  "sha": "f77ab1d2b5a2149b5dc953f8489981af5dac13ff",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_G5.glb"
+  ]
+ },
+ {
+  "sha": "05f47b023ae56264880a313dda04a8be404982e4",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_G6.glb"
+  ]
+ },
+ {
+  "sha": "21bc049f03697f567b3db7fe32ea91e61224b8da",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_G7.glb"
+  ]
+ },
+ {
+  "sha": "c6c10e8b212e74e24a7e27c18518d8d3197db2e2",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_G8.glb"
+  ]
+ },
+ {
+  "sha": "9f012568e343347867fabf8b4a28c6275b3c9800",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_H1.glb"
+  ]
+ },
+ {
+  "sha": "a3415c103b988e76510c21efcbce673d72ef962e",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_H5.glb"
+  ]
+ },
+ {
+  "sha": "b114606ea77e0e842a78c4460af1b683c91cd558",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/glb/marcas_H6.glb"
+  ]
+ },
+ {
+  "sha": "a56ff4c0769af462a294488cc6986c2556eaf28e",
+  "ramas": [
+   "claude/assets/infraestructura-viaria"
+  ],
+  "rutas": [
+   "infraestructura-viaria/maestros/mobiliario_viario.blend"
+  ]
+ },
+ {
+  "sha": "1126c872a77a7631119615023c83fb3f7baf9adc",
+  "ramas": [
+   "claude/assets/san-juan-magdalena"
+  ],
+  "rutas": [
+   "patrimonio/03-san-juan-magdalena/modelos/magdalena-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "ca3f3a2858bf79099cfa59ae94637d3394f1925f",
+  "ramas": [
+   "claude/assets/san-juan-magdalena"
+  ],
+  "rutas": [
+   "patrimonio/03-san-juan-magdalena/modelos/magdalena-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "01dfb9ac9e3b2f9b9e193a7eabd5f312707c15a4",
+  "ramas": [
+   "claude/assets/san-juan-magdalena"
+  ],
+  "rutas": [
+   "patrimonio/03-san-juan-magdalena/modelos/magdalena-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "7fd1799596cb4d25807839a0de15b528895f0831",
+  "ramas": [
+   "claude/assets/san-juan-magdalena"
+  ],
+  "rutas": [
+   "patrimonio/03-san-juan-magdalena/modelos/magdalena-maestro.blend"
+  ]
+ },
+ {
+  "sha": "fbd5e581cac4b67b442fbc6dc43559aa9b74b886",
+  "ramas": [
+   "claude/assets/san-juan-magdalena"
+  ],
+  "rutas": [
+   "patrimonio/03-san-juan-magdalena/modelos/magdalena-maestro.glb"
+  ]
+ },
+ {
+  "sha": "9bf3af9d7fc882cf7694f34624d6bb15641d6193",
+  "ramas": [
+   "claude/assets/san-juan-magdalena"
+  ],
+  "rutas": [
+   "patrimonio/03-san-juan-magdalena/modelos/san-juan-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "dd413d53f417d4c54be6d5b3d9104cb397a988d1",
+  "ramas": [
+   "claude/assets/san-juan-magdalena"
+  ],
+  "rutas": [
+   "patrimonio/03-san-juan-magdalena/modelos/san-juan-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "1f0c6bfad9e7bc0ead2af6cddfd964491e15b0c3",
+  "ramas": [
+   "claude/assets/san-juan-magdalena"
+  ],
+  "rutas": [
+   "patrimonio/03-san-juan-magdalena/modelos/san-juan-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "aa327d5f8db03b8ff83a04b821850d68fc0a046b",
+  "ramas": [
+   "claude/assets/san-juan-magdalena"
+  ],
+  "rutas": [
+   "patrimonio/03-san-juan-magdalena/modelos/san-juan-maestro.blend"
+  ]
+ },
+ {
+  "sha": "ab848a431e952fed66aa2ca2cd8e4eb7d65618f4",
+  "ramas": [
+   "claude/assets/san-juan-magdalena"
+  ],
+  "rutas": [
+   "patrimonio/03-san-juan-magdalena/modelos/san-juan-maestro.glb"
+  ]
+ },
+ {
+  "sha": "dde9fddbb71ef4097f1fc7281d7b10aea19bbd43",
+  "ramas": [
+   "claude/assets/trono-clemencia"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-clemencia/modelos/exorno-clemencia-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "d937ebc6256bd5bacbaa5717f2e173e3f6093d26",
+  "ramas": [
+   "claude/assets/trono-clemencia"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-clemencia/modelos/exorno-clemencia-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "7cbd3a1fea7498966cfbebb9be943a1a999954f6",
+  "ramas": [
+   "claude/assets/trono-clemencia"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-clemencia/modelos/exorno-clemencia-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "83200e58eb35acfc3b9e2fee9cd544a590f9382b",
+  "ramas": [
+   "claude/assets/trono-clemencia"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-clemencia/modelos/trono-clemencia-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "905e180c6603e9b3e44dcc2de2ca7cfbe5a75735",
+  "ramas": [
+   "claude/assets/trono-clemencia"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-clemencia/modelos/trono-clemencia-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "4110353f480137411b615e17bcbd96d56a777c09",
+  "ramas": [
+   "claude/assets/trono-clemencia"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-clemencia/modelos/trono-clemencia-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "e8a9dfbb8dcbb82571bf40e912caa316a3117e94",
+  "ramas": [
+   "claude/assets/trono-clemencia"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-clemencia/modelos/trono-clemencia-maestro.blend"
+  ]
+ },
+ {
+  "sha": "f499bd8b9d7c17ab233d0d2ef7949e6af570a54e",
+  "ramas": [
+   "claude/assets/trono-clemencia"
+  ],
+  "rutas": [
+   "patrimonio/02-trono-clemencia/modelos/trono-clemencia-maestro.glb"
+  ]
+ },
+ {
+  "sha": "98d37192b4921e247d651bb85edb3b10e51f5b5b",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/animaciones-adolescente.glb"
+  ]
+ },
+ {
+  "sha": "83ae1f4b987724e444647874825ea5563fcfe0b8",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/animaciones-hombre.glb"
+  ]
+ },
+ {
+  "sha": "eb0a7795c869823d283729220a433c3395cab46e",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/animaciones-mayor.glb"
+  ]
+ },
+ {
+  "sha": "c6dc0047a12b1489c781d26e78c22b727ec33a4a",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/animaciones-mujer.glb"
+  ]
+ },
+ {
+  "sha": "65b4fb09dd7c940a004c6c7975aaec32b43b8f94",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/animaciones-nino.glb"
+  ]
+ },
+ {
+  "sha": "37d21d0bbfa193bb0ae126d503f1391460350b14",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/animaciones-robusto.glb"
+  ]
+ },
+ {
+  "sha": "a6bc567bae75f1216cdc9ea6e560635823b2b1d4",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/suelto-capuz-negro.glb"
+  ]
+ },
+ {
+  "sha": "347a568bf06b8c4a644b40db2f16485330fd543b",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/suelto-cruz-de-guia.glb"
+  ]
+ },
+ {
+  "sha": "96eeb213499de107a6bbe110a289aa4efd6b2fb1",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/suelto-penitente.glb"
+  ]
+ },
+ {
+  "sha": "bfc0c5c2f49a3b9c6cd7259f1cad8c43c6c3aba1",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/suelto-portador.glb"
+  ]
+ },
+ {
+  "sha": "dc34930b02f5f558e20ac2bc63afb8776559b532",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-adolescente-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "921e4f0089f821df9375488be03b12eb3bd6e1c0",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-adolescente-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "918a2efd9fab64afc2c9b53ad7ab125aec2c5552",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-adolescente-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "658467a629f6eb68b70b20c258e2c39029f5286c",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-cofradia-maestro.blend"
+  ]
+ },
+ {
+  "sha": "1e20cd876cdee8b8c352a122c5214e01de06f6fc",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-hombre-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "0e367f9a756896b7721d5722e7f76bb788701427",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-hombre-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "ff175a900587946ddf8388a20ea40d2841a920ad",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-hombre-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "56409a06632d45771ee9170fab524021bb0b2426",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-mayor-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "0404a90a99f655b5852a69be454121c1b83b16fb",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-mayor-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "6fcae924793184b5e4786aeb3e2b6a30a78d9dc2",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-mayor-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "8b890ba972a547ef6b11c62ced9f2c4d59c1e797",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-mujer-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "8bfbeac605351febeab5bfe20c465befd4123ef5",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-mujer-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "670b70b0d5978945c89ab97a205c5b60e924d0d3",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-mujer-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "acba0072f3d905a7160a3b7cf8f03029e6d7d548",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-nino-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "4c3dadf2601c0d58505844aadff44f0bdf4a9bc4",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-nino-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "039592cec3e706f348ed20191a243c7c73cd8e4f",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-nino-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "ba66bc879812fe3597066e27aa424e043b5c5561",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-robusto-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "ea3a94f4829049ba80283efd72a8e91894410eba",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-robusto-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "18c4eb371c0cfb06c7dd912fc54a6f6de653958c",
+  "ramas": [
+   "claude/assets/tunicas-cofradia"
+  ],
+  "rutas": [
+   "patrimonio/03-tunicas-cofradia/modelos/tunicas-robusto-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "c44e3f61a11a477532caff6dd07f602066c8c044",
+  "ramas": [
+   "claude/capilla-interior-hiperrealista"
+  ],
+  "rutas": [
+   "modules/capilla-interior/dist/capilla-interior-optimizado.glb"
+  ]
+ },
+ {
+  "sha": "b753298845664757a7251b3e62e4325cb281106c",
+  "ramas": [
+   "claude/capilla-interior-hiperrealista"
+  ],
+  "rutas": [
+   "modules/capilla-interior/dist/capilla-interior.blend"
+  ]
+ },
+ {
+  "sha": "0455ba2569f36ebf42e0c313ea4ca61b5d5f0c78",
+  "ramas": [
+   "claude/capilla-interior-hiperrealista"
+  ],
+  "rutas": [
+   "modules/capilla-interior/dist/capilla-interior.glb"
+  ]
+ },
+ {
+  "sha": "cd3b95837d2ff173578a55564308d4ef34068b9b",
+  "ramas": [
+   "claude/capilla-interior-hiperrealista"
+  ],
+  "rutas": [
+   "modules/capilla-interior/dist/modelos/clemencia/clemencia-maestro.glb"
+  ]
+ },
+ {
+  "sha": "3fcbcac6ebf7193181480f759f6ca7327b943fb9",
+  "ramas": [
+   "claude/capilla-interior-hiperrealista"
+  ],
+  "rutas": [
+   "modules/capilla-interior/dist/modelos/clemencia/clemencia-optimizado.glb"
+  ]
+ },
+ {
+  "sha": "aae29842d8cf797d473c0ee4aeeb3b7d73fdc871",
+  "ramas": [
+   "claude/capilla-interior-hiperrealista"
+  ],
+  "rutas": [
+   "modules/capilla-interior/dist/modelos/clemencia/clemencia.blend"
+  ]
+ },
+ {
+  "sha": "7dc0296070b8f03315ef9503a677ec8cb692e13a",
+  "ramas": [
+   "claude/capilla-interior-hiperrealista"
+  ],
+  "rutas": [
+   "modules/capilla-interior/dist/modelos/ecce-homo/ecce-homo-maestro.glb"
+  ]
+ },
+ {
+  "sha": "3a4183c4fcd8d9216dbba3b161cf55a9bd21f81e",
+  "ramas": [
+   "claude/capilla-interior-hiperrealista"
+  ],
+  "rutas": [
+   "modules/capilla-interior/dist/modelos/ecce-homo/ecce-homo-optimizado.glb"
+  ]
+ },
+ {
+  "sha": "b281f25b704750b5de4e0d69dc1105484ccad246",
+  "ramas": [
+   "claude/capilla-interior-hiperrealista"
+  ],
+  "rutas": [
+   "modules/capilla-interior/dist/modelos/ecce-homo/ecce-homo.blend"
+  ]
+ },
+ {
+  "sha": "66b60c63de39781ccc766975f6afd5f2cb67250b",
+  "ramas": [
+   "claude/capilla-interior-hiperrealista"
+  ],
+  "rutas": [
+   "modules/capilla-interior/dist/modelos/retablo/retablo-maestro.glb"
+  ]
+ },
+ {
+  "sha": "27934278eeb530414975c300682c189f06e6388d",
+  "ramas": [
+   "claude/capilla-interior-hiperrealista"
+  ],
+  "rutas": [
+   "modules/capilla-interior/dist/modelos/retablo/retablo-optimizado.glb"
+  ]
+ },
+ {
+  "sha": "db3f7cd246009ffae84cc7934af506449509373d",
+  "ramas": [
+   "claude/capilla-interior-hiperrealista"
+  ],
+  "rutas": [
+   "modules/capilla-interior/dist/modelos/retablo/retablo.blend"
+  ]
+ },
+ {
+  "sha": "3d2e50871f55d36eb94af9372322a8b13f28cdfe",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/altar-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "215353541b780d774334e70a61405621d1231218",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/altar-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "37df23a04d4c6288c1c0726ab37f31a4e6719207",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/altar-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "b4a4927abce47bb73b8ce5f3327973ab499d5c06",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/altar-maestro.glb"
+  ]
+ },
+ {
+  "sha": "b92c279a8b2586a67041ab3fe6789d604ba9315a",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/altar.blend"
+  ]
+ },
+ {
+  "sha": "e44230e59654f4dbe21f4945f390a93025266e1b",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/clemencia-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "0256354a9791e5cb32fb4bbbb7ccd189e890971e",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/clemencia-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "977c88188b6104648225ad06dbafec6c87e7a4fe",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/clemencia-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "48b5a4e1fe8a0712dc400ce1fb33f3414b262cfd",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/clemencia-maestro.glb"
+  ]
+ },
+ {
+  "sha": "d88f2e3e0685a862173d2babae185e919170ca96",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/clemencia.blend"
+  ]
+ },
+ {
+  "sha": "edb6d911e8868924840a699849832766d8ca01e7",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/ecce-homo-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "f7c34a87894561de7c5ceca03c4d7ff495d57220",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/ecce-homo-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "a257df5a07711f1ca0b49a9cad1670dc10b96fe4",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/ecce-homo-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "2931c739c978340f6918a3a1c2cbe2da30b88929",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/ecce-homo-maestro.glb"
+  ]
+ },
+ {
+  "sha": "33b08f95abb31dca007f0f0436f4fa610ef82a48",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/ecce-homo.blend"
+  ]
+ },
+ {
+  "sha": "4652ea811ba10e0cf493c0ccb20d343d5cbe385f",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/peana-clemencia-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "db9b68d5f671c0e8237ccc2b092885cce7fb7504",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/peana-clemencia-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "901c1f25fff267732f8d4c6788c7a7eddafbd6f2",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/peana-clemencia-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "d689c1487c038b0babf1a0dc67a2791bad1c1ad3",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/peana-clemencia-maestro.glb"
+  ]
+ },
+ {
+  "sha": "797b98b75d636784c46f7cbbd80b8e66d8f512aa",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/peana-clemencia.blend"
+  ]
+ },
+ {
+  "sha": "fb6a431200a27d1dd1d7e4f7e55e83af6d4f4c51",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/peana-ecce-homo-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "1b39493883eb8f8d24db92345495291a43f4dfd5",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/peana-ecce-homo-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "54631f42354b9811a196642e01d68548fc046ffc",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/peana-ecce-homo-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "16c37efaa80f0a99ddab3a97149f78d9e526a46f",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/peana-ecce-homo-maestro.glb"
+  ]
+ },
+ {
+  "sha": "e432f91423ea856af51c755245e3c6d4a3751b1a",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/peana-ecce-homo.blend"
+  ]
+ },
+ {
+  "sha": "e35808c2b19836244313b0d22a14948cc9da8908",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/retablo-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "931b8460ab1eaf138dc898986ae580e14ad0e801",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/retablo-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "740b51053d3b3bee8ca11bdf3dc966819f9ec62a",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/retablo-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "aa3d0886545eff368181824f7abc9454b50c5352",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/retablo-imagineria-LOD0.glb"
+  ]
+ },
+ {
+  "sha": "573b25bd3163260cac99fe37c70e2cd11dd70b06",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/retablo-imagineria-LOD1.glb"
+  ]
+ },
+ {
+  "sha": "a9c3c62ee3ef1419ef070c9287b251eaf31ceff7",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/retablo-imagineria-LOD2.glb"
+  ]
+ },
+ {
+  "sha": "2d7a70ea6ac19b1055c4b2d1d7e6c617c5e73af0",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/retablo-imagineria-maestro.glb"
+  ]
+ },
+ {
+  "sha": "995c16159b84c0e44a6f62051fd70237cc4c52cf",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/retablo-imagineria.blend"
+  ]
+ },
+ {
+  "sha": "5658ec12c9f80bd90dfba79480773de53c1c7ca4",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/retablo-maestro.glb"
+  ]
+ },
+ {
+  "sha": "aacbadcf6431c5aabb312b5cb6ecd0e5c99f8932",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial",
+   "claude/ecce-homo-reconstruccion-facial",
+   "claude/patrimonio-01-altar-mayor"
+  ],
+  "rutas": [
+   "patrimonio/01-altar-mayor/modelos/retablo.blend"
+  ]
+ },
+ {
+  "sha": "16a3dd049f56d7b27a0e60a7e0e14ebd2ff0c3a4",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial"
+  ],
+  "rutas": [
+   "patrimonio/02-clemencia-rostro/modelos-geometria/cabeza-maestra-geometria.glb"
+  ]
+ },
+ {
+  "sha": "70efb529ca4f4e1cd58bc660c19afc0c4600feb9",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial"
+  ],
+  "rutas": [
+   "patrimonio/02-clemencia-rostro/modelos-geometria/clemencia-LOD0-geometria.glb"
+  ]
+ },
+ {
+  "sha": "dc4f87fb60ecf9fe4a9fc1d64ee5f9ba2748f5d6",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial"
+  ],
+  "rutas": [
+   "patrimonio/02-clemencia-rostro/modelos-geometria/clemencia-LOD1-geometria.glb"
+  ]
+ },
+ {
+  "sha": "ce8441c40b4d7996357b246c505662085ec4429a",
+  "ramas": [
+   "claude/clemencia-reconstruccion-facial"
+  ],
+  "rutas": [
+   "patrimonio/02-clemencia-rostro/modelos-geometria/clemencia-LOD2-geometria.glb"
+  ]
+ },
+ {
+  "sha": "36fa2a42f3ddf00d4c774139d7ff9a44814976d6",
+  "ramas": [
+   "claude/ecce-homo-reconstruccion-facial"
+  ],
+  "rutas": [
+   "patrimonio/02-ecce-homo/modelos/ecce-homo-cabeza-maestra.glb"
+  ]
+ },
+ {
+  "sha": "fb4bcd7767fd6c4c0b2e55222ee4d0e10d256189",
+  "ramas": [
+   "claude/ecce-homo-reconstruccion-facial"
+  ],
+  "rutas": [
+   "patrimonio/02-ecce-homo/modelos/ecce-homo.blend"
+  ]
+ }
+]
