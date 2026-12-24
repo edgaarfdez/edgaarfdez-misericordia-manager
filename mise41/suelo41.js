@@ -4,30 +4,31 @@ import D from './suelo41.json'
 import {suelo} from '../altimetria'
 import {S41} from './materiales41'
 import {calzada41,ACERA41} from './ambito41'
-const MARCA=[0xe9e6da,0xc99a2e,0x3f6da8,0xa5402f],BORDILLO=[0x9b9891,0x918e87,0xa5a29a],RIGOLA=0x8b8b87
+const MARCA=[0xe9e6da,0xc99a2e,0x3f6da8,0xa5402f],BORDILLO=[0x9b9891,0x918e87,0xa5a29a],RIGOLA=0x85827c
 const alto=(z,h)=>h>=78?ACERA41:h/1000+(calzada41(z)+.059)*Math.max(0,Math.min(1,(78-h)/137))
 const V=(x,z,h)=>[x/1000,suelo(x/1000,z/1000)+alto(z/1000,h),z/1000]
 const cal=(x,z,mas=0)=>[x/1000,suelo(x/1000,z/1000)+calzada41(z/1000)+mas,z/1000]
 function arriba(b,A,B,C,k){((B[2]-A[2])*(C[0]-A[0])-(B[0]-A[0])*(C[2]-A[2])>0)?b.tri(A,B,C,k):b.tri(A,C,B,k)}
 // Sigue el terreno: parte cada arista mientras se separe más de 3 cm. La decisión depende solo de la arista.
-function pega(b,t,f,k,n=0){
- const C=t.map(p=>f(...p));let m=-1,L=.7
- for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=((p[0]-q[0])**2+(p[1]-q[1])**2)/1e6;if(l<=L)continue;const c=p.map((v,j)=>(v+q[j])/2);if(Math.abs(f(...c)[1]-(C[i][1]+C[(i+1)%3][1])/2)>.03){L=l;m=i}}
+function pega(b,t,f,k,n=0,tol=.03){
+ const C=t.map(p=>f(...p));let m=-1,L=tol<.02?.35:.7
+ for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=((p[0]-q[0])**2+(p[1]-q[1])**2)/1e6;if(l<=L)continue;const c=p.map((v,j)=>(v+q[j])/2);if(Math.abs(f(...c)[1]-(C[i][1]+C[(i+1)%3][1])/2)>tol){L=l;m=i}}
  if(m<0||n>11)return arriba(b,...C,k)
- const p=t[m],q=t[(m+1)%3],r=t[(m+2)%3],c=p.map((v,j)=>(v+q[j])/2);pega(b,[p,c,r],f,k,n+1);pega(b,[c,q,r],f,k,n+1)
+ const p=t[m],q=t[(m+1)%3],r=t[(m+2)%3],c=p.map((v,j)=>(v+q[j])/2);pega(b,[p,c,r],f,k,n+1,tol);pega(b,[c,q,r],f,k,n+1,tol)
 }
 const seg=(x,z,u,v)=>Math.atan2(v-z,u-x)
 // Giro del despiece: dirección del tramo de bordillo más próximo
 const rumbos=[];for(const c of D.bordillos)for(let i=1;i+5<c.length;i+=9){const j=Math.min(c.length-3,i+9);rumbos.push([(c[i]+c[j])/2000,(c[i+1]+c[j+1])/2000,seg(c[i],c[i+1],c[j],c[j+1])])}
 const casillas=new Map();for(const r of rumbos){const k=Math.floor(r[0]/12)+4096*Math.floor(r[1]/12);if(!casillas.has(k))casillas.set(k,[]);casillas.get(k).push(r)}
 export function giro41(x,z){
+ x=Math.floor(x/8)*8+4;z=Math.floor(z/8)*8+4   // un solo giro por losa de 8 m: el despiece no se rompe entre triángulos
  let m=1e9,g=0;const i=Math.floor(x/12),j=Math.floor(z/12)
  for(let a=i-1;a<=i+1;a++)for(let c=j-1;c<=j+1;c++)for(const r of casillas.get(a+4096*c)??[]){const d=(r[0]-x)**2+(r[1]-z)**2;if(d<m){m=d;g=r[2]}}
  return g
 }
 export function pavimento41(b){
  for(const [m,v] of Object.entries(D.suelos))for(let i=0;i<v.length;i+=9)pega(b,[[v[i],v[i+1],v[i+2]],[v[i+3],v[i+4],v[i+5]],[v[i+6],v[i+7],v[i+8]]],V,S41[m])
- const c=D.calzada;for(let i=0;i<c.length;i+=6)pega(b,[[c[i],c[i+1]],[c[i+2],c[i+3]],[c[i+4],c[i+5]]],(x,z)=>cal(x,z),S41.asfalto)
+ const c=D.calzada;for(let i=0;i<c.length;i+=6)pega(b,[[c[i],c[i+1]],[c[i+2],c[i+3]],[c[i+4],c[i+5]]],(x,z)=>cal(x,z),S41.asfalto,0,.014)
 }
 export function bordillos41(b){
  for(const c of D.bordillos){
@@ -40,9 +41,12 @@ export function bordillos41(b){
    b.quad(P(i,.02,V,h),P(i,.152,V,h),P(j,.152,V,g),P(j,.02,V,g),k)
    b.quad(P(i,0,V,h-16),P(i,.02,V,h),P(j,.02,V,g),P(j,0,V,g-16),k)
    b.quad(P(i,0,cal,-.01),P(i,0,V,h-16),P(j,0,V,g-16),P(j,0,cal,-.01),k)
-   b.quad(P(i,-.28,cal,.005),P(i,0,cal,.01),P(j,0,cal,.01),P(j,-.28,cal,.005),RIGOLA)
+   b.quad(P(i,-.2,cal,.005),P(i,0,cal,.01),P(j,0,cal,.01),P(j,-.2,cal,.005),RIGOLA)
   }
  }
- D.marcas.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)arriba(b,cal(v[i],v[i+1],.012),cal(v[i+2],v[i+3],.012),cal(v[i+4],v[i+5],.012),MARCA[c])})
+ D.marcas.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)pega(b,[[v[i],v[i+1]],[v[i+2],v[i+3]],[v[i+4],v[i+5]]],(x,z)=>cal(x,z,.017),MARCA[c],0,.008)})
 }
+// Encintado de los parterres del paseo
+export function parterres41(b){for(const p of D.parterres)for(let i=0;i<p.length;i++){const a=p[i],c=p[(i+1)%p.length],L=Math.hypot(c[0]-a[0],c[1]-a[1]);if(L<.02)continue;const n=Math.max(1,Math.round(L/1.2));for(let j=0;j<n;j++){const q=t=>[a[0]+(c[0]-a[0])*t,a[1]+(c[1]-a[1])*t],[x,z]=q(j/n),[u,w]=q((j+1)/n),nx=-(w-z)/(L/n)*.055,nz=(u-x)/(L/n)*.055,y=suelo(x,z)+ACERA41,Y=suelo(u,w)+ACERA41,k=BORDILLO[(j+i)%3],h=.075
+ b.quad([x-nx,y+h,z-nz],[x+nx,y+h,z+nz],[u+nx,Y+h,w+nz],[u-nx,Y+h,w-nz],k);for(const s of [-1,1])b.quad([x+s*nx,y-.02,z+s*nz],[x+s*nx,y+h,z+s*nz],[u+s*nx,Y+h,w+s*nz],[u+s*nx,Y-.02,w+s*nz],k)}}}
 export {D as datos41}

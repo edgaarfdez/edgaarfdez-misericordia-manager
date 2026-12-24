@@ -5,6 +5,7 @@ import {ajustarEntorno} from './entorno291'
 import {fuera,bateria} from './apoyo291'
 import mesh from './viario20.json'
 import {dentroNoriega,dentroHuerta} from './urbano25'
+import {viejo41,toca41,resto41} from './mise41/ambito41'
 import {resto40,fueraExplanada,enFrente,enPatio,CAIDA} from './real/ambito40'
 const losa=[0xbdb6a8,0xb7b0a2]
 // Posiciones milimétricas compartidas. Las dos salidas usan la misma rasante.
@@ -32,6 +33,11 @@ export function viario(b,part,salida){
   for(let i=0;i<v.length;i+=6){
    let k=c,hh=h
    if(name==='borde'&&vado(v,i)){k=0x898983;hh=61}
+   // Orilla de la Misericordia: el suelo lo dibuja mise41/suelo41.js; solo se conserva lo que cae fuera del ámbito
+   {const q=[0,2,4].map(j=>[v[i+j]/1000,v[i+j+1]/1000]);if(toca41(q)){
+    const c=[(q[0][0]+q[1][0]+q[2][0])/3,(q[0][1]+q[1][1]+q[2][1])/3];if(!(c[1]<299&&c[0]>-135&&!viejo41(...c))){for(const r of resto41(q))for(let j=2;j<r.length;j++)b.tri(point(r[0][0]*1000,r[0][1]*1000,hh),point(r[j-1][0]*1000,r[j-1][1]*1000,hh),point(r[j][0]*1000,r[j][1]*1000,hh),k)
+    continue}
+   }}
    if(ajuste.trata(name,v,i))continue
    // 0.39: las aceras de la villa vienen de real/aceras40.js y la explanada del puente, de real/explanada40.js
    if((name==='acera'||name==='borde'||name==='rua'||name==='praza')&&z40(v,i)>330){
@@ -63,7 +69,7 @@ export function viario(b,part,salida){
  const w=mesh.walls
  for(let i=0;i<w.length;i+=6){
   const [x,z,u,v,lo,hi]=w.slice(i,i+6)
-  if(rebaje((x+u)/2000,(z+v)/2000))continue
+  if(viejo41((x+u)/2000,(z+v)/2000)||rebaje((x+u)/2000,(z+v)/2000))continue
   if(!fueraExplanada((x+u)/2000,(z+v)/2000)||enFrente((x+u)/2000,(z+v)/2000))continue
   if(enPatio((x+u)/2000,(z+v)/2000))continue
   if(ajuste.pared(x,z,u,v))continue
@@ -90,6 +96,7 @@ export function sectorizar(m,size=52){
   }
  }
  for(const s of map.values()){s.idx=Uint32Array.from(s.idx);if(m.name==='Landro')s.bounds.expandByScalar(1.2)}
+ m.userData.sectores=map   // colisión a escala humana (mise41/colision.js)
  const index=new T.BufferAttribute(Uint32Array.from({length:p.count},(_,i)=>i),1).setUsage(T.DynamicDrawUsage)
  g.setIndex(index)
  const frustum=new T.Frustum(),matrix=new T.Matrix4()

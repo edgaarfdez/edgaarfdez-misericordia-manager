@@ -21,12 +21,12 @@ function abrir({situar,poner},p,valor,detalle){
  poner('caja',0x191618,0,h*.5,0,w*2,h,.042)
  for(const l of lados){
   situar(p,x+Math.cos(giro)*l*w+Math.sin(giro)*.061,y,z-Math.sin(giro)*l*w+Math.cos(giro)*.061,giro+l*ang)
-  poner('caja',mercado?0x253741:cap?0x342825:0x5a3424,-l*w*.50,h*.5,0,w*.991,h,.071)
+  poner('caja',mercado?0x253741:cap?0x5a5145:0x5a3424,-l*w*.50,h*.5,0,w*.991,h,.071)
   if(!detalle)continue
   if(cap){
    for(const alto of [.587,1.52,2.42]){
-    poner('caja',0x503b30,-l*.347,alto,.061,.596,.805,.066)
-    poner('caja',0x30231f,-l*.347,alto,.106,.477,.69,.031)
+    poner('caja',0x665c4e,-l*.347,alto,.061,.596,.805,.066)
+    poner('caja',0x4a4238,-l*.347,alto,.106,.477,.69,.031)
    }
    for(const u of [.146,.547])for(const alto of [.30,.87,1.25,1.79,2.15,2.7])
     poner('ovo',0xa18356,-l*u,alto,.13,.04,.04,.04)

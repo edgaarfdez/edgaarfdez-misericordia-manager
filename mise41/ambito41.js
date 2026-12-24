@@ -20,3 +20,6 @@ export const toca41=p=>p.some(([x,z])=>x>x0&&z<z1)
 export const CALZADA41=-.059,ACERA41=.078
 // Rasante de la calzada: 13,7 cm bajo la acera; enlaza con el tablero del puente entre z=284 y z=299
 export const calzada41=z=>z<284?CALZADA41:CALZADA41+(.04-CALZADA41)*Math.min(1,(z-284)/15)
+
+export const mar41=(x,z)=>dentroPoligono(D.mar,x,z)   // franja de escollera: sin tierra ni cantil antiguos
+export const tierra41=D.tierra

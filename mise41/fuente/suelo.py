@@ -15,6 +15,15 @@ def polis(g):
     if g.is_empty:return []
     if g.geom_type=='Polygon':return [g]
     return [p for q in getattr(g,'geoms',[]) for p in polis(q)]
+def suave(g,n=2):
+    c=list(g.exterior.coords)[:-1]
+    for _ in range(n):
+        o=[]
+        for a,b in zip(c,c[1:]+c[:1]):
+            d=math.dist(a,b);q=min(.25,2.0/d) if d else .25
+            o+=[(a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q),(b[0]+(a[0]-b[0])*q,b[1]+(a[1]-b[1])*q)]
+        c=o
+    return Polygon(c).buffer(0)
 def capa(ts,h=None):
     o=[]
     for n,c,hh,v in V['surfaces']:
@@ -33,7 +42,7 @@ M=Polygon([p for p in muro_paseo if p[1]<299]+[(-48.3,299)]+[(-62.6,299)]+muro_r
 VIEJA=box(47,-120,262,60).union(box(22,-120,60,-12))             # calles ya medidas: se conserva su traza
 A0=capa(['asfalto','parking','plazas','pintura'],61)
 # ---------------- Calzada nueva: ámbito menos manzanas ----------------
-A1=pol(T(1,(-900,213),(0,213),(85,188),(270,193),(345,203),(395,232),(430,290),(470,350),(520,440),(560,510),(598,588),(622,650),(626,705),(606,760),(590,830),(575,900),(560,980),(540,1060),(520,1130),(503,1190),(480,1245),(445,1305),(415,1345),(392,1385),(355,1480),(318,1580),(283,1690),(245,1785),(205,1900),(185,1950),(30,2340),(-900,2340)))
+A1=pol(T(1,(-900,213),(-60,213),(-30,185),(0,160),(85,158),(270,160),(350,172),(402,206),(436,262),(472,350),(520,440),(560,510),(598,588),(622,650),(626,705),(606,760),(590,830),(575,900),(560,980),(540,1060),(520,1130),(503,1190),(480,1245),(445,1305),(415,1345),(392,1385),(355,1480),(318,1580),(283,1690),(245,1785),(205,1900),(185,1950),(30,2340),(-900,2340)))
 B1=pol(T(1,(480,1437),(508,1414),(560,1402),(610,1405),(640,1420),(655,1450),(663,1500),(664,1560),(636,1592),(632,1950),(630,2340),(115,2340),(270,1950),(310,1840),(370,1720),(400,1620),(440,1520)))
 C1=pol(T(1,(762,2340),(765,1950),(770,1600),(776,1450),(790,1330),(812,1270),(850,1160),(880,1080),(905,1000),(928,935),(960,890),(1010,862),(1080,836),(1160,818),(1230,825),(1400,868),(1540,903),(1700,933)),T(2,(60,948),(240,990),(420,1030),(600,1070),(780,1108),(1100,1172),(1400,1214)),T(6,(325,838),(520,856),(850,908),(962,922)),[(-61.6,299),(-75,299),(-160,200),(-160,60)])
 cN=T(1,(508,0),(535,90),(570,200),(610,330),(645,420),(700,500),(770,570),(850,625),(940,660),(1050,690),(1140,715),(1250,730),(1400,765),(1560,795),(1700,825))+T(2,(60,842),(240,890),(420,945),(560,985),(700,1025),(900,1072),(1020,1095),(1140,1115),(1300,1138),(1465,1150))
@@ -49,7 +58,8 @@ I3=pol(T(6,(445,665),(500,680),(550,745),(440,738)))
 I4=pol(T(5,(1262,-40),(1265,0),(1300,95),(1330,108),(1343,95),(1345,0),(1345,-40)))
 rd=lambda p,r=.5:p.buffer(-r).buffer(r*1.7).buffer(-r*.7)
 F1=pol(T(1,(-900,75),(0,62),(230,62),(300,54),(338,28),(350,-10),(352,-60),(-900,-60)))
-ISLAS=[I1,rd(I2),rd(I3,.25),I4]
+A1,B1,C1,D1,P1=[suave(max(polis(q),key=lambda g:g.area)) for q in (A1,B1,C1,D1,P1)];P1=P1.buffer(.02)
+ISLAS=[suave(I1),suave(I2),rd(I3,.25),I4]
 NUEVA=M.difference(VIEJA)
 manz=unary_union([F1,A1,B1,C1,D1,P1]+ISLAS)
 CAL=NUEVA.difference(manz)
@@ -76,6 +86,7 @@ usa('hidraulica',CAL.buffer(1.95,join_style=2).intersection(D1.union(box(20,-120
 usa('hidraulica',CAL.buffer(1.75).intersection(A1))
 usa('hidraulica',CAL.buffer(1.6).intersection(B1))
 usa('hidraulica',CAL.buffer(1.0).intersection(C1).intersection(box(-70,104,-20,299)))
+usa('hidraulica',C1.intersection(box(-80,124,-20,299)))
 usa('bicolor',CAL.buffer(2.1).intersection(pol(T(1,(170,1960),(300,1600),(200,1500),(60,1960),(-60,2340),(30,2340))).union(pol(T(1,(645,1500),(600,1500),(600,2340),(640,2340))))))
 # entre calzada y fachadas de la Rúa da Misericordia todo es acera
 acN=Polygon([(47,-1),(262,-50),(262,-30),(230,-20),(47,40)]).buffer(0)
@@ -84,7 +95,7 @@ usa('hidraulica',LineString([(39,11.5),(60.8,4.4),(85.8,-3.4),(115.6,-13),(131.7
 usa('hidraulica',Polygon([(44.5,-14),(81.5,-26),(92.9,-29.7),(96,-31),(96,-24),(47,-1),(41,-4),(37,-10)]).buffer(.3))          # plaza de la magnolia delante de Ecce Homo
 usa('hidraulica',unary_union([Polygon(p).buffer(2.6,join_style=2) for p in ([(41,-16),(44.5,-14),(81.5,-26),(98,-41),(114.3,-75),(89,-68),(43,-53),(38.4,-46.7)],[(108.6,-35),(112.9,-30.3),(136.4,-37.5),(161,-43),(183.4,-50),(176.8,-95.6),(159,-89.9),(135.8,-81.8),(120.9,-57.3)],[(36.5,-69.6),(39.5,-67.7),(87.8,-83.4),(82.9,-98.6),(35.6,-83.2)],[(181.2,-97),(187.6,-51.5),(207.8,-64.7),(219,-70),(213,-112),(194,-110)])]))
 usa('hidraulica',CAL.buffer(2).intersection(F1))
-usa('laja',pol(T(1,(100,192),(265,196),(300,204),(330,212),(330,232),(100,214))))                                              # empedrado de laja al pie del muro de la Travesía Ecce Homo
+usa('laja',pol(T(1,(-10,206),(265,204),(330,222),(348,208),(300,182),(100,178),(-10,180))))                                              # empedrado de laja al pie del muro de la Travesía Ecce Homo
 # Conjunto de la capilla
 usa('atrio',pol(T(1,(505,395),(560,510),(622,650),(640,720),(500,690),(500,520))))
 usa('atrio',CAL.buffer(3.4).intersection(pol(T(1,(505,395),(470,340),(640,640),(640,720),(500,700)))))
@@ -93,6 +104,7 @@ usa('jabre',pol(T(1,(160,640),(520,645),(640,655),(618,745),(560,712),(350,668),
 usa('losaclara',pol(T(1,(238,692),(500,692),(580,716),(530,955),(395,905),(192,835))))
 usa('cesped',pol(T(1,(440,712),(500,722),(488,752),(435,738))));usa('cesped',pol(T(1,(508,715),(575,722),(562,752),(500,762))));usa('cesped',pol(T(1,(556,778),(545,884),(462,848),(500,795))))
 usa('hormigon',pol(T(1,(240,1285),(395,1335),(385,1395),(345,1452),(215,1410))))                                                 # antepatio de la nave
+usa('hormigon',CAL.buffer(6.2).intersection(A1).intersection(box(-60,-1,-9.6,18)))
 usa('hormigon',pol(T(1,(560,975),(505,1130),(425,1320),(392,1330),(520,980))))                                                   # acera cementada ante las naves
 usa('losaclara',pol(T(1,(465,1455),(560,1430),(640,1468),(560,1740),(530,1800),(385,1685),(440,1535))));usa('cesped',pol(T(1,(480,1440),(560,1412),(640,1440),(625,1475),(560,1450))))
 # Centro de día y casas
@@ -201,7 +213,7 @@ R1=lambda a,b:rumbo(1,a,b)
 cebra(pol(T(1,(636,545),(735,660),(690,682),(640,570))),R1((660,640),(735,560)));cebra(pol(T(1,(926,733),(1092,748),(930,808))),R1((930,800),(1000,735)));cebra(pol(T(1,(702,832),(740,804),(790,808),(814,842),(806,905),(784,886),(702,886))),R1((700,880),(800,820)));cebra(pol(T(1,(676,1318),(714,1312),(700,1388))),R1((676,1340),(712,1318)),1.0,.4)
 R6=lambda a,b:rumbo(6,a,b)
 cebra(pol(T(6,(178,752),(243,672),(262,706),(292,727),(335,718),(292,764))),R6((200,750),(262,680)));cebra(pol(T(6,(412,766),(440,742),(552,748),(566,776))),R6((440,775),(490,735)));cebra(pol(T(6,(552,700),(700,802),(570,790),(556,752))),R6((560,700),(620,790)));cebra(pol(T(5,(1300,108),(1345,108),(1395,335),(1380,300))),rumbo(5,(1300,110),(1360,150)))
-for k,p in ((1,I1),(6,I2)):linea(list(p.buffer(.55).exterior.coords),.12)
+for k,p in ((1,I1),(6,I2)):linea(list(suave(p).buffer(.55).exterior.coords),.12)
 desp=lambda pts,d:list(LineString(pts).parallel_offset(abs(d),'left' if d>0 else 'right',join_style=2).coords)
 SK=T(1,(1010,862),(1080,836),(1160,818),(1230,825),(1400,868),(1540,903),(1700,933))+T(2,(60,948),(240,990),(420,1030),(600,1070),(780,1108),(1100,1172),(1400,1214))+T(6,(325,838),(520,856),(850,908))
 NK=cN[8:]
@@ -249,8 +261,8 @@ def rebaje(x,z):
 hh=lambda x,z:round(78-115*rebaje(x,z))
 lim=prepared.prep(M.buffer(-.25))
 for p in AC:
-    for r in [p.exterior,*p.interiors]:
-        c=np.array(LineString(r).simplify(.02).coords);giro=Polygon(c).exterior.is_ccw;hueco=r is not p.exterior
+    for nr,r in enumerate([p.exterior,*p.interiors]):
+        c=np.array(LineString(r).simplify(.02).coords);giro=Polygon(c).exterior.is_ccw;hueco=nr>0
         c=c if (giro!=hueco) else c[::-1]          # calzada a la izquierda
         q=[]
         for a,b in zip(c,c[1:]):
@@ -298,7 +310,23 @@ for p in polis(CAL):
                 if q.area>.003:ca+=[w for x,z in tri(q.simplify(.003)) for w in (round(x*1000),round(z*1000))]
 f=lambda p:[[round(a,2),round(b,2)] for a,b in p]
 MP=M.simplify(.05)
-json.dump(dict(ambito=f(MP.exterior.coords[:-1]),suelos=MA,calzada=ca,marcas=MAR,bordillos=cad,muroPaseo=f([p for p in muro_paseo if p[1]<309]),muroRia=f(muro_ria),platanos=f(PL),bancos=BANCOS,parterres=[f(p.exterior.coords[:-1]) for q in PARTERRES for p in polis(q)],islas=[f(p.exterior.coords[:-1]) for p in ISLAS],vados=[[round(w,3) for w in v] for v in VAD],
+import subprocess
+G=json.loads(subprocess.run(['node','--input-type=module','-e',"import d from './mapa368.mjs';console.log(JSON.stringify([d.land[0],d.shore[0]]))"],cwd=R,capture_output=True,text=True,check=True).stdout)
+W=LineString([p for p in muro_paseo if p[1]<309]);den=P1.representative_point()
+lad=lambda d:max((W.parallel_offset(d,s,join_style=2) for s in ('left','right')),key=lambda g:g.interpolate(.5,normalized=True).distance(den))
+MAR0=Polygon(list(lad(.2).coords)+list(lad(13).coords)[::(1 if False else -1)]).buffer(0)
+if MAR0.area<3000:MAR0=Polygon(list(lad(.2).coords)+list(lad(13).coords)).buffer(0)
+TI=max(polis(Polygon(G[0]).buffer(0).difference(MAR0)),key=lambda q:q.area);CO=LineString(G[1])
+PIE=[]
+for i in range(int(W.length/1.25)+1):
+    a=W.interpolate(min(W.length,i*1.25));u=W.interpolate(max(0,i*1.25-.6));v=W.interpolate(min(W.length,i*1.25+.6));l=math.hypot(v.x-u.x,v.y-u.y);n=(-(v.y-u.y)/l,(v.x-u.x)/l)
+    if MAR0.distance(Point(a.x+n[0]*3,a.y+n[1]*3))>.01:n=(-n[0],-n[1])
+    c=LineString([(a.x,a.y),(a.x+n[0]*13,a.y+n[1]*13)]).intersection(CO);d=a.distance(c) if not c.is_empty else 6
+    PIE.append([round(a.x,2),round(a.y,2),round(n[0],3),round(n[1],3),round(min(11,max(3.4,d+1.3)),2)])
+def al(l,d):
+    a=LineString(l).simplify(.05);q=a.parallel_offset(d,'left',join_style=2);r=a.parallel_offset(d,'right',join_style=2)
+    return q if CAL.distance(q.interpolate(.5,normalized=True))>.5*d else r
+json.dump(dict(tierra=f(TI.exterior.coords[:-1]),mar=f(MAR0.simplify(.3).exterior.coords[:-1]),pie=PIE,kerbO=f(LineString(avW).simplify(.05).coords),farolas=f([al(avW,.55).interpolate(t).coords[0] for t in np.arange(8,al(avW,.55).length-4,29.6)]),ambito=f(MP.exterior.coords[:-1]),suelos=MA,calzada=ca,marcas=MAR,bordillos=cad,muroPaseo=f([p for p in muro_paseo if p[1]<309]),muroRia=f(muro_ria),platanos=f(PL),bancos=BANCOS,parterres=[f(p.exterior.coords[:-1]) for q in PARTERRES for p in polis(q)],islas=[f(p.exterior.coords[:-1]) for p in ISLAS],vados=[[round(w,3) for w in v] for v in VAD],
  pasos=[dict(a=f([p['a']])[0],b=f([p['b']])[0],lugar=p['nota'],certeza=p['cert']) for p in PAS]),open(R+'mise41/suelo41.json','w'),separators=(',',':'))
 print({m:round(unary_union(g).area) for m,g in out.items()},'calzada',round(CAL.area),'bordillo',round(sum(LineString([(c[i],c[i+1]) for i in range(1,len(c),3)]).length for c in cad)/1000),'m',len(VAD),'vados',os.path.getsize(R+'mise41/suelo41.json')//1024,'KB')
 import pickle;pickle.dump(dict(out={k:unary_union(v) for k,v in out.items()},CAL=CAL,M=M,ED=ED),open('/tmp/suelo.pkl','wb'))

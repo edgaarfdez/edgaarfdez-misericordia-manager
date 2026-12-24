@@ -2,12 +2,12 @@ import {rigidoHuella} from './altimetria'
 import * as T from 'three'
 import houses from './manzanas.json'
 import {jardin} from './jardin'
-export const replaced=new Set('186005457 186038294 186039574 198778965 198778974 198778976 198778980 204520314 204520315 204520318 204520319 204520320 204520323 1050747128 204520316 204520321 204520324 198778968 198778966 186039572'.split(' '))
+export const replaced=new Set('151347627 186051496 585356339 186051617 186005457 186038294 186039574 198778965 198778974 198778976 198778980 204520314 204520315 204520318 204520319 204520320 204520323 1050747128 204520316 204520321 204520324 198778968 198778966 186039572'.split(' '))
 export function local([u,v]){
  const e=u/3.44-71.259,n=171.057-v/3.44
  return [.362*e+.93218*n,.93218*e-.362*n]
 }
-const cream=0xf5efe2, iron=0x383538,red=0x813735,stone=0xb3a083, dark=0x393e47
+const cream=0xf5efe2, iron=0x383538,red0=0x813735,stone=0xb3a083, dark=0x393e47
 export function barrio(scene,batch){
  const group=new T.Group()
  group.name='Misericordia C1 C2 B1'
@@ -46,10 +46,15 @@ export function barrio(scene,batch){
   g.putImageData(im,0,0)
   let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t
  })
+ // 0.41: estos edificios se levantan uno a uno en mise41/edificios41.js
+ const propios41=new Set(['villa','naveAzul','naveSur','taller','casona','granate','sala','canteria','galeria','garaje','aulas','roja','pabellon','instituto','escuela'])
  for(let {name,p,h,f,facades,wall,roof,faces,sign} of houses){
+  if(propios41.has(name))continue
   const points=p.map(local),ancla=rigidoHuella(points,0),b=batch({ancla}),r=batch({ancla})
   const bloque=name==='residencial'
   if(bloque)wall=0xdedbd2
+  // 0.41: colores y medianeras leídos en Street View (jul 2026)
+  const k41={patio:0xa3a5a3,mostaza:0x6b4b39}[name];if(name==='patio')wall=0xe9e7e0;if(name==='mostaza'){wall=0xcdb98a;facades='M-a-'}
   if(name==='naveAzul'||name==='naveSur'){
    const [a,b1,c,d]=points, count=name==='naveAzul'?1:2
    const pt=(A,B,t,v)=>[A[0]+(B[0]-A[0])*t,h+v,A[1]+(B[1]-A[1])*t]
@@ -86,6 +91,7 @@ export function barrio(scene,batch){
     b.block(x,h-.16,z,.94,1.74,.65,wall,a);b.block(x,h+1.57,z,1.1,.12,.87,dark,a)
    }
   }
+  const red=name==='mostaza'?0x7c5138:red0
   for(let i=0;i<p.length;i++){
    const [x,z]=points[i],[X,Z]=points[(i+1)%p.length],L=Math.hypot(X-x,Z-z),a=Math.atan2(Z-z,X-x),c=Math.cos(a),s=Math.sin(a),type=facades[i]
    const Q=(u,y,v)=>[x+c*u+s*v*sign,y,z+s*u-c*v*sign]
@@ -142,7 +148,7 @@ export function barrio(scene,batch){
       }
      }
    }else if('amo'.includes(type)){
-    let mir=type==='m',o=type==='o',k=mir?0x593638:o?0x704c30:0x684745
+    let mir=type==='m',o=type==='o',k=k41??(mir?0x593638:o?0x704c30:0x684745)
     const count=Math.max(1,Math.round(L/(mir?3.5:3.13))),w=L/count,base=o?5.7:3.9,dy=(h-base)/(f-(o?2:1))
     W(.15,base-.17,.13,o?0xd4bf8d:0xc9bbab)
     for(let j=0;j<count;j++){

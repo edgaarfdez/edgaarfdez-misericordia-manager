@@ -369,7 +369,7 @@ export function pasoInferior(b, explanadaReal = true) {
 // de pórtico, mesa de merendero, gran abeto, talud con muro de mampostería y cartel amarillo.
 // Posiciones: el punto de Google (−28,9; −31,4) cae sobre el cierre y un árbol existentes; el conjunto
 // se desplaza 7 m hacia el césped abierto. Disposición relativa según la foto.
-export const PARQUE = { x: -23.6, z: -26.0, a: -.35 }
+export const PARQUE = { x: -22.5, z: -44.5, a: -.35 }   // 0.41: posición leída en la ortofoto PNOA (torre y areneros)
 export function parque(b) {
   const { x: X, z: Z, a } = PARQUE, c = Math.cos(a), s = Math.sin(a)
   const P = (u, v) => [X + c * u - s * v, Z + s * u + c * v]

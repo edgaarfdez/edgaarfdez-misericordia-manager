@@ -160,9 +160,10 @@ export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,punto
  function fundido(k,iso,fov,aspect){
   // k: 0 = isométrica, 1 = tercera persona. La distancia se interpola en escala logarítmica y el campo de visión la acompaña
   const d0=poseIso(iso,A),d1=Math.max(.4,ojo.distanceTo(mira)),u=curva(k)
-  const e0=Math.max(.22,iso.elev),a0=iso.a,a1=a0+corto(yaw-a0),e1=lim(pitch,...PITCH),a=a0+(a1-a0)*u,e=e0+(e1-e0)*u
+  const e0=Math.max(.22,iso.elev),a0=iso.a,a1=a0+corto(yaw-a0),e1=lim(pitch,...PITCH),a=a0+(a1-a0)*u,e=e0+(e1-e0)*u**3   // la elevación baja al final: la cámara llega por encima de los tejados
   const mx=T.MathUtils.lerp(iso.x,mira.x,u),my=T.MathUtils.lerp(iso.y,mira.y,u),mz=T.MathUtils.lerp(iso.z,mira.z,u)
-  const f=Math.exp(T.MathUtils.lerp(Math.log(F0),Math.log(fov),u)),d=Math.exp(T.MathUtils.lerp(Math.log(d0),Math.log(d1),u))
+  const f=Math.exp(T.MathUtils.lerp(Math.log(F0),Math.log(fov),u));let d=Math.exp(T.MathUtils.lerp(Math.log(d0),Math.log(d1),u))
+  if(d<26&&u>.5)d=Math.max(d1,Math.min(d,col.rayo(mx,my,mz,Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e),d+.4)-.3))
   A.m.set(mx,my,mz);A.p.set(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)).multiplyScalar(d).add(A.m)
   const g=transitable(A.p.x,A.p.z).y+.4;if(A.p.y<g)A.p.y=g
   aplicar(A.p,A.m,f,aspect,Math.max(.06,d*.02))
@@ -180,7 +181,9 @@ export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,punto
   const p=donde||v.origen41();pos.set(p.x,p.y,p.z);col.preparar(pos.x,pos.z,true)
   let g=col.suelo(pos.x,pos.z,p.y+1.2);if(g===null)g=p.y;pos.y=g;pie=g;vy=0;vel.set(0,0);rapidez=rampa=0
   const q=col.apartar(pos.x,pos.z,pos.y,RADIO);if(col.suelo(q.x,q.z,pos.y+ESCALON)!==null){pos.x=q.x;pos.z=q.z}
-  giro=p.giro??giro;yaw=corto(giro+Math.PI);pitch=.17;dist=aj.distancia;libre=dist;iniciado=false
+  // Entra con el mismo rumbo que la vista de gestión; si detrás hay un muro, mira hacia donde ya miraba el personaje
+  yaw=corto(iso.a);if(col.rayo(pos.x,pos.y+aj.altura,pos.z,Math.sin(yaw),.12,Math.cos(yaw),3)<1.9)yaw=corto((p.giro??giro)+Math.PI)
+  giro=corto(yaw+Math.PI);pitch=.17;dist=aj.distancia;libre=dist;iniciado=false
   cargar();v.ocultar41(true);v.situar41(pos,giro,0);ui.hidden=false;mostrarAyuda();cerca=null;accion.hidden=true;calle='';pintarTactil();document.body.classList.add('explora41')
   trans=reducido?null:{t:0,de:0,a:1,dur:1.35,iso:{...iso}};modo='si';wake();return true
  }

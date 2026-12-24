@@ -198,39 +198,10 @@ export function build(scene) {
   hip(26.63,3.09,-20.82,4.51,7.02,.85)
 
   layer="Cierre_Misericordia"
-  enclosure({box,ball,col,iron,trim,white})
+  enclosure({box,ball,col,iron:0x4b4139,trim,white})
   layer="town"
-  for (let x of [-9.85, -4.73]) {
-    box(x, 1.33, 9.44, 0.47, 2.72, 0.47, "stone");
-    box(x, 2.72, 9.44, 0.59, 0.19, 0.59, trim);
-    ball(x, 3, 9.44, 0.2, trim);
-  }
-  for (let x of [-7.3]) {
-    for (let i = -13; i <= 13; i++) {
-      let h = 2.15 + 0.45 * Math.cos(i * 0.117);
-      box(x + i * 0.17, h / 2, 9.45, 0.036, h, 0.04, iron);
-    }
-    for (let y of [0.37, 1.86]) box(x, y, 9.45, 4.5, 0.07, 0.07, iron);
-  }
-  for (let x of [-11, 7.85]) {
-    col(x, 2.22, 11.35, 0.09, 4.3, iron, 0.052);
-    col(x, 0.53, 11.35, 0.18, 0.93, iron, 0.12);
-    col(x, 4.53, 11.35, 0.19, 0.59, "glow", 0.31, 4);
-    col(x, 4.98, 11.35, 0.46, 0.36, iron, 0, 4);
-    ball(x, 5.21, 11.35, 0.08, iron);
-  }
-  layer="town";
-  for (let i = 0; i < 48; i++) {
-    let x = -5.6,
-      z = rand() * 16 - 8;
-    put(
-      new T.DodecahedronGeometry(0.38 + rand() * 0.26),
-      i % 3 ? 0x557139 : 0x718430,
-      x + rand() * 0.88,
-      0.29,
-      z,
-    );
-  }
+  // 0.41: se retiran las dos farolas clásicas, los pilares y el seto que no existen delante de la capilla
+  // (Street View, jul 2026). La reja del camino, los bolardos y el banco están en mise41/entorno41.js.
   layer = "base";
   function lathe(x, y, z, profile, m, n = 24) {
     put(
@@ -414,12 +385,12 @@ export function build(scene) {
       for (let y of [0.44, 1.01, 1.39, 1.93, 2.29, 2.84])
         ball(x + dx, y, 9.605, 0.018, 0xa18356);
 
-    box(x, 1.68, 9.31, 1.78, 3.18, 0.19, 0x5c4838);
+    box(x, 1.68, 9.31, 1.78, 3.18, 0.19, 0x5d574d);
     box(x, 1.63, 9.43, 1.44, 3.02, 0.16, 0x241d1c);
     for (let dx of [-0.34, 0.34]) {
       for (let y of [0.73, 1.66, 2.56]) {
-        box(x + dx, y, 9.53, 0.596, 0.805, 0.07, 0x46342d);
-        box(x + dx, y, 9.57, 0.48, 0.69, 0.04, 0x2e2422);
+        box(x + dx, y, 9.53, 0.596, 0.805, 0.07, 0x4d4943);
+        box(x + dx, y, 9.57, 0.48, 0.69, 0.04, 0x38352f);
       }
       ball(x + dx * 0.38, 1.42, 9.63, 0.052, gold);
     }
@@ -446,26 +417,8 @@ export function build(scene) {
     box(i * 0.19, 5.89, 9.83, 0.036, 1.26, 0.045, iron);
     box(0, 5.89 + i * 0.21, 9.83, 1.12, 0.041, 0.045, iron);
   }
-  // Uncarved cartouche. No invented heraldry.
-  let cartouche = new T.Shape();
-  cartouche.moveTo(-0.37, 0.46);
-  cartouche.lineTo(0.37, 0.46);
-  cartouche.lineTo(0.37, -0.06);
-  cartouche.quadraticCurveTo(0.36, -0.37, 0, -0.52);
-  cartouche.quadraticCurveTo(-0.36, -0.37, -0.37, -0.06);
-  cartouche.closePath();
-  put(
-    new T.ExtrudeGeometry(cartouche, {
-      depth: 0.127,
-      bevelSegments: 2,
-      bevelThickness: 0.036,
-      bevelSize: 0.038,
-    }),
-    0xb49b7b,
-    0,
-    7.9,
-    9.78,
-  );
+  // 0.41: óculo circular del frontón (Street View, jul 2026), en lugar del cartucho liso
+  arc(0,7.86,9.72,.36,.075,trim,0,2*pi);arc(0,7.86,9.7,.27,.04,0x8c715c,0,2*pi);put(new T.CircleGeometry(.3,24),0x2c2a28,0,7.86,9.66);
   for (let side of [-1, 1]) {
     for (let i = 0; i < 5; i++)
       ball(side * (0.4 - i * 0.063), 7.61 - i * 0.07, 9.83, 0.061, trim);
