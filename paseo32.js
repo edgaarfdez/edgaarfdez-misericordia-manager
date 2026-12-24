@@ -95,7 +95,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   const k=[u.ropa,u.pelo].join()
   if(k===modelo)return
   cuerpo.remove(principal.root)
-  principal=persona(u.ropa,u.pelo);cuerpo.add(principal.root);modelo=k
+  principal=persona(u.ropa,u.pelo);cuerpo.add(principal.root);modelo=k;principal.root.visible=!libre41
  }
  grupo.name='Vida urbana';scene.add(grupo);grupo.add(cuerpo)
  const dorado=new T.MeshBasicMaterial({color:0xffd382})
@@ -156,6 +156,29 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   }
   const margen=enSF?goal.v*.17:0
   Object.assign(goal,{x:x+margen*Math.sin(goal.a),y:y+1,z:z+margen*Math.cos(goal.a)})
+ }
+ // 0.39 · vista en tercera persona (mise41/tercera.js): posición libre, vecinos próximos y estorbos
+ let libre41=false
+ const tercera41={
+  origen41(){
+   personal.u.enCasa=false
+   const g=estado().ciudad.tercera41,p=actor.punto
+   return g&&['x','y','z','giro'].every(k=>Number.isFinite(g[k]))&&Math.hypot(g.x-p.x,g.z-p.z)<9?{...g}:{x:p.x,y:p.y,z:p.z,giro}
+  },
+  situar41(p,a,v){giro=a;velocidad=v;actor.situar(p.x,p.y,p.z);estado().ciudad.tercera41={x:+p.x.toFixed(3),y:+p.y.toFixed(3),z:+p.z.toFixed(3),giro:+a.toFixed(3)}},
+  ocultar41(si){libre41=si;if(si)salir();principal.root.visible=!si;aro.visible=marca.visible=!si;if(si)via.visible=false},
+  cercanos(p,r){const o=[];for(const n of gente.gente){if(n.dentro)continue;const q=n.a.punto,d=Math.hypot(q.x-p.x,q.z-p.z);if(d<r&&Math.abs(q.y-p.y)<1.5)o.push([n,d])}return o.sort((a,b)=>a[1]-b[1])},
+  // Empuje para no atravesar vehículos ni vecinos
+  estorbo(x,z,y){
+   let ex=0,ez=0
+   for(const [n] of this.cercanos({x,z,y},.5)){const q=n.a.punto,d=Math.hypot(x-q.x,z-q.z)||.01;ex+=(x-q.x)/d*(.5-d);ez+=(z-q.z)/d*(.5-d)}
+   if(config.trafico!==false)for(const a of [...trafico.autos,...(trafico.parking?.lista||[])]){
+    const p=a.p;if(!p||Math.abs(p.x-x)+Math.abs(p.z-z)>9||Math.abs(p.y-y)>2)continue
+    const e=a.tipo==='autobús'?1.6:1.28,A=a.via?.en(a.s-e),B=a.via?.en(a.s+e),g=A&&B?Math.atan2(B.x-A.x,B.z-A.z):0,s=Math.sin(g),c=Math.cos(g),dx=x-p.x,dz=z-p.z,u=dx*c-dz*s,w=dx*s+dz*c,dos=/bicicleta|moto/.test(a.tipo||''),W=(a.tipo==='autobús'?2.05:dos?.6:1.75)/2+.27,L=(a.tipo==='autobús'?5.9:dos?1.8:4.1)/2+.27
+    if(Math.abs(u)<W&&Math.abs(w)<L){const pu=W-Math.abs(u),pw=L-Math.abs(w);if(pu<pw){const k=Math.sign(u)||1;ex+=k*pu*c;ez-=k*pu*s}else{const k=Math.sign(w)||1;ex+=k*pw*s;ez+=k*pw*c}}
+   }
+   return ex||ez?{x:ex,z:ez}:null
+  }
  }
  function traza(){
   via.geometry.dispose()
@@ -286,7 +309,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    }
    if(!actor.cola.length||ahora-ultimoGuardado>2500){guardarPos();ultimoGuardado=ahora}
   }
-  if(siguiendo)centrar()
+  if(siguiendo&&!libre41)centrar()
   vida.dibujar(j,visitasHoy,event?.activa?event:null,dt,visible,cam,c.min)
   ui.actualizar(j,event,visitasHoy,camera,cam,gente.gente,actor)
   encuadrar(visible,c.vel?pasos*.05:0)
@@ -296,7 +319,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   visor.actualizar(ahora)
   depurar?.dibujar(ahora)
   if(dt)sirena35(coches,cam)
-  if(!timer)timer=setTimeout(()=>{timer=0;wake()},cam.v>240?120:level?16:32)
+  if(!timer&&!libre41)timer=setTimeout(()=>{timer=0;wake()},cam.v>240?120:level?16:32)
  }
  function elegir(ray){
   const visibles=[]
@@ -349,7 +372,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    vehiculos:trafico.autos.map(a=>({id:a.id,tipo:a.tipo,estado:a.estado,destino:a.destino,motivo:a.motivo,vel:a.v,urgente:a.urgente,p:a.p,s:a.s,i:a.i})),
    camara:{...goal}}
  }
- return {grupo,personal,ui,visor,datos35,instantanea,restaurar,actualizar,elegir,destruir,soltar,seleccionar,salir,guardarPos,localizar,inspeccion,
+ return {grupo,personal,ui,...tercera41,visor,datos35,instantanea,restaurar,actualizar,elegir,destruir,soltar,seleccionar,salir,guardarPos,localizar,inspeccion,
   get enRuta(){return !!actor.cola.length},get id(){return perfil.id},
   get sitio(){return actor.nodo.id===inicio?'inicio':actor.nodo.celda},
   nombre(v){nombre.textContent=v||'Presidente'}}

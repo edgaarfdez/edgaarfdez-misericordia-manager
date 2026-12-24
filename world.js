@@ -5,6 +5,9 @@ import {paseo32} from './paseo32'
 import {motor} from './grafico/motor'
 import {revestir} from './grafico/revestir'
 import {crearLente} from './grafico/camara'
+import {crearTercera} from './mise41/tercera'
+import {enlace41} from './mise41/enlace'
+import {puntos41,lugar41} from './mise41/puntos'
 import {ambiente} from './ambiente31'
 import {lluvia} from './grafico/lluvia'
 import {recorrido29} from './recorrido29.mjs'
@@ -150,11 +153,13 @@ export function world(canvas, onSelect, marker) {
     height;
   let modoCamara = 'iso', activa = camera;
   const lente = crearLente({ suelo });
+  // 0.39 · exploración en tercera persona. Se crea al entrar por primera vez.
+  let tercera = null, opc41 = {}, libreta41 = null, ojo41 = null;
   const goal = { x: 0, z: 0, a: -0.6, v: 24, elev: 0.52, y: 3.1 },
     now = { ...goal },
     ray = new T.Raycaster();
   // Consola de captura y diagnóstico: solo con #captura en la dirección
-  if(location.hash.includes('captura'))window.__cap={T,scene,renderer,camera,get activa(){return activa},modo:m=>{modoCamara=m},goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake}
+  if(location.hash.includes('captura'))window.__cap={T,scene,renderer,camera,get activa(){return activa},modo:m=>{modoCamara=m},goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake,ojo:p=>{ojo41=p;wake()},get tercera(){return tercera}}
   function resize() {
     width = innerWidth;
     height = innerHeight;
@@ -339,6 +344,28 @@ export function world(canvas, onSelect, marker) {
     const [x,z]=smWorld(0,12)
     return Math.hypot(now.x-x,now.z-z)<Math.max(28,now.v*.45)&&now.v<85
   }
+  // Pasa a la vista a pie desde donde está el presidente, sin reiniciar mundo ni simulación
+  function entrar41(donde){
+    if(!peaton||menu)return modoCamara
+    if(inside||smWalk)view(false)
+    roofs.cerrarTodo();stop()
+    const grupo41=libreta41??=(()=>{const g=new T.Group();g.name='Exploracion41';g.userData.noColision=true;scene.add(g);return g})()
+    tercera??=crearTercera({canvas,scene,wake,transitable,grupo:grupo41,t:opc41.t,puntos:puntos41,prefs:opc41.config||{},vida:()=>peaton,textos:lugar41,
+      alSalir:()=>{camara41('iso')},
+      alAccion:q=>{if(q.tipo==='persona')opc41.contacto?.('persona',q.n);else if(q.p.accion)opc41.abrir?.(q.p.accion);else opc41.noticia?.(opc41.t(...q.p.aviso))}})
+    const iso={...now}
+    if(!tercera.entrar(iso,{reducido:reduce,donde}))return modoCamara
+    modoCamara='tercera';grafico.ensuciar();wake();return 'tercera'
+  }
+  function salir41(m='iso'){
+    const p=tercera.pos
+    Object.assign(goal,{x:p.x,y:p.y+1.55,z:p.z,v:17,a:tercera.yaw,elev:.74})
+    enlace41.vecinos=null
+    tercera.salir({...goal},{reducido:reduce||menu||m!=='iso'})
+    if(!tercera.activa){modoCamara=m;Object.assign(now,goal);if(m==='persp')goal.v=now.v=60}
+    grafico.ensuciar();wake()
+  }
+  function camara41(m){const r=api41.camara(m);opc41.cambio?.(m);return r}
   function view(i) {
     // Sin primera persona, la vista interior queda desactivada (los interiores se
     // ven quitando el tejado).
@@ -395,6 +422,7 @@ export function world(canvas, onSelect, marker) {
     if (menu && !reduce && t - last < 60) return wake();
     let dt = Math.min(0.09, (t - last) / 1000);
     last = t;
+    if(tercera?.activa&&!menu)dirty=true;
     if (menu && !reduce) {
       if (!epoch) epoch = t;
       let f = (t - epoch) / 1000,
@@ -457,7 +485,16 @@ export function world(canvas, onSelect, marker) {
       Object.assign(now, goal);
       wake();
     }
-    for (let k in goal) {
+    // La vista a pie lleva su propia cámara y su propio seguimiento
+    let a41=null;const aspecto=innerWidth/innerHeight
+    if(tercera?.activa&&!menu){
+      a41=tercera.fotograma(dt,aspecto);const p=tercera.pos
+      if(!tercera.transicion)Object.assign(now,{x:p.x,y:p.y+1.4,z:p.z,a:tercera.yaw,elev:tercera.pitch,v:12})
+      if(tercera.modo==='si')Object.assign(goal,{x:p.x,y:p.y+1.4,z:p.z})
+      enlace41.vecinos=tercera.vecinos;enlace41.x=p.x;enlace41.z=p.z
+      if(a41.acabada){modoCamara='iso';enlace41.vecinos=null;Object.assign(now,goal);grafico.ensuciar();opc41.cambio?.('iso')}
+      wake()
+    }else for (let k in goal) {
       let d = goal[k] - now[k];
       if (Math.abs(d) > 0.00025) {
         now[k] += reduce ? d : d * (1 - Math.exp(-dt * 11));
@@ -476,7 +513,7 @@ export function world(canvas, onSelect, marker) {
       : (targetBias - bias) * (1 - Math.exp(-dt * 12));
     if (Math.abs(targetBias - bias) > 0.0005) wake();
     // En perspectiva el encuadre no se recorta contra el borde del mapa: basta con que el objetivo esté dentro
-    const f=persp?{x:now.x,z:now.z,v:now.v,radius:Math.min(620,now.v*.5*Math.hypot(aspect,1/Math.max(.16,Math.sin(e)))+(modoCamara==='calle'?170:60))}:fit(now.x,now.z,now.y,a,e,requested,aspect,shift+bias*aspect)
+    const f=persp?{x:now.x,z:now.z,v:now.v,radius:Math.min(620,now.v*.5*Math.hypot(aspect,1/Math.max(.16,Math.sin(e)))+(modoCamara==='calle'||modoCamara==='tercera'?190:60))}:fit(now.x,now.z,now.y,a,e,requested,aspect,shift+bias*aspect)
     const v=f.v,target=new T.Vector3(f.x,now.y,f.z)
     const range=Math.max(82, f.radius+75)
     camera.far = range * 2 + 65;
@@ -493,7 +530,9 @@ export function world(canvas, onSelect, marker) {
     });
     camera.updateProjectionMatrix();camera.updateMatrixWorld();
     activa=camera
-    if(persp){lente.colocar(modoCamara,{x:f.x,y:now.y,z:f.z,v:now.v,a,e,aspect,dt});activa=lente.camara}
+    if(persp&&a41&&!a41.acabada)activa=a41.camara
+    else if(persp&&ojo41){const c=lente.camara,o=ojo41;c.position.set(o.x,o.y,o.z);c.fov=o.fov||60;c.aspect=aspect;c.near=.08;c.far=2600;c.lookAt(o.u,o.k,o.w);c.updateProjectionMatrix();c.updateMatrixWorld();activa=c}
+    else if(persp){lente.colocar(modoCamara==='tercera'?'calle':modoCamara,{x:f.x,y:now.y,z:f.z,v:now.v,a,e,aspect,dt});activa=lente.camara}
     const chapelOpen=roofs.activo("capilla")
     for(const [key,depth] of [["ArcoEntrada",2.65],["ArcoAltar",-3.6]]){
       const inFront=(depth-now.z)*c>0 && Math.abs(c)>.53
@@ -696,12 +735,14 @@ export function world(canvas, onSelect, marker) {
   canvas.oncontextmenu = (e) => e.preventDefault();
   canvas.onpointerdown = (e) => {
     if (menu) return;
+    if(tercera?.modo==='si'){canvas.setPointerCapture(e.pointerId);tercera.puntero.down(e);return}
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, e);
     start = pointers.size === 1 ? e : null;
     if (pointers.size === 2) [dist, angle] = pair();
   };
   canvas.onpointermove = (e) => {
+    if(tercera?.modo==='si'){tercera.puntero.move(e);return}
     let old = pointers.get(e.pointerId);
     if (!old) return;
     moving();
@@ -730,10 +771,12 @@ export function world(canvas, onSelect, marker) {
     } else if(modoCamara==='calle'&&!walk){goal.a-=x*.006;goal.elev=T.MathUtils.clamp(goal.elev+y*.004,-.12,1.2);wake()} else pan(x, y);
   };
   canvas.onpointercancel = (e) => {
+    if(tercera?.activa){tercera.puntero.up(e);return}
     start = null;
     pointers.delete(e.pointerId);
   };
   canvas.onpointerup = (e) => {
+    if(tercera?.activa){tercera.puntero.up(e);return}
     pointers.delete(e.pointerId);
     if (start && e.button === 0) {
       if(walk){start=null;if(!smWalk)onSelect();return}
@@ -771,6 +814,7 @@ export function world(canvas, onSelect, marker) {
   canvas.onwheel = (e) => {
     if (!menu) {
       e.preventDefault();
+      if(tercera?.activa){tercera.puntero.wheel(e);return}
       moving();
       if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
         goal.a += (e.deltaX || e.deltaY) * 0.004;
@@ -832,8 +876,11 @@ export function world(canvas, onSelect, marker) {
     }
     wake();
   });
-  return {
+  const api41 = {
+    entrar41,
+    get tercera(){return tercera},
     fly(i) {
+      if(modoCamara==='tercera')salir41()
       view(false);
       if (i) locate(i);
       wake();
@@ -848,8 +895,10 @@ export function world(canvas, onSelect, marker) {
       return car.visible;
     },
     carrera(opciones){
+      opc41=opciones
       if(peaton?.id!==opciones.perfil.id){
         peaton?.destruir()
+        if(tercera){tercera.destruir();tercera=null;modoCamara='iso';if(libreta41){scene.remove(libreta41);libreta41=null}}
         peaton=paseo32({city,scene,goal,wake,groups,...opciones})
       }
       window.__movilidad=()=>peaton.inspeccion(activa)
@@ -890,6 +939,8 @@ export function world(canvas, onSelect, marker) {
     camara(m){
       if(!m)return modoCamara
       if(m===modoCamara)return m
+      if(m==='tercera')return entrar41()
+      if(modoCamara==='tercera'){salir41(m);return m}
       const previo=modoCamara;modoCamara=m
       if(m==='calle'){Object.assign(goal,{v:12,elev:.13});peaton?.seguir?.()}
       else if(previo==='calle')Object.assign(goal,{v:26,elev:.62})
@@ -954,6 +1005,7 @@ export function world(canvas, onSelect, marker) {
       wake();
     },
     menu(m) {
+      if(m&&modoCamara==='tercera'){menu=true;salir41()}
       epoch = 0;
       menu = m;
       view(false);
@@ -982,4 +1034,5 @@ export function world(canvas, onSelect, marker) {
     get tejados(){return roofs.lista()},
     get smFigures(){return SM_FIGURES},
   };
+  return api41;
 }
