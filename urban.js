@@ -16,6 +16,7 @@ import {especiales,templos} from './registro26'
 import {norte,espacios} from './norte22'
 import {campo21} from './chamorro'
 import {viario,sectorizar} from './viarioP0'
+import {sectorizarPorPasos} from './fluido/sectores'
 import {viejo41,mar41,tierra41,asiento41} from './mise41/ambito41'
 import {orilla41} from './mise41/orilla41'
 import {aceras40,giro40} from './real/aceras40'
@@ -569,21 +570,35 @@ export function urban(scene) {
     active = new Map();
   // Solo guardar la variante alternativa de los últimos sectores visitados.
   const reserva=new Map()
-  // Detalle completo: la manzana se levanta edificio a edificio dentro del plazo de cada fotograma y se une al acabar.
+  // La manzana se levanta edificio a edificio dentro del plazo de cada fotograma y se une en el siguiente, en los tres niveles.
   // Mientras tanto sigue a la vista su versión anterior.
-  let obra=null
-  function montar(id,rows,plazo){
-    if(obra?.id!==id)obra={id,i:0,partes:[]}
-    do{obra.partes.push(district([rows[obra.i++]],2,true).geometry)}while(obra.i<rows.length&&performance.now()<plazo)
-    if(obra.i<rows.length)return null
-    const {partes}=obra,g=new T.BufferGeometry(),total=partes.reduce((a,q)=>a+q.attributes.position.count,0);obra=null
-    for(const k in partes[0].attributes){
+  let obra=null,previoX=NaN,previoZ=NaN,rumboX=0,rumboZ=0
+  const obras=new Map()   // obras a medias: si cambia la prioridad no se tira lo levantado
+  function montar(id,rows,nivel,plazo){
+    if(obra?.id!==id){obra=obras.get(id)??{id,i:0,partes:[]};obras.set(id,obra);if(obras.size>6)obras.delete(obras.keys().next().value)}
+    if(obra.i<rows.length){
+      do{const g=district([rows[obra.i++]],nivel,true).geometry;if(g.attributes.position.count)obra.partes.push(g)}while(obra.i<rows.length&&performance.now()<plazo)
+      // La unión tiene su propio fotograma: levantar y unir a la vez era el tirón que se notaba al andar
+      if(obra.i<rows.length)return null
+    }
+    obra.union??=unir(obra)
+    let paso;do paso=obra.union.next();while(!paso.done&&performance.now()<plazo)
+    if(!paso.done)return null
+    obras.delete(id)
+    return paso.value
+  }
+  // Une los edificios de la manzana, los reparte por cajas y compacta: todo en pasos de 1–3 ms
+  function* unir({partes}){
+    const g=new T.BufferGeometry(),total=partes.reduce((a,q)=>a+q.attributes.position.count,0)
+    for(const k in partes[0]?.attributes){
       const a=partes[0].attributes[k],v=new a.array.constructor(total*a.itemSize);let o=0
       for(const q of partes){v.set(q.attributes[k].array,o);o+=q.attributes[k].array.length}
-      g.setAttribute(k,new T.BufferAttribute(v,a.itemSize,a.normalized))
+      g.setAttribute(k,new T.BufferAttribute(v,a.itemSize,a.normalized));yield
     }
     const m=new T.Mesh(g,compartido38());m.userData.contexto='edificio';m.castShadow=m.receiveShadow=true;m.userData.altimetria=true
-    return total>1800?sectorizar(m,14):m
+    if(!total)g.setAttribute('position',new T.Float32BufferAttribute([],3))
+    if(total>1800)yield* sectorizarPorPasos(m,14)
+    return m
   }
   function retirar(key,m){
     scene.remove(m)
@@ -615,15 +630,20 @@ export function urban(scene) {
       tiles.set(key, { x: i * 72 + 36, z: j * 72 + 36, rows: [] });
     tiles.get(key).rows.push(row);
   }
+  function puenteCerca(){if(!zoomBridge){zoomBridge=ponte(()=>batch({ancla:anclaPuente(),puente:true}),true);zoomBridge.visible=false;scene.add(sectorizar(zoomBridge,16))}}
+  function costaDe(detail){
+    if(coast.has(detail))return
+    const b=batch({contexto:'pavimento',omite:viejo41});paseo12(b,data,detail,detail)
+    const mesh=sectorizar(b.mesh(),18);mesh.castShadow=false;mesh.userData.suelo='paseo12'
+    if(detail)mesh.add(copas())
+    mesh.visible=false;coast.set(detail,mesh);scene.add(mesh)
+  }
+  // Piezas que antes se levantaban de golpe al verlas por primera vez: se preparan en los ratos libres del arranque
+  api.precalentar=()=>[puenteCerca,()=>costaDe(true)]
   function update(x, z, v, level, radius=v*1.6) {
     const near=Math.hypot(x-138,z-35)<262+radius
     const detail=v<120&&level>0
-    if(near&&!coast.has(detail)){
-      const b=batch({contexto:'pavimento',omite:viejo41});paseo12(b,data,detail,detail)
-      const mesh=sectorizar(b.mesh(),18);mesh.castShadow=false;mesh.userData.suelo='paseo12'
-      if(detail)mesh.add(copas())
-      coast.set(detail,mesh);scene.add(mesh)
-    }
+    if(near)costaDe(detail)
     for(const [key,m] of coast)m.visible=near&&key===detail
     zona.visible=Math.hypot(x,z)<205+radius;orilla.visible=Math.hypot(x-40,z-90)<330+radius;orilla.userData.nivel?.(v)
     if (!fixed.length) {
@@ -676,14 +696,19 @@ export function urban(scene) {
 
     const visible=Math.hypot(x+64,Math.max(0,Math.abs(z-400)-91))<radius+22
     const high=visible&&v<125&&level>0
-    if(high&&!zoomBridge){zoomBridge=ponte(()=>batch({ancla:anclaPuente(),puente:true}),true);scene.add(sectorizar(zoomBridge,16))}
+    if(high)puenteCerca()
     if(zoomBridge)zoomBridge.visible=high
     fixed[1].visible=visible&&!high
     let changed = false;
     if(letreros)letreros.visible=v<230&&level>0
-    const A=api.ajustes,plazo=A?.progresivo?performance.now()+A.progresivo:Infinity;api.pendiente=false
+    const A=api.ajustes,plazo=A?.progresivo?performance.now()+(api.vacio?A.progresivo:A.progresivo*.55):Infinity;api.pendiente=false;api.vacio=false
     // Las manzanas más próximas se generan primero; el resto entra en los fotogramas siguientes, sin parones
-    const orden=A?.progresivo?[...tiles].sort((p,q)=>Math.hypot(p[1].x-x,p[1].z-z)-Math.hypot(q[1].x-x,q[1].z-z)):tiles
+    // Prioridad: primero lo que falta, luego lo que mejora; y entre iguales, lo que queda por delante de la marcha
+    if(Math.hypot(x-previoX,z-previoZ)<12){rumboX+=(x-previoX-rumboX)*.1;rumboZ+=(z-previoZ-rumboZ)*.1}else rumboX=rumboZ=0
+    previoX=x;previoZ=z
+    const r=Math.hypot(rumboX,rumboZ),px=x+(r>.004?rumboX/r*45:0),pz=z+(r>.004?rumboZ/r*45:0)
+    const orden=A?.progresivo?tiles.__lista??=[...tiles]:tiles
+    if(A?.progresivo){for(const [k,t] of orden)t.turno=Math.hypot(t.x-px,t.z-pz)+(active.has(k)?1e4:0);orden.sort((p,q)=>p[1].turno-q[1].turno)}
     const mejoras=[]
     const vestido=(m,t,fine)=>{if(fine&&((t.z>550&&t.x> -72&&t.x<270)||(t.x>70&&t.x<275&&t.z<120)))dress(m);if(fine)pizarra(m);m.userData.fine=fine;return m}
     const poner=(key,m)=>{const old=active.get(key);if(old)retirar(key,old);scene.add(m);active.set(key,m);changed=true}
@@ -706,22 +731,24 @@ export function urban(scene) {
       if (old?.userData.fine === fine) continue;
       // El detalle completo es siempre una mejora sobre algo ya visible: nunca deja un solar vacío mientras se levanta.
       if (fine===2 && plazo<Infinity && !reserva.has(key+':2')) { mejoras.push([key,t]); if(old?.userData.fine===1)continue; fine=1 }
-      if (performance.now() > plazo && !reserva.has(key+':'+fine)) { api.pendiente = true; continue }
+      if (performance.now() > plazo && !reserva.has(key+':'+fine)) { api.pendiente = true; if(!old)api.vacio=true; continue }
       const id=key+':'+fine
       let m=reserva.get(id)
       if(m)reserva.delete(id)
       else{
-       m = vestido(district(t.rows, fine), t, fine)
+       m=montar(id,t.rows,fine,plazo)
+       if(!m){api.pendiente=true;if(!old)api.vacio=true;continue}
+       vestido(m,t,fine)
       }
       poner(key,m)
     }
     if(mejoras.length){
       if(!api.pendiente&&performance.now()<plazo){
-        const [key,t]=mejoras.find(([k])=>obra?.id===k)??mejoras[0],m=montar(key,t.rows,plazo)
+        const [key,t]=mejoras.find(([k])=>obra?.id===k+':2')??mejoras[0],m=montar(key+':2',t.rows,2,plazo)
         if(m){poner(key,vestido(m,t,2));mejoras.length--}
       }
       if(mejoras.length)api.pendiente=true
-    }else obra=null
+    }
     return changed;
   }
   // Interior recorrible de Santa María do Campo (se crea al entrar por primera vez).

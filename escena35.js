@@ -93,9 +93,11 @@ export function escena35(grupo,config={}){
    m.userData.ids35=viejo.userData.ids35
    grupo.remove(viejo);viejo.dispose()
   }
-  const i=m.count++
-  m.setMatrixAt(i,mundo.multiplyMatrices(base,local))
-  if(k!=='sombra')m.setColorAt(i,paleta(c))
+  const i=m.count++,o=i*16,A=m.instanceMatrix.array,B=base.elements,L=local.elements
+  // base×local afín, directo al lote: sin objetos intermedios
+  for(let q=0;q<16;q+=4){const x=L[q],y=L[q+1],z=L[q+2],w=q===12?1:0
+   A[o+q]=B[0]*x+B[4]*y+B[8]*z+B[12]*w;A[o+q+1]=B[1]*x+B[5]*y+B[9]*z+B[13]*w;A[o+q+2]=B[2]*x+B[6]*y+B[10]*z+B[14]*w;A[o+q+3]=w}
+  if(k!=='sombra'){const p=paleta(c);if(!m.instanceColor)m.setColorAt(i,p);const C=m.instanceColor.array;C[i*3]=p.r;C[i*3+1]=p.g;C[i*3+2]=p.b}
   m.userData.ids35[i]=sujeto
  }
  const api={
@@ -106,9 +108,8 @@ export function escena35(grupo,config={}){
    base.compose(t.set(x,y,z),q,w===1&&h===1&&d===1?unidad:s.set(w,h,d))
   },
   poner(k,c,x,y,z,w,h,d,rx=0,ry=0,rz=0){
-   if(rx||ry||rz)q.setFromEuler(e.set(rx,ry,rz,'YXZ'))
-   else q.identity()
-   local.compose(t.set(x,y,z),q,s.set(w,h,d))
+   if(rx||ry||rz)local.compose(t.set(x,y,z),q.setFromEuler(e.set(rx,ry,rz,'YXZ')),s.set(w,h,d))
+   else local.set(w,0,0,x,0,h,0,y,0,0,d,z,0,0,0,1)
    emitir(k,c)
   },
   unir(c,x,y,z,u,v,w,r,forma='miembro',margen=.012){

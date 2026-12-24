@@ -86,6 +86,7 @@ export function tablero({visor,t,estado,abrir,config,trafico,noticia,localizar,g
   localizar(x,z,id==='puente'?48:24,id==='casa');goal.y=id==='sm'?15:id==='sf'?6:id==='mercado'?1:y-3
   if(['mercado','sm','sf','biblioteca','concello'].includes(id))goal.a=id==='mercado'?-2.02:3.13
  }
+ let ultimoPlano=-1e9
  function actualizar(j,e,v,camera,cam,gente,actor){
   evento=e;visita=v
   const s=estado(),c=s.ciudad
@@ -123,6 +124,7 @@ export function tablero({visor,t,estado,abrir,config,trafico,noticia,localizar,g
    if(a.m.textContent!==l)a.m.textContent=l
    a.m.onclick=()=>{seleccion=a.id;abrir(a.n>1?'ciudad':'ficha34')}
   }
+  const ahora=performance.now();if(ahora-ultimoPlano>120&&ctx.canvas.offsetParent){ultimoPlano=ahora   // plano: ocho veces por segundo, y solo si se ve
   ctx.drawImage(base,0,0)
   function punto(p,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(...xy(p.x,p.z),r,0,Math.PI*2);ctx.fill()}
   for(const [,,,x,z] of sedes)punto({x,z},4,'#eed3a1')
@@ -134,6 +136,7 @@ export function tablero({visor,t,estado,abrir,config,trafico,noticia,localizar,g
   if(e?.activa)punto(e.foco,7,'#ff616c')
   const [x,z]=xy(cam.x,cam.z),l=Math.max(16,cam.v*.45)
   ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(x-l/2,z-l/2,l,l)
+  }
   diagnostico(camera,j)
   const info=document.querySelector('[data-vivo]')
   if(info){

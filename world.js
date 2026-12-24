@@ -35,6 +35,7 @@ export function world(canvas, onSelect, marker) {
   instalarTramos(renderer);
   const scene = new T.Scene(),
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 180);
+  scene.matrixWorldAutoUpdate = false;   // se actualiza una vez por fotograma, no en cada pasada (sombra móvil, reflejo, escena)
   renderer.localClippingEnabled = true;
   scene.background = new T.Color(0xc3d6d5);
   scene.fog = new T.Fog(0xc3d6d5, 0, 1e9);   // la perspectiva aérea la calcula grafico/global.js
@@ -216,7 +217,7 @@ export function world(canvas, onSelect, marker) {
     grafico.ensuciar();
     wake();
   });
-  let opciones35={}
+  let opciones35={},precalentado=false
   function quality(q,opciones=opciones35) {
     opciones35=opciones
     mode = q;
@@ -557,6 +558,7 @@ export function world(canvas, onSelect, marker) {
     if(roofs.update(dt,{a,elev:e})){grafico.ensuciar();wake()}
     const detalle=sincronizarCapilla(roofs.activo('capilla'),night,level)
     canvas.dataset.interior=detalle?'modulo':'base'
+    scene.updateMatrixWorld()
     grafico.fotograma(t,dt,{j:ambiente.objetivo,min:ambiente.min,menu,interior:inside,reducido:reduce,x:f.x,z:f.z,radio:f.radius,v,rango:range,personas:peaton?.grupo,persp,ojo:activa.position,interiorAbierto:chapelOpen||roofs.activo("santa-maria"),seguido:consecutive&&!menu})
     motionLOD(interactive&&!grafico.ajustes.adaptable); // la resolución adaptable sustituye al recorte fijo durante el movimiento
     if (interactive) {
@@ -597,6 +599,7 @@ export function world(canvas, onSelect, marker) {
       }
       const bg=scene.background
       if(study)scene.background=new T.Color(0x211c20)
+      scene.updateMatrixWorld()
       grafico.pintar(eye,8)
       scene.background=bg
       for(const o of hidden)o.visible=true
@@ -905,6 +908,7 @@ export function world(canvas, onSelect, marker) {
       }
       window.__movilidad=()=>peaton.inspeccion(activa)
       peaton.restaurar()
+      if(!precalentado&&typeof requestIdleCallback==='function'){precalentado=true;const cola=city.precalentar(),sig=()=>{const f=cola.shift();if(f)requestIdleCallback(()=>{f();scene.updateMatrixWorld();sig()},{timeout:4000})};sig()}
     },
     iniciarPaseo(t,destino){
       stop();peaton.seleccionar(destino)

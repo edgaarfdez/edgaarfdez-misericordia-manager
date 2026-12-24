@@ -5,6 +5,9 @@ export const reflejo={mapaRia:{value:null},matRia:{value:new T.Matrix4()},pesoRi
 const orto=new T.OrthographicCamera(),persp=new T.PerspectiveCamera(),dir=new T.Vector3(),ojo=new T.Vector3(),plano=new T.Plane(),q=new T.Vector4(),pc=new T.Vector4()
 const LADO=[0,384,640,1024],PAUSA=[0,260,110,40]
 let buffer,last=-Infinity
+const fijos=new Map()   // nombre → objeto: recorrer la escena entera en cada fotograma no aporta nada
+function busca(scene,k){let o=fijos.get(k);if(!o||!enEscena(o,scene)){o=scene.getObjectByName(k);if(o)fijos.set(k,o)}return o}
+const enEscena=(o,s)=>{while(o&&o!==s)o=o.parent;return !!o}
 // ¿Hay ría en pantalla? Se proyecta una muestra de vértices de la lámina: fuera de ella no se paga el reflejo.
 const muestra=new WeakMap(),pv=new T.Matrix4(),pt=new T.Vector4()
 function enPantalla(agua,camera,altura){
@@ -21,7 +24,7 @@ function enPantalla(agua,camera,altura){
 export function espejo(renderer,scene,camera,altura,level,t,intensidad){
  reflejo.pesoRia.value=0
  if(level<1||!intensidad)return
- const agua=scene.getObjectByName('Landro')
+ const agua=busca(scene,'Landro')
  if(!agua?.visible)return
  camera.getWorldDirection(dir)
  if(dir.y<-.02){
@@ -50,7 +53,7 @@ export function espejo(renderer,scene,camera,altura,level,t,intensidad){
   e[2]=pc.x-e[3];e[6]=pc.y-e[7];e[10]=pc.z-e[11];e[14]=pc.w-e[15]
   cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()
   const target=renderer.getRenderTarget(),fondo=scene.background,sombra=renderer.shadowMap.needsUpdate,alfa=renderer.getClearAlpha(),color=renderer.getClearColor(new T.Color())
-  const ocultos=['Landro','Lluvia','Cielo'].map(k=>scene.getObjectByName(k)).filter(o=>o?.visible)
+  const ocultos=['Landro','Lluvia','Cielo'].map(k=>busca(scene,k)).filter(o=>o?.visible)
   try{
    for(const o of ocultos)o.visible=false
    scene.background=null;renderer.setClearColor(0,0)
