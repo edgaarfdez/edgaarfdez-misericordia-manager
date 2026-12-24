@@ -1,0 +1,65 @@
+[
+ {
+  "personajes": 100,
+  "montaje_ms": 99,
+  "cpu_ms_fotograma": 0.021,
+  "llamadas": 8,
+  "triangulos": 85697
+ },
+ {
+  "personajes": 300,
+  "montaje_ms": 92,
+  "cpu_ms_fotograma": 0.035,
+  "llamadas": 8,
+  "triangulos": 245661
+ },
+ {
+  "personajes": 600,
+  "montaje_ms": 53,
+  "cpu_ms_fotograma": 0.053,
+  "llamadas": 8,
+  "triangulos": 491320
+ },
+ {
+  "personajes": 1000,
+  "montaje_ms": 53,
+  "cpu_ms_fotograma": 0.082,
+  "llamadas": 8,
+  "triangulos": 816961
+ },
+ {
+  "personajes": 1500,
+  "montaje_ms": 57,
+  "cpu_ms_fotograma": 0.12,
+  "llamadas": 8,
+  "triangulos": 1228297
+ },
+ {
+  "escena": "paseo",
+  "cpu_ms_fotograma": 0.17,
+  "individuos": 18,
+  "llamadas": 132,
+  "triangulos": 68857
+ },
+ {
+  "escena": "vida",
+  "cpu_ms_fotograma": 0.099,
+  "individuos": 17,
+  "llamadas": 165,
+  "triangulos": 66468
+ },
+ {
+  "escena": "misa",
+  "cpu_ms_fotograma": 0.011,
+  "individuos": 1,
+  "llamadas": 48,
+  "triangulos": 185634
+ },
+ {
+  "escena": "procesion",
+  "cpu_ms_fotograma": 0.19,
+  "individuos": 30,
+  "llamadas": 270,
+  "triangulos": 379609
+ }
+]

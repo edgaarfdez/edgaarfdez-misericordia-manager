@@ -1,0 +1,128 @@
+{
+ "adolescente-LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 22728
+ },
+ "adolescente-LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 3679
+ },
+ "adolescente-LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 790
+ },
+ "hombre-LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 22752
+ },
+ "hombre-LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 3678
+ },
+ "hombre-LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 791
+ },
+ "mayor-LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 22476
+ },
+ "mayor-LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 3678
+ },
+ "mayor-LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 791
+ },
+ "mayora-LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 23016
+ },
+ "mayora-LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 3846
+ },
+ "mayora-LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 882
+ },
+ "mujer-LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 23508
+ },
+ "mujer-LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 4100
+ },
+ "mujer-LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 877
+ },
+ "nino-LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 22384
+ },
+ "nino-LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 3678
+ },
+ "nino-LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 790
+ },
+ "robusto-LOD0.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 22888
+ },
+ "robusto-LOD1.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 3680
+ },
+ "robusto-LOD2.glb": {
+  "errores": 0,
+  "avisos": 0,
+  "animaciones": 0,
+  "triangulos": 792
+ }
+}

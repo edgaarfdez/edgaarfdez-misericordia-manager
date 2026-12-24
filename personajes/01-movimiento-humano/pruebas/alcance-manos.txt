@@ -1,0 +1,22 @@
+('cargar_caja_andar', 'l') {'hombre': 0, 'mujer': 0, 'robusto': 0, 'mayor': 0, 'mayora': 0, 'adolescente': 0, 'nino': 18}
+('cargar_caja_andar', 'r') {'hombre': 0, 'mujer': 0, 'robusto': 0, 'mayor': 0, 'mayora': 0, 'adolescente': 0, 'nino': 18}
+('coger_caja_suelo', 'l') {'hombre': 14, 'mujer': 12, 'robusto': 14, 'mayor': 21, 'mayora': 11, 'adolescente': 12, 'nino': 18}
+('coger_caja_suelo', 'r') {'hombre': 26, 'mujer': 24, 'robusto': 35, 'mayor': 53, 'mayora': 12, 'adolescente': 14, 'nino': 18}
+('abrir_puerta_empujar', 'r') {'hombre': 26, 'mujer': 53, 'robusto': 31, 'mayor': 70, 'mayora': 48, 'adolescente': 57, 'nino': 45}
+('abrir_puerta_tirar', 'r') {'hombre': 13, 'mujer': 12, 'robusto': 18, 'mayor': 40, 'mayora': 12, 'adolescente': 13, 'nino': 71}
+('cerrar_puerta', 'r') {'hombre': 13, 'mujer': 13, 'robusto': 13, 'mayor': 13, 'mayora': 13, 'adolescente': 14, 'nino': 34}
+('conduciendo', 'r') {'hombre': 0, 'mujer': 27, 'robusto': 0, 'mayor': 4, 'mayora': 27, 'adolescente': 18}
+('entrar_coche', 'l') {'hombre': 13, 'mujer': 13, 'robusto': 13, 'mayor': 13, 'mayora': 13, 'adolescente': 14}
+('entrar_coche', 'r') {'hombre': 14, 'mujer': 15, 'robusto': 14, 'mayor': 14, 'mayora': 16, 'adolescente': 15}
+('subir_autobus', 'r') {'hombre': 11, 'mujer': 13, 'robusto': 10, 'mayor': 11, 'mayora': 14, 'adolescente': 14, 'nino': 32}
+('estrechar_mano', 'r') {'hombre': 8, 'mujer': 8, 'robusto': 8, 'mayor': 8, 'mayora': 8, 'adolescente': 8, 'nino': 20}
+('abrazar', 'r') {'hombre': 27, 'mujer': 26, 'robusto': 27, 'mayor': 26, 'mayora': 25, 'adolescente': 26, 'nino': 24}
+('abrazar', 'l') {'hombre': 24, 'mujer': 23, 'robusto': 24, 'mayor': 24, 'mayora': 23, 'adolescente': 24, 'nino': 22}
+('senalar', 'r') {'hombre': 20, 'mujer': 18, 'robusto': 20, 'mayor': 18, 'mayora': 17, 'adolescente': 18, 'nino': 15}
+('santiguarse', 'r') {'hombre': 17, 'mujer': 16, 'robusto': 17, 'mayor': 16, 'mayora': 15, 'adolescente': 15, 'nino': 13}
+('persignarse', 'r') {'hombre': 19, 'mujer': 17, 'robusto': 19, 'mayor': 17, 'mayora': 16, 'adolescente': 17, 'nino': 14}
+('comulgar', 'r') {'hombre': 13, 'mujer': 12, 'robusto': 13, 'mayor': 12, 'mayora': 11, 'adolescente': 12, 'nino': 10}
+('bombo_andar', 'r') {'hombre': 0, 'mujer': 19, 'robusto': 0, 'mayor': 9, 'mayora': 17, 'adolescente': 16}
+('bombo_andar', 'l') {'hombre': 0, 'mujer': 19, 'robusto': 0, 'mayor': 9, 'mayora': 17, 'adolescente': 16}
+('bombo_parado', 'r') {'hombre': 0, 'mujer': 18, 'robusto': 0, 'mayor': 9, 'mayora': 17, 'adolescente': 15}
+('bombo_parado', 'l') {'hombre': 0, 'mujer': 19, 'robusto': 0, 'mayor': 9, 'mayora': 17, 'adolescente': 16}
