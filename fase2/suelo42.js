@@ -24,6 +24,11 @@ export function giro42(x,z){                 // despiece paralelo al bordillo; e
 const cotaJardin=x=>x>-190?512:x>-246?512+(-190-x)*.36:532+(-246-x)*.55
 const nueve=(v,f)=>{for(let i=0;i<v.length;i+=9)f([[v[i],v[i+1],v[i+2]],[v[i+3],v[i+4],v[i+5]],[v[i+6],v[i+7],v[i+8]]])}
 export function enlosado42(b){for(const m of ['jardin','laja','gris'])nueve(D.suelos[m],t=>pega(b,t,V,COL42[m]))}
+// Boca oeste del paso inferior: el enlosado de la explanada acababa 1,4 m antes del estribo y dejaba un foso. Se prolonga su perfil.
+export function boca42(b){
+ const Z=[[481.0,-1.072],[484.95,-1.07],[485.4,-1.55],[490.02,-1.55],[490.4,-.925],[492.76,-.895]],X=[-71.79,-71.4,-70.1],y=(p,i)=>p[1]-(p[1]<-1.5?[0,.03,.09][i]:.004*i)
+ for(let j=1;j<Z.length;j++)for(let i=1;i<X.length;i++)b.quad([X[i-1],y(Z[j-1],i-1),Z[j-1][0]],[X[i-1],y(Z[j],i-1),Z[j][0]],[X[i],y(Z[j],i),Z[j][0]],[X[i],y(Z[j-1],i),Z[j-1][0]],COL42.jardin)
+}
 export function firme42(b){
  for(const [m,k] of [['cesped',S41.cesped],['seco',S41.jabre],['cinta',S41.losaclara],['pieza',S41.bicolor],['hormigon',S41.hormigon]])nueve(D.suelos[m],t=>pega(b,t,(x,z,h)=>V(x,z,h+(m==='cinta'?42:m==='cesped'||m==='seco'&&x<-140000?18:0)),k))
  const c=D.calzada;for(let i=0;i<c.length;i+=6)pega(b,[[c[i],c[i+1]],[c[i+2],c[i+3]],[c[i+4],c[i+5]]],(x,z)=>cal(x,z),S41.asfalto,0,.014)
