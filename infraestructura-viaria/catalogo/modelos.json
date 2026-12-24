@@ -1,0 +1,770 @@
+{
+ "SEM_VEHICULO": {
+  "LOD0": {
+   "archivo": "glb/kit/SEM_VEHICULO.glb",
+   "triangulos": 1064,
+   "kb": 42.1
+  },
+  "dimensiones": [
+   0.3,
+   3.33,
+   0.64
+  ],
+  "nodos": [
+   "POSTE",
+   "CABEZA",
+   "LUZ_ROJO",
+   "LUZ_AMBAR",
+   "LUZ_VERDE"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/SEM_VEHICULO_LOD1.glb",
+   "triangulos": 476,
+   "kb": 23.4
+  },
+  "LOD2": {
+   "archivo": "glb/kit/SEM_VEHICULO_LOD2.glb",
+   "triangulos": 200,
+   "kb": 14.1
+  }
+ },
+ "SEM_PEATON": {
+  "LOD0": {
+   "archivo": "glb/kit/SEM_PEATON.glb",
+   "triangulos": 1200,
+   "kb": 51.6
+  },
+  "dimensiones": [
+   0.3,
+   2.78,
+   0.64
+  ],
+  "nodos": [
+   "POSTE",
+   "CABEZA",
+   "FONDO_ROJO",
+   "LUZ_ROJO",
+   "FONDO_VERDE",
+   "LUZ_VERDE",
+   "PULSADOR"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/SEM_PEATON_LOD1.glb",
+   "triangulos": 648,
+   "kb": 33.8
+  },
+  "LOD2": {
+   "archivo": "glb/kit/SEM_PEATON_LOD2.glb",
+   "triangulos": 408,
+   "kb": 26.5
+  }
+ },
+ "SENAL_R1": {
+  "LOD0": {
+   "archivo": "glb/kit/SENAL_R1.glb",
+   "triangulos": 376,
+   "kb": 14.7
+  },
+  "dimensiones": [
+   0.827,
+   2.92,
+   0.082
+  ],
+  "nodos": [
+   "SENAL"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/SENAL_R1_LOD1.glb",
+   "triangulos": 208,
+   "kb": 9.9
+  },
+  "LOD2": {
+   "archivo": "glb/kit/SENAL_R1_LOD2.glb",
+   "triangulos": 160,
+   "kb": 9.0
+  }
+ },
+ "SENAL_R2": {
+  "LOD0": {
+   "archivo": "glb/kit/SENAL_R2.glb",
+   "triangulos": 620,
+   "kb": 26.9
+  },
+  "dimensiones": [
+   0.601,
+   2.92,
+   0.085
+  ],
+  "nodos": [
+   "SENAL",
+   "TEXTO"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/SENAL_R2_LOD1.glb",
+   "triangulos": 524,
+   "kb": 23.8
+  },
+  "LOD2": {
+   "archivo": "glb/kit/SENAL_R2_LOD2.glb",
+   "triangulos": 476,
+   "kb": 23.0
+  }
+ },
+ "SENAL_R101": {
+  "LOD0": {
+   "archivo": "glb/kit/SENAL_R101.glb",
+   "triangulos": 596,
+   "kb": 21.3
+  },
+  "dimensiones": [
+   0.6,
+   2.92,
+   0.082
+  ],
+  "nodos": [
+   "SENAL"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/SENAL_R101_LOD1.glb",
+   "triangulos": 308,
+   "kb": 12.9
+  },
+  "LOD2": {
+   "archivo": "glb/kit/SENAL_R101_LOD2.glb",
+   "triangulos": 164,
+   "kb": 9.2
+  }
+ },
+ "SENAL_R20": {
+  "LOD0": {
+   "archivo": "glb/kit/SENAL_R20.glb",
+   "triangulos": 968,
+   "kb": 33.6
+  },
+  "dimensiones": [
+   0.6,
+   2.92,
+   0.085
+  ],
+  "nodos": [
+   "SENAL",
+   "TEXTO"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/SENAL_R20_LOD1.glb",
+   "triangulos": 584,
+   "kb": 22.9
+  },
+  "LOD2": {
+   "archivo": "glb/kit/SENAL_R20_LOD2.glb",
+   "triangulos": 392,
+   "kb": 18.1
+  }
+ },
+ "SENAL_R30": {
+  "LOD0": {
+   "archivo": "glb/kit/SENAL_R30.glb",
+   "triangulos": 1020,
+   "kb": 35.6
+  },
+  "dimensiones": [
+   0.6,
+   2.92,
+   0.085
+  ],
+  "nodos": [
+   "SENAL",
+   "TEXTO"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/SENAL_R30_LOD1.glb",
+   "triangulos": 636,
+   "kb": 24.9
+  },
+  "LOD2": {
+   "archivo": "glb/kit/SENAL_R30_LOD2.glb",
+   "triangulos": 444,
+   "kb": 20.1
+  }
+ },
+ "SENAL_R50": {
+  "LOD0": {
+   "archivo": "glb/kit/SENAL_R50.glb",
+   "triangulos": 960,
+   "kb": 33.3
+  },
+  "dimensiones": [
+   0.6,
+   2.92,
+   0.085
+  ],
+  "nodos": [
+   "SENAL",
+   "TEXTO"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/SENAL_R50_LOD1.glb",
+   "triangulos": 576,
+   "kb": 22.6
+  },
+  "LOD2": {
+   "archivo": "glb/kit/SENAL_R50_LOD2.glb",
+   "triangulos": 384,
+   "kb": 17.8
+  }
+ },
+ "SENAL_R307": {
+  "LOD0": {
+   "archivo": "glb/kit/SENAL_R307.glb",
+   "triangulos": 796,
+   "kb": 27.6
+  },
+  "dimensiones": [
+   0.6,
+   2.92,
+   0.084
+  ],
+  "nodos": [
+   "SENAL"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/SENAL_R307_LOD1.glb",
+   "triangulos": 412,
+   "kb": 16.3
+  },
+  "LOD2": {
+   "archivo": "glb/kit/SENAL_R307_LOD2.glb",
+   "triangulos": 220,
+   "kb": 11.2
+  }
+ },
+ "SENAL_R308": {
+  "LOD0": {
+   "archivo": "glb/kit/SENAL_R308.glb",
+   "triangulos": 784,
+   "kb": 26.9
+  },
+  "dimensiones": [
+   0.6,
+   2.92,
+   0.084
+  ],
+  "nodos": [
+   "SENAL"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/SENAL_R308_LOD1.glb",
+   "triangulos": 400,
+   "kb": 15.7
+  },
+  "LOD2": {
+   "archivo": "glb/kit/SENAL_R308_LOD2.glb",
+   "triangulos": 208,
+   "kb": 10.6
+  }
+ },
+ "SENAL_R400c": {
+  "LOD0": {
+   "archivo": "glb/kit/SENAL_R400c.glb",
+   "triangulos": 608,
+   "kb": 21.8
+  },
+  "dimensiones": [
+   0.6,
+   2.92,
+   0.082
+  ],
+  "nodos": [
+   "SENAL"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/SENAL_R400c_LOD1.glb",
+   "triangulos": 320,
+   "kb": 13.4
+  },
+  "LOD2": {
+   "archivo": "glb/kit/SENAL_R400c_LOD2.glb",
+   "triangulos": 176,
+   "kb": 9.7
+  }
+ },
+ "SENAL_R402": {
+  "LOD0": {
+   "archivo": "glb/kit/SENAL_R402.glb",
+   "triangulos": 812,
+   "kb": 28.9
+  },
+  "dimensiones": [
+   0.6,
+   2.92,
+   0.082
+  ],
+  "nodos": [
+   "SENAL"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/SENAL_R402_LOD1.glb",
+   "triangulos": 524,
+   "kb": 20.5
+  },
+  "LOD2": {
+   "archivo": "glb/kit/SENAL_R402_LOD2.glb",
+   "triangulos": 380,
+   "kb": 16.8
+  }
+ },
+ "SENAL_S13": {
+  "LOD0": {
+   "archivo": "glb/kit/SENAL_S13.glb",
+   "triangulos": 520,
+   "kb": 21.1
+  },
+  "dimensiones": [
+   0.6,
+   2.92,
+   0.084
+  ],
+  "nodos": [
+   "SENAL"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/SENAL_S13_LOD1.glb",
+   "triangulos": 336,
+   "kb": 16.2
+  },
+  "LOD2": {
+   "archivo": "glb/kit/SENAL_S13_LOD2.glb",
+   "triangulos": 288,
+   "kb": 15.4
+  }
+ },
+ "SENAL_S17": {
+  "LOD0": {
+   "archivo": "glb/kit/SENAL_S17.glb",
+   "triangulos": 440,
+   "kb": 17.4
+  },
+  "dimensiones": [
+   0.6,
+   2.92,
+   0.083
+  ],
+  "nodos": [
+   "SENAL",
+   "TEXTO"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/SENAL_S17_LOD1.glb",
+   "triangulos": 280,
+   "kb": 13.1
+  },
+  "LOD2": {
+   "archivo": "glb/kit/SENAL_S17_LOD2.glb",
+   "triangulos": 232,
+   "kb": 12.3
+  }
+ },
+ "SENAL_S19": {
+  "LOD0": {
+   "archivo": "glb/kit/SENAL_S19.glb",
+   "triangulos": 716,
+   "kb": 28.0
+  },
+  "dimensiones": [
+   0.6,
+   2.92,
+   0.083
+  ],
+  "nodos": [
+   "SENAL",
+   "TEXTO"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/SENAL_S19_LOD1.glb",
+   "triangulos": 556,
+   "kb": 23.7
+  },
+  "LOD2": {
+   "archivo": "glb/kit/SENAL_S19_LOD2.glb",
+   "triangulos": 508,
+   "kb": 22.8
+  }
+ },
+ "FAROLA_BACULO": {
+  "LOD0": {
+   "archivo": "glb/kit/FAROLA_BACULO.glb",
+   "triangulos": 1120,
+   "kb": 30.7
+  },
+  "dimensiones": [
+   0.4,
+   8.05,
+   2.38
+  ],
+  "nodos": [
+   "BACULO",
+   "LUZ"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/FAROLA_BACULO_LOD1.glb",
+   "triangulos": 244,
+   "kb": 13.0
+  },
+  "LOD2": {
+   "archivo": "glb/kit/FAROLA_BACULO_LOD2.glb",
+   "triangulos": 196,
+   "kb": 12.2
+  }
+ },
+ "BANCO": {
+  "LOD0": {
+   "archivo": "glb/kit/BANCO.glb",
+   "triangulos": 516,
+   "kb": 25.1
+  },
+  "dimensiones": [
+   1.8,
+   0.849,
+   0.53
+  ],
+  "nodos": [
+   "CUERPO"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/BANCO_LOD1.glb",
+   "triangulos": 180,
+   "kb": 11.4
+  },
+  "LOD2": {
+   "archivo": "glb/kit/BANCO_LOD2.glb",
+   "triangulos": 120,
+   "kb": 8.2
+  }
+ },
+ "PAPELERA": {
+  "LOD0": {
+   "archivo": "glb/kit/PAPELERA.glb",
+   "triangulos": 292,
+   "kb": 11.9
+  },
+  "dimensiones": [
+   0.524,
+   1.05,
+   0.42
+  ],
+  "nodos": [
+   "CUERPO"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/PAPELERA_LOD1.glb",
+   "triangulos": 148,
+   "kb": 8.3
+  },
+  "LOD2": {
+   "archivo": "glb/kit/PAPELERA_LOD2.glb",
+   "triangulos": 100,
+   "kb": 7.4
+  }
+ },
+ "CONTENEDOR_VERDE": {
+  "LOD0": {
+   "archivo": "glb/kit/CONTENEDOR_VERDE.glb",
+   "triangulos": 472,
+   "kb": 22.5
+  },
+  "dimensiones": [
+   1.56,
+   1.371,
+   1.008
+  ],
+  "nodos": [
+   "CONTENEDOR"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/CONTENEDOR_VERDE_LOD1.glb",
+   "triangulos": 328,
+   "kb": 16.6
+  },
+  "LOD2": {
+   "archivo": "glb/kit/CONTENEDOR_VERDE_LOD2.glb",
+   "triangulos": 36,
+   "kb": 3.8
+  }
+ },
+ "CONTENEDOR_AMARILLO": {
+  "LOD0": {
+   "archivo": "glb/kit/CONTENEDOR_AMARILLO.glb",
+   "triangulos": 472,
+   "kb": 22.5
+  },
+  "dimensiones": [
+   1.56,
+   1.371,
+   1.008
+  ],
+  "nodos": [
+   "CONTENEDOR"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/CONTENEDOR_AMARILLO_LOD1.glb",
+   "triangulos": 328,
+   "kb": 16.6
+  },
+  "LOD2": {
+   "archivo": "glb/kit/CONTENEDOR_AMARILLO_LOD2.glb",
+   "triangulos": 36,
+   "kb": 3.8
+  }
+ },
+ "BOLARDO": {
+  "LOD0": {
+   "archivo": "glb/kit/BOLARDO.glb",
+   "triangulos": 368,
+   "kb": 13.0
+  },
+  "dimensiones": [
+   0.15,
+   0.9,
+   0.15
+  ],
+  "nodos": [
+   "CUERPO"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/BOLARDO_LOD1.glb",
+   "triangulos": 176,
+   "kb": 7.4
+  },
+  "LOD2": {
+   "archivo": "glb/kit/BOLARDO_LOD2.glb",
+   "triangulos": 80,
+   "kb": 5.7
+  }
+ },
+ "JARDINERA": {
+  "LOD0": {
+   "archivo": "glb/kit/JARDINERA.glb",
+   "triangulos": 72,
+   "kb": 5.1
+  },
+  "dimensiones": [
+   1.2,
+   0.506,
+   0.6
+  ],
+  "nodos": [
+   "CUERPO"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/JARDINERA_LOD1.glb",
+   "triangulos": 24,
+   "kb": 2.9
+  },
+  "LOD2": {
+   "archivo": "glb/kit/JARDINERA_LOD2.glb",
+   "triangulos": 24,
+   "kb": 2.9
+  }
+ },
+ "REGISTRO": {
+  "LOD0": {
+   "archivo": "glb/kit/REGISTRO.glb",
+   "triangulos": 632,
+   "kb": 30.1
+  },
+  "dimensiones": [
+   0.64,
+   0.016,
+   0.64
+  ],
+  "nodos": [
+   "CUERPO"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/REGISTRO_LOD1.glb",
+   "triangulos": 92,
+   "kb": 3.9
+  },
+  "LOD2": {
+   "archivo": "glb/kit/REGISTRO_LOD2.glb",
+   "triangulos": 44,
+   "kb": 2.5
+  }
+ },
+ "FUENTE": {
+  "LOD0": {
+   "archivo": "glb/kit/FUENTE.glb",
+   "triangulos": 176,
+   "kb": 9.8
+  },
+  "dimensiones": [
+   0.46,
+   1.0,
+   0.63
+  ],
+  "nodos": [
+   "CUERPO"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/FUENTE_LOD1.glb",
+   "triangulos": 56,
+   "kb": 5.5
+  },
+  "LOD2": {
+   "archivo": "glb/kit/FUENTE_LOD2.glb",
+   "triangulos": 56,
+   "kb": 5.5
+  }
+ },
+ "MARQUESINA": {
+  "LOD0": {
+   "archivo": "glb/kit/MARQUESINA.glb",
+   "triangulos": 144,
+   "kb": 10.3
+  },
+  "dimensiones": [
+   3.9,
+   2.485,
+   1.5
+  ],
+  "nodos": [
+   "CUERPO",
+   "VIDRIO"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/MARQUESINA_LOD1.glb",
+   "triangulos": 144,
+   "kb": 10.3
+  },
+  "LOD2": {
+   "archivo": "glb/kit/MARQUESINA_LOD2.glb",
+   "triangulos": 144,
+   "kb": 10.3
+  }
+ },
+ "BARANDILLA": {
+  "LOD0": {
+   "archivo": "glb/kit/BARANDILLA.glb",
+   "triangulos": 560,
+   "kb": 24.4
+  },
+  "dimensiones": [
+   2.056,
+   1.026,
+   0.056
+  ],
+  "nodos": [
+   "CUERPO"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/BARANDILLA_LOD1.glb",
+   "triangulos": 440,
+   "kb": 22.2
+  },
+  "LOD2": {
+   "archivo": "glb/kit/BARANDILLA_LOD2.glb",
+   "triangulos": 100,
+   "kb": 5.9
+  }
+ },
+ "PANEL_INFORMATIVO": {
+  "LOD0": {
+   "archivo": "glb/kit/PANEL_INFORMATIVO.glb",
+   "triangulos": 48,
+   "kb": 4.4
+  },
+  "dimensiones": [
+   1.31,
+   2.1,
+   0.071
+  ],
+  "nodos": [
+   "PANEL"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/PANEL_INFORMATIVO_LOD1.glb",
+   "triangulos": 48,
+   "kb": 4.4
+  },
+  "LOD2": {
+   "archivo": "glb/kit/PANEL_INFORMATIVO_LOD2.glb",
+   "triangulos": 48,
+   "kb": 4.4
+  }
+ },
+ "VALLA": {
+  "LOD0": {
+   "archivo": "glb/kit/VALLA.glb",
+   "triangulos": 580,
+   "kb": 26.1
+  },
+  "dimensiones": [
+   2.25,
+   1.06,
+   0.55
+  ],
+  "nodos": [
+   "CUERPO"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/VALLA_LOD1.glb",
+   "triangulos": 484,
+   "kb": 24.5
+  },
+  "LOD2": {
+   "archivo": "glb/kit/VALLA_LOD2.glb",
+   "triangulos": 104,
+   "kb": 6.2
+  }
+ },
+ "BALDOSA_TACTIL": {
+  "LOD0": {
+   "archivo": "glb/kit/BALDOSA_TACTIL.glb",
+   "triangulos": 1804,
+   "kb": 84.3
+  },
+  "dimensiones": [
+   0.4,
+   0.044,
+   0.4
+  ],
+  "nodos": [
+   "BALDOSA_BOTONES"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/BALDOSA_TACTIL_LOD1.glb",
+   "triangulos": 1036,
+   "kb": 52.8
+  },
+  "LOD2": {
+   "archivo": "glb/kit/BALDOSA_TACTIL_LOD2.glb",
+   "triangulos": 12,
+   "kb": 1.8
+  }
+ },
+ "VADO_PEATONAL": {
+  "LOD0": {
+   "archivo": "glb/kit/VADO_PEATONAL.glb",
+   "triangulos": 4,
+   "kb": 1.3
+  },
+  "dimensiones": [
+   3.8,
+   0.127,
+   1.7
+  ],
+  "nodos": [
+   "VADO"
+  ],
+  "LOD1": {
+   "archivo": "glb/kit/VADO_PEATONAL_LOD1.glb",
+   "triangulos": 4,
+   "kb": 1.3
+  },
+  "LOD2": {
+   "archivo": "glb/kit/VADO_PEATONAL_LOD2.glb",
+   "triangulos": 4,
+   "kb": 1.3
+  }
+ }
+}
