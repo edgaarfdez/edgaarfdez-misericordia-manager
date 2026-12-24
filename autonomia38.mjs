@@ -2,27 +2,23 @@
 // toca el rectángulo con holgura. La prueba final sigue siendo orientada.
 const clave=(x,z)=>Math.floor(x/8)+4096*Math.floor(z/8)
 export function obstaculos(){
- const m=new Map(),pool=[],grupos=[],todos=[],poses=new WeakMap()
+ const m=new Map(),grupos=[],todos=[],poses=new WeakMap()
  let usados=0
  function iniciar(){
   m.clear();usados=0;todos.length=0
  }
  function incluir(car){
   if(!car?.p)return
-  const {p,via,s,tipo}=car
-  let pose=poses.get(car)
-  if(!pose||pose.s!==s||pose.via!==via){
-   const u=via.en(s-.75),v=via.en(s+.75)
-   const d=Math.hypot(v.x-u.x,v.z-u.z)||1
-   if(!pose){pose={};poses.set(car,pose)}
-   pose.s=s;pose.via=via;pose.x=(v.x-u.x)/d;pose.z=(v.z-u.z)/d
+  const {p,tipo}=car
+  let b=poses.get(car)
+  if(!b||b.tipo!==tipo){
+   const ligera=['moto','bicicleta','ciclomotor'].includes(tipo),bus=tipo==='autobús'
+   const largo=bus?5.4:ligera?1.44:2.79,ancho=bus?1.57:ligera?.7:1.2
+   b={car,tipo,largo,ancho,r:Math.hypot(largo,ancho)+.2,s:NaN,via:null,x:0,z:0}
+   poses.set(car,b)
   }
-  const ligera=['moto','bicicleta','ciclomotor'].includes(tipo),bus=tipo==='autobús'
-  const b=pool[todos.length]??={}
-  b.car=car;b.x=pose.x;b.z=pose.z
-  b.largo=bus?5.4:ligera?1.44:2.79;b.ancho=bus?1.57:ligera?.7:1.2
   todos.push(b)
-  const r=Math.hypot(b.largo,b.ancho)+.2
+  const r=b.r
   for(let i=Math.floor((p.x-r)/8);i<=Math.floor((p.x+r)/8);i++)
    for(let j=Math.floor((p.z-r)/8);j<=Math.floor((p.z+r)/8);j++){
     const k=i+4096*j
@@ -32,7 +28,18 @@ export function obstaculos(){
    }
  }
  const vacio=[]
- return {iniciar,incluir,todos,en:(x,z)=>m.get(clave(x,z))||vacio}
+ function en(x,z){
+  const lista=m.get(clave(x,z))
+  if(!lista)return vacio
+  for(const b of lista){
+   const {s,via}=b.car
+   if(b.s===s&&b.via===via)continue
+   const u=via.en(s-.75),v=via.en(s+.75),d=Math.hypot(v.x-u.x,v.z-u.z)||1
+   b.s=s;b.via=via;b.x=(v.x-u.x)/d;b.z=(v.z-u.z)/d
+  }
+  return lista
+ }
+ return {iniciar,incluir,todos,en}
 }
 export function registrar(n,t,metricas,causa,accion){
  const evento={id:n.id,t,nodo:n.nodo,meta:n.meta,causa,accion,x:n.a.punto.x,z:n.a.punto.z}

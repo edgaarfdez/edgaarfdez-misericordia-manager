@@ -85,3 +85,25 @@ test('Índice de la ría equivale al polígono en toda la ciudad y en vértices'
  for(const [x,z] of p)comparar(x,z)
  for(let x=-600;x<450;x+=5)for(let z=-100;z<850;z+=4)comparar(x,z)
 })
+import {auditar} from './validar38.mjs'
+test('Detectar averías deliberadas sin depender del informe visual',()=>{
+ const r={cantidad:172,asfalto:0,salto:0,parados:0,recargas:1,trafico:{perdidos:0,atasco:0,huérfanos:0},dias:[{total:172,activos:10,sinDestino:0,fallos:0,bucles:0,bloqueados:0}],noches:[{casa:150}],bus:{vueltas:1,subidas:3,bajadas:3},parking:{entradas:1,salidas:1}}
+ assert.deepEqual(auditar(r),[])
+ for(const cambio of [{asfalto:1},{parados:1},{salto:1},{recargas:0},{noches:[{casa:0}]},{trafico:{...r.trafico,atasco:1}},{bus:{...r.bus,bajadas:4}},{parking:{entradas:0,salidas:1}},{dias:[{...r.dias[0],bloqueados:1}]}])assert(auditar({...r,...cambio}).length>0)
+})
+import {huella38} from '../movilidad31.mjs'
+import {distanciaTramo} from '../atlas31.mjs'
+test('Envolventes de edificios, misma decisión que el polígono y su margen',()=>{
+ for(const [,p] of litoral.buildings){
+  if(p.length<3)continue
+  const ocupa=huella38(p)
+  for(const [x0,z0] of p)for(const d of [-2,-.29,-.28,-.27,0,.27,.28,.29,2]){
+   const x=x0+d,z=z0-d
+   const centro=p.reduce((r,[a,b],i)=>{
+    const [u,v]=p[(i+1)%p.length]
+    return (z<b)!==(z<v)&&x<a+(u-a)*(z-b)/(v-b)?!r:r
+   },false)
+   assert.equal(ocupa(x,z),centro||p.some((a,i)=>distanciaTramo(x,z,a,p[(i+1)%p.length])<.28))
+  }
+ }
+})

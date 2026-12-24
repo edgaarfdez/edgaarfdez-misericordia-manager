@@ -417,6 +417,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993){
    encuentro(n,b,tiempo,15);metricas.conversaciones++
   }
  }
+ const lotes=[]
  const cercanos=[],indiceVial=obstaculos(),activos=indiceVial.todos
  function proximos(pos){
   cercanos.length=0
@@ -600,8 +601,12 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993){
   if(vial.muelle)for(const c of vial.muelle)indiceVial.incluir(c)
   function registrar(n){
    const k=celda(n.a.punto)
-   if(!index.has(k))index.set(k,[])
-   index.get(k).push(n)
+   let lote=index.get(k)
+   if(!lote){
+    lote=lotes[index.size]??=[]
+    lote.length=0;index.set(k,lote)
+   }
+   lote.push(n)
   }
   if(actor?.punto)registrar({a:actor})
   for(const n of gente)if(!n.dentro)registrar(n)
