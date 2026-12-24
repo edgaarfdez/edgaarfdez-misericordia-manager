@@ -35,7 +35,7 @@ test('48 edificios en dos niveles de detalle, desplazamiento y malla coincidente
  }
 })
 test('Patrimonio, huerta, colegio, parque y jardines conservados',()=>{
- for(const n of ['Concepcionistas_estructura','Concepcionistas_gruta','Cierre_CEIP_Lois_Tobio','Paso_inferior_Ponte','Parque_infantil_Misericordia','Xardins_Noriega_Varela','Huerta_Concepcionistas','Ponte_Misericordia','Porta_Carlos_V','Santa_Maria_estructura','Santa_Maria_cubierta'])assert(scene.getObjectByName(n),n)
+ for(const n of ['Concepcionistas_estructura','Concepcionistas_gruta','Cierre_CEIP_Lois_Tobio','Paso_inferior_Ponte','Parque_infantil_Misericordia','Viveiro_fase2','Huerta_Concepcionistas','Ponte_Misericordia','Porta_Carlos_V','Santa_Maria_estructura','Santa_Maria_cubierta'])assert(scene.getObjectByName(n),n)
  assert(city.santaInterior().children.length>=5)
 })
 test('Túnel sin obstáculos en seis trayectorias y con dos niveles transitables',()=>{
@@ -70,7 +70,7 @@ test('Cada cubierta desmontable recupera su cota sin mover los claustros',()=>{
 
 // Mismo muestreo de caras que en audit/altimetria/validar.py, semilla 280 y coordenadas previas al redondeo del CSV.
 // 0.39: pavimentos rehechos (real/). La calzada de la villa queda 13,7 cm bajo la acera; antes, 3,8 cm.
-const NUEVAS=['aceras40','explanada40','praza40','enlosado40']
+const NUEVAS=['aceras40','explanada40','praza40','enlosado40','fase2'] // 0.42: suelo de la fase II (calzada, aceras, jardín y explanadas)
 test('Control de la superficie integrada en 367 puntos del archivo altimétrico',()=>{
  const __T=T,__scene=scene,__suelo=suelo
  const medir=(pts)=>{
@@ -119,22 +119,23 @@ test('Control de la superficie integrada en 367 puntos del archivo altimétrico'
    // El control M231 cae en la albardilla del puerto. Exigir acuerdo
    // con el MDT50cm independiente y apoyo por encima del terreno local.
    if(id==='M231'){
-    assert.equal(m[i][1],'ribeira')
-    assert(Math.abs(m[i][0]+4.37-Number(f[12]))<.075,id)
-    assert(m[i][0]>suelo(x,z)&&m[i][0]-suelo(x,z)<.40,id)
+    assert(['ribeira','fase2'].includes(m[i][1]),m[i][1])   // 0.42: enlosado del muelle, con la cota tomada 5,8 m tierra adentro y los 7,8 cm de la acera
+    assert(Math.abs(m[i][0]+4.37-Number(f[12]))<(m[i][1]==='fase2'?.12:.075),[id,m[i][0]+4.37,f[12]].join())
+    assert(m[i][0]>suelo(x,z)&&m[i][0]-suelo(x,z)<.40,[id,m[i][0],suelo(x,z)].join())
     continue
    }
    // 0.41: orilla de la Misericordia. La rasante sigue el mismo MDT: calzada a −5,9 cm y acera a +7,8 cm.
    if(m[i][1]==='mise41'){orilla++;assert(m[i][0]-suelo(x,z)>-.09&&m[i][0]-suelo(x,z)<.17,[id,m[i][0]-suelo(x,z)].join());continue}
    // 0.39: aceras, calzada, explanada y plaza de la villa. Se exige acuerdo con el MDT independiente, no con el espesor antiguo.
    // Z445, Z447 y Z450 caen sobre un banco y dos parasoles de la plaza; M273 ya difería 6,8 m del MDT archivado.
-   if((d>=.001||id==='Z473'||id==='Z474')&&z>474&&(NUEVAS.includes(m[i][1])||m[i][1]==='base')&&Math.abs(m[i][0]-suelo(x,z))<.205){
+   if((d>=.001||id==='Z473'||id==='Z474')&&(z>474||m[i][1]==='fase2')&&(NUEVAS.includes(m[i][1])||m[i][1]==='base')&&Math.abs(m[i][0]-suelo(x,z))<.205){
     rehechos++
     if(id!=='M273')assert(Math.abs(m[i][0]+4.37-Number(f[12]))<.2,id)
     continue
    }
    if(['Z445','Z447','Z450'].includes(id)){assert.equal(m[i][1],'praza40');continue}
    // M251 antes intersectaba el techo de una plaza estática a 5,716 m.
+   // 0.42: M251 queda ahora sobre el aparcamiento del puerto rehecho y se comprueba arriba contra el MDT.
    if(id==="M251"){
     assert.equal(m[i][1],'base')
     assert(Math.abs(m[i][0]-suelo(x,z)-.061)<.001,id)

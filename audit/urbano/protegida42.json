@@ -1,0 +1,499 @@
+{
+ "triangulos": 931632,
+ "firma": "3d19ff3b25ec906e0476e8a7751f7e82647e1bb1f33e6966bd3cdf7f2af5d886",
+ "objetos": {
+  "Horizonte_IGN/MeshStandardMaterial#ffffff": {
+   "triangulos": 24,
+   "firma": "83495f6fbaa345c544ba9c6f9f149bf9e4e4a5e23072364feae0160259e27c52"
+  },
+  "Paso_inferior_Ponte/territorio38#ffffff": {
+   "triangulos": 40,
+   "firma": "4a6121ea25c600ae57176461e0829108d014d9ca65f8be2895bd8c9c5526f3ca"
+  },
+  "Ponte_Misericordia/territorio38#ffffff": {
+   "triangulos": 90076,
+   "firma": "1c837cfb0c003a3c9b8f18290e46991e8c0ade7d29c6e64a6478f531a58d742b"
+  },
+  "Viveiro_fase2/territorio38#ffffff": {
+   "triangulos": 6922,
+   "firma": "86c233f2b373a2c451cb67bbc2c975ddc3b6e8879fc89b9695e1290f3d2cf393"
+  },
+  "base/agua38#ffffff": {
+   "triangulos": 517,
+   "firma": "67c2208d09378e36c0c48c44362143d234d819f3566832081f9e2aa093a91e47"
+  },
+  "base/territorio38#ffffff": {
+   "triangulos": 2896,
+   "firma": "b8f585ef2680b47f43051809083e93075c2eea3335721586c867a2dd23d911c7"
+  },
+  "zona40/Paso_inferior_Ponte/territorio38#ffffff": {
+   "triangulos": 1050,
+   "firma": "81970a29bcfc5bf6dab7450c7984e047b5f3f52a9bb1679199478ecef7bb0860"
+  },
+  "zona40/Ponte_Misericordia/territorio38#ffffff": {
+   "triangulos": 4718,
+   "firma": "f091baaf85e912b6fca5a954839925e2d6b2987fe6a8d3539c7778d7a9ece073"
+  },
+  "zona40/Viveiro_fase2/MeshStandardMaterial#ffffff": {
+   "triangulos": 4,
+   "firma": "c0290a19a213d5edc1af406f4a9bc6cd056f13d38ed3eddb9f826a361706963d"
+  },
+  "zona40/Viveiro_fase2/territorio38#ffffff": {
+   "triangulos": 4322,
+   "firma": "01643ea3dd43b56986dedaad389212c4b2de4413ae0317c9beda422d9743532e"
+  },
+  "zona40/base/agua38#ffffff": {
+   "triangulos": 12,
+   "firma": "cd4d98d8cb022d1c14c9714d64f6a1b199338fe6e7a9c0283bfead795755bd3f"
+  },
+  "zona40/base/territorio38#ffffff": {
+   "triangulos": 21097,
+   "firma": "d77197859a4dc88cb735c5a43ceed9f9bcd0cc9c0dfc4d30bce3809314103e5e"
+  },
+  "zona41/ArcoAltar/MeshStandardMaterial#ffffff": {
+   "triangulos": 7128,
+   "firma": "d505f456e08d5e9744e28c09b7a29fb26b090e8b0cd3a604e374fec8cd0298bb"
+  },
+  "zona41/ArcoEntrada/MeshStandardMaterial#ffffff": {
+   "triangulos": 7128,
+   "firma": "079b23977cda11f4230df958d2b729b3dc632b8dda24609c2f0f0d87e33077dd"
+  },
+  "zona41/Casa_Hermandad_y_ensayo/MeshStandardMaterial#ffffff": {
+   "triangulos": 2400,
+   "firma": "735a2439525c493613fc23aa548093fe4a1cc1d7552db566cb951e549e57303c"
+  },
+  "zona41/Casa_Hermandad_y_ensayo/glass#233440": {
+   "triangulos": 480,
+   "firma": "b3cd3ba9ebca7470b40d7fc3cb7c99839dac7c0e5036a2997a62dc4bcbb9428e"
+  },
+  "zona41/Casa_Hermandad_y_ensayo/roof#ffffff": {
+   "triangulos": 36,
+   "firma": "ecb6dfba19dcaa5b48879e663ac9b689323fc3d460cc81f3344b13108dc8023f"
+  },
+  "zona41/Casa_Hermandad_y_ensayo/walk#ffffff": {
+   "triangulos": 12,
+   "firma": "2649310f1c79b02091d80ad65eb3f18f4b0189c90ee6a035282d9c2e3078651c"
+  },
+  "zona41/Cierre_Misericordia/MeshStandardMaterial#ffffff": {
+   "triangulos": 11706,
+   "firma": "37f98da2a5bcde9569203bb07746d105a7d310c6acac63a8de37bf74561ea885"
+  },
+  "zona41/Cierre_Misericordia/stone#ffffff": {
+   "triangulos": 768,
+   "firma": "4d19f1d4925e02042a3633d476efae7095ba9adcf1f86198bf91f84cd7cf19a6"
+  },
+  "zona41/Cierre_Misericordia/walk#ffffff": {
+   "triangulos": 24,
+   "firma": "39e887065ed75e87fabc60493a2ea042e6ec81083c1cb681ebfd089d939da731"
+  },
+  "zona41/Clemencia/MeshStandardMaterial#ffffff": {
+   "triangulos": 6244,
+   "firma": "bec3de83051cd03d61377c02d3b48ee8d941af67f787b0b956092d38c09e1905"
+  },
+  "zona41/Clemencia/bronce#e9b968": {
+   "triangulos": 864,
+   "firma": "f05c25b74dcd8248129861fbc7e381b87f793303f66331bdf1b0b6107afdce75"
+  },
+  "zona41/EcceHomo/MeshStandardMaterial#ffffff": {
+   "triangulos": 4420,
+   "firma": "251243ad3c7c16841dc5112568c66265ea2bc3a6ab30924f2a1e576d9fbe244a"
+  },
+  "zona41/EcceHomo/bronce#e9b968": {
+   "triangulos": 276,
+   "firma": "3024ff77c30ff93322e73423a993be0da8e81afc94c52515910d094f24151e40"
+  },
+  "zona41/EcceHomo/nogal#935333": {
+   "triangulos": 192,
+   "firma": "75075edf2eeb2e329770c096e114e7cba79c400d4c655641606022c18e1f3c45"
+  },
+  "zona41/Horizonte_IGN/MeshStandardMaterial#ffffff": {
+   "triangulos": 6978,
+   "firma": "ecae9f2d616b621388b231cfd3bf0ea9f645b9fbed44ceeab50c4b22430f864d"
+  },
+  "zona41/Misericordia C1 C2 B1/territorio38#ffffff": {
+   "triangulos": 86615,
+   "firma": "f3612c3201959f74c3374f7d41001578a392e8380b05ec43f70b8a60b55e2b74"
+  },
+  "zona41/Orilla_Misericordia/MeshBasicMaterial#ffffff": {
+   "triangulos": 148,
+   "firma": "559095a2e039b477baa41d59c9b6a89ab18077fd2c00ceee483b82f7c594c1be"
+  },
+  "zona41/Orilla_Misericordia/MeshStandardMaterial#ffffff": {
+   "triangulos": 482,
+   "firma": "20d62ed1c0819706757eece8f23c08388fc3cdc06900bc1e86c0fe370446dd3e"
+  },
+  "zona41/Orilla_Misericordia/territorio38#ffffff": {
+   "triangulos": 390214,
+   "firma": "b7b9e33f0cc8887a753c742706dbfc712957d88d839aad87ef058972822572e4"
+  },
+  "zona41/Parque_infantil_Misericordia/territorio38#ffffff": {
+   "triangulos": 1445,
+   "firma": "c930bb2e427d81bfd4dd4f812bd296a2a852e82af55bad902c54a1c3efcc00fa"
+  },
+  "zona41/Rotulos_comerciales/MeshStandardMaterial#ffffff": {
+   "triangulos": 40,
+   "firma": "8fdd2e5f55af75ace57d4dfa9e4d8c1601f3f7b3b0fa4e46fcef7fee5f68c3bf"
+  },
+  "zona41/Sacristia/MeshStandardMaterial#ffffff": {
+   "triangulos": 3920,
+   "firma": "49e0b3ccda92dfa0098316bf8ff864cf56af3f60b02948a77cab6da1830f5f75"
+  },
+  "zona41/Sacristia/glass#233440": {
+   "triangulos": 108,
+   "firma": "3b47de788a024748c6a3a79512105c6ced571f309a9b5ed01d2b38aa3987acee"
+  },
+  "zona41/Sacristia/glow#ffe6bf": {
+   "triangulos": 32,
+   "firma": "0f983ba9f3e086b930478fcb5c7e996342f4bfb8f48e4c9d236e3004f57e5176"
+  },
+  "zona41/Sacristia/roof#ffffff": {
+   "triangulos": 32,
+   "firma": "16b117a922de5ae26077bd422c9907e816bab6155b48669f09414812613689f7"
+  },
+  "zona41/Sacristia/stone#ffffff": {
+   "triangulos": 12,
+   "firma": "9cbe83c47952500612d1459d7d430254646691eca4911306aca5ad13e8d18f3e"
+  },
+  "zona41/Sacristia/walk#ffffff": {
+   "triangulos": 3,
+   "firma": "863b247f32bd6a697ede42dc9d774da101237eea62f73d58b37f979a0b9010c2"
+  },
+  "zona41/base/11703922#b29672": {
+   "triangulos": 24,
+   "firma": "6d295008fe8367a570409e286106c27041e8f2f883604a2563dd0c3a05b47676"
+  },
+  "zona41/base/agua38#ffffff": {
+   "triangulos": 2321,
+   "firma": "dcc44cc63153df29ce3c48108976a3a2fe6abca5ada63dde5a52d4513938acfd"
+  },
+  "zona41/base/contact#ffffff": {
+   "triangulos": 22,
+   "firma": "5896082476814202c0c4adeabc8c7b25692dfc9ad563e22e15de31d1d66b2343"
+  },
+  "zona41/base/floor#ffffff": {
+   "triangulos": 12,
+   "firma": "d9171eac8f066f41c397c7dab91eba0c61c1e074203d101ec0c2302515eff7e0"
+  },
+  "zona41/base/stone#ffffff": {
+   "triangulos": 72,
+   "firma": "fa394d987a86519c84f461e37529b42f288fa848f9f75b25d976c3b3eb21acef"
+  },
+  "zona41/base/territorio38#ffffff": {
+   "triangulos": 65284,
+   "firma": "759e4fc1e52810c51a50cb968e641c5ff32fa2c90ec9d68ba5bf01fc4f5ee9fc"
+  },
+  "zona41/ceiling/13934664#d4a048": {
+   "triangulos": 1296,
+   "firma": "4533d98400bddc845d3e5ce201bd1da80970d467e3423b19d652ac1f94ef1bfe"
+  },
+  "zona41/ceiling/MeshStandardMaterial#ffffff": {
+   "triangulos": 10536,
+   "firma": "075f649bc4ff9451cbddcb2f07c9175f8dce0c8f86f402caab4d7ef105ed3c8f"
+  },
+  "zona41/ceiling/bronce#e9b968": {
+   "triangulos": 3648,
+   "firma": "6a18e2678fec6f4473fc3a07dfffbe95d8259d799185c1fe592917834bf5357c"
+  },
+  "zona41/ceiling/stone#ffffff": {
+   "triangulos": 864,
+   "firma": "dab98c8877388bfe78e75c44d7957563574ffbdd7e356e9fbf0cb3cb4c961f14"
+  },
+  "zona41/cubierta/MeshStandardMaterial#ffffff": {
+   "triangulos": 60,
+   "firma": "dfa6f9852a76312ba3b809bb978e7bea901890570545a5293e3f05e61f06c86e"
+  },
+  "zona41/cubierta/roof#ffffff": {
+   "triangulos": 24,
+   "firma": "fd1e3ca74ecbf30a7e95f41633c91e1848f16b8126f39b153b049b035d51a6db"
+  },
+  "zona41/detail/13934664#d4a048": {
+   "triangulos": 2592,
+   "firma": "96cc094a4ca41df9c2d8b1e1567c1d8f0ab893498fff85fc88f949cfc6e4670d"
+  },
+  "zona41/grille/MeshStandardMaterial#ffffff": {
+   "triangulos": 12708,
+   "firma": "0bb34b70cd5b22202b34a85a5a969c3708acf6fa044180451ff798b034b09772"
+  },
+  "zona41/grille/bronce#e9b968": {
+   "triangulos": 816,
+   "firma": "0bb51e55ca22a16c80e6bf631e89f46aa2558e6c299fa3efd0f1fd6b1e9f9aa6"
+  },
+  "zona41/inmueble 186047135 detalle/territorio38#ffffff": {
+   "triangulos": 2694,
+   "firma": "e91d126a5fd8aa188d490ec5b227a6636e217e12d4829b3b0ff58ab456e3f3f5"
+  },
+  "zona41/inmueble 186047135 lejano/territorio38#ffffff": {
+   "triangulos": 236,
+   "firma": "4c697bdb2c3d8ad4ec982aacbd18a29718efb15eb2855c5eed10f3179b8cb24d"
+  },
+  "zona41/inmueble 198778964 detalle/territorio38#ffffff": {
+   "triangulos": 6620,
+   "firma": "5befd9efbed32bb94d8bb11dd32cf333200d94d4c3cb4d5171afa1c526cfe541"
+  },
+  "zona41/inmueble 198778964 lejano/territorio38#ffffff": {
+   "triangulos": 988,
+   "firma": "6022015468edc021250af0be6e8084e60b6ef1a0d8f17f775d8a16b9b6370dee"
+  },
+  "zona41/inmueble 198778967 detalle/territorio38#ffffff": {
+   "triangulos": 4153,
+   "firma": "d6e4aadb653630b475ea83e4fd29cc399cc889b60072ec6146052bdc51531c7e"
+  },
+  "zona41/inmueble 198778967 lejano/territorio38#ffffff": {
+   "triangulos": 533,
+   "firma": "611c9b87866a08c26ffc9ee357fd0f639e497249dd3133a6f3f127cf8afc053c"
+  },
+  "zona41/inmueble 198778969 detalle/territorio38#ffffff": {
+   "triangulos": 3267,
+   "firma": "2052e45663274e02bf43ce4828bc15d74cbd956c093760ba3b5521c8a77c0265"
+  },
+  "zona41/inmueble 198778969 lejano/territorio38#ffffff": {
+   "triangulos": 289,
+   "firma": "49684ded44f497c12ddf12f863f0322b47e8b488e1e5d7cbe4af44fe927276fc"
+  },
+  "zona41/inmueble 198778970 detalle/territorio38#ffffff": {
+   "triangulos": 2537,
+   "firma": "d02308eb8e7bf5b24d0e4d2ed6d184cfeef1a7920f82ce78c5f5cbe1e1a109eb"
+  },
+  "zona41/inmueble 198778970 lejano/territorio38#ffffff": {
+   "triangulos": 393,
+   "firma": "2b30d7799a86638fd7aeb5eabac4878a9303e183d6ce4cf3d0a1936fbd18d017"
+  },
+  "zona41/inmueble 198778971 detalle/territorio38#ffffff": {
+   "triangulos": 748,
+   "firma": "3ebf3555fdf35a5bc1658c9c253fc3da402523a13922e073f8e6e45cee1ea11c"
+  },
+  "zona41/inmueble 198778971 lejano/territorio38#ffffff": {
+   "triangulos": 112,
+   "firma": "99df64f86e93d65f13272fb8a4fd1a34e2996eceb48770730b2afb68cbd58b32"
+  },
+  "zona41/inmueble 198778972 detalle/territorio38#ffffff": {
+   "triangulos": 3684,
+   "firma": "1ef1d88feab212472c6e825fdc2531ef42ec6f141724cc0929be2a86dfdc280b"
+  },
+  "zona41/inmueble 198778972 lejano/territorio38#ffffff": {
+   "triangulos": 410,
+   "firma": "2162bbd242d3c924733c506e654d2075cdd5544f766dd08523bd93442f2ee875"
+  },
+  "zona41/inmueble 198778973 detalle/territorio38#ffffff": {
+   "triangulos": 2564,
+   "firma": "bec72c47180037a78bf6ecefd46d8f94d66e8ed1777532054c7350d0f8a65280"
+  },
+  "zona41/inmueble 198778973 lejano/territorio38#ffffff": {
+   "triangulos": 296,
+   "firma": "a64ea280148671107df45ddf492578f2597291970078e1ea17ad7b739e4db2d1"
+  },
+  "zona41/inmueble 198778975 detalle/territorio38#ffffff": {
+   "triangulos": 975,
+   "firma": "b2b680cfbc4df26e0a003f26873b179d9cbccbc550e07914083e88fd07e037d7"
+  },
+  "zona41/inmueble 198778975 lejano/territorio38#ffffff": {
+   "triangulos": 135,
+   "firma": "1f18356592072d963785e506a7c180209a86e24004a0382a1878ea255a867ddc"
+  },
+  "zona41/inmueble 198778979 detalle/territorio38#ffffff": {
+   "triangulos": 1451,
+   "firma": "31369880df2bacbfa8ec76554e5373019758fde7c55acfe864a4d77bf3cda859"
+  },
+  "zona41/inmueble 198778979 lejano/territorio38#ffffff": {
+   "triangulos": 191,
+   "firma": "40a06b2d82283d20017fad83ff4aa0e5fcd0e4209c651140291dcb83f017442c"
+  },
+  "zona41/inmueble 198778981 detalle/territorio38#ffffff": {
+   "triangulos": 5376,
+   "firma": "89d3f42579639f7303ad332ebffe9a8e317320c2d73b52dde3ff25166fed6bf0"
+  },
+  "zona41/inmueble 198778981 lejano/territorio38#ffffff": {
+   "triangulos": 656,
+   "firma": "e8d999e9ab0652d36af6415436cf8b290006e7c1bc03b4a4d972ce9ec2ecc2a2"
+  },
+  "zona41/inmueble 198778982 detalle/territorio38#ffffff": {
+   "triangulos": 4710,
+   "firma": "e638d9041417ca559826f6ed0ce4fa606c28469b80eff39029b2a4589507e3f0"
+  },
+  "zona41/inmueble 198778982 lejano/territorio38#ffffff": {
+   "triangulos": 578,
+   "firma": "dc8f1878d3ae2d6af72486ec66973270437e1bb5d054b7f6b31aeaa67cf9bdb1"
+  },
+  "zona41/inmueble 206389379 detalle/territorio38#ffffff": {
+   "triangulos": 1856,
+   "firma": "a404525425959f6c350f77c989ee8bd595817e84e83366a23db84ff69774b070"
+  },
+  "zona41/inmueble 206389379 lejano/territorio38#ffffff": {
+   "triangulos": 248,
+   "firma": "333696908fda7698e25d22ff26b5a15af0650efad70598ab1a71da6d27aec17c"
+  },
+  "zona41/inmueble 219485064 detalle/territorio38#ffffff": {
+   "triangulos": 426,
+   "firma": "bbad966c2f8413d79368ca1438e384f68f4ff689d5a6d2b7c8d7d0638038a3d9"
+  },
+  "zona41/inmueble 219485064 lejano/territorio38#ffffff": {
+   "triangulos": 64,
+   "firma": "c4d77df821fcf5b4ae0f64305d9376f79741f73591ddeca0d5db84aca1ed5f9d"
+  },
+  "zona41/inmueble 237997679 detalle/territorio38#ffffff": {
+   "triangulos": 1718,
+   "firma": "03f4c4d120ff017d8eea5165e6fc591a3277fe1614734e396afba8d21b97ff6c"
+  },
+  "zona41/inmueble 237997679 lejano/territorio38#ffffff": {
+   "triangulos": 210,
+   "firma": "1bc078b827131019a155572d62a022f134a1c7bbb790390fba4805af1162f3b9"
+  },
+  "zona41/inmueble 237997689 detalle/territorio38#ffffff": {
+   "triangulos": 1154,
+   "firma": "9ca6a1bf2e91c63cf56188bf2de6b771f9d88a6420fcdfbe5683973ac2226a70"
+  },
+  "zona41/inmueble 237997689 lejano/territorio38#ffffff": {
+   "triangulos": 186,
+   "firma": "1e23668db09ebfb36cd27e0a2e89a4c43089cd5795fcd3816fd0a05dda1579f4"
+  },
+  "zona41/inmueble 237997691 detalle/territorio38#ffffff": {
+   "triangulos": 1210,
+   "firma": "737d2005aef741b8029cdfe111d39e76847cd99b010a2bfb95cf7b0167599f3b"
+  },
+  "zona41/inmueble 237997691 lejano/territorio38#ffffff": {
+   "triangulos": 108,
+   "firma": "4af1eb50e377653226076ccc8956701db915f8fd8160458a75864f419dc0223e"
+  },
+  "zona41/inmueble 327488758 detalle/territorio38#ffffff": {
+   "triangulos": 358,
+   "firma": "e9cdfb76700b4c18fcdf157c252f83f76d79d7590b9d9b987dbf7e7ec5417e55"
+  },
+  "zona41/inmueble 327488758 lejano/territorio38#ffffff": {
+   "triangulos": 32,
+   "firma": "5839060600bd8837fb314c5408c643e2394c007aa6ff741ed89af075e519734a"
+  },
+  "zona41/inmueble 90000000001 detalle/territorio38#ffffff": {
+   "triangulos": 681,
+   "firma": "173e999803ccf53a19d0a78ea798a966c6f8616d054599223527091746b77308"
+  },
+  "zona41/inmueble 90000000001 lejano/territorio38#ffffff": {
+   "triangulos": 69,
+   "firma": "d225e119ee6d848cc90be50d67178a87c0da5a33a4b708da9c1a9dbe13218d18"
+  },
+  "zona41/inmueble 90000000002 detalle/territorio38#ffffff": {
+   "triangulos": 1102,
+   "firma": "d19d9b2e594b55397c34724e73c509b30d3d8fe2b2f121d54a2a6789862d4431"
+  },
+  "zona41/inmueble 90000000002 lejano/territorio38#ffffff": {
+   "triangulos": 148,
+   "firma": "d19fdbbe10cfce4a27de585ae36e457597f8d2c201b05cedc366b770367a5676"
+  },
+  "zona41/inmueble 90000000003 detalle/territorio38#ffffff": {
+   "triangulos": 912,
+   "firma": "f7fc747b02f434b27189e1b618e95fa39daa27b38ba1d28a54640839d9a21866"
+  },
+  "zona41/inmueble 90000000003 lejano/territorio38#ffffff": {
+   "triangulos": 96,
+   "firma": "5dadabba5afc089794ceb199c2979a98b9f9b458e1f95f0aef1199bcaad52208"
+  },
+  "zona41/inside/MeshStandardMaterial#ffffff": {
+   "triangulos": 10428,
+   "firma": "46e22840449680acae66771e456a08bbbef7e920f7e29a589fd353f52a6b167a"
+  },
+  "zona41/inside/bronce#e9b968": {
+   "triangulos": 32936,
+   "firma": "698f2c032421dcc19b3496ab3c4c2371862f5fe56da2f92654e365bff80068cd"
+  },
+  "zona41/inside/contact#ffffff": {
+   "triangulos": 42,
+   "firma": "9f6a8293461f364b45dbf93a01d22523797fe8b6ace648a0a4125a61fa65435f"
+  },
+  "zona41/inside/glow#ffe6bf": {
+   "triangulos": 2080,
+   "firma": "144168fc86c43a44f399e8037a79a9726acb91e0fc3612f3597fddb686d9c0d4"
+  },
+  "zona41/inside/nogal#935333": {
+   "triangulos": 84,
+   "firma": "8b583b7b453577ac040804de857cb5c4c23c874f7b1cd4c06be55c571652bb5e"
+  },
+  "zona41/inside/sillar#dce5f1": {
+   "triangulos": 1740,
+   "firma": "2a7dbf449293dcbddafa0a849b54c47af9ca0f341658fcf04407f0374af7986d"
+  },
+  "zona41/inside/stone#ffffff": {
+   "triangulos": 72,
+   "firma": "75bb5a551d30cf93ec98b8406bd02456651e96424b2a8dda7ec20e477880da07"
+  },
+  "zona41/inside/walk#ffffff": {
+   "triangulos": 36,
+   "firma": "e0a0bad11c963ee1a32cab90a0347104bf43b2d83539e95de8d5346fd7854199"
+  },
+  "zona41/nave/MeshStandardMaterial#ffffff": {
+   "triangulos": 10596,
+   "firma": "32ffd9f8de6188873c978866cd3f2e981bdd42ed505280891a2b128f10b9e1b6"
+  },
+  "zona41/nave/nogal#935333": {
+   "triangulos": 1560,
+   "firma": "15bb7e384b8a57f2d4b95cfa9d3b0954b65347ca23ef4e68093d9773976a1e60"
+  },
+  "zona41/nave/sillar#dce5f1": {
+   "triangulos": 240,
+   "firma": "8513d39c5fcaa30dd757fb4c4a1a7440c1974539d565b8ca0dfe818036c64fe0"
+  },
+  "zona41/ribs/11703922#b29672": {
+   "triangulos": 48,
+   "firma": "c598258ed03e506f9d52986f8b559c2b1aee4ec663ef50201da5a06d73a641cc"
+  },
+  "zona41/ribs/stone#ffffff": {
+   "triangulos": 48,
+   "firma": "fd67b6b176b7f1030cb8a1cb7e7c969563881021c18e594d8e294f37fa4244bc"
+  },
+  "zona41/shell/10123079#9a7747": {
+   "triangulos": 288,
+   "firma": "7641d5ca43a6a66b844e333537792668bda8b71c8eec01eb8ceb0ca829d4206e"
+  },
+  "zona41/shell/13934664#d4a048": {
+   "triangulos": 672,
+   "firma": "c2fb72877a1d7fc44081aeaa27ebcae0379a6cfc51ac163ddccf2bfff925e892"
+  },
+  "zona41/shell/MeshStandardMaterial#ffffff": {
+   "triangulos": 37792,
+   "firma": "937cf948d12c69ab5c15571a1198b26e79e4f24897e0a6dbc8805a63dcdaa896"
+  },
+  "zona41/shell/stone#ffffff": {
+   "triangulos": 280,
+   "firma": "08b22b3fd69be048c5f076d97a5ca6fa15d62fc43a889da88cc8a618d9792013"
+  },
+  "zona41/streets/MeshStandardMaterial#ffffff": {
+   "triangulos": 2860,
+   "firma": "c4cbcee067336f528e8d5dd37bb4f46d8d350fae22fb69c143bbbaa0d6c09a7d"
+  },
+  "zona41/streets/glass#233440": {
+   "triangulos": 220,
+   "firma": "272045ad7b6174baacf7c98f8b3518d7864d9b8692b212b56850b65183bcc0be"
+  },
+  "zona41/terrain/grass#ffffff": {
+   "triangulos": 8892,
+   "firma": "973f39c9f06af0fdf3ee83e3ad80fa9b3b6a7498687ba526ece9c4d83a14ec19"
+  },
+  "zona41/town/MeshStandardMaterial#ffffff": {
+   "triangulos": 2880,
+   "firma": "210ffc23065cd272da038a5f05496860fd0da3bb0e4d1d3d8080244fac21ea57"
+  }
+ },
+ "archivos": {
+  "capilla.js": "45300d5c52cec55b520a2b45f215b7190ab191640c547a1b0e1111f8913f8ff1",
+  "model.js": "ba593d84e56639ba46cf2144c7927bc27876ce52572e18fbe35f65e1327169db",
+  "barrio.js": "c6e052b3d5b98bb53d10aa8bff5f04e6274ca97c744ab61f6c00d0c38318b49a",
+  "manzanas.json": "de2e7c26d7307a1e6fb573574749f1800b668ab6dc21ff4df1175debeff859dc",
+  "tramos.js": "1fa1d25ded0cf39f74ca77bcfdad80cdcadb9e2904c3b57c8bd880b07f867131",
+  "tramos.json": "8ea56e209f89a85464463a49cd9b85095bc08187852a91ce756c7fb339ac9c1f",
+  "jardin.js": "844631c63013a66839fadcff89c86c5a45d1126a74464ad7fbf138d87a6aef91",
+  "jardinesP0.json": "a372a12ec4df07391370c3a3336b78a0ed30aa681f92e56d54cf158083431d22",
+  "landro.js": "8e8fe41947ea0f40e5d9e8211aa424d3fba2b8c427d45ff1712d8343d8c6c5bc",
+  "ponte0.json": "f2af4518f3d22d9974d5868cd864cc12760e9f0d65956273db57a3388efb20ae",
+  "ponte1.json": "429499d1d8ed12b311fafdb057e5f0791a6e2014fbf86e3657bfa543fdb5983c",
+  "puente29.mjs": "47f4990f60239e88ee98ddf4c2663d3ae7fba20fa56ae20a861e49a4a0056448",
+  "urbano25.js": "0cb3518ca502f9a635eb4bcafa138a767862062b8b5ff41d0af6436a741efb9b",
+  "exterior.js": "acefdaa3ec1255e279aea255301eb42fb45f90385a1707e080386207ca90d536",
+  "paseo12.json": "f9e66205b273640afe8fc43cd32bb60db77d1aa382d35d660645bd20eaba6899",
+  "entorno291.js": "5b50b10aad7b93e844bfcd8779df261633abc2d6b385fb124f394e0598e15bee",
+  "rasantes292.mjs": "658783043b863dea7adaedc8bdb4421d6cac20b8bb68e1e0e5b28d6e5c37f3e5",
+  "margen292.js": "7b09480e6bd21ef4a694b2b0fd387767a8608d167db3018115c5de2e19b1d4a8",
+  "altimetria_nucleo.mjs": "6ef9379565a09dab53c710e3ec0f691eb19bab7f63dacc62a0d4a1a93ddce639",
+  "altimetria/terreno.bin": "99da79a3b2cd119ce6c25bbd7ad0fe9417fe0ce23df3c2fa484eb8bd074578bc",
+  "tejados.js": "8cd8c215ad9693a461dfb36a7bf7ef40b7a2f7c9199ab86a5663e4cf898bab96",
+  "interior33.js": "4a9f1d3f8ba927e520f67607166b99a0435f6c74e9ab5f969bc4beed9b0b4ae4",
+  "litoral368.mjs": "e2ed52dac3c9fc6113cf6a821c4e598a434893204d36507bf498abb903e9b839"
+ }
+}

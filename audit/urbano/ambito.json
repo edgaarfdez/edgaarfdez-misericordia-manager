@@ -255,5 +255,23 @@
    "urban.js",
    "world.js"
   ]
+ },
+ "autorizado42": {
+  "nota": "Operación Viveiro Real, fase II (24-12-2026): puente, accesos, jardines, muelle y avenida. En la orilla de la Misericordia solo cambian el tono del asfalto del lote base y el relieve lejano.",
+  "objetos": [
+   "Paso_inferior_Ponte/territorio38#ffffff",
+   "Ponte_Misericordia/territorio38#ffffff",
+   "base/territorio38#ffffff",
+   "zona41/base/territorio38#ffffff",
+   "Horizonte_IGN/MeshStandardMaterial#ffffff",
+   "zona41/Horizonte_IGN/MeshStandardMaterial#ffffff",
+   "Viveiro_fase2/territorio38#ffffff"
+  ],
+  "archivos": [
+   "tramos.js",
+   "landro.js",
+   "urbano25.js",
+   "entorno291.js"
+  ]
  }
 }
