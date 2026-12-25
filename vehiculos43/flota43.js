@@ -9,7 +9,7 @@ export function crearFlota(){
  const formas={}
  for(const [id,[o,nv,ni]] of donde)formas['v43'+id]=()=>{
   const trozo=(a,l)=>z.slice(a,a+l).buffer,d=new Int16Array(trozo(o,nv*6)),p=new Float32Array(nv*3),s=[0,0,0]
-  for(let i=0;i<d.length;i++)p[i]=(s[i%3]+=d[i])/5e3
+  for(let i=0;i<d.length;i++)p[i]=(s[i%3]+=d[i])/4e3
   const g=new T.BufferGeometry();let q=o+nv*6
   g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(trozo(q,nv*3)),3,true));q+=nv*3
   g.setAttribute('pinta43',new T.BufferAttribute(new Uint8Array(trozo(q,nv*3)),3,true));q+=nv*3

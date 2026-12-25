@@ -870,7 +870,7 @@ export function mobiliario26(b){const B=b.block
     // El nodo OSM indica el cruce. Situar el soporte fuera del eje y del paso de peatones.
     const lateral=id==='1227767482'&&type==='traffic_signals'
     const [x,z]=signals[id] || (lateral?[-53.46,300.72]:[roadX,roadZ])
-    if(furniture.has(id)||id==='1840285245'||id==='2304997265'||enFase2(x,z)||type==='bench'&&(!fueraExplanada(x,z)||enPlaza(x,z)))continue   // 0.25.0: recolocados sobre la rampa del muelle (urbano25.js)
+    if(furniture.has(id)||id==='1840285245'||lateral||id==='2304997265'||enFase2(x,z)||type==='bench'&&(!fueraExplanada(x,z)||enPlaza(x,z)))continue   // 0.25.0: recolocados sobre la rampa del muelle (urbano25.js)
     const y=H(z),B=b.block
     if(type==='bench'){
       for(const dx of [-.65,.65]) B(x+dx,y-.16,z,.1,.59,.4,iron)

@@ -7,8 +7,10 @@ import {revestir} from './grafico/revestir'
 import {crearLente} from './grafico/camara'
 import {crearTercera} from './mise41/tercera'
 import {enlace41} from './mise41/enlace'
+import {farolas38} from './fachadas35.js'
 import {enlace43} from './vehiculos43/enlace.js'
 import {crearFlota} from './vehiculos43/flota43.js'
+import {crearInfra} from './vehiculos43/infra43.js'
 import {puntos41,lugar41} from './mise41/puntos'
 import {ambiente} from './ambiente31'
 import {lluvia} from './grafico/lluvia'
@@ -171,7 +173,8 @@ export function world(canvas, onSelect, marker) {
     now = { ...goal },
     ray = new T.Raycaster();
   // Consola de captura y diagnóstico: solo con #captura en la dirección
-  if(/captura|medir/.test(location.hash))window.__cap={T,scene,renderer,camera,get activa(){return activa},modo:m=>{modoCamara=m},goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake,ojo:p=>{ojo41=p;wake()},get tercera(){return tercera},get vida(){return peaton}}
+  enlace43.infra=crearInfra(enlace43.flota);scene.add(enlace43.infra.grupo)
+  if(/captura|medir/.test(location.hash))window.__cap={T,scene,renderer,camera,get activa(){return activa},modo:m=>{modoCamara=m},goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake,ojo:p=>{ojo41=p;wake()},get tercera(){return tercera},get vida(){return peaton},farolas:farolas38}
   function resize() {
     width = innerWidth;
     height = innerHeight;

@@ -16,7 +16,7 @@ function lee(f){
 const vacia=()=>({p:[],n:[],c:[],m:[],i:[]})
 function suma(d,pos,nor,ind,M,color,extra){
  const b=d.p.length/3,v=new T.Vector3(),N=new T.Matrix3().getNormalMatrix(M)
- for(let k=0;k<pos.length;k+=3){v.set(pos[k],pos[k+1],pos[k+2]).applyMatrix4(M);d.p.push(Math.round(v.x*5e3),Math.round(v.y*5e3),Math.round(v.z*5e3));v.set(nor[k],nor[k+1],nor[k+2]).applyMatrix3(N).normalize();d.n.push(Math.round(v.x*127),Math.round(v.y*127),Math.round(v.z*127));d.c.push(...color);d.m.push(...extra)}
+ for(let k=0;k<pos.length;k+=3){v.set(pos[k],pos[k+1],pos[k+2]).applyMatrix4(M);d.p.push(Math.round(v.x*4e3),Math.round(v.y*4e3),Math.round(v.z*4e3));v.set(nor[k],nor[k+1],nor[k+2]).applyMatrix3(N).normalize();d.n.push(Math.round(v.x*127),Math.round(v.y*127),Math.round(v.z*127));d.c.push(...color);d.m.push(...extra)}
  for(const i of ind)d.i.push(b+i)
 }
 const indice=[],trozos=[];let total=0
@@ -49,6 +49,16 @@ for(const modelo of ['T01','F01','M01'])for(const [k,lod] of Object.entries(NIVE
  for(const i of j.scenes[j.scene||0].nodes)anda(i,new T.Matrix4(),null)
  for(const s in D)guarda(`${modelo}${k}_${s}`,D[s])
  if(modelo==='M01'){guarda(`M01${k}_rd`,R.RUEDA_D);guarda(`M01${k}_rt`,R.RUEDA_T)}else guarda(`${modelo}${k}_rueda`,R.RUEDA_DI)
+}
+// Piezas del kit de infraestructura viaria que coloca infra43.js
+for(const n of ['SEM_VEHICULO','SEM_PEATON','FAROLA_BACULO','CONTENEDOR_VERDE','CONTENEDOR_AMARILLO','REGISTRO']){
+ const {j,dato}=lee(`infraestructura-viaria/glb/kit/${n}.glb`),fijo=vacia(),luces={}
+ const anda=(i,M)=>{const o=j.nodes[i],W=M.clone().multiply(new T.Matrix4().compose(new T.Vector3(...o.translation||[0,0,0]),new T.Quaternion(...o.rotation||[0,0,0,1]),new T.Vector3(...o.scale||[1,1,1])))
+  if(o.mesh!==undefined)for(const q of j.meshes[o.mesh].primitives){const m=j.materials[q.material],r=m.pbrMetallicRoughness||{},f=r.baseColorFactor||[1,1,1],pos=dato(q.attributes.POSITION),nor=dato(q.attributes.NORMAL),ind=dato(q.indices)
+   suma(fijo,pos,nor,ind,W,f.slice(0,3).map(lineal),[0,Math.round(255*(r.roughnessFactor??1)),Math.round(255*Math.min(.6,r.metallicFactor??1)),0])
+   if(/^LUZ_/.test(m.name))suma(luces[m.name]??=vacia(),pos,nor,ind,W,[255,255,255],[0,255,0,0])}
+  for(const c of o.children||[])anda(c,W)}
+ for(const i of j.scenes[0].nodes)anda(i,new T.Matrix4());guarda('K'+n,fijo);for(const l in luces)guarda(`K${n}_${l}`,luces[l])
 }
 const cab=Buffer.from(JSON.stringify({indice,ruedas,medidas:{T01:[1.77,1.46,4.083],F01:[1.93,1.97,5.094],M01:[.8,1.284,2.05]},radios:{T01:.317,F01:.338}})),n=Buffer.alloc(4);n.writeUInt32LE(cab.length)
 const z=deflateSync(Buffer.concat([n,cab,...trozos]),{level:9});fs.writeFileSync('vehiculos43/flota43.bin',z);console.log('total',total,'triángulos ·',(z.length/1024).toFixed(0),'KB')
