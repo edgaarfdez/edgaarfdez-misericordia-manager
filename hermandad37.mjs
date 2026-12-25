@@ -42,6 +42,10 @@ export function migrar37(s){
   if(bien)exigir(a.fin===s.inventory.some(b=>b.id==='pedido'+a.id))
  }
  if(m.plan)exigir(Array.isArray(m.plan.equipo)&&m.plan.equipo.every(i=>ids.has(i))&&s.inventory.some(a=>a.id===m.plan.trono))
+ if(m.plan&&m.plan.equipo.some(i=>!m.socios.some(a=>a.id===i&&a.puesto===1))){
+  m.plan=null
+  aviso(s,'Procesiones','Turno cancelado: hay portadores que ya no están disponibles')
+ }
  exigir(reserva(s)<=balance(s)&&s.inventory.length+m.citas.filter(a=>a.pedido&&!a.fin).length<=24)
 }
 export function vincular(s,gente){
@@ -73,9 +77,16 @@ export function conciliar(s,prev){
 }
 function baja(s,a){
  const m=s.hermandad
+ cancelarPlan(s,a.id)
  m.socios.splice(m.socios.indexOf(a),1)
  m.bajas.push({...a,salida:s.year})
  for(const k of Object.keys(m.responsables))if(m.responsables[k]===a.id)delete m.responsables[k]
+}
+function cancelarPlan(s,id){
+ if(s.hermandad.plan?.equipo.includes(id)){
+  s.hermandad.plan=null
+  aviso(s,'Procesiones','Turno cancelado: hay portadores que ya no están disponibles')
+ }
 }
 function aviso(s,tipo,texto){
  s.hermandad.avisos.unshift({id:s.nextId++,tipo,texto,fecha:ahora(s),leido:false})
@@ -113,7 +124,7 @@ export function gestionar37(prev,c){
   case 'alta':alta(s);s.members++;s.peak=Math.max(s.peak,s.members);break
   case 'baja':exigir(socio&&s.members>1);baja(s,socio);s.members--;break
   case 'cargo':exigir(socio&&areas.includes(c.area));m.responsables[c.area]=socio.id;break
-  case 'puesto':exigir(socio&&puestos[c.puesto]);socio.puesto=c.puesto;break
+  case 'puesto':exigir(socio&&puestos[c.puesto]);if(c.puesto!==1)cancelarPlan(s,socio.id);socio.puesto=c.puesto;break
   case 'leer':for(const a of m.avisos)a.leido=true;break
   case 'cita':{
    const b=CATALOG.find(b=>b.id===c.tipo),a=actos[c.tipo]
@@ -155,3 +166,4 @@ export function gestionar37(prev,c){
  s.revision++;s.log.push({...c,week:s.week,year:s.year})
  return s
 }
+
