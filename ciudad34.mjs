@@ -86,13 +86,16 @@ export function avanzar(s,delta){
  if(s.hermandad?.citas.length)procesar37(s)
  if(j.fin)c.vel=0
  if(j.d!==Math.floor(prev/1440)&&c.ensayo!==null&&c.min-c.ensayo>400)c.ensayo=null
- j.agenda.forEach((a,i)=>{
-  const h=j.d*1440+a.inicio+60
-  const id=j.d*7+i
-  if(prev<h&&c.min>=h&&!c.ejecutadas.includes(id)){
-   reunion(c.grupos[i],i,j.d,j.conjunta);c.ejecutadas.push(id)
-  }
- })
+ for(let d=Math.floor(prev/1440);d<=j.d;d++){
+  const dia=d===j.d?j:jornada({...s,ciudad:{...c,min:d*1440}})
+  dia.agenda.map((a,i)=>({a,i})).sort((x,y)=>x.a.inicio-y.a.inicio).forEach(({a,i})=>{
+   const h=d*1440+a.inicio+60
+   const id=d*7+i
+   if(prev<h&&c.min>=h&&!c.ejecutadas.includes(id)){
+    reunion(c.grupos[i],i,d,dia.conjunta);c.ejecutadas.push(id)
+   }
+  })
+ }
  return j
 }
 // Resolver las citas aún pendientes antes de cerrar manualmente la semana económica.
@@ -145,3 +148,4 @@ export function abierto(id,j){
  if(id==='concello')return d>0&&d<6&&h>=9&&h<14
  return h>=8&&h<21
 }
+
