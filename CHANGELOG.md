@@ -1,3 +1,9 @@
+# Juego integrado · 25 de diciembre de 2026
+
+Rama `claude/juego-integrado`: Viveiro Humano unido a la rama maestra 0.38.2-alpha.1 y HTML recompilado. Protagonista nuevo con salto, agacharse, gestos y asiento.
+
+---
+
 # Operación Viveiro Real · fase II · rama gráfica, sin versión
 
 Rama `claude/assets/viveiro-real-fase2`. Puente, Porta de Carlos V, Noriega Varela, conservatorio, avenida, puerto y Praza Maior. Documentación en `docs-viveiro-fase2/`.

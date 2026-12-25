@@ -1,6 +1,10 @@
 # Juego integrado · 25 de diciembre de 2026
 
-Rama `claude/juego-integrado`: une `claude/viveiro-fluido` (gráficos, orilla de la Misericordia, tercera persona y optimización) y `claude/assets/viveiro-real-fase2`. Es la versión más completa del juego. `main` y las ramas de Astra no se han tocado. Sin repetir tras la unión: regresión gráfica completa y `npm run medir`.
+Rama `claude/juego-integrado`: parte de `integracion/maestra-astra-claude` (8927320, versión 0.38.2-alpha.1, con la rasante peatonal del puente) y añade `claude/assets/viveiro-humano` (18fb2cc). Reúne así Viveiro Fluido, Viveiro Real fase II, Misericordia Real y Viveiro Humano. Es la versión más completa del juego. `Misericordia.html` está recompilado. `main`, la rama de recuperación y las ramas de Astra no se han tocado.
+
+Comprobado tras la unión, sin tarjeta gráfica: `npm test` 162/162, urbanas 10/10, regresión gráfica sin fallos, 83/83 tramos a pie sin atascos, 16/16 comprobaciones del cuerpo del protagonista, presupuesto de rendimiento cumplido y prueba guiada sin errores.
+
+Sin comprobar: rendimiento de esta unión en un equipo real (las cifras del Mac M3 son de `claude/viveiro-fluido`). Los diez gestos de la Cofradía son provisionales y no son accesibles en el juego. La fase 4 de la capilla no está incluida: espera el visto bueno de Edgar.
 
 ---
 
