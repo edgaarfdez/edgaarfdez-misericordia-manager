@@ -41,7 +41,7 @@ import {
 } from "lucide";
 import { balance, CATALOG, CATEGORIES } from "./engine.mjs";
 import { fresh, events, play, verify } from "./simulation.mjs";
-import { commit, recover } from "./store";
+import { commit, recover, copiaGuardada } from "./store";
 import { audio, ring, volumes, adjust } from "./sound";
 import { world } from "./world";
 const $ = (q) => document.querySelector(q),
@@ -294,8 +294,7 @@ function persistir(){
  try{game?.vida?.instantanea();commit(state,recoverCopia())}catch{saveError()}
 }
 function recoverCopia(){
- const raw=localStorage.getItem('mm.v02.career')
- return raw?JSON.parse(raw):null
+ return copiaGuardada()
 }
 function enter(m) {
  if(m&&!home)persistir()
@@ -1294,3 +1293,4 @@ try {
   menu.textContent =
     "No se pudo iniciar WebGL 2. Abre el archivo en un navegador con aceleración gráfica.";
 }
+
