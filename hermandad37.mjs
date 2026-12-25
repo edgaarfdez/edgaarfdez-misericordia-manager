@@ -12,6 +12,7 @@ const exigir=b=>{if(!b)throw Error('gestión')}
 const limitar=n=>Math.min(100,Math.max(0,n))
 export const ahora=s=>Date.UTC(s.year,0,1+7*(s.week-1))/60000+s.ciudad.min
 export const reserva=s=>s.hermandad.citas.reduce((n,a)=>n+(a.fin?0:a.coste),0)
+export const proximaCuota=(s,a)=>a.pago===s.year||s.collections.includes(s.year)?s.year+1:s.year
 function alta(s){
  const m=s.hermandad,id=++m.serie
  m.socios.push({id,desde:s.year,edad:18+id*17%60,nombre:nombres[id%15]+' '+apellidos[Math.floor(id/15)%16]+' '+apellidos[Math.floor(id/240)%16],
