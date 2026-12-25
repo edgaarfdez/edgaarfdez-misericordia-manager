@@ -28,3 +28,9 @@ test('El modelo respeta el ancho y largo que usa el tráfico; bomberos, ciclomot
  for(const c of ['bomberos','ciclomotor','bicicleta','autobús'])assert(!usa(c).some(a=>/^v43/.test(a[0])),c)
  assert(usa('turismo',{freno:true}).some(a=>/trasera/.test(a[0]))&&usa('turismo',{intermitente:1}).some(a=>/inter_I/.test(a[0])))
 })
+import {losa43,cubre43,asiento43} from '../fase2/estribo43.mjs'
+import {asiento40} from '../real/calzada40.js'
+test('El estribo este es continuo, sin escalones ni rampas de más del 25 %, y solo corrige a los peatones',()=>{
+ for(let z=489.85;z<497;z+=.05){assert(Math.abs(losa43(z+.05)-losa43(z))/.05<.25,'pendiente en '+z);assert(cubre43(-70.9,z));assert.equal(asiento40({v:2,s:1},-70.9,z)===asiento43(-70.9,z)&&asiento43(-70.9,z)!==0,false)}
+ assert.equal(asiento40({},-70.9,489),0);assert.equal(asiento40({},-60.9,493)===asiento43(-60.9,493),true)
+})

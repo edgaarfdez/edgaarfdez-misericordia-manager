@@ -39,8 +39,9 @@ test('Misericordia y puente idénticos a la referencia, salvo la arquitectura au
  const quita=(o,f)=>Object.fromEntries(Object.entries(o).filter(([k])=>!f(k)))
  assert.deepEqual(quita(b.objetos,libre),quita(a.objetos,libre))
  // 0.38.3: la única diferencia con la fase II es la baja del poste genérico de semáforo (tres cajas, 30 triángulos), sustituido por vehiculos43/infra43.js.
- const f2=JSON.parse(readFileSync('audit/urbano/protegida42.json')).objetos,POSTE='zona41/base/territorio38#ffffff',sinPoste=quita(b.objetos,k=>k===POSTE)
- assert.deepEqual(sinPoste,quita(f2,k=>k===POSTE));assert.deepEqual(b.objetos[POSTE],{firma:'6a8efb0a3688c732bb1c5c59fb4e6533ef7ac7c10379027b755dc3ad8868380b',triangulos:f2[POSTE].triangulos-30})
+ // Y la acera que faltaba en el estribo este (fase2/estribo43.mjs), 52 triángulos en el lote de la fase II.
+ const f2=JSON.parse(readFileSync('audit/urbano/protegida42.json')).objetos,POSTE='zona41/base/territorio38#ffffff',ACERA='zona40/Viveiro_fase2/territorio38#ffffff',cambia=k=>k===POSTE||k===ACERA
+ assert.deepEqual(quita(b.objetos,cambia),quita(f2,cambia));assert.deepEqual(b.objetos[ACERA],{firma:'8b96642a96034f0d276ffbe304030126277f43fe1b276505e41ea4f59f2efa34',triangulos:f2[ACERA].triangulos+52});assert.deepEqual(b.objetos[POSTE],{firma:'6a8efb0a3688c732bb1c5c59fb4e6533ef7ac7c10379027b755dc3ad8868380b',triangulos:f2[POSTE].triangulos-30})
  const h=JSON.parse(readFileSync('audit/urbano/protegida.json')).archivos,ref=JSON.parse(readFileSync('audit/grafico38/protegida.json'))
  for(const k in h)if(!ref.archivosConCambioGrafico.includes(k)&&!si.archivos.includes(k)&&!si40.archivos.includes(k)&&!si41.archivos.includes(k)&&!si42.archivos.includes(k))assert.equal(createHash('sha256').update(readFileSync(k)).digest('hex'),h[k],k)
 })
