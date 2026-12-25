@@ -1,3 +1,4 @@
+import {enlace43} from './vehiculos43/enlace.js'
 // Posturas orientadas a +Z. Un paso integra velocidad, longitud de pierna y
 // cadencia. La posición, el destino y el contacto social proceden de la IA.
 const pi=Math.PI,sin=Math.sin,cos=Math.cos
@@ -161,8 +162,11 @@ export function vehiculo35(api,a,j,reloj,lod,anim){
   return
  }
  const base=pinturas[((a.color||0)+id*3)%pinturas.length]
- if(dosRuedas){moto(api,a,id,noche,bici,base,lod);return}
+ const flota=lod<2&&enlace43.flota
+ if(dosRuedas){moto(api,a,id,noche,bici,base,lod,tipo==='moto'&&flota);return}
  const [ancho,largo,alto,c=base]=cotas[tipo]||cotas.turismo
+ // Bomberos conserva su carrozado con persianas: el furgón modelado no lo tiene.
+ if(flota&&tipo!=='bomberos'){modelo43(flota,api,a,alto>1.8?'F01':'T01',[ancho,alto,largo],c,tipo,lod,noche,reloj);return}
  const w=ancho/2,d=largo/2,altoChasis=alto>1.8?.946:alto*.56
  if(a.puerta){
   const ang=a.puerta*1.12,x=-w-.49*sin(ang),z=.81-.49*cos(ang)
@@ -248,12 +252,52 @@ export function vehiculo35(api,a,j,reloj,lod,anim){
  }
 }
 
-function moto({poner,unir},a,id,noche,bici,c,lod){
+// Coche o furgoneta del paquete Nueva Generación, ajustado a las medidas que ya usa la simulación.
+function nivel43(a,lod){return lod?'c':Math.hypot(a.p.x-enlace43.x,a.p.z-enlace43.z)<enlace43.cerca?'a':'b'}
+function modelo43(flota,{poner},a,m,[ancho,alto,largo],c,tipo,lod,noche,reloj){
+ const k='v43'+m+nivel43(a,lod)+'_',M=flota.medidas[m],x=ancho/M[0],y=alto/M[1],z=largo/M[2],w=ancho/2,caja=m==='F01'
+ const frena=a.freno||a.atras
+ poner('sombra',0,0,.022,0,ancho*1.27,1,largo*1.14)
+ poner(k+'cuerpo',c,0,0,0,x,y,z)
+ const e=(y+z)/2,r=flota.radios[m]*e,giro=a.volante||0
+ for(const n in flota.ruedas[m]){
+  const p=flota.ruedas[m][n],l=p[0]>0?1:-1
+  poner(k+'rueda',0,p[0]*x,r,p[2]*z,x,e,e,l*a.s/r,(l>0?0:pi)+(/_D.$/.test(n)?giro:0))
+ }
+ if(noche)poner(k+'cruce',0xfff5dc,0,0,0,x,y,z)
+ if(lod){if(frena||noche)for(const l of dos)poner('faro',frena?rojo:0xeb311f,l*w*.72,.72*y,-largo*.496,.2,.13,.03)}
+ else if(frena||noche)poner(k+'trasera',frena?rojo:0xb3261a,0,0,0,x,y,z)
+ if(!lod&&a.intermitente&&reloj%1<.52)poner(k+(a.intermitente>0?'inter_I':'inter_D'),naranja,0,0,0,x,y,z)
+ if(a.puerta){
+  const g=a.puerta*1.12,px=-w-.49*sin(g),pz=.81-.49*cos(g)
+  poner('caja',c,px,.62,pz,.072,.63,.98,0,g);poner('caja',0x385563,px,1.12,pz,.051,.37,.98,0,g)
+ }
+ // Distintivos de servicio genéricos, los mismos que ya llevaban
+ const franja=tipo==='policía'?marfil:tipo==='ambulancia'?0xbee637:null
+ if(franja)for(const l of dos)poner('caja',franja,l*w*1.001,(caja?.60:.50)*y,0,.018,.13,largo*.52)
+ if(tipo==='taxi')poner('faro',0xf3da67,0,alto+.06,-.12*largo,.413,.12,.2)
+ if(tipo==='policía'||tipo==='ambulancia'||tipo==='mantenimiento'){
+  const zz=caja?.12*largo:-.1*largo
+  poner('caja',carbon,0,alto+.03,zz,1.02,.07,.18)
+  for(const l of dos){
+   const activo=a.urgente&&sin(reloj*15)*l>0,azul=tipo!=='mantenimiento'
+   poner(activo?'faro':'caja',azul?(activo?0x48d9ff:0x183365):naranja,l*.36,alto+.12,zz,.3,.11,.17)
+  }
+ }
+}
+
+function moto({poner,unir},a,id,noche,bici,c,lod,flota){
  const ciclomotor=a.tipo==='ciclomotor',r=bici?.334:ciclomotor?.249:.312,eje=bici?.547:.683
  const paso=bici?a.s*1.93:0
  const chaqueta=abrigos[id%abrigos.length],piel=pieles[id%pieles.length],pantalon=vaqueros[id%7]
  poner('sombra',0,0,.014,0,.628,1,1.92)
- for(const l of dos){
+ if(flota){
+  const k='v43M01'+nivel43(a,lod)+'_',R=flota.ruedas.M01
+  poner(k+'cuerpo',c,0,0,0,1,1,1)
+  poner(k+'rd',0,...R.RUEDA_D,1,1,1,a.s/R.RUEDA_D[1]);poner(k+'rt',0,...R.RUEDA_T,1,1,1,a.s/R.RUEDA_T[1])
+  if(noche)poner(k+'cruce',marfil,0,0,0,1,1,1)
+  if(a.freno||noche)poner(k+'trasera',a.freno?rojo:0xb3261a,0,0,0,1,1,1)
+ }else for(const l of dos){
   const z=eje*l
   if(bici){
    poner('aro',neum,0,r,z,2*r,2*r,2*r)
@@ -270,16 +314,18 @@ function moto({poner,unir},a,id,noche,bici,c,lod){
   unir(c,0,.28,0,0,.904,-.17,.055,'tubo')
   unir(c,0,.28,0,0,.805,.3,.055,'tubo')
   unir(c,0,.78,-.226,0,.807,.32,.047,'tubo')
- }else{
+ }else if(!flota){
   poner('ovo',c,0,.589,.04,.451,.532,1.22)
   poner('caja',carbon,0,.423,-.165,.417,.311,.608)
   if(ciclomotor)poner('caja',c,0,.776,.357,.46,.514,.179,-.23)
   else poner('ovo',cristal,0,.902,.507,.388,.47,.207,-.398)
  }
+ if(!flota){
  poner('ovo',carbon,0,.838,-.228,bici?.167:.42,.099,bici?.297:.84)
  poner('caja',carbon,0,.989,.334,.622,.045,.045)
  poner(noche?'faro':'caja',marfil,0,.819,.629,.17,.123,.065)
  poner(a.freno?'faro':'caja',a.freno?rojo:0xa91c23,0,.776,-.646,.173,.1,.049)
+ }
  if(a.motivo==='aparcado'||a.estado==='aparcado')return
  // Manos fijas en el manillar y pies sobre el pedal, incluso en curva.
  poner('torso',chaqueta,0,1.127,-.069,.422,.618,.264,.344)

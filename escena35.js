@@ -5,6 +5,7 @@ import {personaje35,vehiculo35} from './figuras35.js'
 import {equipamiento35} from './mobiliario35.js'
 import {asiento40} from './real/calzada40.js'
 import {enlace41} from './mise41/enlace.js'
+import {enlace43} from './vehiculos43/enlace.js'
 
 const unidad=new T.Vector3(1,1,1),vertical=new T.Vector3(0,1,0)
 const pi=Math.PI
@@ -74,7 +75,7 @@ export function escena35(grupo,config={}){
   return colores.get(c)
  }
  function crear(k,g,capacidad){
-  const m=new T.InstancedMesh(g,k==='faro'?luz:k==='sombra'?contacto:opaco,capacidad)
+  const m=new T.InstancedMesh(g,k.startsWith('v43')?enlace43.flota.material(k):k==='faro'?luz:k==='sombra'?contacto:opaco,capacidad)
   m.name=k==='sombra'?'Contacto':'Cidade · '+k
   m.count=0;m.frustumCulled=false // filtrado por entidad antes de rellenar los lotes
   m.instanceMatrix.setUsage(T.DynamicDrawUsage)
@@ -84,7 +85,7 @@ export function escena35(grupo,config={}){
  let sujeto
  function emitir(k,c){
   let m=lotes.get(k)
-  if(!m)m=crear(k,formas[k](),32)
+  if(!m)m=crear(k,(formas[k]||enlace43.flota.formas[k])(),k.startsWith('v43')?8:32)
   else if(m.count===m.instanceMatrix.count){
    const viejo=m
    m=crear(k,m.geometry,2*m.count)
@@ -141,6 +142,7 @@ export function escena35(grupo,config={}){
   const calidad=[.73,.91,1,1.22][calidadGlobal.lejanos??level]||1
   cuentaNiveles.fill(0)
   const lod=(p,d)=>lejos?2:cam.v<d*calidad&&Math.abs(p.x-cam.x)+Math.abs(p.z-cam.z)<2.6*d?0:1
+  enlace43.x=cam.x;enlace43.z=cam.z;enlace43.cerca=cam.v<20?18:0   // mallas completas solo a pie y muy cerca
   const h41=enlace41.vecinos;h41?.abrir()   // vista a pie: vecinos próximos con esqueleto
   for(const n of gente.gente){
    const p=n.a.punto

@@ -7,6 +7,8 @@ import {revestir} from './grafico/revestir'
 import {crearLente} from './grafico/camara'
 import {crearTercera} from './mise41/tercera'
 import {enlace41} from './mise41/enlace'
+import {enlace43} from './vehiculos43/enlace.js'
+import {crearFlota} from './vehiculos43/flota43.js'
 import {puntos41,lugar41} from './mise41/puntos'
 import {ambiente} from './ambiente31'
 import {lluvia} from './grafico/lluvia'
@@ -41,6 +43,7 @@ export function world(canvas, onSelect, marker) {
   instalarTramos(renderer);
   const scene = new T.Scene(),
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 180);
+  enlace43.flota=crearFlota()
   scene.matrixWorldAutoUpdate = false;   // se actualiza una vez por fotograma, no en cada pasada (sombra móvil, reflejo, escena)
   renderer.localClippingEnabled = true;
   scene.background = new T.Color(0xc3d6d5);
