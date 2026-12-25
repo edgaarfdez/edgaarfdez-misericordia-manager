@@ -13,7 +13,7 @@ export function crearPanel(leer,{alCambiar}={}){
   const b=k=>caja.querySelector('[data-id="'+k+'"]');boton=b('grabar')
   boton.onclick=()=>{if(M.registro){M.fin_registro=M.registro;M.registro=null;boton.textContent='Grabar'}else{M.registro=[];boton.textContent='Parar'}}
   const datos=()=>M.registro?.length?M.registro:M.fin_registro??[]
-  b('json').onclick=()=>bajar('rendimiento.json',JSON.stringify({equipo:leer().equipo,resumen:resumen(datos().length?datos().map(l=>l[1]):serie(M.anillo)),columnas:COLUMNAS,fotogramas:datos()}),'application/json')
+  b('json').onclick=()=>bajar('rendimiento.json',JSON.stringify({version:document.title,fecha:new Date().toISOString(),equipo:leer().equipo,estado:{...leer(),equipo:undefined},incidencias:M.incidencias,resumen:resumen(datos().length?datos().map(l=>l[1]):serie(M.anillo)),columnas:COLUMNAS,fotogramas:datos()}),'application/json')
   b('csv').onclick=()=>bajar('rendimiento.csv',aCSV(datos()),'text/csv')
   b('cerrar').onclick=()=>api.mostrar(false)
  }
@@ -28,18 +28,22 @@ export function crearPanel(leer,{alCambiar}={}){
   if(u.gpu>16.7)avisos.push('GPU por encima de 16,7 ms');if(u.llamadas>600)avisos.push('Más de 600 llamadas de dibujo');if(d.memoria>1500)avisos.push('Memoria JS por encima de 1,5 GB')
   const f=(a,b)=>a.padEnd(46)+b
   texto.textContent=[
-   r?f('FPS ahora / media',(1000/u.dt).toFixed(0)+' / '+r.fps+(r.bajo1?'   1 % bajo '+r.bajo1:'')):'Muévete para medir: el juego solo dibuja cuando hace falta',
+   r?f('FPS ahora / media',(1000/u.dt).toFixed(0)+' / '+r.fps+(r.bajo1?'   1 % bajo '+r.bajo1:'')+(r.bajo01?'   0,1 % bajo '+r.bajo01:'')):'Muévete para medir: el juego solo dibuja cuando hace falta',
    r?f('Fotograma media · P95 · P99',r.media+' · '+r.p95+' · '+r.p99+' ms'):'',
    f('CPU ahora · P95',u.cpu.toFixed(1)+' · '+(c?.p95??'–')+' ms'),f('GPU',u.gpu===null?'no disponible en este navegador':u.gpu.toFixed(1)+' ms'),
+   f('Pantalla · límite · objetivo',d.hercios+' Hz · '+(d.limite||'sin límite')+' · '+d.objetivo.toFixed(1)+' ms'),
    f('Llamadas · triángulos',u.llamadas+' · '+(u.triangulos/1000).toFixed(0)+' k'),
    f('Geometrías · texturas · programas',d.geometrias+' · '+d.texturas+' · '+d.programas),
    f('Memoria JS',d.memoria?d.memoria+' MB':'no disponible'),
-   f('Sectores · en preparación',u.sectores+' · '+(d.pendiente?'sí':'no')),
+   f('Objetos a la vista · descartados',d.vistos+' · '+d.descartados),
+   f('Cuadrícula · cargadas',(d.celda??'fuera')+' · '+d.celdas),
+   f('Manzanas · en precarga · tareas',u.sectores+' · '+d.precarga+' · '+(d.tareas||'ninguna')),
    f('Vecinos · fuera · con esqueleto',d.vecinos+' · '+d.fuera+' · '+d.esqueleto),
    f('Vecinos cerca · medio · lejos · no visibles',d.niveles.join(' · ')),
-   f('Vehículos',String(d.vehiculos)),f('Rutas pedidas · triángulos de colisión',d.rutas+' · '+d.colision),
+   f('Vehículos · a la vista',d.vehiculos+' · '+d.cochesVistos),
+   f('Animación del protagonista',d.animacion),f('Rutas pedidas · triángulos de colisión',d.rutas+' · '+d.colision),
    f('Perfil · resolución',d.perfil+' · '+Math.round(d.escala*100)+' %'),'',
-   ...SISTEMAS.map(s=>f(NOMBRE[s],u.sistemas[s].toFixed(2)+' ms')),...avisos.map(a=>'⚠ '+a)
+   ...SISTEMAS.map(s=>f(NOMBRE[s],u.sistemas[s].toFixed(2)+' ms')),...avisos.map(a=>'⚠ '+a),...M.incidencias.slice(-3).map(i=>'⚠ '+i.ms+' ms · '+(NOMBRE[i.sistema]??i.sistema)+' · '+i.x+', '+i.z)
   ].join('\n')
  }
  const api={

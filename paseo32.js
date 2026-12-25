@@ -1,5 +1,6 @@
 import {diagnostico as panel38} from './diagnostico38.mjs'
 import {M} from './fluido/medidor.js'
+import {crearSuave} from './fluido/suave39.mjs'
 import {vincular,convocatoria} from './hermandad37.mjs'
 import {sentido} from './cruce3611.mjs'
 import {vidaPersonal} from './vida3611.js'
@@ -68,7 +69,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    attr.needsUpdate=true
   }
  }
- const visual=escena35(grupo,config)
+ const suave=crearSuave(),visual=escena35(grupo,config,suave)
  const visor=observatorio({t,goal,wake,contacto,soltar:salir,trafico,gente,config})
  function restaurar(){
   const camara=estado().ciudad.camara
@@ -246,6 +247,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   for(let i=0;i<pasos&&c.vel;i++){
    if(i&&performance.now()-inicioPaso>limitePaso&&!sinPresupuesto){acumulado+=Math.min((pasos-i)*.05,.25);break}
    const h=.05
+   suave.antes(gente.gente,trafico.autos);suave.antes([],trafico.parking?.lista||[]);if(trafico.servicioBus?.bus)suave.antes(trafico.servicioBus.viajeros||[],[trafico.servicioBus.bus])
    j=avanzar(s,h/c.vel)
    event=procesion(s,j,ruta)
    vial.evento=event?.activa?event:null
@@ -298,6 +300,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    document.dispatchEvent(new CustomEvent('cofradia37',{detail:s.hermandad.avisos[0].texto}))
   }
   if(ahora>proximo&&dt){persistir();proximo=ahora+12000}
+  suave.alfa=c.vel?acumulado/.05:1
   M.marca('simulacion')
   const visitasHoy=gente.visitas()
   personal.actualizar(ahora);cuerpo.visible=!personal.u.enCasa
@@ -326,7 +329,8 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   visor.actualizar(ahora)
   depurar?.dibujar(ahora)
   if(dt)sirena35(coches,cam)
-  if(!timer&&!libre41)timer=setTimeout(()=>{timer=0;wake()},cam.v>240?120:level?16:32)
+  // Con gente a la vista se dibuja al ritmo de la pantalla (el límite de imágenes lo pone world.js); de muy lejos basta con ocho veces por segundo
+  if(!libre41){if(cam.v>240){if(!timer)timer=setTimeout(()=>{timer=0;wake()},120)}else wake()}
  }
  function elegir(ray){
   const visibles=[]
@@ -379,7 +383,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    vehiculos:trafico.autos.map(a=>({id:a.id,tipo:a.tipo,estado:a.estado,destino:a.destino,motivo:a.motivo,vel:a.v,urgente:a.urgente,p:a.p,s:a.s,i:a.i})),
    camara:{...goal}}
  }
- const datosFluido=()=>({vecinos:gente.gente.length,fuera:gente.gente.reduce((s,n)=>s+!n.dentro,0),vehiculos:trafico.autos.length+(trafico.parking?.lista?.length||0)})
+ const datosFluido=()=>({vecinos:gente.gente.length,fuera:gente.gente.reduce((s,n)=>s+!n.dentro,0),vehiculos:trafico.autos.length+(trafico.parking?.lista?.length||0),cochesVistos:[...activos.keys()].filter(a=>a.via||a.tipo&&!a.rol).length})
  return {grupo,personal,ui,datosFluido,...tercera41,visor,datos35,instantanea,restaurar,actualizar,elegir,destruir,soltar,seleccionar,salir,guardarPos,localizar,inspeccion,
   get enRuta(){return !!actor.cola.length},get id(){return perfil.id},
   get sitio(){return actor.nodo.id===inicio?'inicio':actor.nodo.celda},

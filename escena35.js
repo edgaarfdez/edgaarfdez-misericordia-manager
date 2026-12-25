@@ -43,7 +43,10 @@ function volumen(w,h,a,b){
 
 import {calidad as calidadGlobal} from './grafico/comun.js'
 export const cuentaNiveles=[0,0,0,0]   // vecinos por nivel de detalle: cerca, medio, lejos y fuera de la vista
-export function escena35(grupo,config={}){
+export function escena35(grupo,config={},suave=null){
+ const llevar=suave?(a,f)=>suave.vehiculo(a,f):(a,f)=>f(a)
+ // Vecino en su punto intermedio: el giro se sustituye solo mientras se dibuja
+ const andar=(n,f)=>{if(!suave)return f(n.a.punto);const e=suave.persona(n),g=n.giro;n.giro=e.giro;try{return f(e.p)}finally{n.giro=g}}
  const opaco=new T.MeshLambertMaterial(),luz=new T.MeshBasicMaterial({toneMapped:false})
  const chapa=new T.MeshStandardMaterial({roughness:.36,metalness:.29})
  const vidrio=new T.MeshStandardMaterial({roughness:.23,metalness:.13})
@@ -144,26 +147,26 @@ export function escena35(grupo,config={}){
   const lod=(p,d)=>lejos?2:cam.v<d*calidad&&Math.abs(p.x-cam.x)+Math.abs(p.z-cam.z)<2.6*d?0:1
   enlace43.x=cam.x;enlace43.z=cam.z;enlace43.cerca=cam.v<20?18:0   // mallas completas solo a pie y muy cerca
   const h41=enlace41.vecinos;h41?.abrir()   // vista a pie: vecinos próximos con esqueleto
-  for(const n of gente.gente){
-   const p=n.a.punto
-   if(n.dentro&&!n.interior||!visible(p,2)){cuentaNiveles[3]++;continue}
-   if(h41&&!n.sentado&&!n.banco36&&!n.interior&&Math.hypot(p.x-enlace41.x,p.z-enlace41.z)<enlace41.radio&&h41.emitir(n,{x:p.x,y:p.y-asiento40(n,p.x,p.z),z:p.z},n.giro||0,Math.max(0,n.v||0),dt)){cuentaNiveles[0]++;exponer(n,p);continue}
+  const vecino=n=>p=>{
+   if(!visible(p,2)){cuentaNiveles[3]++;return}
+   if(h41&&!n.sentado&&!n.banco36&&!n.interior&&Math.hypot(p.x-enlace41.x,p.z-enlace41.z)<enlace41.radio&&h41.emitir(n,{x:p.x,y:p.y-asiento40(n,p.x,p.z),z:p.z},n.giro||0,Math.max(0,n.v||0),dt)){cuentaNiveles[0]++;exponer(n,p);return}
    const nl=lod(p,detalleP);cuentaNiveles[nl]++
    personaje35(api,n,p,j,dt,reloj,nl,exponer(n,p))
   }
+  for(const n of gente.gente){if(n.dentro&&!n.interior)cuentaNiveles[3]++;else andar(n,vecino(n))}
   if(gente.bus){
    const {bus,viajeros}=gente.bus
-   if(visible(bus.p,5))vehiculo35(api,bus,j,reloj,lod(bus.p,detalleV),exponer(bus,bus.p))
+   if(visible(bus.p,5))llevar(bus,b=>vehiculo35(api,b,j,reloj,lod(b.p,detalleV),exponer(b,b.p)))
    for(const n of viajeros)if(!n.dentro&&visible(n.a.punto,2))personaje35(api,n,n.a.punto,j,dt,reloj,lod(n.a.punto,detalleP),exponer(n,n.a.punto))
   }
   for(const a of gente.estacion||[]){
-   if(visible(a.p,3))vehiculo35(api,a,j,reloj,lod(a.p,detalleV),exponer(a,a.p))
-   const n=a.peaton,p=n.a.punto
-   if(a.pie>.18&&visible(p,2))personaje35(api,n,p,j,dt,reloj,lod(p,detalleP),exponer(n,p))
+   if(visible(a.p,3))llevar(a,b=>vehiculo35(api,b,j,reloj,lod(b.p,detalleV),exponer(b,b.p)))
+   const n=a.peaton
+   if(a.pie>.18&&visible(n.a.punto,2))andar(n,p=>personaje35(api,n,p,j,dt,reloj,lod(p,detalleP),exponer(n,p)))
   }
   for(const a of coches){
    if(!visible(a.p,3))continue
-   vehiculo35(api,a,j,reloj,lod(a.p,detalleV),exponer(a,a.p))
+   llevar(a,b=>vehiculo35(api,b,j,reloj,lod(b.p,detalleV),exponer(b,b.p)))
   }
   h41?.cerrar(dt)
   if(!lejos)equipamiento35(api,gente.asientos,visitas.puertas,visible,cam.v<detalleV)

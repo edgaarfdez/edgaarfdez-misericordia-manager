@@ -16,7 +16,7 @@ export function validarVida(c){
    !finito(a.resto)||a.resto<=0||a.resto>a.total))throw Error('Datos personales dañados')
  }
  if(!v||v.version!==1)return
- if(!Array.isArray(v.gente)||v.gente.length>600||!finito(v.tiempo)||!Array.isArray(v.puertas))throw Error('Censo dañado')
+ if(!Array.isArray(v.gente)||v.gente.length>1000||!finito(v.tiempo)||!Array.isArray(v.puertas))throw Error('Censo dañado')
  for(const [i,n] of v.gente.entries()){
   const p=n?.a?.punto
   if(n?.id!==i+1||!p||![p.x,p.y,p.z].every(finito)||!Array.isArray(n.amigos)||

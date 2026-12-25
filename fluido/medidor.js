@@ -4,13 +4,15 @@ export const SISTEMAS=['simulacion','personas','camara','sectores','luz','reflej
 const N=600
 export const M={
  activo:false,prueba:false,t0:0,t:0,actual:Object.fromEntries(SISTEMAS.map(k=>[k,0])),ultimo:null,gpu:null,avisos:[],
- anillo:new Float32Array(N),cpu:new Float32Array(N),i:0,llenos:0,registro:null,previo:0,seguido:false,
+ incidencias:[],anillo:new Float32Array(N),cpu:new Float32Array(N),i:0,llenos:0,registro:null,previo:0,seguido:false,
  inicio(ahora,seguido){if(!this.activo)return;this.t0=this.t=performance.now();for(const k of SISTEMAS)this.actual[k]=0;this.dt=ahora-this.previo;this.previo=ahora;this.seguido=seguido&&this.dt<1000},
  marca(k){if(!this.activo)return;const a=performance.now();this.actual[k]+=a-this.t;this.t=a},
  fin(info){
   if(!this.activo)return
   this.marca('resto');const cpu=this.t-this.t0,u=this.ultimo={dt:this.dt,cpu,gpu:this.gpu,...info,sistemas:{...this.actual}}
   if(this.seguido){this.anillo[this.i]=this.dt;this.cpu[this.i]=cpu;this.i=(this.i+1)%N;this.llenos=Math.min(N,this.llenos+1)}
+  // Tirones: cuándo, dónde y qué sistema se llevó más tiempo. Los últimos cincuenta
+  if(this.seguido&&this.dt>50){let peor='resto';for(const k of SISTEMAS)if(this.actual[k]>this.actual[peor])peor=k;this.incidencias.push({t:Math.round(this.previo),ms:Math.round(this.dt),cpu:Math.round(cpu),sistema:cpu<this.dt*.5?'gpu o navegador':peor,x:Math.round(info.x),z:Math.round(info.z)});if(this.incidencias.length>50)this.incidencias.shift()}
   if(this.registro&&this.seguido)this.registro.push([+(this.previo).toFixed(1),+this.dt.toFixed(2),+cpu.toFixed(2),this.gpu===null?null:+this.gpu.toFixed(2),info.llamadas,info.triangulos,info.sectores,...SISTEMAS.map(k=>+this.actual[k].toFixed(2)),+info.x.toFixed(1),+info.z.toFixed(1)])
  },
  limpiar(){this.i=this.llenos=0}

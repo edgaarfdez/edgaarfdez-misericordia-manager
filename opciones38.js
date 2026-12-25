@@ -22,6 +22,10 @@ export function opciones38({prefs,field,game,settings,open,id,t}){
  }
  const ad=field(t('Resolución adaptable','Resolución adaptable'),Number(prefs.adaptable38??1),'select',[[1,t('Sí','Si')],[0,t('No','Non')]])
  ad.dataset.id='adaptable38';ad.onchange=()=>{prefs.adaptable38=Number(ad.value);aplicar()}
+ const fps=field(t('Imágenes por segundo','Imaxes por segundo'),Number(prefs.fps39??0),'select',[[0,t('Las de la pantalla','As da pantalla')],[30,'30'],[60,'60'],[90,'90'],[120,'120']])
+ fps.dataset.id='fps39';fps.onchange=()=>{prefs.fps39=Number(fps.value);aplicar()}
+ const ene=field(t('Energía','Enerxía'),prefs.energia39??'equilibrado','select',[['equilibrado',t('Equilibrado','Equilibrado')],['eficiencia',t('Ahorro · menos calor y batería','Aforro · menos calor e batería')],['maximo',t('Máximo rendimiento','Máximo rendemento')]])
+ ene.dataset.id='energia39';ene.onchange=()=>{prefs.energia39=ene.value;aplicar()}
  const cam=field(t('Cámara','Cámara'),prefs.camara38==='calle'?'tercera':prefs.camara38??'iso','select',[['iso',t('Isométrica (gestión)','Isométrica (xestión)')],['persp',t('Ciudad en perspectiva','Cidade en perspectiva')],['tercera',t('Tercera persona (explorar a pie)','Terceira persoa (explorar a pé)')]])
  cam.dataset.id='camara38';cam.onchange=()=>{prefs.camara38=cam.value;settings();game.camara(cam.value);open(id)}
  // 0.39 · ajustes de la tercera persona. Se guardan con el resto de preferencias, aparte de la partida.

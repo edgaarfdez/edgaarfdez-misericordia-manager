@@ -118,7 +118,7 @@ export function motor(renderer,scene,{suelo}){
  const compilar=renderer.compile,ensayo=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType})
  renderer.compile=function(raiz,...a){equiparEscena(raiz);const d=renderer.getRenderTarget();renderer.setRenderTarget(ensayo);try{return compilar.call(renderer,raiz,...a)}finally{renderer.setRenderTarget(d)}}
  const pintar=(camera,metros)=>post.pintar(scene,camera,{escala:ajustes.adaptable&&!FIJA?ritmo.escala:1,exp:estado.exposicion,night:estado.noche,metros})
- return {cerca,lejos,hemi,estado,ajustar,fotograma,pintar,cielo,post,arbolado,get mapas(){return mapas},ensuciar(){sucias=true},get ajustes(){return ajustes},get escala(){return ritmo.escala},
+ return {cerca,lejos,hemi,estado,ajustar,fotograma,pintar,cielo,post,arbolado,get mapas(){return mapas},ensuciar(){sucias=true},get ajustes(){return ajustes},get escala(){return ritmo.escala},objetivo:ms=>ritmo.objetivo(ms),
   informe(){const t=texturasActuales();return {escala:ritmo.escala,texturas:t&&{lado:t.n,ms:Math.round(t.ms),MB:+(t.bytes/1048576).toFixed(1)},mapasMB:+(mapas.bytes/1048576).toFixed(1),postMB:+(post.bytes/1048576).toFixed(1),
    sombrasMB:+([cerca,lejos].reduce((s,l)=>s+(l.shadow.map?l.shadow.mapSize.x**2*8:0),0)/1048576).toFixed(1),faroles:totalFaroles(),arbolado:arbolado.total,calidad:{...calidad},estado:{...estado,dirLuz:estado.dirLuz?.toArray()}}}}
 }

@@ -5,7 +5,9 @@ import {paseo32} from './paseo32'
 import {motor} from './grafico/motor'
 import {revestir} from './grafico/revestir'
 import {crearLente} from './grafico/camara'
+import {AJUSTES} from './grafico/presets.mjs'
 import {crearTercera} from './mise41/tercera'
+import {prepararHumanos} from './mise41/avatar/humanos'
 import {enlace41} from './mise41/enlace'
 import {farolas38} from './fachadas35.js'
 import {enlace43} from './vehiculos43/enlace.js'
@@ -19,15 +21,20 @@ import {instalarTramos} from './fluido/sectores'
 import {M,relojGPU} from './fluido/medidor'
 import {crearPanel} from './fluido/panel'
 import {crearPrueba} from './fluido/prueba'
+import {crearEnsayo} from './fluido/ensayo'
+import {armar,enMarcha} from './fluido/armar39'
 import {crearAutomatico} from './fluido/automatico.mjs'
 import {cuentaNiveles} from './escena35'
+import {crearCadencia} from './fluido/cadencia39.mjs'
+import {celda} from './atlas31.mjs'
 import {peticiones} from './rutas32.mjs'
 import {setTide} from './landro'
 import {frame} from './bounds.mjs'
 import mapData from './city.json' with {type:'json'}
 const fit=frame(mapData.edge)
 import { sectorManager } from "./routes";
-import { urban, fits, contains as within, H, places, routePath, anclaTemplo } from "./urban";
+import {porPasos,cede} from './pasos39.mjs'
+import { urbanPorPasos, fits, contains as within, H, places, routePath, anclaTemplo } from "./urban";
 import { suelo, transitable, adaptarEscena, rigidoHuella, prepararTopografia, modoTopografia, aUTM, pendiente, niveles, perfil } from "./altimetria";
 import * as T from "three";
 import { IN as SMI, SM_FIGURES } from "./santamaria_interior";
@@ -35,7 +42,9 @@ import { SM } from "./santamaria";
 import { build } from "./model";
 import { tejados } from "./tejados";
 import { PRIMERA_PERSONA } from "./config";
-export function world(canvas, onSelect, marker) {
+/** Levanta el mundo cediendo el turno entre piezas: el menú responde mientras tanto. avisa(0..1) informa del avance. */
+export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}) {
+  let montado=false;   // hasta que todo está en su sitio no se dibuja ni un fotograma
   const renderer = new T.WebGLRenderer({
     canvas,
     antialias: false,   // 0.38: el suavizado MSAA vive en el destino HDR
@@ -50,9 +59,9 @@ export function world(canvas, onSelect, marker) {
   renderer.localClippingEnabled = true;
   scene.background = new T.Color(0xc3d6d5);
   scene.fog = new T.Fog(0xc3d6d5, 0, 1e9);   // la perspectiva aérea la calcula grafico/global.js
-  const grafico = motor(renderer, scene, { suelo });
+  await cede();const grafico = motor(renderer, scene, { suelo });avisa(.08);await cede()
   const sun = grafico.cerca;
-  const city = urban(scene),
+  const city = await porPasos(urbanPorPasos(scene)),
     route = sectorManager(scene);
   const diag = document.createElement("pre");
   diag.id = "diag";
@@ -105,14 +114,18 @@ export function world(canvas, onSelect, marker) {
     route.unload(2);
     probeStart = null;
   }
+  const ensayar=crearEnsayo(renderer,scene);avisa(.3);await cede()
   const groups = build(scene);
+  avisa(.36);await cede()
   // Altimetría (0.28.0): la capilla y sus capas interiores son un cuerpo rígido asentado en la cota media
   // de su huella; el resto del entorno del modelo (capa town) y los objetos sueltos se adaptan al terreno.
   const capillaY = rigidoHuella([[-10,-10],[10,-10],[10,10],[-10,10]], 0, 'media');
   for (const [k, g] of Object.entries(groups)) if (k !== 'town' && g?.isObject3D) g.userData.rigido = capillaY;
   adaptarEscena(scene, T);
+  await cede()
   const applyProfile = () => {};   // 0.38: los perfiles los aplica grafico/motor.js
   revestir(groups);
+  avisa(.42);await cede()
   // --- Tejados desmontables (0.24.0) ---
   const roofs = tejados();
   roofs.register({
@@ -120,16 +133,17 @@ export function world(canvas, onSelect, marker) {
     marco: { X0: 0, Z0: 0, A: 0 }, rect: [-4.75, 4.75, -10.1, 10.05],
     suelo: 0.3 + capillaY, luz: 7.6, factor: 0.36, minCorte: 2.45, maxCorte: 6.6, poche: 0xe6dfd2,
     ocultar: () => [groups.cubierta],
-    cortar: () => [groups.base, groups.shell, groups.nave, groups.ribs, groups.ArcoEntrada, groups.ArcoAltar, groups.grille],
-    mostrar: () => [groups.inside, groups.nave, groups.ribs, groups.grille, groups.ArcoEntrada, groups.ArcoAltar, groups.EcceHomo],
+    cortar: () => [groups.base, groups.shell],   // los muros del interior cuelgan de la envolvente
+    mostrar: () => [],                           // el interior lo enciende interior33.js
   });
-  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY,renderer,wake,camera)
+  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY,renderer,wake,camera,{ensayar,armar:()=>armar(roofs,'capilla',{tapas:()=>[groups.cubierta],cortadas:()=>[groups.base,groups.shell]},ensayar,{a:now.a,elev:Math.max(.22,now.elev)})})
+  let humanosPedidos=false,capillaPedida=false,sombraTejado=false,ultimaSombraTejado=0
   let consecutive = false,
     raf = 0,
     lost = false;
   function wake() {
     dirty = true;
-    if (!raf && !lost && !document.hidden) raf = requestAnimationFrame(frame);
+    if (montado && !raf && !lost && !document.hidden) raf = requestAnimationFrame(frame);
   }
   renderer.outputColorSpace = T.SRGBColorSpace;
   pintarPasos(scene,suelo)
@@ -138,7 +152,11 @@ export function world(canvas, onSelect, marker) {
     altarLight = new T.PointLight(0xffe6c6, 0, 10, 2);
   glow.position.set(-2, 3.8 + capillaY, 12.85);
   altarLight.position.set(.25, 4.52 + capillaY, -1.55);
-  scene.add(glow, altarLight);
+  // Una sola luz puntual en la escena, siempre encendida aunque sea a cero. Encender o apagar luces cambia su número y obliga a
+  // recompilar todos los materiales de la villa: era el parón al abrir el tejado y el del anochecer. glow, altarLight y fill
+  // quedan como fichas; esta luz toma la que toque.
+  const lampara=new T.PointLight(0xffffff,0,15,2);lampara.name='Lampara_unica';scene.add(lampara)
+  const alumbrar=l=>{lampara.color.copy(l.color);lampara.intensity=l.intensity;lampara.distance=l.distance;lampara.decay=l.decay;lampara.position.copy(l.position)}
   let night = false,
     mode = "auto",
     level = 2,
@@ -229,10 +247,12 @@ export function world(canvas, onSelect, marker) {
     grafico.ensuciar();
     wake();
   });
+  let claveGrafica=''
+  const cadencia=crearCadencia(),MEDIDA=/captura|medir/.test(location.hash)
   let opciones35={},precalentado=false,auto=crearAutomatico(),cuadros=0
   const cronoGPU=relojGPU(gl)
   function quality(q,opciones=opciones35) {
-    opciones35=opciones
+    opciones35=opciones;cadencia.configurar(opciones)
     mode = q;
     auto=crearAutomatico();
     level =
@@ -244,7 +264,9 @@ export function world(canvas, onSelect, marker) {
     aplicar38(q === 'minimal' ? q : ["low", "medium", "high", "ultra"][level], opciones);
   }
   function aplicar38(q, opciones) {
-    const aj = grafico.ajustar(q, opciones);
+    // Rehacer sombreadores y texturas solo si algo de la imagen ha cambiado: el resto de preferencias no debe parar el juego
+    const clave=JSON.stringify([q,opciones.perfil38,opciones.adaptable38,...Object.keys(AJUSTES).map(k=>opciones[k])])
+    const aj = clave===claveGrafica?grafico.ajustes:grafico.ajustar(q, opciones);claveGrafica=clave
     ratio = Math.min(devicePixelRatio, aj.dpr, Math.sqrt(aj.tope / innerWidth / innerHeight)) * aj.escala;
     renderer.setPixelRatio(ratio);
     city.ajustes = { fino: aj.fino, alcance: aj.alcance, progresivo: location.hash.includes('captura') ? 0 : 9, reserva: [8, 12, 20, 32][aj.nivel] };
@@ -252,7 +274,6 @@ export function world(canvas, onSelect, marker) {
   }
   const eye=new T.PerspectiveCamera(64,1,.045,34),fill=new T.PointLight(0xfff8ec,0,14)
   fill.position.set(0,3.8+capillaY,6)
-  scene.add(fill)
   let walk=false,study=false
   // --- Interior de Santa María do Campo ---
   let smGroup=null,smWalk=false,smPlan=false,smSaved=null
@@ -338,6 +359,11 @@ export function world(canvas, onSelect, marker) {
     goal.y=smH+(cv>20.5||(cv>SMI.E-.4&&Math.abs(cu-SMI.arch.u)<SMI.arch.half)?SMI.pres.y:0)+1.65
     wake()
   }
+  const armados=new Set();let armando=false
+  const templos39=[
+    ['santa-maria',...smWorld(0,12),()=>[city.part("151228821","cubierta"),smGroup?.userData.techo],()=>[city.part("151228821","estructura"),smGroup?.userData.muros,smGroup?.userData.vanos]],
+    ['san-francisco',84,645,()=>[city.part("151229065","cubierta")],()=>[city.part("151229065","estructura")]]
+  ]
   // Botonera propia del interior: entrar, vistas y salida.
   const smBar=document.createElement('div')
   smBar.setAttribute('role','toolbar');smBar.setAttribute('aria-label','Santa María do Campo')
@@ -417,7 +443,10 @@ export function world(canvas, onSelect, marker) {
     wake();
   }
   view(false);
-  quality("auto");
+  await cede()
+  quality(prefs.q??"auto",prefs);
+  avisa(.5);await cede()
+  await porPasos(city.levantar());avisa(.85);await cede()
   let last = 0,
     interactive = false,
     coarse = false,
@@ -439,6 +468,9 @@ export function world(canvas, onSelect, marker) {
   function frame(t) {
     raf = 0;
     if (document.hidden) return;
+    cadencia.latido(t)
+    const limite=MEDIDA||M.prueba?0:cadencia.limite({foco:document.hasFocus(),pie:!!tercera?.activa})
+    if(!menu&&!cadencia.toca(t,limite)){raf=requestAnimationFrame(frame);return}
     if (menu && !reduce && t - last < 60) return wake();
     let dt = Math.min(0.09, (t - last) / 1000);
     last = t;
@@ -462,10 +494,10 @@ export function world(canvas, onSelect, marker) {
     if (!dirty) return;
     // Perfil automático: la resolución adaptable va primero; el perfil solo cambia si no basta, con histéresis (fluido/automatico.mjs)
     if(mode==='auto'&&!menu&&!M.prueba){
-      const s=auto.medir(t,t-medido,consecutive,{escala:grafico.ajustes.adaptable?grafico.escala:.62,gpu:cronoGPU.hay?gpuMs:null,nivel:level})
+      const s=auto.medir(t,t-medido,consecutive,{escala:grafico.ajustes.adaptable?grafico.escala:.62,gpu:cronoGPU.hay?gpuMs:null,nivel:level,objetivo:cadencia.objetivo(limite)})
       if(s){level+=s;aplicar38(["low","medium","high","ultra"][level],opciones35);wake()}
     }
-    medido=t
+    medido=t;grafico.objetivo(cadencia.objetivo(limite))
     M.inicio(t,consecutive)
     dirty = false;
     if(!menu)peaton?.actualizar(t,now,night,level,activa)
@@ -568,8 +600,25 @@ export function world(canvas, onSelect, marker) {
     if(city.update(f.x,f.z,v,level,f.radius*(city.ajustes?.alcance??1)))grafico.ensuciar();
     if(city.pendiente)wake();
     M.marca('sectores')
-    if(roofs.update(dt,{a,elev:e})){grafico.ensuciar();wake()}
-    const detalle=sincronizarCapilla(roofs.activo('capilla'),night,level)
+    if(roofs.update(dt,{a,elev:e})){sombraTejado=true;wake()}
+    // La sombra del edificio abierto se rehace unas nueve veces por segundo mientras se mueve y una última al parar, no en cada fotograma
+    if(sombraTejado){if(!enMarcha(roofs)||t-ultimaSombraTejado>110){grafico.ensuciar();sombraTejado=false;ultimaSombraTejado=t}else wake()}
+    const detalle=sincronizarCapilla(roofs.activo('capilla'),night)
+    // El interior se prepara al acercarse, cuando ya no falta nada por levantar alrededor
+    if(!menu&&!capillaPedida&&!city.pendiente&&Math.hypot(now.x,now.z)<150){capillaPedida=true;sincronizarCapilla.precargar()}
+    // Santa María y San Francisco, igual: al rondarlas se levanta el interior y se ensaya el corte
+    if(!menu&&!city.pendiente&&!armando)for(const [id,x,z,tapas,cortadas] of templos39)if(!armados.has(id)&&Math.hypot(now.x-x,now.z-z)<130){
+      armados.add(id);armando=true
+      requestIdleCallback?.(async()=>{
+        if(id==='santa-maria'){smInterior();await cede()}
+        for(const f of armar(roofs,id,{tapas,cortadas},ensayar,{a:now.a,elev:Math.max(.22,now.elev)})){f();await cede(4)}
+        if(id==='santa-maria')for(const m of smGroup.children){ensayar([m]);await cede(4)}
+        armando=false
+      },{timeout:2500})
+      break
+    }
+    // Los cuerpos con esqueleto se preparan en segundo plano: al bajar a la calle el protagonista ya está
+    if(!menu&&!humanosPedidos&&!city.pendiente&&(!capillaPedida||sincronizarCapilla.listo||sincronizarCapilla.fallo)){humanosPedidos=true;setTimeout(()=>prepararHumanos().catch(e=>console.warn('Cuerpos:',e)),600)}
     canvas.dataset.interior=detalle?'modulo':'base'
     scene.updateMatrixWorld()
     grafico.fotograma(t,dt,{j:ambiente.objetivo,min:ambiente.min,menu,interior:inside,reducido:reduce,x:f.x,z:f.z,radio:f.radius,v,rango:range,personas:peaton?.grupo,persp,ojo:activa.position,interiorAbierto:chapelOpen||roofs.activo("santa-maria"),seguido:consecutive&&!menu})
@@ -596,6 +645,7 @@ export function world(canvas, onSelect, marker) {
     }
     consecutive = dirty;
     fill.intensity=walk?(night?9:24):0;fill.distance=14
+    alumbrar(walk?fill:inside||chapelOpen?altarLight:glow)
     if(walk){
       groups.ArcoEntrada.visible=groups.ArcoAltar.visible=true
       eye.aspect=aspect
@@ -903,11 +953,24 @@ export function world(canvas, onSelect, marker) {
     wake();
   });
   // Panel de rendimiento y prueba guiada (fluido/)
+  // Recuento para el panel: solo se hace cuando el panel lo pide, cuatro veces por segundo
+  const marco39=new T.Frustum(),mat39=new T.Matrix4(),esf39=new T.Sphere()
+  function censo39(){
+    let vistos=0,descartados=0;marco39.setFromProjectionMatrix(mat39.multiplyMatrices(activa.projectionMatrix,activa.matrixWorldInverse))
+    scene.traverse(o=>{if(!o.isMesh)return;let v=true;for(let p=o;p;p=p.parent)if(!p.visible){v=false;break}
+      if(v&&o.frustumCulled&&!o.isInstancedMesh){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();v=marco39.intersectsSphere(esf39.copy(o.geometry.boundingSphere).applyMatrix4(o.matrixWorld))}
+      v?vistos++:descartados++})
+    const c=new Set();for(const [k] of city.active){const [i,j]=k.split(',').map(Number),q=celda(i*72+36,j*72+36);if(q)c.add(q)}
+    const j=tercera?.jugador,k=tercera?.cuerpo,tareas=[city.pendiente&&'manzanas',capillaPedida&&!sincronizarCapilla.listo&&!sincronizarCapilla.fallo&&'capilla',tercera?.activa&&!j&&'cuerpos'].filter(Boolean).join(', ')
+    const lim=cadencia.limite({foco:document.hasFocus(),pie:!!tercera?.activa})
+    return {vistos,descartados,celda:celda(now.x,now.z),celdas:c.size,precarga:city.enCola??0,tareas,hercios:cadencia.hercios,limite:lim,objetivo:cadencia.objetivo(lim),energia:cadencia.energia,
+      animacion:j&&tercera.activa?(j.w>.5?'marcha '+j.mezcla39.map(([e,w])=>e.nombre+' '+Math.round(w*100)+'%').join(' + '):j.nombre)+(k.capas?.length?' · '+k.capas.join(', '):''):'vista de gestión'}
+  }
   function leer41(){
     const n=peaton?.datosFluido?.()??{}
     return {equipo:{grafica:gpuName,nucleos:navigator.hardwareConcurrency,pantalla:screen.width+'×'+screen.height+' ×'+devicePixelRatio,lienzo:canvas.width+'×'+canvas.height,navegador:navigator.userAgent,gpuMedible:cronoGPU.hay},
       geometrias:renderer.info.memory.geometries,texturas:renderer.info.memory.textures,programas:renderer.info.programs?.length??0,memoria:performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null,
-      pendiente:city.pendiente,niveles:cuentaNiveles,rutas:peticiones.rutas,colision:tercera?.activa?tercera.col.datos().triangulos:0,perfil:(mode==='auto'?'automático · ':'')+grafico.ajustes.q,escala:grafico.ajustes.adaptable?grafico.escala:1,vecinos:0,fuera:0,vehiculos:0,esqueleto:tercera?.activa?tercera.vecinos?.total??0:0,...n}
+      pendiente:city.pendiente,niveles:cuentaNiveles,rutas:peticiones.rutas,colision:tercera?.activa?tercera.col.datos().triangulos:0,perfil:(mode==='auto'?'automático · ':'')+grafico.ajustes.q,escala:grafico.ajustes.adaptable?grafico.escala:1,...censo39(),vecinos:0,fuera:0,vehiculos:0,esqueleto:tercera?.activa?tercera.vecinos?.total??0:0,...n}
   }
   const panel=crearPanel(leer41,{alCambiar:wake})
   const probar=crearPrueba({leer:leer41,despertar:wake,pendiente:()=>city.pendiente,
@@ -923,7 +986,7 @@ export function world(canvas, onSelect, marker) {
       else{const q=f*(via.length-1),k=Math.min(via.length-2,Math.floor(q)),u=Math.min(1,q-k),a=via[k],b=via[k+1],x=a[0]+(b[0]-a[0])*u,z=a[1]+(b[1]-a[1])*u;tercera.pos.set(x,transitable(x,z).y,z);tercera.poner({yaw:Math.atan2(a[0]-b[0],a[1]-b[1])})}
       wake()
     }})
-  let previa41=false
+  let previa41=false,tejadoEnEspera=false
   const api41 = {
     rendimiento:{panel,probar,leer:leer41},
     entrar41,
@@ -1008,12 +1071,12 @@ export function world(canvas, onSelect, marker) {
         if(id==='sm-planta'){view(false);roofs.toggle('santa-maria',true);locate(4);wake();return}
         if(id.startsWith('sm-')||['entrada','regreso','retablo','ecce','clemencia','cupula'].includes(id))return
         if(id==='titular-ecce'||id==='titular-clemencia'){
-          view(false);roofs.toggle('capilla',true)
+          view(false);api41.tejado('capilla',true)
           Object.assign(goal,id==='titular-ecce'?{x:2,z:-3.35,y:capillaY+1.9,a:-.79,elev:.42,v:3.3}:{x:1.55,z:-4.38,y:capillaY+1.9,a:-.19,elev:.38,v:3.5})
           wake();return
         }
         if(id==='interior'||id==='altar'){
-          view(false);roofs.toggle('capilla',true)
+          view(false);api41.tejado('capilla',true)
           Object.assign(goal,id==='altar'?{x:0,z:-4.2,y:capillaY+3.45,a:-.08,elev:.44,v:8.6}:{x:0,z:0,y:2.2,a:-0.6,elev:0.86,v:27})
           wake();return
         }
@@ -1076,13 +1139,36 @@ export function world(canvas, onSelect, marker) {
     smCam(p){if(!PRIMERA_PERSONA)return;enterSM();smPoses.custom=p;smPose('custom');if(p[7])smPlan=true,smGroup.userData.techo.visible=false},
     get sm(){return smWalk},
     get primeraPersona(){return PRIMERA_PERSONA},
-    tejado(id,on){if(on!==false&&inside)view(false);const r=roofs.toggle(id,on);wake();return r},
-    tejadoAbierto:id=>roofs.abierto(id),
+    tejado(id,on){
+      if(on!==false&&inside)view(false)
+      const abrir=on??!api41.tejadoAbierto(id)
+      if(id==='capilla'){
+        if(!abrir)tejadoEnEspera=false
+        else if(!sincronizarCapilla.listo){
+          // Todavía se está leyendo: se abre solo en cuanto el interior está entero
+          tejadoEnEspera=capillaPedida=true
+          sincronizarCapilla.precargar(true).then(()=>{if(tejadoEnEspera){tejadoEnEspera=false;roofs.toggle(id,true);wake()}})
+          opc41.noticia?.(opc41.t('Preparando el interior de la capilla…','Preparando o interior da capela…'));return true
+        }
+      }
+      const r=roofs.toggle(id,abrir);wake();return r
+    },
+    tejadoAbierto:id=>roofs.abierto(id)||id==='capilla'&&tejadoEnEspera,
     tejadoActivo:id=>roofs.activo(id),
     tejadoProgreso:id=>roofs.progreso(id),
     tejadoCorte:(id)=>roofs.corte(id,Math.max(.22,now.elev)),
     get tejados(){return roofs.lista()},
     get smFigures(){return SM_FIGURES},
   };
+  // Los programas se compilan en paralelo antes del primer fotograma: si se dejan para el dibujo, el hilo se para en cada uno
+  scene.updateMatrixWorld();await cede()
+  await renderer.compileAsync(scene,camera).catch(()=>{});avisa(.9);await cede()
+  // Y un ensayo por material: deja listos los programas exactos con sus luces, uno por turno, en vez de todos en el primer fotograma
+  {
+    const vistos=new Set(),lista=[];ensayar([]);
+    scene.traverse(o=>{if(!o.isMesh||!o.geometry?.attributes.position)return;for(const m of [].concat(o.material)){const k=m.uuid+(o.isInstancedMesh?'i':'')+(o.geometry.attributes.color?'c':'');if(!vistos.has(k)){vistos.add(k);lista.push(o);break}}})
+    for(const [i,o] of lista.entries()){ensayar([o]);avisa(.9+.1*(i+1)/lista.length);await cede()}
+  }
+  montado=true;wake()
   return api41;
 }

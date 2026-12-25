@@ -21,7 +21,7 @@ export function opciones35({prefs,field,game,settings,open,t}){
  if(prefs.perfil35!=='custom')return
  const metros=arr=>arr.map(n=>[n,n+' m'])
  const lista=[
-  [t('Población','Poboación'),[50,150,172,300,600].map(n=>[n,n])],
+  [t('Población','Poboación'),[50,150,172,300,600,1000].map(n=>[n,n])],
   [t('Objetivo de tráfico','Obxectivo de tráfico'),[25,60,120,240].map(n=>[n,n])],
   [t('Detalle peatonal','Detalle peonil'),metros([24,45,67,94])],
   ['Detalle vial',metros([36,70,92,125])],

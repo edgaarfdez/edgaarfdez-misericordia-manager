@@ -16,6 +16,8 @@ export function crearRitmo({lento=20.5,holgado=17.6,ventana=24,espera=4000}={}){
    }else if(media<holgado&&i>0&&ahora-ultimo>subir){i--;ultimo=intento=ahora}
    return i
   },
+  /** Milisegundos por imagen que se buscan (16,7 = 60 FPS). Los umbrales se mueven con él. */
+  objetivo(ms){const l=ms*1.23,h=ms*1.056;if(Math.abs(l-lento)>.6){lento=l;holgado=h;v=[]}},
   reiniciar(){v=[];i=0;subir=espera;ultimo=intento=-1e9}
  }
 }

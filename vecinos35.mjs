@@ -30,7 +30,7 @@ const par=(a,b)=>Math.atan2(b.x-a.x,b.z-a.z)
 const perfiles=['vecino','turista','visitante','cofrade','vecino']
 const celda=p=>Math.floor(p.x/3)+4096*Math.floor(p.z/3)
 const offsets=[0,-1,1,-4096,4096,4095,4097,-4095,-4097]
-const tope=n=>Math.max(1,Math.min(600,Math.floor(n)||150))
+const tope=n=>Math.max(1,Math.min(1000,Math.floor(n)||150))
 const colocacion=(q,giro,lado,frente)=>({x:q.x+Math.cos(giro)*lado+Math.sin(giro)*frente,y:q.y,z:q.z-Math.sin(giro)*lado+Math.cos(giro)*frente})
 export function vecinos(red,guardado,limite=150,bloqueo,seed=351993){
  red=peatonal(red)
@@ -725,7 +725,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993){
    gente:gente.map(({ruta,indice,...n})=>({...n,a:{punto:punto(n.a.punto)},amigos:[...n.amigos],siguiente:ruta[indice]}))}
   return resultado
  }
- if(guardado?.version===1&&Array.isArray(guardado.gente)&&guardado.gente.length<=600&&guardado.gente.every(n=>nodos.has(n.nodo)&&nodos.has(n.casa)&&nodos.has(n.centro)&&(!n.meta||nodos.has(n.meta)))){
+ if(guardado?.version===1&&Array.isArray(guardado.gente)&&guardado.gente.length<=1000&&guardado.gente.every(n=>nodos.has(n.nodo)&&nodos.has(n.casa)&&nodos.has(n.centro)&&(!n.meta||nodos.has(n.meta)))){
   tiempo=guardado.tiempo;semilla=guardado.semilla;objetivo=guardado.objetivo
   Object.assign(metricas,guardado.metricas)
   for(const n of guardado.gente)if(n.incidencia)n.incidencia=metricas.causas?.find(e=>e.id===n.id&&e.t===n.incidencia.t)??n.incidencia
