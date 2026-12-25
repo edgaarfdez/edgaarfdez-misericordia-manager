@@ -1,0 +1,79 @@
+{
+ "hombre": {
+  "acciones": 227,
+  "duracion_correcta": 227,
+  "huesos": 40,
+  "mallas": [
+   "hombre_LOD0",
+   "hombre_LOD1",
+   "hombre_LOD2"
+  ],
+  "KB": 16271
+ },
+ "mujer": {
+  "acciones": 227,
+  "duracion_correcta": 227,
+  "huesos": 40,
+  "mallas": [
+   "mujer_LOD0",
+   "mujer_LOD1",
+   "mujer_LOD2"
+  ],
+  "KB": 16484
+ },
+ "robusto": {
+  "acciones": 227,
+  "duracion_correcta": 227,
+  "huesos": 40,
+  "mallas": [
+   "robusto_LOD0",
+   "robusto_LOD1",
+   "robusto_LOD2"
+  ],
+  "KB": 16327
+ },
+ "mayor": {
+  "acciones": 186,
+  "duracion_correcta": 186,
+  "huesos": 40,
+  "mallas": [
+   "mayor_LOD0",
+   "mayor_LOD1",
+   "mayor_LOD2"
+  ],
+  "KB": 13586
+ },
+ "mayora": {
+  "acciones": 182,
+  "duracion_correcta": 182,
+  "huesos": 40,
+  "mallas": [
+   "mayora_LOD0",
+   "mayora_LOD1",
+   "mayora_LOD2"
+  ],
+  "KB": 13423
+ },
+ "adolescente": {
+  "acciones": 227,
+  "duracion_correcta": 227,
+  "huesos": 40,
+  "mallas": [
+   "adolescente_LOD0",
+   "adolescente_LOD1",
+   "adolescente_LOD2"
+  ],
+  "KB": 16432
+ },
+ "nino": {
+  "acciones": 193,
+  "duracion_correcta": 193,
+  "huesos": 40,
+  "mallas": [
+   "nino_LOD0",
+   "nino_LOD1",
+   "nino_LOD2"
+  ],
+  "KB": 14275
+ }
+}

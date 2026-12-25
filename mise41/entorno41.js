@@ -117,13 +117,16 @@ function tapaR(b,x,z,h){const y=terr(x,z)+h+.004;for(const [r,k,e] of [[.36,0x6d
 function rejilla(b,x,z,a,h){const y=terr(x,z)+h+.004;caja(b,x,y-.03,z,.74,.034,.42,0x5e5b55,a);for(let i=-4;i<=4;i++)caja(b,x+Math.cos(a)*i*.075,y+.003,z+Math.sin(a)*i*.075,.035,.004,.34,0x1f2021,a)}
 function hito(b,x,z){const y=terr(x,z)+calzada41(z);prisma(b,x,z,[[y,.17],[y+.05,.17],[y+.06,.1],[y+.3,.1]],VERDE,12);for(const [e,k] of [[.3,0xe8ebe6],[.42,VERDE],[.54,0xe8ebe6]])prisma(b,x,z,[[y+e,.105],[y+e+.12,.105]],k,12);prisma(b,x,z,[[y+.66,.1],[y+.78,.09],[y+.82,.03]],VERDE,12)}
 export function bolardo(b,x,z){const y=terr(x,z)+A;prisma(b,x,z,[[y-.05,.1],[y+.12,.1],[y+.16,.065],[y+.62,.055],[y+.66,.085],[y+.7,.055],[y+.74,.05],[y+.8,.1],[y+.88,.105],[y+.95,.07],[y+.98,.01]],0x33363a,10)}
+const LISTONES=[[71.7,-16.2,2.82],[75.2,-17.4,2.82],[80,-19.6,2.82],[60.5,-12.2,2.82]]
+/** Dónde se puede sentar uno: centro del banco, eje y, si tiene respaldo, hacia dónde mira. */
+export const asientos41=[...D.bancos.map(([x,z,a])=>({x,z,a})),...LISTONES.map(([x,z,a])=>({x,z,a,frente:[-Math.sin(a),Math.cos(a)]}))]
 export function mobiliario41(b){
  for(const [i,[x,z]] of D.farolas.entries()){const q=D.kerbO.reduce((m,c)=>Math.hypot(c[0]-x,c[1]-z)<Math.hypot(m[0]-x,m[1]-z)?c:m),t=D.farolas[Math.min(i+1,D.farolas.length-1)],s=D.farolas[Math.max(0,i-1)],a=Math.atan2(t[1]-s[1],t[0]-s[0]),n=[-Math.sin(a),Math.cos(a)],lado=x+z*.0+n[0]*4,f=(n[0]+n[1])>0?1:-1;baculo(b,x,z,a+f*Math.PI/2)}
  for(const [x,z,a] of [[-17.5,103,Math.PI],[-26.3,137,Math.PI],[-36.2,170,Math.PI],[-42.6,204,Math.PI],[-24.6,232.5,1.2],[-52.2,256,0],[-55.6,288,0]])baculo(b,x,z,a)
  for(const [x,z,a] of [[-65.8,18.6,.8],[2.2,31.4,2.4],[-96.4,28.8,-1.57],[-122,29,-1.57]])moderna(b,x,z,a)
  celosia(b,14.6,19.9,-2);for(const [x,z] of [[38,10.4],[69.5,-14.2],[96,-10.5],[125,-19.8],[156,-29.9],[188,-40.2],[222,-52.6]])moderna(b,x,z,x<60||x>90?-1.9:1.3,8)
  for(const [x,z,a] of [[-9.0,11.4,1.35],[69.9,-3.1,-.32],[72,-3.8,-.32],[-14.9,216.6,1.0]])contenedor(b,x,z,a,x>70?0x6e5a3c:undefined)
- for(const [x,z,a] of [[71.7,-16.2,2.82],[75.2,-17.4,2.82],[80,-19.6,2.82],[60.5,-12.2,2.82]])bancoListones(b,x,z,a)
+ for(const [x,z,a] of LISTONES)bancoListones(b,x,z,a)
  // Papeleras del paseo cada dos bancos
  D.bancos.forEach(([x,z,t],i)=>{if(i%3===1)papelera(b,x+Math.cos(t)*1.6-Math.sin(t)*1.9,z+Math.sin(t)*1.6+Math.cos(t)*1.9)})
  for(const [x,z] of [[4.8,13.0],[1.2,14.2],[-3.4,14.5],[34.8,.8]])tapaR(b,x,z,A)

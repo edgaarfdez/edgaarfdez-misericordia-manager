@@ -1,0 +1,11 @@
+import * as T from 'three'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
+import {Cara,EMOCIONES,VISEMAS} from '../juego/cara.js'
+const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});document.body.append(R.domElement);R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true
+const E=new T.Scene();E.background=new T.Color(0xaab4ba);E.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;E.environmentIntensity=.55;const s=new T.DirectionalLight(0xfff0dd,2.5);s.position.set(-1.2,3,2.6);s.castShadow=true;s.shadow.mapSize.set(1024,1024);Object.assign(s.shadow.camera,{left:-.4,right:.4,top:.4,bottom:-.4});s.shadow.bias=-.0006;s.shadow.normalBias=.004;const r=new T.DirectionalLight(0xbcd4ff,.9);r.position.set(2,1.8,-1.6);E.add(s,s.target,r)
+const C=new T.PerspectiveCamera(20,1,.05,20),L=new GLTFLoader(),cv=document.createElement('canvas'),x=cv.getContext('2d')
+window.MM={EMOCIONES,VISEMAS,async clips(){},async lamina({archivos,estados,w,h,az=22,cols,d=.98,dy=.085}){const f=[];for(const a of archivos){const g=(await new Promise((s,e)=>L.load(a,s,undefined,e))).scene;g.updateMatrixWorld(true);f.push(g)}
+ const n=archivos.length*estados.length;cols??=estados.length;cv.width=cols*w;cv.height=Math.ceil(n/cols)*h;R.setSize(w,h);C.aspect=w/h;let i=0
+ for(const g of f){const c=new Cara(g,1),hd=new T.Vector3();g.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=false}});g.getObjectByName('head').getWorldPosition(hd);E.add(g);for(const [nm,m] of estados){c.aplica(m);const a=az*Math.PI/180,t=hd.clone().add(new T.Vector3(0,dy,.02));C.position.set(t.x+Math.sin(a)*d,t.y+.02,t.z+Math.cos(a)*d);C.lookAt(t);C.updateProjectionMatrix();s.target.position.copy(t);s.position.set(t.x-1.2,t.y+1.6,t.z+2.4);s.target.updateMatrixWorld();R.render(E,C);const X=i%cols*w,Y=Math.floor(i/cols)*h;x.drawImage(R.domElement,X,Y);x.font='bold 13px sans-serif';x.fillStyle='#fffd';x.fillRect(X,Y,x.measureText(nm).width+8,17);x.fillStyle='#111';x.fillText(nm,X+4,Y+13);i++}E.remove(g)}
+ return cv.toDataURL('image/jpeg',.88)}}

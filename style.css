@@ -789,6 +789,13 @@ body aside .tabs37 button{font-size:calc(13px * var(--escala37,1));overflow-wrap
 #tercera41 .palanca41 i{position:absolute;left:33px;top:33px;width:50px;height:50px;border-radius:50%;background:#c8edff66}
 .explora41 #paseo32,.explora41 #pin{display:none!important}
 body.explora41 #play>header,body.explora41 #play>nav,body.explora41 #acciones33,body.explora41 #play>.pin,body.explora41 #vivo34,body.explora41 .vivo34,body.explora41>footer,body.explora41 #shade{display:none!important}
+#tercera41 .gesto41,#tercera41 .salto41{position:absolute;pointer-events:auto;width:64px;height:64px;border-radius:50%;background:#0a1c29b8;border:1px solid #c8edff55;font-size:13px;padding:0}
+#tercera41 .gesto41{right:calc(100px + env(safe-area-inset-right));bottom:calc(150px + env(safe-area-inset-bottom))}
+#tercera41 .salto41{right:calc(22px + env(safe-area-inset-right));bottom:calc(234px + env(safe-area-inset-bottom))}
+#tercera41 .gestos41{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(520px,92vw);padding:12px;border-radius:14px;background:#0a1c29e6;border:1px solid #c8edff55}
+#tercera41 .gestos41 button{min-height:52px;padding:8px;border-radius:9px;background:#17303fcc;border:1px solid #c8edff33;color:#f4f7f8;font-size:14px;line-height:1.2}
+#tercera41 .gestos41 button:hover,#tercera41 .gestos41 button:focus-visible{background:#2b6d66e0;border-color:#75ede0}
+#tercera41 .gesto41[hidden],#tercera41 .salto41[hidden],#tercera41 .gestos41[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){#tercera41 .ayuda41{transition:none}}
 
 /* Panel y prueba de rendimiento (fluido/) */
