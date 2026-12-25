@@ -1,6 +1,5 @@
 // Interior de la fase 4 (materiales PBR medidos en las fotos de la Cofradía).
-// PROVISIONAL: pendiente de la aprobación de Edgar. Si el binario no se puede leer,
-// interior33.js conserva el módulo anterior y sus tres GLB.
+// Aprobada provisionalmente por Edgar el 25-12-2026. Es el único interior de la capilla en el juego.
 //
 // El GLB está ya en coordenadas de la capilla (planta.json, y=0 en el suelo de la nave).
 //   C4_Muros  muros, pilares, arcos, reja, coro y puertas: se seccionan con el corte adaptativo
@@ -9,16 +8,17 @@
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {Color,Group} from 'three'
-import {entorno} from './carga35.js'
+import {entorno} from './reflejo.js'
 
 const CALIDO=new Color(1,.8,.58)
 export const MAX_CARAS=560000
 const leer=()=>import('../modelos/capilla-fase4.bin.js')
+if(typeof Worker!=='undefined')MeshoptDecoder.useWorkers?.(1)   // la descompresión de las mallas, fuera del hilo principal
 
 export async function cargarFase4(archivo=leer,loader=new GLTFLoader()){
-  const bytes=(await archivo()).default
+  const m=await archivo(),bytes=m.leer?await m.leer():m.default
   loader.setMeshoptDecoder(MeshoptDecoder)
-  const {scene}=await loader.parseAsync(bytes.slice().buffer,'')
+  const {scene}=await loader.parseAsync(bytes.byteLength===bytes.buffer.byteLength?bytes.buffer:bytes.slice().buffer,'')
   const muros=scene.getObjectByName('C4_Muros')
   if(!muros||!scene.getObjectByName('C4_Suelo')||!scene.getObjectByName('C4_Altar'))throw Error('Interior de fase 4 incompleto')
   let caras=0

@@ -7,7 +7,8 @@ const world=read('world.js','utf8')
 function tramo(inicio,fin){
   const a=world.indexOf(inicio),b=world.indexOf(fin,a)
   assert(a>=0&&b>a)
-  return world.slice(a,b)
+  // 0.39: el mundo se levanta por pasos; aquí se arma de una vez
+  return world.slice(a,b).replace(/avisa\([^)]*\);?|await cede\(\);?/g,'')
 }
 const src=`
 import {apoyos} from './apoyo32'

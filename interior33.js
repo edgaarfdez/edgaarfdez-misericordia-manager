@@ -1,103 +1,64 @@
-import {completar} from './precarga3612.js'
-import {buildCapillaInterior,ANCHOR} from './modules/capilla-interior/src/index.js'
-import {projectUV} from './modules/capilla-interior/src/kit.js'
-import {slabs} from './modules/capilla-interior/src/textures.js'
+// Interior de la Capilla de la Misericordia: solo la reconstrucción de la fase 4 (aprobada provisionalmente por Edgar el
+// 25-12-2026). El interior anterior (módulo procedimental y tres GLB) ya no entra en el juego; se recupera desde el
+// commit 29cafb3 o con los archivos de modules/capilla-interior, que siguen en el repositorio.
+//
+// Todo el trabajo caro se hace antes de abrir el tejado: lectura, geometría y texturas en la gráfica, y programas.
+// Abrir y cerrar es cambiar visibilidad.
+import * as T from 'three'
+import {ANCHOR} from './modules/capilla-interior/src/params.js'
+const VIEJOS=['inside','nave','ribs','grille','ArcoEntrada','ArcoAltar','EcceHomo','ceiling','Clemencia']
+// Trabaja en tandas de unos 5 ms y suelta el hilo hasta el siguiente rato libre; con prisa, tandas de 12 ms seguidas
+const crearTurno=prisa=>{let t=0;return async()=>{const p=prisa();if(performance.now()-t<(p?12:5))return;await(p?new Promise(r=>setTimeout(r)):libre(200));t=performance.now()}}
+const libre=ms=>new Promise(r=>typeof requestIdleCallback==='function'?requestIdleCallback(()=>r(),{timeout:ms}):setTimeout(r,16))
 
-// En el módulo independiente los muros ocupan la diferencia entre la nave y
-// la planta. En la ciudad se usan los muros exteriores, más finos. Al retirar
-// la solera original quedaban franjas sin pavimentar sobre el césped urbano.
-// Conservar su huella y cota, con las losas de las fotoesferas del módulo.
-function ajustarSolera(modulo,base){
- const {library}=modulo.userData.api
- const nave=modulo.getObjectByName('Pavimento_nave').children.find(m=>m.material?.name==='floor')
- const geometria=base.geometry.clone().translate(0,-ANCHOR.y,0)
- projectUV(geometria,library.def('floor').uvScale,'top')
- nave.geometry.dispose()
- nave.geometry=geometria
- // También en calidad reducida se distinguen juntas y despiece. Reutiliza
- // las semillas y la escala de los materiales PBR del módulo a 192 px.
- if(!library.textures&&typeof CanvasRenderingContext2D!=='undefined'){
-  for(const [key,seed] of [['floor',31],['floorPresb',37]]){
-   const mat=library.get(key),def=library.def(key)
-   Object.assign(mat,slabs(192,seed,def.uvScale))
-   mat.color.set(def.color)
-  }
- }
-}
-
-// La cubierta y el corte adaptativo siempre pertenecen a la ciudad.
-// La cota 0.30 del módulo es local, no la altura absoluta del terreno.
-export function adaptarCapilla(scene,groups,cota,renderer,wake,camera){
- let modulo,fase4,fallo=false,activo=false,noche
- const interior=['inside','nave','ribs','grille','ArcoEntrada','ArcoAltar','EcceHomo']
+export function adaptarCapilla(scene,groups,cota,renderer,wake,camera,{armar=()=>[],ensayar=()=>{},cargar=()=>import('./modules/capilla-interior/src/fase4.js').then(m=>m.cargarFase4())}={}){
+ let fase4=null,tarea=null,activo=false,noche,fallo=false
+ const raiz=new T.Group();raiz.name='Capilla_interior';raiz.position.set(0,cota+ANCHOR.y,0);raiz.visible=false;scene.add(raiz)
  const suelo=groups.base.children.filter(m=>m.material?.name==='floor')
- if(renderer){const preparar=()=>{if(!modulo)actualizar(false,false,1,true)};if(typeof requestIdleCallback==="function")requestIdleCallback(preparar,{timeout:450});else setTimeout(preparar,250)}
- return actualizar
- function actualizar(abierto,dark,nivel,precarga=false){
-  if(!precarga&&!abierto&&!activo||fallo)return
-  if(!modulo){
+ const marca=globalThis.document?.documentElement?.dataset??{}
+ // El interior dibujado en model.js no se muestra nunca: fuera de la escena y de la gráfica
+ for(const k of VIEJOS){const g=groups[k];if(!g?.isObject3D)continue;g.visible=false;g.removeFromParent();g.traverse(o=>o.geometry?.dispose())}
+ // Los muros cuelgan de la envolvente exterior: los recorta el mismo corte adaptativo de tejados.js
+ function montar(f){
+  raiz.add(f.fijo)
+  const soporte=groups.shell.children.find(m=>m.isMesh)   // de una malla y no del grupo: world.js espera que todo hijo directo tenga material
+  soporte.add(f.muros);soporte.updateWorldMatrix(true,false)
+  f.muros.position.set(0,cota+ANCHOR.y,0);soporte.worldToLocal(f.muros.position)
+  for(const g of [f.fijo,f.muros])g.traverse(o=>{o.updateMatrix();o.matrixAutoUpdate=false})
+  f.muros.visible=false;f.encender(!!noche);fase4=f
+ }
+ /** Sube texturas y piezas una a una en los ratos libres, con sus programas definitivos. */
+ async function subir(prisa){
+  if(!renderer)return
+  const mallas=[],texturas=new Set()
+  for(const g of [fase4.fijo,fase4.muros])g.traverse(o=>{if(!o.isMesh)return;mallas.push(o);for(const k of ['map','normalMap','roughnessMap','metalnessMap','emissiveMap','aoMap'])if(o.material[k])texturas.add(o.material[k])})
+  const turno=crearTurno(prisa)
+  for(const t of texturas){await turno();renderer.initTexture(t)}
+  for(const m of mallas){await turno();ensayar([m])}
+ }
+ let urgente=false
+ /** Deja el interior listo para abrirse al instante. Se puede llamar las veces que haga falta. */
+ function precargar(prisa=false){
+  urgente||=prisa
+  return tarea??=(async()=>{
+   marca.patrimonio='cargando';const t=performance.now()
    try{
-    const inicio=performance.now()
-    modulo=buildCapillaInterior({textures:false,shadows:false})
-    const api=modulo.userData.api
-    if(!suelo.length||api.stats().triangles>200000)throw Error('Anclaje de capilla')
-    ajustarSolera(modulo,suelo[0])
-    modulo.position.set(0,cota+ANCHOR.y,0)
-    api.setCutaway('seccion');api.setWalls(false)
-    // El exterior aporta los muros y la iluminación. Evitar luces globales duplicadas.
-    api.collections.Iluminacion.visible=false
-    // Las mallas del módulo no se animan. Conservar el transform del
-    // grupo raíz y la visibilidad de las colecciones para el corte.
-    modulo.traverse(o=>{if(o.isMesh&&!o.isSkinnedMesh&&o.matrixAutoUpdate){o.updateMatrix();o.matrixAutoUpdate=false}})
-    scene.add(modulo)
-    performance.measure('Geometría capilla',{start:inicio})
-    if(renderer&&nivel>0)completar(api.library,renderer,()=>{if(activo)wake()}).catch(console.warn)
-    if(typeof window!=='undefined'&&typeof document!=='undefined'){
-     const marca=document.documentElement.dataset
-     marca.patrimonio='cargando';const t=performance.now()
-     const calentar=async()=>{
-      if(!camera||!renderer?.compileAsync||activo||renderer.getContext().isContextLost())return
-      const t=performance.now()
-      await renderer.compileAsync(modulo,camera,scene)
-      performance.measure('Programas capilla',{start:t})
-     }
-     const anterior=()=>import('./modules/capilla-interior/src/carga35.js').then(({cargarPiezas})=>cargarPiezas(modulo))
-     import('./modules/capilla-interior/src/fase4.js')
-      .then(({cargarFase4})=>cargarFase4())
-      .then(f=>{montarFase4(f);return {fase4:f,a:f,b:f}},e=>{console.warn('Se conserva el interior anterior a la fase 4',e);return anterior()})
-      .then(result=>{
-       performance.measure("GLB capilla",{start:t})
-       if(activo)wake()
-       else calentar().catch(e=>console.warn('Precarga de programas',e))
-       marca.interior=fase4?'fase4':'anterior'
-       marca.patrimonio=Object.values(result).filter(a=>a.caras>0).length===3?'completo':'parcial'
-      }).catch(e=>{marca.patrimonio='base';console.warn('Se conserva la capilla base',e)})
-    }
-   }catch(e){fallo=true;console.warn('Se conserva el interior anterior',e);return}
-  }
-  activo=modulo.visible=abierto
-  if(fase4)fase4.muros.visible=activo
-  if(noche!==dark){modulo.userData.api.setLighting(dark?'noche':'dia');fase4?.encender(dark);noche=dark}
+    montar(await cargar());performance.measure('Lectura capilla',{start:t})
+    // Los materiales que se cortan y los de la cubierta (opaca y a medio desvanecer) también se ensayan
+    const t1=performance.now(),tandas=armar()
+    await subir(()=>urgente)
+    const turno=crearTurno(()=>urgente);for(const f of tandas){await turno();f()}
+    performance.measure('Subida capilla',{start:t1})
+    marca.interior='fase4';marca.patrimonio='completo';wake();return true
+   }catch(e){fallo=true;marca.patrimonio='error';console.error('Interior de la capilla:',e);return false}
+  })()
+ }
+ function actualizar(abierto,dark){
+  if(noche!==dark){noche=dark;fase4?.encender(dark)}
+  if(abierto===activo||!fase4)return activo
+  activo=raiz.visible=fase4.muros.visible=abierto
   for(const m of suelo)m.visible=!activo
-  if(activo)for(const k of interior)groups[k].visible=false
   return activo
  }
- // Los muros cuelgan de la envolvente exterior: así los recorta el mismo
- // corte adaptativo de tejados.js sin cambiar world.js.
- function montarFase4(f){
-  const {collections}=modulo.userData.api
-  for(const c of Object.values(collections))c.visible=false
-  modulo.add(f.fijo)
-  // Dentro de una malla, no del grupo: world.js recorre los hijos directos
-  // de cada grupo y espera que todos tengan material (alumbrado nocturno).
-  const soporte=groups.shell.children.find(m=>m.isMesh)
-  soporte.add(f.muros)
-  soporte.updateWorldMatrix(true,false)
-  f.muros.position.set(0,cota+ANCHOR.y,0)
-  soporte.worldToLocal(f.muros.position)
-  for(const g of [f.fijo,f.muros])g.traverse(o=>{o.updateMatrix();o.matrixAutoUpdate=false})
-  f.muros.visible=activo
-  f.encender(!!noche)
-  fase4=f
- }
+ return Object.defineProperties(actualizar,{precargar:{value:precargar},raiz:{value:raiz},listo:{get:()=>marca.patrimonio==='completo'},fallo:{get:()=>fallo},fase4:{get:()=>fase4}})
 }
