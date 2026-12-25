@@ -13,7 +13,7 @@ import {entorno} from './carga35.js'
 
 const CALIDO=new Color(1,.8,.58)
 export const MAX_CARAS=560000
-const leer=()=>import('../modelos/capilla-fase4.bin')
+const leer=()=>import('../modelos/capilla-fase4.bin.js')
 
 export async function cargarFase4(archivo=leer,loader=new GLTFLoader()){
   const bytes=(await archivo()).default
