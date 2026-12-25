@@ -2,10 +2,19 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {fresh,play,verify} from '../simulation.mjs'
 import {balance} from '../engine.mjs'
-import {ahora,reserva} from '../hermandad37.mjs'
+import {ahora,reserva,proximaCuota} from '../hermandad37.mjs'
 import {avanzar} from '../ciudad34.mjs'
 const ejecutar=(s,op,c={})=>play(s,{type:'gestion',op,...c})
 const cargar=s=>verify(JSON.parse(JSON.stringify(s)))
+test('Un alta posterior al cobro muestra la renovación del próximo año',()=>{
+ let s=fresh()
+ assert.equal(proximaCuota(s,s.hermandad.socios[0]),s.year)
+ for(let i=0;i<4;i++)s=play(s,{type:'advance'})
+ s=ejecutar(s,'alta')
+ const nuevo=s.hermandad.socios.at(-1)
+ assert.notEqual(nuevo.pago,s.year)
+ assert.equal(proximaCuota(s,nuevo),s.year+1)
+})
 test('Un salto de varios días procesa las reuniones de todos los días intermedios',()=>{
  const rapido=fresh(),lento=structuredClone(rapido)
  avanzar(rapido,3*1440)
