@@ -3,6 +3,26 @@ import assert from 'node:assert/strict'
 import {fresh,verify,play} from '../simulation.mjs'
 import {encuentro,personalidad,vinculo} from '../relaciones3611.mjs'
 import {iniciales,rutina} from '../necesidades3611.mjs'
+test('La copia de respaldo permite volver a guardar tras recuperar un principal corrupto',async()=>{
+ const datos=new Map(),clave='mm.v02.career',anterior=globalThis.localStorage
+ globalThis.localStorage={getItem:k=>datos.get(k)??null,setItem:(k,v)=>datos.set(k,v)}
+ try{
+  const {commit,recover,copiaGuardada}=await import('../store.js')
+  let s=fresh()
+  commit(s,null,true)
+  datos.set(clave,'{roto')
+  s=recover()
+  assert.equal(s.week,1)
+  const siguiente=play(s,{type:'advance'})
+  commit(siguiente,copiaGuardada())
+  assert.equal(recover().week,2)
+  datos.set(clave,'otra pestaña')
+  assert.throws(()=>commit(siguiente,s),/conflict/)
+ }finally{
+  if(anterior===undefined)delete globalThis.localStorage
+  else globalThis.localStorage=anterior
+ }
+})
 test('Un turno se cancela al perder un portador y al recuperar un plan antiguo inválido',()=>{
  for(const cambio of ['baja','puesto']){
   let s=fresh()
