@@ -4,8 +4,8 @@ import {opciones38} from './opciones38.js'
 import {M} from './fluido/medidor.js'
 import {gestionar,textos} from './gestion33'
 let personaActual
-import {ambiente} from './ambiente31'
-import { places } from "./urban";
+import {ambiente} from './ambiente_estado.mjs'
+import { places } from './lugares.mjs';
 let landmark = 0;
 import {
   createElement,
@@ -43,7 +43,7 @@ import { balance, CATALOG, CATEGORIES } from "./engine.mjs";
 import { fresh, events, play, verify } from "./simulation.mjs";
 import { commit, recover } from "./store";
 import { audio, ring, volumes, adjust } from "./sound";
-import { world } from "./world";
+import {cargarMundo,marcas} from './nucleo39.mjs'
 const $ = (q) => document.querySelector(q),
   panel = $("aside"),
   pin = $("#pin"),
@@ -63,6 +63,8 @@ let state,
   step = -1,
   timer,
   game,
+  listo = false,
+  entrada = null,
   category = "cultos";
 try {
   Object.assign(
@@ -87,7 +89,7 @@ function settings() {
     );
   }
 }
-if(/captura|medir/.test(location.hash)){window.__estado=()=>state;Object.defineProperty(window,'__juego',{get:()=>game,configurable:true})}
+if(/captura|medir/.test(location.hash)){window.__marcas39=marcas;window.__estado=()=>state;Object.defineProperty(window,'__juego',{get:()=>game,configurable:true})}
 const t = (es, gl) => (prefs.gl ? gl : es),
   loc = () => prefs.gl ? ["gl-ES","es-ES"] : "es-ES";
 const value = (n) =>
@@ -297,7 +299,8 @@ function recoverCopia(){
  const raw=localStorage.getItem('mm.v02.career')
  return raw?JSON.parse(raw):null
 }
-function enter(m) {
+function enter(m,luego) {
+ if(!m&&!listo){entrada={luego};carga.classList.add('entra39');progreso(avance);return}   // se entra en cuanto el mundo esté listo
  if(m&&!home)persistir()
   home = m;
   active = "";
@@ -314,6 +317,7 @@ function enter(m) {
   prefs.__guardar41=settings;
   if(!m&&(prefs.camara38==='tercera'||prefs.camara38==='calle')){prefs.camara38='tercera';game.camara('tercera')}
   draw();
+  luego?.();
 }
 function offset() {
   game.panel(
@@ -335,7 +339,7 @@ function draw() {
     menu.replaceChildren();
     let brand = el(menu, "div", null, "brand");
     el(brand,'i',null,'escudo34');
-    el(brand, "span", "Viveiro    /    Galicia    ·    0.38.3 α");
+    el(brand, "span", "Viveiro    /    Galicia    ·    0.39.0 α");
     let logo = el(menu, "h1", "Misericordia");
     el(logo, "span", "Manager");
     const options = {
@@ -471,9 +475,8 @@ function start() {
     return saveError();
   }
   state = s;
-  enter(false);
   ring();
-  open("intro");
+  enter(false,()=>open("intro"));
 }
 function saveError() {
   notify(
@@ -1276,21 +1279,41 @@ addEventListener("keydown", (e) => {
   if(e.key==='F3'&&!home){e.preventDefault();game.rendimiento.panel.mostrar()}
   if (e.key === "Escape") close();
 });
-try {
-  game = world(
-    $("canvas"),
-    (i) => {
-      landmark = i || 0;
-      open(i ? "site" : "place");
-    },
-    pin,
-  );
-  game.quality(prefs.q,prefs);
-  if(prefs.camara38==='persp')game.camara('persp');
-  game.reduce(prefs.reduce);
-  enter(true);
-} catch (e) {
-  console.error(e);
-  menu.textContent =
-    "No se pudo iniciar WebGL 2. Abre el archivo en un navegador con aceleración gráfica.";
+// --- Arranque en dos tiempos (0.39) ---
+// El menú funciona desde el primer momento con un sustituto del mundo que no hace nada. Cuando el mundo de verdad
+// está listo ocupa su sitio con las preferencias que haya en ese momento, y se atiende lo que el jugador hubiera pedido.
+function sustituto(){
+  const nada=()=>{};let camara='iso'
+  return {menu:nada,panel:nada,quality:nada,reduce:nada,illuminate:nada,view:nada,camara:m=>m?camara=m:camara,inside:false,vida:undefined,tercera:null,night:false,tejados:[],
+    graficos:{ajustes:{nivel:1,q:'medium'}}}
 }
+const carga=$('#carga39');let avance=0
+function progreso(f,texto){
+  avance=Math.max(avance,f);carga.setAttribute('aria-valuenow',Math.round(avance*100));carga.firstChild.style.transform='scaleX('+avance+')'
+  carga.lastChild.textContent=texto??(entrada?t('Entrando en Viveiro','Entrando en Viveiro'):t('Preparando Viveiro','Preparando Viveiro'))+' · '+Math.round(avance*100)+' %'
+}
+game=sustituto()
+enter(true)
+marcas.menu=performance.now();progreso(.02)
+;(async()=>{
+  try{
+    // El menú se pinta antes de empezar a leer el mundo
+    await new Promise(r=>setTimeout(r,30))
+    const world=await cargarMundo(f=>progreso(.02+f*.28))
+    const real=await world($("canvas"),(i)=>{landmark=i||0;open(i?"site":"place")},pin,{prefs,avisa:f=>progreso(.3+f*.7)})
+    marcas.mundo=performance.now()
+    game=real;listo=true
+    game.quality(prefs.q,prefs)
+    if(prefs.camara38==='persp')game.camara('persp')
+    game.reduce(prefs.reduce);game.menu(home);offset()
+    document.documentElement.dataset.mundo='listo'
+    const luego=entrada;entrada=null;carga.classList.add('fin39')
+    if(luego)enter(false,luego.luego)
+    else if(active)open(active)
+  }catch(e){
+    console.error(e);document.documentElement.dataset.mundo='error'
+    carga.classList.add('error39')
+    progreso(1,/webgl|context/i.test(String(e))?t('No se pudo iniciar WebGL 2. Abre el archivo en un navegador con aceleración gráfica.','Non se puido iniciar WebGL 2. Abre o ficheiro nun navegador con aceleración gráfica.'):t('No se pudo preparar Viveiro. Tu partida no se ha tocado. Recarga la página.','Non se puido preparar Viveiro. A túa partida non se tocou. Recarga a páxina.'))
+    entrada=null
+  }
+})()

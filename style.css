@@ -810,3 +810,13 @@ body.explora41 #play>header,body.explora41 #play>nav,body.explora41 #acciones33,
 #pruebaFluido{position:fixed;z-index:61;left:50%;bottom:16px;transform:translateX(-50%);max-width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;background:#0d1318f5;color:#e6ecef;border:1px solid #33414b;border-radius:10px;padding:14px 18px;font:14px/1.45 system-ui,sans-serif}
 #pruebaFluido h2{margin:0 0 4px;font-size:18px}#pruebaFluido p{margin:0 0 10px}#pruebaFluido button{margin:10px 8px 0 0}
 #pruebaFluido div{overflow-x:auto}#pruebaFluido table{border-collapse:collapse;font-variant-numeric:tabular-nums}#pruebaFluido th,#pruebaFluido td{padding:3px 10px;text-align:right;border-bottom:1px solid #26323b;white-space:nowrap}#pruebaFluido th:first-child,#pruebaFluido td:first-child{text-align:left}
+
+/* 0.39 · avance de la carga del mundo, bajo el menú. No tapa nada: el menú se usa mientras tanto */
+#carga39{position:fixed;left:6%;bottom:20px;width:min(315px,60vw);z-index:4;font-size:12px;color:var(--muted);transition:opacity .5s;pointer-events:none}
+#carga39 i{display:block;height:3px;border-radius:2px;background:var(--mint);transform-origin:0 50%;transform:scaleX(0);transition:transform .25s}
+#carga39 span{display:block;margin-top:7px;font-variant-numeric:tabular-nums}
+#carga39.entra39{font-size:14px;color:var(--text)}
+#carga39.entra39 i{height:5px}
+#carga39.fin39{opacity:0}
+#carga39.error39{color:var(--gold)}
+canvas{background:linear-gradient(200deg,#8fb0b8,#46626c 55%,#1c3440)}

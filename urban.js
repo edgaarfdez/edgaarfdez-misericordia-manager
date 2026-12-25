@@ -19,9 +19,9 @@ import {viario,sectorizar} from './viarioP0'
 import {sectorizarPorPasos} from './fluido/sectores'
 import {viejo41,mar41,tierra41,asiento41} from './mise41/ambito41'
 import {enFase2} from './fase2/ambito42'
-import {fase2} from './fase2/fase2'
+import {fase2PorPasos} from './fase2/fase2'
 import {horizonte42} from './fase2/horizonte42'
-import {orilla41} from './mise41/orilla41'
+import {orilla41PorPasos} from './mise41/orilla41'
 import {aceras40,giro40} from './real/aceras40'
 import {explanada40} from './real/explanada40'
 import {explanadas41} from './real/explanadas41'
@@ -54,6 +54,8 @@ import * as T from "three";
 import data from "./mapa368.mjs";
 import { ALT, rigido, rigidoHuella, rigidoEdificio, anclaPuente, suelo } from "./altimetria";
 import {desplazar} from './fluido/desplazar.js'
+import {places} from './lugares.mjs'
+import {agotar} from './pasos39.mjs'
 usarSuelo(suelo);
 export const H = (z) => Math.max(0, z - 540) * 0.08;
 export function contains(x, z, p = data.edge) {
@@ -65,44 +67,7 @@ export function contains(x, z, p = data.edge) {
   }
   return ok;
 }
-export const places = [
-  ["Capela da Misericordia", 0, 0, 26, -0.6, 0.56],
-  ["Ponte da Misericordia", -64, 399, 86, 1.08, 0.44],
-  ["Porta de Carlos V", -70.76, 519.36, 23, 3.38, 0.35],
-  ["Praza Maior", -51, 575, 76, 2.88, 0.8],
-  ["Santa María do Campo", -88, 694, 64, 2.7, 0.79],
-  ["San Francisco", 79, 645, 86, 2.3, 0.77],
-  ["Porta da Vila", -219, 690, 44, 1, 0.8],
-  ["Porta do Valado", -68, 795, 44, 2, 0.8],
-  ["Teatro Pastor Díaz", -1, 650, 55, 2, 0.81],
-  ["Viveiro · panorama", -52, 418, 660, 1.44, 1.16],
-  ["Convento da Concepción", -96.3, 740, 78, 2.9, 0.86],
-  ["Convento de San Francisco", 116.76, 628, 82, 2, 0.8],
-  ["C1 · A Misericordia", -7, -3, 52, .48, .8],
-  ["C2 · Rúa da Misericordia", 24, 21, 24, -2.54, .52],
-  ["B1 · Travesía Ecce Homo", 51, -38, 64, -.42, .78],
-  ["C2 · Colexio", 33, 75, 76, -1.23, .79],
-  ["D7 · Escalinata", 67,615,46,-2.83,.87],["C7 · Benito Galcerán",192,634,100,-2.62,.92],["E7 · Alfolies",38,644,59,-2.47,1.01],
-  ["A1 · Cecilio Bedia",148,-77,83,.38,1.02],["A2 · Montemar",171,-23,76,-2.81,.8],["A3 · Antonio Tarrío",224,77,92,.42,.94],
-  ["B2 · Misericordia",89,23,85,.28,.98],["B3 · Paseo Marítimo",135,120,88,.43,.86],["C3 · Martín Ledesma",47,163,91,.62,.9],
-  ["H7 · Hortas", -305,764,66,2.77,.91],["H8 · Rúa do Chamorro",-257,851,60,2.74,.81],
-  ["Revisión 1 · Cruce da Misericordia", -23, 24, 53, 0, .45],
-  ["Revisión 2 · Atrio", -6, 11, 25, 0, .48],
-  ["Revisión 3 · Cubiertas y patio", 10, -12, 31, 0, .86],
-  ["Revisión 4 · Cierre lateral", 21, -48, 65, .04, .8],
-  ["Revisión 5 · Cierre del colegio", 66, 144, 33, .13, .57],
-  ["Revisión 6 · Acceso al pabellón", -12, 80, 57, -1.85, .73],
-  ["Ameixoá · paseo", -246,23,71,-.23,.7],
-  ["Ría · Landro", -304,240,330,1.3,1.02],
-  ["Lodeiro · beira", 276,376,125,2.77,.68],
-  ["Xardíns de Noriega Varela", -179,499,100,2.69,.75],
-  ["Bifurcación da Misericordia",-81,6,36,.28,.53],
-  ["Ponte · acceso oeste", -59,310,38,-1.35,.49],
-  ["Ponte · paso inferior", -71,488,39,-2.0,.38],
-  ["Estación · aparcamiento",44,475,62,1.3,.96],
-  ["San Francisco · ábside",86,668,45,.4,.7],
-  ["Paseo · extremo sur", -452,99,111,-.1,.78],
-];
+export {places};
 const colors = new Map(),
   stone = 0xaf9575,
   iron = 0x35444a;
@@ -163,9 +128,12 @@ export function batch(opciones = {}) {
     }
     fijo = previo;
   }
-  function mesh() {
+  const mesh=()=>agotar(meshPorPasos())
+  // Igual que mesh(), cediendo el turno: en un lote grande el asiento en el terreno y el vestido duran cientos de milisegundos
+  function* meshPorPasos() {
     let g = new T.BufferGeometry();
-    let fuera = opciones.modelo || soloModelo ? { pos, rgb } : opciones.puente ? puente29(pos,rgb,anc,PASO,PASO_ANCLA) : exa.length ? asentados() : desplazar(pos, rgb, anc, ALT, opciones.huecos);
+    let fuera = opciones.modelo || soloModelo ? { pos, rgb } : opciones.puente ? puente29(pos,rgb,anc,PASO,PASO_ANCLA) : exa.length ? asentados() : pos.length>54000 ? yield* asentarPorTandas() : desplazar(pos, rgb, anc, ALT, opciones.huecos);
+    if(pos.length>54000)yield
     // Cortar las losas después de desplazar la cara para no rectificar el MDT.
     if(opciones.jardin){
       // Adaptación del soporte, sin alterar los controles IGN ni la cota del templo.
@@ -196,9 +164,12 @@ export function batch(opciones = {}) {
     }
     // 0.38: las copas poliédricas pasan al arbolado instanciado, en la misma posición y con el mismo tamaño.
     if (!opciones.modelo && !soloModelo && typeof document !== "undefined") fuera = extraerCopas(fuera);
+    const grande=fuera.pos.length>54000;if(grande)yield
     g.setAttribute("position", new T.Float32BufferAttribute(fuera.pos, 3));
     g.setAttribute("color", new T.Float32BufferAttribute(fuera.rgb, 3));
+    if(grande)yield
     g.computeVertexNormals();
+    if(grande)yield
     // 0.38: material físico según de qué está hecha cada superficie. Mismo color y misma geometría.
     const contexto = opciones.contexto || (opciones.jardin ? 'suelo' : opciones.puente ? 'puente' : 'edificio');
     vestir(g, { contexto, id: opciones.inmueble, giro: opciones.giro });
@@ -207,6 +178,12 @@ export function batch(opciones = {}) {
     m.castShadow = m.receiveShadow = true;
     m.userData.altimetria = true;
     return m;
+  }
+  // Cada triángulo se asienta por separado: hacerlo por tandas da exactamente lo mismo
+  function* asentarPorTandas(){
+    const P=[],C=[],T3=2000;
+    for(let t=0;t<pos.length;t+=T3*9){const f=desplazar(pos.slice(t,t+T3*9),rgb.slice(t,t+T3*9),anc.slice(t/3,t/3+T3*3),ALT,opciones.huecos);for(let k=0;k<f.pos.length;k++){P.push(f.pos[k]);C.push(f.rgb[k])}yield}
+    return {pos:P,rgb:C}
   }
   // Huecos y zócalos calculados sobre la rasante real (asiento.js): se trasladan con su cuerpo tal cual.
   function asentados() {
@@ -219,9 +196,10 @@ export function batch(opciones = {}) {
     return { pos: P, rgb: C };
   }
   const anchor = (v = NaN) => { fijo = v; };
-  return { nivel: opciones.nivel ?? 0, tri, quad, flat, block, mesh, anchor, exacto: (v) => { exacto = v }, omitir: (f) => { omite = f }, get cota() { return fijo } };
+  return { nivel: opciones.nivel ?? 0, tri, quad, flat, block, mesh, meshPorPasos, anchor, exacto: (v) => { exacto = v }, omitir: (f) => { omite = f }, get cota() { return fijo } };
 }
-function base() {
+const porCajas=function*(m,n){yield* sectorizarPorPasos(m,n);return m}
+function* base() {
   let b = batch({ huecos: HUECOS, jardin:true });
   b.flat(data.edge,()=>-4.8,0x275662)
   const objetos=batch({contexto:'verde',omite:(x,z)=>viejo41(x,z)||enFase2(x,z)});mobiliario26(objetos)
@@ -264,41 +242,57 @@ function base() {
   }
   b.omitir((x,z)=>viejo41(x,z)||enFase2(x,z))
   const corrales=batch({omite:viejo41});patios(corrales,data.courts)
+  yield
   espacios(b,H,objetos)
   espacios27(b,H,objetos)
   espacios28(b,H,objetos)
   arboles26(objetos)
+  yield
   const pz=batch();praza(pz,H)
   const salida=batch({contexto:'pavimento'})
+  yield
   viario(b,undefined,salida)
+  yield
   paseo(b,H,data,objetos)
-  let surface = b.mesh();
+  yield
+  let surface = yield* b.meshPorPasos();
+  yield
   // 0.39: aceras, bordillos, vados y marcas viales de la villa
   const pav=batch({contexto:'real',giro:giro40});const bor=batch({modelo:true,contexto:'real'});aceras40(pav,bor,rigido)
-  const bord=bor.mesh();bord.name='Bordillos_reales';bord.userData.suelo='aceras40';bord.castShadow=false;surface.add(sectorizar(bord,30))
-  const calles40=pav.mesh();calles40.name='Aceras_reales';calles40.userData.suelo='aceras40';calles40.castShadow=false;surface.add(sectorizar(calles40,30))
-  {const e=batch({contexto:'real'});explanadas41(e);const m=e.mesh();m.name='Explanadas_supermercado_estacion';m.userData.suelo='aceras40';m.castShadow=false;surface.add(sectorizar(m,24))}
-  {const e=batch({modelo:true,contexto:'real'});explanada40(e);const m=e.mesh();m.name='Explanada_Noriega_Varela';m.userData.suelo='explanada40';surface.add(sectorizar(m,24))}
-  {const m=pz.mesh();m.name='Praza_Maior_monumento';m.userData.suelo='praza';surface.add(sectorizar(m,30))}
-  {const e=batch({modelo:true,contexto:'mise',inmueble:'singular41'});singular41(e);const m=e.mesh();m.name='Singulares_villa';surface.add(sectorizar(m,24))}
-  {const e=batch({modelo:true,contexto:'real'});praza40(e);const m=e.mesh();m.name='Praza_Maior';m.userData.suelo='praza40';surface.add(sectorizar(m,24))}
-  const firme=salida.mesh()
+  const bord=yield* bor.meshPorPasos();bord.name='Bordillos_reales';bord.userData.suelo='aceras40';bord.castShadow=false;surface.add(yield* porCajas(bord,30))
+  yield
+  const calles40=yield* pav.meshPorPasos();calles40.name='Aceras_reales';calles40.userData.suelo='aceras40';calles40.castShadow=false;surface.add(yield* porCajas(calles40,30))
+  yield
+  {const e=batch({contexto:'real'});explanadas41(e);const m=yield* e.meshPorPasos();m.name='Explanadas_supermercado_estacion';m.userData.suelo='aceras40';m.castShadow=false;surface.add(yield* porCajas(m,24))}
+  yield
+  {const e=batch({modelo:true,contexto:'real'});explanada40(e);const m=yield* e.meshPorPasos();m.name='Explanada_Noriega_Varela';m.userData.suelo='explanada40';surface.add(yield* porCajas(m,24))}
+  yield
+  {const m=pz.mesh();m.name='Praza_Maior_monumento';m.userData.suelo='praza';surface.add(yield* porCajas(m,30))}
+  yield
+  {const e=batch({modelo:true,contexto:'mise',inmueble:'singular41'});singular41(e);const m=yield* e.meshPorPasos();m.name='Singulares_villa';surface.add(yield* porCajas(m,24))}
+  yield
+  {const e=batch({modelo:true,contexto:'real'});praza40(e);const m=yield* e.meshPorPasos();m.name='Praza_Maior';m.userData.suelo='praza40';surface.add(yield* porCajas(m,24))}
+  const firme=yield* salida.meshPorPasos()
   firme.name='Enlace_Travesia'
   firme.userData.suelo='base'
   firme.castShadow=false
   surface.add(firme)
   surface.castShadow = false;
   surface.userData.suelo = 'base';
-  const bloques=corrales.mesh();bloques.name='Patios_de_manzana';surface.add(sectorizar(bloques,22));
-  const sueltos=objetos.mesh();sueltos.name='Arbolado_y_mobiliario';surface.add(sectorizar(sueltos,18));
+  yield
+  const bloques=yield* corrales.meshPorPasos();bloques.name='Patios_de_manzana';surface.add(yield* porCajas(bloques,22));
+  yield
+  const sueltos=yield* objetos.meshPorPasos();sueltos.name='Arbolado_y_mobiliario';surface.add(yield* porCajas(sueltos,18));
   // Escalinatas y muros de contención documentados (audit/urbano/escaleras.mjs y muros.mjs).
   const pisos=batch({contexto:'pavimento'}),apoyos=batch({contexto:'muro'});escalinatas(pisos);contencion(apoyos)
-  for(const [lote,nombre] of [[pisos,'Escalinatas'],[apoyos,'Muros_de_contencion']]){const o=lote.mesh();o.name=nombre;o.userData.suelo=nombre==='Escalinatas'?'escalinata':'muro';surface.add(sectorizar(o,22))}
-  const m = sectorizar(surface,18);
-  const cantil=muros.mesh()
+  for(const [lote,nombre] of [[pisos,'Escalinatas'],[apoyos,'Muros_de_contencion']]){const o=yield* lote.meshPorPasos();o.name=nombre;o.userData.suelo=nombre==='Escalinatas'?'escalinata':'muro';surface.add(yield* porCajas(o,22))}
+  yield
+  const m = yield* porCajas(surface,18);
+  const cantil=yield* muros.meshPorPasos()
   cantil.name='Ribeira';cantil.userData.suelo='ribeira'
-  m.add(sectorizar(cantil,24))
-  m.add(sectorizar(ria31(data),82))
+  m.add(yield* porCajas(cantil,24))
+  yield
+  m.add(yield* porCajas(ria31(data),82))
   huecoSuelo(m.material);   // 0.25.0: plaza baja y túnel del estribo del puente
   return m;
 }
@@ -563,13 +557,19 @@ function district(rows, nivel, suelto = false) {
   const result=b.mesh();return !suelto&&result.geometry.attributes.position.count>1800?sectorizar(result,14):result;
 }
 export const ANCLAS = new Map();
-export function urban(scene) {
+export const urban=scene=>agotar(urbanPorPasos(scene))
+/** El mismo mundo, cediendo el turno entre piezas para que el menú siga respondiendo mientras se levanta. */
+export function* urbanPorPasos(scene) {
   const api = { ajustes: null, pendiente: false }
   let zoomBridge;const coast=new Map()
   const letreros=rotulos();if(letreros)scene.add(letreros)
+  yield
   const zona=barrio(scene,batch);
-  const orilla=orilla41(batch,sectorizar);scene.add(orilla)
-  const vila42=fase2(batch,sectorizar,anclaPuente());scene.add(vila42)
+  yield
+  const orilla=yield* orilla41PorPasos(batch,porCajas);scene.add(orilla)
+  yield
+  const vila42=yield* fase2PorPasos(batch,porCajas,anclaPuente());scene.add(vila42)
+  yield
   const horizonte=horizonte42();scene.add(horizonte)
   const tiles = new Map(),
     fixed = [],
@@ -646,17 +646,16 @@ export function urban(scene) {
   }
   // Piezas que antes se levantaban de golpe al verlas por primera vez: se preparan en los ratos libres del arranque
   api.precalentar=()=>[puenteCerca,()=>costaDe(true)]
-  function update(x, z, v, level, radius=v*1.6) {
-    const near=Math.hypot(x-138,z-35)<262+radius
-    const detail=v<120&&level>0
-    if(near)costaDe(detail)
-    for(const [key,m] of coast)m.visible=near&&key===detail
-    zona.visible=Math.hypot(x,z)<205+radius;orilla.visible=Math.hypot(x-40,z-90)<330+radius;orilla.userData.nivel?.(v);vila42.visible=Math.hypot(x+110,z-450)<330+radius;vila42.userData.nivel?.(v)
-    if (!fixed.length) {
+  // Piezas fijas del territorio. Se levantan una vez: por pasos en el arranque o de golpe si alguien pide el mundo antes.
+  let levantado=false
+  function* levantar(){
+      if(levantado)return
       const deck=ponte(()=>batch({ancla:anclaPuente(),puente:true}),false),portal=porta42() // 0.42: frente real; gate() se conserva como versión anterior
      
       deck.name="Ponte_Misericordia";portal.name="Porta_Carlos_V"
-      fixed.push(base(),sectorizar(deck,16),portal);
+      yield
+      fixed.push(yield* base(),yield* porCajas(deck,16),portal);
+      yield
       for(const [id,tris] of Object.entries(pitches)){
         if(id==='r3394133'||id==='r2531121')continue   // cubiertas propias: convento.js y concepcionistas.js
         const raft=batch({ancla:anclaPatio(id)}),h=H(data.courts.find(row=>row[0]===id)[3])+11
@@ -676,6 +675,7 @@ export function urban(scene) {
         const roof=build(fijo,row,H,'cubierta'),body=dress(build(fijo,row,H,'estructura'))
         shells.set(row[0],roof);parts.set(row[0]+':cubierta',roof);parts.set(row[0]+':estructura',body)
         fixed.push(body,roof)
+        yield
         if(sm){const floor=dress(santaMaria(()=>batch({contexto:'pavimento'}),row,H,'pavimento'),9);floor.castShadow=false;floor.userData.suelo='atrio';fixed.push(floor,santaMaria(()=>batch({contexto:'verde'}),row,H,'arbolado'))}
         if(sf){
           const floor=dress(sanFrancisco(()=>batch({contexto:'pavimento'}),row,H,'pavimento'),9);floor.castShadow=false;floor.userData.suelo='atrio';fixed.push(floor)
@@ -685,12 +685,14 @@ export function urban(scene) {
           const body=dress(pieza('estructura')),roof=pieza('cubierta'),yard=pieza('patios')
           parts.set('r3394133:estructura',body);parts.set('r3394133:cubierta',roof);parts.set('r3394133:patios',yard)
           fixed.push(body,roof,yard)
+          yield
         }
       }
+      yield
       // Concepcionistas y Gruta de Lourdes (0.25.0): sustituyen al patio genérico r2531121.
       const anclaConc=rigidoHuella(cuadro(-101.85,725.2,13),725.2,'max');ANCLAS.set('r2531121',anclaConc)
       for(const part of ['estructura','cubierta','gruta','entorno']){
-        const m=conventoConcepcion(part==='entorno'?()=>batch({contexto:'pavimento'}):()=>batch({ancla:anclaConc,contexto:'piedra'}),H,part);if(part==='estructura')dress(m);parts.set('r2531121:'+part,m);fixed.push(m)
+        const m=conventoConcepcion(part==='entorno'?()=>batch({contexto:'pavimento'}):()=>batch({ancla:anclaConc,contexto:'piedra'}),H,part);if(part==='estructura')dress(m);parts.set('r2531121:'+part,m);fixed.push(m);yield
       }
       {const q=batch({omite:viejo41});colegio(q,H);const m=q.mesh();sectorizar(m,16);m.name='Cierre_CEIP_Lois_Tobio';parts.set('colegio:cierre',m);fixed.push(m)}
       {const q=batch({contexto:'pavimento'});huerta(q,H);const m=q.mesh();m.name='Huerta_Concepcionistas';m.userData.suelo='Huerta_Concepcionistas';parts.set('r2531121:huerta',m);fixed.push(m)}
@@ -698,7 +700,16 @@ export function urban(scene) {
       {const q=batch();parque(q);const m=q.mesh();m.name='Parque_infantil_Misericordia';parts.set('parque:juegos',m);fixed.push(m)}
       {const q=batch({ancla:PASO_ANCLA,contexto:'piedra'});pasoInferior(q);const m=q.mesh();m.name='Paso_inferior_Ponte';m.userData.suelo='Paso_inferior_Ponte';parts.set('ponte:paso',m);fixed.push(m)}
       scene.add(...fixed);
-    }
+      levantado=true
+  }
+  api.levantar=levantar
+  function update(x, z, v, level, radius=v*1.6) {
+    const near=Math.hypot(x-138,z-35)<262+radius
+    const detail=v<120&&level>0
+    if(near)costaDe(detail)
+    for(const [key,m] of coast)m.visible=near&&key===detail
+    zona.visible=Math.hypot(x,z)<205+radius;orilla.visible=Math.hypot(x-40,z-90)<330+radius;orilla.userData.nivel?.(v);vila42.visible=Math.hypot(x+110,z-450)<330+radius;vila42.userData.nivel?.(v)
+    if(!levantado)agotar(levantar())
 
 
     const visible=Math.hypot(x+64,Math.max(0,Math.abs(z-400)-91))<radius+22
@@ -716,7 +727,7 @@ export function urban(scene) {
     const r=Math.hypot(rumboX,rumboZ),px=x+(r>.004?rumboX/r*45:0),pz=z+(r>.004?rumboZ/r*45:0)
     const orden=A?.progresivo?tiles.__lista??=[...tiles]:tiles
     if(A?.progresivo){for(const [k,t] of orden)t.turno=Math.hypot(t.x-px,t.z-pz)+(active.has(k)?1e4:0);orden.sort((p,q)=>p[1].turno-q[1].turno)}
-    const mejoras=[]
+    const mejoras=[];let enCola=0
     const vestido=(m,t,fine)=>{if(fine&&((t.z>550&&t.x> -72&&t.x<270)||(t.x>70&&t.x<275&&t.z<120)))dress(m);if(fine)pizarra(m);m.userData.fine=fine;return m}
     const poner=(key,m)=>{const old=active.get(key);if(old)retirar(key,old);scene.add(m);active.set(key,m);changed=true}
     for (let [key, t] of orden) {
@@ -738,7 +749,7 @@ export function urban(scene) {
       if (old?.userData.fine === fine) continue;
       // El detalle completo es siempre una mejora sobre algo ya visible: nunca deja un solar vacío mientras se levanta.
       if (fine===2 && plazo<Infinity && !reserva.has(key+':2')) { mejoras.push([key,t]); if(old?.userData.fine===1)continue; fine=1 }
-      if (performance.now() > plazo && !reserva.has(key+':'+fine)) { api.pendiente = true; if(!old)api.vacio=true; continue }
+      if (performance.now() > plazo && !reserva.has(key+':'+fine)) { api.pendiente = true; enCola++; if(!old)api.vacio=true; continue }
       const id=key+':'+fine
       let m=reserva.get(id)
       if(m)reserva.delete(id)
@@ -756,7 +767,7 @@ export function urban(scene) {
       }
       if(mejoras.length)api.pendiente=true
     }
-    return changed;
+    api.enCola=enCola+mejoras.length;return changed;
   }
   // Interior recorrible de Santa María do Campo (se crea al entrar por primera vez).
   function santaInterior(){

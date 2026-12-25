@@ -1,6 +1,7 @@
 import {nodoConRasante} from './rasanteRed43.mjs'
 import {cerrarPaseos} from "./enlaces368.mjs"
 import {celda} from './atlas31.mjs'
+import {inicio} from './inicio39.mjs'
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)
 const caja=(x,z)=>Math.floor(x/8)+2048*Math.floor(z/8)
 export const peticiones={rutas:0}
@@ -109,7 +110,7 @@ export function conectar(nodos,aristas=[],indice=new Map(),baja=[]){
  }
  return {nodos,aristas,componentes,cerca,ruta,cerrar,baja}
 }
-export const inicio='calle:-1355:13533'
+export {inicio}
 export const destinos=[
  ['Misericordia',-1.355,13.533],['Paseo de Ameixoá',-210,32],['Acceso al puente',-61.5,302.34],
  ['Ponte da Misericordia',-69,404],['Travesía',-72.38,497.86],['Xardíns de Noriega Varela',-179,499],

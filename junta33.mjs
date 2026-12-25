@@ -1,6 +1,6 @@
 // Las cifras y roles se refieren a la carrera. Ninguna identidad real.
 import {balance,calendar} from './engine.mjs'
-import {inicio} from './rutas32.mjs'
+import {inicio} from './inicio39.mjs'
 export const cargos=['presidencia','secretaria','tesoreria','vocalia']
 export const asuntos=['campana','cruz','culto']
 const exigir=b=>{if(!b)throw Error('junta')}

@@ -1,16 +1,17 @@
 // Orilla de la Misericordia, reconstrucción 0.41. Reúne suelo, bordillos, edificios, cierres, paseo, mobiliario,
 // malla de los cercados, señales y rótulos. Cada lote se sectoriza para no enviar lo que no se ve.
 import * as T from 'three'
+import {agotar} from '../pasos39.mjs'
 import {suelo} from '../altimetria'
 import {pavimento41,bordillos41,parterres41,giro41} from './suelo41'
 import {cierres41,paseo41,barreras41,mobiliario41,arboles41,postes41,poniente41,arbolesPoniente41,SENALES} from './entorno41'
 import {edificios41,ROTULOS} from './edificios41'
 import {U} from '../grafico/comun.js'
-export function orilla41(batch,sectorizar){
+export function* orilla41PorPasos(batch,porCajas){
  const g=new T.Group();g.name='Orilla_Misericordia';const red=[]
- const lote=(nombre,f,celda,{sombra=true,...o}={})=>{const b=batch({modelo:true,contexto:'mise',...o});f(b);const m=b.mesh();m.name=nombre;m.castShadow=sombra;m.userData.suelo=/suelo|bordillos/.test(nombre)?'mise41':'mise41-alzado';if(!m.geometry.attributes.position.count)return;g.add(sectorizar(m,celda));return m}
- lote('Orilla_suelo',pavimento41,24,{sombra:false,giro:giro41});lote('Orilla_bordillos',b=>{bordillos41(b);parterres41(b)},30,{sombra:false})
- lote('Orilla_edificios',edificios41,20);lote('Orilla_cierres',b=>cierres41(b,red),20);lote('Orilla_paseo',b=>{paseo41(b);poniente41(b)},24);lote('Orilla_mobiliario',b=>{mobiliario41(b);postes41(b)},20)
+ const lote=function*(nombre,f,celda,{sombra=true,...o}={}){const b=batch({modelo:true,contexto:'mise',...o});f(b);yield;const m=yield* b.meshPorPasos();yield;m.name=nombre;m.castShadow=sombra;m.userData.suelo=/suelo|bordillos/.test(nombre)?'mise41':'mise41-alzado';if(!m.geometry.attributes.position.count)return;{g.add(yield* porCajas(m,celda));yield};return m}
+ yield* lote('Orilla_suelo',pavimento41,24,{sombra:false,giro:giro41});yield* lote('Orilla_bordillos',b=>{bordillos41(b);parterres41(b)},30,{sombra:false})
+ yield* lote('Orilla_edificios',edificios41,20);yield* lote('Orilla_cierres',b=>cierres41(b,red),20);yield* lote('Orilla_paseo',b=>{paseo41(b);poniente41(b)},24);yield* lote('Orilla_mobiliario',b=>{mobiliario41(b);postes41(b)},20)
  // Barrera sin dibujo: solo la usa la colisión a pie
  {const b=batch({modelo:true,contexto:'mise'});barreras41(b);const m=b.mesh();m.name='Orilla_barreras';m.castShadow=m.receiveShadow=false;m.material=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide});g.add(m)}
  arboles41();arbolesPoniente41()
@@ -59,3 +60,4 @@ export function placas(senales=SENALES,rotulos=ROTULOS,nombre='Orilla_senales_ro
  m.onBeforeRender=()=>{mat.emissiveIntensity=U.luz38.value.x>.05?.12*U.luz38.value.x:0}
  return m
 }
+export const orilla41=(batch,sectorizar)=>agotar(orilla41PorPasos(batch,function*(m,c){return sectorizar(m,c)}))
