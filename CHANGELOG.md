@@ -1,3 +1,15 @@
+# 0.38.3-alpha.1 · consolidación de Claude y Astra
+
+25 de diciembre de 2026. Rama `claude/consolidacion-0383`. Informe en `INTEGRACION-0383.md`.
+
+- Protagonista con rostro que salta, se agacha, gesticula y se sienta.
+- Turismos, furgonetas y motos modelados en el tráfico y los aparcamientos.
+- Semáforos del puente sincronizados con el tráfico, farolas, contenedores y registros.
+- Acera que faltaba en el estribo este del puente. Sin público dentro del arco de la Porta.
+- Sin cambios en simulación, gestión ni guardados.
+
+---
+
 # Operación Viveiro Real · fase II · rama gráfica, sin versión
 
 Rama `claude/assets/viveiro-real-fase2`. Puente, Porta de Carlos V, Noriega Varela, conservatorio, avenida, puerto y Praza Maior. Documentación en `docs-viveiro-fase2/`.

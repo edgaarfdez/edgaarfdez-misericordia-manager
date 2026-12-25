@@ -1,3 +1,9 @@
+# Consolidación 0.38.3-alpha.1 · 25 de diciembre de 2026
+
+Rama `claude/consolidacion-0383`. Es la versión más completa del juego. Alfa, sin aprobar como referencia. Empezar por `INTEGRACION-0383.md`. Lo que sigue es el estado anterior.
+
+---
+
 # Juego integrado · 25 de diciembre de 2026
 
 Rama `claude/juego-integrado`: une `claude/viveiro-fluido` (gráficos, orilla de la Misericordia, tercera persona y optimización) y `claude/assets/viveiro-real-fase2`. Es la versión más completa del juego. `main` y las ramas de Astra no se han tocado. Sin repetir tras la unión: regresión gráfica completa y `npm run medir`.
