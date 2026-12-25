@@ -81,16 +81,24 @@ export function crearArbolado(scene){
  const grupo=new T.Group();grupo.name='Arbolado38';scene.add(grupo)
  let version=-1,hoja,corteza,lotes=[],est=-1,firma=''
  const uno=new T.PlaneGeometry(1,1)
- function construir(){
-  version=copas.version
-  for(const l of lotes){grupo.remove(l);l.geometry.dispose();l.dispose()}lotes=[]
-  if(!copas.length)return
+ // Las copas y los troncos solo se añaden. Cada cuadro de 96 m guarda los suyos y se rehace solo él cuando recibe alguno nuevo:
+ // antes, cada manzana que se cargaba rehacía el arbolado de toda la villa (100–270 ms de golpe sin GPU).
+ const celdas=new Map(),sucias=new Set();let ic=0,it=0
+ const celda=(x,z)=>{const k=Math.floor(x/96)+','+Math.floor(z/96);let q=celdas.get(k);if(!q)celdas.set(k,q={c:[],t:[],l:[]});sucias.add(q);return q}
+ function recibir(){for(;ic<copas.length;ic++)celda(copas[ic].x,copas[ic].z).c.push(copas[ic]);for(;it<troncos.length;it++)celda(troncos[it].x,troncos[it].z).t.push(troncos[it]);version=copas.version}
+ /** Rehace cuadros pendientes durante unos `ms`; al menos uno. */
+ function construir(ms=3){
+  const fin=performance.now()+ms
+  for(const q of sucias){sucias.delete(q);levantar(q);if(performance.now()>=fin)break}
+  firma=''
+ }
+ function levantar(q){
   hoja??=materialHoja();corteza??=material38()
-  const celdas=new Map(),celda=(x,z)=>{const k=Math.floor(x/96)+','+Math.floor(z/96);if(!celdas.has(k))celdas.set(k,{c:[],t:[]});return celdas.get(k)}
-  for(const c of copas)celda(c.x,c.z).c.push(c)
-  for(const t of troncos)celda(t.x,t.z).t.push(t)
+  for(const l of q.l){grupo.remove(l);l.geometry.dispose();l.dispose()}
+  if(q.l.length)lotes=lotes.filter(l=>!q.l.includes(l));q.l=[]
+  const {c:cs,t:ts}=q,poner=m=>{grupo.add(m);lotes.push(m);q.l.push(m)}
   const o=new T.Object3D(),n=new T.Vector3(),col=new T.Color()
-  for(const {c:cs,t:ts} of celdas.values()){
+  {
    const fichas=[]
    for(const c of cs){
     let s=Math.abs(Math.round(c.x*131)*7919^Math.round(c.z*131)*104729)+1
@@ -109,7 +117,7 @@ export function crearArbolado(scene){
     const g=uno.clone(),m=new T.InstancedMesh(g,hoja,fichas.length),at=new Float32Array(fichas.length*4)
     fichas.forEach((f,i)=>{o.position.set(...f.p);n.set(...f.n);o.lookAt(f.p[0]+f.n[0]+Math.sin(f.r[0])*.9,f.p[1]+f.n[1]*.6+Math.cos(f.r[1])*.8,f.p[2]+f.n[2]+Math.sin(f.r[2])*.9);o.rotateZ(f.r[0]);o.scale.setScalar(f.s);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,col.setHSL(...f.c));at.set([...f.n,f.ao],i*4)})
     g.setAttribute('copa38',new T.InstancedBufferAttribute(at,4))
-    m.name='Follaje38';m.castShadow=m.receiveShadow=true;m.userData.total=fichas.length;m.computeBoundingSphere();grupo.add(m);lotes.push(m)
+    m.name='Follaje38';m.castShadow=m.receiveShadow=true;m.userData.total=fichas.length;m.computeBoundingSphere();poner(m)
    }
    if(ts.length){
     const P=geometriaTronco(),pos=[],ramas=[]
@@ -126,18 +134,20 @@ export function crearArbolado(scene){
     const g=new T.BufferGeometry(),c=new T.Color(0x7a6a57),rgb=new Float32Array(pos.length);for(let i=0;i<rgb.length;i+=3)rgb.set([c.r,c.g,c.b],i)
     g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.BufferAttribute(rgb,3));g.computeVertexNormals();vestir(g,{contexto:'verde',id:'tronco'})
     const cap=g.attributes.capa38.array;for(let i=0;i<cap.length;i+=4)cap[i]=15
-    const m=new T.Mesh(g,corteza);m.name='Troncos38';m.castShadow=m.receiveShadow=true;m.dispose=()=>{};grupo.add(m);lotes.push(m)
+    const m=new T.Mesh(g,corteza);m.name='Troncos38';m.castShadow=m.receiveShadow=true;m.dispose=()=>{};poner(m)
    }
   }
-  firma=''
  }
  return {grupo,
   actualizar({estacion=2,v=60}){
-   if(copas.version!==version)construir()
+   if(copas.version!==version)recibir()
+   if(sucias.size)construir()
    // Densidad: calidad, estación (caduco en invierno) y zoom. Lo que se quita en número se compensa en tamaño.
    const q=[.34,.6,1,1][calidad.vegetacion],e=[.42,.92,1,.86][estacion]??1,z=calidad.vegetacion>2?1:v>420?.45:v>200?.7:1,f=[calidad.vegetacion,estacion,z].join()
    if(f!==firma){firma=f;for(const l of lotes)if(l.isInstancedMesh)l.count=Math.max(6,Math.round(l.userData.total*q*e*z))}
   },
+  /** Termina todo lo pendiente (arranque y capturas). Generador: un cuadro por paso. */
+  *completar(){recibir();while(sucias.size){construir(0);yield}},
   recompilar(){for(const m of vivos)m.userData.definir()},
   get total(){return {copas:copas.length,troncos:troncos.length,tarjetas:lotes.reduce((s,l)=>s+(l.isInstancedMesh?l.count:0),0)}}}
 }

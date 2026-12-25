@@ -100,8 +100,10 @@ export function motor(renderer,scene,{suelo}){
  function fotograma(ahora,dt,{j,min,menu,interior,reducido,x,z,radio,v,persp,ojo,rango,personas,interiorAbierto,seguido}){
   if(ajustes.adaptable&&!FIJA){ritmo.medir(ahora,ahora-previo,seguido);const e=String(ritmo.escala);if(renderer.domElement.dataset.escala!==e)renderer.domElement.dataset.escala=e}previo=ahora
   cielo.actualizar(menu||!j?MENU:j,menu?0:min??0,dt,reducido)
-  if(ahora-ultimoEquipo>600||scene.children.length!==hijos){equiparEscena(scene);ordenar(scene);ultimoEquipo=ahora;hijos=scene.children.length}
-  if(actualizarFaroles())sucias=sucias||false
+  // Lo recién llegado se prepara antes de dibujarse por primera vez: si no, cada persona compilaba dos juegos de programas (sin y con la luz de la villa)
+  let censo=scene.children.length;for(const g of scene.children){censo+=g.children.length;if(g.name==='Exploracion41')for(const h of g.children)censo+=h.children.length}
+  if(ahora-ultimoEquipo>600||censo!==hijos){equiparEscena(scene);ordenar(scene);ultimoEquipo=ahora;hijos=censo}
+  if(actualizarFaroles(ahora))sucias=sucias||false
   const cambio=cielo.entorno(ahora),est=menu||!j?1:j.estacion??1
   U.estacion38.value.fromArray(TINTE[est]);U.vista38.value.z=reducido?0:1;arbolado.actualizar({estacion:est,v})
   // Con el tejado retirado manda la luz de la capilla: exposición de interior, sin lluvia dentro

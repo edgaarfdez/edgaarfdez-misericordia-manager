@@ -43,6 +43,7 @@ import { build } from "./model";
 import { tejados } from "./tejados";
 import { PRIMERA_PERSONA } from "./config";
 /** Levanta el mundo cediendo el turno entre piezas: el menú responde mientras tanto. avisa(0..1) informa del avance. */
+const MEDIDA39=typeof location!=='undefined'&&/captura/.test(location.hash)
 export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}) {
   let montado=false;   // hasta que todo está en su sitio no se dibuja ni un fotograma
   const renderer = new T.WebGLRenderer({
@@ -52,6 +53,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     powerPreference: "high-performance",
   });
   instalarTramos(renderer);
+  renderer.debug.checkShaderErrors = MEDIDA39;   // la comprobación obliga a esperar a cada programa: solo en pruebas
   const scene = new T.Scene(),
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 180);
   enlace43.flota=crearFlota()
@@ -447,6 +449,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
   quality(prefs.q??"auto",prefs);
   avisa(.5);await cede()
   await porPasos(city.levantar());avisa(.85);await cede()
+  await porPasos(grafico.arbolado.completar())
   let last = 0,
     interactive = false,
     coarse = false,

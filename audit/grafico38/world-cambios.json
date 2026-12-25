@@ -20,8 +20,12 @@
 "import { urban, fits, contains as within, H, places, routePath, anclaTemplo } from \"./urban\";\n"
 ],
 [
-"/** Levanta el mundo cediendo el turno entre piezas: el menú responde mientras tanto. avisa(0..1) informa del avance. */\nexport async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}) {\n  let montado=false;   // hasta que todo está en su sitio no se dibuja ni un fotograma\n",
+"/** Levanta el mundo cediendo el turno entre piezas: el menú responde mientras tanto. avisa(0..1) informa del avance. */\nconst MEDIDA39=typeof location!=='undefined'&&/captura/.test(location.hash)\nexport async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}) {\n  let montado=false;   // hasta que todo está en su sitio no se dibuja ni un fotograma\n",
 "export function world(canvas, onSelect, marker) {\n"
+],
+[
+"  renderer.debug.checkShaderErrors = MEDIDA39;   // la comprobación obliga a esperar a cada programa: solo en pruebas\n",
+""
 ],
 [
 "  await cede();const grafico = motor(renderer, scene, { suelo });avisa(.08);await cede()\n",
@@ -84,7 +88,7 @@
 ""
 ],
 [
-"  await cede()\n  quality(prefs.q??\"auto\",prefs);\n  avisa(.5);await cede()\n  await porPasos(city.levantar());avisa(.85);await cede()\n",
+"  await cede()\n  quality(prefs.q??\"auto\",prefs);\n  avisa(.5);await cede()\n  await porPasos(city.levantar());avisa(.85);await cede()\n  await porPasos(grafico.arbolado.completar())\n",
 "  quality(\"auto\");\n"
 ],
 [

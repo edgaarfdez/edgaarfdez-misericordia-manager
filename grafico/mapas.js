@@ -29,9 +29,14 @@ export function cargarMapas(){
 export const focos=[]
 const MAX=1024,CEL=160
 let version=-1,tl,tc
-export function actualizarFaroles(){
+let vista=-1,desde=0,hecha=-1e9
+export function actualizarFaroles(ahora=1e12){
  const v=farolas38.version+focos.length*1e4+escaparates38.version*1e6
  if(v===version)return false
+ // Mientras se levantan manzanas llegan luces en cada fotograma: se espera a que paren, y como mucho se rehace la tabla dos veces por segundo
+ if(v!==vista){vista=v;desde=ahora}
+ if(version!==-1&&version!==undefined&&ahora-desde<160&&ahora-hecha<500)return false
+ hecha=ahora
  version=v
  if(!tl){
   tl=new T.DataTexture(new Float32Array(MAX*2*4),MAX,2,T.RGBAFormat,T.FloatType)
