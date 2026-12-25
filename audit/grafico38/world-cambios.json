@@ -1,5 +1,21 @@
 [
  [
+  "import {farolas38} from './fachadas35.js'\nimport {enlace43} from './vehiculos43/enlace.js'\nimport {crearFlota} from './vehiculos43/flota43.js'\nimport {crearInfra} from './vehiculos43/infra43.js'\n",
+  ""
+ ],
+ [
+  "  enlace43.flota=crearFlota()\n",
+  ""
+ ],
+ [
+  "  enlace43.infra=crearInfra(enlace43.flota);scene.add(enlace43.infra.grupo)\n",
+  ""
+ ],
+ [
+  "get vida(){return peaton},farolas:farolas38}",
+  "get vida(){return peaton}}"
+ ],
+ [
   "import {adaptarCapilla} from './interior33'\nimport {paseo32} from './paseo32'\nimport {motor} from './grafico/motor'\nimport {revestir} from './grafico/revestir'\nimport {crearLente} from './grafico/camara'\nimport {crearTercera} from './mise41/tercera'\nimport {enlace41} from './mise41/enlace'\nimport {puntos41,lugar41} from './mise41/puntos'\nimport {ambiente} from './ambiente31'\nimport {lluvia} from './grafico/lluvia'\nimport {recorrido29} from './recorrido29.mjs'\nimport {instalarTramos} from './fluido/sectores'\nimport {M,relojGPU} from './fluido/medidor'\nimport {crearPanel} from './fluido/panel'\nimport {crearPrueba} from './fluido/prueba'\nimport {crearAutomatico} from './fluido/automatico.mjs'\nimport {cuentaNiveles} from './escena35'\nimport {peticiones} from './rutas32.mjs'\nimport {setTide} from './landro'\nimport {frame} from './bounds.mjs'\n",
   "import {adaptarCapilla} from './interior33'\nimport {paseo32} from './paseo32'\nimport {ambiente34} from \"./ambiente31\"\nimport {ambiente,atmosfera} from './ambiente31'\nimport {recorrido29} from './recorrido29.mjs'\nimport {setTide} from './landro'\nimport {frame} from './bounds.mjs'\n"
  ],

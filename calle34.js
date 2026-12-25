@@ -101,6 +101,7 @@ export function calle(grupo,ruta){
  }
  for(let i=0;i<36;i++){
   const s=6+i*(ruta.largo-12)/36
+  const pp=ruta.en(s);if(Math.hypot(pp.x+70.7,pp.z-519.4)<3.4)continue   // sin público dentro de la Porta: el arco mide 2,9 m
   if(anchos[Math.round(s/.4)]>=1.35)miembro('público',s,i%2?1.32:-1.32,1+i%11)
  }
  const foco=new T.Group();grupo.add(foco)
