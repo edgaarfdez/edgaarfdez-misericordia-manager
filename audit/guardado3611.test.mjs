@@ -3,6 +3,20 @@ import assert from 'node:assert/strict'
 import {fresh,verify,play} from '../simulation.mjs'
 import {encuentro,personalidad,vinculo} from '../relaciones3611.mjs'
 import {iniciales,rutina} from '../necesidades3611.mjs'
+test('Un turno se cancela al perder un portador y al recuperar un plan antiguo inválido',()=>{
+ for(const cambio of ['baja','puesto']){
+  let s=fresh()
+  const id=s.hermandad.socios.find(a=>a.puesto===1).id
+  s=play(s,{type:'gestion',op:'plan',hora:18,numero:1,trono:'trono-ecce'})
+  s=play(s,{type:'gestion',op:cambio,id,puesto:0})
+  assert.equal(s.hermandad.plan,null)
+  assert.match(s.hermandad.avisos[0].texto,/Turno cancelado/)
+ }
+ const s=fresh(),id=s.hermandad.socios.find(a=>a.puesto===1).id
+ s.hermandad.plan={year:s.year,hora:18,equipo:[id],trono:'trono-ecce'}
+ s.hermandad.socios.find(a=>a.id===id).puesto=0
+ assert.equal(verify(s).hermandad.plan,null)
+})
 test('Una amistad, las necesidades y una actividad sobreviven a la semana contable',()=>{
  const s=fresh(),u=s.ciudad.personal={id:0,nombre:'Alex',necesidades:iniciales(),bolsa:1,provisiones:3,habilidades:{Cocina:30},tarea:{id:'dormir',resto:12,total:360}}
  const n={id:1,nombre:'Uxía'}
@@ -21,3 +35,4 @@ test('El sueño repone energía y la conversación afecta al estado de ánimo',(
  assert.equal(n.estado,'Durmiendo')
  assert(n.necesidades.Energía>80)
 })
+
