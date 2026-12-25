@@ -9,7 +9,7 @@ import {attachPatrimonio, PATRIMONIO} from './patrimonio.js'
 // evita que reflejen negro entre los reflejos directos. Sin alterar albedo,
 // policromía ni el entorno de la ciudad. Una textura común para los tres GLB.
 let reflejo
-function entorno(){
+export function entorno(){
   if(reflejo)return reflejo
   const w=128,h=64,datos=new Uint8Array(w*h*4)
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
