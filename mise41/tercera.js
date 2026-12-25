@@ -4,9 +4,9 @@
 import * as T from 'three'
 import {crearColision,ESCALON} from './colision.js'
 import {AJUSTES41,LIMITES41} from './ajustes.js'
-import {crearJugador,crearVecinos,marcha} from './avatar/humanos.js'
+import {crearJugador,crearVecinos} from './avatar/humanos.js'
 import {asientos41} from './entorno41.js'
-const ANDAR=1.55,PRISA=2.3,CORRER=3.55,RADIO=.27,CAIDA=.65,ORILLA=-3.45,PITCH=[-.62,1.18]
+const PASEO=.95,ANDAR=1.55,CORRER=3.5,ESPRINT=4.6,RADIO=.27,CAIDA=.65,ORILLA=-3.45,PITCH=[-.62,1.18]
 // Gestos del jugador: rótulo, clip, si se hace solo con el cuerpo de arriba y cuántas veces
 const GESTOS41=[['Saludar','Saudar','saludar_mano',1,1],['Señalar','Sinalar','senalar',1,1],['Asentir','Asentir','asentir',1,1],['Aplaudir','Aplaudir','aplaudir',1,2],['Encogerse de hombros','Encollerse de ombros','encogerse_hombros',1,1],['Hacer una foto','Facer unha foto','hacer_foto',1,1],['Santiguarse','Persignarse','santiguarse',1,1],['Rezar','Rezar','rezar_de_pie',0,0],['Celebrar','Celebrar','celebrar',0,0]],AGACHADO=.8
 const TAU=Math.PI*2,lim=(v,a,b)=>Math.min(b,Math.max(a,v)),suave=(k,dt)=>1-Math.exp(-k*dt),corto=a=>Math.atan2(Math.sin(a),Math.cos(a)),curva=t=>t*t*t*(t*(6*t-15)+10)
@@ -15,6 +15,7 @@ export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,punto
  const col=crearColision(scene,{fuera:()=>[vida()?.grupo,grupo]})
  const aj={...AJUSTES41};for(const k in aj)if(Number.isFinite(prefs['t41_'+k]))aj[k]=prefs['t41_'+k]
  const pos=new T.Vector3(),vel=new T.Vector2(),pivote=new T.Vector3(),teclas=new Set()
+ let giroV=0,sostiene=0,esprinta=false,aliento=1,lento=false,escalon=0,choque=0,acel=0,lateral=0
  let modo='no',giro=0,yaw=0,pitch=.2,dist=aj.distancia,libre=aj.distancia,sinTecho=0,trans=null,jugador=null,vecinos=null,cargando=false,pie=0,vy=0,siempre=false,fovExtra=0,rapidez=0,rampa=0,yAnt=0,cerca=null,agacha=false,alza=0,valza=0,aire=false,uso=null,entero=false,menuG=false,tieso=0,capturado=false,arrastre=null,tactil=false
  const toque={mov:null,mira:null,x:0,y:0,pinza:0},mando={x:0,y:0,rx:0,ry:0,correr:false,antes:[]}
  // ---- Interfaz -------------------------------------------------------------------------------
@@ -26,7 +27,7 @@ export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,punto
  GESTOS41.forEach(([es,gl,c,arriba,n],i)=>{const b=document.createElement('button');b.setAttribute('role','menuitem');b.textContent=`${i+1} · ${t(es,gl)}`;b.onclick=()=>gesticula(i);rueda.append(b)})
  bCorrer.textContent=t('Correr','Correr');bCorrer.onclick=()=>{siempre=!siempre;bCorrer.setAttribute('aria-pressed',String(siempre))}
  accion.onclick=()=>actuar()
- const textoAyuda=()=>{ayuda.textContent=tactil?t('Arrastra a la izquierda para andar y a la derecha para mirar','Arrastra á esquerda para andar e á dereita para mirar'):t('WASD o flechas: andar · Mayús: correr · Espacio: saltar · X: agacharse · G: gestos · ratón: mirar · V: vista de gestión','WASD ou frechas: andar · Maiús: correr · Espazo: saltar · X: agacharse · G: xestos · rato: mirar · roda: distancia · V: vista de xestión')}
+ const textoAyuda=()=>{ayuda.textContent=tactil?t('Arrastra a la izquierda para andar y a la derecha para mirar','Arrastra á esquerda para andar e á dereita para mirar'):t('WASD o flechas: andar · Mayús: correr (mantener: esprint) · Z: pasear · Espacio: saltar · X: agacharse · G: gestos · ratón: mirar · V: vista de gestión','WASD ou frechas: andar · Maiús: correr (manter: esprint) · Z: pasear · Espazo: saltar · X: agacharse · G: xestos · rato: mirar · roda: distancia · V: vista de xestión')}
  let borraAyuda=0
  function mostrarAyuda(){textoAyuda();ayuda.classList.add('visible');clearTimeout(borraAyuda);borraAyuda=setTimeout(()=>ayuda.classList.remove('visible'),9000)}
  // ---- Entrada --------------------------------------------------------------------------------
@@ -44,6 +45,7 @@ export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,punto
   if(e.code==='KeyG'&&!e.repeat){abreGestos(!menuG);e.stopImmediatePropagation();return}
   if(menuG&&/^Digit[1-9]$/.test(e.code)){if(GESTOS41[e.code.slice(5)-1])gesticula(e.code.slice(5)-1);e.stopImmediatePropagation();return}
   if(menuG&&e.code==='Escape'){abreGestos(false);e.stopImmediatePropagation();return}
+  if(e.code==='KeyZ'&&!e.repeat){lento=!lento;e.stopImmediatePropagation();wake();return}
   if(e.code==='KeyX'&&!e.repeat){agacha=!agacha;e.stopImmediatePropagation();wake();return}
   if(e.code==='Space'&&e.target?.tagName!=='BUTTON'){if(!e.repeat)saltar();e.preventDefault();e.stopImmediatePropagation();return}
   if(e.code==='KeyH'&&!e.repeat){mostrarAyuda();e.stopImmediatePropagation();return}
@@ -148,22 +150,42 @@ export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,punto
   leerMando(dt)
   let x=(teclas.has('r')?1:0)-(teclas.has('l')?1:0)+toque.x+mando.x,y=(teclas.has('b')?1:0)-(teclas.has('f')?1:0)+toque.y+mando.y
   const l=Math.hypot(x,y),m=Math.min(1,l);if(l>1){x/=l;y/=l}
-  if(jugador&&ocupado(dt,m>.3)){vel.set(0,0);rapidez=rampa=0;const g=cota(pos.x,pos.z,pos.y+.05);if(g!==null)pie=pos.y=g;vida()?.situar41?.(pos,giro,0);return}
-  const corre=(teclas.has('run')!==siempre||mando.correr)&&!agacha
-  const meta=m<.05?0:agacha?AGACHADO:corre?CORRER*Math.max(.7,m):m<.62?ANDAR*.75:m<.98?ANDAR:ANDAR+(.0)
+  if(jugador&&ocupado(dt,m>.3)){vel.set(0,0);rapidez=rampa=giroV=acel=lateral=0;const g=cota(pos.x,pos.z,pos.y+.05);if(g!==null)pie=pos.y=g;vida()?.situar41?.(pos,giro,0);return}
+  const quiere=l>.05,corre=(teclas.has('run')!==siempre||mando.correr)&&!agacha
+  // Sostener la carrera pasa a esprint mientras quede aliento; se recupera andando o parado
+  if(corre&&quiere&&rapidez>2.6)sostiene+=dt;else sostiene=0
+  esprinta=corre&&sostiene>1.1&&(esprinta?aliento>.02:aliento>.3)
+  aliento=lim(aliento+dt*(esprinta?-.085:corre&&quiere?.012:.07),0,1)
+  let meta=m<.05?0:agacha?AGACHADO:corre?(esprinta?ESPRINT:CORRER)*Math.max(.7,m):lento||m<.5?PASEO:m<.85?ANDAR*.82:ANDAR
+  // El terreno manda: en escaleras se acorta el paso y en cuesta arriba se va algo más despacio
+  if(escalon>.5)meta=Math.min(meta,corre?2.2:1.12);else if(rampa>.05)meta*=1-Math.min(.22,(rampa-.05)*.8)
   // adelante es alejarse de la cámara
-  const s=Math.sin(yaw),c=Math.cos(yaw),wx=(x*c+y*s),wz=(-x*s+y*c),k=suave(meta?9:12,dt)
-  vel.x+=((l>.05?wx/(Math.hypot(wx,wz)||1):0)*meta-vel.x)*k;vel.y+=((l>.05?wz/(Math.hypot(wx,wz)||1):0)*meta-vel.y)*k
-  if(!meta&&vel.length()<.05)vel.set(0,0)
+  const s=Math.sin(yaw),c=Math.cos(yaw),wx=(x*c+y*s),wz=(-x*s+y*c)
+  // Rumbo: el cuerpo gira hacia donde se pide, más deprisa cuanto más despacio va; al dar la vuelta frena, pivota y sale
+  let dif=0
+  if(quiere){
+   dif=corto(Math.atan2(wx,wz)-giro);const tope=aire?2.5:rapidez>2.6?6.5:11,pide=lim(dif*11,-tope,tope)
+   giroV+=(pide-giroV)*suave(26,dt);const g=giroV*dt;giro=corto(giro+(Math.abs(g)>Math.abs(dif)&&g*dif>0?dif:g))
+  }else{giroV*=1-suave(20,dt);giro=corto(giro+giroV*dt)}
+  const abre=Math.abs(dif),freno=abre<.8?1:Math.max(.12,1-(abre-.8)/1.3),hacia=giro+lim(dif,-.75,.75),mx=Math.sin(hacia)*meta*freno,mz=Math.cos(hacia)*meta*freno
+  // Inercia: aceleración acotada. La respuesta empieza en el mismo fotograma; llegar a la velocidad plena lleva unas décimas
+  const vx0=vel.x,vz0=vel.y,ex=mx-vel.x,ez=mz-vel.y,el=Math.hypot(ex,ez),amax=(aire?2:!quiere?(rapidez>2.6?9.5:7.5):abre>1.2?10:rapidez>2.4?6.2:6.8)*dt
+  if(el>amax){vel.x+=ex/el*amax;vel.y+=ez/el*amax}else{vel.x=mx;vel.y=mz}
   const ax=pos.x,az=pos.z,ay=pos.y
-  if(vel.lengthSq()>0)paso(dt,vel.x*dt,vel.y*dt)
+  if(vel.lengthSq()>1e-6)paso(dt,vel.x*dt,vel.y*dt)
   // bajada: cae hasta el suelo
-  const g=cota(pos.x,pos.z,pos.y+.05);if(g!==null){pie=g;if(pos.y>g+.002){vy-=9.8*dt;pos.y=Math.max(g,pos.y+vy*dt)}else{pos.y=g;vy=0}}
-  const real=dt?Math.hypot(pos.x-ax,pos.z-az)/dt:0;rapidez+=(Math.min(real,CORRER*1.1)-rapidez)*suave(14,dt)
-  const pend=real>.3?(pos.y-ay)/(real*dt):0;rampa+=(pend-rampa)*suave(5,dt)
-  if(meta&&vel.length()>.2){const d=corto(Math.atan2(vel.x,vel.y)-giro);giro=corto(giro+d*suave(rapidez>2.6?9:12,dt))}
-  if(aire){valza-=9.8*dt;alza+=valza*dt;if(alza<=0){alza=0;aire=false}}
-  if(real>.02||meta)vida()?.situar41?.(pos,giro,rapidez)
+  const g=cota(pos.x,pos.z,pos.y+.05);if(g!==null){pie=g;if(pos.y>g+.002){vy-=9.8*dt;pos.y=Math.max(g,pos.y+vy*dt)}else{if(vy<-2.2)jugador?.aterriza(vy);pos.y=g;vy=0}}
+  const real=dt?Math.hypot(pos.x-ax,pos.z-az)/dt:0,ido=vel.length();rapidez+=(Math.min(real,ESPRINT*1.1)-rapidez)*suave(24,dt)
+  // Choque: si la pared se come casi toda la velocidad, el torso acusa el golpe y la inercia se pierde
+  if(ido>1.9&&real<ido*.3&&!aire&&choque<=0){choque=.7;const k=Math.min(1,ido/4);jugador?.empuja(0,k,1);vel.multiplyScalar(.25)}else if(real<ido*.35)vel.multiplyScalar(1-suave(4,dt))
+  choque-=dt
+  // Pendiente medida por delante y por detrás del cuerpo: un bordillo suelto no cuenta como cuesta ni como escalera
+  const fx=Math.sin(giro),fz=Math.cos(giro),h1=cota(pos.x+fx*.55,pos.z+fz*.55,pos.y+.4),h0=cota(pos.x-fx*.55,pos.z-fz*.55,pos.y+.4),hm=cota(pos.x+fx*.27,pos.z+fz*.27,pos.y+.3)
+  const pend=h1===null||h0===null?0:(h1-h0)/1.1;rampa+=((real>.2?pend:0)-rampa)*suave(7,dt)
+  const peldanos=Math.abs(pend)>.27&&hm!==null&&Math.abs(hm-pos.y-pend*.27)>.035;escalon+=((peldanos&&real>.15?1:0)-escalon)*suave(peldanos?7:2.6,dt)
+  acel=dt?((vel.x-vx0)*fx+(vel.y-vz0)*fz)/dt:0;lateral=dt?((vel.x-vx0)*fz-(vel.y-vz0)*fx)/dt:0
+  if(aire){valza-=9.8*dt;alza+=valza*dt;if(alza<=0){alza=0;aire=false;jugador?.aterriza(valza)}}
+  if(real>.02||quiere||Math.abs(giroV)>.05)vida()?.situar41?.(pos,giro,rapidez)
  }
  // ---- Cámara ---------------------------------------------------------------------------------
  const miraA=new T.Vector3(),dir=new T.Vector3(),der=new T.Vector3(),ojo=new T.Vector3(),mira=new T.Vector3(),SOND=[[0,0],[.2,.12],[-.2,.12],[.2,-.12],[-.2,-.12]]
@@ -182,7 +204,7 @@ export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,punto
   if(r<libre){libre=r;sinTecho=.28}else if((sinTecho-=dt)<=0)libre+=(r-libre)*suave(4.2,dt)   // entra de golpe, sale con calma
   ojo.copy(pivote).addScaledVector(dir,libre)
   const g=transitable(ojo.x,ojo.z).y+.22;if(ojo.y<g&&g-ojo.y<2)ojo.y=g
-  fovExtra+=((rapidez>2.8?3.5:0)*(prefs.reduce?0:1)-fovExtra)*suave(3,dt)
+  fovExtra+=((rapidez>4?6:rapidez>2.8?3.5:0)*(prefs.reduce?0:1)-fovExtra)*suave(3,dt)
   mira.copy(pivote).addScaledVector(dir,-6)
   return {fov:lim(aj.fov+(estrecho?10:0),45,96)+fovExtra}
  }
@@ -207,7 +229,7 @@ export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,punto
   if(jugador||cargando)return;cargando=true
   try{
    jugador=await crearJugador(vida()?.personal?.u);jugador.grupo.name='Jugador41';jugador.grupo.visible=false;grupo.add(jugador.grupo);wake()
-   if(prefs.t41_vecinos!==0)vecinos=await crearVecinos(grupo)
+   vecinos=prefs.t41_vecinos!==0?await crearVecinos(grupo):null
   }catch(e){console.error('Personaje en tercera persona:',e)}finally{cargando=false;wake()}
  }
  function entrar(iso,{reducido=false,donde}={}){
@@ -238,12 +260,13 @@ export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,punto
    const j=jugador.grupo;j.visible=!(libre<.62&&!trans)
    j.position.set(pos.x,yCam+alza,pos.z);j.rotation.y=giro
    if(entero&&(rapidez>.25||aire||jugador.acabado)){entero=false;jugador.prio=0}
-   if(!uso&&!entero)marcha(jugador,{v:rapidez,rampa,escalera:Math.abs(rampa)>.38,agachado:agacha,enSuelo:!aire,dt})
+   if(!uso&&!entero)jugador.marcha39({v:rapidez,rampa,escalera:escalon>.5,agachado:agacha,enSuelo:!aire,acel,curva:lateral,cansancio:1-aliento,paseo:lento,dt})
+   else jugador.marcha39quieto(dt)
    // mira a quien tiene cerca; al dejarlo atrás vuelve a mirar al frente
    const v=rapidez<2.2&&!entero?vida()?.cercanos?.(pos,2.6)?.[0]?.[0]:null;if(v){const q=v.a.punto;jugador.mira(miraA.set(q.x,q.y+(v.edad<13?1.15:1.56),q.z))}else jugador.mira(null)
    if(tieso>0&&(tieso-=dt)<=0)jugador.siente('neutra')
    jugador.avanza(dt,false);jugador.vigila()
-   if(!uso&&!aire&&rapidez<2&&Math.abs(rampa)<.38)jugador.pisa((x,z)=>col.suelo(x,z,pos.y+.4),dt,.24)
+   if(uso||entero)jugador.olvidaPies();else jugador.apoya((x,z)=>col.suelo(x,z,pos.y+.42),dt,{suelto:aire||agacha})
   }
   if(trans){
    trans.t+=dt/trans.dur;const k=lim(trans.t,0,1);fundido(trans.a?k:1-k,trans.iso,fov,aspect)
@@ -255,10 +278,10 @@ export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,punto
  return {fotograma,entrar,salir,puntero,col,ajustes:aj,limites:LIMITES41,cam,
   ajustar(k,v){aj[k]=v;if(k==='distancia')dist=v;guardarAjuste(k,v);wake()},
   get modo(){return modo},get activa(){return modo!=='no'},get pos(){return pos},get yaw(){return yaw},get pitch(){return pitch},get giro(){return giro},get transicion(){return !!trans},
-  get vecinos(){return modo==='si'||modo==='saliendo'?vecinos:null},get listo(){return !!jugador},get distancia(){return libre},get cerca(){return cerca},get jugador(){return jugador},get cuerpo(){return {clip:jugador?.nombre,capas:jugador?.capas.map(c=>c.nombre),alza,agacha,uso:uso?.fase??null}},saltar,gesticula,actuar,agacharse(v=!agacha){agacha=v},
+  get vecinos(){return modo==='si'||modo==='saliendo'?vecinos:null},get listo(){return !!jugador},get distancia(){return libre},get cerca(){return cerca},get jugador(){return jugador},get cuerpo(){return {rapidez,rampa,escalon,aliento,esprinta,w:jugador?.w,fase:jugador?.fase,clip:jugador?.nombre,capas:jugador?.capas.map(c=>c.nombre),alza,agacha,uso:uso?.fase??null}},saltar,gesticula,actuar,agacharse(v=!agacha){agacha=v},
   // Para pruebas y capturas: colocación directa y paso de simulación sin pintar
   poner(p){if(p.x!=null){pos.x=p.x;pos.z=p.z;col.preparar(pos.x,pos.z,true);pos.y=p.y??(col.suelo(p.x,p.z,(transitable(p.x,p.z).y)+1.2)??transitable(p.x,p.z).y);pie=pos.y;iniciado=false;vida()?.situar41(pos,giro,0)}
-   if(p.yaw!=null)yaw=p.yaw;if(p.pitch!=null)pitch=p.pitch;if(p.giro!=null)giro=p.giro;if(p.dist!=null)dist=libre=p.dist;trans=null;wake()},
+   if(p.yaw!=null)yaw=p.yaw;if(p.pitch!=null)pitch=p.pitch;if(p.giro!=null)giro=p.giro;if(p.dist!=null)dist=libre=p.dist;trans=null;if(p.x!=null){vel.set(0,0);rapidez=giroV=0;jugador?.olvidaPies()}wake()},
   andar(dx,dz,h=.05){const a=pos.x,b=pos.z;vel.set(dx,dz);col.preparar(pos.x,pos.z,true);paso(h,dx*h,dz*h);const g=cota(pos.x,pos.z,pos.y+.05);if(g!==null)pos.y=g;return Math.hypot(pos.x-a,pos.z-b)},
   destruir(){removeEventListener('keydown',baja,true);removeEventListener('keyup',sube,true);removeEventListener('blur',suelta);document.removeEventListener('mousemove',raton);ui.remove()}}
 }

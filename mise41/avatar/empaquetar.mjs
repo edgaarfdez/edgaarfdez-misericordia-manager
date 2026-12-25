@@ -8,11 +8,17 @@ const base=process.argv[2],raiz=base+'/01-movimiento-humano',dos=base+'/02-vivei
 const cat=JSON.parse(fs.readFileSync(dos+'/animaciones/catalogo.json')),colores=JSON.parse(fs.readFileSync(raiz+'/modelos/colores.json'))
 const FAM=['desplazamiento','vida','social','religiosa','movimiento','posturas','gestos','cotidiano','deporte']
 // Lo que sabe hacer el jugador
-const JUG=['andar','andar_deprisa','trote','correr','esprint','cuesta_arriba','cuesta_abajo','cuesta_arriba_fuerte','cuesta_abajo_fuerte','subir_escaleras','bajar_escaleras','subir_escaleras_rapido','bajar_escaleras_rapido','andar_agachado','agacharse','agachado','incorporarse_agachado','salto_aire','salto_aterriza','espera','espera_b','espera_c','espera_un_bolsillo','espera_brazos_cruzados','espera_cadera','sentarse','sentado_mirando','sentado_relajado','levantarse',
+const JUG=['andar_c','andar','andar_deprisa','trote','correr','esprint','cuesta_arriba','cuesta_abajo','cuesta_arriba_fuerte','cuesta_abajo_fuerte','subir_escaleras','bajar_escaleras','subir_escaleras_rapido','bajar_escaleras_rapido','andar_agachado','agacharse','agachado','incorporarse_agachado','salto_aire','salto_aterriza','espera','espera_b','espera_c','espera_un_bolsillo','espera_brazos_cruzados','espera_cadera','sentarse','sentado_mirando','sentado_relajado','levantarse',
  'saludar_mano','senalar','aplaudir','asentir','encogerse_hombros','hacer_foto','rezar_de_pie','santiguarse','celebrar']
 // Los vecinos próximos
 const VEC=['andar','andar_b','andar_deprisa','correr','andar_mayor','andar_nino','andar_vivo','espera','espera_b','espera_bolsillos','espera_brazos_cruzados','conversar_a','conversar_b','conversar_d','conversar_e','escuchar_a','escuchar_b','escuchar_c']
-const PLAN={hombre:{lods:[1],clips:[...new Set([...JUG,...VEC])]},mujer:{lods:[1],clips:VEC},mayor:{lods:[1],clips:VEC},mayora:{lods:[1],clips:VEC},nino:{lods:[1],clips:VEC},robusto:{lods:[1],clips:VEC}}
+// 0.39: marchas distintas por edad, complexión y carácter. Todas estaban ya en la biblioteca, sin usar en el juego.
+// Fuera las que llevan un objeto en la mano (bastón, móvil) hasta que el objeto exista en la escena.
+const ADULTO=['andar_c','andar_lento','andar_relajado','andar_seguro','andar_timido','andar_cansado','andar_alegre','andar_bolsillos','andar_presumido','andar_con_prisa','trote','andar_conversando','andar_escuchando','andar_frio','mirar_reloj','espera_un_bolsillo','espera_cadera','escuchar_manos_atras']
+const MAYOR=['andar_anciano','andar_lento','andar_c','andar_relajado','andar_rodilla_mala','andar_frio','espera_mayor','escuchar_manos_atras','espera_cadera']
+const NINO=['andar_alegre','andar_c','trote','andar_euforico','espera_impaciente','espera_c']
+const mas=(...l)=>[...new Set([...VEC,...l.flat()])]
+const PLAN={hombre:{lods:[1],clips:[...new Set([...JUG,...mas(ADULTO)])]},mujer:{lods:[1],clips:mas(ADULTO)},mayor:{lods:[1],clips:mas(MAYOR)},mayora:{lods:[1],clips:mas(MAYOR)},nino:{lods:[1],clips:mas(NINO)},robusto:{lods:[1],clips:mas(ADULTO,'andar_corpulento')}}
 const partes=[],indice=[],clips={}
 const mete=(ruta,b)=>{indice.push([ruta,b.length]);partes.push(b)}
 for(const [t,{lods,clips:C}] of Object.entries(PLAN)){

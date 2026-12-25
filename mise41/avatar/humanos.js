@@ -1,16 +1,22 @@
 // Cuerpos con esqueleto para la vista a pie: el jugador (Individuo) y los vecinos cercanos (Multitud).
 // Solo dibuja. Dónde está cada vecino y qué hace lo decide la simulación. Origen: claude/assets/animaciones-humanas y claude/assets/viveiro-humano.
 import * as T from 'three'
-import {inflateSync} from 'fflate'
-import datos from './humanos41.bin'
-import {Biblioteca,Humano,Multitud,ARMARIO,FAMILIAS,marcha} from './mm-humano.js'
+import {leer} from './humanos41.bin'
+import {Biblioteca,Multitud,ARMARIO,FAMILIAS} from './mm-humano.js'
+import {Caminante,medirPaso} from './paso39.js'
+import {hornearPorPasos} from './hornear39.js'
+import {porPasos,cede} from '../../pasos39.mjs'
 import {aligerar} from './aligerar.js'
-export {marcha}
 const MUJERES=new Set('Aroa Mara Sabela Elba Carme Uxía Clara Alma Lara Olalla Alba Xiana Eva Cora Sara Antía Alicia Paula María Iria Berta Noa Carmen Rosalía Mariña Estela Luz Noelia Sofía Inés Carola Ana Lidia Xela Olga Pilar Amalia Amelia Nerea Celia Maruxa Helena Nuria Anaís Xoana Elena Isabel Rocío'.split(' '))
+// Descompresión nativa, fuera del hilo principal; fflate solo si el navegador no la tiene
+async function infla(b){
+ if(typeof DecompressionStream==='undefined')return (await import('fflate')).inflateSync(b)
+ return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())
+}
 let promesa
 function biblioteca(){
  return promesa??=(async()=>{
-  const z=inflateSync(datos),n=new DataView(z.buffer,z.byteOffset).getUint32(0,true),ind=JSON.parse(new TextDecoder().decode(z.subarray(4,4+n))),m=new Map();let k=4+n
+  const z=await infla(await leer()),n=new DataView(z.buffer,z.byteOffset).getUint32(0,true),ind=JSON.parse(new TextDecoder().decode(z.subarray(4,4+n))),m=new Map();let k=4+n
   for(const [r,l] of ind){m.set(r,[k,l]);k+=l}
   return new Biblioteca(async r=>{const q=m.get(r);if(!q)throw Error('Falta '+r);return z.slice(q[0],q[0]+q[1]).buffer}).abre().then(B=>{B.hay=r=>m.has(r);return B})
  })()
@@ -25,26 +31,52 @@ function tenir(m,color){
  const u={uTinte:{value:new T.Color(color)},uMedia:{value:Math.max(.004,s)}};m.onBeforeCompile=h=>{Object.assign(h.uniforms,u);h.fragmentShader=h.fragmentShader.replace('void main() {','uniform vec3 uTinte;uniform float uMedia;\nvoid main() {').replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=uTinte*clamp(dot(diffuseColor.rgb,vec3(.2126,.7152,.0722))/uMedia,.15,2.6);')};m.customProgramCacheKey=()=>'tinte41'
 }
 export async function crearJugador({ropa=0,pelo=0}={}){
- const B=await biblioteca(),R=await B.talla('hombre',{lods:[1],familias:familias(B,'hombre')})
- const [s,i]=TRAJES[ropa%TRAJES.length],m=(await B.gltf.parseAsync(await B.lee('modelos/MM-PRO-01.glb'),'')).scene,p=new Humano(R,{modelo:m,semilla:41})
+ const {B}=await prepararHumanos(),R=B.tallas.hombre
+ const [s,i]=TRAJES[ropa%TRAJES.length],m=(await B.gltf.parseAsync(await B.lee('modelos/MM-PRO-01.glb'),'')).scene,p=new Caminante(R,{modelo:m,semilla:41})
  p.malla.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=false;const n=o.material.name;if(n==='PRENDA_SUPERIOR'&&ropa%TRAJES.length)tenir(o.material,s);if(n==='PRENDA_INFERIOR'&&ropa%TRAJES.length)tenir(o.material,i);if(n==='PELO'&&pelo%3)tenir(o.material,CABELLO[pelo%3])}})
  aligerar(p.malla);if(p.cara){p.cara.mallas=[];p.malla.traverse(o=>{if(o.morphTargetDictionary)p.cara.mallas.push(o)})}   // la cara mueve las piezas ya unidas
  p.pon('espera',{fundido:0});return p
 }
+// --- Marchas de los vecinos -------------------------------------------------------------------
+// Cada persona tiene su manera de andar, siempre la misma: sale de su edad, su complexión y su número. Entre las que le van,
+// se elige la que cuadra con la velocidad a la que va de verdad, para que el paso no patine.
+const ANDARES={
+ adulto:['andar','andar_b','andar_c','andar_lento','andar_relajado','andar_seguro','andar_timido','andar_bolsillos','andar_presumido','andar_vivo','andar_alegre'],
+ robusto:['andar_corpulento','andar','andar_b','andar_c','andar_lento','andar_relajado','andar_seguro','andar_bolsillos'],
+ mayor:['andar_mayor','andar_lento','andar_c','andar_relajado','andar_rodilla_mala','andar'],muymayor:['andar_mayor','andar_anciano','andar_rodilla_mala','andar_lento','andar_c'],
+ nino:['andar_nino','andar_alegre','andar','andar_c','andar_euforico'],prisa:['andar_deprisa','andar_con_prisa','trote','correr']}
+const PARADOS={adulto:['espera','espera_b','espera_bolsillos','espera_brazos_cruzados','espera_un_bolsillo','espera_cadera','mirar_reloj'],mayor:['espera','espera_mayor','espera_bolsillos','escuchar_manos_atras','espera_cadera'],nino:['espera','espera_c','espera_impaciente','espera_b']}
+const HABLA=['conversar_a','conversar_b','conversar_d','conversar_e'],OYE=['escuchar_a','escuchar_b','escuchar_c','escuchar_manos_atras']
+const VECINO=[...new Set([...Object.values(ANDARES).flat(),...Object.values(PARADOS).flat(),...HABLA,...OYE,'andar_cansado','andar_conversando','andar_escuchando','andar_frio'])]
+const TALLAS=['hombre','mujer','robusto','mayor','mayora','nino']
+let listas
+/** Lee los cuerpos, mide las marchas y hornea los movimientos de la multitud, cediendo el turno. Se puede adelantar en los ratos libres. */
+export function prepararHumanos(){
+ return listas??=(async()=>{
+  const B=await biblioteca(),H={}
+  const J=await B.talla('hombre',{lods:[1],familias:familias(B,'hombre')});await cede();await porPasos(medirPaso(J),6)
+  for(const t of TALLAS){const R=await B.talla(t,{lods:[1],familias:familias(B,t)});await cede();H[t]=await porPasos(hornearPorPasos(R,VECINO.filter(n=>R.clips[n]),20,1),6)}
+  return {B,H}
+ })().catch(e=>{listas=null;throw e})
+}
 // Vecinos próximos. Devuelve un gestor: emitir(n,p,giro,v,...) durante el dibujo y cerrar() al terminar.
-const VECINO=['andar','andar_b','andar_deprisa','correr','andar_mayor','andar_nino','andar_vivo','espera','espera_b','espera_bolsillos','espera_brazos_cruzados','conversar_a','conversar_b','conversar_d','conversar_e','escuchar_a','escuchar_b','escuchar_c'],QUIETO=['espera','espera_b','espera_bolsillos','espera_brazos_cruzados'],HABLA=['conversar_a','conversar_b','conversar_d','conversar_e'],OYE=['escuchar_a','escuchar_b','escuchar_c']
 export async function crearVecinos(grupo,max=26){
- const B=await biblioteca(),M={}
- for(const t of ['hombre','mujer','robusto','mayor','mayora','nino']){
-  const R=await B.talla(t,{lods:[1],familias:familias(B,t)})
-  const m=new Multitud(R,VECINO.filter(n=>R.clips[n]),{max,lod:1,fps:20,colores:B.colores})
+ const {B,H}=await prepararHumanos(),M={}
+ for(const t of TALLAS){
+  const R=B.tallas[t],m=new Multitud(R,VECINO.filter(n=>R.clips[n]),{max,lod:1,fps:20,colores:B.colores,horneado:H[t]})
   m.malla.name='Vecinos41_'+t;m.malla.userData.noColision=true;m.malla.userData.ids35=[];grupo.add(m.malla)
-  M[t]={m,R,libres:[],por:new Map(),n:0}
+  M[t]={m,R,libres:[],por:new Map(),n:0};await cede()
  }
  const az=(n,k)=>Math.abs(Math.sin(n*12.9898+k*78.233)*43758.5453)%1,de=(a,r)=>a[Math.floor(r*a.length)%a.length]
  let marca=0,hora=0
  function talla(n){const pila=(n.nombre||'').split(' ')[0],f=pila?MUJERES.has(pila):az(n.id,3)>.5
   if(n.edad<13)return 'nino';if(n.edad>=65)return f?'mayora':'mayor';return f?'mujer':az(n.id,9)>.82?'robusto':'hombre'}
+ /** La marcha propia de n a la velocidad v: gusto personal y ajuste a la velocidad, con apego a la que ya lleva. */
+ function marchaDe(n,t,g,v,e){
+  const anc=n.edad>=78,L=v>1.85?ANDARES.prisa:t==='nino'?ANDARES.nino:t.startsWith('mayor')?(anc?ANDARES.muymayor:ANDARES.mayor):t==='robusto'?ANDARES.robusto:ANDARES.adulto,extra=v>1.85?[]:n.animo==='Cansado'?['andar_cansado']:n.pareja&&n.grupo&&n.grupo!=='deporte'?[n.id%2?'andar_conversando':'andar_escuchando']:[]
+  let mejor='andar',m=1e9;[...extra,...L].forEach((c,i)=>{const f=g.R.fichas[c];if(!g.m.h.clips[c]||!f?.velocidad_m_s)return;const d=Math.abs(Math.log(v/(f.velocidad_m_s*e.escala)))*2.6+az(n.id,20+i+L.length)*.42-(c===e.clipV?.16:0)-(i<extra.length?.45:0);if(d<m){m=d;mejor=c}})
+  return mejor
+ }
  return {
   get lista(){return M},
   abrir(){marca++},
@@ -61,8 +93,14 @@ export async function crearVecinos(grupo,max=26){
    const dg=Math.atan2(Math.sin(giro-e.giro),Math.cos(giro-e.giro));e.giro+=dg*(1-Math.exp(-9*dt))
    // en una charla se turnan: quien habla pasa a escuchar cada pocos segundos
    const ronda=Math.floor(hora/6),habla=(n.id+ronda)%2===0
-   const clip=n.social?(habla?HABLA:OYE)[(n.id*7+ronda)%(habla?4:3)]:v<.12?QUIETO[Math.floor(az(n.id,11)*4)%4]:v>2.5?'correr':v>1.8?'andar_deprisa':t==='nino'?'andar_nino':t.startsWith('mayor')?'andar_mayor':n.id%3===0?'andar_b':n.id%7===1?'andar_vivo':'andar'
-   const vel=g.R.fichas[clip].velocidad_m_s,ritmo=vel?Math.min(1.5,Math.max(.6,v/(vel*e.escala))):1
+   const clase=t==='nino'?'nino':t.startsWith('mayor')?'mayor':'adulto'
+   let clip
+   if(n.social){const L=(habla?HABLA:OYE).filter(c=>g.m.h.clips[c]);clip=L[(n.id*7+ronda)%L.length]}
+   else if(v<.12){const L=PARADOS[clase];clip=L[(Math.floor(az(n.id,11)*L.length)+Math.floor(hora/19+az(n.id,13)))%L.length];if(!g.m.h.clips[clip])clip='espera'}
+   else if(e.clipV&&Math.abs(v-e.vEval)<.14&&e.anda)clip=e.clipV
+   else{clip=e.clipV=marchaDe(n,t,g,v,e);e.vEval=v}
+   e.anda=v>=.12&&!n.social
+   const vel=g.R.fichas[clip].velocidad_m_s,ritmo=vel?Math.min(1.45,Math.max(.62,v/(vel*e.escala))):1
    e.t-=dt
    if(clip!==g.m.estado[e.i].clip||Math.abs(ritmo-(e.r||1))>.14&&e.t<=0){g.m.cambia(e.i,clip,{ritmo,fundido:.3});e.r=ritmo;e.t=.4}
    g.m.lleva(e.i,p.x,p.y,p.z,e.giro,e.escala);e.m=marca;g.m.malla.userData.ids35[e.i]=n
