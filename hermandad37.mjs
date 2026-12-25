@@ -42,6 +42,10 @@ export function migrar37(s){
   if(bien)exigir(a.fin===s.inventory.some(b=>b.id==='pedido'+a.id))
  }
  if(m.plan)exigir(Array.isArray(m.plan.equipo)&&m.plan.equipo.every(i=>ids.has(i))&&s.inventory.some(a=>a.id===m.plan.trono))
+ if(m.plan&&m.plan.year<s.year){
+  m.plan=null
+  aviso(s,'Procesiones','Turno finalizado al cerrar el año. Reserva un turno para el nuevo ejercicio.')
+ }
  if(m.plan&&m.plan.equipo.some(i=>!m.socios.some(a=>a.id===i&&a.puesto===1))){
   m.plan=null
   aviso(s,'Procesiones','Turno cancelado: hay portadores que ya no están disponibles')
@@ -64,6 +68,10 @@ export function convocatoria(s){
 }
 export function conciliar(s,prev){
  const m=s.hermandad
+ if(m.plan&&m.plan.year<s.year){
+  m.plan=null
+  aviso(s,'Procesiones','Turno finalizado al cerrar el año. Reserva un turno para el nuevo ejercicio.')
+ }
  if(s.week!==prev.week){
   const variacion=balance(s)-balance(prev)
   aviso(s,'Economía','S'+prev.week+' · '+(variacion/100).toFixed(2)+' € · '+(s.arrears/100).toFixed(2)+' € pendientes')
