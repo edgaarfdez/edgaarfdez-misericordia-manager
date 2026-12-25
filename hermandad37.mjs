@@ -26,7 +26,7 @@ export function migrar37(s){
  }
  const m=s.hermandad
  exigir(m?.v===1&&m.socios.length===s.members&&Number.isSafeInteger(m.serie)&&new Set(m.socios.map(a=>a.id)).size===s.members)
- for(const a of m.socios)exigir(Number.isInteger(a.id)&&a.id>0&&a.id<=m.serie&&typeof a.nombre==='string'&&puestos[a.puesto]&&Number.isInteger(a.actos)&&a.actos>=0&&a.animo>=0&&a.animo<=100)
+ for(const a of m.socios)exigir(Number.isInteger(a.id)&&a.id>0&&a.id<=m.serie&&typeof a.nombre==='string'&&Number.isInteger(a.puesto)&&a.puesto>=0&&a.puesto<puestos.length&&Number.isInteger(a.actos)&&a.actos>=0&&a.animo>=0&&a.animo<=100)
  exigir(Array.isArray(m.avisos)&&Array.isArray(m.acuerdos)&&Array.isArray(m.bajas)&&m.relaciones&&m.responsables)
  exigir(Array.isArray(m.citas)&&new Set(m.citas.map(a=>a.id)).size===m.citas.length)
  for(const a of m.citas)exigir(Number.isSafeInteger(a.coste)&&a.coste>0&&Number.isFinite(a.fecha)&&Array.isArray(a.equipo)&&
@@ -124,7 +124,7 @@ export function gestionar37(prev,c){
   case 'alta':alta(s);s.members++;s.peak=Math.max(s.peak,s.members);break
   case 'baja':exigir(socio&&s.members>1);baja(s,socio);s.members--;break
   case 'cargo':exigir(socio&&areas.includes(c.area));m.responsables[c.area]=socio.id;break
-  case 'puesto':exigir(socio&&puestos[c.puesto]);if(c.puesto!==1)cancelarPlan(s,socio.id);socio.puesto=c.puesto;break
+  case 'puesto':exigir(socio&&Number.isInteger(c.puesto)&&c.puesto>=0&&c.puesto<puestos.length);if(c.puesto!==1)cancelarPlan(s,socio.id);socio.puesto=c.puesto;break
   case 'leer':for(const a of m.avisos)a.leido=true;break
   case 'cita':{
    const b=CATALOG.find(b=>b.id===c.tipo),a=actos[c.tipo]
