@@ -24,7 +24,7 @@ import {cuentaNiveles} from './escena35'
 import {peticiones} from './rutas32.mjs'
 import {setTide} from './landro'
 import {frame} from './bounds.mjs'
-import mapData from './city.json'
+import mapData from './city.json' with {type:'json'}
 const fit=frame(mapData.edge)
 import { sectorManager } from "./routes";
 import { urban, fits, contains as within, H, places, routePath, anclaTemplo } from "./urban";

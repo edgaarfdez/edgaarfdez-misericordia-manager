@@ -2,7 +2,7 @@
 // por la fotografía de la Xunta de Galicia de 20/07/2020, noticia 107208.
 // La foto muestra vidrio, estructura metálica gris, dos bandas acristaladas,
 // lucernario y marquesina. Alturas, módulos, luces y perfiles son aproximaciones.
-import city from './city.json'
+import city from './city.json' with {type:'json'}
 const vidrio=0x456473,marco=0x33474e,metal=0xa7afb3,blanco=0xe6e5df
 function borde(b,a,c){
  const dx=c[0]-a[0],dz=c[1]-a[1],L=Math.hypot(dx,dz),ang=Math.atan2(dz,dx)

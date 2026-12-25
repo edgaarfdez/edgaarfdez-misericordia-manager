@@ -154,5 +154,6 @@
  [
   "    get smFigures(){return SM_FIGURES},\n  };\n  return api41;\n}\n",
   "    get smFigures(){return SM_FIGURES},\n  };\n}\n"
- ]
+ ],
+ ["import mapData from './city.json' with {type:'json'}", "import mapData from './city.json'"]
 ]

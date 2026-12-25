@@ -3,7 +3,7 @@ import {paseo31} from './ribera31'
 import {tableroUrbano,paseoD2,recortaEstribo} from './enlace30'
 import {ajustarEntorno} from './entorno291'
 import {fuera,bateria} from './apoyo291'
-import mesh from './viario20.json'
+import mesh from './viario20.json' with {type:'json'}
 import {dentroNoriega,dentroHuerta} from './urbano25'
 import {viejo41,toca41,resto41,antiguo41,restos41} from './mise41/ambito41'
 import {enFase2,antiguo42,restos42} from './fase2/ambito42'

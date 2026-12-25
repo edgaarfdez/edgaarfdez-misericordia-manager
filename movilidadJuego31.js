@@ -1,6 +1,6 @@
 import {movilidad} from './movilidad31.mjs'
 import data from './mapa368.mjs'
-import extra from './volumes.json'
+import extra from './volumes.json' with {type:'json'}
 import planta from './planta.json'
 import {transitable,suelo,anclaPuente} from './altimetria'
 import {pasos291 as pasos} from './entorno291'

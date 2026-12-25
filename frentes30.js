@@ -1,6 +1,6 @@
 // Tramos ya cartografiados. Seleccionar fachadas por distancia a ejes y
 // perímetro de la Praza, sin rectificar la planta de OSM ni la de Catastro.
-import mapa from './city.json'
+import mapa from './city.json' with {type:'json'}
 const ejes=new Set(['104364736','414777300','902673923','91248154','190507973'])
 const tramos=mapa.roads.filter(([id])=>ejes.has(id)).flatMap(([, ,ancho,p])=>
  p.slice(1).map(([x,z],i)=>{

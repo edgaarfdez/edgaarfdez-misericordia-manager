@@ -1,9 +1,9 @@
-import ground from './viario18.json'
+import ground from './viario18.json' with {type:'json'}
 import * as T from 'three'
 import {asentar,frente,zocaloCalle,umbral} from './asiento'
 import {documentada,muroPropio,describe,muro} from './fachadas_doc'
 import {cubierta,remates,vuelos,PIZARRAS} from './constructivo'
-import gis from './ribeira14.json'
+import gis from './ribeira14.json' with {type:'json'}
 const white=0xf2eee3,blue=0x304550,metal=0x33403e,stone=0xaf9e87
 export function casa14(b,id,fine){
  const row=gis.build[id]

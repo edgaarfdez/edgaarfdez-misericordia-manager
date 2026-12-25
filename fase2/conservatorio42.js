@@ -1,7 +1,7 @@
 // Conservatorio Profesional de Música: cuatro plantas, fábrica malva con bajo granate, huecos en bandas blancas, balcones de
 // balaustres, cuerpo central pareado hacia la Travesía da Mariña, cornisa con modillones y cubierta de teja a cuatro aguas con lucernario.
 // Alzados sur y oeste: Street View (ago 2026). Este: fotografía de FirkinCat («Viveiro 11086», CC BY-SA 3.0, Wikimedia Commons), con los colores actuales. Norte: solo se aprecia un paño claro con pocos huecos (aproximado).
-import city from '../city.json'
+import city from '../city.json' with {type:'json'}
 import {marco41,faldones,centro,bajo,viga} from '../mise41/taller41'
 import {caja,prisma} from '../real/kit40'
 import {F41} from '../mise41/materiales41'

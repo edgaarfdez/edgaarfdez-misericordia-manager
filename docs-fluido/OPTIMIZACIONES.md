@@ -29,3 +29,17 @@
 | SharedArrayBuffer, WebAssembly | Exigen cabeceras de servidor: incompatibles con abrir un HTML local |
 | KTX2 y Basis | Las texturas del territorio se generan al arrancar; no hay imágenes que comprimir. Sí servirá para los GLB de patrimonio |
 | Atlas de texturas | Ya existe una matriz única de 16 materiales |
+
+## 25-12-2026 · tras unir la consolidación 0.38.3
+
+Medido en un contenedor de 2 núcleos sin gráfica (CPU del hilo principal, no son FPS). Comparando en la misma
+máquina con la versión del 24-12, a pie la CPU había subido alrededor de un 30–40 % en la mayoría de vistas
+(una pasada por versión; el ruido entre pasadas llega a ±30 %).
+
+| Cambio | Antes → después | Veredicto |
+|---|---|---|
+| Protagonista: un esqueleto compartido y piezas iguales unidas | 21 mallas y 21 esqueletos → 15 y 1; subidas de textura por fotograma 24 → 1; 6 llamadas menos; imagen idéntica; tiempo de CPU sin mejora distinguible del ruido | se mantiene por los contadores |
+| Importar cada JSON de una sola forma (6 archivos entraban dos veces) | HTML 37,66 → 36,16 MB (gzip 18,91 → 18,26 MB); geometría idéntica en 1.151 objetos | se mantiene |
+
+Pendiente y localizado, sin tocar: el envío de materiales (`setProgram`) es el mayor coste de CPU del dibujo;
+el protagonista sigue en unos 0,48 ms de 3,15 ms en la estación por sus formas faciales.

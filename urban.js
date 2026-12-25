@@ -49,7 +49,7 @@ import {medianaSF} from './accesoSF.mjs'
 import {sanFrancisco,SF,ATRIO} from "./sanfrancisco";
 import {escalinatas,contencion} from './escaleras'
 import grades from "./categorias.json";
-import extra from "./volumes.json";
+import extra from "./volumes.json" with {type:'json'};
 import * as T from "three";
 import data from "./mapa368.mjs";
 import { ALT, rigido, rigidoHuella, rigidoEdificio, anclaPuente, suelo } from "./altimetria";

@@ -10,7 +10,7 @@
 // Todas las cotas de este módulo están en el espacio de modelo del cuerpo rígido (y = mundo - ancla).
 import {suelo,Hmodelo} from './altimetria'
 import ajustes from './asiento.json'
-import doc from './fachadas_doc.json'
+import doc from './fachadas_doc.json' with {type:'json'}
 import puntos from './tapados.json'
 // Vanos que darían contra la pared de un colindante más alto (audit/urbano/tapados.py), por celdas de un metro.
 const ciegos=new Map()
