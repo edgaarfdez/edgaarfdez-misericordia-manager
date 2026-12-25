@@ -1,6 +1,6 @@
 # Fuentes
 
-- 33 fotografías originales de iPhone (IMG_6138–6149, 6151–6170 y 6176) de la carpeta «Corona» de Drive facilitada por Edgar, a resolución completa. No se incluyen los originales; las comparativas contienen recortes.
+- 33 fotografías originales de iPhone (IMG_6138–6149, 6151–6170 y 6176) de la carpeta «Corona» de Drive facilitada por Edgar, a resolución completa. No se incluyen los originales. Las comparativas recortadas se retiraron de la versión actual del repositorio hasta confirmar su autoría y permisos.
 - Las dos fotos frontales adjuntas al encargo solo sirvieron para ver el conjunto: su inscripción sale deformada, así que no se midió nada en ellas.
 
 ## Método
