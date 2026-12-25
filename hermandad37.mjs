@@ -78,6 +78,7 @@ export function conciliar(s,prev){
 function baja(s,a){
  const m=s.hermandad
  cancelarPlan(s,a.id)
+ for(const cita of m.citas)if(!cita.fin&&cita.responsable===a.id)cita.responsable='Presidencia'
  m.socios.splice(m.socios.indexOf(a),1)
  m.bajas.push({...a,salida:s.year})
  for(const k of Object.keys(m.responsables))if(m.responsables[k]===a.id)delete m.responsables[k]
