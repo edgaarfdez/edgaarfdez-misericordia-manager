@@ -6,6 +6,13 @@ import {ahora,reserva} from '../hermandad37.mjs'
 import {avanzar} from '../ciudad34.mjs'
 const ejecutar=(s,op,c={})=>play(s,{type:'gestion',op,...c})
 const cargar=s=>verify(JSON.parse(JSON.stringify(s)))
+test('Un salto de varios días procesa las reuniones de todos los días intermedios',()=>{
+ const rapido=fresh(),lento=structuredClone(rapido)
+ avanzar(rapido,3*1440)
+ for(let i=0;i<3*1440/30;i++)avanzar(lento,30)
+ assert.deepEqual(rapido.ciudad.grupos,lento.ciudad.grupos)
+ assert.deepEqual(rapido.ciudad.ejecutadas,lento.ciudad.ejecutadas)
+})
 test('Migración, identificación, alta, baja y colocación',()=>{
  let s=fresh();delete s.hermandad;s=cargar(s)
  assert.equal(s.members,600)
