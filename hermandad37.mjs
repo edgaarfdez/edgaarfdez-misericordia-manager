@@ -12,6 +12,7 @@ const exigir=b=>{if(!b)throw Error('gestión')}
 const limitar=n=>Math.min(100,Math.max(0,n))
 export const ahora=s=>Date.UTC(s.year,0,1+7*(s.week-1))/60000+s.ciudad.min
 export const reserva=s=>s.hermandad.citas.reduce((n,a)=>n+(a.fin?0:a.coste),0)
+export const proximaCuota=(s,a)=>a.pago===s.year||s.collections.includes(s.year)?s.year+1:s.year
 function alta(s){
  const m=s.hermandad,id=++m.serie
  m.socios.push({id,desde:s.year,edad:18+id*17%60,nombre:nombres[id%15]+' '+apellidos[Math.floor(id/15)%16]+' '+apellidos[Math.floor(id/240)%16],
@@ -26,7 +27,7 @@ export function migrar37(s){
  }
  const m=s.hermandad
  exigir(m?.v===1&&m.socios.length===s.members&&Number.isSafeInteger(m.serie)&&new Set(m.socios.map(a=>a.id)).size===s.members)
- for(const a of m.socios)exigir(Number.isInteger(a.id)&&a.id>0&&a.id<=m.serie&&typeof a.nombre==='string'&&puestos[a.puesto]&&Number.isInteger(a.actos)&&a.actos>=0&&a.animo>=0&&a.animo<=100)
+ for(const a of m.socios)exigir(Number.isInteger(a.id)&&a.id>0&&a.id<=m.serie&&typeof a.nombre==='string'&&Number.isInteger(a.puesto)&&a.puesto>=0&&a.puesto<puestos.length&&Number.isInteger(a.actos)&&a.actos>=0&&a.animo>=0&&a.animo<=100)
  exigir(Array.isArray(m.avisos)&&Array.isArray(m.acuerdos)&&Array.isArray(m.bajas)&&m.relaciones&&m.responsables)
  exigir(Array.isArray(m.citas)&&new Set(m.citas.map(a=>a.id)).size===m.citas.length)
  for(const a of m.citas)exigir(Number.isSafeInteger(a.coste)&&a.coste>0&&Number.isFinite(a.fecha)&&Array.isArray(a.equipo)&&
@@ -42,6 +43,14 @@ export function migrar37(s){
   if(bien)exigir(a.fin===s.inventory.some(b=>b.id==='pedido'+a.id))
  }
  if(m.plan)exigir(Array.isArray(m.plan.equipo)&&m.plan.equipo.every(i=>ids.has(i))&&s.inventory.some(a=>a.id===m.plan.trono))
+ if(m.plan&&m.plan.year<s.year){
+  m.plan=null
+  aviso(s,'Procesiones','Turno finalizado al cerrar el año. Reserva un turno para el nuevo ejercicio.')
+ }
+ if(m.plan&&m.plan.equipo.some(i=>!m.socios.some(a=>a.id===i&&a.puesto===1))){
+  m.plan=null
+  aviso(s,'Procesiones','Turno cancelado: hay portadores que ya no están disponibles')
+ }
  exigir(reserva(s)<=balance(s)&&s.inventory.length+m.citas.filter(a=>a.pedido&&!a.fin).length<=24)
 }
 export function vincular(s,gente){
@@ -60,6 +69,10 @@ export function convocatoria(s){
 }
 export function conciliar(s,prev){
  const m=s.hermandad
+ if(m.plan&&m.plan.year<s.year){
+  m.plan=null
+  aviso(s,'Procesiones','Turno finalizado al cerrar el año. Reserva un turno para el nuevo ejercicio.')
+ }
  if(s.week!==prev.week){
   const variacion=balance(s)-balance(prev)
   aviso(s,'Economía','S'+prev.week+' · '+(variacion/100).toFixed(2)+' € · '+(s.arrears/100).toFixed(2)+' € pendientes')
@@ -73,9 +86,17 @@ export function conciliar(s,prev){
 }
 function baja(s,a){
  const m=s.hermandad
+ cancelarPlan(s,a.id)
+ for(const cita of m.citas)if(!cita.fin&&cita.responsable===a.id)cita.responsable='Presidencia'
  m.socios.splice(m.socios.indexOf(a),1)
  m.bajas.push({...a,salida:s.year})
  for(const k of Object.keys(m.responsables))if(m.responsables[k]===a.id)delete m.responsables[k]
+}
+function cancelarPlan(s,id){
+ if(s.hermandad.plan?.equipo.includes(id)){
+  s.hermandad.plan=null
+  aviso(s,'Procesiones','Turno cancelado: hay portadores que ya no están disponibles')
+ }
 }
 function aviso(s,tipo,texto){
  s.hermandad.avisos.unshift({id:s.nextId++,tipo,texto,fecha:ahora(s),leido:false})
@@ -113,7 +134,7 @@ export function gestionar37(prev,c){
   case 'alta':alta(s);s.members++;s.peak=Math.max(s.peak,s.members);break
   case 'baja':exigir(socio&&s.members>1);baja(s,socio);s.members--;break
   case 'cargo':exigir(socio&&areas.includes(c.area));m.responsables[c.area]=socio.id;break
-  case 'puesto':exigir(socio&&puestos[c.puesto]);socio.puesto=c.puesto;break
+  case 'puesto':exigir(socio&&Number.isInteger(c.puesto)&&c.puesto>=0&&c.puesto<puestos.length);if(c.puesto!==1)cancelarPlan(s,socio.id);socio.puesto=c.puesto;break
   case 'leer':for(const a of m.avisos)a.leido=true;break
   case 'cita':{
    const b=CATALOG.find(b=>b.id===c.tipo),a=actos[c.tipo]
@@ -155,3 +176,4 @@ export function gestionar37(prev,c){
  s.revision++;s.log.push({...c,week:s.week,year:s.year})
  return s
 }
+

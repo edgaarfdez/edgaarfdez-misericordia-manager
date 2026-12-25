@@ -1,17 +1,20 @@
 import { verify } from "./simulation.mjs";
 const key = "mm.v02.career";
 let source = null;
-export function recover() {
+export function copiaGuardada() {
   const raw = localStorage.getItem(key);
-  source = raw;
   if (!raw) return null;
   try {
     return verify(JSON.parse(raw));
   } catch {
-    let backup = localStorage.getItem(key + ".backup");
+    const backup = localStorage.getItem(key + ".backup");
     if (!backup) throw Error("invalid");
     return verify(JSON.parse(backup));
   }
+}
+export function recover() {
+  source = localStorage.getItem(key);
+  return copiaGuardada();
 }
 export function commit(next, prior, restart = false) {
   let raw = JSON.stringify(verify(next));
@@ -26,3 +29,4 @@ export function commit(next, prior, restart = false) {
   if (localStorage.getItem(key) !== raw) throw Error("store");
   source = raw;
 }
+
