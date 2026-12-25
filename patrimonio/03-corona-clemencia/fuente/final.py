@@ -1,3 +1,5 @@
+import sys
+sys.exit('BLOQUEADO: este script genera comparativas con fotografías de origen no confirmado. No ejecutar hasta confirmar autoría y permisos de las fotos IMG_ (ver ART_SOURCES.md).')
 import subprocess,cv2,numpy as np
 J=[('6163',2000,'0,1,.05,1','frente','v'),('6148',2000,'0,1,.1,1','lado-izquierdo',''),('6154',1600,'0,1,.1,1','lado-derecho',''),('6158',2400,'0,1,.35,1','primer-plano-rafaga',''),('6157',2400,'0,1,0,.62','primer-plano-remate',''),('6166',3200,'.3,.7,.28,.62','canasto','')]
 for v,rx,b,n,o in J:

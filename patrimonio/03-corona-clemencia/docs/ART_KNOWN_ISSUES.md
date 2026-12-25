@@ -1,7 +1,7 @@
 # Limitaciones y pendientes
 
 ## Falta documentación (no verificado)
-- **Parte trasera**: no hay fotos desde atrás. Los tres motivos de plata posteriores llevan solo nubes, venera y palmetas; en IMG_6154 se adivina un edificio que no se puede identificar. El reverso de la ráfaga es una aproximación lisa.
+- **Parte trasera**: no hay fotos desde atrás. Los tres motivos de plata posteriores llevan solo nubes, venera y palmetas; en una fotografía de referencia retirada de la versión actual se adivina un edificio que no se puede identificar. El reverso de la ráfaga es una aproximación lisa.
 - **Medida real**: hace falta el diámetro del aro o el ancho total para fijar la escala.
 - **Inscripción**: se lee VIRGO CLEMENS ORA PRO NOBIS en el arco visible; falta ver el resto del aro. La letra es una tipografía clásica parecida, no un calco.
 - **Motivos laterales**: interpretados como la capilla y una puerta almenada; confirmar.
