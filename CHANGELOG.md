@@ -1,3 +1,15 @@
+# 0.38.3-alpha.1 · consolidación de Claude y Astra
+
+25 de diciembre de 2026. Rama `claude/consolidacion-0383`. Informe en `INTEGRACION-0383.md`.
+
+- Protagonista con rostro que salta, se agacha, gesticula y se sienta.
+- Turismos, furgonetas y motos modelados en el tráfico y los aparcamientos.
+- Semáforos del puente sincronizados con el tráfico, farolas, contenedores y registros.
+- Acera que faltaba en el estribo este del puente. Sin público dentro del arco de la Porta.
+- Sin cambios en simulación, gestión ni guardados.
+
+---
+
 # Juego integrado · 25 de diciembre de 2026
 
 Rama `claude/juego-integrado`: Viveiro Humano unido a la rama maestra 0.38.2-alpha.1 y HTML recompilado. Protagonista nuevo con salto, agacharse, gestos y asiento.

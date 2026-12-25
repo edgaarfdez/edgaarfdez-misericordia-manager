@@ -1,0 +1,14 @@
+0.38.2 guarda {"bytes":346637,"claves":["schema","year","week","revision","members","satisfaction","fee","feeNext","level","collections","ledger","budget"],"semana":1,"socios":600,"min":721.2999999999988,"hermandad":1,"presidente":[null,null]}
+arranque nueva 12617 ms · continuar habilitado true
+0.38.3 continúa {"bytes":354403,"claves":["schema","year","week","revision","members","satisfaction","fee","feeNext","level","collections","ledger","budget"],"semana":1,"socios":600,"min":722.5999999999976,"hermandad":1,"presidente":[null,null]}
+hay botón true
+capilla fría    {"clic":4,"primer":376,"peor":10720,"total25":44698,"geo":[169,349],"tex":[44,55],"llamadas":252,"tri":439580}
+capilla cierre  {"clic":4,"primer":32,"peor":1273,"total25":24600,"geo":[349,349],"tex":[58,63],"llamadas":73,"tri":154544}
+capilla caliente {"clic":8,"primer":273,"peor":2098,"total25":30288,"geo":[349,349],"tex":[64,68],"llamadas":254,"tri":442936}
+vuelve a gestión true
+tras recargar {"bytes":386949,"claves":["schema","year","week","revision","members","satisfaction","fee","feeNext","level","collections","ledger","budget"],"semana":1,"socios":600,"min":892.9999999998427,"hermandad":1,"presidente":[null,null]} {"bytes":387434,"claves":["schema","year","week","revision","members","satisfaction","fee","feeNext","level","collections","ledger","budget"],"semana":1,"socios":600,"min":905.2499999998315,"hermandad":1,"presidente":[null,null]}
+segunda pestaña {
+  continuar: true,
+  texto: 'VIVEIRO / GALICIA · 0.38.3 Α | Misericordia | MANAGER | Continuar | Nueva partida | Partidas guardadas | Tutorial | Logros y récords | Enciclopedia cofrade | Configuración | Información y créditos | Volver a la app oficial | Reconstrucción parcial · © OpenStreetMa'
+}
+sin errores

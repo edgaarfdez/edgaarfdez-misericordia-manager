@@ -1,0 +1,29 @@
+# {"Correcto":682,"Pendiente de comprobación manual":1,"Leve":15}
+# Subtest: Ningún inmueble autorizado con incidencias críticas o graves
+ok 1 - Ningún inmueble autorizado con incidencias críticas o graves
+# Subtest: Ventanas y puertas sobre la rasante, muros apoyados
+ok 2 - Ventanas y puertas sobre la rasante, muros apoyados
+# Subtest: Juntas de la rasante entre bloques y cuadrículas por debajo de 1 cm
+ok 3 - Juntas de la rasante entre bloques y cuadrículas por debajo de 1 cm
+# Subtest: Misericordia y puente idénticos a la referencia, salvo la arquitectura autorizada
+ok 4 - Misericordia y puente idénticos a la referencia, salvo la arquitectura autorizada
+# Subtest: El auditor detecta edificios hundidos y flotantes inyectados a propósito
+ok 5 - El auditor detecta edificios hundidos y flotantes inyectados a propósito
+# Subtest: Escalinatas: peldaños regulares, unidas a sus dos calles y transitables
+ok 6 - Escalinatas: peldaños regulares, unidas a sus dos calles y transitables
+# Subtest: Muros: con base bajo tierra, coronación continua, foto y sin invadir edificios
+ok 7 - Muros: con base bajo tierra, coronación continua, foto y sin invadir edificios
+# Subtest: Puertas: ninguna nueva sin umbral ni recorrido a pie
+ok 8 - Puertas: ninguna nueva sin umbral ni recorrido a pie
+# Subtest: Cimientos: ningún lado libre nuevo con más de 3 m de muro ciego
+ok 9 - Cimientos: ningún lado libre nuevo con más de 3 m de muro ciego
+# Subtest: La máscara protege capilla, barrio, puente y paso inferior
+ok 10 - La máscara protege capilla, barrio, puente y paso inferior
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63205.217592

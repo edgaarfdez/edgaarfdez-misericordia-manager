@@ -1,0 +1,43 @@
+capilla-dia          lum   92 contraste  38 llamadas 76 triángulos 186537 dif 0.2
+puente-dia           lum  115 contraste  18 llamadas 55 triángulos 191692 dif 0.1
+carlos-dia           lum  104 contraste  29 llamadas 134 triángulos 210300 dif 0.2
+plaza-dia            lum  101 contraste  27 llamadas 145 triángulos 571998 dif 2.5
+francisco-dia        lum   92 contraste  28 llamadas 54 triángulos 449835 dif 0.6
+maria-dia            lum   93 contraste  27 llamadas 44 triángulos 363570 dif 0.2
+concepcion-dia       lum   91 contraste  26 llamadas 46 triángulos 349401 dif 0.8
+noriega-dia          lum   98 contraste  28 llamadas 60 triángulos 454265 dif 0.1
+estacion-dia         lum  102 contraste  17 llamadas 42 triángulos 270616 dif 0.8
+paseo-dia            lum   91 contraste  26 llamadas 56 triángulos 348069 dif 3.7
+calle-dia            lum  106 contraste  34 llamadas 36 triángulos 241992 dif 0.4
+panoramica-dia       lum   98 contraste  24 llamadas 156 triángulos 989107 dif 2.7
+capilla-noche        lum   33 contraste  28 llamadas 78 triángulos 187195 dif 0.0
+puente-noche         lum   22 contraste  14 llamadas 59 triángulos 192928 dif 0.1
+carlos-noche         lum   38 contraste  36 llamadas 48 triángulos 170769 dif 0.1
+plaza-noche          lum   24 contraste  15 llamadas 57 triángulos 531583 dif 1.4
+francisco-noche      lum   20 contraste  10 llamadas 54 triángulos 449835 dif 0.3
+maria-noche          lum   19 contraste   9 llamadas 44 triángulos 363570 dif 0.1
+concepcion-noche     lum   18 contraste   9 llamadas 46 triángulos 349401 dif 0.2
+noriega-noche        lum   26 contraste  16 llamadas 57 triángulos 451473 dif 0.0
+estacion-noche       lum   23 contraste  12 llamadas 46 triángulos 279924 dif 0.1
+paseo-noche          lum   24 contraste  13 llamadas 56 triángulos 348069 dif 3.5
+calle-noche          lum   22 contraste  13 llamadas 36 triángulos 242872 dif 0.1
+panoramica-noche     lum   24 contraste  12 llamadas 157 triángulos 989107 dif 2.7
+capilla-lluvia       lum   86 contraste  30 llamadas 80 triángulos 200943 dif 0.1
+puente-lluvia        lum   90 contraste  12 llamadas 60 triángulos 206428 dif 0.1
+carlos-lluvia        lum   82 contraste  17 llamadas 64 triángulos 195550 dif 0.2
+plaza-lluvia         lum   84 contraste  15 llamadas 92 triángulos 570164 dif 1.5
+francisco-lluvia     lum   82 contraste  17 llamadas 55 triángulos 463335 dif 0.7
+maria-lluvia         lum   78 contraste  12 llamadas 129 triángulos 413374 dif 0.2
+concepcion-lluvia    lum   78 contraste  14 llamadas 47 triángulos 362901 dif 0.4
+noriega-lluvia       lum   90 contraste  15 llamadas 60 triángulos 466398 dif 0.1
+estacion-lluvia      lum   83 contraste   9 llamadas 47 triángulos 293424 dif 0.3
+paseo-lluvia         lum   91 contraste  13 llamadas 57 triángulos 361569 dif 2.3
+calle-lluvia         lum   81 contraste  19 llamadas 42 triángulos 261118 dif 0.3
+panoramica-lluvia    lum   98 contraste  14 llamadas 157 triángulos 989107 dif 1.7
+cámara persp lum 129 contraste 22
+cámara calle lum 96 contraste 41
+cámara calle lum 117 contraste 42
+perfil low lum 116 diferencia con Alto 14.9 triángulos 290340
+perfil medium lum 113 diferencia con Alto 11.6 triángulos 401702
+perfil ultra lum 96 diferencia con Alto 4.6 triángulos 582767
+Sin fallos

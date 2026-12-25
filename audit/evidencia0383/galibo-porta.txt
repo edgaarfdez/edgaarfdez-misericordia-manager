@@ -1,0 +1,13 @@
+Luz del arco 2.90 m · clave 3.88 m
+PASA Persona en el eje                                                    0.55 × 1.85 m · libre 3.86 m · margen lateral 1.18 m · cuerpo del juego
+PASA Cortejo actual del juego: dos filas a ±0,60 m                        1.75 × 1.95 m · libre 3.59 m · margen lateral 0.58 m · calle34.js
+PASA Andas de ensayo del juego, a hombros                                 1.25 × 2.73 m · libre 3.74 m · margen lateral 0.83 m · calle34.js
+PASA Guía del cortejo (vara de 2,65 m)                                    0.60 × 2.87 m · libre 3.85 m · margen lateral 1.15 m · calle34.js
+NO   Público del recorrido a ±1,32 m                                      3.19 × 1.80 m · libre 0.00 m · margen lateral -0.14 m · calle34.js
+PASA Trono de la Clemencia, canastilla a hombros                          2.00 × 2.06 m · libre 3.48 m · margen lateral 0.45 m · INVENTARIO.md, estimado en foto
+PASA Trono de la Clemencia, remate a hombros sin imágenes                 0.80 × 3.50 m · libre 3.83 m · margen lateral 1.05 m · INVENTARIO.md, estimado en foto
+PASA Trono del Ecce-Homo, cuerpo a hombros                                2.34 × 2.67 m · libre 3.29 m · margen lateral 0.28 m · DIMENSIONES.md
+PASA Trono del Ecce-Homo, fanales de esquina a hombros                    2.34 × 3.19 m · libre 3.29 m · margen lateral 0.28 m · DIMENSIONES.md
+NO   Trono del Ecce-Homo, columna mayor a hombros                         0.54 × 4.67 m · libre 3.86 m · margen lateral 1.18 m · DIMENSIONES.md
+PASA Trono del Ecce-Homo, columna mayor sobre ruedas o suelo              0.54 × 3.21 m · libre 3.86 m · margen lateral 1.18 m · DIMENSIONES.md
+NO   Trono del Ecce-Homo con una fila de portadores fuera a cada lado     3.44 × 1.80 m · libre 0.00 m · margen lateral -0.27 m · supuesto

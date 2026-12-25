@@ -1,3 +1,9 @@
+# Consolidación 0.38.3-alpha.1 · 25 de diciembre de 2026
+
+Rama `claude/consolidacion-0383`. Es la versión más completa del juego. Alfa, sin aprobar como referencia. Empezar por `INTEGRACION-0383.md`. Lo que sigue es el estado anterior.
+
+---
+
 # Juego integrado · 25 de diciembre de 2026
 
 Rama `claude/juego-integrado`: parte de `integracion/maestra-astra-claude` (8927320, versión 0.38.2-alpha.1, con la rasante peatonal del puente) y añade `claude/assets/viveiro-humano` (18fb2cc). Reúne así Viveiro Fluido, Viveiro Real fase II, Misericordia Real y Viveiro Humano. Es la versión más completa del juego. `Misericordia.html` está recompilado. `main`, la rama de recuperación y las ramas de Astra no se han tocado.

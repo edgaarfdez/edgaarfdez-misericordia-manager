@@ -1,0 +1,405 @@
+# Subtest: coordenadas: ida y vuelta UTM ↔ juego sin deriva
+ok 1 - coordenadas: ida y vuelta UTM ↔ juego sin deriva
+# Subtest: ejes: la rotación conserva distancias (escala 1:1, sin espejo)
+ok 2 - ejes: la rotación conserva distancias (escala 1:1, sin espejo)
+# Subtest: escala vertical 1:1 y sin inversión: la ría es lo más bajo, el monte del este lo más alto
+ok 3 - escala vertical 1:1 y sin inversión: la ría es lo más bajo, el monte del este lo más alto
+# Subtest: valores válidos en todo el perímetro aprobado (sin NaN, rango físico)
+ok 4 - valores válidos en todo el perímetro aprobado (sin NaN, rango físico)
+# Subtest: continuidad: sin escalones entre cuadrículas ni en la red del terreno
+ok 5 - continuidad: sin escalones entre cuadrículas ni en la red del terreno
+# Subtest: coincidencia con la rejilla fuente (MDT50cm a 1 m) en los nodos de la red
+ok 6 - coincidencia con la rejilla fuente (MDT50cm a 1 m) en los nodos de la red
+# Subtest: capas del suelo: dos capas superpuestas conservan su separación en todo punto (no se atraviesan)
+ok 7 - capas del suelo: dos capas superpuestas conservan su separación en todo punto (no se atraviesan)
+# Subtest: agua: lo que está bajo y = -4.3 no se desplaza
+ok 8 - agua: lo que está bajo y = -4.3 no se desplaza
+# Subtest: cuerpos rígidos: los edificios no se inclinan ni flotan (asiento en la cota mínima de la huella)
+ok 9 - cuerpos rígidos: los edificios no se inclinan ni flotan (asiento en la cota mínima de la huella)
+# Subtest: puente: el tablero sigue el perfil del MDT, no el lecho de la ría
+ok 10 - puente: el tablero sigue el perfil del MDT, no el lecho de la ría
+# Subtest: perfiles: pendiente media de la Rúa Pastor Díaz razonable y reproducible
+ok 11 - perfiles: pendiente media de la Rúa Pastor Díaz razonable y reproducible
+# Subtest: Cada vano tiene un turno único para las dos caras y queda separado de barandillas y faroles
+ok 12 - Cada vano tiene un turno único para las dos caras y queda separado de barandillas y faroles
+# Subtest: Iluminación del pavimento y contacto del arbolado compartidos entre lotes
+ok 13 - Iluminación del pavimento y contacto del arbolado compartidos entre lotes
+# Subtest: Viento, lluvia, reflejos, estación y movimiento reducido responden al reloj y a los controles
+ok 14 - Viento, lluvia, reflejos, estación y movimiento reducido responden al reloj y a los controles
+# Subtest: Los perfiles conservan la intensidad del relieve específica de cada material
+ok 15 - Los perfiles conservan la intensidad del relieve específica de cada material
+# Subtest: La piedra y pizarra aprovechan el mismo mapa para altura y rugosidad sin cambiar el pavimento interior
+ok 16 - La piedra y pizarra aprovechan el mismo mapa para altura y rugosidad sin cambiar el pavimento interior
+# Subtest: La influencia de hogares y compras responde a llegadas y salidas y no depende de la cámara
+ok 17 - La influencia de hogares y compras responde a llegadas y salidas y no depende de la cámara
+# Subtest: Índice conservador incluso en esquinas negativas, sin entradas obsoletas
+ok 18 - Índice conservador incluso en esquinas negativas, sin entradas obsoletas
+# Subtest: Cierre inyectado invalida caché, desvío y reapertura
+ok 19 - Cierre inyectado invalida caché, desvío y reapertura
+# Subtest: Registro acotado y resolución por distancia efectiva
+ok 20 - Registro acotado y resolución por distancia efectiva
+# Subtest: La hora y las necesidades cambian el objetivo
+ok 21 - La hora y las necesidades cambian el objetivo
+# Subtest: L1 con una plaza y tres viajeros, sin exceder aforo
+ok 22 - L1 con una plaza y tres viajeros, sin exceder aforo
+# Subtest: Saturación y defecto deliberado en la ocupación
+ok 23 - Saturación y defecto deliberado en la ocupación
+# Subtest: Reserva anticipada, guardado, caducidad y nueva asignación
+ok 24 - Reserva anticipada, guardado, caducidad y nueva asignación
+# Subtest: Índice de la ría equivale al polígono en toda la ciudad y en vértices
+ok 25 - Índice de la ría equivale al polígono en toda la ciudad y en vértices
+# Subtest: Detectar averías deliberadas sin depender del informe visual
+ok 26 - Detectar averías deliberadas sin depender del informe visual
+# Subtest: Envolventes de edificios, misma decisión que el polígono y su margen
+ok 27 - Envolventes de edificios, misma decisión que el polígono y su margen
+# Subtest: Cada sentido del paso se regula una única vez, desde fuera de la calzada
+ok 28 - Cada sentido del paso se regula una única vez, desde fuera de la calzada
+# {
+#   entradas: 3,
+#   salidas: 4,
+#   min: 16.289584719603997,
+#   vueltas: 4,
+#   trafico: {
+#     entradas: 307,
+#     perdidos: 0,
+#     aparcamientos: 1,
+#     recogidas: 1,
+#     bucles: 0,
+#     alertas: 0,
+#     servicios: 4,
+#     reacciones: 1,
+#     maxCola: 4.3499999999999925,
+#     atasco: 0,
+#     'huérfanos': 0
+#   }
+# }
+# Subtest: La L1 espera a que se despejen la maniobra y el retorno
+ok 29 - La L1 espera a que se despejen la maniobra y el retorno
+# Subtest: Geometría del tramo compartido y zona de cruce
+ok 30 - Geometría del tramo compartido y zona de cruce
+# Subtest: 24 h de circulación, con ocupación simultánea prohibida
+ok 31 - 24 h de circulación, con ocupación simultánea prohibida
+# Subtest: Lotes, LOD, selección por instancia, cámara y liberación de recursos
+ok 32 - Lotes, LOD, selección por instancia, cámara y liberación de recursos
+# Subtest: Seis accesos con giro reversible de las hojas y estados independientes del reloj
+ok 33 - Seis accesos con giro reversible de las hojas y estados independientes del reloj
+# Subtest: Polígonos de agua en las 19 celdas, área por sector con tolerancia de un metro cuadrado
+ok 34 - Polígonos de agua en las 19 celdas, área por sector con tolerancia de un metro cuadrado
+# Subtest: E1 conserva su huella y dos niveles de detalle finitos con cumbrera común
+ok 35 - E1 conserva su huella y dos niveles de detalle finitos con cumbrera común
+# Subtest: La Travesía deja libre la rampa y la pista al sur del estribo
+ok 36 - La Travesía deja libre la rampa y la pista al sur del estribo
+# Subtest: Bifurcación, menor salto entre nodos manteniendo el asiento de la casa
+ok 37 - Bifurcación, menor salto entre nodos manteniendo el asiento de la casa
+# Subtest: Paseo, pasos de peatones y calles enlazadas por sus vértices reales
+ok 38 - Paseo, pasos de peatones y calles enlazadas por sus vértices reales
+# Subtest: Dos aceras y corredor inferior continuos, sin atajo vertical bajo el puente
+ok 39 - Dos aceras y corredor inferior continuos, sin atajo vertical bajo el puente
+# Subtest: Sin navegación sobre agua abierta ni a través de huellas bloqueadas
+ok 40 - Sin navegación sobre agua abierta ni a través de huellas bloqueadas
+# Subtest: Repartir por cajas y compactar conserva todos los triángulos, posiciones y colores
+ok 41 - Repartir por cajas y compactar conserva todos los triángulos, posiciones y colores
+# Subtest: Cada cámara dibuja todas las cajas que toca y ninguna que no toque; el índice no se reenvía
+ok 42 - Cada cámara dibuja todas las cajas que toca y ninguna que no toque; el índice no se reenvía
+# Subtest: La selección por rayo encuentra lo mismo que la malla original
+ok 43 - La selección por rayo encuentra lo mismo que la malla original
+# Subtest: Perfil automático: baja si falta tiempo de forma sostenida, no por un tirón, y no oscila
+ok 44 - Perfil automático: baja si falta tiempo de forma sostenida, no por un tirón, y no oscila
+# Subtest: Muy bajo conserva la ciudad: mismo alcance de edificios que Bajo y sin tocar población ni tráfico
+ok 45 - Muy bajo conserva la ciudad: mismo alcance de edificios que Bajo y sin tocar población ni tráfico
+# Subtest: Estadística de fotogramas: 1 % bajo, percentiles y muestras insuficientes
+ok 46 - Estadística de fotogramas: 1 % bajo, percentiles y muestras insuficientes
+# Subtest: La vía rápida de desplazamiento da exactamente lo mismo que el núcleo altimétrico
+ok 47 - La vía rápida de desplazamiento da exactamente lo mismo que el núcleo altimétrico
+# { saldo: 1097500, movimientos: 121, socios: 624, actos: 13 }
+# Subtest: Migración, identificación, alta, baja y colocación
+ok 48 - Migración, identificación, alta, baja y colocación
+# Subtest: Culto y flores · el reloj y el cierre dan el mismo resultado
+ok 49 - Culto y flores · el reloj y el cierre dan el mismo resultado
+# Subtest: Junta, asamblea, portadores y cierre anual con 52 recargas
+ok 50 - Junta, asamblea, portadores y cierre anual con 52 recargas
+# Subtest: Un vencimiento manipulado o sin su apunte no se cobra dos veces
+ok 51 - Un vencimiento manipulado o sin su apunte no se cobra dos veces
+# Subtest: El sol sigue la efeméride de Viveiro y la hora oficial española
+ok 52 - El sol sigue la efeméride de Viveiro y la hora oficial española
+# Subtest: La luz cambia sin saltos a lo largo de las 24 horas
+ok 53 - La luz cambia sin saltos a lo largo de las 24 horas
+# Subtest: El pavimento se moja en minutos y se seca en horas; los charcos duran más que la película
+ok 54 - El pavimento se moja en minutos y se seca en horas; los charcos duran más que la película
+# Subtest: Cada superficie recibe el material que le corresponde
+ok 55 - Cada superficie recibe el material que le corresponde
+# Subtest: Vestir una malla no mueve vértices ni cambia colores, y la junta no se parte en la diagonal
+ok 56 - Vestir una malla no mueve vértices ni cambia colores, y la junta no se parte en la diagonal
+# Subtest: Las copas salen de la malla sin perder ningún otro triángulo y conservan sitio y tamaño
+ok 57 - Las copas salen de la malla sin perder ningún otro triángulo y conservan sitio y tamaño
+# Subtest: Los cuatro perfiles son coherentes y cada ajuste se puede cambiar por separado
+ok 58 - Los cuatro perfiles son coherentes y cada ajuste se puede cambiar por separado
+# Subtest: Los mapas estáticos corresponden al terreno y a la cartografía actuales
+ok 59 - Los mapas estáticos corresponden al terreno y a la cartografía actuales
+# Subtest: Los materiales anteriores siguen disponibles para las herramientas de auditoría
+ok 60 - Los materiales anteriores siguen disponibles para las herramientas de auditoría
+# Subtest: Una amistad, las necesidades y una actividad sobreviven a la semana contable
+ok 61 - Una amistad, las necesidades y una actividad sobreviven a la semana contable
+# Subtest: El sueño repone energía y la conversación afecta al estado de ánimo
+ok 62 - El sueño repone energía y la conversación afecta al estado de ánimo
+# Puntos con superficie urbana añadida: 4
+# Puntos sobre la orilla de la Misericordia: 76
+# Puntos sobre pavimento rehecho: 59
+# Desviación máxima neumático/pavimento (m) 0.005970168008093302
+# Pintura por paso en m² [ 9.680309302033715, 15.229499999999943 ]
+# Subtest: 64 cuadrículas, 752 registros y seis zonas integradas sin duplicados
+ok 63 - 64 cuadrículas, 752 registros y seis zonas integradas sin duplicados
+# Subtest: 48 edificios en dos niveles de detalle, desplazamiento y malla coincidentes
+ok 64 - 48 edificios en dos niveles de detalle, desplazamiento y malla coincidentes
+# Subtest: Patrimonio, huerta, colegio, parque y jardines conservados
+ok 65 - Patrimonio, huerta, colegio, parque y jardines conservados
+# Subtest: Túnel sin obstáculos en seis trayectorias y con dos niveles transitables
+ok 66 - Túnel sin obstáculos en seis trayectorias y con dos niveles transitables
+# Subtest: Cada cubierta desmontable recupera su cota sin mover los claustros
+ok 67 - Cada cubierta desmontable recupera su cota sin mover los claustros
+# Subtest: Control de la superficie integrada en 367 puntos del archivo altimétrico
+ok 68 - Control de la superficie integrada en 367 puntos del archivo altimétrico
+# Subtest: El terreno queda bajo el pavimento de los claustros de San Francisco
+ok 69 - El terreno queda bajo el pavimento de los claustros de San Francisco
+# Subtest: Batería de la capilla: 20 apoyos sobre el asfalto junto al muro y tierra por debajo
+ok 70 - Batería de la capilla: 20 apoyos sobre el asfalto junto al muro y tierra por debajo
+# Subtest: Cubiertas: pendientes positivas, sin caras duplicadas ni degeneradas
+ok 71 - Cubiertas: pendientes positivas, sin caras duplicadas ni degeneradas
+# Subtest: La sombra de perímetro no atraviesa el patio
+ok 72 - La sombra de perímetro no atraviesa el patio
+# Subtest: Cierre escolar continuo con apoyos cada 25 cm de muestreo
+ok 73 - Cierre escolar continuo con apoyos cada 25 cm de muestreo
+# Subtest: Dos pasos en los nodos peatonales y caras horizontales sin degeneración
+ok 74 - Dos pasos en los nodos peatonales y caras horizontales sin degeneración
+# Cruce 20 mínimo en metros 0.671607615544666
+# Subtest: Poblaciones, identidades y relaciones estables al guardar cuatro perfiles
+ok 75 - Poblaciones, identidades y relaciones estables al guardar cuatro perfiles
+# Subtest: Conversación real, bancos, terrazas, carrera, acceso de capilla con cierre, ausencia de reentrada inmediata
+ok 76 - Conversación real, bancos, terrazas, carrera, acceso de capilla con cierre, ausencia de reentrada inmediata
+# Subtest: Las vías de paso continúan fuera del puente y la cámara no determina las salidas
+ok 77 - Las vías de paso continúan fuera del puente y la cámara no determina las salidas
+# Subtest: Cesión al peatón antes de ocupar el cruce, reanudación tras despejar y prioridad de STOP controlada
+ok 78 - Cesión al peatón antes de ocupar el cruce, reanudación tras despejar y prioridad de STOP controlada
+# Subtest: Veinte caminantes en sentidos opuestos por la misma acera del puente
+ok 79 - Veinte caminantes en sentidos opuestos por la misma acera del puente
+# Rayos en la planta de la capilla 4085 · separación mínima del terreno (m) 0.07767824135969081
+# Subtest: Los claustros conservan fachada, cubierta y selección sin aceptar el desmontaje
+ok 80 - Los claustros conservan fachada, cubierta y selección sin aceptar el desmontaje
+# Subtest: Losas continuas hasta los zócalos y umbrales, con el terreno bajo la piedra
+ok 81 - Losas continuas hasta los zócalos y umbrales, con el terreno bajo la piedra
+# Subtest: Sin doble suelo al abrir y cerrar, con el peldaño y la altura del altar originales
+ok 82 - Sin doble suelo al abrir y cerrar, con el peldaño y la altura del altar originales
+# Subtest: Sustitución reversible sin afectar a colisiones
+ok 83 - Sustitución reversible sin afectar a colisiones
+# Extracciones A* y Dijkstra 6294 15830
+# Subtest: La zona alta de la casa granate conserva su apoyo y reduce la pendiente
+ok 84 - La zona alta de la casa granate conserva su apoyo y reduce la pendiente
+# Subtest: Separación del tablero, la rampa y el arco. Cuatro enlaces comprobados
+ok 85 - Separación del tablero, la rampa y el arco. Cuatro enlaces comprobados
+# Subtest: A* con distancias 3D y Dijkstra dan la misma longitud. Ida y vuelta
+ok 86 - A* con distancias 3D y Dijkstra dan la misma longitud. Ida y vuelta
+# Subtest: No reutilizar el camino tras cerrar temporalmente el arco
+ok 87 - No reutilizar el camino tras cerrar temporalmente el arco
+# Subtest: Cancelar y cambiar el destino a mitad de tramo no teletransporta ni consume saldo
+ok 88 - Cancelar y cambiar el destino a mitad de tramo no teletransporta ni consume saldo
+# Subtest: Grafo simétrico, pasos validados y ninguna conexión vertical con el túnel
+ok 89 - Grafo simétrico, pasos validados y ninguna conexión vertical con el túnel
+# Subtest: Desmontar una cubierta no modifica el terreno ni el paso peatonal
+ok 90 - Desmontar una cubierta no modifica el terreno ni el paso peatonal
+# Subtest: Los muros cierran las dos caras laterales bajo las losas sin tapar la boca
+ok 91 - Los muros cierran las dos caras laterales bajo las losas sin tapar la boca
+# Subtest: Los cortes de cimentación corresponden a desvíos del apoyo superiores a 1 cm
+ok 92 - Los cortes de cimentación corresponden a desvíos del apoyo superiores a 1 cm
+# Subtest: Los tres GLB corresponden a los originales y no requieren texturas externas
+ok 93 - Los tres GLB corresponden a los originales y no requieren texturas externas
+# retablo 127011 [ -1.9642342329025269, 0.15, -5.337831339985132 ] [ 1.9642342329025269, 6.668232822418213, -4.294698643684387 ]
+# eccehomo 72080 [ 2.12333953821998, 1.4977857897430655, -3.611929012717278 ] [ 3.1040244766341027, 2.9071123743057248, -2.7048835467973715 ]
+# clemencia 51661 [ 1.4480598269960674, 0.7751400195807219, -5.210460918611043 ] [ 2.781233871782387, 2.651888747215271, -3.9712085126940235 ]
+# Subtest: GLTFLoader en Node valida mallas, cotas y sustitución sin duplicar tallas al reabrir
+ok 94 - GLTFLoader en Node valida mallas, cotas y sustitución sin duplicar tallas al reabrir
+# Subtest: Si falta una pieza el volumen previo se mantiene visible
+ok 95 - Si falta una pieza el volumen previo se mantiene visible
+# Subtest: La resolución adaptable baja por escalones cuando falta tiempo y se detiene en el mínimo
+ok 96 - La resolución adaptable baja por escalones cuando falta tiempo y se detiene en el mínimo
+# Subtest: Recupera la nitidez cuando sobra tiempo y no oscila si el ascenso no se sostiene
+ok 97 - Recupera la nitidez cuando sobra tiempo y no oscila si el ascenso no se sostiene
+# Subtest: El dibujo a demanda y las pausas no se confunden con lentitud
+ok 98 - El dibujo a demanda y las pausas no se confunden con lentitud
+# Subtest: Un tirón aislado de carga no reduce la resolución
+ok 99 - Un tirón aislado de carga no reduce la resolución
+# Separación mínima entre centros 2.328060327057448
+# {
+#   speed: 1,
+#   nodo: 'calle:-51000:575000',
+#   min: 0.5858715421649145,
+#   crit: 0,
+#   minauto: 1.6180073179275662,
+#   mins: 0.8369766290174506,
+#   stops: 0
+# }
+# {
+#   speed: 40,
+#   nodo: 'calle:-51000:575000',
+#   min: 0.6598686126668782,
+#   crit: 0,
+#   minauto: 2.0614006640710123,
+#   mins: 0.8440701244006819,
+#   stops: 0
+# }
+# Subtest: Importar 0320, recuperar identidad y punto exacto en un tramo y rechazar un salto
+ok 100 - Importar 0320, recuperar identidad y punto exacto en un tramo y rechazar un salto
+# Subtest: Dos accesos, una única acta y gastos, sin tope semanal
+ok 101 - Dos accesos, una única acta y gastos, sin tope semanal
+# Subtest: Saldo insuficiente, cambio de voto, aplazar y cancelar sin doble aplicación
+ok 102 - Saldo insuficiente, cambio de voto, aplazar y cancelar sin doble aplicación
+# Subtest: Nunca sustituir un acto votado ni repetir mantenimiento desde la gestión directa
+ok 103 - Nunca sustituir un acto votado ni repetir mantenimiento desde la gestión directa
+# Subtest: Tráfico durante 120 s, separación, parada, arranque y estacionamiento
+ok 104 - Tráfico durante 120 s, separación, parada, arranque y estacionamiento
+# Subtest: Tráfico y población autónomos sin escribir la carrera, con actividad nocturna reducida
+ok 105 - Tráfico y población autónomos sin escribir la carrera, con actividad nocturna reducida
+# Subtest: Figuras articuladas y coches con posiciones finitas y geometrías compartidas
+ok 106 - Figuras articuladas y coches con posiciones finitas y geometrías compartidas
+# Subtest: Recorrido entre peatones y turismos a ×1
+ok 107 - Recorrido entre peatones y turismos a ×1
+# Subtest: Recorrido entre peatones y turismos a ×40
+ok 108 - Recorrido entre peatones y turismos a ×40
+# Subtest: La silueta lejana comparte geometría y devuelve las articulaciones al acercar
+ok 109 - La silueta lejana comparte geometría y devuelve las articulaciones al acercar
+# Itinerario de juego 259.21405106571314 m. Corte 224 min de reloj
+# 180 s, salidas 44 inmóviles de paso 0
+# 30 min 428 salidas 6 m longitudinal 136.34999999999675 s cola máxima Set(5) { 'aparcado', 'semáforo', 'maniobra', 'cola', 'corte' } muestras detenidas sobre tablero 0
+# Subtest: Migrar 0330, pausar, recuperar y cerrar semana sin duplicar decisiones
+ok 110 - Migrar 0330, pausar, recuperar y cerrar semana sin duplicar decisiones
+# Subtest: Fin de año y Semana Santa, clima y luz independientes de la hora del dispositivo
+ok 111 - Fin de año y Semana Santa, clima y luz independientes de la hora del dispositivo
+# Subtest: Calendario compartido, 7 actividades, evolución y junta de coordinación
+ok 112 - Calendario compartido, 7 actividades, evolución y junta de coordinación
+# Subtest: Entrada y salida de dos puertas de capilla y dos iglesias con ocupación
+ok 113 - Entrada y salida de dos puertas de capilla y dos iglesias con ocupación
+# Subtest: Recorrido completo del Rosario, corte temporal, llegada y reanudación
+ok 114 - Recorrido completo del Rosario, corte temporal, llegada y reanudación
+# Subtest: STOP, ceda, glorieta y fases con despeje peatonal
+ok 115 - STOP, ceda, glorieta y fases con despeje peatonal
+# Subtest: Sobre el puente, dos sentidos sin detenerse aunque se vea el final del tramo
+ok 116 - Sobre el puente, dos sentidos sin detenerse aunque se vea el final del tramo
+# Subtest: Hora punta, noche, lluvia, cruces peatonales, estacionamiento y cortes durante 30 minutos
+ok 117 - Hora punta, noche, lluvia, cruces peatonales, estacionamiento y cortes durante 30 minutos
+# Subtest: Cambian destinos y rutinas en el entorno de la capilla sin abandonar la red
+ok 118 - Cambian destinos y rutinas en el entorno de la capilla sin abandonar la red
+# Subtest: Los vehículos frenan y vuelven a salir ante prioridades del circuito de prueba
+ok 119 - Los vehículos frenan y vuelven a salir ante prioridades del circuito de prueba
+# Subtest: Adelantar y atrasar la iluminación no vuelve a pagar una actividad
+ok 120 - Adelantar y atrasar la iluminación no vuelve a pagar una actividad
+# Subtest: Separación lateral en Carlos V tras apartar el eje de la fábrica
+ok 121 - Separación lateral en Carlos V tras apartar el eje de la fábrica
+# Subtest: El mercado abre en horario de simulación y cierra los domingos
+ok 122 - El mercado abre en horario de simulación y cierra los domingos
+# Subtest: Primer dibujo, pausa y cambios de distancia sin vértices inválidos
+ok 123 - Primer dibujo, pausa y cambios de distancia sin vértices inválidos
+# Subtest: Fuentes originales por ID Git y contrato de perímetro, gestión, cámara y tejados
+ok 124 - Fuentes originales por ID Git y contrato de perímetro, gestión, cámara y tejados
+# Subtest: 64 celdas, 43 intervenidas incluidas 7 perfeccionadas y 752 IDs únicos
+ok 125 - 64 celdas, 43 intervenidas incluidas 7 perfeccionadas y 752 IDs únicos
+# Controles, máximo frente a alt_red (m) 367 0.0029362736543392387
+# Subtest: 367 controles de la red utilizada por Claude y continuidad en los ejes de Astra
+ok 126 - 367 controles de la red utilizada por Claude y continuidad en los ejes de Astra
+# 48 lotes comprobados y 254926 vértices rígidos
+# Subtest: 48 edificios específicos · cubiertas rígidas y apoyos en el lote del juego
+ok 127 - 48 edificios específicos · cubiertas rígidas y apoyos en el lote del juego
+# Error máximo en el centro del vehículo, m 1.1102230246251565e-16
+# Subtest: 5.401 muestras de la trayectoria, mismo recorrido en planta y vehículo sobre la rasante
+ok 128 - 5.401 muestras de la trayectoria, mismo recorrido en planta y vehículo sobre la rasante
+# Subtest: Boca del paso inferior libre en las dos mallas del puente, sin descarte por shader
+ok 129 - Boca del paso inferior libre en las dos mallas del puente, sin descarte por shader
+# Subtest: construye todas las colecciones del manifiesto
+ok 130 - construye todas las colecciones del manifiesto
+# Subtest: cada pieza seleccionable tiene id único, categoría y estado válido
+ok 131 - cada pieza seleccionable tiene id único, categoría y estado válido
+# Subtest: la imaginería se declara pendiente y como volumen provisional
+ok 132 - la imaginería se declara pendiente y como volumen provisional
+# Subtest: ninguna geometría sale de la envolvente de la planta (planta.json)
+ok 133 - ninguna geometría sale de la envolvente de la planta (planta.json)
+# Subtest: el anclaje coincide con el pavimento interior de model.js (y = 0,30)
+ok 134 - el anclaje coincide con el pavimento interior de model.js (y = 0,30)
+# Subtest: geometría sin NaN y con índices válidos
+ok 135 - geometría sin NaN y con índices válidos
+# Subtest: el mobiliario apoya en el suelo y no flota
+ok 136 - el mobiliario apoya en el suelo y no flota
+# Subtest: los bancos no se solapan entre sí ni invaden muros o pasillo
+ok 137 - los bancos no se solapan entre sí ni invaden muros o pasillo
+# Subtest: no hay piezas duplicadas (misma caja y mismo nombre)
+ok 138 - no hay piezas duplicadas (misma caja y mismo nombre)
+# Subtest: modos de corte: el tejado/bóvedas se ocultan y aparece la sección
+ok 139 - modos de corte: el tejado/bóvedas se ocultan y aparece la sección
+# Subtest: iluminación día/noche
+ok 140 - iluminación día/noche
+# Subtest: presupuesto de rendimiento
+ok 141 - presupuesto de rendimiento
+# Subtest: no hay primera persona ni controles de juego en el módulo
+ok 142 - no hay primera persona ni controles de juego en el módulo
+# Subtest: inicio 5000 EUR, 600, 20 EUR
+ok 143 - inicio 5000 EUR, 600, 20 EUR
+# Subtest: cuota única de 12000 y año de 52 semanas
+ok 144 - cuota única de 12000 y año de 52 semanas
+# Subtest: cuota dentro del rango y cambio posterior al cobro para año siguiente
+ok 145 - cuota dentro del rango y cambio posterior al cobro para año siguiente
+# Subtest: presupuesto no mueve efectivo
+ok 146 - presupuesto no mueve efectivo
+# Subtest: gasto real y rechazo sin mutar
+ok 147 - gasto real y rechazo sin mutar
+# Subtest: campaña cambia saldo y cofrades, sin límite artificial de acciones
+ok 148 - campaña cambia saldo y cofrades, sin límite artificial de acciones
+# Subtest: Jueves Santo 2027 y 2028 se calculan correctamente
+ok 149 - Jueves Santo 2027 y 2028 se calculan correctamente
+# Subtest: guardado separado, recuperación exacta
+ok 150 - guardado separado, recuperación exacta
+# Subtest: rechazo estado dañado
+ok 151 - rechazo estado dañado
+# Subtest: una sola modificación anual de cuota
+ok 152 - una sola modificación anual de cuota
+# Subtest: compra y mantenimiento del inventario
+ok 153 - compra y mantenimiento del inventario
+# Subtest: 52 semanas, cuotas exactas, cero duplicados, gastos y conservación
+ok 154 - 52 semanas, cuotas exactas, cero duplicados, gastos y conservación
+# Subtest: centimos y cuotas tras campaña
+ok 155 - centimos y cuotas tras campaña
+# Subtest: cada acto solo una vez, recompensa al cierre de su semana
+ok 156 - cada acto solo una vez, recompensa al cierre de su semana
+# Subtest: deuda y recuperación sin destitución
+ok 157 - deuda y recuperación sin destitución
+# Subtest: límite del almacén y protección
+ok 158 - límite del almacén y protección
+# Subtest: 12 temporadas, conciliación y 36 actos
+ok 159 - 12 temporadas, conciliación y 36 actos
+# Subtest: reserva, escritura concurrente e independencia del legado
+ok 160 - reserva, escritura concurrente e independencia del legado
+# tests 160
+# suites 0
+# pass 160
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 82524.751833
+# Luz del arco 2.90 m · clave 3.88 m
+# Subtest: La luz de la Porta coincide con la comprobación del juego
+ok 1 - La luz de la Porta coincide con la comprobación del juego
+# Subtest: La flota empaquetada cabe en las medidas declaradas y sus índices son válidos
+ok 2 - La flota empaquetada cabe en las medidas declaradas y sus índices son válidos
+# Subtest: El modelo respeta el ancho y largo que usa el tráfico; bomberos, ciclomotor y autobús conservan su dibujo
+ok 3 - El modelo respeta el ancho y largo que usa el tráfico; bomberos, ciclomotor y autobús conservan su dibujo
+# Subtest: El estribo este es continuo, sin escalones ni rampas de más del 25 %, y solo corrige a los peatones
+ok 4 - El estribo este es continuo, sin escalones ni rampas de más del 25 %, y solo corrige a los peatones
+# Subtest: La red incorpora la elevación del puente una sola vez
+ok 5 - La red incorpora la elevación del puente una sola vez
+# Subtest: La calzada y las zonas exteriores conservan su cota
+ok 6 - La calzada y las zonas exteriores conservan su cota
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 386.024866

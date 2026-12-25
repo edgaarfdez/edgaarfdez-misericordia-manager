@@ -1,7 +1,7 @@
 // node audit/mise41/recorrido.mjs ruta.json carpeta [1=capturas] · necesita Chrome y playwright (PLAYWRIGHT_DIR)
 // Recorrido a pie: puente → capilla → rotonda → Cruz Roja → colegios → cines → paseo. Usa el controlador real.
 import {createRequire} from 'node:module';import fs from 'node:fs'
-const {chromium}=createRequire('file://'+(process.env.PLAYWRIGHT_DIR||'/opt/npm-tools')+'/')('playwright')
+const {chromium}=createRequire('file://'+(process.env.PLAYWRIGHT_DIR||'/opt/npm-tools')+'/')(process.env.PWMOD||'playwright')
 const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-dev-shm-usage']})
 const p=await b.newPage({viewport:{width:960,height:600}});p.setDefaultTimeout(1800000)
 p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,900)));p.on('console',m=>{if(m.type()==='error'&&!/ERR_|GPU stall/.test(m.text()))console.log('CON',m.text().slice(0,600))})

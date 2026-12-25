@@ -1,10 +1,10 @@
 {
   "name": "vertical",
-  "version": "0.38.2-alpha.1",
+  "version": "0.38.3-alpha.1",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test --test-concurrency=1 audit/fluido.test.mjs audit/grafico38.test.mjs audit/ritmo38.test.mjs audit/control38.test.mjs audit/enlace38.test.mjs audit/gestion37.test.mjs audit/cruce3611.test.mjs audit/guardado3611.test.mjs audit/recursos366.test.mjs audit/*35.test.mjs test.mjs vertical.test.mjs altimetria.test.mjs audit/integracion29.mjs integracion29.test.mjs audit/expansion31.test.mjs audit/red32.test.mjs audit/vida33.test.mjs audit/vivo34.test.mjs modules/capilla-interior/test/capilla.test.mjs && node --test audit/rasante43.test.mjs",
+    "test": "node --test --test-concurrency=1 audit/fluido.test.mjs audit/grafico38.test.mjs audit/ritmo38.test.mjs audit/control38.test.mjs audit/enlace38.test.mjs audit/gestion37.test.mjs audit/cruce3611.test.mjs audit/guardado3611.test.mjs audit/recursos366.test.mjs audit/*35.test.mjs test.mjs vertical.test.mjs altimetria.test.mjs audit/integracion29.mjs integracion29.test.mjs audit/expansion31.test.mjs audit/red32.test.mjs audit/vida33.test.mjs audit/vivo34.test.mjs modules/capilla-interior/test/capilla.test.mjs && node --test audit/rasante43.test.mjs audit/consolida43.test.mjs",
     "test:urbano": "node --max-old-space-size=5500 --test audit/urbano/urbano.test.mjs",
     "auditar:urbano": "node --max-old-space-size=5500 audit/urbano/auditar.mjs",
     "test:viario": "python audit/viarioP0.py && node audit/paso14.mjs",

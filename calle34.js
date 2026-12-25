@@ -1,3 +1,4 @@
+import {enlace43} from './vehiculos43/enlace.js'
 import {abierto} from './ciudad34.mjs'
 import * as T from 'three'
 import {persona} from './figuras33.mjs'
@@ -100,12 +101,14 @@ export function calle(grupo,ruta){
  }
  for(let i=0;i<36;i++){
   const s=6+i*(ruta.largo-12)/36
+  const pp=ruta.en(s);if(Math.hypot(pp.x+70.7,pp.z-519.4)<3.4)continue   // sin público dentro de la Porta: el arco mide 2,9 m
   if(anchos[Math.round(s/.4)]>=1.35)miembro('público',s,i%2?1.32:-1.32,1+i%11)
  }
  const foco=new T.Group();grupo.add(foco)
  foco.position.set(-53.46,-1.12,300.72)
  const luces=[0xf83e31,0xffae18,0x28e795].map((c,i)=>pieza(foco,new T.SphereGeometry(.117,10,8),c,0,3.04-i*.24,.19,true))
  function dibujar(j,v,event,dt,visible,cam,tiempo){
+  foco.visible=!enlace43.infra;enlace43.infra?.semaforos(j.luzVial)   // el poste genérico deja paso a los semáforos modelados
   luces.forEach((m,i)=>m.visible=i===(j.luzVial==='verde'?2:j.luzVial==='ámbar'?1:0))
   for(const a of v.lista){
    let m=visitantes.get(a.id)
