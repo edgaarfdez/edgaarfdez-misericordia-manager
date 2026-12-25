@@ -812,11 +812,13 @@ body.explora41 #play>header,body.explora41 #play>nav,body.explora41 #acciones33,
 #pruebaFluido div{overflow-x:auto}#pruebaFluido table{border-collapse:collapse;font-variant-numeric:tabular-nums}#pruebaFluido th,#pruebaFluido td{padding:3px 10px;text-align:right;border-bottom:1px solid #26323b;white-space:nowrap}#pruebaFluido th:first-child,#pruebaFluido td:first-child{text-align:left}
 
 /* 0.39 · avance de la carga del mundo, bajo el menú. No tapa nada: el menú se usa mientras tanto */
-#carga39{position:fixed;left:6%;bottom:20px;width:min(315px,60vw);z-index:4;font-size:12px;color:var(--muted);transition:opacity .5s;pointer-events:none}
-#carga39 i{display:block;height:3px;border-radius:2px;background:var(--mint);transform-origin:0 50%;transform:scaleX(0);transition:transform .25s}
-#carga39 span{display:block;margin-top:7px;font-variant-numeric:tabular-nums}
-#carga39.entra39{font-size:14px;color:var(--text)}
+#carga39{position:fixed;left:0;right:0;bottom:0;z-index:4;font-size:12px;color:var(--muted);transition:opacity .5s;pointer-events:none}
+#carga39 i{display:block;height:3px;background:var(--mint);transform-origin:0 50%;transform:scaleX(0);transition:transform .25s}
+#carga39 span{position:absolute;right:14px;bottom:46px;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
+#carga39.entra39{font-size:15px;color:var(--text)}
 #carga39.entra39 i{height:5px}
+#carga39.entra39 span{padding:9px 14px;border-radius:9px;background:#120d14e6}
+@media(max-width:700px){#carga39:not(.entra39) span{display:none}}
 #carga39.fin39{opacity:0}
 #carga39.error39{color:var(--gold)}
 canvas{background:linear-gradient(200deg,#8fb0b8,#46626c 55%,#1c3440)}

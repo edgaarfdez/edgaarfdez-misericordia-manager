@@ -64,7 +64,7 @@
 "    if (!raf && !lost && !document.hidden) raf = requestAnimationFrame(frame);\n"
 ],
 [
-"  // Una sola luz puntual en la escena, siempre encendida aunque sea a cero. Encender o apagar luces cambia su número y obliga a\n  // recompilar todos los materiales de la villa: era el parón al abrir el tejado y el del anochecer. glow, altarLight y fill\n  // quedan como fichas; esta luz toma la que toque.\n  const lampara=new T.PointLight(0xffffff,0,15,2);lampara.name='Lampara_unica';scene.add(lampara)\n  const alumbrar=l=>{lampara.color.copy(l.color);lampara.intensity=l.intensity;lampara.distance=l.distance;lampara.decay=l.decay;lampara.position.copy(l.position)}\n",
+"  // Dos luces puntuales en la escena (fachada e interior), siempre encendidas aunque sea a cero. Encender o apagar luces cambia su número y obliga a\n  // recompilar todos los materiales de la villa: era el parón al abrir el tejado y el del anochecer. glow, altarLight y fill\n  // quedan como fichas; la de fachada copia glow y la de interior, altarLight o fill.\n  const lamparas=['Lampara_fachada','Lampara_interior'].map(n=>{const l=new T.PointLight(0xffffff,0,15,2);l.name=n;scene.add(l);return l})\n  const alumbrar=(lampara,l)=>{lampara.color.copy(l.color);lampara.intensity=l.intensity;lampara.distance=l.distance;lampara.decay=l.decay;lampara.position.copy(l.position)}\n",
 "  scene.add(glow, altarLight);\n"
 ],
 [
@@ -108,7 +108,7 @@
 "    if(roofs.update(dt,{a,elev:e})){grafico.ensuciar();wake()}\n    const detalle=sincronizarCapilla(roofs.activo('capilla'),night,level)\n"
 ],
 [
-"    alumbrar(walk?fill:inside||chapelOpen?altarLight:glow)\n",
+"    alumbrar(lamparas[0],glow);alumbrar(lamparas[1],walk?fill:altarLight)\n",
 ""
 ],
 [

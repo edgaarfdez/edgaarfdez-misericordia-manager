@@ -1,0 +1,3432 @@
+{
+ "resumen": {
+  "Integrada": 71,
+  "Disponible sin integrar": 124,
+  "Incompleta": 117,
+  "Necesita correcciones": 37,
+  "Compatible": 24
+ },
+ "familias": {
+  "desplazamiento": {
+   "Integrada": 17,
+   "Disponible sin integrar": 11,
+   "Incompleta": 1
+  },
+  "vida": {
+   "Integrada": 8,
+   "Disponible sin integrar": 10,
+   "Incompleta": 25
+  },
+  "social": {
+   "Integrada": 9,
+   "Disponible sin integrar": 10
+  },
+  "religiosa": {
+   "Integrada": 2,
+   "Disponible sin integrar": 12,
+   "Incompleta": 38
+  },
+  "movimiento": {
+   "Integrada": 21,
+   "Disponible sin integrar": 15,
+   "Necesita correcciones": 10,
+   "Compatible": 9,
+   "Incompleta": 5
+  },
+  "posturas": {
+   "Integrada": 6,
+   "Disponible sin integrar": 21,
+   "Necesita correcciones": 5,
+   "Incompleta": 1
+  },
+  "gestos": {
+   "Integrada": 8,
+   "Disponible sin integrar": 30,
+   "Compatible": 2,
+   "Necesita correcciones": 2,
+   "Incompleta": 1
+  },
+  "cotidiano": {
+   "Incompleta": 16,
+   "Necesita correcciones": 4,
+   "Compatible": 6,
+   "Disponible sin integrar": 10
+  },
+  "transporte": {
+   "Incompleta": 18,
+   "Necesita correcciones": 1
+  },
+  "deporte": {
+   "Incompleta": 6,
+   "Necesita correcciones": 5,
+   "Compatible": 6,
+   "Disponible sin integrar": 2
+  },
+  "culto": {
+   "Incompleta": 6,
+   "Disponible sin integrar": 3,
+   "Compatible": 1,
+   "Necesita correcciones": 10
+  }
+ },
+ "esqueletos": 1,
+ "filas": [
+  {
+   "id": "MM-ANI-DES-001",
+   "c": "andar_lento",
+   "familia": "desplazamiento",
+   "desc": "Paseo tranquilo",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-002",
+   "c": "andar",
+   "familia": "desplazamiento",
+   "desc": "Marcha normal",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-003",
+   "c": "andar_b",
+   "familia": "desplazamiento",
+   "desc": "Marcha normal, otra persona",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-004",
+   "c": "andar_c",
+   "familia": "desplazamiento",
+   "desc": "Marcha normal, tercera variante, más suelta",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-005",
+   "c": "andar_deprisa",
+   "familia": "desplazamiento",
+   "desc": "Paso ligero",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-006",
+   "c": "correr",
+   "familia": "desplazamiento",
+   "desc": "Carrera suave",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-007",
+   "c": "esprintar",
+   "familia": "desplazamiento",
+   "desc": "Carrera rápida",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-008",
+   "c": "andar_mayor",
+   "familia": "desplazamiento",
+   "desc": "Marcha de persona mayor: paso corto, tronco algo vencido, brazos con poco vuelo",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-009",
+   "c": "andar_nino",
+   "familia": "desplazamiento",
+   "desc": "Marcha infantil, viva y con más brazo",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-010",
+   "c": "andar_corpulento",
+   "familia": "desplazamiento",
+   "desc": "Marcha de persona corpulenta: brazos separados y tronco atrás",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-011",
+   "c": "andar_relajado",
+   "familia": "desplazamiento",
+   "desc": "Marcha relajada",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-012",
+   "c": "andar_con_prisa",
+   "familia": "desplazamiento",
+   "desc": "Marcha apurada",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-013",
+   "c": "andar_cojeando",
+   "familia": "desplazamiento",
+   "desc": "Marcha con molestia en una pierna",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-014",
+   "c": "cuesta_arriba",
+   "familia": "desplazamiento",
+   "desc": "Subir una pendiente del 10 %",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-015",
+   "c": "cuesta_abajo",
+   "familia": "desplazamiento",
+   "desc": "Bajar una pendiente del 10 %",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-016",
+   "c": "cuesta_arriba_fuerte",
+   "familia": "desplazamiento",
+   "desc": "Subir una pendiente del 18 %",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-017",
+   "c": "cuesta_abajo_fuerte",
+   "familia": "desplazamiento",
+   "desc": "Bajar una pendiente del 18 %",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-018",
+   "c": "subir_escaleras",
+   "familia": "desplazamiento",
+   "desc": "Subir escalones de 16,5 × 30 cm, dos por ciclo",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-019",
+   "c": "bajar_escaleras",
+   "familia": "desplazamiento",
+   "desc": "Bajar escalones de 16,5 × 30 cm, dos por ciclo",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-020",
+   "c": "girar_90_izq",
+   "familia": "desplazamiento",
+   "desc": "Girar 90° a su izquierda sin avanzar",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-021",
+   "c": "girar_90_der",
+   "familia": "desplazamiento",
+   "desc": "Girar 90° a su derecha sin avanzar",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-022",
+   "c": "media_vuelta",
+   "familia": "desplazamiento",
+   "desc": "Media vuelta sin avanzar",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-023",
+   "c": "andar_giro_izq",
+   "familia": "desplazamiento",
+   "desc": "Doblar una esquina a su izquierda sin parar",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-024",
+   "c": "andar_giro_der",
+   "familia": "desplazamiento",
+   "desc": "Doblar una esquina a su derecha sin parar",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-025",
+   "c": "empezar_andar",
+   "familia": "desplazamiento",
+   "desc": "De parado a marcha normal",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-026",
+   "c": "parar",
+   "familia": "desplazamiento",
+   "desc": "De marcha normal a parado",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-027",
+   "c": "empezar_correr",
+   "familia": "desplazamiento",
+   "desc": "De parado a carrera",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DES-028",
+   "c": "parar_carrera",
+   "familia": "desplazamiento",
+   "desc": "De carrera a parado",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-001",
+   "c": "espera",
+   "familia": "vida",
+   "desc": "De pie, tranquilo",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-002",
+   "c": "espera_b",
+   "familia": "vida",
+   "desc": "De pie, cambia el peso y mira alrededor",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-003",
+   "c": "espera_c",
+   "familia": "vida",
+   "desc": "De pie, mira a los lados",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-004",
+   "c": "espera_mayor",
+   "familia": "vida",
+   "desc": "De pie, persona mayor, manos a la espalda",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-005",
+   "c": "espera_semaforo",
+   "familia": "vida",
+   "desc": "En el paso de peatones: mira a un lado y a otro",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-006",
+   "c": "espera_autobus",
+   "familia": "vida",
+   "desc": "En la parada: se asoma, mira la hora y vuelve a esperar",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-001",
+   "c": "conversar_a",
+   "familia": "social",
+   "desc": "Habla acompañando con las manos",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-002",
+   "c": "conversar_b",
+   "familia": "social",
+   "desc": "Habla con gestos más vivos",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-003",
+   "c": "conversar_c",
+   "familia": "social",
+   "desc": "Explica y señala con una mano",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-004",
+   "c": "escuchar_a",
+   "familia": "social",
+   "desc": "Escucha y asiente",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-005",
+   "c": "escuchar_b",
+   "familia": "social",
+   "desc": "Escucha de brazos cruzados",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-006",
+   "c": "reir",
+   "familia": "social",
+   "desc": "Se ríe con ganas",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-007",
+   "c": "saludar_mano",
+   "familia": "social",
+   "desc": "Saluda con la mano en alto",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-008",
+   "c": "saludar_cerca",
+   "familia": "social",
+   "desc": "Saludo breve a media altura",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-009",
+   "c": "despedirse",
+   "familia": "social",
+   "desc": "Se despide agitando la mano",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-010",
+   "c": "encogerse_hombros",
+   "familia": "social",
+   "desc": "No lo sabe",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-007",
+   "c": "sentarse",
+   "familia": "vida",
+   "desc": "Se sienta en un asiento de 45 cm que tiene detrás",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-008",
+   "c": "levantarse",
+   "familia": "vida",
+   "desc": "Se levanta del asiento",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-009",
+   "c": "sentado",
+   "familia": "vida",
+   "desc": "Sentado, manos en el regazo",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-010",
+   "c": "sentado_mirando",
+   "familia": "vida",
+   "desc": "Sentado, mira pasar a la gente",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-011",
+   "c": "sentado_relajado",
+   "familia": "vida",
+   "desc": "Descansa recostado con una pierna cruzada",
+   "tallas": 6,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-011",
+   "c": "sentado_hablando",
+   "familia": "social",
+   "desc": "Conversa sentado",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-012",
+   "c": "beber_de_pie",
+   "familia": "vida",
+   "desc": "Bebe de un vaso que lleva en la mano",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita vaso_r"
+  },
+  {
+   "id": "MM-ANI-VID-013",
+   "c": "beber_sentado",
+   "familia": "vida",
+   "desc": "Bebe sentado a la mesa",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita vaso_r"
+  },
+  {
+   "id": "MM-ANI-VID-014",
+   "c": "comer_sentado",
+   "familia": "vida",
+   "desc": "Come con cubiertos en una mesa de 74 cm",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita cubiertos"
+  },
+  {
+   "id": "MM-ANI-VID-015",
+   "c": "comer_de_pie",
+   "familia": "vida",
+   "desc": "Come un bocadillo de pie",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita bocadillo"
+  },
+  {
+   "id": "MM-ANI-VID-016",
+   "c": "movil_mirar",
+   "familia": "vida",
+   "desc": "Mira el teléfono de pie",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita movil_r"
+  },
+  {
+   "id": "MM-ANI-VID-017",
+   "c": "movil_escribir",
+   "familia": "vida",
+   "desc": "Escribe en el teléfono con las dos manos",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita movil_r"
+  },
+  {
+   "id": "MM-ANI-VID-018",
+   "c": "movil_llamar",
+   "familia": "vida",
+   "desc": "Habla por teléfono",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita movil_oreja_r"
+  },
+  {
+   "id": "MM-ANI-VID-019",
+   "c": "movil_sentado",
+   "familia": "vida",
+   "desc": "Mira el teléfono sentado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita movil_r"
+  },
+  {
+   "id": "MM-ANI-VID-020",
+   "c": "movil_andar",
+   "familia": "vida",
+   "desc": "Anda mirando el teléfono",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita movil_r"
+  },
+  {
+   "id": "MM-ANI-VID-021",
+   "c": "movil_andar_llamada",
+   "familia": "vida",
+   "desc": "Anda hablando por teléfono",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita movil_oreja_r"
+  },
+  {
+   "id": "MM-ANI-VID-022",
+   "c": "llevar_bolsa_andar",
+   "familia": "vida",
+   "desc": "Anda con una bolsa en la mano derecha",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita bolsa_r"
+  },
+  {
+   "id": "MM-ANI-VID-023",
+   "c": "coger_estante",
+   "familia": "vida",
+   "desc": "Coge un producto de un estante a 1,35 m y lo baja",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-024",
+   "c": "pagar",
+   "familia": "vida",
+   "desc": "Paga en un mostrador de 1 m y recoge el cambio",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-025",
+   "c": "mirar_escaparate",
+   "familia": "vida",
+   "desc": "Se detiene a mirar un escaparate",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-026",
+   "c": "teclear",
+   "familia": "vida",
+   "desc": "Escribe sentado ante un teclado, mesa de 74 cm",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-027",
+   "c": "barrer",
+   "familia": "vida",
+   "desc": "Barre con una escoba",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita escoba"
+  },
+  {
+   "id": "MM-ANI-VID-028",
+   "c": "cargar_caja_andar",
+   "familia": "vida",
+   "desc": "Anda con una caja en brazos",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita caja"
+  },
+  {
+   "id": "MM-ANI-VID-029",
+   "c": "coger_caja_suelo",
+   "familia": "vida",
+   "desc": "Se agacha doblando las rodillas y levanta una caja",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita caja"
+  },
+  {
+   "id": "MM-ANI-VID-030",
+   "c": "abrir_puerta_empujar",
+   "familia": "vida",
+   "desc": "Baja la manilla y empuja la puerta",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita puerta"
+  },
+  {
+   "id": "MM-ANI-VID-031",
+   "c": "abrir_puerta_tirar",
+   "familia": "vida",
+   "desc": "Baja la manilla y tira de la puerta",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita puerta"
+  },
+  {
+   "id": "MM-ANI-VID-032",
+   "c": "cerrar_puerta",
+   "familia": "vida",
+   "desc": "Cierra la puerta empujándola por la manilla",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita puerta"
+  },
+  {
+   "id": "MM-ANI-VID-033",
+   "c": "conduciendo",
+   "familia": "vida",
+   "desc": "Conduce: manos en el volante y pequeñas correcciones",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita volante"
+  },
+  {
+   "id": "MM-ANI-VID-034",
+   "c": "entrar_coche",
+   "familia": "vida",
+   "desc": "Entra en el coche por la izquierda y coge el volante",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita volante"
+  },
+  {
+   "id": "MM-ANI-VID-035",
+   "c": "salir_coche",
+   "familia": "vida",
+   "desc": "Sale del coche y queda de pie a su lado",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita volante"
+  },
+  {
+   "id": "MM-ANI-VID-036",
+   "c": "subir_autobus",
+   "familia": "vida",
+   "desc": "Sube dos peldaños de 20 cm agarrado a la barra",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-037",
+   "c": "bajar_autobus",
+   "familia": "vida",
+   "desc": "Baja dos peldaños de 20 cm agarrado a la barra",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-VID-038",
+   "c": "autobus_de_pie",
+   "familia": "vida",
+   "desc": "Viaja de pie agarrado a una barra vertical",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita barra"
+  },
+  {
+   "id": "MM-ANI-VID-039",
+   "c": "dormir_boca_arriba",
+   "familia": "vida",
+   "desc": "Duerme boca arriba",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita cama"
+  },
+  {
+   "id": "MM-ANI-VID-040",
+   "c": "dormir_de_lado",
+   "familia": "vida",
+   "desc": "Duerme de lado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita cama"
+  },
+  {
+   "id": "MM-ANI-VID-041",
+   "c": "acostarse",
+   "familia": "vida",
+   "desc": "Desde sentado en la cama, se tumba",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita cama"
+  },
+  {
+   "id": "MM-ANI-VID-042",
+   "c": "incorporarse",
+   "familia": "vida",
+   "desc": "Desde tumbado, se sienta en la cama",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita cama"
+  },
+  {
+   "id": "MM-ANI-VID-043",
+   "c": "apoyado_pared",
+   "familia": "vida",
+   "desc": "Descansa apoyado de espaldas en una pared",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-012",
+   "c": "estrechar_mano",
+   "familia": "social",
+   "desc": "Da la mano a quien tiene delante (separación entre orígenes: 1,00 m)",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-013",
+   "c": "abrazar",
+   "familia": "social",
+   "desc": "Abraza a quien tiene delante (separación entre orígenes: 0,42 m)",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-014",
+   "c": "saludo_dos_besos",
+   "familia": "social",
+   "desc": "Saluda con dos besos (separación entre orígenes: 0,56 m)",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-015",
+   "c": "senalar",
+   "familia": "social",
+   "desc": "Señala una dirección al frente y a su derecha",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-016",
+   "c": "andar_conversando",
+   "familia": "social",
+   "desc": "Anda junto a alguien (a su izquierda) y le habla",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-017",
+   "c": "andar_escuchando",
+   "familia": "social",
+   "desc": "Anda junto a alguien (a su derecha) y le escucha",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-018",
+   "c": "andar_del_brazo",
+   "familia": "social",
+   "desc": "Anda cogido del brazo de quien va a su izquierda (separación lateral: 0,46 m)",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-SOC-019",
+   "c": "andar_del_brazo_b",
+   "familia": "social",
+   "desc": "Pareja del anterior: pasa la mano por el brazo de quien va a su derecha",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-REL-001",
+   "c": "rezar_de_pie",
+   "familia": "religiosa",
+   "desc": "Reza de pie con las manos juntas",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-REL-002",
+   "c": "rezar_sentado",
+   "familia": "religiosa",
+   "desc": "Reza sentado, inclinado y con las manos juntas",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-REL-003",
+   "c": "misa_de_pie",
+   "familia": "religiosa",
+   "desc": "Asiste a misa de pie, manos cogidas delante",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-REL-004",
+   "c": "misa_sentado",
+   "familia": "religiosa",
+   "desc": "Escucha la homilía sentado",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-REL-005",
+   "c": "inclinacion",
+   "familia": "religiosa",
+   "desc": "Inclinación de respeto",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-REL-006",
+   "c": "golpe_pecho",
+   "familia": "religiosa",
+   "desc": "Yo confieso: se golpea el pecho tres veces",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-REL-007",
+   "c": "santiguarse",
+   "familia": "religiosa",
+   "desc": "Señal de la cruz: frente, pecho, hombro izquierdo, hombro derecho y beso",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-REL-008",
+   "c": "persignarse",
+   "familia": "religiosa",
+   "desc": "Tres cruces con el pulgar en frente, labios y pecho, y después se santigua",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-REL-009",
+   "c": "comulgar",
+   "familia": "religiosa",
+   "desc": "Recibe la comunión en la mano y comulga",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-REL-010",
+   "c": "arrodillarse",
+   "familia": "religiosa",
+   "desc": "Se arrodilla: adelanta el pie izquierdo, apoya la rodilla derecha y después la izquierda",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-REL-011",
+   "c": "levantarse_de_rodillas",
+   "familia": "religiosa",
+   "desc": "Se levanta: pie izquierdo delante, empuja y junta los pies",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-REL-012",
+   "c": "de_rodillas_rezando",
+   "familia": "religiosa",
+   "desc": "De rodillas, manos juntas",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-REL-013",
+   "c": "de_rodillas",
+   "familia": "religiosa",
+   "desc": "De rodillas, brazos caídos (enlace con arrodillarse)",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-REL-014",
+   "c": "genuflexion",
+   "familia": "religiosa",
+   "desc": "Genuflexión: baja la rodilla derecha hasta el suelo y se levanta",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-REL-015",
+   "c": "cirio_izq_andar",
+   "familia": "religiosa",
+   "desc": "Procesión con cirio; el centro de la calle queda a su izquierda",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita cirio"
+  },
+  {
+   "id": "MM-ANI-REL-016",
+   "c": "cirio_izq_parado",
+   "familia": "religiosa",
+   "desc": "Parado con cirio; el centro de la calle queda a su izquierda",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita cirio"
+  },
+  {
+   "id": "MM-ANI-REL-017",
+   "c": "trono_izq_andar",
+   "familia": "religiosa",
+   "desc": "Portador con el varal en el hombro izquierdo, paso corto y acompasado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita varal"
+  },
+  {
+   "id": "MM-ANI-REL-018",
+   "c": "trono_izq_parado",
+   "familia": "religiosa",
+   "desc": "Portador parado, varal en el hombro izquierdo",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita varal"
+  },
+  {
+   "id": "MM-ANI-REL-019",
+   "c": "cirio_der_andar",
+   "familia": "religiosa",
+   "desc": "Procesión con cirio; el centro de la calle queda a su derecha",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita cirio"
+  },
+  {
+   "id": "MM-ANI-REL-020",
+   "c": "cirio_der_parado",
+   "familia": "religiosa",
+   "desc": "Parado con cirio; el centro de la calle queda a su derecha",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita cirio"
+  },
+  {
+   "id": "MM-ANI-REL-021",
+   "c": "trono_der_andar",
+   "familia": "religiosa",
+   "desc": "Portador con el varal en el hombro derecho, paso corto y acompasado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita varal"
+  },
+  {
+   "id": "MM-ANI-REL-022",
+   "c": "trono_der_parado",
+   "familia": "religiosa",
+   "desc": "Portador parado, varal en el hombro derecho",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita varal"
+  },
+  {
+   "id": "MM-ANI-REL-023",
+   "c": "cruz_andar",
+   "familia": "religiosa",
+   "desc": "Cruz procesional, andando",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita cruz"
+  },
+  {
+   "id": "MM-ANI-REL-024",
+   "c": "cruz_parado",
+   "familia": "religiosa",
+   "desc": "Cruz procesional, parado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita cruz"
+  },
+  {
+   "id": "MM-ANI-REL-025",
+   "c": "farol_andar",
+   "familia": "religiosa",
+   "desc": "Farol de asta, andando",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita farol"
+  },
+  {
+   "id": "MM-ANI-REL-026",
+   "c": "farol_parado",
+   "familia": "religiosa",
+   "desc": "Farol de asta, parado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita farol"
+  },
+  {
+   "id": "MM-ANI-REL-027",
+   "c": "estandarte_andar",
+   "familia": "religiosa",
+   "desc": "Estandarte, algo echado hacia delante, andando",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita estandarte"
+  },
+  {
+   "id": "MM-ANI-REL-028",
+   "c": "estandarte_parado",
+   "familia": "religiosa",
+   "desc": "Estandarte, algo echado hacia delante, parado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita estandarte"
+  },
+  {
+   "id": "MM-ANI-REL-029",
+   "c": "trono_izq_levantar",
+   "familia": "religiosa",
+   "desc": "Levantada a la vez: desde flexión, varal en el hombro izquierdo",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita varal"
+  },
+  {
+   "id": "MM-ANI-REL-030",
+   "c": "trono_der_levantar",
+   "familia": "religiosa",
+   "desc": "Levantada a la vez: varal en el hombro derecho",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita varal"
+  },
+  {
+   "id": "MM-ANI-REL-031",
+   "c": "trono_izq_bajar",
+   "familia": "religiosa",
+   "desc": "Bajada a la vez, varal en el hombro izquierdo",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita varal"
+  },
+  {
+   "id": "MM-ANI-REL-032",
+   "c": "trono_der_bajar",
+   "familia": "religiosa",
+   "desc": "Bajada a la vez, varal en el hombro derecho",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita varal"
+  },
+  {
+   "id": "MM-ANI-REL-033",
+   "c": "cirio_izq_salida",
+   "familia": "religiosa",
+   "desc": "Arranca el cortejo: de parado a paso lento, con cirio",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita cirio"
+  },
+  {
+   "id": "MM-ANI-REL-034",
+   "c": "cirio_der_salida",
+   "familia": "religiosa",
+   "desc": "Arranca el cortejo, con cirio al otro lado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita cirio"
+  },
+  {
+   "id": "MM-ANI-REL-035",
+   "c": "cirio_izq_llegada",
+   "familia": "religiosa",
+   "desc": "Se detiene el cortejo, con cirio",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita cirio"
+  },
+  {
+   "id": "MM-ANI-REL-036",
+   "c": "cirio_der_llegada",
+   "familia": "religiosa",
+   "desc": "Se detiene el cortejo, con cirio al otro lado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita cirio"
+  },
+  {
+   "id": "MM-ANI-REL-037",
+   "c": "trono_izq_salida",
+   "familia": "religiosa",
+   "desc": "Los portadores rompen a andar a la vez, hombro izquierdo",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita varal"
+  },
+  {
+   "id": "MM-ANI-REL-038",
+   "c": "trono_der_salida",
+   "familia": "religiosa",
+   "desc": "Los portadores rompen a andar a la vez, hombro derecho",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita varal"
+  },
+  {
+   "id": "MM-ANI-REL-039",
+   "c": "trono_izq_llegada",
+   "familia": "religiosa",
+   "desc": "Los portadores se detienen a la vez, hombro izquierdo",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita varal"
+  },
+  {
+   "id": "MM-ANI-REL-040",
+   "c": "trono_der_llegada",
+   "familia": "religiosa",
+   "desc": "Los portadores se detienen a la vez, hombro derecho",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita varal"
+  },
+  {
+   "id": "MM-ANI-REL-041",
+   "c": "tambor_andar",
+   "familia": "religiosa",
+   "desc": "Toca el tambor desfilando a paso lento",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita tambor"
+  },
+  {
+   "id": "MM-ANI-REL-042",
+   "c": "tambor_parado",
+   "familia": "religiosa",
+   "desc": "Toca el tambor, parado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita tambor"
+  },
+  {
+   "id": "MM-ANI-REL-043",
+   "c": "corneta_andar",
+   "familia": "religiosa",
+   "desc": "Toca la corneta desfilando a paso lento",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita corneta"
+  },
+  {
+   "id": "MM-ANI-REL-044",
+   "c": "corneta_parado",
+   "familia": "religiosa",
+   "desc": "Toca la corneta, parado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita corneta"
+  },
+  {
+   "id": "MM-ANI-REL-045",
+   "c": "clarinete_andar",
+   "familia": "religiosa",
+   "desc": "Toca el clarinete desfilando a paso lento",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita clarinete"
+  },
+  {
+   "id": "MM-ANI-REL-046",
+   "c": "clarinete_parado",
+   "familia": "religiosa",
+   "desc": "Toca el clarinete, parado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita clarinete"
+  },
+  {
+   "id": "MM-ANI-REL-047",
+   "c": "gaita_andar",
+   "familia": "religiosa",
+   "desc": "Toca la gaita desfilando a paso lento",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita gaita"
+  },
+  {
+   "id": "MM-ANI-REL-048",
+   "c": "gaita_parado",
+   "familia": "religiosa",
+   "desc": "Toca la gaita, parado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita gaita"
+  },
+  {
+   "id": "MM-ANI-REL-049",
+   "c": "bombo_andar",
+   "familia": "religiosa",
+   "desc": "Toca el bombo desfilando a paso lento",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita bombo"
+  },
+  {
+   "id": "MM-ANI-REL-050",
+   "c": "bombo_parado",
+   "familia": "religiosa",
+   "desc": "Toca el bombo, parado",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita bombo"
+  },
+  {
+   "id": "MM-ANI-REL-051",
+   "c": "platillos_andar",
+   "familia": "religiosa",
+   "desc": "Toca los platillos desfilando a paso lento",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita platillos"
+  },
+  {
+   "id": "MM-ANI-REL-052",
+   "c": "platillos_parado",
+   "familia": "religiosa",
+   "desc": "Toca los platillos, parado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita platillos"
+  },
+  {
+   "id": "MM-ANI-DES-029",
+   "c": "andar_baston",
+   "familia": "desplazamiento",
+   "desc": "Persona mayor con bastón en la mano derecha",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita baston"
+  },
+  {
+   "id": "MM-ANI-MOV-001",
+   "c": "trote",
+   "familia": "movimiento",
+   "desc": "Trote suave, para calentar o hacer footing",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-002",
+   "c": "esprint",
+   "familia": "movimiento",
+   "desc": "Carrera a fondo",
+   "tallas": 5,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-003",
+   "c": "andar_atras",
+   "familia": "movimiento",
+   "desc": "Anda hacia atrás sin dejar de mirar al frente",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-004",
+   "c": "lateral_izq",
+   "familia": "movimiento",
+   "desc": "Pasos laterales hacia su izquierda",
+   "tallas": 7,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: pies: deslizan 56 mm/s en mujer, mayora, adolescente"
+  },
+  {
+   "id": "MM-ANI-MOV-005",
+   "c": "lateral_der",
+   "familia": "movimiento",
+   "desc": "Pasos laterales hacia su derecha",
+   "tallas": 7,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: pies: deslizan 56 mm/s en mujer, mayora, adolescente"
+  },
+  {
+   "id": "MM-ANI-MOV-006",
+   "c": "diagonal_izq",
+   "familia": "movimiento",
+   "desc": "Anda en diagonal, adelante y a su izquierda",
+   "tallas": 7,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: ciclo: cierra con 5,5° de diferencia en hombre, mujer, robusto, mayor, adolescente"
+  },
+  {
+   "id": "MM-ANI-MOV-007",
+   "c": "diagonal_der",
+   "familia": "movimiento",
+   "desc": "Anda en diagonal, adelante y a su derecha",
+   "tallas": 7,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: ciclo: cierra con 5,0° de diferencia en hombre, mujer, robusto, mayor, adolescente"
+  },
+  {
+   "id": "MM-ANI-MOV-008",
+   "c": "diagonal_atras_izq",
+   "familia": "movimiento",
+   "desc": "Anda en diagonal, atrás y a su izquierda",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-009",
+   "c": "diagonal_atras_der",
+   "familia": "movimiento",
+   "desc": "Anda en diagonal, atrás y a su derecha",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-010",
+   "c": "andar_alegre",
+   "familia": "movimiento",
+   "desc": "Anda contento, con el paso ligero",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-011",
+   "c": "andar_triste",
+   "familia": "movimiento",
+   "desc": "Anda triste, sin ganas",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-012",
+   "c": "andar_abatido",
+   "familia": "movimiento",
+   "desc": "Anda hundido, arrastrando el ánimo",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-013",
+   "c": "andar_timido",
+   "familia": "movimiento",
+   "desc": "Anda encogido, con timidez",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-014",
+   "c": "andar_seguro",
+   "familia": "movimiento",
+   "desc": "Anda seguro de sí mismo",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-015",
+   "c": "andar_presumido",
+   "familia": "movimiento",
+   "desc": "Anda presumiendo",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-016",
+   "c": "andar_anciano",
+   "familia": "movimiento",
+   "desc": "Anda encorvado, muy despacio",
+   "tallas": 5,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-017",
+   "c": "andar_rodilla_mala",
+   "familia": "movimiento",
+   "desc": "Anda con dolor en la rodilla izquierda",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-018",
+   "c": "andar_vivo",
+   "familia": "movimiento",
+   "desc": "Anda con energía",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-019",
+   "c": "andar_balanceo",
+   "familia": "movimiento",
+   "desc": "Anda moviendo los hombros",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-020",
+   "c": "andar_euforico",
+   "familia": "movimiento",
+   "desc": "Anda dando casi saltos de alegría",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-021",
+   "c": "andar_solemne",
+   "familia": "movimiento",
+   "desc": "Anda erguido y ceremonioso",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-022",
+   "c": "andar_cansado",
+   "familia": "movimiento",
+   "desc": "Anda agotado: hombros caídos, cabeza baja y paso corto",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-023",
+   "c": "agacharse",
+   "familia": "movimiento",
+   "desc": "Se agacha y queda en guardia baja",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": "con reserva: pies: deslizan 82 mm/s"
+  },
+  {
+   "id": "MM-ANI-MOV-024",
+   "c": "agachado",
+   "familia": "movimiento",
+   "desc": "Agachado, quieto",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-025",
+   "c": "incorporarse_agachado",
+   "familia": "movimiento",
+   "desc": "Se pone de pie desde agachado",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": "con reserva: pies: deslizan 85 mm/s"
+  },
+  {
+   "id": "MM-ANI-MOV-026",
+   "c": "andar_agachado",
+   "familia": "movimiento",
+   "desc": "Anda agachado",
+   "tallas": 5,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-027",
+   "c": "saltar",
+   "familia": "movimiento",
+   "desc": "Salta en el sitio",
+   "tallas": 5,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-028",
+   "c": "saltar_alto",
+   "familia": "movimiento",
+   "desc": "Salta en el sitio con fuerza",
+   "tallas": 5,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-029",
+   "c": "saltar_adelante",
+   "familia": "movimiento",
+   "desc": "Salta hacia delante con los pies juntos",
+   "tallas": 5,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: pies: deslizan 62 mm/s en hombre, robusto"
+  },
+  {
+   "id": "MM-ANI-MOV-030",
+   "c": "saltar_corriendo",
+   "familia": "movimiento",
+   "desc": "Salta un obstáculo sin dejar de correr",
+   "tallas": 5,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: pies: deslizan 94 mm/s en mujer, robusto, adolescente, nino"
+  },
+  {
+   "id": "MM-ANI-MOV-031",
+   "c": "salto_impulso",
+   "familia": "movimiento",
+   "desc": "Salto por partes: flexión y despegue",
+   "tallas": 5,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-032",
+   "c": "salto_aire",
+   "familia": "movimiento",
+   "desc": "Salto por partes: en el aire, se mantiene mientras dure",
+   "tallas": 5,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-033",
+   "c": "salto_aterriza",
+   "familia": "movimiento",
+   "desc": "Salto por partes: toca suelo, amortigua y se endereza",
+   "tallas": 5,
+   "estado": "Integrada",
+   "nota": "con reserva: pies: deslizan 84 mm/s en mujer, adolescente"
+  },
+  {
+   "id": "MM-ANI-MOV-034",
+   "c": "aterrizar_fuerte",
+   "familia": "movimiento",
+   "desc": "Cae desde alto: se encoge del todo y se levanta",
+   "tallas": 5,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: pies: deslizan 67 mm/s"
+  },
+  {
+   "id": "MM-ANI-MOV-035",
+   "c": "girar_45_izq",
+   "familia": "movimiento",
+   "desc": "Gira 45° a su izquierda sin avanzar",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-036",
+   "c": "girar_45_der",
+   "familia": "movimiento",
+   "desc": "Gira 45° a su derecha sin avanzar",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-037",
+   "c": "correr_giro_izq",
+   "familia": "movimiento",
+   "desc": "Corre y cambia de dirección 90° a su izquierda",
+   "tallas": 5,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: pies: deslizan 66 mm/s en hombre, robusto"
+  },
+  {
+   "id": "MM-ANI-MOV-038",
+   "c": "correr_giro_der",
+   "familia": "movimiento",
+   "desc": "Corre y cambia de dirección 90° a su derecha",
+   "tallas": 5,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-039",
+   "c": "frenazo",
+   "familia": "movimiento",
+   "desc": "Se detiene de golpe en plena carrera",
+   "tallas": 5,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-040",
+   "c": "subir_bordillo",
+   "familia": "movimiento",
+   "desc": "Sube un bordillo de 15 cm sin parar",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-041",
+   "c": "bajar_bordillo",
+   "familia": "movimiento",
+   "desc": "Baja un bordillo de 15 cm sin parar",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-042",
+   "c": "andar_irregular",
+   "familia": "movimiento",
+   "desc": "Anda sobre empedrado o hierba: cada pie busca su apoyo",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-043",
+   "c": "subir_escaleras_rapido",
+   "familia": "movimiento",
+   "desc": "Sube escaleras deprisa",
+   "tallas": 5,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-044",
+   "c": "bajar_escaleras_rapido",
+   "familia": "movimiento",
+   "desc": "Baja escaleras deprisa",
+   "tallas": 5,
+   "estado": "Integrada",
+   "nota": "con reserva: pies: deslizan 60 mm/s en hombre, mujer, robusto, adolescente"
+  },
+  {
+   "id": "MM-ANI-MOV-045",
+   "c": "subir_escaleras_pasamanos",
+   "familia": "movimiento",
+   "desc": "Sube despacio agarrado al pasamanos de la derecha",
+   "tallas": 6,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-046",
+   "c": "bajar_escaleras_pasamanos",
+   "familia": "movimiento",
+   "desc": "Baja despacio agarrado al pasamanos de la derecha",
+   "tallas": 6,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: pies: deslizan 53 mm/s en hombre, mujer, robusto, mayora"
+  },
+  {
+   "id": "MM-ANI-MOV-047",
+   "c": "tropezar",
+   "familia": "movimiento",
+   "desc": "Tropieza andando y se rehace",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-048",
+   "c": "recuperar_equilibrio",
+   "familia": "movimiento",
+   "desc": "Pierde el equilibrio de pie, bracea y se rehace",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-049",
+   "c": "recuperar_aliento",
+   "familia": "movimiento",
+   "desc": "Recupera el aliento con las manos en las rodillas",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-050",
+   "c": "levantarse_suelo",
+   "familia": "movimiento",
+   "desc": "Se levanta del suelo después de una caída",
+   "tallas": 5,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: pies: deslizan 623 mm/s; rodilla: 152°"
+  },
+  {
+   "id": "MM-ANI-MOV-051",
+   "c": "andar_bolsillos",
+   "familia": "movimiento",
+   "desc": "Anda con las manos en los bolsillos",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-052",
+   "c": "andar_frio",
+   "familia": "movimiento",
+   "desc": "Anda encogido de frío, abrazándose",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-053",
+   "c": "empujar_carrito",
+   "familia": "movimiento",
+   "desc": "Empuja un carrito de la compra, una silla de paseo o un carro de mano a 1 m de alto",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita carrito"
+  },
+  {
+   "id": "MM-ANI-MOV-054",
+   "c": "empujar_pesado",
+   "familia": "movimiento",
+   "desc": "Empuja con el cuerpo un objeto pesado",
+   "tallas": 4,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-055",
+   "c": "andar_dos_bolsas",
+   "familia": "movimiento",
+   "desc": "Vuelve de la compra con una bolsa en cada mano",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita bolsas"
+  },
+  {
+   "id": "MM-ANI-MOV-056",
+   "c": "andar_paraguas",
+   "familia": "movimiento",
+   "desc": "Anda con el paraguas abierto en la mano derecha",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita paraguas_r"
+  },
+  {
+   "id": "MM-ANI-MOV-057",
+   "c": "andar_bandeja",
+   "familia": "movimiento",
+   "desc": "Camarero: anda con una bandeja sobre la mano izquierda",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita bandejaH"
+  },
+  {
+   "id": "MM-ANI-MOV-058",
+   "c": "pasear_perro",
+   "familia": "movimiento",
+   "desc": "Pasea con la correa en la mano derecha",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita correa_r"
+  },
+  {
+   "id": "MM-ANI-MOV-059",
+   "c": "andar_mano_adulto",
+   "familia": "movimiento",
+   "desc": "Adulto que lleva a un niño de la mano, a su izquierda",
+   "tallas": 5,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-MOV-060",
+   "c": "andar_mano_nino",
+   "familia": "movimiento",
+   "desc": "Niño de la mano de un adulto que va a su derecha",
+   "tallas": 1,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-001",
+   "c": "espera_brazos_cruzados",
+   "familia": "posturas",
+   "desc": "Espera de brazos cruzados, cambia el peso y mira alrededor",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-002",
+   "c": "espera_bolsillos",
+   "familia": "posturas",
+   "desc": "Espera con las manos en los bolsillos",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-003",
+   "c": "espera_un_bolsillo",
+   "familia": "posturas",
+   "desc": "Espera relajado con una mano en el bolsillo",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-004",
+   "c": "espera_cadera",
+   "familia": "posturas",
+   "desc": "Espera con las manos en las caderas",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-005",
+   "c": "espera_impaciente",
+   "familia": "posturas",
+   "desc": "Impaciente: golpea el suelo con el pie, resopla y mira la hora",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-006",
+   "c": "mirar_reloj",
+   "familia": "posturas",
+   "desc": "Mira la hora en la muñeca izquierda",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-007",
+   "c": "mirar_arriba",
+   "familia": "posturas",
+   "desc": "Mira hacia lo alto, como a una torre o un campanario",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-008",
+   "c": "mirar_abajo",
+   "familia": "posturas",
+   "desc": "Mira algo que está en el suelo, delante",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-009",
+   "c": "mirar_atras",
+   "familia": "posturas",
+   "desc": "Se vuelve a mirar por encima del hombro derecho",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-010",
+   "c": "mirar_mano_visera",
+   "familia": "posturas",
+   "desc": "Se pone la mano de visera para mirar lejos",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-011",
+   "c": "rascarse_cabeza",
+   "familia": "posturas",
+   "desc": "Se rasca la cabeza, dudando",
+   "tallas": 7,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: codo: 160°"
+  },
+  {
+   "id": "MM-ANI-POS-012",
+   "c": "rascarse_brazo",
+   "familia": "posturas",
+   "desc": "Se rasca el antebrazo izquierdo",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-013",
+   "c": "bostezar",
+   "familia": "posturas",
+   "desc": "Bosteza tapándose la boca",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-014",
+   "c": "estirarse",
+   "familia": "posturas",
+   "desc": "Se estira con los brazos en alto",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-015",
+   "c": "ajustar_chaqueta",
+   "familia": "posturas",
+   "desc": "Se ajusta la chaqueta por las solapas",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-016",
+   "c": "sacudir_ropa",
+   "familia": "posturas",
+   "desc": "Se sacude la ropa con la mano",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-017",
+   "c": "colocarse_pelo",
+   "familia": "posturas",
+   "desc": "Se coloca el pelo detrás de la oreja",
+   "tallas": 7,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: codo: 152° en hombre, mujer, robusto, mayora, adolescente, nino"
+  },
+  {
+   "id": "MM-ANI-POS-018",
+   "c": "frotarse_manos",
+   "familia": "posturas",
+   "desc": "Se frota las manos para entrar en calor",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-019",
+   "c": "tiritar",
+   "familia": "posturas",
+   "desc": "Tirita de frío, encogido",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-020",
+   "c": "calor_abanicarse",
+   "familia": "posturas",
+   "desc": "Pasa calor: se abanica con la mano",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-021",
+   "c": "calor_secarse",
+   "familia": "posturas",
+   "desc": "Se seca el sudor de la frente con el dorso de la mano",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-022",
+   "c": "estornudar",
+   "familia": "posturas",
+   "desc": "Estornuda en el codo",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-023",
+   "c": "toser",
+   "familia": "posturas",
+   "desc": "Tose en el puño",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-024",
+   "c": "apoyado_barandilla",
+   "familia": "posturas",
+   "desc": "Apoyado de codos en una barandilla de 1,05 m, mira la ría",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-025",
+   "c": "apoyado_hombro",
+   "familia": "posturas",
+   "desc": "Apoyado de lado en una pared o farola, a su izquierda",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-026",
+   "c": "sentado_inclinado",
+   "familia": "posturas",
+   "desc": "Sentado, codos en las rodillas y manos cogidas",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-027",
+   "c": "sentado_pensativo",
+   "familia": "posturas",
+   "desc": "Sentado, con la barbilla en la mano",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-028",
+   "c": "sentado_brazos_cruzados",
+   "familia": "posturas",
+   "desc": "Sentado, de brazos cruzados",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-029",
+   "c": "sentado_impaciente",
+   "familia": "posturas",
+   "desc": "Sentado, mueve la pierna y mira alrededor",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-POS-030",
+   "c": "sentado_suelo",
+   "familia": "posturas",
+   "desc": "Sentado en el suelo con las piernas recogidas",
+   "tallas": 5,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: rodilla: se sale 60 mm de su plano"
+  },
+  {
+   "id": "MM-ANI-POS-031",
+   "c": "sentarse_suelo",
+   "familia": "posturas",
+   "desc": "Se sienta en el suelo",
+   "tallas": 5,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: pies: deslizan 91 mm/s; rodilla: se sale 60 mm de su plano"
+  },
+  {
+   "id": "MM-ANI-POS-032",
+   "c": "levantarse_de_suelo",
+   "familia": "posturas",
+   "desc": "Se levanta desde sentado en el suelo",
+   "tallas": 5,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: pies: deslizan 100 mm/s; rodilla: se sale 60 mm de su plano"
+  },
+  {
+   "id": "MM-ANI-POS-033",
+   "c": "despertar",
+   "familia": "posturas",
+   "desc": "Se despierta tumbado boca arriba: se mueve, se estira y abre los ojos",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita cama"
+  },
+  {
+   "id": "MM-ANI-GES-001",
+   "c": "conversar_d",
+   "familia": "gestos",
+   "desc": "Habla con gestos cortos de una mano",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-002",
+   "c": "conversar_e",
+   "familia": "gestos",
+   "desc": "Habla marcando las ideas con las dos manos",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-003",
+   "c": "conversar_f",
+   "familia": "gestos",
+   "desc": "Cuenta algo con detalle",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-004",
+   "c": "conversar_viva",
+   "familia": "gestos",
+   "desc": "Cuenta algo con entusiasmo",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-005",
+   "c": "explicar_pizarra",
+   "familia": "gestos",
+   "desc": "Explica señalando algo que tiene al lado",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-006",
+   "c": "discutir",
+   "familia": "gestos",
+   "desc": "Discute con gestos de enfado",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-007",
+   "c": "discutir_b",
+   "familia": "gestos",
+   "desc": "Protesta y da explicaciones, molesto",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-008",
+   "c": "escuchar_c",
+   "familia": "gestos",
+   "desc": "Escucha con la mano en la barbilla",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-009",
+   "c": "escuchar_manos_atras",
+   "familia": "gestos",
+   "desc": "Escucha con las manos a la espalda y asiente",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-010",
+   "c": "contar_secreto",
+   "familia": "gestos",
+   "desc": "Se acerca a contar algo al oído a quien tiene delante (separación: 0,62 m)",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-011",
+   "c": "asentir",
+   "familia": "gestos",
+   "desc": "Dice que sí con la cabeza",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-012",
+   "c": "negar",
+   "familia": "gestos",
+   "desc": "Dice que no con la cabeza",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-013",
+   "c": "negar_mano",
+   "familia": "gestos",
+   "desc": "Dice que no con la cabeza y con la mano",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-014",
+   "c": "llamar_atencion",
+   "familia": "gestos",
+   "desc": "Llama a alguien que está lejos con el brazo en alto",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-015",
+   "c": "pedir_ayuda",
+   "familia": "gestos",
+   "desc": "Pide ayuda agitando los dos brazos por encima de la cabeza",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-016",
+   "c": "ven_aqui",
+   "familia": "gestos",
+   "desc": "Hace señas con la mano para que alguien se acerque",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-017",
+   "c": "alto_mano",
+   "familia": "gestos",
+   "desc": "Pide que paren, con la palma hacia delante",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-018",
+   "c": "invitar_pasar",
+   "familia": "gestos",
+   "desc": "Cede el paso con el brazo",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-019",
+   "c": "mostrar",
+   "familia": "gestos",
+   "desc": "Presenta o enseña algo con la mano abierta",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-020",
+   "c": "senalar_izq",
+   "familia": "gestos",
+   "desc": "Señala hacia su izquierda",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-021",
+   "c": "senalar_lejos",
+   "familia": "gestos",
+   "desc": "Señala algo lejano y alto, y se vuelve hacia quien le escucha",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-022",
+   "c": "pulgar_arriba",
+   "familia": "gestos",
+   "desc": "Levanta el pulgar: todo bien",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-023",
+   "c": "llevarse_mano_pecho",
+   "familia": "gestos",
+   "desc": "Da las gracias con la mano en el pecho",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-024",
+   "c": "disculparse",
+   "familia": "gestos",
+   "desc": "Pide perdón con las palmas abiertas y la cabeza baja",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-025",
+   "c": "chocar_mano",
+   "familia": "gestos",
+   "desc": "Choca la mano en alto con quien tiene delante (separación: 0,86 m)",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-026",
+   "c": "consolar",
+   "familia": "gestos",
+   "desc": "Pone la mano en el hombro de quien tiene delante (separación: 0,72 m)",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-027",
+   "c": "aplaudir",
+   "familia": "gestos",
+   "desc": "Aplaude",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-028",
+   "c": "aplaudir_sentado",
+   "familia": "gestos",
+   "desc": "Aplaude sentado",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-029",
+   "c": "celebrar",
+   "familia": "gestos",
+   "desc": "Celebra una alegría con los puños en alto",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-030",
+   "c": "saltar_alegria",
+   "familia": "gestos",
+   "desc": "Da saltos de alegría",
+   "tallas": 5,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-031",
+   "c": "sorpresa",
+   "familia": "gestos",
+   "desc": "Se lleva una sorpresa: da un respingo y se tapa la boca",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-032",
+   "c": "preocupado",
+   "familia": "gestos",
+   "desc": "Preocupado: se pasa la mano por la nuca y mira al suelo",
+   "tallas": 7,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: codo: 166°"
+  },
+  {
+   "id": "MM-ANI-GES-033",
+   "c": "tristeza",
+   "familia": "gestos",
+   "desc": "Triste: hombros caídos, cabeza baja y suspiro",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-034",
+   "c": "llorar",
+   "familia": "gestos",
+   "desc": "Llora con la cara entre las manos",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-035",
+   "c": "enfado",
+   "familia": "gestos",
+   "desc": "Se enfada: aprieta los puños y da un golpe de brazos",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-036",
+   "c": "aburrido",
+   "familia": "gestos",
+   "desc": "Aburrido: resopla, balancea el cuerpo y mira al techo",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-037",
+   "c": "mano_a_la_cabeza",
+   "familia": "gestos",
+   "desc": "Se lleva las manos a la cabeza",
+   "tallas": 7,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: codo: 163°"
+  },
+  {
+   "id": "MM-ANI-GES-038",
+   "c": "sentado_reir",
+   "familia": "gestos",
+   "desc": "Se ríe sentado",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-039",
+   "c": "hacer_foto",
+   "familia": "gestos",
+   "desc": "Hace una foto con el teléfono a dos manos",
+   "tallas": 7,
+   "estado": "Integrada",
+   "nota": "necesita movil_foto"
+  },
+  {
+   "id": "MM-ANI-GES-040",
+   "c": "selfie",
+   "familia": "gestos",
+   "desc": "Se hace una foto con el brazo estirado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita movil_r"
+  },
+  {
+   "id": "MM-ANI-GES-041",
+   "c": "posar",
+   "familia": "gestos",
+   "desc": "Posa para una foto con una mano en la cadera",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-042",
+   "c": "posar_victoria",
+   "familia": "gestos",
+   "desc": "Posa haciendo el signo de la victoria",
+   "tallas": 5,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-GES-043",
+   "c": "posar_grupo",
+   "familia": "gestos",
+   "desc": "Posa en grupo: brazo por encima del hombro de quien está a su izquierda",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-COT-001",
+   "c": "leer_de_pie",
+   "familia": "cotidiano",
+   "desc": "Lee un libro de pie",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita libro"
+  },
+  {
+   "id": "MM-ANI-COT-002",
+   "c": "leer_sentado",
+   "familia": "cotidiano",
+   "desc": "Lee sentado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita libro"
+  },
+  {
+   "id": "MM-ANI-COT-003",
+   "c": "pasar_pagina",
+   "familia": "cotidiano",
+   "desc": "Pasa la página de un libro, de pie",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita libro"
+  },
+  {
+   "id": "MM-ANI-COT-004",
+   "c": "escribir_sentado",
+   "familia": "cotidiano",
+   "desc": "Escribe a mano en una mesa de 74 cm",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita boli_r"
+  },
+  {
+   "id": "MM-ANI-COT-005",
+   "c": "estudiar",
+   "familia": "cotidiano",
+   "desc": "Estudia con la cabeza apoyada en la mano, mesa de 74 cm",
+   "tallas": 7,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: codo: 155°"
+  },
+  {
+   "id": "MM-ANI-COT-006",
+   "c": "cafe_barra",
+   "familia": "cotidiano",
+   "desc": "Toma un café de pie en la barra",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita taza_r"
+  },
+  {
+   "id": "MM-ANI-COT-007",
+   "c": "cafe_sentado",
+   "familia": "cotidiano",
+   "desc": "Toma un café sentado a la mesa",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita taza_r"
+  },
+  {
+   "id": "MM-ANI-COT-008",
+   "c": "atender_mostrador",
+   "familia": "cotidiano",
+   "desc": "Atiende detrás de un mostrador de 1 m, con las manos apoyadas",
+   "tallas": 6,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-COT-009",
+   "c": "entregar",
+   "familia": "cotidiano",
+   "desc": "Entrega algo a quien tiene delante (encuentro a 0,50 m)",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-COT-010",
+   "c": "recibir",
+   "familia": "cotidiano",
+   "desc": "Recoge lo que le entrega quien tiene delante",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-COT-011",
+   "c": "avanzar_cola",
+   "familia": "cotidiano",
+   "desc": "Da dos pasos cortos para avanzar en una cola",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-COT-012",
+   "c": "elegir_producto",
+   "familia": "cotidiano",
+   "desc": "Coge un producto, le da la vuelta y lo examina",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita caja_mini"
+  },
+  {
+   "id": "MM-ANI-COT-013",
+   "c": "remover_olla",
+   "familia": "cotidiano",
+   "desc": "Remueve una olla sobre una encimera de 90 cm",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita cuchara_r"
+  },
+  {
+   "id": "MM-ANI-COT-014",
+   "c": "cortar",
+   "familia": "cotidiano",
+   "desc": "Corta con cuchillo sobre una tabla, encimera de 90 cm",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita cuchillo_r"
+  },
+  {
+   "id": "MM-ANI-COT-015",
+   "c": "fregar_platos",
+   "familia": "cotidiano",
+   "desc": "Friega un plato en el fregadero",
+   "tallas": 6,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-COT-016",
+   "c": "limpiar_mesa",
+   "familia": "cotidiano",
+   "desc": "Pasa un trapo por una mesa o una barra",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita trapo_r"
+  },
+  {
+   "id": "MM-ANI-COT-017",
+   "c": "limpiar_cristal",
+   "familia": "cotidiano",
+   "desc": "Limpia un cristal con un trapo",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita trapo_r"
+  },
+  {
+   "id": "MM-ANI-COT-018",
+   "c": "fregar_suelo",
+   "familia": "cotidiano",
+   "desc": "Friega el suelo con fregona",
+   "tallas": 6,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: ciclo: cierra con 7,8° de diferencia en mayora"
+  },
+  {
+   "id": "MM-ANI-COT-019",
+   "c": "regar_plantas",
+   "familia": "cotidiano",
+   "desc": "Riega unas macetas con regadera",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita regadera_r"
+  },
+  {
+   "id": "MM-ANI-COT-020",
+   "c": "rastrillar",
+   "familia": "cotidiano",
+   "desc": "Rastrilla hojas",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita rastrillo"
+  },
+  {
+   "id": "MM-ANI-COT-021",
+   "c": "pintar_pared",
+   "familia": "cotidiano",
+   "desc": "Pinta una pared con brocha",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita brocha_r"
+  },
+  {
+   "id": "MM-ANI-COT-022",
+   "c": "interruptor",
+   "familia": "cotidiano",
+   "desc": "Enciende o apaga la luz (interruptor a 1,10 m, delante y a su derecha)",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-COT-023",
+   "c": "tocar_timbre",
+   "familia": "cotidiano",
+   "desc": "Toca el timbre de un portal (a 1,30 m) y espera",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-COT-024",
+   "c": "llamar_puerta",
+   "familia": "cotidiano",
+   "desc": "Llama a una puerta con los nudillos",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-COT-025",
+   "c": "abrir_llave",
+   "familia": "cotidiano",
+   "desc": "Mete la llave en la cerradura (a 1 m), la gira y abre",
+   "tallas": 6,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-COT-026",
+   "c": "abrir_ventana",
+   "familia": "cotidiano",
+   "desc": "Gira la manilla y abre hacia sí las dos hojas de una ventana",
+   "tallas": 6,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: codo: 157° en mujer, mayora, adolescente"
+  },
+  {
+   "id": "MM-ANI-COT-027",
+   "c": "ordenar_estante",
+   "familia": "cotidiano",
+   "desc": "Coloca cosas en un estante a la altura del pecho",
+   "tallas": 6,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-COT-028",
+   "c": "ponerse_chaqueta",
+   "familia": "cotidiano",
+   "desc": "Se pone una chaqueta: un brazo, el otro y la coloca",
+   "tallas": 7,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: codo: 157°"
+  },
+  {
+   "id": "MM-ANI-COT-029",
+   "c": "ponerse_gorro",
+   "familia": "cotidiano",
+   "desc": "Se pone un sombrero o una gorra",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita sombrero_r"
+  },
+  {
+   "id": "MM-ANI-COT-030",
+   "c": "recoger_suelo",
+   "familia": "cotidiano",
+   "desc": "Recoge algo pequeño del suelo",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-COT-031",
+   "c": "tirar_papelera",
+   "familia": "cotidiano",
+   "desc": "Tira algo a una papelera (boca a 85 cm)",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-COT-032",
+   "c": "paraguas_espera",
+   "familia": "cotidiano",
+   "desc": "Espera bajo el paraguas",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita paraguas_r"
+  },
+  {
+   "id": "MM-ANI-COT-033",
+   "c": "buscar_refugio",
+   "familia": "cotidiano",
+   "desc": "Corre encorvado bajo la lluvia tapándose la cabeza",
+   "tallas": 5,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-COT-034",
+   "c": "mano_lluvia",
+   "familia": "cotidiano",
+   "desc": "Extiende la mano para ver si llueve y mira al cielo",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-COT-035",
+   "c": "dar_de_comer_aves",
+   "familia": "cotidiano",
+   "desc": "Echa migas a las palomas",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-COT-036",
+   "c": "sacar_dinero",
+   "familia": "cotidiano",
+   "desc": "Usa un cajero: teclea y recoge el billete",
+   "tallas": 6,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-TRA-001",
+   "c": "volante_izq",
+   "familia": "transporte",
+   "desc": "Conduce: gira el volante a la izquierda y lo devuelve",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita volante"
+  },
+  {
+   "id": "MM-ANI-TRA-002",
+   "c": "volante_der",
+   "familia": "transporte",
+   "desc": "Conduce: gira el volante a la derecha y lo devuelve",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita volante"
+  },
+  {
+   "id": "MM-ANI-TRA-003",
+   "c": "mirar_retrovisor",
+   "familia": "transporte",
+   "desc": "Conduce: consulta el retrovisor interior y el izquierdo",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita volante"
+  },
+  {
+   "id": "MM-ANI-TRA-004",
+   "c": "marcha_atras",
+   "familia": "transporte",
+   "desc": "Conduce marcha atrás: se vuelve a mirar y apoya el brazo en el otro asiento",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita volante"
+  },
+  {
+   "id": "MM-ANI-TRA-005",
+   "c": "arrancar_coche",
+   "familia": "transporte",
+   "desc": "Se pone el cinturón y arranca",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita volante"
+  },
+  {
+   "id": "MM-ANI-TRA-006",
+   "c": "copiloto",
+   "familia": "transporte",
+   "desc": "Viaja de pasajero en el asiento de la derecha",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita volante"
+  },
+  {
+   "id": "MM-ANI-TRA-007",
+   "c": "pasajero_nino",
+   "familia": "transporte",
+   "desc": "Niño sentado en el coche, mirando por la ventanilla y balanceando los pies",
+   "tallas": 2,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: pies: deslizan 312 mm/s en adolescente"
+  },
+  {
+   "id": "MM-ANI-TRA-008",
+   "c": "autobus_sentado",
+   "familia": "transporte",
+   "desc": "Viaja sentado en el autobús, mira por la ventanilla y se mece",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-TRA-009",
+   "c": "autobus_dormido",
+   "familia": "transporte",
+   "desc": "Se queda dormido en el asiento",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-TRA-010",
+   "c": "pulsar_parada",
+   "familia": "transporte",
+   "desc": "Pide parada pulsando el botón de la barra",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-TRA-011",
+   "c": "validar_billete",
+   "familia": "transporte",
+   "desc": "Pasa la tarjeta por la validadora al subir (a 1,15 m)",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita billete_r"
+  },
+  {
+   "id": "MM-ANI-TRA-012",
+   "c": "autobus_frenazo",
+   "familia": "transporte",
+   "desc": "De pie en el autobús, aguanta un frenazo agarrado a la barra",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita barra"
+  },
+  {
+   "id": "MM-ANI-TRA-013",
+   "c": "bici_pedalear",
+   "familia": "transporte",
+   "desc": "Pedalea a ritmo tranquilo (unos 15 km/h)",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita bici"
+  },
+  {
+   "id": "MM-ANI-TRA-014",
+   "c": "bici_rodar",
+   "familia": "transporte",
+   "desc": "Se deja llevar en la bicicleta sin pedalear",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita bici"
+  },
+  {
+   "id": "MM-ANI-TRA-015",
+   "c": "bici_parado",
+   "familia": "transporte",
+   "desc": "Parado con la bicicleta entre las piernas, los dos pies en el suelo",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita bici"
+  },
+  {
+   "id": "MM-ANI-TRA-016",
+   "c": "bici_montar",
+   "familia": "transporte",
+   "desc": "Se monta en la bicicleta por la izquierda",
+   "tallas": 5,
+   "estado": "Incompleta",
+   "nota": "necesita bici"
+  },
+  {
+   "id": "MM-ANI-TRA-017",
+   "c": "bici_desmontar",
+   "familia": "transporte",
+   "desc": "Se baja de la bicicleta por la izquierda",
+   "tallas": 5,
+   "estado": "Incompleta",
+   "nota": "necesita bici"
+  },
+  {
+   "id": "MM-ANI-TRA-018",
+   "c": "moto_conducir",
+   "familia": "transporte",
+   "desc": "Conduce un ciclomotor",
+   "tallas": 6,
+   "estado": "Incompleta",
+   "nota": "necesita moto"
+  },
+  {
+   "id": "MM-ANI-TRA-019",
+   "c": "moto_parado",
+   "familia": "transporte",
+   "desc": "Parado en el ciclomotor con un pie en el suelo",
+   "tallas": 4,
+   "estado": "Incompleta",
+   "nota": "necesita moto"
+  },
+  {
+   "id": "MM-ANI-DEP-001",
+   "c": "futbol_chutar",
+   "familia": "deporte",
+   "desc": "Chuta con la derecha",
+   "tallas": 5,
+   "estado": "Incompleta",
+   "nota": "necesita balon"
+  },
+  {
+   "id": "MM-ANI-DEP-002",
+   "c": "futbol_pase",
+   "familia": "deporte",
+   "desc": "Da un pase raso con la derecha",
+   "tallas": 5,
+   "estado": "Incompleta",
+   "nota": "necesita balon"
+  },
+  {
+   "id": "MM-ANI-DEP-003",
+   "c": "futbol_control",
+   "familia": "deporte",
+   "desc": "Controla con la planta un balón que le llega",
+   "tallas": 5,
+   "estado": "Incompleta",
+   "nota": "necesita balon"
+  },
+  {
+   "id": "MM-ANI-DEP-004",
+   "c": "futbol_conducir",
+   "familia": "deporte",
+   "desc": "Corre con el balón en los pies, toques cortos",
+   "tallas": 5,
+   "estado": "Incompleta",
+   "nota": "necesita balon"
+  },
+  {
+   "id": "MM-ANI-DEP-005",
+   "c": "futbol_saque_banda",
+   "familia": "deporte",
+   "desc": "Saca de banda con las dos manos",
+   "tallas": 5,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: codo: 164°"
+  },
+  {
+   "id": "MM-ANI-DEP-006",
+   "c": "futbol_celebrar_gol",
+   "familia": "deporte",
+   "desc": "Celebra un gol corriendo con los brazos abiertos",
+   "tallas": 5,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: ciclo: cierra con 7,0° de diferencia"
+  },
+  {
+   "id": "MM-ANI-DEP-007",
+   "c": "balon_botar",
+   "familia": "deporte",
+   "desc": "Bota un balón con la mano derecha",
+   "tallas": 5,
+   "estado": "Incompleta",
+   "nota": "necesita balon"
+  },
+  {
+   "id": "MM-ANI-DEP-008",
+   "c": "balon_lanzar",
+   "familia": "deporte",
+   "desc": "Lanza un balón a canasta",
+   "tallas": 5,
+   "estado": "Incompleta",
+   "nota": "necesita balon"
+  },
+  {
+   "id": "MM-ANI-DEP-009",
+   "c": "sentadillas",
+   "familia": "deporte",
+   "desc": "Hace sentadillas",
+   "tallas": 5,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DEP-010",
+   "c": "saltos_tijera",
+   "familia": "deporte",
+   "desc": "Hace saltos de tijera",
+   "tallas": 5,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DEP-011",
+   "c": "flexiones",
+   "familia": "deporte",
+   "desc": "Hace flexiones de brazos",
+   "tallas": 4,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: pies: deslizan 57 mm/s en hombre, robusto"
+  },
+  {
+   "id": "MM-ANI-DEP-012",
+   "c": "abdominales",
+   "familia": "deporte",
+   "desc": "Hace abdominales tumbado, con las rodillas dobladas",
+   "tallas": 5,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DEP-013",
+   "c": "estirar_muslo",
+   "familia": "deporte",
+   "desc": "Estira el muslo: se coge el pie por detrás",
+   "tallas": 5,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DEP-014",
+   "c": "estirar_lateral",
+   "familia": "deporte",
+   "desc": "Estira el costado con el brazo por encima de la cabeza",
+   "tallas": 7,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: codo: 151° en hombre, robusto"
+  },
+  {
+   "id": "MM-ANI-DEP-015",
+   "c": "rotar_tronco",
+   "familia": "deporte",
+   "desc": "Calienta girando el tronco a un lado y a otro",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DEP-016",
+   "c": "bailar_suelto",
+   "familia": "deporte",
+   "desc": "Baila suelto, sin pareja",
+   "tallas": 5,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DEP-017",
+   "c": "bailar_twist",
+   "familia": "deporte",
+   "desc": "Baila moviendo caderas y brazos",
+   "tallas": 5,
+   "estado": "Necesita correcciones",
+   "nota": "con reserva: pies: deslizan 178 mm/s en hombre, mujer, robusto, adolescente"
+  },
+  {
+   "id": "MM-ANI-DEP-018",
+   "c": "escuchar_musica",
+   "familia": "deporte",
+   "desc": "Escucha música: marca el ritmo con la cabeza y el pie",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-DEP-019",
+   "c": "jugar_columpio",
+   "familia": "deporte",
+   "desc": "Se columpia: recoge y estira las piernas",
+   "tallas": 2,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-CUL-001",
+   "c": "encender_vela",
+   "familia": "culto",
+   "desc": "Enciende una vela en un lampadario a 1 m, con otra en la mano",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita vela_r"
+  },
+  {
+   "id": "MM-ANI-CUL-002",
+   "c": "agua_bendita",
+   "familia": "culto",
+   "desc": "Moja los dedos en la pila (a 1 m, a su derecha) y se santigua",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-CUL-003",
+   "c": "venerar_beso",
+   "familia": "culto",
+   "desc": "Se inclina, besa una imagen o reliquia a la altura del pecho y se retira",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-CUL-004",
+   "c": "rezar_rosario",
+   "familia": "culto",
+   "desc": "Reza el rosario de pie, pasando las cuentas",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita rosario_r"
+  },
+  {
+   "id": "MM-ANI-CUL-005",
+   "c": "rezar_rosario_sentado",
+   "familia": "culto",
+   "desc": "Reza el rosario sentado",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita rosario_r"
+  },
+  {
+   "id": "MM-ANI-CUL-006",
+   "c": "leer_ambon",
+   "familia": "culto",
+   "desc": "Lee en el ambón, con las manos apoyadas (borde a 1,12 m)",
+   "tallas": 6,
+   "estado": "Compatible",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-CUL-007",
+   "c": "dar_la_paz",
+   "familia": "culto",
+   "desc": "Da la paz a quien está a su derecha, estrechando la mano",
+   "tallas": 7,
+   "estado": "Disponible sin integrar",
+   "nota": ""
+  },
+  {
+   "id": "MM-ANI-CUL-008",
+   "c": "cantar",
+   "familia": "culto",
+   "desc": "Canta con un cancionero en las manos",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita libro"
+  },
+  {
+   "id": "MM-ANI-CUL-009",
+   "c": "llevar_flores_andar",
+   "familia": "culto",
+   "desc": "Lleva un ramo de flores, andando",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita ramo_r"
+  },
+  {
+   "id": "MM-ANI-CUL-010",
+   "c": "colocar_flores",
+   "familia": "culto",
+   "desc": "Coloca un ramo en un jarrón a 90 cm y lo arregla",
+   "tallas": 7,
+   "estado": "Incompleta",
+   "nota": "necesita ramo_r"
+  },
+  {
+   "id": "MM-ANI-CUL-011",
+   "c": "cortejo_adelante",
+   "familia": "culto",
+   "desc": "Quien ordena el cortejo da la salida: levanta el brazo y lo baja hacia delante",
+   "tallas": 6,
+   "estado": "Necesita correcciones",
+   "nota": "sin contrastar: codo: 152°"
+  },
+  {
+   "id": "MM-ANI-CUL-012",
+   "c": "cortejo_alto",
+   "familia": "culto",
+   "desc": "Quien ordena el cortejo manda parar: brazo en alto y palma abierta",
+   "tallas": 6,
+   "estado": "Necesita correcciones",
+   "nota": "sin contrastar: codo: 152°"
+  },
+  {
+   "id": "MM-ANI-CUL-013",
+   "c": "cortejo_igualar",
+   "familia": "culto",
+   "desc": "Quien ordena el cortejo pide a una fila que se alinee, con las dos manos",
+   "tallas": 6,
+   "estado": "Necesita correcciones",
+   "nota": "sin contrastar"
+  },
+  {
+   "id": "MM-ANI-CUL-014",
+   "c": "capuz_poner",
+   "familia": "culto",
+   "desc": "Se pone el capuz con las dos manos y lo coloca",
+   "tallas": 7,
+   "estado": "Necesita correcciones",
+   "nota": "sin contrastar: codo: 167°"
+  },
+  {
+   "id": "MM-ANI-CUL-015",
+   "c": "capuz_quitar",
+   "familia": "culto",
+   "desc": "Se quita el capuz con las dos manos",
+   "tallas": 7,
+   "estado": "Necesita correcciones",
+   "nota": "sin contrastar: codo: 167°"
+  },
+  {
+   "id": "MM-ANI-CUL-016",
+   "c": "ajustar_tunica",
+   "familia": "culto",
+   "desc": "Se coloca la túnica: estira la tela por delante y comprueba el cíngulo",
+   "tallas": 7,
+   "estado": "Necesita correcciones",
+   "nota": "sin contrastar"
+  },
+  {
+   "id": "MM-ANI-CUL-017",
+   "c": "trono_izq_paso_izq",
+   "familia": "culto",
+   "desc": "Portador, varal en el hombro izquierdo: el paso gira o se corre a su izquierda",
+   "tallas": 5,
+   "estado": "Necesita correcciones",
+   "nota": "sin contrastar"
+  },
+  {
+   "id": "MM-ANI-CUL-018",
+   "c": "trono_izq_paso_der",
+   "familia": "culto",
+   "desc": "Portador, varal en el hombro izquierdo: el paso gira o se corre a su derecha",
+   "tallas": 5,
+   "estado": "Necesita correcciones",
+   "nota": "sin contrastar"
+  },
+  {
+   "id": "MM-ANI-CUL-019",
+   "c": "trono_der_paso_izq",
+   "familia": "culto",
+   "desc": "Portador, varal en el hombro derecho: el paso gira o se corre a su izquierda",
+   "tallas": 5,
+   "estado": "Necesita correcciones",
+   "nota": "sin contrastar"
+  },
+  {
+   "id": "MM-ANI-CUL-020",
+   "c": "trono_der_paso_der",
+   "familia": "culto",
+   "desc": "Portador, varal en el hombro derecho: el paso gira o se corre a su derecha",
+   "tallas": 5,
+   "estado": "Necesita correcciones",
+   "nota": "sin contrastar"
+  }
+ ]
+}

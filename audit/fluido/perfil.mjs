@@ -10,7 +10,7 @@ if(modo.startsWith('subidas')){
   const v=[];S.traverse(o=>{let r=o.name,q=o.parent;while(q&&q!==S){r=q.name+'/'+r;q=q.parent}for(const [k,t] of Object.entries(o.geometry?.attributes??{}))if(t.version-(t.__v??0)>1)v.push([r,k,t.version-t.__v,t.array.byteLength/1024|0,JSON.stringify(t.updateRanges)])})
   return JSON.stringify({sub:[...m].map(([k,n])=>[k,n/N]).sort((x,y)=>parseInt(y[0].split(' ')[1])*y[1]-parseInt(x[0].split(' ')[1])*x[1]).slice(0,12),v},null,1)}));await b.close();process.exit()}
 await c.send('Profiler.enable');await c.send('Profiler.setSamplingInterval',{interval:200});await c.send('Profiler.start')
-if(modo==='arranque'){await p.goto('file://'+process.cwd()+'/'+html+'#medir');await p.evaluate("pintar(1,50);pulsar('new');pulsar('skip');pintar(3,17)")}
+if(modo==='arranque'){await p.goto('file://'+process.cwd()+'/'+html+'#medir');await p.waitForFunction("(d=>!d.mundo||d.mundo==='listo')(document.documentElement.dataset)&&document.querySelector('[data-id=new]')",null,{polling:100});await p.evaluate("pintar(1,50);pulsar('new');pulsar('skip');pintar(3,17)")}
 else if(modo==='travesia')await p.evaluate(()=>{const v=[[0,16],[-20,120],[-64,310],[-64,490],[-71,530],[-51,575],[-31,612],[60,620]],c=__cap;for(let i=0;i<1200;i++){const f=i/1200*(v.length-1),k=Math.floor(f),u=f-k,a=v[k],b=v[Math.min(k+1,v.length-1)],x=a[0]+(b[0]-a[0])*u,z=a[1]+(b[1]-a[1])*u;c.tercera.pos.set(x,c.suelo(x,z),z);c.wake();pintar(1)}})
 else await p.evaluate('for(let i=0;i<400;i++){__cap.wake();pintar(1)}')
 const {profile:f}=await c.send('Profiler.stop'),N=new Map(f.nodes.map(n=>[n.id,n])),dt=f.timeDeltas,self=new Map(),tot=new Map(),padre=new Map();for(const n of f.nodes)for(const h of n.children??[])padre.set(h,n.id)

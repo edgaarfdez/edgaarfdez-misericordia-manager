@@ -28,7 +28,7 @@ async function abrir(q){
  p.on('console',m=>{const t=m.text();if((m.type()==='error'||/THREE\.|shader|GLSL/i.test(t))&&!/GPU stall|software WebGL|swiftshader|ERR_(CONNECTION|TUNNEL|NAME|INTERNET)|KHR_parallel_shader/i.test(t))mal('consola: '+t.slice(0,400))})
  await p.addInitScript(q=>{localStorage.setItem('mm.v02.settings',JSON.stringify({reduce:true,q,trafico:true}));window.cola=[];window.requestAnimationFrame=f=>cola.push(f);window.__r=1000
   window.pintar=(n,ms)=>{for(let i=0;i<n;i++){__r+=ms;cola.splice(0).forEach(f=>f(__r))}};window.pulsar=k=>document.querySelector('[data-id="'+k+'"]').click()},q)
- await p.goto('file://'+html+'#captura');await p.evaluate("pintar(1,50);pulsar('new');pulsar('skip')")
+ await p.goto('file://'+html+'#captura');await p.waitForFunction("(d=>!d.mundo||d.mundo==='listo')(document.documentElement.dataset)&&document.querySelector('[data-id=new]')",null,{polling:100});await p.evaluate("pintar(1,50);pulsar('new');pulsar('skip')")
  // Miniatura 32×18 de la escena, sin interfaz, leída en el mismo fotograma en que se dibuja
  p.escena=(pose,min,clima,n=3,modo='iso')=>p.evaluate(({pose,min,clima,n,modo})=>{
   const s=__estado(),c=__cap;s.ciudad.vel=0;s.week=13;s.ciudad.min=min;s.ciudad.clima=clima;c.grafico.estado.min=null

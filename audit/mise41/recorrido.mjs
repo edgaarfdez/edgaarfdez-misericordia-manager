@@ -7,7 +7,7 @@ const p=await b.newPage({viewport:{width:960,height:600}});p.setDefaultTimeout(1
 p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,900)));p.on('console',m=>{if(m.type()==='error'&&!/ERR_|GPU stall/.test(m.text()))console.log('CON',m.text().slice(0,600))})
 await p.addInitScript(()=>{localStorage.setItem('mm.v02.settings',JSON.stringify({reduce:true,q:'high',trafico:true,adaptable38:0}));window.cola=[];window.requestAnimationFrame=f=>cola.push(f);window.__r=1000
  window.pintar=(n,ms)=>{for(let i=0;i<n;i++){__r+=ms;cola.splice(0).forEach(f=>f(__r))}};window.pulsar=k=>document.querySelector('[data-id="'+k+'"]').click()})
-await p.goto('file://'+process.cwd()+'/Misericordia.html#captura');await p.evaluate("pintar(1,50);pulsar('new');pulsar('skip');pintar(3,50);pulsar('explorar41');pintar(6,200)")
+await p.goto('file://'+process.cwd()+'/Misericordia.html#captura');await p.waitForFunction("(d=>!d.mundo||d.mundo==='listo')(document.documentElement.dataset)&&document.querySelector('[data-id=new]')",null,{polling:100});await p.evaluate("pintar(1,50);pulsar('new');pulsar('skip');pintar(3,50);pulsar('explorar41');pintar(6,200)")
 for(let i=0;i<40&&!await p.evaluate('__cap.tercera.listo');i++){await p.waitForTimeout(500);await p.evaluate('pintar(1,50)')}
 const R=JSON.parse(fs.readFileSync(process.argv[2])),out=process.argv[3];fs.mkdirSync(out,{recursive:true})
 const res=await p.evaluate(R=>{const t=__cap.tercera,o=[];__estado().ciudad.min=900;t.poner({x:R[0][1],z:R[0][2]});let ant=t.pos.clone()

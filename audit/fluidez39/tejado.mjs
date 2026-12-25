@@ -12,4 +12,4 @@ for(const dibujo of [false,true]){
    const o=[...t].sort((x,y)=>x-y);return {orden:+orden.toFixed(1),primero:+t[0].toFixed(1),pico:+o.at(-1).toFixed(1),mediana:+o[N>>1].toFixed(1),llamadas:__cap.renderer.info.render.calls,tri:__cap.renderer.info.render.triangles,geo:__cap.renderer.info.memory.geometries,tex:__cap.renderer.info.memory.textures,prog:__cap.renderer.info.programs.length}},{abre,N:dibujo?32:90})
   f.push({abre,...r});console.log(dibujo?'dibujo':'cpu',abre?'quitar':'poner',JSON.stringify(r))}
  R.memoria=await p.evaluate(()=>{gc();return Math.round(performance.memory.usedJSHeapSize/1048576)});if(errores.length)console.log(errores.slice(0,3));await b.close()}
-fs.writeFileSync(sal,JSON.stringify(R,null,1))
+if(sal)fs.writeFileSync(sal,JSON.stringify(R,null,1))

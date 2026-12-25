@@ -6,7 +6,7 @@ const p=await b.newPage({viewport:{width:800,height:500}});p.setDefaultTimeout(1
 p.on('pageerror',e=>{errores++;console.log('ERR',e.stack.slice(0,600))})
 await p.addInitScript(()=>{localStorage.setItem('mm.v02.settings',JSON.stringify({reduce:false,q:'low',trafico:true,adaptable38:0}));window.cola=[];window.requestAnimationFrame=f=>cola.push(f);window.__r=1000
  window.pintar=(n,ms)=>{for(let i=0;i<n;i++){__r+=ms;cola.splice(0).forEach(f=>f(__r))}};window.pulsar=k=>document.querySelector('[data-id="'+k+'"]').click()})
-await p.goto('file://'+process.cwd()+'/Misericordia.html#captura');await p.evaluate("pintar(1,50);pulsar('new');pulsar('skip');pintar(3,50);window.__marca={};__cap.scene.userData.marca41=__marca;pulsar('explorar41');pintar(2,50)")
+await p.goto('file://'+process.cwd()+'/Misericordia.html#captura');await p.waitForFunction("(d=>!d.mundo||d.mundo==='listo')(document.documentElement.dataset)&&document.querySelector('[data-id=new]')",null,{polling:100});await p.evaluate("pintar(1,50);pulsar('new');pulsar('skip');pintar(3,50);window.__marca={};__cap.scene.userData.marca41=__marca;pulsar('explorar41');pintar(2,50)")
 for(let i=0;i<40&&!await p.evaluate('__cap.tercera.listo');i++){await p.waitForTimeout(500);await p.evaluate('pintar(1,50)')}
 const r=await p.evaluate(()=>{
  const c=__cap,t=c.tercera,T=c.T,o={},est=()=>({min:__estado().ciudad.min,dia:__estado().ciudad.dia,hijos:c.scene.children.length,marca:c.scene.userData.marca41===__marca})

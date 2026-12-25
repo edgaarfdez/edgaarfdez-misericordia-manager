@@ -154,11 +154,11 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     altarLight = new T.PointLight(0xffe6c6, 0, 10, 2);
   glow.position.set(-2, 3.8 + capillaY, 12.85);
   altarLight.position.set(.25, 4.52 + capillaY, -1.55);
-  // Una sola luz puntual en la escena, siempre encendida aunque sea a cero. Encender o apagar luces cambia su número y obliga a
+  // Dos luces puntuales en la escena (fachada e interior), siempre encendidas aunque sea a cero. Encender o apagar luces cambia su número y obliga a
   // recompilar todos los materiales de la villa: era el parón al abrir el tejado y el del anochecer. glow, altarLight y fill
-  // quedan como fichas; esta luz toma la que toque.
-  const lampara=new T.PointLight(0xffffff,0,15,2);lampara.name='Lampara_unica';scene.add(lampara)
-  const alumbrar=l=>{lampara.color.copy(l.color);lampara.intensity=l.intensity;lampara.distance=l.distance;lampara.decay=l.decay;lampara.position.copy(l.position)}
+  // quedan como fichas; la de fachada copia glow y la de interior, altarLight o fill.
+  const lamparas=['Lampara_fachada','Lampara_interior'].map(n=>{const l=new T.PointLight(0xffffff,0,15,2);l.name=n;scene.add(l);return l})
+  const alumbrar=(lampara,l)=>{lampara.color.copy(l.color);lampara.intensity=l.intensity;lampara.distance=l.distance;lampara.decay=l.decay;lampara.position.copy(l.position)}
   let night = false,
     mode = "auto",
     level = 2,
@@ -648,7 +648,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     }
     consecutive = dirty;
     fill.intensity=walk?(night?9:24):0;fill.distance=14
-    alumbrar(walk?fill:inside||chapelOpen?altarLight:glow)
+    alumbrar(lamparas[0],glow);alumbrar(lamparas[1],walk?fill:altarLight)
     if(walk){
       groups.ArcoEntrada.visible=groups.ArcoAltar.visible=true
       eye.aspect=aspect
