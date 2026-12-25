@@ -46,6 +46,7 @@ test('Junta, asamblea, portadores y cierre anual con 52 recargas',()=>{
   assert.equal(s.hermandad.socios.length,s.members)
  }
  assert.equal(s.year,2028);assert.equal(s.collections.length,1)
+ assert.equal(s.hermandad.plan,null)
  assert.equal(s.hermandad.citas.filter(a=>a.fin).length,13)
  console.log({saldo:balance(s),movimientos:s.ledger.length,socios:s.members,actos:s.hermandad.citas.length})
 })
@@ -58,3 +59,4 @@ test('Un vencimiento manipulado o sin su apunte no se cobra dos veces',()=>{
  s.hermandad.citas[0].fin=false
  assert.throws(()=>cargar(s))
 })
+
