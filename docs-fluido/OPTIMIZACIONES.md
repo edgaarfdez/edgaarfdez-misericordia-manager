@@ -43,3 +43,12 @@ máquina con la versión del 24-12, a pie la CPU había subido alrededor de un 3
 
 Pendiente y localizado, sin tocar: el envío de materiales (`setProgram`) es el mayor coste de CPU del dibujo;
 el protagonista sigue en unos 0,48 ms de 3,15 ms en la estación por sus formas faciales.
+
+## 25-12-2026 · capilla fase 4 (provisional) unida
+
+Desde `claude/assets/capilla-misericordia-ultrarealista` (`feffe5b`). Medido sin gráfica.
+
+- Capilla con el tejado quitado: 201 llamadas y 669.000 triángulos (cerrada: 80 y 131.000). Dentro del presupuesto.
+- El HTML pasa de 36,16 a 54,59 MB (gzip 18,26 a 30,35 MB). GitHub avisa a partir de 50 MB y rechaza a partir de 100 MB.
+- Unos 12,6 MB son el interior anterior (retablo, Ecce-Homo y Clemencia), que ya solo se usa si falla la lectura
+  de la fase 4. No se ha quitado: pendiente de que Edgar apruebe la capilla.

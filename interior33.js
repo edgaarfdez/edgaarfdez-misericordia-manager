@@ -28,7 +28,7 @@ function ajustarSolera(modulo,base){
 // La cubierta y el corte adaptativo siempre pertenecen a la ciudad.
 // La cota 0.30 del módulo es local, no la altura absoluta del terreno.
 export function adaptarCapilla(scene,groups,cota,renderer,wake,camera){
- let modulo,fallo=false,activo=false,noche
+ let modulo,fase4,fallo=false,activo=false,noche
  const interior=['inside','nave','ribs','grille','ArcoEntrada','ArcoAltar','EcceHomo']
  const suelo=groups.base.children.filter(m=>m.material?.name==='floor')
  if(renderer){const preparar=()=>{if(!modulo)actualizar(false,false,1,true)};if(typeof requestIdleCallback==="function")requestIdleCallback(preparar,{timeout:450});else setTimeout(preparar,250)}
@@ -61,21 +61,43 @@ export function adaptarCapilla(scene,groups,cota,renderer,wake,camera){
       await renderer.compileAsync(modulo,camera,scene)
       performance.measure('Programas capilla',{start:t})
      }
-     import('./modules/capilla-interior/src/carga35.js')
-      .then(({cargarPiezas})=>cargarPiezas(modulo))
+     const anterior=()=>import('./modules/capilla-interior/src/carga35.js').then(({cargarPiezas})=>cargarPiezas(modulo))
+     import('./modules/capilla-interior/src/fase4.js')
+      .then(({cargarFase4})=>cargarFase4())
+      .then(f=>{montarFase4(f);return {fase4:f,a:f,b:f}},e=>{console.warn('Se conserva el interior anterior a la fase 4',e);return anterior()})
       .then(result=>{
        performance.measure("GLB capilla",{start:t})
        if(activo)wake()
        else calentar().catch(e=>console.warn('Precarga de programas',e))
+       marca.interior=fase4?'fase4':'anterior'
        marca.patrimonio=Object.values(result).filter(a=>a.caras>0).length===3?'completo':'parcial'
       }).catch(e=>{marca.patrimonio='base';console.warn('Se conserva la capilla base',e)})
     }
    }catch(e){fallo=true;console.warn('Se conserva el interior anterior',e);return}
   }
   activo=modulo.visible=abierto
-  if(noche!==dark){modulo.userData.api.setLighting(dark?'noche':'dia');noche=dark}
+  if(fase4)fase4.muros.visible=activo
+  if(noche!==dark){modulo.userData.api.setLighting(dark?'noche':'dia');fase4?.encender(dark);noche=dark}
   for(const m of suelo)m.visible=!activo
   if(activo)for(const k of interior)groups[k].visible=false
   return activo
+ }
+ // Los muros cuelgan de la envolvente exterior: así los recorta el mismo
+ // corte adaptativo de tejados.js sin cambiar world.js.
+ function montarFase4(f){
+  const {collections}=modulo.userData.api
+  for(const c of Object.values(collections))c.visible=false
+  modulo.add(f.fijo)
+  // Dentro de una malla, no del grupo: world.js recorre los hijos directos
+  // de cada grupo y espera que todos tengan material (alumbrado nocturno).
+  const soporte=groups.shell.children.find(m=>m.isMesh)
+  soporte.add(f.muros)
+  soporte.updateWorldMatrix(true,false)
+  f.muros.position.set(0,cota+ANCHOR.y,0)
+  soporte.worldToLocal(f.muros.position)
+  for(const g of [f.fijo,f.muros])g.traverse(o=>{o.updateMatrix();o.matrixAutoUpdate=false})
+  f.muros.visible=activo
+  f.encender(!!noche)
+  fase4=f
  }
 }
