@@ -1,3 +1,19 @@
+# Inventario de animaciones · 0.39.0-alpha.1
+
+Se genera con `audit/fluidez39/inventario.mjs`, que lee los archivos reales de animación y el código del juego. La biblioteca tiene **373 clips**: los 143 de la 1.0 y 230 de la 2.0.
+
+| Estado | Clips | De los 143 de la 1.0 | Qué significa |
+|---|---|---|---|
+| Integrada | 71 | 36 | En el juego y en uso. Eran 50 en la 0.38.3 |
+| Disponible sin integrar | 124 | 43 | Lista para usar, falta la acción que la llame |
+| Compatible | 24 | 0 | Lista, pero no existe para los siete cuerpos |
+| Incompleta | 117 | 64 | Necesita un objeto que el juego aún no tiene: trono, cirio, vehículo, bastón, móvil… |
+| Necesita correcciones | 37 | 0 | La biblioteca anota un defecto o está sin contrastar |
+| Necesita retargeting | 0 | 0 | Todos los clips usan el mismo esqueleto |
+| Duplicada | 0 | 0 | No hay dos clips con el mismo contenido |
+
+«Duplicada» compara contenido exacto. Puede haber clips parecidos entre la 1.0 y la 2.0.
+
 ### Desplazamiento
 
 | Id | Clip | Qué hace | Cuerpos | Estado | Nota |

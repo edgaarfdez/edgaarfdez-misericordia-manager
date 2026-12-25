@@ -1,0 +1,177 @@
+{
+ "html": "/home/claude/w/v5.html",
+ "entorno": "renderizado por software: solo comparativo",
+ "soloCPU": [
+  {
+   "abre": true,
+   "orden": 0.1,
+   "primero": 12.7,
+   "pico": 19.3,
+   "mediana": 5.9,
+   "llamadas": 193,
+   "tri": 678256,
+   "geo": 332,
+   "tex": 133,
+   "prog": 95
+  },
+  {
+   "abre": false,
+   "orden": 0,
+   "primero": 9.2,
+   "pico": 11,
+   "mediana": 3.8,
+   "llamadas": 76,
+   "tri": 169657,
+   "geo": 332,
+   "tex": 133,
+   "prog": 95
+  },
+  {
+   "abre": true,
+   "orden": 0,
+   "primero": 6,
+   "pico": 10.8,
+   "mediana": 4.9,
+   "llamadas": 195,
+   "tri": 681100,
+   "geo": 334,
+   "tex": 133,
+   "prog": 95
+  },
+  {
+   "abre": false,
+   "orden": 0,
+   "primero": 8.4,
+   "pico": 9.5,
+   "mediana": 3.7,
+   "llamadas": 78,
+   "tri": 172501,
+   "geo": 334,
+   "tex": 133,
+   "prog": 95
+  },
+  {
+   "abre": true,
+   "orden": 0.1,
+   "primero": 9.8,
+   "pico": 9.8,
+   "mediana": 4.2,
+   "llamadas": 195,
+   "tri": 681100,
+   "geo": 335,
+   "tex": 133,
+   "prog": 95
+  },
+  {
+   "abre": false,
+   "orden": 0,
+   "primero": 7.3,
+   "pico": 7.7,
+   "mediana": 3.7,
+   "llamadas": 79,
+   "tri": 169673,
+   "geo": 335,
+   "tex": 133,
+   "prog": 95
+  },
+  {
+   "abre": true,
+   "orden": 0,
+   "primero": 6,
+   "pico": 7.9,
+   "mediana": 4.1,
+   "llamadas": 195,
+   "tri": 681100,
+   "geo": 335,
+   "tex": 133,
+   "prog": 95
+  },
+  {
+   "abre": false,
+   "orden": 0,
+   "primero": 4.8,
+   "pico": 8.3,
+   "mediana": 3.6,
+   "llamadas": 79,
+   "tri": 172517,
+   "geo": 335,
+   "tex": 133,
+   "prog": 95
+  },
+  {
+   "abre": true,
+   "orden": 0.1,
+   "primero": 7.9,
+   "pico": 7.9,
+   "mediana": 4.5,
+   "llamadas": 193,
+   "tri": 678256,
+   "geo": 335,
+   "tex": 133,
+   "prog": 95
+  },
+  {
+   "abre": false,
+   "orden": 0,
+   "primero": 9.3,
+   "pico": 9.3,
+   "mediana": 3.3,
+   "llamadas": 79,
+   "tri": 172553,
+   "geo": 335,
+   "tex": 133,
+   "prog": 95
+  }
+ ],
+ "memoria": 415,
+ "conDibujo": [
+  {
+   "abre": true,
+   "orden": 0.1,
+   "primero": 17,
+   "pico": 954.8,
+   "mediana": 13.3,
+   "llamadas": 193,
+   "tri": 678256,
+   "geo": 332,
+   "tex": 133,
+   "prog": 95
+  },
+  {
+   "abre": false,
+   "orden": 0,
+   "primero": 16.2,
+   "pico": 17.5,
+   "mediana": 7.9,
+   "llamadas": 76,
+   "tri": 169657,
+   "geo": 332,
+   "tex": 133,
+   "prog": 95
+  },
+  {
+   "abre": true,
+   "orden": 0.1,
+   "primero": 12,
+   "pico": 20.8,
+   "mediana": 10.2,
+   "llamadas": 193,
+   "tri": 678256,
+   "geo": 332,
+   "tex": 133,
+   "prog": 95
+  },
+  {
+   "abre": false,
+   "orden": 0.1,
+   "primero": 8.6,
+   "pico": 32,
+   "mediana": 9.6,
+   "llamadas": 76,
+   "tri": 169657,
+   "geo": 332,
+   "tex": 133,
+   "prog": 95
+  }
+ ]
+}

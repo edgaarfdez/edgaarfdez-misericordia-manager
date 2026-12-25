@@ -1,3 +1,18 @@
+# 0.39.0-alpha.1 · Fluidez Total
+
+25 de diciembre de 2026. Rama `claude/039-fluidez-total`. Informe en `docs-0390/INFORME.md`.
+
+- El menú aparece y responde en unas décimas; la villa se levanta por pasos detrás. El HTML baja de 54,6 a 28,7 MB.
+- La capilla se prepara al acercarse. Abrir y cerrar la cubierta deja de recompilar la villa.
+- Sale del juego el interior antiguo de la capilla. Recuperable desde el commit 29cafb3.
+- Marcha nueva del protagonista: mezcla por velocidad, pies fijos, aceleración, trote y esprint. Z para pasear.
+- Vecinos con 21 formas nuevas de andar y esperar. Hasta 1.000. Vecinos y tráfico se mueven interpolados.
+- Límite de imágenes por segundo y modos de energía en Configuración. Panel F3 ampliado.
+- Arbolado por cuadros y farolas agrupadas: menos tirones al llegar a una zona.
+- Sin cambios en reglas de gestión, circulación ni formato de guardado. Sin medir con gráfica real.
+
+---
+
 # 0.38.3-alpha.1 · consolidación de Claude y Astra
 
 25 de diciembre de 2026. Rama `claude/consolidacion-0383`. Informe en `INTEGRACION-0383.md`.

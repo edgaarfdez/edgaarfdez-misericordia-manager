@@ -1,3 +1,9 @@
+# Limitaciones de la 0.39.0-alpha.1
+
+Ver «Errores y límites conocidos» en `docs-0390/CONTINUIDAD.md`.
+
+---
+
 # Limitaciones de Viveiro Fluido
 
 Ver `docs-fluido/KNOWN_BUGS.md`.

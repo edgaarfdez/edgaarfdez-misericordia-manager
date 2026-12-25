@@ -23,4 +23,4 @@ const cu={},fa={};for(const f of filas){cu[f.estado]=(cu[f.estado]??0)+1;(fa[f.f
 console.log(cu,'esqueletos distintos',esq.size,'duplicados',rep,'empaquetadas',Object.keys(pack).length);console.table(fa)
 console.log('sin uso',filas.filter(f=>f.estado==='Empaquetada sin uso').map(f=>f.c).join())
 if(sal)fs.writeFileSync(sal+'/datos/animaciones.json',JSON.stringify({resumen:cu,familias:fa,esqueletos:esq.size,filas},null,1))
-if(sal)fs.writeFileSync(sal+'/INVENTARIO-ANIMACIONES.tabla.md',Object.keys(fa).map(F=>`### ${F[0].toUpperCase()+F.slice(1)}\n\n| Id | Clip | Qué hace | Cuerpos | Estado | Nota |\n|---|---|---|---|---|---|\n`+filas.filter(f=>f.familia===F).map(f=>`| ${f.id.replace('MM-ANI-','')} | \`${f.c}\` | ${f.desc} | ${f.tallas} | ${f.estado} | ${f.nota} |`).join('\n')).join('\n\n')+'\n')
+if(sal)fs.writeFileSync(sal+'/ANIMACIONES-tabla.md',Object.keys(fa).map(F=>`### ${F[0].toUpperCase()+F.slice(1)}\n\n| Id | Clip | Qué hace | Cuerpos | Estado | Nota |\n|---|---|---|---|---|---|\n`+filas.filter(f=>f.familia===F).map(f=>`| ${f.id.replace('MM-ANI-','')} | \`${f.c}\` | ${f.desc} | ${f.tallas} | ${f.estado} | ${f.nota} |`).join('\n')).join('\n\n')+'\n')

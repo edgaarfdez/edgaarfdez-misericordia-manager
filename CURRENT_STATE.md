@@ -1,3 +1,9 @@
+# Fluidez Total 0.39.0-alpha.1 · 25 de diciembre de 2026
+
+Rama `claude/039-fluidez-total`, sobre `claude/optimizacion` (29cafb3). Alfa **sin fusionar y sin medir con gráfica real**. Empezar por `docs-0390/INFORME.md`; para continuar, `docs-0390/CONTINUIDAD.md`. Lo que sigue es el estado anterior.
+
+---
+
 # Consolidación 0.38.3-alpha.1 · 25 de diciembre de 2026
 
 Rama `claude/consolidacion-0383`. Es la versión más completa del juego. Alfa, sin aprobar como referencia. Empezar por `INTEGRACION-0383.md`. Lo que sigue es el estado anterior.
