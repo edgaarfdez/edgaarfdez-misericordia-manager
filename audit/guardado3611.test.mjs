@@ -17,6 +17,11 @@ test('Un turno se cancela al perder un portador y al recuperar un plan antiguo i
  s.hermandad.socios.find(a=>a.id===id).puesto=0
  assert.equal(verify(s).hermandad.plan,null)
 })
+test('Los puestos deben ser índices enteros válidos',()=>{
+ const s=fresh(),id=s.hermandad.socios[0].id
+ for(const puesto of ['length','1',-1,5,1.5,null])
+  assert.throws(()=>play(s,{type:'gestion',op:'puesto',id,puesto}))
+})
 test('Una amistad, las necesidades y una actividad sobreviven a la semana contable',()=>{
  const s=fresh(),u=s.ciudad.personal={id:0,nombre:'Alex',necesidades:iniciales(),bolsa:1,provisiones:3,habilidades:{Cocina:30},tarea:{id:'dormir',resto:12,total:360}}
  const n={id:1,nombre:'Uxía'}
