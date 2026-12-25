@@ -3,6 +3,17 @@ import assert from 'node:assert/strict'
 import {fresh,verify,play} from '../simulation.mjs'
 import {encuentro,personalidad,vinculo} from '../relaciones3611.mjs'
 import {iniciales,rutina} from '../necesidades3611.mjs'
+import {ahora} from '../hermandad37.mjs'
+test('Las citas pendientes conservan responsable si un socio causa baja',()=>{
+ let s=fresh()
+ const id=s.hermandad.socios[0].id
+ s=play(s,{type:'gestion',op:'cargo',id,area:'Cultos'})
+ s=play(s,{type:'gestion',op:'cita',tipo:'culto',fecha:Math.ceil(ahora(s))+1440})
+ assert.equal(s.hermandad.citas[0].responsable,id)
+ s=play(s,{type:'gestion',op:'baja',id})
+ assert.equal(s.hermandad.citas[0].responsable,'Presidencia')
+ assert.equal(s.hermandad.responsables.Cultos,undefined)
+})
 test('La copia de respaldo permite volver a guardar tras recuperar un principal corrupto',async()=>{
  const datos=new Map(),clave='mm.v02.career',anterior=globalThis.localStorage
  globalThis.localStorage={getItem:k=>datos.get(k)??null,setItem:(k,v)=>datos.set(k,v)}
