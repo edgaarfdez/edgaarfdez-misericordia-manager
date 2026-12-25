@@ -4,6 +4,7 @@ import * as T from 'three'
 import {inflateSync} from 'fflate'
 import datos from './humanos41.bin'
 import {Biblioteca,Humano,Multitud,ARMARIO,FAMILIAS,marcha} from './mm-humano.js'
+import {aligerar} from './aligerar.js'
 export {marcha}
 const MUJERES=new Set('Aroa Mara Sabela Elba Carme Uxía Clara Alma Lara Olalla Alba Xiana Eva Cora Sara Antía Alicia Paula María Iria Berta Noa Carmen Rosalía Mariña Estela Luz Noelia Sofía Inés Carola Ana Lidia Xela Olga Pilar Amalia Amelia Nerea Celia Maruxa Helena Nuria Anaís Xoana Elena Isabel Rocío'.split(' '))
 let promesa
@@ -27,6 +28,7 @@ export async function crearJugador({ropa=0,pelo=0}={}){
  const B=await biblioteca(),R=await B.talla('hombre',{lods:[1],familias:familias(B,'hombre')})
  const [s,i]=TRAJES[ropa%TRAJES.length],m=(await B.gltf.parseAsync(await B.lee('modelos/MM-PRO-01.glb'),'')).scene,p=new Humano(R,{modelo:m,semilla:41})
  p.malla.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=false;const n=o.material.name;if(n==='PRENDA_SUPERIOR'&&ropa%TRAJES.length)tenir(o.material,s);if(n==='PRENDA_INFERIOR'&&ropa%TRAJES.length)tenir(o.material,i);if(n==='PELO'&&pelo%3)tenir(o.material,CABELLO[pelo%3])}})
+ aligerar(p.malla);if(p.cara){p.cara.mallas=[];p.malla.traverse(o=>{if(o.morphTargetDictionary)p.cara.mallas.push(o)})}   // la cara mueve las piezas ya unidas
  p.pon('espera',{fundido:0});return p
 }
 // Vecinos próximos. Devuelve un gestor: emitir(n,p,giro,v,...) durante el dibujo y cerrar() al terminar.
