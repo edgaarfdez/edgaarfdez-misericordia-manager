@@ -48,3 +48,35 @@ test('La ruta mantiene sus extremos y atraviesa el puente a velocidad constante'
  }
  assert.ok(minimo<.1);assert.equal(ruta391.duracionMs,30000)
 })
+
+import {completar} from './huellas391.mjs'
+import {readFileSync} from 'node:fs'
+const leer391=f=>JSON.parse(readFileSync(new URL('../'+f,import.meta.url)))
+test('Intercambio v2 conserva propietarios, contornos y patios en las 64 celdas',()=>{
+ const ciudad=leer391('city.json'),extra=leer391('volumes.json'),planta=leer391('planta.json')
+ const base=new Map(ciudad.buildings.map(([id,p])=>[String(id),p]))
+ const celdas=leer391('Atlas-0390.geojson').features
+ assert.equal(new Set(celdas.map(f=>f.properties.id)).size,64)
+ const lista=celdas.flatMap(({properties:p})=>
+  p.edificios.map(i=>({id:String(i),celda:p.id,huellaXZ_m:base.get(String(i))??null})))
+ const salida=completar(lista,extra.models,ciudad.courts,planta)
+ assert.equal(new Set(salida.map(e=>e.celda)).size,37)
+ assert.equal(new Set(salida.map(e=>e.id)).size,752)
+ assert.deepEqual(salida.map(e=>[e.id,e.celda]),lista.map(e=>[e.id,e.celda]))
+ assert.deepEqual(Object.fromEntries(Object.entries(Object.groupBy(salida,e=>e.fuente)).map(([k,v])=>[k,v.length])),
+  {'city.buildings':727,'volumes.models':12,'city.courts':8,planta:5})
+ assert.equal(salida.flatMap(e=>e.huecosXZ_m).length,8)
+ for(const [id,,,,r] of ciudad.courts){
+  const e=salida.find(e=>e.id===id)
+  assert.deepEqual([e.huellaXZ_m,...e.huecosXZ_m],r)
+ }
+ for(const e of salida)if(base.has(e.id))assert.deepEqual(e.huellaXZ_m,base.get(e.id))
+})
+test('Intercambio v2 rechaza ausencias, fuentes dobles, datos inválidos y patios rellenos',()=>{
+ const lista=[{id:'a',celda:'A1'}],p=[[0,0],[2,0],[0,2]]
+ assert.throws(()=>completar(lista,[],[],{}),/Falta huella/)
+ assert.throws(()=>completar(lista,[['a',p]],[],{a:p}),/duplicado/)
+ assert.throws(()=>completar(lista,[],[],{a:[...p,[NaN,1]]}),/Coordenada/)
+ const patio=[[.1,.1],[.2,.1],[.1,.2]]
+ assert.throws(()=>completar(lista,[],[['a','',0,0,[p,patio],[p]]],{}),/Superficie/)
+})

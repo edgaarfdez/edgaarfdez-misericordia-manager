@@ -26,3 +26,20 @@ La lógica JavaScript es reutilizable en su entorno. Para C++ haría falta un ad
 ## Reproducción del recorrido
 
 Usar ruta viveiro-iso-1 de fluido/ruta391.mjs. Interpolar por longitud acumulada durante 30 s, mirando a la rasante transitable + 1,5 m. Empezar a las 16:00 con clima 0. Es una trayectoria de cámara, no una prueba de navegación peatonal. En ambos motores fijar versión de datos, partida inicial, resolución, perfil, hora, clima y dispositivo. Repetir tres veces tras un arranque frío y documentar aparte caché caliente. Rechazar resultados con pestaña oculta, cancelación, errores o distinta escala de render. El azar de la partida en la interfaz no queda fijado por el recorrido. El arnés de CPU sí fija la semilla.
+
+## Exportación completa opcional (mm.intercambio/2)
+
+Desde la raíz, ejecutar `node audit/intercambio391.mjs --v2`. Se crea intercambio391-v2.json. Para elegir el destino, añadir la ruta como argumento. Sin el indicador se mantiene la versión 1. Comprobada la igualdad byte a byte con la salida anterior de la misma base.
+
+Cada entrada de edificios conserva id y celda. La propiedad fuente identifica la procedencia. En metros XZ, huellaXZ_m es el contorno exterior y huecosXZ_m contiene los anillos que hay que restar al triangular. El cierre es implícito. No interpretar los huecos como edificios ni rellenarlos. No se modifica la escena ni la distribución territorial.
+
+| Fuente | Contornos |
+|---|---:|
+| city.json · buildings | 727 |
+| volumes.json · models | 12 |
+| city.json · courts | 8 |
+| planta.json · claves del atlas | 5 |
+
+Las 64 fichas se conservan. Hay 37 con identificadores de edificios asignados. Las 25 entradas adicionales ya existían en el atlas. Las cinco de planta corresponden a 186001860, 186001861, 204520316, 204520321 y 204520324. El manifiesto de 13 recursos incluye los dos archivos adicionales.
+
+Ejecutar `node --test audit/cimientos391.test.mjs`. Sobre 87582e4, seis pruebas superadas. Se contrastó la superficie neta de los ocho conjuntos con su triangulación. La revisión independiente del JSON con Shapely detectó 752 polígonos válidos de área positiva, 752 distintos tras normalizar y ocho anillos interiores. Esto comprueba geometría del juego, sin certificar exactitud catastral ni importación en Unreal.
