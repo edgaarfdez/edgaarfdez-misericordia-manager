@@ -1,4 +1,4 @@
-import {ahora,reserva,actos,areas,puestos} from './hermandad37.mjs'
+import {ahora,reserva,actos,areas,puestos,proximaCuota} from './hermandad37.mjs'
 import {balance,CATALOG} from './engine.mjs'
 export const etiquetas=t=>({centro:t('Cofradía','Confraría'),registro:t('Registro','Rexistro'),cuentas:t('Informe económico','Informe económico'),pedidos:t('Encargos','Encargas'),citas:t('Actividades','Actividades'),asamblea:t('Asamblea','Asemblea'),plan:t('Procesiones','Procesións'),avisos:t('Notificaciones','Avisos')})
 let elegido=1
@@ -57,7 +57,7 @@ export function centro(id,{s,t,p,h,el,panel,field,row,action,command,value,open,
    if(!a){el(ficha,'strong','Sin resultados');return}
    el(ficha,'small','#'+a.id+' · '+puestos[a.puesto]+' · '+a.edad+' años · '+a.desde)
    el(ficha,'strong',a.nombre)
-   el(ficha,'div',(a.pago===s.year?'Cuota abonada':'Próxima renovación · S4')+' · '+a.actos+' actos · '+a.animo+' %')
+   el(ficha,'div',(a.pago===s.year?'Cuota abonada':'Próxima renovación · '+proximaCuota(s,a)+' S4')+' · '+a.actos+' actos · '+a.animo+' %')
    el(ficha,'div','Turno '+(a.turno+1)+' · '+m.citas.filter(c=>c.equipo.includes(a.id)).map(c=>nombre(c)+' '+dia(c.fecha)).join(' · '))
    rol.value=a.puesto
   }
@@ -116,7 +116,7 @@ export function centro(id,{s,t,p,h,el,panel,field,row,action,command,value,open,
   const hora=field('Hora',18,'select',Array.from({length:14},(_,i)=>[8+i,(8+i)+':00']))
   action('Convocar y reservar',()=>enviar('cita',{tipo:tipo.value,fecha:fecha.valueAsNumber/60000+60*hora.value}),'conv37',true)
   go('agenda')
-  const ventana=field('Vista','7','select',[[1,'24 h'],[7,'7 días'],[30,'30 días'],[365,'Año'],[0,'Historial']])
+  const ventana=field('Vista','7','select',[[1,'24 h'],[7,'7 días'],[30,'30 días'],[365,'365 días'],[0,'Historial']])
   const tipoVista=field('Clase','*','select',[['*','Todas'],['pedido','Encargos'],...Object.entries(actos).map(([k,a])=>[k,a[0]])])
   const inicio=el(panel,'hr')
   ;(ventana.onchange=tipoVista.onchange=()=>{
@@ -159,3 +159,4 @@ export function centro(id,{s,t,p,h,el,panel,field,row,action,command,value,open,
  }
  el(panel,'p','Simulación · perfiles, normas y cuentas ficticios.','nota37')
 }
+

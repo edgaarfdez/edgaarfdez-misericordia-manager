@@ -41,7 +41,7 @@ import {
 } from "lucide";
 import { balance, CATALOG, CATEGORIES } from "./engine.mjs";
 import { fresh, events, play, verify } from "./simulation.mjs";
-import { commit, recover } from "./store";
+import { commit, recover, copiaGuardada } from "./store";
 import { audio, ring, volumes, adjust } from "./sound";
 import {cargarMundo,marcas} from './nucleo39.mjs'
 const $ = (q) => document.querySelector(q),
@@ -296,8 +296,7 @@ function persistir(){
  try{game?.vida?.instantanea();commit(state,recoverCopia())}catch{saveError()}
 }
 function recoverCopia(){
- const raw=localStorage.getItem('mm.v02.career')
- return raw?JSON.parse(raw):null
+ return copiaGuardada()
 }
 function enter(m,luego) {
  if(!m&&!listo){entrada={luego};carga.classList.add('entra39');progreso(avance);return}   // se entra en cuanto el mundo esté listo

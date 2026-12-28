@@ -85,7 +85,7 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
  ],
  [
   "store.js",
-  "02b7e2366b784682db410f98b18cced827008787"
+  "a28f47c3771f55d411d7034dbc83052fb2d52ed6"
  ],
  [
   "sectores/itinerario.json",
