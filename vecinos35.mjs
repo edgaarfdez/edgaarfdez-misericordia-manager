@@ -1,3 +1,4 @@
+import {recordar,ocio} from './vida391/reglas.mjs'
 import {obstaculos,registrar as incidente,seguimiento,agenda} from './autonomia38.mjs'
 import {peatonal,superficie} from './suelo3612.mjs'
 import {sentido,calzada} from './cruce3611.mjs'
@@ -259,6 +260,8 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993){
     if(plan==='casa'&&n.casa!==q.id)return viaje(n,nodos.get(n.casa),plan)
    }
   }
+  const visita=ocio(n,j,localAbierto)
+  if(visita)return visitar(n,visita.i)
   if(localAbierto.length&&(azar()<.3+(j.santa?.24:0)||n.rol==='cofrade'))return visitar(n,elegir(localAbierto).i)
   if(q.z>450&&j.lluvia<.5&&h>8&&h<21&&n.ultimo!=='terraza'&&n.ultimo!=='banco'&&(azar()<(j.verano?.44:.23)||b?.asiento!=null)){
    if(buscarAsiento(n,b?.asiento!=null?asientos[b.asiento].tipo:n.edad>=66?'banco':'terraza'))return
@@ -279,7 +282,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993){
  }
  function finViaje(n,j,auto){
   n.recientes=[...(n.recientes||[]).slice(-4),n.nodo]
-  metricas.viajes++;n.ultimo=n.actividad;n.v=0
+  recordar(n,tiempo);metricas.viajes++;n.ultimo=n.actividad;n.v=0
   if(n.actividad==='p2'){
    if(auto){auto.pendiente=false;metricas.recogidas++}
    n.dentro='coche';n.estado='Conduciendo';n.medio='Coche';n.fase='libre';return
@@ -579,7 +582,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993){
      if(id===q.id||id===n.atascoAnterior)continue
      const vuelta=red.ruta(id,n.meta)
      if(!vuelta)continue
-     n.atascoAnterior=id;n.ruta=[n.nodo,...vuelta.camino];n.indice=0
+     n.atascoAnterior=id;n.ruta=[n.nodo,...vuelta.camino];n.indice=1
      e.accion='retroceso y enlace';metricas.alternativas++;break
     }
    }

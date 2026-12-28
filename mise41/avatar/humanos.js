@@ -1,3 +1,4 @@
+import {transicion} from '../../vida391/acciones.mjs'
 // Cuerpos con esqueleto para la vista a pie: el jugador (Individuo) y los vecinos cercanos (Multitud).
 // Solo dibuja. Dónde está cada vecino y qué hace lo decide la simulación. Origen: claude/assets/animaciones-humanas y claude/assets/viveiro-humano.
 import * as T from 'three'
@@ -90,17 +91,17 @@ export async function crearVecinos(grupo,max=26){
     else{g.m.estado[i]={...g.m.estado[i],escala,clip:'espera'};tintar(g.m,i,tintes);g.m._pon(g.m.aA,i,'espera',1,az(n.id,8));g.m._pon(g.m.aB,i,'espera',1,az(n.id,8));g.m.aM.setXYZW(i,g.m.t,.001,g.m.t,0);g.m.aM.needsUpdate=true;g.m.estado[i].ini=g.m.t}
     e={i,escala,giro,t:0};g.por.set(n,e)
    }
-   const dg=Math.atan2(Math.sin(giro-e.giro),Math.cos(giro-e.giro));e.giro+=dg*(1-Math.exp(-9*dt))
+   const dg=Math.atan2(Math.sin(giro-e.giro),Math.cos(giro-e.giro));e.giro+=transicion(e,v,dt,dg)
    // en una charla se turnan: quien habla pasa a escuchar cada pocos segundos
    const ronda=Math.floor(hora/6),habla=(n.id+ronda)%2===0
    const clase=t==='nino'?'nino':t.startsWith('mayor')?'mayor':'adulto'
    let clip
    if(n.social){const L=(habla?HABLA:OYE).filter(c=>g.m.h.clips[c]);clip=L[(n.id*7+ronda)%L.length]}
-   else if(v<.12){const L=PARADOS[clase];clip=L[(Math.floor(az(n.id,11)*L.length)+Math.floor(hora/19+az(n.id,13)))%L.length];if(!g.m.h.clips[clip])clip='espera'}
+   else if(!e.marcha){const L=PARADOS[clase];clip=L[(Math.floor(az(n.id,11)*L.length)+Math.floor(hora/19+az(n.id,13)))%L.length];if(!g.m.h.clips[clip])clip='espera'}
    else if(e.clipV&&Math.abs(v-e.vEval)<.14&&e.anda)clip=e.clipV
    else{clip=e.clipV=marchaDe(n,t,g,v,e);e.vEval=v}
-   e.anda=v>=.12&&!n.social
-   const vel=g.R.fichas[clip].velocidad_m_s,ritmo=vel?Math.min(1.45,Math.max(.62,v/(vel*e.escala))):1
+   e.anda=e.marcha&&!n.social
+   const vel=g.R.fichas[clip].velocidad_m_s,ritmo=vel?Math.min(1.45,Math.max(.3,v/(vel*e.escala))):1
    e.t-=dt
    if(clip!==g.m.estado[e.i].clip||Math.abs(ritmo-(e.r||1))>.14&&e.t<=0){g.m.cambia(e.i,clip,{ritmo,fundido:.3});e.r=ritmo;e.t=.4}
    g.m.lleva(e.i,p.x,p.y,p.z,e.giro,e.escala);e.m=marca;g.m.malla.userData.ids35[e.i]=n

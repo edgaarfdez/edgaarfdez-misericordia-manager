@@ -1,3 +1,4 @@
+import {expedicion} from './vida391/reglas.mjs'
 import {suavizar} from './muelle3612.mjs'
 
 // Servicio circular ficticio. La parada provisional está en el vial exterior.
@@ -44,6 +45,8 @@ export function linea(suelo,copia){
  situar()
  function paso(dt,h,autos,peatones,corte,limite=Infinity){
   const a=bus
+  if(h<a.horaAnterior)a.ultimaSalida=null
+  a.horaAnterior=h
   a.tiempo+=dt
   a.darsena=a.estado==='Cabecera'?'L1 exterior':a.estado==='Parada'?'Muelle':null
   const terminal=a.estado==='Cabecera'
@@ -67,7 +70,7 @@ export function linea(suelo,copia){
    if(caminando)situar()
   }
   if(terminal||a.estado==='Parada'){
-   const horario=h>=7&&h<21&&Math.floor(h)%2===1&&h%1<.5
+   const turno=expedicion(h),horario=turno!==null&&turno!==a.ultimaSalida
    a.espera=Math.max(0,a.espera-dt)
    if(terminal&&!viajeros.some(n=>n.dentro&&n.origen===1||n.estado==='Bajando'||n.estado==='Subiendo'||n.dentro&&n.origen===0)&&(!horario||a.espera>0||viajeros.some(n=>n.acceso>0))){
     a.puerta=Math.max(0,a.puerta-dt*.75);return
@@ -81,7 +84,7 @@ export function linea(suelo,copia){
    if(n){
     const baja=n.estado==='Bajando'
     n.v=1;n.avance+=dt*(baja?-.52:.52)
-    if(!baja)n.estado='Subiendo'
+    if(!baja){if(terminal&&turno!==null)a.ultimaSalida=turno;n.estado='Subiendo'}
     if(n.avance<=0){n.avance=0;n.estado=terminal?'Salida de la estación':'Esperando transporte';n.destino=terminal?'Estación':'Muelle';n.v=0}
     if(n.avance>=2){n.dentro=true;n.avance=2;n.estado='A bordo';n.v=0;a.subidas++}
    }else if(ocupacion>=a.capacidad||!viajeros.some(n=>!n.dentro&&n.origen===+!terminal))a.estado='Cerrando'
@@ -95,7 +98,7 @@ export function linea(suelo,copia){
    a.volante=Math.atan(3.6*curva)
    let libre=Math.max(0,Math.min(fin,limite)-a.s)
    for(const b of [...autos,...peatones]){
-    const r=b.p||b.punto
+    const r=b.p||b.punto||b.a?.punto
     if(!r||b===a||Math.hypot(p.x-r.x,p.z-r.z)>23)continue
     for(let d=0;d<18;d+=1){
      const x=en(a.s+d)
