@@ -1,3 +1,13 @@
+# Cimientos · riesgos abiertos · 28/12/2026
+
+- Sin certificación de 60/120 FPS, entrada en menos de dos segundos, VRAM, estabilidad de larga duración o compatibilidad física macOS/Windows. Hay picos de tiempo en desplazamiento. Dos cierres de pestaña en pruebas concurrentes de Chromium por software, causa sin aislar. Revisar [mediciones](docs-0391/RESULTADOS.md).
+- Las manzanas aún se construyen en el hilo principal. La cota real se verifica en el barrido del paso cada 25 cm. El test no modela todos los obstáculos dinámicos ni el balanceo de un trono.
+- La cifra de mallas en cámara es una estimación por frustum. Las celdas se asignan por el centro de sectores activos. JS heap y consultas GPU dependen del navegador. La ruta fija poses, no el estado de cada ciudadano.
+- Los 25 IDs del atlas sin huella en city.json necesitan cruce con los módulos específicos antes de exportar una escena completa. El formato de intercambio es experimental.
+- El respaldo histórico con fotografías está referenciado en un repositorio público. Mantener sin redistribuir y revisar permisos con Edgar. El ejecutable de esta rama se genera desde fuentes. No utilizar el HTML 0.39.0 de la raíz para validar Cimientos.
+
+---
+
 # Limitaciones de la 0.39.0-alpha.1
 
 Ver «Errores y límites conocidos» en `docs-0390/CONTINUIDAD.md`.

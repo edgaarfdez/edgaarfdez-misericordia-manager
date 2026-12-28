@@ -1,3 +1,11 @@
+# Misericordia Manager 0.39.1 experimental
+
+Rama de integración de Cimientos. Para probar esta versión ejecutar `npm ci` y `node build.mjs Misericordia-0391.html` desde la raíz con Node 24. Abrir **Misericordia-0391.html**. La compilación histórica Misericordia.html corresponde a 0.39.0. Ver [informe y controles](docs-0391/INFORME.md), [pruebas](docs-0391/RESULTADOS.md) e [intercambio](docs-0391/INTERCAMBIO.md).
+
+## Documentación histórica
+
+---
+
 # Misericordia Manager 0.34.0 · Viveiro Vivo
 
 Descarga `Misericordia.html` y ábrelo en Chrome con WebGL 2. El reloj abre las opciones de clima, lugares y diagnóstico del tráfico. En **Cofradías** puedes seguir el ensayo autónomo del Rosario. En **Presidente** puedes caminar o correr por la red de Viveiro.
