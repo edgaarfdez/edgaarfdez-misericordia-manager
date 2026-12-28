@@ -591,6 +591,7 @@ export function* urbanPorPasos(scene) {
     let paso;do paso=obra.union.next();while(!paso.done&&performance.now()<plazo)
     if(!paso.done)return null
     obras.delete(id)
+    obra=null // No conservar partes ni volver a ejecutar un generador agotado.
     return paso.value
   }
   // Une los edificios de la manzana, los reparte por cajas y compacta: todo en pasos de 1–3 ms
@@ -601,6 +602,7 @@ export function* urbanPorPasos(scene) {
       for(const q of partes){v.set(q.attributes[k].array,o);o+=q.attributes[k].array.length}
       g.setAttribute(k,new T.BufferAttribute(v,a.itemSize,a.normalized));yield
     }
+    partes.length=0 // Los atributos ya pertenecen al búfer unido.
     const m=new T.Mesh(g,compartido38());m.userData.contexto='edificio';m.castShadow=m.receiveShadow=true;m.userData.altimetria=true
     if(!total)g.setAttribute('position',new T.Float32BufferAttribute([],3))
     if(total>1800)yield* sectorizarPorPasos(m,14)
@@ -609,7 +611,7 @@ export function* urbanPorPasos(scene) {
   function retirar(key,m){
     scene.remove(m)
     reserva.set(key+':'+m.userData.fine,m)
-    if(reserva.size>(api.ajustes?.reserva??12)){
+    while(reserva.size>Math.max(0,api.ajustes?.reserva??12)){
       const [id,viejo]=reserva.entries().next().value
       reserva.delete(id)
       viejo.geometry.dispose()
@@ -727,6 +729,7 @@ export function* urbanPorPasos(scene) {
     const r=Math.hypot(rumboX,rumboZ),px=x+(r>.004?rumboX/r*45:0),pz=z+(r>.004?rumboZ/r*45:0)
     const orden=A?.progresivo?tiles.__lista??=[...tiles]:tiles
     if(A?.progresivo){for(const [k,t] of orden)t.turno=Math.hypot(t.x-px,t.z-pz)+(active.has(k)?1e4:0);orden.sort((p,q)=>p[1].turno-q[1].turno)}
+    const cerca = A?.fino ? A.fino[0] >= 1e4 ? [165, 240] : A.fino[0] < 100 ? null : [A.fino[0] * .4, A.fino[1] * .42] : level ? [80, 110] : null
     const mejoras=[];let enCola=0
     const vestido=(m,t,fine)=>{if(fine&&((t.z>550&&t.x> -72&&t.x<270)||(t.x>70&&t.x<275&&t.z<120)))dress(m);if(fine)pizarra(m);m.userData.fine=fine;return m}
     const poner=(key,m)=>{const old=active.get(key);if(old)retirar(key,old);scene.add(m);active.set(key,m);changed=true}
@@ -735,7 +738,6 @@ export function* urbanPorPasos(scene) {
         old = active.get(key),
         medio = A?.fino ? dist < A.fino[0] + (old?.userData.fine ? 30 : 0) && v < A.fino[1] + (old?.userData.fine ? 25 : 0) : dist < (level ? 118 : 85) + (old?.userData.fine ? 30 : 0) && v < (level ? 190 : 115) + (old?.userData.fine ? 25 : 0) + (level && dist<95 ? (95-dist)*.72 : 0),
         // Tercer nivel: volumen completo (huecos rehundidos, galerías, forja, aleros) solo en las manzanas próximas.
-        cerca = A?.fino ? A.fino[0] >= 1e4 ? [165, 240] : A.fino[0] < 100 ? null : [A.fino[0] * .4, A.fino[1] * .42] : level ? [80, 110] : null,
         hist = old?.userData.fine === 2,
         fine = !medio ? 0 : cerca && dist < cerca[0] + (hist ? 22 : 0) && v < cerca[1] + (hist ? 18 : 0) ? 2 : 1;
       if (dist > 135 + radius + (old ? 26 : 0)) {

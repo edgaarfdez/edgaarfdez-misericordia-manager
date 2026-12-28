@@ -1,5 +1,17 @@
 [
 [
+"    return {vistos,descartados,celda:celda(now.x,now.z),celdas:c.size,cuadriculas:[...c].sort(),precarga:city.enCola??0,tareas,hercios:cadencia.hercios,limite:lim,objetivo:cadencia.objetivo(lim),energia:cadencia.energia,\n",
+"    return {vistos,descartados,celda:celda(now.x,now.z),celdas:c.size,precarga:city.enCola??0,tareas,hercios:cadencia.hercios,limite:lim,objetivo:cadencia.objetivo(lim),energia:cadencia.energia,\n"
+],
+[
+"      pendiente:city.pendiente,niveles:cuentaNiveles,rutas:peticiones.rutas,colision:tercera?.activa?tercera.col.datos().triangulos:0,perfil:(mode==='auto'?'automático · ':'')+grafico.ajustes.q,escala:grafico.ajustes.adaptable?grafico.escala:1,...censo39(),vehiculosActivos:0,vecinos:0,fuera:0,vehiculos:0,esqueleto:tercera?.activa?tercera.vecinos?.total??0:0,...n}\n",
+"      pendiente:city.pendiente,niveles:cuentaNiveles,rutas:peticiones.rutas,colision:tercera?.activa?tercera.col.datos().triangulos:0,perfil:(mode==='auto'?'automático · ':'')+grafico.ajustes.q,escala:grafico.ajustes.adaptable?grafico.escala:1,...censo39(),vecinos:0,fuera:0,vehiculos:0,esqueleto:tercera?.activa?tercera.vecinos?.total??0:0,...n}\n"
+],
+[
+"    },\n    recorrer(x,z){\n      const pose={x,z,y:transitable(x,z).y+1.5}\n      Object.assign(goal,pose);Object.assign(now,pose);wake()\n",
+""
+],
+[
 "import {AJUSTES} from './grafico/presets.mjs'\n",
 ""
 ],

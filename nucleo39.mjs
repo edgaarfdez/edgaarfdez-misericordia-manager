@@ -9,6 +9,20 @@ import {gunzipSync} from 'fflate'
 export const INMEDIATOS=['mapas','terreno','flota43']
 const raiz=typeof document==='undefined'?null:document.documentElement
 export const marcas={inicio:typeof performance==='undefined'?0:performance.now()}
+medidor.M.carga=marcas
+medidor.M.errores=[]
+medidor.M.largas=[]
+if(raiz){
+ const anotar=(lista,dato)=>{if(lista.length>=64)lista.shift();lista.push(dato)}
+ for(const tipo of ['error','unhandledrejection'])window.addEventListener(tipo,e=>{
+  // Sin volcar mensajes, rutas, estado de juego ni datos personales.
+  const nombre=e.error?.name??e.reason?.name
+  anotar(medidor.M.errores,{tipo,t:performance.now(),clase:['TypeError','RangeError','SyntaxError','ReferenceError'].includes(nombre)?nombre:'Error',linea:e.lineno??null})
+ })
+ if(globalThis.PerformanceObserver?.supportedEntryTypes?.includes('longtask')){
+  new PerformanceObserver(l=>{for(const e of l.getEntries())anotar(medidor.M.largas,{t:e.startTime,ms:e.duration})}).observe({type:'longtask',buffered:true})
+ }
+}
 const espera=ms=>new Promise(r=>setTimeout(r,ms))
 const listos=new Map(),tareas=new Map()
 // Un bloque está completo cuando el analizador ya ha pasado al siguiente nodo o el documento ha terminado
@@ -45,8 +59,13 @@ export function cargarMundo(avisa=()=>{}){
   const codigo=leer('mundo')
   await Promise.all(INMEDIATOS.map(async id=>{listos.set(id,await leer(id));soltar(id)}));avisa(.4)
   const url=URL.createObjectURL(new Blob([await codigo],{type:'text/javascript'}));soltar('mundo');marcas.leido=performance.now();avisa(.7)
-  await new Promise((ok,mal)=>{const s=document.createElement('script');s.src=url;s.async=true;s.onload=ok;s.onerror=()=>mal(Error('No se pudo ejecutar el mundo'));document.head.append(s)})
-  URL.revokeObjectURL(url);marcas.ejecutado=performance.now();avisa(1)
+  const s=document.createElement('script')
+  try{
+   await new Promise((ok,mal)=>{s.src=url;s.async=true;s.onload=ok;s.onerror=()=>mal(Error('No se pudo ejecutar el mundo'));document.head.append(s)})
+  }finally{
+   s.remove();URL.revokeObjectURL(url);listos.clear()
+  }
+  marcas.ejecutado=performance.now();avisa(1)
   if(!nucleo.mundo)throw Error('El mundo no se ha registrado')
   return nucleo.mundo
  })()

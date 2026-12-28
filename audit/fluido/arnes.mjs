@@ -34,7 +34,10 @@ export async function abrir(html,{q='high',dibujo=false,ancho=1600,alto=900,hash
  },{q,dibujo,prefs})
  const t0=Date.now();await p.goto('file://'+path.resolve(html)+'#'+hash)
  // Desde la 0.39 el mundo se levanta por pasos detrás del menú: se espera a que esté listo antes de entrar
- await p.waitForFunction("(d=>!d.mundo||d.mundo==='listo')(document.documentElement.dataset)&&document.querySelector('[data-id=new]')",null,{polling:100})
+ await p.waitForFunction("(d=>!d.mundo||d.mundo==='error'||d.mundo==='listo')(document.documentElement.dataset)&&document.querySelector('[data-id=new]')",null,{polling:100})
+ if(await p.evaluate(()=>document.documentElement.dataset.mundo==='error')){
+  await b.close();throw Error('Falló la carga de Viveiro: '+errores.join(' | '))
+ }
  await p.evaluate("pintar(1,50);pulsar('new');pulsar('skip')")
  // Nombra cada pasada según el destino para saber de dónde salen las llamadas
  await p.evaluate(()=>{const r=__cap.renderer,o=r.render.bind(r),sh=r.shadowMap.render

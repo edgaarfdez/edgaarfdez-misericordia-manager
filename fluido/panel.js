@@ -13,7 +13,7 @@ export function crearPanel(leer,{alCambiar}={}){
   const b=k=>caja.querySelector('[data-id="'+k+'"]');boton=b('grabar')
   boton.onclick=()=>{if(M.registro){M.fin_registro=M.registro;M.registro=null;boton.textContent='Grabar'}else{M.registro=[];boton.textContent='Parar'}}
   const datos=()=>M.registro?.length?M.registro:M.fin_registro??[]
-  b('json').onclick=()=>bajar('rendimiento.json',JSON.stringify({version:document.title,fecha:new Date().toISOString(),equipo:leer().equipo,estado:{...leer(),equipo:undefined},incidencias:M.incidencias,resumen:resumen(datos().length?datos().map(l=>l[1]):serie(M.anillo)),columnas:COLUMNAS,fotogramas:datos()}),'application/json')
+  b('json').onclick=()=>bajar('rendimiento.json',JSON.stringify({version:document.title,fecha:new Date().toISOString(),equipo:leer().equipo,estado:{...leer(),equipo:undefined},cargaMs:M.carga,errores:M.errores,tareasLargas:M.largas,incidencias:M.incidencias,resumen:resumen(datos().length?datos().map(l=>l[1]):serie(M.anillo)),columnas:COLUMNAS,fotogramas:datos()}),'application/json')
   b('csv').onclick=()=>bajar('rendimiento.csv',aCSV(datos()),'text/csv')
   b('cerrar').onclick=()=>api.mostrar(false)
  }

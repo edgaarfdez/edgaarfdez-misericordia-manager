@@ -13,6 +13,8 @@ export const cuentaSectores={llamadas:0,tramos:0}
 // Sustituye drawElements en este contexto: si hay tramos pendientes y coinciden con lo pedido, los dibuja en una orden.
 export function instalarTramos(renderer){
  const gl=renderer.getContext();if(instalados.has(gl))return;instalados.add(gl)
+ let ext=gl.getExtension('WEBGL_multi_draw')
+ gl.canvas?.addEventListener?.('webglcontextrestored',()=>{ext=gl.getExtension('WEBGL_multi_draw')})
  const nativo=gl.drawElements.bind(gl)
  gl.drawElements=(modo,n,tipo,desde)=>{
   const p=pendiente;pendiente=null
@@ -20,7 +22,7 @@ export function instalarTramos(renderer){
   if(!p.n)return
   cuentaSectores.llamadas++;cuentaSectores.tramos+=p.n
   if(p.n===1)return nativo(modo,p.cuantos[0],tipo,p.inicios[0])
-  const ext=gl.getExtension('WEBGL_multi_draw')
+
   if(ext)ext.multiDrawElementsWEBGL(modo,p.cuantos,0,tipo,p.inicios,0,p.n)
   else for(let i=0;i<p.n;i++)nativo(modo,p.cuantos[i],tipo,p.inicios[i])
  }
@@ -57,8 +59,16 @@ function preparar(m,g,p,orden){
  m.userData.sectores=orden             // [{bounds,inicio,cuenta}]: colisión a escala humana y selección por rayo
  const F=new Float32Array(K*6);orden.forEach(({bounds:{min:a,max:b}},i)=>F.set([a.x,a.y,a.z,b.x,b.y,b.z],i*6))
  const lista={inicios:new Int32Array(K),cuantos:new Int32Array(K),n:0,total:0},dist=new Uint8Array(K),prof=new Float32Array(K),crudo=new Uint16Array(K),turno=new Uint16Array(K)
+ // Por malla, la selección depende solo de la matriz combinada y del orden de dibujo.
+ const anterior=new T.Matrix4()
+ let ultimoOrden=null
  function elegir(camara,cerca){
-  matriz.multiplyMatrices(camara.projectionMatrix,camara.matrixWorldInverse).multiply(m.matrixWorld);frustum.setFromProjectionMatrix(matriz)
+  matriz.multiplyMatrices(camara.projectionMatrix,camara.matrixWorldInverse).multiply(m.matrixWorld)
+  if(cerca===ultimoOrden&&matriz.equals(anterior)){
+   g.setDrawRange(0,lista.total);pendiente=lista;return
+  }
+  anterior.copy(matriz);ultimoOrden=cerca
+  frustum.setFromProjectionMatrix(matriz)
   let n=0
   // De cerca a lejos: por distancia en perspectiva y por profundidad en isométrica, en 32 tandas
   let ux=0,uy=0,uz=0,base=0,paso=.125

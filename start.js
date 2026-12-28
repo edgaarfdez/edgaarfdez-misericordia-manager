@@ -276,6 +276,7 @@ function mark() {
   pin.onclick = () => open(prefs.markers === "assets" ? "assets" : "place");
 }
 function actualizarPerfil(cambio){
+  if(M.prueba)return false
   const next={...state,presidente:{...state.presidente,...cambio}}
   try{commit(next,state);state=next;return true}catch{saveError();return false}
 }
@@ -293,7 +294,7 @@ addEventListener('pagehide',()=>{game?.vida?.guardarPos();persistir()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden){game?.vida?.guardarPos();persistir()}})
 function persistir(){
  if(!state||home||M.prueba)return   // la prueba de rendimiento mueve el reloj y al presidente: no debe quedar guardada
- try{game?.vida?.instantanea();commit(state,recoverCopia())}catch{saveError()}
+ try{game?.vida?.instantanea();commit(state,recoverCopia());return true}catch{saveError();return false}
 }
 function recoverCopia(){
  return copiaGuardada()
@@ -338,7 +339,7 @@ function draw() {
     menu.replaceChildren();
     let brand = el(menu, "div", null, "brand");
     el(brand,'i',null,'escudo34');
-    el(brand, "span", "Viveiro    /    Galicia    ·    0.39.0 α");
+    el(brand, "span", "Viveiro    /    Galicia    ·    0.39.1 experimental");
     let logo = el(menu, "h1", "Misericordia");
     el(logo, "span", "Manager");
     const options = {
@@ -486,6 +487,7 @@ function saveError() {
   );
 }
 function command(c) {
+  if(M.prueba)return
   let next;
   try {
     game.vida?.instantanea();next = play(state, c);
@@ -979,7 +981,8 @@ function open(id) {
         "bench",
       );
       action(t('Panel de rendimiento (F3)','Panel de rendemento (F3)'),()=>{close();game.rendimiento.panel.mostrar()},'panelFluido')
-      action(t('Prueba de rendimiento · unos 4 minutos','Proba de rendemento · uns 4 minutos'),()=>{persistir();close();game.rendimiento.probar()},'pruebaFluido')
+      action(t('Capilla → Puente → Carlos V · 30 s','Capela → Ponte → Carlos V · 30 s'),()=>{if(!persistir())return;close();game.rendimiento.probar({ruta:true})},'ruta391')
+      action(t('Prueba de rendimiento · unos 4 minutos','Proba de rendemento · uns 4 minutos'),()=>{if(!persistir())return;close();game.rendimiento.probar()},'pruebaFluido')
 
       action(
         game.testing

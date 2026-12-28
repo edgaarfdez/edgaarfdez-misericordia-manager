@@ -22,7 +22,8 @@ export function resumen(l){
  const n=l.length;if(!n)return null
  const o=Float64Array.from(l).sort(),q=f=>o[Math.min(n-1,Math.floor(f*n))],peor=f=>{const k=Math.max(1,Math.round(n*f));let s=0;for(let i=n-k;i<n;i++)s+=o[i];return 1000*k/s}
  let s=0;for(const v of o)s+=v
- return {muestras:n,fps:+(1000*n/s).toFixed(1),bajo1:n>=100?+peor(.01).toFixed(1):null,bajo01:n>=1000?+peor(.001).toFixed(1):null,media:+(s/n).toFixed(2),p50:+q(.5).toFixed(2),p95:+q(.95).toFixed(2),p99:+q(.99).toFixed(2),max:+o[n-1].toFixed(2),tirones:l.reduce((a,v)=>a+(v>50),0)}
+ const hz=f=>o[Math.max(0,n-1-Math.floor(n*f))]>0?+(1000/o[Math.max(0,n-1-Math.floor(n*f))]).toFixed(2):null
+ return {muestras:n,fpsP1:hz(.01),fpsP5:hz(.05),fpsP50:hz(.5),fpsP95:hz(.95),fps:+(1000*n/s).toFixed(1),bajo1:n>=100?+peor(.01).toFixed(1):null,bajo01:n>=1000?+peor(.001).toFixed(1):null,media:+(s/n).toFixed(2),p50:+q(.5).toFixed(2),p95:+q(.95).toFixed(2),p99:+q(.99).toFixed(2),max:+o[n-1].toFixed(2),tirones:l.reduce((a,v)=>a+(v>50),0)}
 }
 // Tiempo de GPU con EXT_disjoint_timer_query_webgl2 (Chrome y Edge de escritorio). Sin extensión devuelve null: no se inventa.
 export function relojGPU(gl){

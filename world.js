@@ -966,14 +966,14 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     const c=new Set();for(const [k] of city.active){const [i,j]=k.split(',').map(Number),q=celda(i*72+36,j*72+36);if(q)c.add(q)}
     const j=tercera?.jugador,k=tercera?.cuerpo,tareas=[city.pendiente&&'manzanas',capillaPedida&&!sincronizarCapilla.listo&&!sincronizarCapilla.fallo&&'capilla',tercera?.activa&&!j&&'cuerpos'].filter(Boolean).join(', ')
     const lim=cadencia.limite({foco:document.hasFocus(),pie:!!tercera?.activa})
-    return {vistos,descartados,celda:celda(now.x,now.z),celdas:c.size,precarga:city.enCola??0,tareas,hercios:cadencia.hercios,limite:lim,objetivo:cadencia.objetivo(lim),energia:cadencia.energia,
+    return {vistos,descartados,celda:celda(now.x,now.z),celdas:c.size,cuadriculas:[...c].sort(),precarga:city.enCola??0,tareas,hercios:cadencia.hercios,limite:lim,objetivo:cadencia.objetivo(lim),energia:cadencia.energia,
       animacion:j&&tercera.activa?(j.w>.5?'marcha '+j.mezcla39.map(([e,w])=>e.nombre+' '+Math.round(w*100)+'%').join(' + '):j.nombre)+(k.capas?.length?' · '+k.capas.join(', '):''):'vista de gestión'}
   }
   function leer41(){
     const n=peaton?.datosFluido?.()??{}
     return {equipo:{grafica:gpuName,nucleos:navigator.hardwareConcurrency,pantalla:screen.width+'×'+screen.height+' ×'+devicePixelRatio,lienzo:canvas.width+'×'+canvas.height,navegador:navigator.userAgent,gpuMedible:cronoGPU.hay},
       geometrias:renderer.info.memory.geometries,texturas:renderer.info.memory.textures,programas:renderer.info.programs?.length??0,memoria:performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null,
-      pendiente:city.pendiente,niveles:cuentaNiveles,rutas:peticiones.rutas,colision:tercera?.activa?tercera.col.datos().triangulos:0,perfil:(mode==='auto'?'automático · ':'')+grafico.ajustes.q,escala:grafico.ajustes.adaptable?grafico.escala:1,...censo39(),vecinos:0,fuera:0,vehiculos:0,esqueleto:tercera?.activa?tercera.vecinos?.total??0:0,...n}
+      pendiente:city.pendiente,niveles:cuentaNiveles,rutas:peticiones.rutas,colision:tercera?.activa?tercera.col.datos().triangulos:0,perfil:(mode==='auto'?'automático · ':'')+grafico.ajustes.q,escala:grafico.ajustes.adaptable?grafico.escala:1,...censo39(),vehiculosActivos:0,vecinos:0,fuera:0,vehiculos:0,esqueleto:tercera?.activa?tercera.vecinos?.total??0:0,...n}
   }
   const panel=crearPanel(leer41,{alCambiar:wake})
   const probar=crearPrueba({leer:leer41,despertar:wake,pendiente:()=>city.pendiente,
@@ -982,6 +982,10 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
       const c=opc41.estado?.().ciudad;if(c){c.min=min;c.clima=clima;c.vel=1}
       if(modo==='iso'){if(modoCamara==='tercera'){salir41();if(tercera?.activa)await new Promise(r=>setTimeout(r,1300))}Object.assign(goal,{x:l.x,z:l.z,a:l.a,elev:l.elev,v:l.v,y:transitable(l.x,l.z).y+1.5});Object.assign(now,goal);grafico.ensuciar();wake()}
       else{if(modoCamara!=='tercera')entrar41();for(let i=0;i<80&&!tercera.listo;i++)await new Promise(r=>setTimeout(r,100));const [x,z,yaw]=l.pie;tercera.poner({x,z,yaw,pitch:.16,giro:yaw+Math.PI,dist:3.6})}
+    },
+    recorrer(x,z){
+      const pose={x,z,y:transitable(x,z).y+1.5}
+      Object.assign(goal,pose);Object.assign(now,pose);wake()
     },
     mover(modo,l,f,via){
       if(modo==='iso'){goal.a=l.a+f*1.2}
