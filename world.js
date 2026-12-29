@@ -398,7 +398,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     if(inside||smWalk)view(false)
     roofs.cerrarTodo();stop()
     const grupo41=libreta41??=(()=>{const g=new T.Group();g.name='Exploracion41';g.userData.noColision=true;scene.add(g);return g})()
-    tercera??=crearTercera({canvas,scene,wake,transitable,grupo:grupo41,t:opc41.t,puntos:puntos41,prefs:opc41.config||{},vida:()=>peaton,textos:lugar41,
+    tercera??=crearTercera({capilla:sincronizarCapilla,canvas,scene,wake,transitable,grupo:grupo41,t:opc41.t,puntos:puntos41,prefs:opc41.config||{},vida:()=>peaton,textos:lugar41,
       alSalir:()=>{camara41('iso')},
       alAccion:q=>{if(q.tipo==='persona')opc41.contacto?.('persona',q.n);else if(q.p.accion)opc41.abrir?.(q.p.accion);else opc41.noticia?.(opc41.t(...q.p.aviso))}})
     const iso={...now}
@@ -649,7 +649,9 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     consecutive = dirty;
     fill.intensity=walk?(night?9:24):0;fill.distance=14
     alumbrar(lamparas[0],glow);alumbrar(lamparas[1],walk?fill:altarLight)
-    if(walk){
+    if(tercera?.modo==="si"&&tercera.interior393(renderer,dt,aspect)){
+      M.marca("dibujo")
+    }else if(walk){
       groups.ArcoEntrada.visible=groups.ArcoAltar.visible=true
       eye.aspect=aspect
       eye.fov=Math.min(94,goal.v*2.7*Math.max(1,Math.min(1.38,1/aspect)))

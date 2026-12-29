@@ -1,7 +1,9 @@
 // Rótulos de los comercios documentados en OpenStreetMap (© colaboradores de OpenStreetMap, ODbL).
 // Una sola malla y una sola textura para toda la villa. Letra genérica: no se reproducen logotipos ni marcas gráficas.
 import * as T from 'three'
-import comercios from './comercios39.json'
+import originales from './comercios39.json' with {type:'json'}
+import {locales} from './mundo393/lugares.mjs'
+const comercios=originales.map((c,i)=>[locales[i].nombre,...c.slice(1)])
 import letreros40 from './real/letreros40.json'   // rótulos genéricos de estación y supermercado: [fondo, tinta, letra] en la última columna
 import {U} from './grafico/comun.js'
 const COL=4,ALTO=48,ANCHO=512,TINTAS=[['#23282b','#f1ece0'],['#efe9da','#3a2f28'],['#4a1f24','#f0dfc0'],['#1f3a35','#ece6d4'],['#6b4a30','#f5ead2'],['#2a3550','#eef0ee'],['#dcd6c6','#22384a']]

@@ -1,0 +1,296 @@
+import {objeto,urbano} from './objetos.mjs'
+import {paradas} from '../linea3612.mjs'
+import {iniciar,empezar,tareas,usar,efecto,ritmo} from './vida.mjs'
+import {precios,oferta,caja,comprar,trabajar,euros} from './negocios.mjs'
+import {opciones,tratar} from './social.mjs'
+import {vinculo} from '../relaciones3611.mjs'
+const clientes=j=>[6,12].filter(f=>(j.min+f)%14>.06&&(j.min+f)%14<13.94).length
+import {destinos,acceso,horarios} from './lugares.mjs'
+import {sala,puerta} from './salas.js'
+import {jornada,formato} from '../ciudad34.mjs'
+const distancia=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
+export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,gesto,viajar,sentar}){
+ const v=vida(),{estado,gente,red,trafico,persistir,noticia}=v.contexto,u=v.personal.u
+ const m=iniciar(u),lista=destinos(puntos,gente.viviendas,u),porId=id=>lista.find(l=>l.id===id)
+ const portal=puerta();grupo.add(portal.g);portal.g.visible=false
+ const velo=document.createElement('div');velo.style='position:fixed;inset:0;background:#161c20;pointer-events:none;opacity:0;z-index:45';ui.append(velo)
+ let dentro=null,cerca=null,t=0,cambio=null,abriendo=false,activo=false
+ const fechaCorta=new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',timeZone:'UTC'})
+ let actual,fechaAnterior,fechaTexto
+ function reloj(){
+  const s=estado()
+  if(!actual||actual.min!==s.ciudad.min||actual.week!==s.week||actual.year!==s.year)
+   actual={min:s.ciudad.min,week:s.week,year:s.year,j:jornada(s)}
+  return actual.j
+ }
+ function transicion(fn){
+  if(cambio)return
+  suelta();t=0;cambio=fn;gesto(dentro?'cerrar_puerta':'abrir_puerta_empujar')
+ }
+ async function entrar(l,restaurar=false){
+  if(abriendo||cambio||dentro)return
+  const motivo=acceso(l,reloj(),u)
+  if(motivo&&!restaurar)return noticia(motivo)
+  if(l.uso==='capilla'&&!capilla.listo){
+   abriendo=true;noticia('Preparando la capilla…')
+   const ok=await capilla.precargar(true);abriendo=false
+   if(!activo)return
+   if(!ok){m.interior=m.pos=null;return noticia('No se pudo abrir la capilla')}
+  }
+  const montar=()=>{
+   m.interior=l.id
+   m.parada=l.id
+   if(!restaurar){m.pos=null;caja(u,l,reloj()).visitas++}
+   dentro=sala(l,capilla.fase4,m);portal.g.visible=false
+   v.situar41(pos,0,0);persistir()
+  }
+  if(restaurar)montar();else transicion(montar)
+ }
+ function salir(){
+  if(!dentro||cambio||m.actividad)return
+  cerrar()
+  transicion(()=>{dentro.destruir();dentro=null;m.interior=m.pos=null;persistir()})
+ }
+ function buscar(){
+  const j=reloj()
+  if(abriendo)return {titulo:'Preparando la capilla…',fn:()=>{}}
+  if(m.actividad)return {titulo:'Interrumpir · '+tareas[m.actividad.id][0],fn:cancelar}
+  if(dentro){
+   lugar.textContent=dentro.l.nombre
+   return interior(dentro,j)
+  }
+  let l,d=Infinity
+  for(const a of lista){
+   const r=distancia(pos,a)
+   if(r<a.radio&&r<d&&(a.uso!=='privado'||!l)){l=a;d=r}
+  }
+  const elegido=porId(m.parada)
+  if(elegido){
+   const q=destino(elegido)
+   if(q&&distancia(q,pos)<1.9)l=elegido
+   else m.parada=null
+  }
+  portal.g.visible=!!l&&distancia(pos,l)<4
+  if(l){
+   const nx=l.nx??0,nz=l.nz??1
+   portal.g.position.set(l.x-nx*.54,pos.y,l.uso==='capilla'?9.72:l.z-nz*.54)
+   portal.g.rotation.y=Math.atan2(nx,nz)
+   const falta=acceso(l,j,u)
+   portal.hoja.children[1].material.emissive.setHex(!falta&&j.luz<.4?0x9a652e:0)
+   return {titulo:(falta?falta+' · ':'Entrar · ')+l.nombre,fn:()=>entrar(l)}
+  }
+  return exterior(j)
+ }
+ const calles=urbano(puntos,bancos,paradas)
+ calles.push({id:'fuente',nombre:'Beber en la fuente',x:-102.18,z:491.14,radio:2})
+ const hud=document.createElement('button'),panel=document.createElement('section'),volver=document.createElement('button')
+ hud.className='reloj393';panel.className='ficha393';volver.className='salir393'
+ panel.hidden=volver.hidden=true;volver.textContent='Q · Salir'
+ panel.setAttribute('aria-label','Vida libre');ui.append(hud,panel,volver)
+ const crear=(tag,txt,fn)=>{
+  const e=document.createElement(tag);e.textContent=txt;panel.append(e)
+  if(fn)e.onclick=()=>{fn();persistir()}
+  return e
+ }
+ const boton=(txt,fn)=>crear('button',txt,fn),texto=txt=>crear('p',txt)
+ function cerrar(){panel.hidden=true;panel.replaceChildren()}
+ function abrir(nombre){
+  document.exitPointerLock?.();suelta();panel.replaceChildren();panel.hidden=false
+  boton('Cerrar ×',cerrar).className='cerrar393';crear('h2',nombre)
+ }
+ function comenzar(id){
+  const error=empezar(u,id)
+  if(error)return noticia(error)
+  gesto(tareas[id][3]);cerrar();persistir()
+ }
+ function consumir(id){
+  if(usar(u,id)){gesto(['Agua','Café'].includes(id)?'beber_de_pie':id==='Jabón'?'abrir_llave':id==='Revista'?'coger_estante':'comer_de_pie');noticia(id+' · usado');cerrar();persistir()}
+ }
+ function mochila(){
+  abrir('Inventario')
+  texto('Despensa · '+u.provisiones+' provisiones')
+  for(const [id,n] of Object.entries(m.bolsa))if(n){
+   if(id==='Envase')texto(n+' envases para reciclar')
+   else boton('Usar '+id+' × '+n,()=>consumir(id))
+  }
+  if(u.bolsa)boton('Comer una ración × '+u.bolsa,()=>{u.bolsa--;efecto(u,{Saciedad:36});gesto('comer_de_pie');cerrar()})
+  boton('Mi vida',resumen)
+ }
+ function planes(){
+  abrir('Agenda')
+  if(m.actividad)texto(tareas[m.actividad.id][0]+' · '+Math.ceil(m.actividad.resto)+' min')
+  for(const [i,p] of m.planes.entries())boton(p.nombre+' · '+Math.max(0,Math.ceil(p.fin-gente.reloj))+' min · quitar',()=>{m.planes.splice(i,1);planes()})
+  if(m.planes.length<12)for(const nombre of ['Comer','Visitar la capilla','Descansar','Ir a trabajar'])boton('+ '+nombre+' en 30 min',()=>{m.planes.push({nombre,fin:gente.reloj+30});planes()})
+  crear('h3','Hoy en Viveiro')
+  for(const a of reloj().agenda.slice(0,4))texto(formato(a.inicio)+' · '+a.acto)
+  if(!m.permiso)boton('Matricularme en el aula abierta',()=>{m.permiso=true;noticia('Matrícula lista · acceso al centro');planes()})
+ }
+ function resumen(){
+  abrir('Vida libre');texto(u.nombre+' · '+u.animo+' · '+euros(m.dinero))
+  for(const [k,v] of Object.entries({...u.necesidades,Hidratación:m.agua})){
+   const r=crear('label',k),b=document.createElement('meter');b.max=100;b.low=24;b.high=55;b.optimum=100;b.value=v;r.append(b,' '+Math.round(v))
+  }
+  if(m.actividad)boton('Interrumpir '+tareas[m.actividad.id][0],cancelar)
+  boton('Inventario · I',mochila);boton('Agenda · J',planes)
+  if(!dentro)boton('Destinos · M',mapa)
+  boton('Contactos',()=>{abrir('Contactos');for(const [id,c] of Object.entries(m.contactos))texto(c.nombre+' · '+vinculo(u,{id})+' · '+c.veces+' encuentros');if(!Object.keys(m.contactos).length)texto('Acércate a alguien y pulsa E para saludar.')})
+  boton('Guardar partida',()=>{cerrar();persistir()})
+  boton('Reloj ×'+estado().ciudad.vel+' · cambiar',()=>{const c=estado().ciudad;c.vel=({0:1,1:4,4:12,12:1})[c.vel];resumen()})
+  texto('WASD · caminar   /   Mayús · correr   /   E · interactuar   /   Q · salir   /   V · gestión')
+  for(const [,s] of u.historial.slice(-3).reverse())texto(s)
+ }
+ function cancelar(){m.actividad=null;cerrar();noticia('Actividad interrumpida');persistir()}
+ function destino(l){
+  if(l.q)return l.q
+  return red.cerca(l.x,l.z,12,null)??(l.uso==='cine'?{x:l.x,z:l.z}:null)
+ }
+ function trayecto(l,precio){
+  if(cambio||abriendo)return
+  const q=destino(l)
+  if(!q)return noticia('Sin acceso peatonal')
+  if(m.dinero<precio)return noticia('Saldo insuficiente')
+  const error=empezar(u,'viaje',{destino:l.id})
+  if(error)return noticia(error)
+  m.dinero-=precio;gesto('pagar')
+  if(dentro){dentro.destruir();dentro=null;m.interior=m.pos=null}
+  cerrar();persistir()
+ }
+ function mapa(){
+  abrir('Destinos');texto('Viaje rápido · 5 min · 2 € por trayecto. Horarios del juego.')
+  for(const uso of ['casa','capilla','café','bar','panadería','restaurante','tienda','súper','farmacia','cine','estación','oficina','colegio']){
+   const l=lista.filter(l=>l.uso===uso).sort((a,b)=>distancia(pos,a)-distancia(pos,b)).find(l=>destino(l))
+   if(!l)continue
+   const [a,b]=horarios[uso]
+   boton(l.nombre+' · '+Math.round(distancia(pos,l))+' m · '+a+'–'+b+' h',()=>trayecto(l,200))
+  }
+ }
+ function bus(i){
+  abrir('L1 · Circular')
+  const b=trafico.servicioBus?.bus
+  if(!b)return texto('Servicio no disponible')
+  texto('Servicio simulado · '+b.estado+' · '+b.destino)
+  const [x,z]=paradas[1-i]
+  boton('Viajar a '+(i?'Estación':'Muelle')+' · 1,20 €',()=>trayecto({id:i?'bus0':'bus1',x,z},120))
+ }
+ function negocio(l){
+  const j=reloj(),a=caja(u,l,j)
+  abrir(l.nombre)
+  if(acceso(l,j,u)){texto('Cerrado. Puedes salir con Q.');return}
+  texto('1 trabajador · '+clientes(j)+' clientes · '+euros(m.dinero))
+  for(const id of oferta[l.uso]){
+   const n=a.stock[id]??6
+   boton(id+' · '+euros(precios[id])+' · '+n+' disponibles',()=>{
+    const error=comprar(u,l,reloj(),id)
+    if(error)return noticia(error)
+    gesto('pagar');cerrar();noticia(id+' · −'+euros(precios[id]))
+   }).disabled=!n||m.dinero<precios[id]
+  }
+  if(l.uso==='estación')boton('Billetes de autobús',()=>bus(0))
+  boton('Trabajar 30 min · +14,50 €',()=>{const error=trabajar(u,l,reloj());if(error)return noticia(error);gesto('teclear');cerrar()})
+ }
+ function hablar(n,respuesta){
+  abrir(n.nombre)
+  texto(respuesta||vinculo(u,n)+' · '+(n.ocupacion||n.estado))
+  for(const [id,[nombre,clip]] of Object.entries(opciones))boton(nombre,()=>{
+   if(n.dentro||distancia(pos,n.a.punto)>4){cerrar();return noticia('Se ha alejado')}
+   const r=tratar(u,n,id,gente.reloj);gesto(clip)
+   if(id==='adiós'||m.actividad){cerrar();noticia(r)}else hablar(n,r)
+  })
+ }
+ function usarCalle(o){
+  if(o.id==='bus')return bus(o.i)
+  if(o.id==='papelera'){
+   if(!m.bolsa.Envase)return noticia('No llevas envases')
+   m.bolsa.Envase=0;gesto('recoger_suelo');efecto(u,{Comodidad:4});noticia('Envases depositados')
+  }else if(o.id==='fuente'){efecto(u,{},70);gesto('beber_de_pie');noticia('Has bebido agua')}
+  else if(o.id==='muelle'){gesto('hacer_foto');efecto(u,{Diversión:12});noticia('Recuerdo del muelle')}
+  else return comenzar(o.id==='parque-juegos'?'deporte':o.id==='silla'?'silla':'sofá')
+  persistir()
+ }
+ function exterior(j){
+  const n=v.cercanos(pos,2.4)[0]?.[0]
+  if(n&&!n.conductor)return {titulo:'Hablar con '+n.nombre,fn:()=>hablar(n)}
+  for(const o of calles)if(distancia(o,pos)<o.radio)return {titulo:o.nombre,fn:()=>usarCalle(o)}
+  for(const q of gente.asientos)if(q.ocupante==null&&distancia(q,pos)<1.36)return {titulo:q.tipo==='banco'?'Descansar en el banco':'Sentarse a la mesa',fn:()=>sentar(q)}
+  for(const a of trafico.parking?.lista||[])if(a.p&&Math.abs(a.v||0)<.1&&distancia(a.p,pos)<3.2){
+   return {titulo:'Vehículo · '+a.tipo,fn:()=>{abrir('Aparcamiento');texto(a.estado+' · '+a.tipo);boton('Recordar ubicación',()=>{m.vehiculo={id:a.id,x:a.p.x,z:a.p.z};cerrar();noticia('Ubicación guardada')});if(m.vehiculo)texto('Última ubicación · '+Math.round(distancia(m.vehiculo,pos))+' m')}}
+  }
+  return null
+ }
+ function interior(s,j){
+  const o=objeto(s)
+  if(!o)return {titulo:'Salir a la calle',fn:salir}
+  return {titulo:o.nombre,fn:()=>{
+   switch(o.id){
+    case 'caja':case 'estante':return negocio(s.l)
+    case 'armario':gesto('coger_estante');return mochila()
+    case 'mesa':
+     if(s.l.uso==='casa')return mochila()
+     abrir('Mesa');boton('Descansar',()=>comenzar('silla'));boton('Tomar algo del inventario',mochila);return
+    default:comenzar(o.id)
+   }
+  }}
+ }
+ function actualizar(){
+  const j=reloj(),a=m.actividad
+  if(fechaAnterior!==+j.fecha){fechaAnterior=+j.fecha;fechaTexto=fechaCorta.format(j.fecha)}
+  const txt=fechaTexto+'  '+formato(j.min)+'   ·   '+euros(m.dinero)+'   ·   '+(a?tareas[a.id][0]+' '+Math.ceil(a.resto)+' min':u.animo)+'   /   Mi vida'
+  if(hud.textContent!==txt)hud.textContent=txt
+  volver.hidden=!dentro||!!a
+  if(m.aviso){noticia(m.aviso);delete m.aviso;if(!m.llegada)persistir()}
+  if(m.llegada){
+   const id=m.llegada;delete m.llegada
+   const parada=/^bus[01]$/.test(id)?paradas[+id.slice(-1)]:null
+   const l=porId(id)||(parada&&{x:parada[0],z:parada[1]})
+   if(!l)return noticia('El destino ha cambiado')
+   const q=destino(l)
+   if(q){viajar(q);m.parada=porId(id)?id:null;noticia('Llegada · '+(l.nombre||'L1'))}
+   persistir()
+  }
+  const i=m.planes.findIndex(e=>e.fin<=gente.reloj)
+  if(i>=0)noticia('Agenda · '+m.planes.splice(i,1)[0].nombre)
+ }
+ hud.onclick=resumen;volver.onclick=salir
+ function paso(dt){
+  actualizar()
+  if(cambio){
+   const previo=t;t+=dt
+   if(previo<.48&&t>=.48)cambio()
+   velo.style.opacity=String(Math.max(0,1-Math.abs(t-.48)/.25))
+   if(t>.94){cambio=null;t=0}
+  }
+  portal.hoja.rotation.y=-1.42*Math.min(1,t*3,(1-t)*3)
+  cerca=buscar()
+  if(cerca){accion.hidden=false;const texto='E · '+cerca.titulo;if(accion.textContent!==texto)accion.textContent=texto}
+  return !!cerca
+ }
+ function andar(x,z,dt){
+  const p=dentro.p,s=Math.sin(p.yaw),c=Math.cos(p.yaw),a=p.x,b=p.z
+  if(!cambio&&panel.hidden&&!m.actividad&&(x||z)){
+   const dx=x*c+z*s,dz=z*c-x*s
+   dentro.mueve(dx*1.52*dt,dz*1.52*dt);p.giro=Math.atan2(dx,dz)
+  }
+  return dt?Math.hypot(a-p.x,b-p.z)/dt:0
+ }
+ return {paso,andar,get pose(){
+  if(!dentro)return null
+  return ({dormir:'dormir_boca_arriba','sofá':'sentado_relajado',silla:'sentado_mirando',rezar:'rezar_de_pie'})[m.actividad?.id]
+ },get dentro(){return dentro},get factor(){return ritmo(u)},get bloqueado(){return !!cambio||abriendo||!panel.hidden||!!m.actividad},
+  mirar(dx){if(dentro)dentro.p.yaw-=dx},
+  actuar(){if(!panel.hidden)return true;if(!cerca)return false;if(!cambio&&!abriendo)cerca.fn();return true},
+  tecla(k,repeat){
+   if(['KeyI','KeyJ','KeyM','KeyB'].includes(k)){
+    if(!repeat){if(k==='KeyI')mochila();if(k==='KeyJ')planes();if(k==='KeyM'&&!dentro)mapa();if(k==='KeyB')panel.hidden?resumen():cerrar()}
+    return true
+   }
+   if(!panel.hidden){
+    if(k==='Escape'){cerrar();return true}
+    if(k==='KeyV'){cerrar();return false}
+    return !['Tab','Space','Enter'].includes(k)
+   }
+   if(k==='KeyQ'&&dentro){salir();return true}return false},
+  activar(){activo=true;const l=porId(m.interior);if(l&&!dentro)entrar(l,true);if(!l)m.interior=m.pos=null},
+  ocultar(){cerrar();activo=false;portal.g.visible=false;cambio=null;t=0;velo.style.opacity=0;dentro?.destruir();dentro=null;cerca=null},
+  pintar(renderer,jugador,dt,aspect){if(dentro&&jugador){const j=reloj();dentro.pintar(renderer,jugador,dt,aspect,j,!acceso(dentro.l,j,u),Math.min(1,t*3,(1-t)*3));return true}return false}
+ }
+}

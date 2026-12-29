@@ -8,6 +8,8 @@ function relaciones(r){
 export function validarVida(c){
  const u=c.personal,v=c.vecinos
  if(u){
+  if(u.mundo&&Object.keys(u.mundo).length===0)iniciar(u)
+  validarMundo(u.mundo)
   const a=u.tarea
   if(u.id!==0||typeof u.nombre!=='string'||!necesidades(u.necesidades)||!Array.isArray(u.historial)||
    !positivo(u.bolsa)||!positivo(u.provisiones)||!relaciones(u.relaciones)||!u.habilidades||
@@ -23,3 +25,4 @@ export function validarVida(c){
    n.necesidades&&(!necesidades(n.necesidades)||!relaciones(n.relaciones)))throw Error('Identidad o estado dañado')
  }
 }
+import {validarMundo,iniciar} from './mundo393/vida.mjs'
