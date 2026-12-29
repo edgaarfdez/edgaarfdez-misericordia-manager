@@ -1,5 +1,13 @@
 [
 [
+"    tercera??=crearTercera({capilla:sincronizarCapilla,canvas,scene,wake,transitable,grupo:grupo41,t:opc41.t,puntos:puntos41,prefs:opc41.config||{},vida:()=>peaton,textos:lugar41,\n",
+"    tercera??=crearTercera({canvas,scene,wake,transitable,grupo:grupo41,t:opc41.t,puntos:puntos41,prefs:opc41.config||{},vida:()=>peaton,textos:lugar41,\n"
+],
+[
+"    if(tercera?.modo===\"si\"&&tercera.interior393(renderer,dt,aspect)){\n      M.marca(\"dibujo\")\n    }else if(walk){\n",
+"    if(walk){\n"
+],
+[
 "import {AJUSTES} from './grafico/presets.mjs'\n",
 ""
 ],

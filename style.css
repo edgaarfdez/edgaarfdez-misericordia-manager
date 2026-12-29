@@ -822,3 +822,21 @@ body.explora41 #play>header,body.explora41 #play>nav,body.explora41 #acciones33,
 #carga39.fin39{opacity:0}
 #carga39.error39{color:var(--gold)}
 canvas{background:linear-gradient(200deg,#8fb0b8,#46626c 55%,#1c3440)}
+#tercera41 .reloj393,#tercera41 .salir393,#tercera41 .ficha393{
+ position:absolute;pointer-events:auto;background:rgba(17,25,32,.95);color:#fff7e7;border:1px solid #e6ca9266;box-shadow:0 6px 26px #0003;border-radius:16px;line-height:1.4;font:500 14px/1.45 system-ui,sans-serif
+}
+#tercera41 .reloj393{left:18px;top:16px;padding:12px 17px;font-variant-numeric:tabular-nums}
+#tercera41 .salir393{right:18px;top:16px;padding:12px 17px}
+#tercera41 .ficha393{top:72px;right:18px;width:min(345px,94vw);max-height:calc(100dvh - 92px);overflow:auto;padding:20px;z-index:20;text-align:left}
+#tercera41 .ficha393[hidden],#tercera41 .salir393[hidden]{display:none}
+.ficha393 h2{color:#ffdc9c;font:26px Georgia;margin:5px 0 16px}
+.ficha393 p{color:#cfdee0;margin:10px 0}
+.ficha393 label{display:grid;grid-template-columns:104px 1fr 26px;gap:8px;align-items:center;margin-bottom:7px}
+.ficha393 meter{width:100%;height:13px}
+#tercera41 .ficha393 button{display:block;color:#f8f6ef;background:#ffffff0d;min-height:40px;padding:9px 12px;width:100%;text-align:left;border:1px solid #ffffff20;border-radius:10px;margin:6px 0;font:inherit}
+#tercera41 .ficha393 button:hover,#tercera41 .ficha393 button:focus-visible{background:#27514e;border-color:#94d0bc}
+#tercera41 .ficha393 .cerrar393{float:right;width:auto;color:#f6daa4;margin:0}
+#tercera41 .accion41{bottom:15%;max-width:90%;width:max-content}
+.explora41 #camera button:not([data-id="explorar41"]){display:none}
+#carga39.fin39{display:none}
+@media(max-width:600px){#tercera41 .reloj393{font-size:12px;left:8px;padding:9px;max-width:74vw}#tercera41 .salir393{font-size:12px;right:5px;padding:9px}#tercera41 .ficha393{right:3vw}#tercera41 .ayuda41{display:none}}

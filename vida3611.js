@@ -1,3 +1,4 @@
+import {pasoVida} from './mundo393/vida.mjs'
 import {domicilio} from './propiedades3611.mjs'
 import {iniciales,evolucion,sumar,animo,claves} from './necesidades3611.mjs'
 import {anotar,vinculo,encuentro} from './relaciones3611.mjs'
@@ -217,6 +218,7 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
   if(u.delta>=.5){evolucion(u,u.delta,gente.reloj,u.enCasa?0:j.lluvia);u.delta=0}
   if(v&&u.preferencia==='paseo')u.necesidades.Diversión=Math.min(100,u.necesidades.Diversión+h*.035)
   if(v)u.habilidades.Atletismo+=h*v*(corre?.09:.025)
+  pasoVida(u,h,gente.reloj)
   if(u.tarea&&(u.tarea.resto-=h)<=0)completar()
   if(u.puerta){
    u.fraccion=Math.min(1,Math.max(0,(u.fraccion||0)+(u.puerta==='Entrada'?1:-1)*h/casa.d))
@@ -234,7 +236,7 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
   if(!actor.cola.length)u.destino=null
  }
  return {u,abrir(){panel.hidden=false;panel.scrollTop=0;refrescar(true)},paso,refrescar,
-  get libre(){return !u.puerta&&!u.enCasa&&!u.tarea},
+  get libre(){return !u.mundo?.actividad&&!u.puerta&&!u.enCasa&&!u.tarea},
   get orientacion(){return Math.atan2(casa.x-casa.q.x,casa.z-casa.q.z)+(u.puerta==='Salida'?Math.PI:0)},
   get posicion(){const t=u.fraccion||0,p=actor.punto;return {x:p.x+(casa.x-p.x)*t,y:p.y,z:p.z+(casa.z-p.z)*t}},
   guardar(){estado().ciudad.personal=u},

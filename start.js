@@ -339,10 +339,11 @@ function draw() {
     menu.replaceChildren();
     let brand = el(menu, "div", null, "brand");
     el(brand,'i',null,'escudo34');
-    el(brand, "span", "Viveiro    /    Galicia    ·    0.39.0 α");
+    el(brand, "span", "Viveiro    /    Galicia    ·    0.39.3 α");
     let logo = el(menu, "h1", "Misericordia");
     el(logo, "span", "Manager");
     const options = {
+      libre: PersonStanding,
       continue: Play,
       new: Plus,
       saves: Save,
@@ -356,10 +357,14 @@ function draw() {
     for (let [k, icon] of Object.entries(options)) {
       const b = button(
         menu,
-        title(k),
+        k==="libre"?t("Vida libre","Vida libre"):title(k),
         icon,
         () => {
-          if (k === "continue") enter(false);
+          if(k==="libre"){
+            prefs.camara38="tercera";settings()
+            if(!state)start(true);else enter(false)
+          }
+          else if (k === "continue") enter(false);
           else if (k === "new") state ? open("reset") : start();
           else if (k === "back")
             location.assign(
@@ -370,7 +375,7 @@ function draw() {
         k,
         k === (state ? "continue" : "new") ? "cta" : "",
       );
-      b.disabled = (k === "continue" && !state) || (k === "new" && blocked);
+      b.disabled = (k==="libre"&&blocked) || (k === "continue" && !state) || (k === "new" && blocked);
     }
     if (blocked)
       el(
@@ -467,7 +472,7 @@ function toggle() {
   close();
   if (game.inside) ring();
 }
-function start() {
+function start(libre=false) {
   let s = fresh();
   try {
     commit(s, state, true);
@@ -476,7 +481,7 @@ function start() {
   }
   state = s;
   ring();
-  enter(false,()=>open("intro"));
+  enter(false,libre===true?undefined:()=>open("intro"));
 }
 function saveError() {
   notify(

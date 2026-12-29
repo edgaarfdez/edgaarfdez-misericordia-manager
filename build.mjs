@@ -10,6 +10,7 @@ for(const name of Object.keys(locked[''].dependencies)){
   if(v!==locked[key].version)throw Error('Ejecuta npm ci. '+name+' requiere '+locked[key].version+' y se encontró '+v)
   console.log(name,v)
 }
+const {humanos}=await import('./mundo393/paquete.mjs')
 const destino=process.argv[2]??'Misericordia.html',legible=process.argv.includes('--legible')
 // Bloques binarios del HTML. Los diferidos solo se leen cuando se usan (ver nucleo39.mjs)
 const BLOQUES={mapas:'grafico/mapas.bin',terreno:'altimetria/terreno.bin',flota43:'vehiculos43/flota43.bin',humanos:'mise41/avatar/humanos41.bin',capilla:'modules/capilla-interior/modelos/capilla-fase4.bin'}
@@ -42,7 +43,7 @@ fs.writeFileSync(destino,
     .replace("</body>",()=>"<!--\n"+['three','lucide','fflate'].map(n=>read(`node_modules/${n}/LICENSE`)).join("\n")+"\n--></body>")
     .replace("/*css*/",()=>read("style.css"))
     .replace("/*bundle*/",()=>cuerpo(menu).replaceAll("</script","<\\/script"))
-    .replace("<!--bloques-->",()=>bloque('mapas',fs.readFileSync(BLOQUES.mapas))+bloque('terreno',fs.readFileSync(BLOQUES.terreno))+bloque('flota43',fs.readFileSync(BLOQUES.flota43))+bloque('mundo',Buffer.from(cuerpo(mundo)))+bloque('humanos',fs.readFileSync(BLOQUES.humanos))+bloque('capilla',fs.readFileSync(BLOQUES.capilla))),
+    .replace("<!--bloques-->",()=>bloque('mapas',fs.readFileSync(BLOQUES.mapas))+bloque('terreno',fs.readFileSync(BLOQUES.terreno))+bloque('flota43',fs.readFileSync(BLOQUES.flota43))+bloque('mundo',Buffer.from(cuerpo(mundo)))+bloque('humanos',humanos)+bloque('capilla',fs.readFileSync(BLOQUES.capilla))),
 );
 const entradas=[...Object.keys(menu.metafile.inputs),...Object.keys(mundo.metafile.inputs)]
 for(const nombre of ['three','lucide','fflate']){

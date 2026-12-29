@@ -1,0 +1,122 @@
+import * as T from 'three'
+import {estancia} from '../hogar3611.js'
+import {persona} from '../figuras33.mjs'
+import {limites,mover} from './lugares.mjs'
+const materiales=new Map(),cubo=new T.BoxGeometry()
+function pieza(g,c,x,y,z,w,h,d){
+ if(!materiales.has(c))materiales.set(c,new T.MeshStandardMaterial({color:c}))
+ const o=new T.Mesh(cubo,materiales.get(c));o.position.set(x,y,z);o.scale.set(w,h,d);g.add(o);return o
+}
+// El útil acompaña a la mano durante la capa de consumo, también al andar.
+export function consumibles(jugador){
+ const mano=jugador.malla.getObjectByName('ancla_mano_r')||jugador.huesos.hand_r
+ if(!mano)return ()=>{}
+ const vaso=new T.Mesh(new T.CylinderGeometry(.036,.028,.115,16),new T.MeshStandardMaterial({color:0x9bdacb}))
+ const pan=new T.Mesh(new T.CapsuleGeometry(.034,.12,4,10),new T.MeshStandardMaterial({color:0xd4974a}))
+ mano.add(vaso,pan)
+ vaso.visible=pan.visible=false
+ return ()=>{
+  vaso.visible=jugador.capas.some(c=>c.nombre==='beber_de_pie'&&c.w>.15)
+  pan.visible=jugador.capas.some(c=>c.nombre==='comer_de_pie'&&c.w>.15)
+ }
+}
+export function puerta(){
+ const g=new T.Group(),hoja=new T.Group();g.add(hoja);hoja.position.x=-.57
+ for(const x of [-.61,.61])pieza(g,0x483530,x,1.12,0,.1,2.24,.15)
+ pieza(g,0x483530,0,2.24,0,1.32,.12,.15)
+ pieza(hoja,0x693e2b,.57,1.09,0,1.14,2.18,.08)
+ for(const y of [.5,1.56])pieza(hoja,y<1?0x885d40:0x466570,.57,y,.05,.92,.82,.04)
+ pieza(hoja,0xecc17a,1,1,.1,.07,.29,.12)
+ return {g,hoja}
+}
+function comercio(g,l){
+ const color={cine:0x773444,estación:0x285069,farmacia:0x318479,panadería:0xa46639,restaurante:0x7d4237}[l.uso]||0x255457
+ const caja=(...a)=>pieza(g,...a)
+ for(let i=0;i<24;i++)caja(i%2?0xa57755:0xb98b62,0,-.06,-3.82+i*.34,9,.12,.336)
+ caja(0xf4e4c9,0,1.85,-3.88,9,3.8,.15);caja(color,0,1.7,-3.75,6,3.4,.15)
+ for(const x of [-4.42,4.42]){
+  caja(0xebe0cb,x,1.8,0,.12,3.6,8)
+  for(let i=-2;i<3;i++){caja(0x394751,x*.98,1.9,i*.98,.12,1.8,.96);caja(0x9fc1cc,x*.96,1.9,i*.98,.06,1.65,.85)}
+ }
+ caja(color,0,.52,-.22,4.12,1.04,.78);caja(0xffecc8,0,1.07,-.22,4.35,.1,.96)
+ for(let i=-10;i<=10;i++)caja(0xac8056,i*.19,.48,.19,.05,.87,.04)
+ caja(0x22292c,1.32,1.32,-.4,.57,.39,.09);caja(0x32353a,1.32,1.15,-.4,.14,.27,.15)
+ for(const x of [-1.6,0,1.6]){
+  caja(0x392e24,x,3.3,-.24,.025,1.25,.025);caja(0xe4b577,x,2.69,-.24,.54,.22,.54)
+ }
+ const c=document.createElement('canvas');c.width=1024;c.height=160
+ const ctx=c.getContext('2d');ctx.fillStyle='#ffedcd';ctx.font='bold 76px Georgia';ctx.textAlign='center';ctx.fillText(l.nombre,512,108,990)
+ const cartel=new T.Mesh(new T.PlaneGeometry(5.1,.8),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true}))
+ cartel.position.set(0,2.48,-3.63);g.add(cartel)
+ const ocio=['café','bar','restaurante','estación','cine','colegio','oficina'].includes(l.uso)
+ for(const x of [-3,3]){
+  if(ocio){
+   caja(0x694839,x,.75,0,1.28,.11,1.3);caja(0x383538,x,.38,0,.16,.76,.16)
+   for(const z of [-1,1]){
+    caja(color,x,.47,z,.62,.14,.62);caja(color,x,.77,z*1.25,.62,.67,.12)
+    for(const a of [-.24,.24])caja(0x412d22,x+a,.22,z,.07,.45,.48)
+   }
+  }else{
+   for(let i=0;i<4;i++){
+    caja(0x74452f,x,i*.5+.17,0,1.2,.09,2.55)
+    for(let k=0;k<6;k++)caja([0xa34b36,0xe1b957,0x5c927a,0xede9cb][(k+i)%4],x,i*.5+.37,k*.39-.98,.94,.33,.31)
+   }
+  }
+ }
+ return cartel
+}
+export function sala(l,capilla,estado){
+ const casa=['casa','privado'].includes(l.uso),cap=l.uso==='capilla',lim=limites(l.uso)
+ const scene=casa?estancia(null,null,s=>s):new T.Scene()
+ const cam=new T.PerspectiveCamera(65,1,.045,65),p=estado.pos??={x:lim.x||0,z:lim.inicio,yaw:0,giro:Math.PI}
+ scene.background=new T.Color(0x342c28)
+ let cartel
+ if(cap){
+  const fijo=capilla.fijo.clone(),paredes=capilla.muros.clone()
+  paredes.position.set(0,0,0);paredes.updateMatrix();paredes.visible=true;fijo.visible=true
+  scene.add(fijo,paredes)
+ }else if(!casa)cartel=comercio(scene,l)
+ const luz=new T.HemisphereLight(0xfff1de,0xd4b496,1.8),sol=new T.DirectionalLight(0xffe6c6,1.55)
+ sol.position.set(3,6,5);scene.add(luz,sol)
+ const salida=puerta();salida.g.position.set(lim.x||0,0,lim.fondo+.36);salida.g.rotation.y=Math.PI
+ if(!cap)scene.add(salida.g)
+ const gente=[]
+ function poner(i,x,z){
+  const a=persona(i);a.root.position.set(x,0,z);scene.add(a.root);gente.push(a)
+ }
+ if(!cap&&!casa){poner(3,.45,-1.23);poner(7,-1.65,1.15);poner(9,1.68,1.2)}
+ let paso=0
+ function pintar(renderer,jugador,dt,aspect,j,abierto,apertura){
+  const a=jugador.grupo,prev=a.parent,vis=a.visible,accion=estado.actividad?.id
+  const antes=a.position.clone(),giro=a.rotation.y
+  scene.add(a);a.visible=true;a.position.set(p.x,0,p.z);a.rotation.y=p.giro
+  if(accion==='dormir'){a.position.set(-2.82,.81,-.83);a.rotation.y=0}
+  if(accion==='sofá'){a.position.set(.33,.1,1.52);a.rotation.y=Math.PI}
+  if(accion==='silla'){a.position.set(p.x<0?-3:3,0,p.z<0?-1:1);a.rotation.y=p.z<0?0:Math.PI}
+  salida.hoja.rotation.y=-apertura*1.4
+  luz.intensity=(casa?.3:1.55)+j.luz*.8+(abierto?.45:0)
+  sol.intensity=.45+j.luz*1.1
+  paso+=dt
+  for(const [i,n] of gente.entries()){
+   const t=(j.min+i*6)%14,f=Math.max(0,Math.min(1,t/3,(14-t)/3))
+   n.root.visible=abierto&&(!i||f>.02)
+   if(i){n.root.position.set((i===1?-1:1)*1.58*f,0,3.68-2.59*f);if(f<1)salida.hoja.rotation.y=-1.38}
+   n.animar(dt,i&&f<1?1.1:0,i&&t<11?Math.PI:0,paso,false,!i&&paso%9<1)
+  }
+  const s=Math.sin(p.yaw),c=Math.cos(p.yaw)
+  if(!cap)salida.g.visible=c<0
+  const d=cap?Math.max(.38,Math.min(2.28,(7.86-p.z)/Math.max(.01,c),(3.1-Math.abs(p.x))/Math.max(.01,Math.abs(s)*1.1))):2.78
+  cam.position.set(p.x+s*d,1.55+d*(cap?.16:.36),p.z+c*d)
+  cam.lookAt(p.x-s*1.55,1.19,p.z-c*1.55)
+  if(accion==='dormir'||accion==='sofá'||accion==='silla'){
+   const v=a.position;cam.position.set(v.x*.55,2.4,v.z+2.55);cam.lookAt(v.x,.92,v.z)
+  }
+  cam.aspect=aspect;cam.updateProjectionMatrix()
+  if(d<.58)a.visible=false
+  try{renderer.render(scene,cam)}finally{prev.add(a);a.position.copy(antes);a.rotation.y=giro;a.visible=vis}
+ }
+ return {p,l,pintar,lim,mueve:(x,z)=>mover(p,lim,x,z),destruir(){
+  if(cartel){cartel.material.map.dispose();cartel.material.dispose();cartel.geometry.dispose()}
+  if(casa)scene.traverse(o=>{if(o.isMesh&&!gente.length&&o.geometry!==cubo){o.geometry.dispose();o.material.dispose()}})
+ }}
+}
