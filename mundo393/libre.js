@@ -104,7 +104,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   gesto(tareas[id][3]);cerrar();persistir()
  }
  function consumir(id){
-  if(usar(u,id)){gesto(['Agua','Café'].includes(id)?'beber_de_pie':id==='Jabón'?'abrir_llave':id==='Revista'?'mirar_reloj':'comer_de_pie');noticia(id+' · usado');cerrar();persistir()}
+  if(usar(u,id)){gesto(['Agua','Café'].includes(id)?'beber_de_pie':id==='Jabón'?'abrir_llave':id==='Revista'?'coger_estante':'comer_de_pie');noticia(id+' · usado');cerrar();persistir()}
  }
  function mochila(){
   abrir('Inventario')
@@ -151,7 +151,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   if(m.dinero<precio)return noticia('Saldo insuficiente')
   const error=empezar(u,'viaje',{destino:l.id})
   if(error)return noticia(error)
-  m.dinero-=precio;gesto('mirar_reloj')
+  m.dinero-=precio;gesto('pagar')
   if(dentro){dentro.destruir();dentro=null;m.interior=m.pos=null}
   cerrar();persistir()
  }

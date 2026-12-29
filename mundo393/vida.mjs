@@ -17,7 +17,7 @@ export const tareas={
  turno:['Turno de trabajo',30,{Energía:-12,Higiene:-5,Social:9},'teclear'],
  sesión:['Sesión de cine',35,{Diversión:54,Comodidad:20},'aplaudir'],
  clase:['Taller',16,{Social:22,Diversión:23},'asentir'],
- viaje:['Trayecto en autobús',5,{Comodidad:8},'mirar_reloj'],
+ viaje:['Trayecto en autobús',5,{Comodidad:8},'pagar'],
  paseo:['Paseo en compañía',8,{Social:35,Diversión:26},'conversar_a']
 }
 export function empezar(u,id,datos={}){
