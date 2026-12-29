@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [antes, despues]
+        version: [despues]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,10 +31,28 @@ jobs:
           node-version: '24'
       - run: npm ci && npm run build && sha256sum Misericordia.html
       - run: npm install --no-save --package-lock=false playwright@1.58.2
-      - run: CHROME=$(command -v google-chrome) MEDIR=1 node ia394/navegador.mjs
+      - run: CHROME=$(command -v google-chrome) PANEL=1 MEDIR=1 node ia394/navegador.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pruebas-0394-${{ matrix.version }}
           path: evidencia394/
           retention-days: 7
+  compilar:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/astra/0394-inteligencia-estabilidad'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci && npm run build
+      - run: |
+          echo '591e262790211f978607e77fa4f3ce513bcdde24464ac226df127569bfebe0a0  Misericordia.html' | sha256sum --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- Misericordia.html
+          git commit -m 'Compilación verificada de Misericordia 0.39.4-alpha.1'
+          git push origin HEAD:refs/heads/astra/0394-inteligencia-estabilidad

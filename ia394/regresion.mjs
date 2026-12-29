@@ -47,5 +47,13 @@ for(let i=0;i<250;i++){
  for(const n of f.gente)if(n.social&&n.interlocutor&&f.gente[n.interlocutor-1].habla!==n.habla)par=true
 }
 comprobar('Conversación con turnos complementarios',par)
+const h=crear(),peaton=h.gente[0],actor={punto:{...peaton.a.punto}}
+actor.punto.x+=.12
+for(let i=0;i<30;i++)h.paso(.05,j,actor)
+comprobar('Actor próximo sin identificador de peatón',Number.isFinite(peaton.a.punto.x+peaton.a.punto.z)&&h.reloj>0)
+const x=peaton.a.punto.x
+peaton.a.punto.x=NaN
+h.paso(.05,j,actor)
+comprobar('Recuperar coordenada peatonal no finita',Number.isFinite(peaton.a.punto.x)&&Math.abs(peaton.a.punto.x-x)<.4)
 writeFileSync(process.argv[2]||'resultado394.json',JSON.stringify({fallos}))
 if(fallos.length)process.exitCode=1

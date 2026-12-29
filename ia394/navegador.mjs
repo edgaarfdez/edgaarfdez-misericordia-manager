@@ -105,6 +105,23 @@ try{
  console.log('MEDICION',JSON.stringify(r))
  }
 
+ if(process.env.PANEL){
+  await p.setViewportSize({width:1280,height:720})
+  await p.evaluate(()=>{location.hash='captura-debug38'})
+  await p.reload();await listo()
+  await p.evaluate(()=>document.querySelector('[data-id=continue]').click())
+  await pose([-54,576,2.88,.59,28])
+  r.panel=await p.evaluate(()=>{
+   viveiro38.seguir(2);__cap.wake();tick(450)
+   const d=viveiro38.registro()
+   return {personas:d.censo.gente.length,eventos:d.eventos.length,vehiculos:!!d.trafico}
+  })
+  await snap('panel')
+  const download=p.waitForEvent('download',{timeout:15000})
+  await p.evaluate(()=>Array.from(document.querySelectorAll('button')).find(b=>b.textContent==='Exportar diagnóstico').click())
+  await (await download).saveAs(dir+'/exportacion.json')
+  assert.equal(r.panel.personas,172)
+ }
  assert.ok(comportamiento.andan&&comportamiento.charlan&&comportamiento.sillas&&comportamiento.interior)
  assert.deepEqual(errores,[])
 }finally{

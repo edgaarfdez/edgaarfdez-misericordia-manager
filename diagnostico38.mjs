@@ -1,6 +1,6 @@
 import {exportar} from './ia394/caja.mjs'
 // Vista cenital en coordenadas mundiales. Sólo se crea con #debug38.
-export function diagnostico(red,g,c,datos){
+export function diagnostico(red,g,c,datos,entorno){
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
  canvas.width=680;canvas.height=700
  canvas.style.cssText='position:fixed;right:0;top:0;width:min(680px,65vw);z-index:99999;background:#10202bea;pointer-events:none'
@@ -16,7 +16,7 @@ export function diagnostico(red,g,c,datos){
  const frames=[]
  let anterior=0,ultimo=-Infinity,seleccion=1
  const api=window.viveiro38={datos,frames,seguir(id){if(g.gente[id-1]){seleccion=id;selector.value=id;ultimo=-Infinity}},
-  registro:()=>({version:'0.39.4-alpha.1',alcance:'Reproducción parcial del censo y tráfico. Sin partida personal ni entradas de teclado.',eventos:g.caja.leer(),censo:g.guardar(),trafico:c.guardar(),coste:{...g.coste},frames:[...frames]}),historial:()=>g.datos().causas,
+  registro:()=>({version:'0.39.4-alpha.1',alcance:'Reproducción parcial del censo y tráfico. Sin partida personal ni entradas de teclado.',eventos:g.caja.leer(),entorno:entorno?.(),censo:g.guardar(),trafico:c.guardar(),coste:{...g.coste},frames:[...frames]}),historial:()=>g.datos().causas,
   ruta:id=>g.gente.find(n=>n.id===id)?.ruta,plazas:()=>c.plazas.map(p=>[p.id,p.estado,p.auto])}
  function dibujar(t){
   if(anterior&&t>anterior){frames.push(t-anterior);if(frames.length>300)frames.shift()}

@@ -234,6 +234,24 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
   enlace(n,b,tiempo,n.espera)
   evento(n,'saludo',b.id);metricas.conversaciones++
  }
+ // El mismo par de plazas se comprueba y reserva en el turno de la despedida.
+ function quedar(a,b,j){
+  if(!b||j.hora<10||j.hora>=20||j.lluvia>.35||a.ia.quedar>tiempo||b.ia.quedar>tiempo)return
+  const libre=n=>!n.dentro&&!n.conductor&&n.fase==='viaje'&&n.puerta==null&&n.asiento==null&&
+   ['paseo','plaza','jardin','arco','compra'].includes(n.actividad)&&!calzada(n.nodo)
+  if(!libre(a)||!libre(b)||a.relaciones[b.id]?.valor<1)return
+  const opciones=asientos.filter((s,i)=>i%2===0&&!s.ocupante&&!asientos[i+1].ocupante&&
+   Math.min(a.ia.saldo,b.ia.saldo)>=(precio[s.tipo]??0)&&dist(s,a.a.punto)<90)
+  opciones.sort((s,t)=>d2(s,a.a.punto)-d2(t,a.a.punto))
+  for(const s of opciones){
+   const u=red.ruta(a.nodo,s.nodo),v=red.ruta(b.nodo,s.nodo)
+   if(!u||!v||Math.max(u.metros/a.ritmo,v.metros/b.ritmo)>Math.min(110,1250-j.min))continue
+   buscarAsiento(a,s.tipo,s,'Quedada con '+b.nombre.split(' ')[0],72)
+   buscarAsiento(b,s.tipo,asientos[s.id+1],'Quedada con '+a.nombre.split(' ')[0],72)
+   a.ia.quedar=b.ia.quedar=tiempo+240;metricas.quedadas++
+   evento(a,'quedada',b.id+' · '+s.tipo);return
+  }
+ }
  function elegirPlan(n,q,j,locales){
   const opciones=[],par=gente[n.pareja-1]
   function opcion(tipo,p,cierre,disponible,exterior,favorito,datos){
@@ -350,6 +368,10 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
   recordar(n,tiempo);evento(n,'llegada',n.actividad);metricas.viajes++
   if(['jardin','plaza','paseo','evento'].includes(n.actividad)){
    experiencia(n,n.nodo,6,tiempo);metricas.completadas++
+  }
+  if(n.recientes.length===5&&new Set(n.recientes).size<3&&n.fase==='viaje'&&!n.conductor){
+   evento(n,'trayecto repetido',n.nodo);n.ia.propuesta=tiempo
+   experiencia(n,n.nodo,-26,tiempo)
   }
   n.ultimo=n.actividad;n.v=0
   if(n.actividad==='p2'){
@@ -502,6 +524,12 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
    encuentro(n,b,tiempo,15);metricas.conversaciones++
   }
  }
+ // El paso legal es una propiedad del arco estático. No recorrer las salidas en cada fotograma.
+ const pasosLegales=new Map()
+ for(const q of nodos.values())for(const [id,,tipo] of q.salidas)if(tipo==='paso'){
+  if(!pasosLegales.has(q.id))pasosLegales.set(q.id,new Set())
+  pasosLegales.get(q.id).add(id)
+ }
  const lotes=[]
  const cercanos=[],indiceVial=obstaculos(),activos=indiceVial.todos
  function proximos(pos){
@@ -534,9 +562,10 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
   const atrio=Math.abs(pos.x)<6&&pos.z>11&&pos.z<16
   // No liberar el cruce al entrar en el radio de llegada si aún queda carril bajo los pies.
   const bordillo=q=>calzada(n.nodo)&&!calzada(q.id)||n.ruta[n.indice+1]&&sentido(q.id,n.ruta[n.indice+1])
-  while(q&&dist(q,pos)<(bordillo(q) ? (superficie(pos.x,pos.z)==='acera' ? .42 : .24) : atrio&&n.bloqueo>.8?1.18:n.indice===n.ruta.length-1?.66:.83)){
+  while(q&&!red.cerrado(q.id)&&dist(q,pos)<(bordillo(q) ? (superficie(pos.x,pos.z)==='acera' ? .42 : .24) : atrio&&n.bloqueo>.8?1.18:n.indice===n.ruta.length-1?.66:.83)){
    if(n.nodo!==q.id)n.ultimoDesvio=null;n.anterior=n.nodo;n.nodo=q.id;q=nodos.get(n.ruta[++n.indice])
   }
+  if(q&&red.cerrado(q.id)){n.v=0;n.estado='Revisando ruta';return}
   if(!q&&(!n.meta||n.nodo!==n.meta||dist(pos,nodos.get(n.nodo))>1.3)){
    metricas.agotadas++
    viaje(n,nodos.get(n.meta),n.actividad,n.puerta)
@@ -577,7 +606,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
   const origen=nodos.get(n.nodo),l=dist(q,origen)||1
   const ceder=n.sinAvance>.85||estancado>1.85||(n.bloqueo>.65&&n.bloqueo<3.6||estancado>2)&&cercaPrioritario()
   function cercaPrioritario(){return proximos(pos).some(b=>b!==n&&!b.dentro&&(b.id??0)<n.id&&d2(pos,b.a.punto)<1.02)}
-  const pasoLegal=origen.salidas.some(([id,,t])=>id===q.id&&t==='paso')
+  const pasoLegal=pasosLegales.get(n.nodo)?.has(q.id)
   if(pasoLegal&&!sent&&!enCruce&&superficie(pos.x,pos.z)!=='asfalto'&&activos.some(({car})=>{
    if(d2(car.p,q)>361)return false
    const f=car.via.en(car.s+Math.min(14,car.v*2))
@@ -592,6 +621,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
   const d=Math.hypot(tx-pos.x,tz-pos.z)||1,dx=(tx-pos.x)/d,dz=(tz-pos.z)/d
   let lado=0
   const cerca=proximos(pos)
+  const charlaPosible=!enCruce&&!sent&&j.hora<22&&j.hora>=7&&n.cita<=tiempo&&!n.corre&&!n.social&&j.lluvia<.6
   for(const b of cerca){
    if(b===n||b.dentro)continue
    const c=b.a.punto,x=c.x-pos.x,z=c.z-pos.z,frente=x*dx+z*dz,lateral=x*dz-z*dx
@@ -599,8 +629,9 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
     lado=lateral>.15?-1:1
     if(frente<1)velocidad*=.75
    }
-   if(!enCruce&&!sent&&b.id&&!calzada(b.nodo)&&!b.a.cruce&&!b.social&&!n.social&&j.hora<22&&j.hora>=7&&b.id&&Math.hypot(pos.x+58.37,pos.z-302.62)>7&&n.cita<=tiempo&&b.cita<=tiempo&&!b.espera&&b.fase==='viaje'&&!n.corre&&!b.corre&&j.lluvia<.6&&
-    x*x+z*z>=.76&&x*x+z*z<2.31&&(n.amigos.includes(b.id)||((n.id+b.id)%13===0&&n.rol===b.rol)||((n.rasgo==='Sociable'||n.necesidades?.Social<35)&&b.rol===n.rol&&(n.id+b.id)%4===0))){
+   if(charlaPosible&&b.id&&x*x+z*z>=.76&&x*x+z*z<2.31&&
+    b.cita<=tiempo&&!b.espera&&b.fase==='viaje'&&!b.corre&&
+    !calzada(b.nodo)&&!b.a.cruce&&!b.social&&Math.hypot(pos.x+58.37,pos.z-302.62)>7&&(n.amigos.includes(b.id)||((n.id+b.id)%13===0&&n.rol===b.rol)||((n.rasgo==='Sociable'||n.necesidades?.Social<35)&&b.rol===n.rol&&(n.id+b.id)%4===0))){
     if(!bloqueo?.((pos.x+c.x)/2,(pos.z+c.z)/2,'calle')){charla(n,b);return}
    }
   }
@@ -610,10 +641,11 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
   // Preferencia por la derecha y giro progresivo. El segundo lado se prueba sólo si el primero no cabe.
   const opciones=n.sinAvance>1.1?rescate:ceder?[0,.65,-.65,1.3,-1.3,1.65,-1.65,2.1,-2.1,2.65,-2.65,3.14]:atrio&&n.bloqueo>.5?[0,.65,-.65,1.3,-1.3,1.59,-1.59,2,-2]:lado?[lado*.53,0,lado*1.14,-lado*1.12,lado*1.55,-lado*1.55]:[0,.62,-.62,1.3,-1.3,1.55,-1.55]
   let causa='límite de itinerario'
+  const l2=d2(q,origen)||1
+  const calle=origen.nivel==='calle'&&q.nivel==='calle'
   for(const ang of opciones){
    const c=paso*Math.cos(ang),s=paso*Math.sin(ang)
    let x=pos.x+c*dx+s*dz,z=pos.z+c*dz-s*dx
-   const l2=d2(q,origen)||1
    const k=Math.max(0,Math.min(1,((x-origen.x)*(q.x-origen.x)+(z-origen.z)*(q.z-origen.z))/l2))
    if((x-origen.x-k*(q.x-origen.x))**2+(z-origen.z-k*(q.z-origen.z))**2>ancho**2&&c<.95*paso)continue
    if(origen.nivel==='tablero'&&q.nivel==='tablero'&&z>311&&z<489){
@@ -623,12 +655,12 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
     x=pos.x+(ajuste-pos.x)*factor
     z=pos.z+(z-pos.z)*factor
    }
-   if(!pasoLegal&&origen.nivel==='calle'&&q.nivel==='calle'&&superficie(x,z)==='asfalto'&&superficie(pos.x,pos.z)!=='asfalto')continue
+   if(!pasoLegal&&calle&&superficie(x,z)==='asfalto'&&superficie(pos.x,pos.z)!=='asfalto')continue
    if(red.perfilSF&&x>52&&x<94&&z>596&&z<624){
     if(barreraSF(red.perfilSF,x,z)&&!barreraSF(red.perfilSF,pos.x,pos.z))continue
     if((q.nivel==='acceso'||origen.nivel==='acceso')&&bloqueo?.(x,z,'calle')&&!bloqueo(pos.x,pos.z,'calle'))continue
    }
-   if(bloqueo&&q.nivel==='calle'&&origen.nivel==='calle'&&bloqueo(x,z,q.nivel)&&!bloqueo(pos.x,pos.z,q.nivel))continue
+   if(bloqueo&&calle&&bloqueo(x,z,q.nivel)&&!bloqueo(pos.x,pos.z,q.nivel))continue
    let libre=true
    for(const b of cerca){
     if(b===n||b.dentro)continue
@@ -679,7 +711,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
     // Retroceder por una arista válida y volver a enlazar el plan original.
     // No liberar la plaza ni cambiar la actividad por un paseo.
     for(const [id] of origen.salidas){
-     if(id===q.id||id===n.atascoAnterior)continue
+     if(id===q.id||id===n.atascoAnterior||red.cerrado(id))continue
      const vuelta=red.ruta(id,n.meta)
      if(!vuelta)continue
      n.atascoAnterior=id;n.ruta=[n.nodo,...vuelta.camino];n.indice=1
@@ -750,9 +782,12 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
    if(n.incidencia)seguimiento(n,tiempo,metricas)
    if(n.interlocutor){
     const b=gente[n.interlocutor-1]
-    if(!conversar(n,b,tiempo,j.lluvia>.72||descanso(n,j,vial)||n.necesidades.Energía<12||
-     b&&d2(n.a.punto,b.a.punto)>6.25)){
-     metricas.completadas++;evento(n,'despedida',b?.id)
+    const ruptura=!b||b.interlocutor!==n.id||j.lluvia>.72||descanso(n,j,vial)||descanso(b,j,vial)||
+      Math.min(n.necesidades.Energía,b.necesidades.Energía)<12||d2(n.a.punto,b.a.punto)>6.25
+    if(!conversar(n,b,tiempo,ruptura)){
+     if(ruptura)metricas.interrupciones++
+     else{metricas.completadas++;quedar(n,b,j)}
+     evento(n,'despedida',b?.id)
     }
    }
    // Ritmo por entidad, independiente del encuadre. En el interior basta un minuto.
@@ -772,7 +807,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
     }else n.ia.critica=null
    }
    n.a.cruce=null;n.a.pasoP2=false
-   let p=portales[n.puerta]
+   let p=n.puerta==null?null:portales[n.puerta]
    if(tiempo>=n.ia.revisar){
     n.ia.revisar=tiempo+([0,.5,1.5,4,8][n.nivelIA||2])
     revisar(n,j,p);p=portales[n.puerta]
@@ -928,7 +963,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
    n.anfitrion=id
    return viaje(n,p.q,'visita')
   },conversar(n,u){
-   if(n.dentro||n.espera>0||n.fase!=='viaje'||tiempo<n.citaJugador)return false
+   if(n.dentro||n.interlocutor||n.espera>0||n.fase!=='viaje'||tiempo<n.citaJugador)return false
    n.espera=9;n.social=true;n.estado='Conversando';n.v=0;n.citaJugador=tiempo+35
    encuentro(u,n,tiempo,12);metricas.conversaciones++;return true
   },get reloj(){return tiempo},guardar,visitas,datos,asientos,viviendas}

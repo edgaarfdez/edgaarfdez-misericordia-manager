@@ -218,7 +218,12 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
  const personal=vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wake,noticia})
  if(personal.libre&&personal.u.destino&&red.nodos.has(personal.u.destino))ir(red.nodos.get(personal.u.destino))
  const activos=visual.activos,proy=new T.Vector3()
- const depurar=location.hash.includes('debug38')?panel38(red,gente,trafico,datos35):null
+ const depurar=location.hash.includes('debug38')?panel38(red,gente,trafico,datos35,()=>{
+  const s=estado()
+  return {year:s.year,week:s.week,min:s.ciudad.min,clima:s.ciudad.clima,ensayo:s.ciudad.ensayo,
+   actor:personal.u.enCasa?null:{punto:{...actor.punto}},trafico:config.trafico!==false,flota:config.traficoMeta,
+   foco:{x:goal.x,z:goal.z},seguido:visor.sigue}
+ }):null
  const peatonal38=[]
  const sinPresupuesto=typeof location==='undefined'||/captura|medir/.test(location.hash)
  let acumulado=0,coste=0,iteraciones=0

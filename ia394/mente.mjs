@@ -17,7 +17,8 @@ export function experiencia(n,id,valor,t){
 export function recuerdo(n,id,t){
  const m=n.ia.lugares.find(m=>m.id===id)
  if(!m)return 0
- return m.valor*Math.max(0,1-(t-m.t)/(m.valor<0?210:2880))
+ const peso=1-(t-m.t)/(m.valor<0?210:2880)
+ return peso>0?m.valor*peso:0
 }
 export function valorar(n,j,t,opciones){
  const a=n.necesidades,m=n.ia

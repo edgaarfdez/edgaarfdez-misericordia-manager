@@ -25,13 +25,13 @@ export function escuchar(c,win){
   const id=e.target?.closest?.('[data-id]')?.dataset.id
   if(id)c.registrar('acción',0,id)
  }
- win.addEventListener('error',error,true)
+ win.addEventListener('error',error,{capture:true})
  win.addEventListener('unhandledrejection',promesa)
- win.addEventListener('click',accion,true)
+ win.addEventListener('click',accion,{capture:true})
  return ()=>{
-  win.removeEventListener('error',error,true)
+  win.removeEventListener('error',error,{capture:true})
   win.removeEventListener('unhandledrejection',promesa)
-  win.removeEventListener('click',accion,true)
+  win.removeEventListener('click',accion,{capture:true})
  }
 }
 export function exportar(datos){
