@@ -1,7 +1,13 @@
 ---
 name: mm-jolt-physics
-description: "Física 3D nativa con Jolt: cuerpos rígidos, colisiones y personaje; no usar para navegación ni introducirlo junto a otra física sin comparar."
+description: 'Física 3D nativa con Jolt: cuerpos rígidos, colisiones y personaje; no usar para navegación ni introducirlo junto a otra física sin comparar. Usar cuando: Prototipo nativo.'
+metadata:
+  category: fisicas
+  agents: astra
+  version: 2.0.0
+  status: actualizada
 ---
+
 
 # Jolt Physics — Misericordia Manager
 
@@ -23,3 +29,29 @@ Fuente de referencia: https://github.com/jrouwe/JoltPhysics (consultar README, d
 ## Criterio de aceptación
 
 Escena reproducible con pruebas de colisión y métricas; no sustituir el motor principal sin aprobación.
+
+## Objetivo y alcance
+Física 3D nativa con Jolt: cuerpos rígidos, colisiones y personaje; no usar para navegación ni introducirlo junto a otra física sin comparar.
+
+## Cuándo activar
+Prototipo nativo.
+## Ampliación técnica
+Capas estáticos/dinámicos, paso fijo, `CharacterVirtual` para el personaje.
+## Errores habituales
+- Unidades no métricas.
+
+## Dependencias
+- Jolt Physics — repositorio accesible y licencia leída el 24-12-2026; no instalado.
+
+## Fuentes oficiales
+- https://github.com/jrouwe/JoltPhysics
+
+## Licencias
+- Texto y scripts de esta skill: propios del proyecto Misericordia Manager (privado, sin licencia de redistribución).
+- Jolt Physics: MIT.
+
+## Compatibilidad por agente
+- Responsable: Astra.
+- Claude Code: instalar en `.claude/skills/` (`node .agents/tools/install.mjs`).
+- Astra/Codex: lee `.agents/skills/` del repositorio; no probado en Astra desde este entorno.
+- Claude Web: subir la carpeta como skill; los scripts necesitan ejecución de código.

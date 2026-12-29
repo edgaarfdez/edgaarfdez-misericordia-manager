@@ -1,7 +1,13 @@
 ---
 name: mm-meshoptimizer-assets
-description: "Simplificación y compresión de mallas con meshoptimizer; medir LOD y rendimiento sin perder detalle patrimonial."
+description: 'Simplificación y compresión de mallas con meshoptimizer; medir LOD y rendimiento sin perder detalle patrimonial. Usar cuando: Generar LOD o comprimir geometría.'
+metadata:
+  category: rendimiento
+  agents: claude,astra
+  version: 2.0.0
+  status: actualizada
 ---
+
 
 # meshoptimizer — Misericordia Manager
 
@@ -23,3 +29,29 @@ Fuente de referencia: https://github.com/zeux/meshoptimizer (consultar README, d
 ## Criterio de aceptación
 
 LOD o activos comprimidos con comparación medible y originales conservados.
+
+## Objetivo y alcance
+Simplificación y compresión de mallas con meshoptimizer; medir LOD y rendimiento sin perder detalle patrimonial.
+
+## Cuándo activar
+Generar LOD o comprimir geometría.
+## Ampliación técnica
+`await MeshoptSimplifier.ready`; `simplify(indices, posiciones, stride, objetivo, error, ['LockBorder'])`; con UV o normales usar `simplifyWithAttributes`. Revisar siluetas.
+## Errores habituales
+- Simplificar imágenes religiosas sin comparación visual.
+
+## Dependencias
+- `meshoptimizer` 1.3.0 — npm; versión y licencia leídas del registro el 24-12-2026.
+
+## Fuentes oficiales
+- https://github.com/zeux/meshoptimizer
+
+## Licencias
+- Texto y scripts de esta skill: propios del proyecto Misericordia Manager (privado, sin licencia de redistribución).
+- `meshoptimizer` 1.3.0: MIT.
+
+## Compatibilidad por agente
+- Responsable: Claude y Astra.
+- Claude Code: instalar en `.claude/skills/` (`node .agents/tools/install.mjs`).
+- Astra/Codex: lee `.agents/skills/` del repositorio; no probado en Astra desde este entorno.
+- Claude Web: subir la carpeta como skill; los scripts necesitan ejecución de código.

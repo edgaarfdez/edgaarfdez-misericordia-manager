@@ -1,7 +1,13 @@
 ---
 name: mm-recast-navigation-native
-description: "Navegación nativa con Recast Navigation para prototipos; usar navegación integrada de Godot primero si cubre el caso."
+description: 'Navegación nativa con Recast Navigation para prototipos; usar navegación integrada de Godot primero si cubre el caso. Usar cuando: Prototipo nativo sin la navegación de Godot.'
+metadata:
+  category: npc
+  agents: astra
+  version: 2.0.0
+  status: actualizada
 ---
+
 
 # Recast Navigation — Misericordia Manager
 
@@ -23,3 +29,29 @@ Fuente de referencia: https://github.com/recastnavigation/recastnavigation (cons
 ## Criterio de aceptación
 
 Prototipo nativo aislado y pruebas de rutas; no añadir dependencia redundante.
+
+## Objetivo y alcance
+Navegación nativa con Recast Navigation para prototipos; usar navegación integrada de Godot primero si cubre el caso.
+
+## Cuándo activar
+Prototipo nativo sin la navegación de Godot.
+## Ampliación técnica
+Detour para consultas y DetourCrowd para evitación; parámetros en metros.
+## Errores habituales
+- Duplicar `NavigationServer3D`.
+
+## Dependencias
+- Recast & Detour — repositorio accesible y licencia leída el 24-12-2026; no instalado.
+
+## Fuentes oficiales
+- https://github.com/recastnavigation/recastnavigation
+
+## Licencias
+- Texto y scripts de esta skill: propios del proyecto Misericordia Manager (privado, sin licencia de redistribución).
+- Recast & Detour: zlib.
+
+## Compatibilidad por agente
+- Responsable: Astra.
+- Claude Code: instalar en `.claude/skills/` (`node .agents/tools/install.mjs`).
+- Astra/Codex: lee `.agents/skills/` del repositorio; no probado en Astra desde este entorno.
+- Claude Web: subir la carpeta como skill; los scripts necesitan ejecución de código.

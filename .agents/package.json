@@ -1,0 +1,27 @@
+{
+ "name": "mm-skills-tools",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "test": "node tools/run-tests.mjs && node --test tools/route.test.mjs",
+  "validate": "python3 tools/registry.py",
+  "route": "node tools/route.mjs",
+  "install-skills": "node tools/install.mjs"
+ },
+ "dependencies": {
+  "@dimforge/rapier3d-compat": "0.21.0",
+  "@gltf-transform/core": "4.5.1",
+  "@gltf-transform/extensions": "4.5.1",
+  "@gltf-transform/functions": "4.5.1",
+  "dexie": "4.4.7",
+  "fake-indexeddb": "6.2.9",
+  "gltf-validator": "2.0.0-dev.3.10",
+  "meshoptimizer": "1.3.0",
+  "miniplex": "2.0.0",
+  "pixelmatch": "8.0.0",
+  "playwright": "1.66.1",
+  "pngjs": "7.0.0",
+  "recast-navigation": "0.44.0",
+  "three": "0.180.0"
+ }
+}

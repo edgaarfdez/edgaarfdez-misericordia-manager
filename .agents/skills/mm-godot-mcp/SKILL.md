@@ -1,7 +1,13 @@
 ---
 name: mm-godot-mcp
-description: "Automatización del editor Godot mediante MCP para escenas, ejecución y depuración; no añadir el servidor al ejecutable final."
+description: 'Automatización del editor Godot mediante MCP para escenas, ejecución y depuración; no añadir el servidor al ejecutable final. Usar cuando: Solo con editor Godot y servidor conectados.'
+metadata:
+  category: integracion
+  agents: astra
+  version: 2.0.0
+  status: actualizada
 ---
+
 
 # Godot MCP — Misericordia Manager
 
@@ -23,3 +29,29 @@ Fuente de referencia: https://github.com/Coding-Solo/godot-mcp (consultar README
 ## Criterio de aceptación
 
 Registro de operaciones y escena que abre; declarar bloqueo si MCP no está conectado.
+
+## Objetivo y alcance
+Automatización del editor Godot mediante MCP para escenas, ejecución y depuración; no añadir el servidor al ejecutable final.
+
+## Cuándo activar
+Solo con editor Godot y servidor conectados.
+## Ampliación técnica
+Revisar el código del servidor antes de ejecutar; alcance limitado a la carpeta del prototipo.
+## Errores habituales
+- Asumir conexión.
+
+## Dependencias
+- godot-mcp — repositorio accesible y licencia leída el 24-12-2026; no instalado.
+
+## Fuentes oficiales
+- https://github.com/Coding-Solo/godot-mcp
+
+## Licencias
+- Texto y scripts de esta skill: propios del proyecto Misericordia Manager (privado, sin licencia de redistribución).
+- godot-mcp: MIT.
+
+## Compatibilidad por agente
+- Responsable: Astra.
+- Claude Code: instalar en `.claude/skills/` (`node .agents/tools/install.mjs`).
+- Astra/Codex: lee `.agents/skills/` del repositorio; no probado en Astra desde este entorno.
+- Claude Web: subir la carpeta como skill; los scripts necesitan ejecución de código.
