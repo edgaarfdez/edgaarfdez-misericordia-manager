@@ -101,7 +101,7 @@ export function vestir(g,{contexto='edificio',id,giro}={}){
  for(let t=0,i=0;t<total;t+=3,i+=9){
   const nx=n[i],ny=n[i+1],nz=n[i+2]
   const ux=p[i+3]-p[i],uy=p[i+4]-p[i+1],uz=p[i+5]-p[i+2],vx=p[i+6]-p[i],vy=p[i+7]-p[i+1],vz=p[i+8]-p[i+2]
-  const area=Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx) // cuadrilátero de dos triángulos
+  const area=Math.sqrt((uy*vz-uz*vy)**2+(uz*vx-ux*vz)**2+(ux*vy-uy*vx)**2) // cuadrilátero de dos triángulos
   const tipo=q[t*2]>>2,any=Math.abs(ny)
   let sobre=9
   if(any>.24&&contexto!=='suelo'&&contexto!=='pavimento')sobre=(p[i+1]+p[i+4]+p[i+7])/3-suelo((p[i]+p[i+3]+p[i+6])/3,(p[i+2]+p[i+5]+p[i+8])/3)
@@ -118,7 +118,7 @@ export function vestir(g,{contexto='edificio',id,giro}={}){
    ax=nx;ay=ny;az=nz;af=+plano
    if(plano){tx=1;tz=0;bx=0;by=0;bz=1}
    else{
-    const l=Math.hypot(nx,nz)||1;tx=nz/l;tz=-nx/l
+    const l=Math.sqrt(nx*nx+nz*nz)||1;tx=nz/l;tz=-nx/l
     bx=ny*tz;by=nz*tx-nx*tz;bz=-ny*tx
    }
   }
@@ -127,7 +127,7 @@ export function vestir(g,{contexto='edificio',id,giro}={}){
   if(k===VIDRIO||k===ESCAPARATE){
    const y0=Math.min(p[i+1],p[i+4],p[i+7]),y1=Math.max(p[i+1],p[i+4],p[i+7])
    alto=y1-y0
-   w=Math.hypot(x1-x0,z1-z0)
+   w=Math.sqrt((x1-x0)**2+(z1-z0)**2)
    // La semilla sale de la caja del vano: sus dos triángulos y sus dos caras comparten estancia y turno
    semilla=azar(Math.round((x0+x1)*5)*73856093^Math.round(y0*7)*19349663^Math.round((z0+z1)*5)*83492791)&255
    if(k===ESCAPARATE&&w>1&&alto>1&&any<.1)registrarEscaparate((x0+x1)/2,y0+alto*.62,(z0+z1)/2,nx,nz)

@@ -53,7 +53,7 @@ import extra from "./volumes.json" with {type:'json'};
 import * as T from "three";
 import data from "./mapa368.mjs";
 import { ALT, rigido, rigidoHuella, rigidoEdificio, anclaPuente, suelo } from "./altimetria";
-import {desplazar} from './fluido/desplazar.js'
+import {desplazar,alzar,rigidos} from './fluido/desplazar.js'
 import {places} from './lugares.mjs'
 import {agotar} from './pasos39.mjs'
 usarSuelo(suelo);
@@ -136,6 +136,7 @@ export function batch(opciones = {}) {
     if(pos.length>54000)yield
     // Cortar las losas después de desplazar la cara para no rectificar el MDT.
     if(opciones.jardin){
+      fuera={pos:fuera.pos===pos?pos.slice():fuera.pos,rgb:fuera.rgb===rgb?rgb.slice():fuera.rgb}
       // Adaptación del soporte, sin alterar los controles IGN ni la cota del templo.
       for(let i=0;i<fuera.pos.length;i+=3){
        const x=fuera.pos[i]-74.22,z=fuera.pos[i+2]-616.82
@@ -181,13 +182,31 @@ export function batch(opciones = {}) {
   }
   // Cada triángulo se asienta por separado: hacerlo por tandas da exactamente lo mismo
   function* asentarPorTandas(){
-    const P=[],C=[],T3=2000;
+    const n=pos.length/9|0,T3=2000;
+    if(rigidos(anc,0,n)){
+      const P=pos.slice(0,n*9);
+      for(let t=0;t<n;t+=T3){alzar(P,pos,anc,ALT,t,Math.min(n,t+T3));yield}
+      return {pos:P,rgb}
+    }
+    const P=[],C=[];
     for(let t=0;t<pos.length;t+=T3*9){const f=desplazar(pos.slice(t,t+T3*9),rgb.slice(t,t+T3*9),anc.slice(t/3,t/3+T3*3),ALT,opciones.huecos);for(let k=0;k<f.pos.length;k++){P.push(f.pos[k]);C.push(f.rgb[k])}yield}
     return {pos:P,rgb:C}
   }
   // Huecos y zócalos calculados sobre la rasante real (asiento.js): se trasladan con su cuerpo tal cual.
   function asentados() {
-    const P = [], C = [], n = anc.length / 3;
+    const n = anc.length / 3;
+    let todos = true;
+    for (let t = 0; t < n && todos; t++) if (!exa[t] && !rigidos(anc, t, t + 1)) todos = false;
+    if (todos) {                                  // todo se traslada triángulo a triángulo: una sola copia
+      const P = pos.slice();
+      for (let t = 0, d = 0; t < n; t = d) {
+        while (d < n && !!exa[d] === !!exa[t]) d++;
+        if (exa[t]) for (let v = t * 3; v < d * 3; v++) P[v * 3 + 1] = pos[v * 3 + 1] + anc[v];
+        else alzar(P, pos, anc, ALT, t, d);
+      }
+      return { pos: P, rgb };
+    }
+    const P = [], C = [];
     for (let t = 0, d = 0; t < n; t = d) {        // por tandas, conservando el orden de los triángulos
       while (d < n && !!exa[d] === !!exa[t]) d++;
       if (exa[t]) { for (let v = t * 3; v < d * 3; v++) { const i = v * 3; P.push(pos[i], pos[i + 1] + anc[v], pos[i + 2]); C.push(rgb[i], rgb[i + 1], rgb[i + 2]) } }
