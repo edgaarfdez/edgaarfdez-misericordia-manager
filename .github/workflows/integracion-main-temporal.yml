@@ -1,0 +1,28 @@
+name: Compilar integracion temporal
+on:
+  push:
+    branches:
+      - integracion/main-20261229
+    paths-ignore:
+      - Misericordia.html
+permissions:
+  contents: write
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build
+      - name: Guardar HTML compilado
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Misericordia.html
+          if ! git diff --cached --quiet; then
+            git commit -m 'Compila HTML de la integracion'
+            git push
+          fi
