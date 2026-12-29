@@ -8,7 +8,8 @@ export function obstaculos(){
   m.clear();usados=0;todos.length=0
  }
  function incluir(car){
-  if(!car?.p)return
+  if(!car?.p||!Number.isFinite(car.s)||!Number.isFinite(car.p.x)||!Number.isFinite(car.p.z)||
+    Math.max(Math.abs(car.p.x),Math.abs(car.p.z))>1e6||!car.via?.en)return false
   const {p,tipo}=car
   let b=poses.get(car)
   if(!b||b.tipo!==tipo){

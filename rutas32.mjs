@@ -108,7 +108,7 @@ export function conectar(nodos,aristas=[],indice=new Map(),baja=[]){
   }
   return null
  }
- return {nodos,aristas,componentes,cerca,ruta,cerrar,baja}
+ return {nodos,aristas,componentes,cerca,ruta,cerrar,cerrado:id=>cerrados.has(id),baja}
 }
 export {inicio}
 export const destinos=[

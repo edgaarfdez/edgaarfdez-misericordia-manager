@@ -3,7 +3,7 @@ import {empezar} from './vida.mjs'
 export const opciones={saludar:['Saludar','saludar_mano',3],presentar:['Presentarme','llevarse_mano_pecho',9],hablar:['Conversar','conversar_b',13],preguntar:['Preguntar por su día','escuchar_a',7],invitar:['Invitar a pasar un rato','ven_aqui',8],adiós:['Despedirme','despedirse',1]}
 export function tratar(u,n,id,t){
  const m=u.mundo,r=m.contactos[n.id]??={nombre:n.nombre,veces:0,reciente:{}}
- if(n.dentro||n.conductor)return 'Ahora estoy ocupado.'
+ if(n.dentro||n.conductor||n.interlocutor)return 'Ahora estoy ocupado.'
  if(id==='presentar'&&r.presentado)return 'Ya nos conocemos, '+u.nombre+'.'
  if(t-(r.reciente[id]??-100)<8)return 'Dame un momento, por favor.'
  const v=u.relaciones[n.id]?.valor??0

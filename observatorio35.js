@@ -32,6 +32,7 @@ export function perfil35(n,t){
    ...(n.necesidades?[
     ['Carácter',n.rasgo+' · '+n.preferencia],['Ánimo',n.animo],
     ['Hogar',n.hogar+' · '+n.familia],['Energía',Math.round(n.necesidades.Energía)+' / 100'],
+    ...(n.ia?[[t('Motivo','Motivo'),n.ia.motivo],[t('Disponible','Dispoñible'),(n.ia.saldo/100).toFixed(2).replace('.',',')+' €'],[t('Compañía','Compaña'),n.interlocutor?'N'+n.interlocutor:'—']]:[]),
     ['Relaciones',Object.keys(n.relaciones).length],['Último recuerdo',n.historial.at(-1)?.[1]||'—']
    ]:[])]}
  return {nombre:trad(n.tipo),id:'V'+n.id,datos:[

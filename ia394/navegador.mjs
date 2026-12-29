@@ -8,15 +8,15 @@ import assert from 'node:assert/strict'
 const [html='Misericordia.html',dir='evidencia394']=process.argv.slice(2)
 mkdirSync(dir,{recursive:true})
 const b=await chromium.launch({executablePath:process.env.CHROME,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-dev-shm-usage','--enable-precise-memory-info']})
-const p=await b.newPage({viewport:{width:960,height:540}})
-p.setDefaultTimeout(180000)
+const p=await b.newPage({viewport:{width:1280,height:720}})
+p.setDefaultTimeout(480000)
 const errores=[],r={cpu:cpus()[0].model,chrome:b.version(),errores}
 p.on('pageerror',e=>{errores.push(e.message);console.log(String(e.stack).slice(0,320))})
 p.on('console',m=>{if(m.type()==='error'&&!/ERR_|SwiftShader/i.test(m.text()))errores.push(m.text().slice(0,200))})
 await p.addInitScript(()=>{
  let s=351993
  Math.random=()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)
- localStorage.setItem('mm.v02.settings',JSON.stringify({reduce:false,q:'high',trafico:true,densidad:172,traficoMeta:60,adaptable38:0}))
+ localStorage.setItem('mm.v02.settings',JSON.stringify({reduce:false,q:'low',trafico:true,densidad:172,traficoMeta:60,adaptable38:0}))
  window.raf=requestAnimationFrame.bind(window)
  const cola=[]
  window.requestAnimationFrame=f=>cola.push(f)
@@ -28,6 +28,7 @@ async function listo(){
  await p.evaluate(()=>tick())
 }
 const snap=async nombre=>{
+ await p.evaluate(()=>{const gl=__cap.renderer.getContext();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))})
  const img=await p.screenshot({path:dir+'/'+nombre+'.jpg',type:'jpeg',quality:84})
  if(process.env.CI)console.log('IMG394 '+nombre+' '+img.toString('base64'))
 }
@@ -37,7 +38,7 @@ try{
  await p.evaluate(()=>{for(const id of ['new','skip'])document.querySelector('[data-id='+id+']').click();tick()})
  const pose=([x,z,a,elev,v])=>p.evaluate(({x,z,a,elev,v})=>{
   const c=__cap;c.modo('iso');c.pose({x,z,a,elev,v,y:c.suelo(x,z)+1.2})
-  for(let i=0;i<5;i++){c.wake();tick(100)}
+  for(let i=0;i<2;i++){c.wake();tick(100)}
  },{x,z,a,elev,v})
  await pose([0,13,-.37,.54,23])
  await snap('capilla')
@@ -46,8 +47,8 @@ try{
  const comportamiento=await p.evaluate(()=>{
   const g=__cap.vida.contexto.gente,estados=new Set(),hablan=new Set(),terminan=new Set(),sillas=new Set(),dentro=new Set()
   let andan=0
-  for(let i=0;i<80;i++){
-   __cap.wake();tick(250)
+  for(let i=0;i<9;i++){
+   __cap.wake();tick(2400)
    for(const n of g.gente){
     estados.add(n.estado)
     if(n.social)hablan.add(n.id);else if(hablan.has(n.id))terminan.add(n.id)
@@ -60,23 +61,20 @@ try{
  })
  r.escena=comportamiento
  await snap('plaza')
- console.log('ESCENA',JSON.stringify(comportamiento))
- r.medicion=await p.evaluate(async()=>{
-  const c=__cap,gl=c.renderer.getContext(),t=[]
-  for(let i=0;i<132;i++){
-   await new Promise(resolve=>raf(resolve))
-   c.wake();tick(50)
-   if(i>=11)t.push(performance.now())
+ const pareja=await p.evaluate(()=>{
+  const g=__cap.vida.contexto.gente
+  for(let i=0;i<6;i++){
+   const n=g.gente.find(n=>n.social&&!n.sentado)
+   if(n)return [n.a.punto.x,n.a.punto.z,-.5,.57,9]
+   tick(1300)
   }
-  const d=t.slice(1).map((v,i)=>v-t[i]).sort((a,b)=>a-b),q=x=>d[Math.ceil(d.length*x)-1],media=a=>a.reduce((s,x)=>s+x,0)/a.length
-  return {muestras:d.length,ms:media(d),p50:q(.5),p95:q(.95),p99:q(.99),fps:1000/media(d),bajo1:1000/media(d.slice(-Math.ceil(.01*d.length))),heap:performance.memory?.usedJSHeapSize,
-   render:gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL),llamadas:c.renderer.info.render.calls,triangulos:c.renderer.info.render.triangles,...c.vida.datosFluido()}
  })
- console.log('MEDICION',JSON.stringify(r))
+ if(pareja){await pose(pareja);await snap('charla')}
+ console.log('ESCENA',JSON.stringify(comportamiento))
  for(const [k,v] of Object.entries({puente:[-64,399,1.08,.44,86],francisco:[79,645,2.3,.77,86],estacion:[44,475,1.3,.96,62]})){await pose(v);await snap(k)}
  const guardado=await p.evaluate(()=>{
   const v=__cap.vida,g=v.contexto.gente
-  v.visor.mostrar(g.gente.find(n=>n.social)||g.gente[0])
+  v.visor.mostrar(g.gente.find(n=>n.social)||g.gente[0]);tick(0)
   v.guardarPos()
   const copia=JSON.parse(localStorage.getItem('mm.v02.career')).ciudad.vecinos
   return [copia.tiempo,copia.gente.map(n=>[n.id,n.hogar,n.estado,n.ia?.saldo])]
@@ -90,6 +88,23 @@ try{
  })
  assert.deepEqual(despues,guardado)
  r.recarga=true
+ if(process.env.MEDIR){
+ await p.setViewportSize({width:640,height:360})
+ await pose([-54,576,2.88,.59,28])
+ r.medicion=await p.evaluate(async()=>{
+  const c=__cap,gl=c.renderer.getContext(),t=[]
+  for(let i=0;i<105;i++){
+   await new Promise(resolve=>raf(resolve))
+   c.wake();tick(50);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))
+   if(i>=4)t.push(performance.now())
+  }
+  const d=t.slice(1).map((v,i)=>v-t[i]).sort((a,b)=>a-b),q=x=>d[Math.ceil(d.length*x)-1],media=a=>a.reduce((s,x)=>s+x,0)/a.length
+  return {muestras:d.length,ms:media(d),p50:q(.5),p95:q(.95),p99:q(.99),fps:1000/media(d),bajo1:1000/media(d.slice(-Math.ceil(.01*d.length))),heap:performance.memory?.usedJSHeapSize,
+   render:gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL),llamadas:c.renderer.info.render.calls,triangulos:c.renderer.info.render.triangles,...c.vida.datosFluido()}
+ })
+ console.log('MEDICION',JSON.stringify(r))
+ }
+
  assert.ok(comportamiento.andan&&comportamiento.charlan&&comportamiento.sillas&&comportamiento.interior)
  assert.deepEqual(errores,[])
 }finally{

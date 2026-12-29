@@ -23,7 +23,7 @@ export function personaje35({situar,poner,unir},n,p,j,dt,reloj,lod,anim){
  const correr=n.corre||(n.v>2.1&&!n.sentado),visita=/entrada|salida|acceso/i.test(n.estado)
  const abrigo=abrigos[(i*3+(n.aspecto||0))%abrigos.length],pantalon=vaqueros[(i*4)%7]
  const suela=correr||juvenil||i%4===0?marfil:i%2?0x44332e:carbon
- const hablar=!!n.social,mesa=!!(n.sentado||n.banco36),rapidez=Math.max(0,n.v||0)
+ const hablar=!!n.social&&n.habla!==false,mesa=!!(n.sentado||n.banco36),rapidez=Math.max(0,n.v||0)
  const giro=n.giro||0
  // Tras salir del campo visual no se interpola desde la pose obsoleta.
  const nuevo=anim.t==null||Math.abs(reloj-anim.t)>dt+.25

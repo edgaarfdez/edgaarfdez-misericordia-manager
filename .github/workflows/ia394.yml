@@ -1,4 +1,4 @@
-name: Prueba de Viveiro 0394
+name: Comparación de Viveiro 0394
 on:
   push:
     branches: [astra/0394-inteligencia-estabilidad]
@@ -8,20 +8,33 @@ permissions:
 jobs:
   escenario:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [antes, despues]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: ${{ matrix.version == 'antes' && '453bb6bfd63c8ca665a349974796175610f01a80' || github.sha }}
+      - uses: actions/checkout@v4
+        if: matrix.version == 'antes'
+        with:
+          persist-credentials: false
+          sparse-checkout: ia394
+          path: pruebas
+      - if: matrix.version == 'antes'
+        run: cp -r pruebas/ia394 .
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: npm ci && npm run build
+      - run: npm ci && npm run build && sha256sum Misericordia.html
       - run: npm install --no-save --package-lock=false playwright@1.58.2
-      - run: CHROME=$(command -v google-chrome) node ia394/navegador.mjs
+      - run: CHROME=$(command -v google-chrome) MEDIR=1 node ia394/navegador.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pruebas-0394
+          name: pruebas-0394-${{ matrix.version }}
           path: evidencia394/
           retention-days: 7

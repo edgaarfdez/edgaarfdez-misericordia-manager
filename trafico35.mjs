@@ -103,8 +103,16 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
   }
  }
  function paso(dt,hora,personas=[],visible,activo=true,m={}){
-  if(!activo||dt<=0)return
+  if(!activo||!(dt>0)||!Number.isFinite(dt)||!Number.isFinite(hora))return
   t+=dt
+  // La distancia a lo largo del carril es la referencia para recuperar la pose derivada.
+  for(const a of autos){
+   if(!Number.isFinite(a.s)||!vias35[a.i])throw Error('Carril o abscisa inválida V'+a.id)
+   if(!Number.isFinite(a.v)||!Number.isFinite(a.p?.x+a.p?.y+a.p?.z)||a.v<0){
+    situar(a,a.i,a.s);a.v=0;a.objetivo=0;a.quieto=0;diagnostico.alertas++
+    m.caja?.registrar('recuperar vehículo',a.id,'pose desde carril',a.p)
+   }
+  }
   const tramos=m.rutaViva?limites(m.rutaViva,vias35):null
   if(tramos)for(let k=autos.length-1;k>=0;k--){
    const a=autos[k],zona=tramos[a.i]
@@ -258,10 +266,14 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
    a.motivo=a.v<.05||a.objetivo<vmax*.93?causa:curva?'curva':abrir?'dejar paso':maniobra?'maniobra':'marcha'
    a.estado=maniobra?(i===2?'aparcando':'saliendo'):a.v<.05?'detenido':'circulando'
    const anomalia=a.quieto>8&&!maniobra&&a.motivo==='marcha'
-   if(anomalia&&!a.bloqueo)diagnostico.alertas++
+   if(anomalia&&!a.bloqueo){
+    diagnostico.alertas++;m.caja?.registrar('detención',a.id,a.motivo,a.p)
+    a.pasar=false;a.stop=null
+   }
    a.bloqueo=anomalia
    if(a.motivo.startsWith('cola'))diagnostico.maxCola=Math.max(diagnostico.maxCola,a.quieto)
-   if(a.quieto>240&&!a.aviso){diagnostico.atasco++;a.aviso=true}
+   if(a.quieto>240&&!a.aviso){diagnostico.atasco++;a.aviso=true;m.caja?.registrar('retención',a.id,a.motivo,a.p)}
+   if(a.v>.1)a.aviso=false
    if(i===0&&a.plaza&&a.s>=giro){
     situar(a,2,a.s-giro);a.estado='aparcando';a.siguiente='estacionar'
    }else if(i===2&&via.largo-a.s<.001){

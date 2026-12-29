@@ -93,10 +93,10 @@ export async function crearVecinos(grupo,max=26){
    }
    const dg=Math.atan2(Math.sin(giro-e.giro),Math.cos(giro-e.giro));e.giro+=transicion(e,v,dt,dg)
    // en una charla se turnan: quien habla pasa a escuchar cada pocos segundos
-   const ronda=Math.floor(hora/6),habla=(n.id+ronda)%2===0
+   const ronda=Math.floor(hora/6),habla=n.habla??((n.id+ronda)%2===0)
    const clase=t==='nino'?'nino':t.startsWith('mayor')?'mayor':'adulto'
    let clip
-   if(n.social){const L=(habla?HABLA:OYE).filter(c=>g.m.h.clips[c]);clip=L[(n.id*7+ronda)%L.length]}
+   if(n.social){const L=(habla?HABLA:OYE).filter(c=>g.m.h.clips[c]);clip=L[(n.id*7+ronda)%L.length]??'espera'}
    else if(!e.marcha){const L=PARADOS[clase];clip=L[(Math.floor(az(n.id,11)*L.length)+Math.floor(hora/19+az(n.id,13)))%L.length];if(!g.m.h.clips[clip])clip='espera'}
    else if(e.clipV&&Math.abs(v-e.vEval)<.14&&e.anda)clip=e.clipV
    else{clip=e.clipV=marchaDe(n,t,g,v,e);e.vEval=v}

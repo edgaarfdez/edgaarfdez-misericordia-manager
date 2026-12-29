@@ -22,10 +22,10 @@ import {observatorio} from './observatorio35.js'
 import {sirena35} from './sound.js'
 import {persona} from './figuras33.mjs'
 let red
-export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,groups,estado,noticia,persistir,abrir,iluminar}){
+export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,config,groups,estado,noticia,persistir,abrir,iluminar}){
  red??=validar(city.redPeatonal(),datos)
  const portalSF=escalinata(red,suelo)
- const actor=caminante(red,perfil),grupo=new T.Group(),gente=vecinos(red,estado().ciudad.vecinos,config.densidad,city.redPeatonal().bloqueo),trafico=circulacion35(estado().ciudad.trafico35,config.traficoMeta,[],suelo,red)
+ const actor=caminante(red,perfil),grupo=new T.Group(),gente=vecinos(red,estado().ciudad.vecinos,config.densidad,city.redPeatonal().bloqueo,351993,caja),trafico=circulacion35(estado().ciudad.trafico35,config.traficoMeta,[],suelo,red)
  // Un lote dinámico para los portales del encuadre.
  vincular(estado(),gente.gente)
  const puertas=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial(),gente.viviendas.length*4)
@@ -43,7 +43,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
  puertas.frustumCulled=false
  const bisagra=new T.Matrix4(),giroPuerta=new T.Matrix4(),hoja=new T.Matrix4()
  function encuadrar(visible,delta){
-  const usando=new Set(gente.gente.filter(n=>n.fase==='portal'||n.fase==='calle').map(n=>n.hogar))
+  const usando=new Set(gente.gente.filter(n=>n.fase==='portal'||n.fase==='calle').map(n=>n.acceso??n.hogar))
   if(personal.u.puerta)usando.add(personal.u.hogar)
   let j=0,k=0
   for(const p of gente.viviendas){
@@ -190,7 +190,9 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
  }
  function ir(n){
   if(!personal.libre){personal.abrir();return}
+  caja?.registrar('ruta jugador',0,n?.id??'sin destino',actor.punto)
   if(!n||!actor.ir(n.id)){
+   caja?.registrar('sin ruta jugador',0,n?.id,actor.punto)
    aviso(t('Destino sin conexión segura','Destino sen conexión segura'),'bloqueado')
    return
   }
@@ -216,13 +218,14 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
  const personal=vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wake,noticia})
  if(personal.libre&&personal.u.destino&&red.nodos.has(personal.u.destino))ir(red.nodos.get(personal.u.destino))
  const activos=visual.activos,proy=new T.Vector3()
- const depurar=location.hash==='#debug38'?panel38(red,gente,trafico,datos35):null
+ const depurar=location.hash.includes('debug38')?panel38(red,gente,trafico,datos35):null
  const peatonal38=[]
  const sinPresupuesto=typeof location==='undefined'||/captura|medir/.test(location.hash)
  let acumulado=0,coste=0,iteraciones=0
  function reanudar(){ultimo=0}
  document.addEventListener('visibilitychange',reanudar)
  function actualizar(ahora,cam,noche,level,camera){
+  if(ultimo)caja?.pico(ahora-ultimo,ahora)
   const bruto=ultimo?Math.max(0,Math.min(3,(ahora-ultimo)/1000)):0
   ultimo=ahora
   const s=estado(),c=s.ciudad,dt=bruto*c.vel
@@ -244,12 +247,13 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   const pasos=Math.floor((acumulado+1e-8)/.05)
   acumulado-=pasos*.05
   let avanzo=false
-  const vial={transporte:traficoActivo?trafico.servicioBus.bus:null,muelle:traficoActivo?trafico.parking.lista:null,culto:convocatoria(s),vecinos:gente.gente,traficoMeta:config.traficoMeta}
+  let ejecutados=0
+  const vial={caja,foco:cam,seguido:visor.sigue,transporte:traficoActivo?trafico.servicioBus.bus:null,muelle:traficoActivo?trafico.parking.lista:null,culto:convocatoria(s),vecinos:gente.gente,traficoMeta:config.traficoMeta}
   // Presupuesto: si el equipo no llega, el reloj de la ciudad se retrasa un poco; no se acumula trabajo pendiente
   const limitePaso=bruto<.25?12:40
   for(let i=0;i<pasos&&c.vel;i++){
    if(i&&performance.now()-inicioPaso>limitePaso&&!sinPresupuesto){acumulado+=Math.min((pasos-i)*.05,.25);break}
-   const h=.05
+   const h=.05;ejecutados++
    suave.antes(gente.gente,trafico.autos);suave.antes([],trafico.parking?.lista||[]);if(trafico.servicioBus?.bus)suave.antes(trafico.servicioBus.viajeros||[],[trafico.servicioBus.bus])
    j=avanzar(s,h/c.vel)
    event=propia?null:procesion(s,j,ruta)
@@ -274,7 +278,9 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    if(bloqueado){velocidad=0;
     if((espera+=h)>4){
      const fin=actor.destino
-     red.cerrar(q.id);const ok=actor.ir(fin);red.cerrar(q.id,false)
+     const previo=red.cerrado(q.id)
+     let ok
+     try{red.cerrar(q.id);ok=actor.ir(fin)}finally{red.cerrar(q.id,previo)}
      if(!ok){actor.cancelar();aviso(t('Paso ocupado · elige destino','Paso ocupado · escolle destino'),'bloqueado')}
      traza();espera=0
     }
@@ -297,7 +303,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   if((j.luz<.31)!==noche)iluminar(j.luz<.31)
   ambiente.vegetacion=config.vegetacion35??1;ambiente.reflejos=config.reflejos35??1
   ambiente.vecinos=gente.gente;ambiente.objetivo=j;ambiente.min=c.min;ambiente.lluvia=j.lluvia>.01||ambiente.humedad>.04
-  coste+=performance.now()-inicioPaso;iteraciones+=pasos
+  coste+=performance.now()-inicioPaso;iteraciones+=ejecutados
   if(avisosAntes!==s.hermandad.avisos.length){
    persistir();proximo=ahora+12000
    document.dispatchEvent(new CustomEvent('cofradia37',{detail:s.hermandad.avisos[0].texto}))
@@ -324,7 +330,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   if(siguiendo&&!libre41)centrar()
   vida.dibujar(j,visitasHoy,event?.activa?event:null,dt,visible,cam,c.min)
   ui.actualizar(j,event,visitasHoy,camera,cam,gente.gente,actor)
-  encuadrar(visible,c.vel?pasos*.05:0)
+  encuadrar(visible,ejecutados*.05)
   gente.bus=traficoActivo?trafico.servicioBus:null
   gente.estacion=traficoActivo?trafico.parking.lista:[]
   visual.dibujar(j,visitasHoy,gente,coches,dt,visible,cam,c.min,level,viva.convocados(s))
@@ -387,7 +393,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    vehiculos:trafico.autos.map(a=>({id:a.id,tipo:a.tipo,estado:a.estado,destino:a.destino,motivo:a.motivo,vel:a.v,urgente:a.urgente,p:a.p,s:a.s,i:a.i})),
    camara:{...goal}}
  }
- const datosFluido=()=>({vecinos:gente.gente.length,fuera:gente.gente.reduce((s,n)=>s+!n.dentro,0),vehiculosActivos:trafico.autos.length,vehiculos:trafico.autos.length+(trafico.parking?.lista?.length||0),cochesVistos:[...activos.keys()].filter(a=>a.via||a.tipo&&!a.rol).length})
+ const datosFluido=()=>({renderizados:gente.gente.reduce((s,n)=>s+activos.has(n),0),vecinos:gente.gente.length,fuera:gente.gente.reduce((s,n)=>s+!n.dentro,0),vehiculosActivos:trafico.autos.length,vehiculos:trafico.autos.length+(trafico.parking?.lista?.length||0),cochesVistos:[...activos.keys()].filter(a=>a.via||a.tipo&&!a.rol).length})
  return {contexto:{estado,gente,red,trafico,persistir,noticia},grupo,personal,ui,datosFluido,...tercera41,visor,datos35,instantanea,restaurar,actualizar,elegir,destruir,soltar,seleccionar,salir,guardarPos,localizar,inspeccion,
   get enRuta(){return !!actor.cola.length},get id(){return perfil.id},
   get sitio(){return actor.nodo.id===inicio?'inicio':actor.nodo.celda},

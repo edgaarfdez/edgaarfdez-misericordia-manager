@@ -1,3 +1,7 @@
+import {cajaNegra,escuchar,exportar} from './ia394/caja.mjs'
+const caja394=cajaNegra()
+escuchar(caja394,window)
+if(location.hash.includes('debug38'))window.exportarViveiro=()=>exportar({eventos:caja394.leer()})
 import {mando,organizar} from './viva/direccion.js'
 import {centro,etiquetas} from './centro37'
 import {opciones35} from './opciones35.js'
@@ -292,11 +296,13 @@ function editar(nombre,edad){
     game.vida.nombre(nombre);open('presidente');notify(t('Perfil guardado','Perfil gardado'))
   }
 }
-addEventListener('pagehide',()=>{game?.vida?.guardarPos();persistir()})
-document.addEventListener('visibilitychange',()=>{if(document.hidden){game?.vida?.guardarPos();persistir()}})
+let guardadoAlOcultar=false
+addEventListener('pagehide',()=>{if(!guardadoAlOcultar)guardadoAlOcultar=persistir()})
+addEventListener('pageshow',()=>{guardadoAlOcultar=false})
+document.addEventListener('visibilitychange',()=>{guardadoAlOcultar=document.hidden&&persistir()})
 function persistir(){
  if(!state||home||M.prueba)return   // la prueba de rendimiento mueve el reloj y al presidente: no debe quedar guardada
- try{game?.vida?.instantanea();commit(state,recoverCopia());return true}catch{saveError();return false}
+ try{game?.vida?.instantanea();commit(state,recoverCopia());caja394.registrar('guardado');return true}catch(e){caja394.registrar('error de guardado',0,e.message);saveError();return false}
 }
 function recoverCopia(){
  return copiaGuardada()
@@ -313,7 +319,7 @@ function enter(m,luego) {
   document.body.classList.toggle("home", m);
   if(m&&game.vida?.id===state?.presidente.id)game.vida?.guardarPos()
   game.menu(m);
-  if(!m)game.carrera({t,perfil:state.presidente,config:prefs,estado:()=>state,abrir:open,cambio(m){prefs.camara38=m;settings();if(!home)draw()},iluminar:game.illuminate,noticia:notify,persistir,guardar:guardarPosicion,contacto(id,n){
+  if(!m)game.carrera({caja:caja394,t,perfil:state.presidente,config:prefs,estado:()=>state,abrir:open,cambio(m){prefs.camara38=m;settings();if(!home)draw()},iluminar:game.illuminate,noticia:notify,persistir,guardar:guardarPosicion,contacto(id,n){
     personaActual=n;open(id)
   }})
   prefs.__guardar41=settings;
@@ -343,7 +349,7 @@ function draw() {
     menu.replaceChildren();
     let brand = el(menu, "div", null, "brand");
     el(brand,'i',null,'escudo34');
-    el(brand, "span", "Viveiro    /    Galicia    ·    0.39.3 α");
+    el(brand, "span", "Viveiro    /    Galicia    ·    0.39.4 α");
     let logo = el(menu, "h1", "Misericordia");
     el(logo, "span", "Manager");
     const options = {
