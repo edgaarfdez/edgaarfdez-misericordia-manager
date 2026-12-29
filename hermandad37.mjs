@@ -1,6 +1,10 @@
 // Reglas de carrera. Importes en céntimos, sin datos ni estatutos reales.
 import {balance,CATALOG} from './engine.mjs'
 export const actos={
+ misa:['Misa','Capilla',4000,40,'cultos'],reunion:['Reunión de trabajo','Casa',1500,12,'administracion'],
+ cultura:['Acto cultural','Casa',12500,42,'comunicacion'],conservacion:['Preparación de patrimonio','Sacristía',6000,14,'conservacion'],
+ captacion:['Captación','Casa',7800,26,'comunicacion'],fiesta:['Celebración','Local',15000,48,'grupo-joven'],
+ extra:['Acto extraordinario','Local',19000,60,'imprevistos'],
  culto:['Culto','Sacristía',4500,48,'cultos'],ensayo:['Ensayo','Local',2500,64,'procesiones'],
  curso:['Formación','Casa',3500,30,'grupo-joven'],social:['Acción social','Casa',8500,36,'accion-social'],
  convivencia:['Convivencia','Casa',6000,40,'comunicacion']}
@@ -11,7 +15,7 @@ const apellidos='Paz Soto Varela Castro Díaz Novo Andrade Souto Pardo Pena Rei 
 const exigir=b=>{if(!b)throw Error('gestión')}
 const limitar=n=>Math.min(100,Math.max(0,n))
 export const ahora=s=>Date.UTC(s.year,0,1+7*(s.week-1))/60000+s.ciudad.min
-export const reserva=s=>s.hermandad.citas.reduce((n,a)=>n+(a.fin?0:a.coste),0)
+export const reserva=s=>(s.hermandad.fondo??0)+(s.hermandad.convocada?.importe??0)+s.hermandad.citas.reduce((n,a)=>n+(a.fin?0:a.coste),0)
 export const proximaCuota=(s,a)=>a.pago===s.year||s.collections.includes(s.year)?s.year+1:s.year
 function alta(s){
  const m=s.hermandad,id=++m.serie
@@ -63,7 +67,7 @@ export function vincular(s,gente){
 }
 export function convocatoria(s){
  const m=s.hermandad,hoy=ahora(s)
- const acto=m.citas.find(a=>a.tipo==='culto'&&!a.fin&&a.fecha-hoy<90)
+ const acto=m.citas.find(a=>['culto','misa'].includes(a.tipo)&&!a.fin&&a.fecha-hoy<90)
  if(!acto)return
  return {id:acto.id,grupo:new Set(m.socios.filter(a=>a.vecino&&acto.equipo.includes(a.id)).map(a=>a.vecino))}
 }
@@ -74,10 +78,20 @@ export function conciliar(s,prev){
   aviso(s,'Procesiones','Turno finalizado al cerrar el año. Reserva un turno para el nuevo ejercicio.')
  }
  if(s.week!==prev.week){
+  if(m.convocada&&m.convocada.plan.fecha<Date.UTC(s.year,0,1+7*(s.week-1))/60000){
+   m.convocada=null;s.satisfaction=limitar(s.satisfaction-2)
+   aviso(s,'Procesiones','Se perdió la convocatoria · reserva devuelta y satisfacción −2')
+  }
   const variacion=balance(s)-balance(prev)
   aviso(s,'Economía','S'+prev.week+' · '+(variacion/100).toFixed(2)+' € · '+(s.arrears/100).toFixed(2)+' € pendientes')
  }
- if(s.collections.length>prev.collections.length)for(const a of m.socios)a.pago=prev.year
+ if(s.collections.length>prev.collections.length)for(const a of m.socios){
+  if(a.aplazar===prev.year){a.debe=prev.fee;delete a.aplazar}else a.pago=prev.year
+ }
+ if(s.year!==prev.year){
+  for(const a of m.socios)a.edad++
+  for(const id of Object.keys(m.bienes||{}))m.bienes[id]=limitar(m.bienes[id]-5)
+ }
  while(m.socios.length<s.members)alta(s)
  while(m.socios.length>s.members){
   const a=m.socios.reduce((a,b)=>a.animo<b.animo?a:b)
@@ -114,12 +128,26 @@ export function procesar37(s){
    s.inventory.push({id:'pedido'+a.id,name:b.name,protected:false,condition:100,lugar:'Sacristía'})
    aviso(s,'Patrimonio','Entrega · '+b.name.split(' / ')[0])
   }else{
-   const asistentes=m.socios.filter(b=>a.equipo.includes(b.id))
-   for(const b of asistentes){b.actos++;b.animo=limitar(b.animo+3)}
+   const asistentes=m.socios.filter(b=>!b.ausente&&a.equipo.includes(b.id))
+   if(a.tipo==='ensayo')for(const b of asistentes)b.ensayos=(b.ensayos||0)+1
+   if(a.lista&&asistentes.length){
+    m.reputacion=limitar((m.reputacion??50)+1)
+    if(a.tipo==='captacion'){alta(s);s.members++;s.peak=Math.max(s.peak,s.members)}
+    if(a.tipo==='conservacion')for(const bien of s.inventory.slice(0,3))bien.condition=limitar(bien.condition+3)
+    if(a.tipo==='social'&&m.reputacion>=52){
+     s.ledger.push({id:'apoyo'+a.id,amount:5500,week:s.week,year:s.year,category:'donaciones'})
+     aviso(s,'Economía','Donación de colaboradores · 55 €')
+    }
+   }
+   for(let i=0;i<asistentes.length;i++){
+    const b=asistentes[i],otro=asistentes[(i+1)%asistentes.length]
+    if(otro!==b){b.contacto=otro.id;b.afinidad=limitar((b.afinidad||0)+5)}
+   }
+   for(const b of asistentes){b.actos++;b.animo=limitar(b.animo+(a.lista?5:3))}
    a.asistencia=asistentes.length
    const exito=a.asistencia>=Math.ceil(actos[a.tipo][3]/2)
    s.satisfaction=limitar(s.satisfaction+(exito?2:-1))
-   s.xp+=exito?12:2;s.level=Math.min(100,1+Math.floor(s.xp/100))
+   s.xp+=exito?(a.lista?18:12):2;s.level=Math.min(100,1+Math.floor(s.xp/100))
    const k=a.tipo==='culto'?'Parroquia':a.tipo==='social'?'Asociaciones':'Colaboradores'
    m.relaciones[k]=limitar(m.relaciones[k]+(exito?3:-1))
    aviso(s,'Agenda',actos[a.tipo][0]+' · '+a.asistencia+' asistentes · '+k+(exito?' +3':' −1'))
@@ -145,9 +173,11 @@ export function gestionar37(prev,c){
    exigir(Number.isSafeInteger(fecha)&&fecha>ahora(s)&&fecha-ahora(s)<=366*1440)
    const lugar=b?'Sacristía':a[1]
    exigir(b||!m.citas.some(q=>!q.pedido&&q.lugar===lugar&&Math.abs(q.fecha-fecha)<90))
-   const equipo=b?[]:m.socios.filter(q=>q.turno!==Math.floor(fecha/1440)%3&&!m.citas.some(v=>Math.abs(v.fecha-fecha)<90&&v.equipo.includes(q.id)))
-    .sort((a,b)=>a.actos-b.actos||b.animo-a.animo).slice(0,a[3]).map(q=>q.id)
-   const area=b?'Logística':({culto:'Cultos',ensayo:'Procesiones',curso:'Formación',social:'Acción social',convivencia:'Comunicación'})[c.tipo]
+   exigir(b||!m.convocada||Math.abs(m.convocada.plan.fecha-fecha)>=90)
+   const equipo=b?[]:m.socios.filter(q=>!q.ausente&&q.turno!==Math.floor(fecha/1440)%3&&!m.citas.some(v=>Math.abs(v.fecha-fecha)<90&&v.equipo.includes(q.id)))
+    .sort((a,b)=>(c.tipo==='ensayo'?Number(b.puesto===1)-Number(a.puesto===1):0)||a.actos-b.actos||b.animo-a.animo).slice(0,a[3]).map(q=>q.id)
+   exigir(b||equipo.length>0)
+   const area=b?'Logística':({culto:'Cultos',ensayo:'Procesiones',curso:'Formación',social:'Acción social',convivencia:'Comunicación',misa:'Cultos',conservacion:'Patrimonio',reunion:'Presidencia',cultura:'Comunicación',captacion:'Secretaría',fiesta:'Logística',extra:'Logística'})[c.tipo]
    m.citas.push({id:s.nextId++,tipo:c.tipo,pedido:!!b,lugar,fecha,equipo,coste,fin:false,responsable:m.responsables[area]||'Presidencia'})
    aviso(s,b?'Patrimonio':'Agenda',(b?'Encargo · '+b.name.split(' / ')[0]:a[0])+' · '+lugar)
    break

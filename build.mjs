@@ -40,9 +40,11 @@ const bloque=(id,b)=>{const z=gzipSync(b,{level:9}),gz=z.length<b.length*.97;ret
 fs.writeFileSync(destino,
   read("template.html")
     .replace("</body>",()=>"<!--\n"+['three','lucide','fflate'].map(n=>read(`node_modules/${n}/LICENSE`)).join("\n")+"\n--></body>")
-    .replace("/*css*/",()=>read("style.css"))
+    .replace("/*css*/",()=>read("style.css")+read("viva/interfaz.css"))
     .replace("/*bundle*/",()=>cuerpo(menu).replaceAll("</script","<\\/script"))
-    .replace("<!--bloques-->",()=>bloque('mapas',fs.readFileSync(BLOQUES.mapas))+bloque('terreno',fs.readFileSync(BLOQUES.terreno))+bloque('flota43',fs.readFileSync(BLOQUES.flota43))+bloque('mundo',Buffer.from(cuerpo(mundo)))+bloque('humanos',fs.readFileSync(BLOQUES.humanos))+bloque('capilla',fs.readFileSync(BLOQUES.capilla))),
+    .replace("<!--bloques-->",()=>bloque('mapas',fs.readFileSync(BLOQUES.mapas))+bloque('terreno',fs.readFileSync(BLOQUES.terreno))+bloque('flota43',fs.readFileSync(BLOQUES.flota43))+bloque('mundo',Buffer.from(cuerpo(mundo)))+bloque('humanos',fs.readFileSync(BLOQUES.humanos))+bloque('capilla',fs.readFileSync(BLOQUES.capilla))
+      +bloque('cuerpoViva',fs.readFileSync('personajes/01-movimiento-humano/modelos/hombre-LOD1.glb'))
+      +bloque('ciclosViva',fs.readFileSync('personajes/01-movimiento-humano/animaciones/hombre/religiosa.glb'))),
 );
 const entradas=[...Object.keys(menu.metafile.inputs),...Object.keys(mundo.metafile.inputs)]
 for(const nombre of ['three','lucide','fflate']){

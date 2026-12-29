@@ -1,3 +1,4 @@
+import {escenaViva} from './viva/escena.js'
 import {diagnostico as panel38} from './diagnostico38.mjs'
 import {M} from './fluido/medidor.js'
 import {crearSuave} from './fluido/suave39.mjs'
@@ -87,7 +88,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   const {x,y,z,v,a,elev}=goal
   c.camara={x,y,z,v,a,elev}
  }
- const ruta=recorrido(red),vida=calle(grupo,ruta)
+ const ruta=recorrido(red),vida=calle(grupo,ruta),viva=escenaViva(grupo,vida.modelo,goal,config)
  const ui=tablero({visor,t,estado,abrir,config,trafico,noticia,localizar,goal,wake,persistir})
  let velocidad=0,proximo=0,anteriorEtapa=-1
  let principal=persona(),modelo=''
@@ -225,7 +226,9 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   const bruto=ultimo?Math.max(0,Math.min(3,(ahora-ultimo)/1000)):0
   ultimo=ahora
   const s=estado(),c=s.ciudad,dt=bruto*c.vel
-  let j=jornada(s),event=procesion(s,j,ruta)
+  const propia=s.hermandad.salida
+  const corte=viva.trafico(propia)
+  let j=jornada(s),event=propia?null:procesion(s,j,ruta)
 
   const visible=(q,m=0)=>{
    proy.set(q.x,q.y+.8,q.z).project(camera)
@@ -249,9 +252,9 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
    const h=.05
    suave.antes(gente.gente,trafico.autos);suave.antes([],trafico.parking?.lista||[]);if(trafico.servicioBus?.bus)suave.antes(trafico.servicioBus.viajeros||[],[trafico.servicioBus.bus])
    j=avanzar(s,h/c.vel)
-   event=procesion(s,j,ruta)
+   event=propia?null:procesion(s,j,ruta)
    vial.evento=event?.activa?event:null
-   vial.corte=vial.evento?.corte;vial.luz=j.luzVial;vial.lluvia=j.lluvia;vial.festivo=j.festivo;vial.verano=j.verano
+   vial.corte=corte.cierre||vial.evento?.corte;vial.cortejo=corte.puntos;vial.rutaViva=propia?.ruta;vial.luz=j.luzVial;vial.lluvia=j.lluvia;vial.festivo=j.festivo;vial.verano=j.verano
    personal.paso(h,j,velocidad,carrera)
    gente.paso(h,j,personal.u.enCasa?null:actor,coches,limite,vial)
    peatonal38.length=0;if(!personal.u.enCasa)peatonal38.push(actor)
@@ -324,9 +327,10 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
   encuadrar(visible,c.vel?pasos*.05:0)
   gente.bus=traficoActivo?trafico.servicioBus:null
   gente.estacion=traficoActivo?trafico.parking.lista:[]
-  visual.dibujar(j,visitasHoy,gente,coches,dt,visible,cam,c.min,level)
+  visual.dibujar(j,visitasHoy,gente,coches,dt,visible,cam,c.min,level,viva.convocados(s))
   M.marca('personas')
   visor.actualizar(ahora)
+  viva.actualizar(s,Math.min(bruto,.65),j,libre41)
   depurar?.dibujar(ahora)
   if(dt)sirena35(coches,cam)
   // Con gente a la vista se dibuja al ritmo de la pantalla (el límite de imágenes lo pone world.js); de muy lejos basta con ocho veces por segundo
@@ -358,7 +362,7 @@ export function paseo32({city,scene,goal,wake,t,perfil,guardar,contacto,config,g
  function destruir(){
   depurar?.fin()
   document.removeEventListener('visibilitychange',reanudar)
-  personal.destruir();visor.destruir();visual.destruir()
+  viva.destruir();personal.destruir();visor.destruir();visual.destruir()
   removeEventListener('keydown',tecla);ui.destruir();clearTimeout(timer);bar.remove();scene.remove(grupo)
   for(const o of [aro,marca,via])o.geometry.dispose()
   puertas.material.dispose();puertas.geometry.dispose();puertas.dispose()

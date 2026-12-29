@@ -134,7 +134,7 @@ export function escena35(grupo,config={},suave=null){
   activos.set(a,dato)
   return dato.anim
  }
- function dibujar(j,visitas,gente,coches,dt,visible,cam,reloj,level=1){
+ function dibujar(j,visitas,gente,coches,dt,visible,cam,reloj,level=1,convocados){
   for(const m of lotes.values())m.count=0
   chapa.roughness=.38-.115*j.lluvia
   tejido.roughness=.92-.09*j.lluvia
@@ -153,7 +153,7 @@ export function escena35(grupo,config={},suave=null){
    const nl=lod(p,detalleP);cuentaNiveles[nl]++
    personaje35(api,n,p,j,dt,reloj,nl,exponer(n,p))
   }
-  for(const n of gente.gente){if(n.dentro&&!n.interior)cuentaNiveles[3]++;else andar(n,vecino(n))}
+  for(const n of gente.gente){if(convocados?.has(n.id)||n.dentro&&!n.interior)cuentaNiveles[3]++;else andar(n,vecino(n))}
   if(gente.bus){
    const {bus,viajeros}=gente.bus
    if(visible(bus.p,5))llevar(bus,b=>vehiculo35(api,b,j,reloj,lod(b.p,detalleV),exponer(b,b.p)))

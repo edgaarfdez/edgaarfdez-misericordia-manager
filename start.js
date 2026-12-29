@@ -1,3 +1,4 @@
+import {mando,organizar} from './viva/direccion.js'
 import {centro,etiquetas} from './centro37'
 import {opciones35} from './opciones35.js'
 import {opciones38} from './opciones38.js'
@@ -216,6 +217,7 @@ function title(id) {
 }
 const dept = {
   centro: Church,
+  plan: Play,
   money: Landmark,
   people: Users,
   agenda: CalendarDays,
@@ -327,7 +329,9 @@ function offset() {
   );
 }
 addEventListener("resize", offset);
+const mostrarMando=mando({estado:()=>state,command,game:()=>game,prefs,contenedor:$('#play')})
 function draw() {
+  mostrarMando()
   offset();
   document.documentElement.style.setProperty("--escala37",String(prefs.escala37||1));
   document.documentElement.lang = t("es", "gl");
@@ -339,7 +343,7 @@ function draw() {
     menu.replaceChildren();
     let brand = el(menu, "div", null, "brand");
     el(brand,'i',null,'escudo34');
-    el(brand, "span", "Viveiro    /    Galicia    ·    0.39.1 experimental");
+    el(brand, "span", "Viveiro    /    Galicia    ·    Semana Santa Viva · 0.39.2 alfa");
     let logo = el(menu, "h1", "Misericordia");
     el(logo, "span", "Manager");
     const options = {
@@ -492,6 +496,7 @@ function command(c) {
   try {
     game.vida?.instantanea();next = play(state, c);
   } catch (e) {
+    if(['salida','temporada'].includes(c.type)||state.hermandad.salida)return notify(e.message)
     if(c.type==='gestion')return notify(t('Comprueba fecha, disponibilidad, aforo y fondos libres.','Comproba data, dispoñibilidade, capacidade e fondos libres.'))
     return notify(
       e.message === "capacity"
@@ -511,6 +516,18 @@ function command(c) {
   }
   let prev = state;
   state = next;
+  if(c.type==='temporada'&&c.op==='acudir'){
+    close();game.camara('iso');game.vida.localizar(1,17,17);return
+  }
+  if(c.type==='salida'){
+    if(c.op==='programar'||c.op==='cancelar'){open('plan');return}
+    if(c.op==='iniciar'||c.op==='convocar'){
+      prefs.vistaViva='gestión';game.view(false);game.camara('iso');game.vida?.salir();close()
+    }else if(!state.hermandad.salida){
+      game.camara('iso');open('plan')
+    }else mostrarMando()
+    return
+  }
   let delta = balance(state) - balance(prev);
   let message =
     t("Guardado", "Gardado") + " · " + (delta > 0 ? "+" : "") + value(delta);
@@ -520,7 +537,7 @@ function command(c) {
       message =
         t("Cuotas cobradas", "Cotas cobradas") +
         " · " +
-        value(prev.members * prev.fee);
+        value(prev.members * prev.fee-prev.hermandad.socios.filter(a=>a.aplazar===prev.year).length*prev.fee);
     if (state.events.length > prev.events.length) {
       let ok = state.events.at(-1).ready;
       message =
@@ -568,6 +585,7 @@ function open(id) {
   const go = (k, label = title(k)) =>
     action(label, () => open(k), "go-" + k, false, dept[k]);
   const s = state;
+  if(id==='plan')return organizar({s,panel,command,go,value,h,p,field,row,action})
   if(Object.hasOwn(etiquetas(t),id))return centro(id,{s,t,p,h,el,panel,field,row,action,command,value,open,go,txt,title})
   switch (id) {
     case 'vehiculo':
@@ -594,6 +612,7 @@ function open(id) {
       break;
     case "intro":
       h("Viveiro · 2027");
+      action("Organizar procesión",()=>open('plan'),'primeraSalida',true);
       p(
         t(
           "La junta te confía la presidencia. Tenemos 600 cofrades y 5.000 € para preparar el año. Nuestra primera cita son las Tres Gracias.",

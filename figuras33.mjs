@@ -131,7 +131,7 @@ export function persona(indice=0,estilo=0){
   }
   silueta.geometry=moldes.get(key);silueta.visible=true
  }
- function animar(dt=0,ritmo=0,giro=0,reloj=0,lejos=false,saludo=false){
+ function animar(dt=0,ritmo=0,giro=0,reloj=0,lejos=false,saludo=false,carga=false){
   if(!Number.isFinite(dt+ritmo+giro+reloj))throw Error('Pose inválida '+[dt,ritmo,giro,reloj].join('/'))
   peso+=((ritmo>.04?1:0)-peso)*(1-Math.exp(-dt*9))
   paso+=dt*Math.min(11,ritmo*5.45)
@@ -152,6 +152,7 @@ export function persona(indice=0,estilo=0){
    pierna.rotation.x=.034+.63*flex
    brazo.rotation.x=.32*swing+.07
    mano.rotation.x=-.15-.18*flex-.81*correr
+   if(carga){brazo.rotation.x=-.57;mano.rotation.x=-2.08}
    if(saludo&&s===1){brazo.rotation.x=-1.05;mano.rotation.x=-1.28+.22*Math.sin(reloj*3)}
   }
   if(lejos)compacto(fase)

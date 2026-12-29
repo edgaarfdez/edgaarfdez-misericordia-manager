@@ -150,6 +150,6 @@ export function calle(grupo,ruta){
    fig.animar(dt,publico||parada||formando?0:.94,b.giro-(publico?Math.sign(lado)*Math.PI/2:0),tiempo,true)
   }
  }
- return {dibujar}
+ return {dibujar,modelo:paso}
 }
 export {fundir}

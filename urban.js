@@ -804,7 +804,7 @@ export function* urbanPorPasos(scene) {
     },
   });
 }
-import itinerary from "./sectores/itinerario.json";
+import itinerary from "./sectores/itinerario.json" with {type:"json"};
 export const routePath = itinerary.points;
 
 // Asiento de los patios de manzana: cota mínima del terreno bajo su anillo exterior (cimentación a la vista

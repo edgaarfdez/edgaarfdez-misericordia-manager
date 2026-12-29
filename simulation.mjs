@@ -1,3 +1,5 @@
+import {temporada,validarTemporada} from './viva/temporada.mjs'
+import {orden,validarSalida} from './viva/marcha.mjs'
 import {migrar37,gestionar37,conciliar,reserva} from './hermandad37.mjs'
 import {validarVida} from './validar3611.mjs'
 import {migrar,cerrarSemana} from './ciudad34.mjs'
@@ -23,7 +25,7 @@ export function fresh() {
     comunicacion: 40000,
   });
   migrar(s);
-  validarCarrera(s);validarVida(s.ciudad);migrar37(s);
+  validarCarrera(s);validarVida(s.ciudad);migrar37(s);validarSalida(s);
   return s;
 }
 const check = (b) => {
@@ -72,13 +74,16 @@ export function verify(s) {
       s.collections.length,
   );
   migrar(s);
-  validarCarrera(s);validarVida(s.ciudad);migrar37(s);
+  validarCarrera(s);validarVida(s.ciudad);migrar37(s);validarSalida(s);validarTemporada(s);
   return s;
 }
 export const events = (y) =>
   calendar(y).map((e, i) => ({ ...e, cost: [35000, 85000, 30000][i] }));
 export function play(prev, c) {
   verify(prev);
+  if(c.type==='salida')return verify(orden(prev,c));
+  if(prev.hermandad.salida)throw Error('Cierra primero la salida en curso');
+  if(c.type==='temporada')return verify(temporada(prev,c));
   if(c.type==="gestion")return verify(gestionar37(prev,c));
   if(["convocar","votar","desconvocar","firmar"].includes(c.type))return sesion(prev,c,play,verify);
   const { year, week } = prev;
@@ -97,6 +102,10 @@ export function play(prev, c) {
     s=dispatch(copia,c)
   } else s = dispatch(prev, c);
   if (c.type === "advance") {
+    if(week===4){
+      const aplazados=s.hermandad.socios.filter(a=>a.aplazar===year)
+      if(aplazados.length)s.ledger.push({id:'pendiente'+year,year,week,category:'recibos-pendientes',amount:-s.fee*aplazados.length})
+    }
     function pay(category, due) {
       let amount = Math.min(balance(s)-reserva(s), due);
       if (amount)
