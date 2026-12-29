@@ -1,0 +1,27 @@
+name: Prueba de Viveiro 0394
+on:
+  push:
+    branches: [astra/0394-inteligencia-estabilidad]
+    paths: ['.github/workflows/ia394.yml', 'ia394/navegador.mjs']
+permissions:
+  contents: read
+jobs:
+  escenario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci && npm run build
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - run: CHROME=$(command -v google-chrome) node ia394/navegador.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pruebas-0394
+          path: evidencia394/
+          retention-days: 7
