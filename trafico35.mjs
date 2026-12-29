@@ -1,3 +1,4 @@
+import {velocidad as prudente391} from './vida391/reglas.mjs'
 import {limites} from './viva/desvios.mjs'
 import {arbitrar} from './enlace38.mjs'
 import {linea} from './linea3612.mjs'
@@ -247,7 +248,7 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
      if(delante>(r.reserva?(pequena?1.85:3.25):0)&&dist(via.en(s+signo*delante),r)<(r.reserva?1.48:radio))limite(delante-(pequena?3.15:4.45),'peatón')
     }
    }
-   a.objetivo=Math.min(vmax,Math.sqrt(Math.max(0,5.4*libre)))
+   a.objetivo=prudente391(libre,vmax,Math.min(1,Math.max(0,libre)/4)*.35)
    a.freno=a.v>a.objetivo+.08||a.objetivo===0
    a.v+=Math.min((bici?1.1:a.urgente?2.56:1.95-estilo*.15)*dt,Math.max(-3.85*dt,a.objetivo-a.v))
    const avance=Math.min(Math.max(0,libre),a.v*dt,resto)

@@ -1,3 +1,5 @@
+import {gestos} from '../vida391/acciones.mjs'
+import {giro as frenar391} from '../vida391/reglas.mjs'
 // Exploración en tercera persona (0.39 α). El jugador camina libremente; la cámara va detrás, gira 360° y no
 // atraviesa fachadas. La simulación sigue corriendo igual: aquí solo se mueve al presidente y se dibuja.
 // Ver docs-misericordia-real/CAMARA-TERCERA-PERSONA.md
@@ -8,7 +10,7 @@ import {crearJugador,crearVecinos} from './avatar/humanos.js'
 import {asientos41} from './entorno41.js'
 const PASEO=.95,ANDAR=1.55,CORRER=3.5,ESPRINT=4.6,RADIO=.27,CAIDA=.65,ORILLA=-3.45,PITCH=[-.62,1.18]
 // Gestos del jugador: rótulo, clip, si se hace solo con el cuerpo de arriba y cuántas veces
-const GESTOS41=[['Saludar','Saudar','saludar_mano',1,1],['Señalar','Sinalar','senalar',1,1],['Asentir','Asentir','asentir',1,1],['Aplaudir','Aplaudir','aplaudir',1,2],['Encogerse de hombros','Encollerse de ombros','encogerse_hombros',1,1],['Hacer una foto','Facer unha foto','hacer_foto',1,1],['Santiguarse','Persignarse','santiguarse',1,1],['Rezar','Rezar','rezar_de_pie',0,0],['Celebrar','Celebrar','celebrar',0,0]],AGACHADO=.8
+const GESTOS41=[['Saludar','Saudar','saludar_mano',1,1],['Señalar','Sinalar','senalar',1,1],['Asentir','Asentir','asentir',1,1],['Aplaudir','Aplaudir','aplaudir',1,2],['Encogerse de hombros','Encollerse de ombros','encogerse_hombros',1,1],['Hacer una foto','Facer unha foto','hacer_foto',1,1],['Santiguarse','Persignarse','santiguarse',1,1],['Rezar','Rezar','rezar_de_pie',0,0],['Celebrar','Celebrar','celebrar',0,0],...gestos],AGACHADO=.8
 const TAU=Math.PI*2,lim=(v,a,b)=>Math.min(b,Math.max(a,v)),suave=(k,dt)=>1-Math.exp(-k*dt),corto=a=>Math.atan2(Math.sin(a),Math.cos(a)),curva=t=>t*t*t*(t*(6*t-15)+10)
 export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,puntos=[],prefs={},vida,alSalir,alAccion,textos}){
  const cam=new T.PerspectiveCamera(62,1,.06,14000);cam.userData.mitad=9
@@ -24,6 +26,7 @@ export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,punto
  document.body.append(ui)
  const [lugar,accion,ayuda,palanca,bCorrer,bGesto,bSalto,rueda]=ui.children
  bGesto.textContent=t('Gestos','Xestos');bGesto.onclick=()=>abreGestos(!menuG);bSalto.textContent=t('Saltar','Saltar');bSalto.onclick=()=>saltar()
+ rueda.style.maxHeight='72vh';rueda.style.overflowY='auto'
  GESTOS41.forEach(([es,gl,c,arriba,n],i)=>{const b=document.createElement('button');b.setAttribute('role','menuitem');b.textContent=`${i+1} · ${t(es,gl)}`;b.onclick=()=>gesticula(i);rueda.append(b)})
  bCorrer.textContent=t('Correr','Correr');bCorrer.onclick=()=>{siempre=!siempre;bCorrer.setAttribute('aria-pressed',String(siempre))}
  accion.onclick=()=>actuar()
@@ -95,7 +98,9 @@ export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,punto
  // ---- Cuerpo: saltar, gestos y sentarse -------------------------------------------------------
  // El salto solo levanta el dibujo: las colisiones siguen en el suelo, así que no sirve para subirse a ningún sitio.
  function saltar(){if(!jugador||trans||uso||aire)return;agacha=false;aire=true;valza=2.9;alza=.001;entero=false;jugador.pon('salto_aire',{fundido:.12,prioridad:'accion'});wake()}
- function abreGestos(si){menuG=si&&!uso;rueda.hidden=!menuG;if(menuG){document.exitPointerLock?.();suelta();if(!tactil)rueda.firstChild.focus()}else canvas.focus?.();wake()}
+ function abreGestos(si){
+  if(si)GESTOS41.forEach((g,i)=>{rueda.children[i].hidden=!jugador?.tiene(g[2])})
+  menuG=si&&!uso;rueda.hidden=!menuG;if(menuG){document.exitPointerLock?.();suelta();if(!tactil)rueda.firstChild.focus()}else canvas.focus?.();wake()}
  function gesticula(i){abreGestos(false);const [,,c,arriba,n]=GESTOS41[i];if(!jugador||uso||aire||!jugador.tiene(c))return;agacha=false
   if(arriba)jugador.gesto(c,{veces:n});else{jugador.pon(c,{prioridad:'forzado',fundido:.35});jugador.prio=0;entero=true}wake()}
  function asiento(){let m=1.25,r=null;for(const q of asientos41){const c=Math.cos(q.a),s=Math.sin(q.a),dx=pos.x-q.x,dz=pos.z-q.z,l=lim(dx*c+dz*s,-.6,.6);let f=q.frente||(dx*-s+dz*c>0?[-s,c]:[s,-c]);const x=q.x+c*l+f[0]*.46,z=q.z+s*l+f[1]*.46,d=Math.hypot(x-pos.x,z-pos.z);if(d<m){m=d;r={x,z,g:Math.atan2(f[0],f[1])}}}return r}
@@ -167,7 +172,7 @@ export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,punto
    dif=corto(Math.atan2(wx,wz)-giro);const tope=aire?2.5:rapidez>2.6?6.5:11,pide=lim(dif*11,-tope,tope)
    giroV+=(pide-giroV)*suave(26,dt);const g=giroV*dt;giro=corto(giro+(Math.abs(g)>Math.abs(dif)&&g*dif>0?dif:g))
   }else{giroV*=1-suave(20,dt);giro=corto(giro+giroV*dt)}
-  const abre=Math.abs(dif),freno=abre<.8?1:Math.max(.12,1-(abre-.8)/1.3),hacia=giro+lim(dif,-.75,.75),mx=Math.sin(hacia)*meta*freno,mz=Math.cos(hacia)*meta*freno
+  const abre=Math.abs(dif),freno=frenar391(abre),hacia=giro+lim(dif,-.75,.75),mx=Math.sin(hacia)*meta*freno,mz=Math.cos(hacia)*meta*freno
   // Inercia: aceleración acotada. La respuesta empieza en el mismo fotograma; llegar a la velocidad plena lleva unas décimas
   const vx0=vel.x,vz0=vel.y,ex=mx-vel.x,ez=mz-vel.y,el=Math.hypot(ex,ez),amax=(aire?2:!quiere?(rapidez>2.6?9.5:7.5):abre>1.2?10:rapidez>2.4?6.2:6.8)*dt
   if(el>amax){vel.x+=ex/el*amax;vel.y+=ez/el*amax}else{vel.x=mx;vel.y=mz}
@@ -201,7 +206,7 @@ export function crearTercera({canvas,scene,wake,transitable,grupo,t=(a)=>a,punto
   const pedida=lim(dist*(estrecho?1.18:1),...LIMITES41.distancia);let r=pedida
   for(const [a,b] of SOND){const q=col.rayo(pivote.x+der.x*a*.5,pivote.y+b*.5,pivote.z+der.z*a*.5,dir.x+der.x*a/pedida,dir.y+b/pedida,dir.z+der.z*a/pedida,pedida+.25);r=Math.min(r,q-.22)}
   r=Math.max(.32,r)
-  if(r<libre){libre=r;sinTecho=.28}else if((sinTecho-=dt)<=0)libre+=(r-libre)*suave(4.2,dt)   // entra de golpe, sale con calma
+  if(r<libre){libre=r;sinTecho=.28}else if((sinTecho-=dt)<=0)libre+=Math.min(4*dt,(r-libre)*suave(4.2,dt))   // entra de golpe, sale con calma
   ojo.copy(pivote).addScaledVector(dir,libre)
   const g=transitable(ojo.x,ojo.z).y+.22;if(ojo.y<g&&g-ojo.y<2)ojo.y=g
   fovExtra+=((rapidez>4?6:rapidez>2.8?3.5:0)*(prefs.reduce?0:1)-fovExtra)*suave(3,dt)
