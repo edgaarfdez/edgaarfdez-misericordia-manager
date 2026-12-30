@@ -12,7 +12,7 @@ const FRASES={
  cocinar:['Hoy toca caldo. ¿Me pasas la sal?','En un rato está listo, no te vayas lejos.'],comer:['Se enfría, siéntate con nosotros.','¿Qué tal ha ido el día en la Cofradía?'],leer:['Voy por la mitad y no lo suelto.','¿Se oye el viento de la ría desde aquí?'],
  estudiar:['Me queda una página de deberes.','¿Me ayudas luego con esto?'],movil:['Estoy quedando con los de clase para luego.','Ahora voy, un segundo.'],charla:['Tenemos que organizar la semana.','El domingo podríamos dar una vuelta por el puerto.'],
  fuego:['Con esta humedad se agradece la chimenea.','Aquí se está bien.'],despacho:['He ordenado los papeles de la mesa.','Tienes aquí las cartas de esta semana.'],desayuno:['Hay café hecho.','Buenos días. ¿Sales pronto?'],jugar:['¿Juegas conmigo?','Mira lo que he montado.'],aseo:['Un momento, ya salgo.'],salir:['Vuelvo luego.','Voy a dar un paseo.'],visita:['Gracias por invitarme.','Qué casa tan luminosa.']}
-export function dentro45({u,m,sala,gesto,comenzar,mochila,noticia,persistir,salir,efecto,reloj,estado,gente,aspecto,panel}){
+export function dentro45({u,m,sala,gesto,comenzar,mochila,noticia,persistir,salir,efecto,reloj,estado,gente,aspecto,panel,porte}){
  const D=sala,{personas,p}=D,mirarA=(x,y)=>{p.giro=Math.atan2(x-p.x,-y-p.z)}
  const sentarse=(id,s)=>{const e=comenzar(id,{sitio:personas.indice(s)});if(e)noticia(e)}
  const nombre=h=>h.ficha?.nombre??h.n?.nombre??'Visitante'
@@ -46,7 +46,7 @@ export function dentro45({u,m,sala,gesto,comenzar,mochila,noticia,persistir,sali
   if(op.startsWith('clip:')){gesto(op.slice(5));return}
   if(op.startsWith('observar:')){if(!D.obs?.abrir(op.slice(9)))noticia('La pieza todavía no está montada');return}
   if(op==='mochila'){gesto('coger_estante');return mochila()}if(op==='agua'){gesto('beber_de_pie');efecto(u,{},45);noticia('Has bebido agua');return persistir()}
-  if(op==='aspecto')return aspecto();if(TEXTO[op])return TEXTO[op]();const e=comenzar(op);if(e)noticia(e)
+  if(op==='porte')return porte?.();if(op==='aspecto')return aspecto();if(TEXTO[op])return TEXTO[op]();const e=comenzar(op);if(e)noticia(e)
  }
  /** {titulo,fn} para la acción de la tecla E, o null. */
  return ()=>{

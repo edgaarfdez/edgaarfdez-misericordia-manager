@@ -25,7 +25,7 @@ import {nombreSala} from '../salto/interior/puntos45.mjs'
 const corto45=a=>Math.atan2(Math.sin(a),Math.cos(a))
 import {avisoLimite} from '../viveiro45/limites45.mjs'
 const distancia=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
-export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,gesto,viajar,sentar,vestir}){
+export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,gesto,viajar,sentar,vestir,acciones=()=>null}){
  const v=vida(),{estado,gente,red,trafico,persistir,noticia}=v.contexto,u=v.personal.u
  const m=iniciar(u),lista=destinos(puntos,gente.viviendas,u),puertas=indice(lista)
  const ids=new Map()
@@ -86,7 +86,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
    if(nombre45(l)){
     if(l.uso==='casa')alta45()
     dentro=listo45.crea(l,listo45[nombre45(l)],m,{censo:gente.gente,post:enlace45.post,u})
-    mira45=dentro45({u,m,sala:dentro,gesto,comenzar(id,datos){const e=empezar(u,id,datos);if(e)return e;if(!datos)gesto(tareas[id][3]);cerrar();persistir();return ''},mochila,noticia,persistir,salir,efecto,reloj,estado,gente,aspecto,panel:{abrir,texto,boton,crear,cerrar,agenda:planes}})
+    mira45=dentro45({u,m,sala:dentro,gesto,comenzar(id,datos){const e=empezar(u,id,datos);if(e)return e;if(!datos)gesto(tareas[id][3]);cerrar();persistir();return ''},mochila,noticia,persistir,salir,efecto,reloj,estado,gente,aspecto,porte:()=>acciones()?.menu('porte'),panel:{abrir,texto,boton,crear,cerrar,agenda:planes}})
    }else{dentro=sala(l,capilla.fase4,m,gente.gente);mira45=null}
    portal.g.visible=false
    v.situar41(pos,0,0);persistir()
@@ -153,7 +153,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
     if(!adentro){caja(u,porId('capilla-puerta'),reloj()).visitas++;m.parada=null}persistir()}}
   }
   if(!adentro)return false
-  const o=objeto({l:{uso:'capilla'},p:pos});return o?{titulo:o.nombre,fn:()=>comenzar(o.id)}:null
+  const o=objeto({l:{uso:'capilla'},p:pos});return o?{titulo:o.nombre,fn:()=>acciones()?acciones().menu(o.id==='rezar'?'altar':'banco'):comenzar(o.id)}:null
  }
  // Se cierra solo cuando el presidente ya está lejos del portalón, por dentro o por fuera
  function vigila45(){const c=capilla.fisica;if(!c?.estado.jugador)return;const d=Math.hypot(pos.x-1.41,pos.z-9.45);if(d>(c.dentro(pos)?12:7)){c.estado.jugador=0;m.portalon=0;persistir()}}
@@ -255,9 +255,15 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   if(!Object.keys(m.contactos).length)texto('Acércate a alguien y pulsa E para saludar.')
  }
  function cancelar(){m.actividad=null;cerrar();noticia('Actividad interrumpida');persistir()}
+ // La parada del muelle no tiene acera en la red de peatones: se espera y se baja donde ya lo hacen los viajeros de la línea
+ function anden46(l){
+  const b=trafico.servicioBus;if(!b)return null;let s=0,d=1e9
+  for(let i=0;i<b.bus.via.largo;i++){const p=b.bus.via.en(i),q=distancia(p,l);if(q<d){d=q;s=i}}
+  const p=b.pose(s,-2.9,1.6);return {x:p.x,z:p.z}
+ }
  function destino(l){
   if(l.q)return l.q
-  return red.cerca(l.x,l.z,12,null)??(l.uso==='cine'?{x:l.x,z:l.z}:null)
+  return red.cerca(l.x,l.z,12,null)??(l.uso==='cine'?{x:l.x,z:l.z}:/^bus[01]$/.test(l.id)?anden46(l):null)
  }
  function trayecto(l,precio){
   if(cambio||abriendo)return
@@ -266,7 +272,8 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   if(m.dinero<precio)return noticia('Saldo insuficiente')
   const error=empezar(u,'viaje',{destino:l.id})
   if(error)return noticia(error)
-  m.dinero-=precio;gesto('pagar')
+  m.dinero-=precio
+  if(/^bus[01]$/.test(l.id)&&acciones())acciones().autobus(l.id==='bus0'?1:0);else gesto('pagar')
   if(dentro){dentro.destruir();dentro=null;mira45=null;m.interior=m.pos=null}
   cerrar();persistir()
  }
@@ -346,6 +353,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
    m.bolsa.Envase=0;gesto('tirar_papelera');efecto(u,{Comodidad:4});noticia('Envases depositados')
   }else if(o.id==='fuente'){efecto(u,{},70);gesto('beber_de_pie');noticia('Has bebido agua')}
   else if(o.id==='muelle'){gesto('hacer_foto');efecto(u,{Diversión:12});noticia('Recuerdo del muelle')}
+  else if(o.id==='parque-juegos'&&acciones())return acciones().menu('parque')
   else return comenzar(o.id==='parque-juegos'?'deporte':o.id==='silla'?'silla':'sofá')
   persistir()
  }
@@ -391,7 +399,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   if(m.llegada){
    const id=m.llegada;delete m.llegada
    const parada=/^bus[01]$/.test(id)?paradas[+id.slice(-1)]:null
-   const l=porId(id)||(parada&&{x:parada[0],z:parada[1]})
+   const l=porId(id)||(parada&&{id,x:parada[0],z:parada[1]})
    if(!l)return noticia('El destino ha cambiado')
    const q=destino(l)
    if(q){
@@ -438,7 +446,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  // En casa y en el museo el cuerpo acelera, gira y frena como en la calle
  function andar45(x,z,dt,corre){
   const p=dentro.p,s=Math.sin(p.yaw),c=Math.cos(p.yaw),a=p.x,b=p.z,l=Math.min(1,Math.hypot(x,z)),puede=!cambio&&panel.hidden&&!m.actividad&&!probador&&!ruedaAbierta()&&l>.05
-  const meta=puede?(corre?2.35:1.28)*Math.max(.55,l)*(dentro.plano.enEsc(p.x,p.z)?.66:1):0;let dif=0
+  const m0=puede?(corre?2.35:1.28)*Math.max(.55,l)*(dentro.plano.enEsc(p.x,p.z)?.66:1):0,meta=m0&&acciones()?.activa?acciones().tope(m0,corre):m0;let dif=0
   if(puede){dif=corto45(Math.atan2(x*c+z*s,z*c-x*s)-p.giro);p.giro=corto45(p.giro+Math.sign(dif)*Math.min(Math.abs(dif),(corre?8:10)*dt))}
   const f=meta*Math.max(.08,Math.cos(Math.min(1.5,Math.abs(dif))));rapido+=Math.max(-7*dt,Math.min(5.5*dt,f-rapido));if(rapido>.01)dentro.mueve(Math.sin(p.giro)*rapido*dt,Math.cos(p.giro)*rapido*dt)
   const real=dt?Math.hypot(a-p.x,b-p.z)/dt:0;if(real<rapido*.5)rapido=Math.max(real,rapido-9*dt);return real
@@ -448,7 +456,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   for(const uso in usos){const l=lista.filter(l=>l.uso===uso).sort((a,b)=>Math.abs(a.x+40)+Math.abs(a.z-520)-Math.abs(b.x+40)-Math.abs(b.z-520))[0];if(l&&!r.some(q=>q.nombre===usos[uso]))r.push({id:l.id,uso,nombre:l.uso==='casa'||l.uso==='capilla'||l.uso==='museo'?usos[uso]:l.nombre,x:l.x,z:l.z})}
   for(const [id,nombre,x,z] of [['carlos-v','Porta de Carlos V',-70.8,516],['praza-maior','Praza Maior',-51,575],['muelle','Aparcamiento del muelle',44,475],['jardines','Jardines Noriega Varela',-179,499],['santa-maria','Santa María do Campo',-87.7,673],['san-francisco','San Francisco',74.1,605.5],['mercado','Mercado',87.8,528],['teatro','Teatro Pastor Díaz',-1,650]])r.push({id,nombre,x,z})
   return r}
- return {lugares45,rotulo:()=>rotulo45(),get en45(){return mira45&&dentro},get probando(){return !!probador},get probador(){return probador},aspecto,paso,andar,guiar(dt,manual){
+ return {lugares45,porte46:()=>acciones()?.menu('porte'),comenzar46:comenzar,cancelar46:cancelar,familia46(){if(!u.familia45?.miembros.length)alta45();return u.familia45},efecto46(e,texto){efecto(u,e);if(texto)noticia(texto);persistir()},rotulo:()=>rotulo45(),get en45(){return mira45&&dentro},get probando(){return !!probador},get probador(){return probador},aspecto,paso,andar,guiar(dt,manual){
   if(manual)guiaPie.parar()
   return guiaPie.avanzar(dt,reloj())
  },parar:guiaPie.parar,get destino(){return guiaPie.destino?.id},get pose(){

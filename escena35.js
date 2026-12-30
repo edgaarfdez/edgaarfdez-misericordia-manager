@@ -6,6 +6,7 @@ import {equipamiento35} from './mobiliario35.js'
 import {asiento40} from './real/calzada40.js'
 import {enlace41} from './mise41/enlace.js'
 import {enlace43} from './vehiculos43/enlace.js'
+import {enlace46} from './acciones46/enlace46.js'
 
 const unidad=new T.Vector3(1,1,1),vertical=new T.Vector3(0,1,0)
 const pi=Math.PI
@@ -118,6 +119,7 @@ export function escena35(grupo,config={},suave=null){
    sujeto=n
    q.setFromEuler(e.set(rx,giro,rz,'YXZ'))
    y-=asiento40(n,x,z)   // 0.39: calzada a su cota real, 13,7 cm bajo la acera (solo dibujo)
+   api.cota=y
    base.compose(t.set(x,y,z),q,w===1&&h===1&&d===1?unidad:s.set(w,h,d))
   },
   poner(k,c,x,y,z,w,h,d,rx=0,ry=0,rz=0){
@@ -162,7 +164,7 @@ export function escena35(grupo,config={},suave=null){
    const nl=lod(p,detalleP);cuentaNiveles[nl]++
    personaje35(api,n,p,j,dt,reloj,nl,exponer(n,p))
   }
-  for(const n of gente.gente){if(convocados?.has(n.id)||n.dentro&&!n.interior)cuentaNiveles[3]++;else andar(n,vecino(n))}
+  for(const n of gente.gente){if(convocados?.has(n.id)||enlace46.ausentes.has(n.id)||n.dentro&&!n.interior)cuentaNiveles[3]++;else andar(n,vecino(n))}
   if(gente.bus){
    const {bus,viajeros}=gente.bus
    if(visible(bus.p,5))llevar(bus,b=>vehiculo35(api,b,j,reloj,lod(b.p,detalleV),exponer(b,b.p)))

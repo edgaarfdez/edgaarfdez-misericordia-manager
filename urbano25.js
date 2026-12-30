@@ -417,7 +417,7 @@ export function parque(b) {
       for (let i = 0; i < n; i++) { const t = (i + .5) / n; b.block(x0 + (x1 - x0) * t, y * i / n, z0 + (z1 - z0) * t, .12, y / n + .02, .12, wood2, a) }
     }
     B(u, y, v, .14, .14, L + .2, wood)
-    for (const dv of [-.7, .7]) {
+    for (const dv of [-.7]) {   // 0.46: el otro asiento se mueve (acciones46.js)
       for (const dd of [-.2, .2]) B(u, .45, v + dv + dd, .02, y - .45, .02, 0x60666a)
       B(u, .42, v + dv, .25, .05, .48, 0x2f3a44)
     }

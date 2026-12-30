@@ -22,4 +22,4 @@ export function sobra46(p,V,idx){
  const o=[];for(let i=0;i<idx.length;i+=3)if(!(fuera(idx[i])&&fuera(idx[i+1])&&fuera(idx[i+2])))o.push(idx[i],idx[i+1],idx[i+2]);return Uint32Array.from(o)
 }
 /** Puntos de observación, con el formato de puntos45.mjs */
-export const PUNTOS46=PIEZAS46.flatMap(p=>[p.punto,...(p.id.startsWith('trono_')?[[12.83,p.pos[1]-2.75,1.35],[12.83,p.pos[1]+2.75,1.35],[8.9,p.pos[1],1.5]]:p.id==='ecce'?[[12.83,24.75,1.5]]:[])].map(([x,y,r],i)=>({id:'obs_'+p.id+(i||''),n:FICHAS46[p.id].n,p:0,x,y,r,m:[p.pos[0],p.pos[1]],op:[['Observar · '+FICHAS46[p.id].n,'observar:'+p.id]]})))
+export const PUNTOS46=[{id:'porte46',n:'Taller de porte',p:0,x:18.2,y:15.6,r:1.5,m:[19.1,15.6],op:[['Taller de porte','porte']]},...PIEZAS46.flatMap(p=>[p.punto,...(p.id.startsWith('trono_')?[[12.83,p.pos[1]-2.75,1.35],[12.83,p.pos[1]+2.75,1.35],[8.9,p.pos[1],1.5]]:p.id==='ecce'?[[12.83,24.75,1.5]]:[])].map(([x,y,r],i)=>({id:'obs_'+p.id+(i||''),n:FICHAS46[p.id].n,p:0,x,y,r,m:[p.pos[0],p.pos[1]],op:[['Observar · '+FICHAS46[p.id].n,'observar:'+p.id]]})))]

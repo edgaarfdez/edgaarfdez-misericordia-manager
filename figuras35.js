@@ -1,4 +1,5 @@
 import {enlace43} from './vehiculos43/enlace.js'
+import {enlace46} from './acciones46/enlace46.js'
 // Posturas orientadas a +Z. Un paso integra velocidad, longitud de pierna y
 // cadencia. La posición, el destino y el contacto social proceden de la IA.
 const pi=Math.PI,sin=Math.sin,cos=Math.cos
@@ -163,7 +164,10 @@ export function vehiculo35(api,a,j,reloj,lod,anim){
  }
  const base=pinturas[((a.color||0)+id*3)%pinturas.length]
  const flota=lod<2&&enlace43.flota
- if(dosRuedas){moto(api,a,id,noche,bici,base,lod,tipo==='moto'&&flota);return}
+ if(dosRuedas){
+  const lleva=lod<2&&a.motivo!=='aparcado'&&a.estado!=='aparcado'&&enlace46.jinete?.(a,a.p.x,api.cota??a.p.y,a.p.z,giro,pendiente,anim.inclinar,tipo,base,reloj)
+  if(lleva===2){poner('sombra',0,0,.014,0,.628,1,1.92);return}
+  moto(api,a,id,noche,bici,base,lod,tipo==='moto'&&flota,lleva===1);return}
  const [ancho,largo,alto,c=base]=cotas[tipo]||cotas.turismo
  // Bomberos conserva su carrozado con persianas: el furgón modelado no lo tiene.
  if(flota&&tipo!=='bomberos'){modelo43(flota,api,a,alto>1.8?'F01':modeloDe45(tipo,a.id),[ancho,alto,largo],c,tipo,lod,noche,reloj);return}
@@ -289,7 +293,7 @@ function modelo43(flota,{poner},a,m,[ancho,alto,largo],c,tipo,lod,noche,reloj){
  }
 }
 
-function moto({poner,unir},a,id,noche,bici,c,lod,flota){
+function moto({poner,unir},a,id,noche,bici,c,lod,flota,ocupada){
  const ciclomotor=a.tipo==='ciclomotor',r=bici?.334:ciclomotor?.249:.312,eje=bici?.547:.683
  const paso=bici?a.s*1.93:0
  const chaqueta=abrigos[id%abrigos.length],piel=pieles[id%pieles.length],pantalon=vaqueros[id%7]
@@ -329,7 +333,7 @@ function moto({poner,unir},a,id,noche,bici,c,lod,flota){
  poner(noche?'faro':'caja',marfil,0,.819,.629,.17,.123,.065)
  poner(a.freno?'faro':'caja',a.freno?rojo:0xa91c23,0,.776,-.646,.173,.1,.049)
  }
- if(a.motivo==='aparcado'||a.estado==='aparcado')return
+ if(ocupada||a.motivo==='aparcado'||a.estado==='aparcado')return
  // Manos fijas en el manillar y pies sobre el pedal, incluso en curva.
  poner('torso',chaqueta,0,1.127,-.069,.422,.618,.264,.344)
  poner('cabeza',piel,0,1.53,.109,.209,.242,.232)

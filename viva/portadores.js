@@ -1,19 +1,21 @@
 import {Biblioteca,Multitud} from '../mise41/avatar/mm-animacion.js'
 import {hornearPorPasos} from '../mise41/avatar/hornear39.js'
 import {porPasos} from '../pasos39.mjs'
+import {suma46} from '../acciones46/clips46.js'
 import catalogo from '../personajes/01-movimiento-humano/animaciones/catalogo.json'
 import colores from '../personajes/01-movimiento-humano/modelos/colores.json'
 
 let preparada
 async function cargar(){
  const B=new Biblioteca(async ruta=>{
-  const id=ruta.startsWith('modelos/')?'cuerpoViva':'ciclosViva'
+  const id='cuerpoViva'
   const datos=await globalThis.__nucleo.leer(id)
   globalThis.__nucleo.soltar(id)
   return datos.slice().buffer
  })
  B.catalogo=catalogo
- const R=await B.talla('hombre',{lods:[1],familias:['religiosa']})
+ const R=await B.talla('hombre',{lods:[1],familias:[]})
+ await suma46(R)   // los pasos de los portadores son los mismos que usa el protagonista: una sola copia
  const lista=['izq','der'].flatMap(l=>['andar','parado'].map(f=>'trono_'+l+'_'+f))
  const horneado=await porPasos(hornearPorPasos(R,lista,20,1),5)
  return {R,lista,horneado}
