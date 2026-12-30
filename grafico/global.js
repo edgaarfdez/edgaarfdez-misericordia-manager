@@ -141,7 +141,8 @@ C.aomap_fragment=C.aomap_fragment+`
    vec3 dif38=material.diffuseColor*RECIPROCAL_PI;
    // 0.45, solo casco histórico y solo de día: en calle estrecha la luz rebota de fachada en fachada (serie de rebotes entre muros
    // claros, v/(1-r(1-v))). Sin ella las rúas quedaban casi negras a mediodía y viraban a naranja. Fuera del casco no cambia nada.
-   float cas45=smoothstep(508.,524.,mundo38.z)*smoothstep(-345.,-325.,mundo38.x)*(1.-smoothstep(52.,68.,mundo38.x))*(1.-luz38.x);
+   float cas45=smoothstep(508.,524.,mundo38.z)*smoothstep(-345.,-325.,mundo38.x)*(1.-smoothstep(52.,68.,mundo38.x))*(1.-luz38.x)
+    *(1.-smoothstep(14.,34.,cameraPosition.y-mundo38.y));   // solo a la altura de la calle: la vista de gestión conserva su luz
    float vis45=vis38f/(1.-.78*cas45*(1.-vis38f));
    // Fuera del casco valen los valores del 0.44 (.27); el rebote base ya subió allí de .20 a .25, y aquí se descuenta para no sumar dos veces
    reflectedLight.indirectDiffuse*=mix(mix(.27,.34,cas45),1.,vis45)*ao38;

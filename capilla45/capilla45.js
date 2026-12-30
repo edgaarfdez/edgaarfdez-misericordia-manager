@@ -119,7 +119,7 @@ export function crearCapilla45({scene,groups,cota,wake=()=>{},ensuciar=()=>{},av
   // En el zaguán el cancel queda pegado a la cámara: se desvanece para no cortar la vista (sigue siendo sólido)
   const enZaguan=d&&ojo.z>8.2,o=enZaguan?Math.max(0,Math.min(1,(ojo.z-10.2)/.5)):1
   for(const q of velo){const k=q.material,t=o<1;if(k.transparent!==t){k.transparent=t;k.needsUpdate=true}k.opacity=o;q.visible=o>.01}
-  const h=puertas[1].hoja,dh=giro[1]>.5?Math.hypot(ojo.x-h.position.x,Math.max(0,8.8-ojo.z,ojo.z-9.6)):9;h.visible=dh>1.25||!d&&ojo.z>10.3
+  const h=puertas[1].hoja,dh=giro[1]>.5?Math.hypot(ojo.x-h.position.x,Math.max(0,8.8-ojo.z,ojo.z-9.6)):9;h.visible=dh>(d?2.2:1.25)||!d&&ojo.z>10.3   // dentro, la hoja abierta queda entre la cámara y el presidente al salir
   camDentro=d;return d
  }
  return {

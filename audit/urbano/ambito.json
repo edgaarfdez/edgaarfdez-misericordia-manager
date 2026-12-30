@@ -294,7 +294,7 @@
    "exterior.js"
   ]
  },
- "autorizado45": {
+ "autorizado45_viveiro": {
   "nota": "Operación Viveiro Real (30-12-2026), encargo de Edgar, bloques B, D, E y F. shell: baja de la puerta que aparecía entre los portalones y hueco practicable en el portalón derecho. Viveiro_fase2 y Orilla_Misericordia: el pavimento se subdivide más fino para cerrar escalones de 4 cm. Punto_cero: dos señales del paso del puente. Horizonte_IGN: relieve real. Viveiro45: lotes nuevos (cenefa, tope del mapa). La piedra de la capilla, las imágenes, los tronos y el tablero del puente siguen idénticos.",
   "objetos": [
    "Horizonte_IGN/MeshStandardMaterial#ffffff",
