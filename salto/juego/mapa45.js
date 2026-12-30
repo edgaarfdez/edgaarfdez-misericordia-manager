@@ -1,11 +1,11 @@
 // Plano de Viveiro para elegir destino: edificios y calles reales del proyecto, recorrido del coche y lugares con nombre.
 import datos from '../../mapa368.mjs'
 import {en,LARGO} from '../coche/circuito45.mjs'
-const CSS=`#mapa45{position:fixed;inset:0;z-index:57;display:grid;grid-template-columns:1fr minmax(260px,330px);background:#dfe3df;color:#20262a;font:400 14px/1.4 system-ui,sans-serif}#mapa45 canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}#mapa45 canvas:active{cursor:grabbing}
-#mapa45 .lado45{display:flex;flex-direction:column;background:#161c20;color:#ede8dc;padding:20px 18px;overflow:auto;box-sizing:border-box}#mapa45 h2{background:none;color:inherit;padding:0;font:600 22px/1.2 Georgia,serif;margin:0 0 4px}#mapa45 p{margin:0 0 14px;opacity:.72;font-size:13px}#mapa45 .lista{display:flex;flex-direction:column;gap:2px;margin:0 -8px}
+const CSS=`#mapa45{position:fixed;inset:0;z-index:57;display:grid;grid-template-columns:1fr minmax(260px,330px);background:#dfe3df;color:#20262a;font:400 14px/1.4 system-ui,sans-serif}#mapa45 canvas{position:relative;inset:auto;grid-column:1;grid-row:1;min-width:0;min-height:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}#mapa45 canvas:active{cursor:grabbing}
+#mapa45 .lado45{position:relative;z-index:1;grid-column:2;display:flex;flex-direction:column;background:#161c20;color:#ede8dc;padding:20px 18px;overflow:auto;box-sizing:border-box}#mapa45 h2{background:none;color:inherit;padding:0;font:600 22px/1.2 Georgia,serif;margin:0 0 4px}#mapa45 p{margin:0 0 14px;opacity:.72;font-size:13px}#mapa45 .lista{display:flex;flex-direction:column;gap:2px;margin:0 -8px}
 #mapa45 .lista button{display:flex;justify-content:space-between;gap:12px;align-items:baseline;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:9px 8px;border-radius:8px;cursor:pointer}#mapa45 .lista button small{opacity:.62;white-space:nowrap;font-variant-numeric:tabular-nums}#mapa45 .lista button:hover,#mapa45 .lista button:focus-visible,#mapa45 .lista [aria-pressed=true]{background:#28343a;outline:0}
 #mapa45 .fin{margin-top:auto;padding-top:14px;display:grid;gap:8px;position:sticky;bottom:-20px;background:#161c20;padding-bottom:20px;margin-bottom:-20px}#mapa45 .fin button{height:44px;border:0;border-radius:9px;font:600 15px system-ui;cursor:pointer;background:#2b353a;color:#ede8dc}#mapa45 .fin .si{background:#d9b571;color:#1c1a15}#mapa45 .fin .si:disabled{opacity:.4;cursor:default}#mapa45 button:focus-visible{outline:2px solid #fff;outline-offset:1px}
-@media (max-width:760px){#mapa45{grid-template-columns:1fr;grid-template-rows:1fr minmax(210px,46vh)}#mapa45 .lado45{padding:14px 14px}}`
+@media (max-width:760px){#mapa45{grid-template-columns:1fr;grid-template-rows:1fr minmax(210px,46vh)}#mapa45 .lado45{grid-column:1;padding:14px 14px}}`
 let abierto=null
 export const mapaAbierto=()=>!!abierto
 export const cerrarMapa=()=>abierto?.cierra()
