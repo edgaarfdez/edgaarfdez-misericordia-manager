@@ -43,8 +43,20 @@ def cebreado(p,dir,paso=1.4,ancho=.45,borde=.15):
         o=(c.x+n[0]*k*paso,c.y+n[1]*k*paso);mete(LineString([(o[0]-d[0]*30,o[1]-d[1]*30),(o[0]+d[0]*30,o[1]+d[1]*30)]).buffer(ancho/2,cap_style=2).intersection(i))
 # --- 1. Líneas de borde, eje y estacionamiento
 L=J('cero/fuente/lineas_ortofoto.json')
-for p in L['solidas']:raya(p,.15)
-for p in L['discontinuas']:trazos(p,1,1.1,.12)
+def alisa(p,s=5.):
+    # La lectura sobre la ortofoto oscila ±0,3 m punto a punto; se promedia a lo largo de la línea conservando los extremos y la curva real.
+    import numpy as np
+    l=LineString(p)
+    if l.length<8:return p
+    if abs(math.atan2(p[-1][1]-p[-3][1],p[-1][0]-p[-3][0])-math.atan2(p[2][1]-p[0][1],p[2][0]-p[0][0]))%(2*math.pi)>.35:s=2.5      # curva real: menos promedio
+    n=max(4,int(round(l.length)));t=np.linspace(0,l.length,n+1);q=np.array([l.interpolate(v).coords[0] for v in t]);h=t[1];s=min(s,l.length/5);k=min(n,int(3*s/h)+1)
+    e=np.vstack([2*q[0]-q[k:0:-1],q,2*q[-1]-q[-2:-k-2:-1]]);w=np.exp(-.5*(np.arange(-k,k+1)*h/s)**2);w/=w.sum()
+    r=np.stack([np.convolve(e[:,i],w,'valid') for i in(0,1)],1);D.append(float(np.hypot(*(r-q).T).max()));return [tuple(v) for v in r]
+L['solidas'][6]=L['solidas'][6][:-2]                                                 # los dos últimos puntos saltan 2 m, a la línea de detención de Benito Galcerán: no son del eje
+D=[]
+for p in L['solidas']:raya(alisa(p),.15)
+for p in L['discontinuas']:trazos(alisa(p),1,1.1,.12)
+print('líneas alisadas:',len(D),'desvío máximo respecto a la lectura',round(max(D),2),'m')
 raya([(-53.73,232.96),(-55.1,246.5),(-56.34,259.99)],.15)
 # --- 2. Pasos y detenciones que faltaban o estaban desplazados
 cebra([(-61.07,296.26),(-53.26,297.15)],4.3,.98)                                   # PP05, puente
