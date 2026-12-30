@@ -1,3 +1,4 @@
+import {QUITAR44} from './cero/quitar44'
 import {superficie} from './superficies29'
 import {rigido} from './altimetria'
 import {asentar,frente,umbral} from './asiento'
@@ -120,7 +121,7 @@ export function espacios28(b,H,objetos=b){
   }
  }
  objetos.anchor()
- for(const [color,h,vs] of D.green)superficie(b,H,vs,h,color)
+ for(const [i44,[color,h,vs]] of D.green.entries())if(!QUITAR44.lodeiro28.has(i44))superficie(b,H,vs,h,color)
  for(const [x,z] of D.lights){
   objetos.block(x,H(z),z,.105,5.1,.105,iron);objetos.block(x,H(z)+5,z,.62,.17,.27,0xd1d2c8)
  }

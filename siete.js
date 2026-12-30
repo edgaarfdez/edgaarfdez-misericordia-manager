@@ -146,6 +146,7 @@ export function paseo(b,H,data,arb=b){
       }
      }
     }
+    if(!stairs)continue   // 0.44: los bordillos y el eje de estas calles vienen de real/aceras40.js y cero/marcas44.js
     for(const side of [-1,1]){
      const d=side*(stairs?1.52:name.includes("Cervantes")?3.7:w/2+.24)
      if(stairs){

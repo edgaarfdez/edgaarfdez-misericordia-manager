@@ -1,6 +1,7 @@
 // Suelo de la orilla de la Misericordia: calzadas, aceras, bordillos con vados, marcas, césped y paseo.
 // Datos: mise41/fuente/suelo.py (ortofoto PNOA y Street View). Cotas absolutas asentadas en el MDT del juego.
 import D from './suelo41.json'
+import {QUITAR44} from '../cero/quitar44'
 import PON from './poniente41.json'
 import {suelo} from '../altimetria'
 import {S41} from './materiales41'
@@ -45,7 +46,7 @@ export function bordillos41(b){
    b.quad(P(i,-.2,cal,.005),P(i,0,cal,.01),P(j,0,cal,.01),P(j,-.2,cal,.005),RIGOLA)
   }
  }
- for(const L of [D,PON])L.marcas.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)pega(b,[[v[i],v[i+1]],[v[i+2],v[i+3]],[v[i+4],v[i+5]]],(x,z)=>cal(x,z,.017),MARCA[c],0,.008)})
+ for(const L of [D,PON])L.marcas.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)if(!(L===D&&c===0&&QUITAR44.mise.has(i/6)))pega(b,[[v[i],v[i+1]],[v[i+2],v[i+3]],[v[i+4],v[i+5]]],(x,z)=>cal(x,z,.017),MARCA[c],0,.008)})
 }
 // Encintado de los parterres del paseo
 export function parterres41(b){for(const p of D.parterres)for(let i=0;i<p.length;i++){const a=p[i],c=p[(i+1)%p.length],L=Math.hypot(c[0]-a[0],c[1]-a[1]);if(L<.02)continue;const n=Math.max(1,Math.round(L/1.2));for(let j=0;j<n;j++){const q=t=>[a[0]+(c[0]-a[0])*t,a[1]+(c[1]-a[1])*t],[x,z]=q(j/n),[u,w]=q((j+1)/n),nx=-(w-z)/(L/n)*.055,nz=(u-x)/(L/n)*.055,y=suelo(x,z)+ACERA41,Y=suelo(u,w)+ACERA41,k=BORDILLO[(j+i)%3],h=.075

@@ -1,5 +1,5 @@
 // Operación Punto Cero (0.44). Zonas cuyo dibujo antiguo se sustituye y cota de la calzada dibujada.
-import {en,enPlataforma44,relleno44} from './plataforma44.mjs'
+import {en,enPlataforma44,cubierto44,relleno44} from './plataforma44.mjs'
 import {point} from '../viarioP0.js'
 import {suelo} from '../altimetria.js'
 import {enFase2,suelo42,rampa42,cota42,CALZADA42} from '../fase2/ambito42.js'
@@ -7,8 +7,8 @@ import {enFase2,suelo42,rampa42,cota42,CALZADA42} from '../fase2/ambito42.js'
 export const enMuelle44=en([[-26,478],[74.2,428.5],[93,463.5],[95.2,466.3],[91.4,472.6],[96.4,472.5],[115.4,510.4],[108.2,524.6],[99.5,530.5],[80.6,523],[59.3,513.4],[38,510.5],[-15.5,508.2],[-21,494]])
 // Avenida de Cervantes ante San Francisco: sin tiras de acera ni bordillos (los sustituye cero/pavimentos44.js)
 export const enCervantes44=en([[58.3,596],[84,596],[84,622.8],[60.4,622.8],[59.5,612]])
-export {enPlataforma44,relleno44}
-export const sinBordillo44=(x,z)=>enCervantes44(x,z)||enPlataforma44(x,z)
+export {enPlataforma44,cubierto44,relleno44}
+export const sinBordillo44=(x,z)=>enCervantes44(x,z)||cubierto44(x,z)
 /** Recorte de un polígono simple contra una celda alineada con los ejes */
 export function recorta44(P,x0,x1,z0,z1){
  const c=(p,f)=>{const o=[];for(let i=0;i<p.length;i++){const a=p[i],d=p[(i+1)%p.length],u=f(a),v=f(d);if(u<=0)o.push(a);if(u*v<0){const t=u/(u-v);o.push([a[0]+(d[0]-a[0])*t,a[1]+(d[1]-a[1])*t])}}return o}

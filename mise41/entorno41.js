@@ -122,7 +122,7 @@ const LISTONES=[[71.7,-16.2,2.82],[75.2,-17.4,2.82],[80,-19.6,2.82],[60.5,-12.2,
 export const asientos41=[...D.bancos.map(([x,z,a])=>({x,z,a})),...LISTONES.map(([x,z,a])=>({x,z,a,frente:[-Math.sin(a),Math.cos(a)]}))]
 export function mobiliario41(b){
  for(const [i,[x,z]] of D.farolas.entries()){const q=D.kerbO.reduce((m,c)=>Math.hypot(c[0]-x,c[1]-z)<Math.hypot(m[0]-x,m[1]-z)?c:m),t=D.farolas[Math.min(i+1,D.farolas.length-1)],s=D.farolas[Math.max(0,i-1)],a=Math.atan2(t[1]-s[1],t[0]-s[0]),n=[-Math.sin(a),Math.cos(a)],lado=x+z*.0+n[0]*4,f=(n[0]+n[1])>0?1:-1;baculo(b,x,z,a+f*Math.PI/2)}
- for(const [x,z,a] of [[-17.5,103,Math.PI],[-26.3,137,Math.PI],[-36.2,170,Math.PI],[-42.6,204,Math.PI],[-24.6,232.5,1.2],[-52.2,256,0],[-55.6,288,0]])baculo(b,x,z,a)
+ for(const [x,z,a] of [[-17.5,103,Math.PI],[-26.3,137,Math.PI],[-36.2,170,Math.PI],[-42.6,204,Math.PI],[-24.6,232.5,1.2],[-58.4,259.6,0],[-60.9,282.2,0]])baculo(b,x,z,a)
  for(const [x,z,a] of [[-65.8,18.6,.8],[2.2,31.4,2.4],[-96.4,28.8,-1.57],[-122,29,-1.57]])moderna(b,x,z,a)
  celosia(b,14.6,19.9,-2);for(const [x,z] of [[38,10.4],[69.5,-14.2],[96,-10.5],[125,-19.8],[156,-29.9],[188,-40.2],[222,-52.6]])moderna(b,x,z,x<60||x>90?-1.9:1.3,8)
  for(const [x,z,a] of [[-9.0,11.4,1.35],[69.9,-3.1,-.32],[72,-3.8,-.32],[-14.9,216.6,1.0]])contenedor(b,x,z,a,x>70?0x6e5a3c:undefined)

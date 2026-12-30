@@ -1,5 +1,6 @@
 // Suelo de la fase II: calzada, aceras, enlosado del jardín, parterres, bordillos con vados y marcas viales.
 // Datos: fase2/fuente/suelo.py (ortofoto PNOA y Street View). Cotas absolutas asentadas en el MDT del juego.
+import {QUITAR44} from '../cero/quitar44'
 import D from './suelo42.json'
 import {suelo42,rampa42,cota42,CALZADA42} from './ambito42'
 import {S41} from '../mise41/materiales41'
@@ -45,6 +46,6 @@ export function bordillos42(b){
    b.quad(P(i,0,cal,-.01),P(i,0,V,h-16),P(j,0,V,g-16),P(j,0,cal,-.01),k);b.quad(P(i,-.2,cal,.005),P(i,0,cal,.01),P(j,0,cal,.01),P(j,-.2,cal,.005),RIGOLA)
   }
  }
- D.marcas.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)if(!marcaVieja44((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))pega(b,[[v[i],v[i+1]],[v[i+2],v[i+3]],[v[i+4],v[i+5]]],(x,z)=>cal(x,z,.016),MARCA[c],0,.008)})
+ D.marcas.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)if(!(c===0&&QUITAR44.fase2.has(i/6))&&!marcaVieja44((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))pega(b,[[v[i],v[i+1]],[v[i+2],v[i+3]],[v[i+4],v[i+5]]],(x,z)=>cal(x,z,.016),MARCA[c],0,.008)})
 }
 export {D as datos42}

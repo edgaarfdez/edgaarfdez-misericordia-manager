@@ -5,11 +5,13 @@ import datos from '../fase2/aceras42.json'
 import marcas from '../fase2/marcas42.json'
 import {point} from '../viarioP0'
 import {CAIDA} from './ambito40'
-import {marcaVieja44,sinBordillo44,enPlataforma44} from '../cero/ambito44'
+import {superficie} from '../suelo3612.mjs'
+import {QUITAR44} from '../cero/quitar44'
+import {marcaVieja44,sinBordillo44,cubierto44} from '../cero/ambito44'
 const COLOR={losa_gris:0x9c9a96,bicolor:0xa19c97,losa_vial:0x94938f,hidraulica:0x8d8c89,losa_casco:0xb4b0a7,adoquin:0x85837f}
 const RIGOLA=0x898983,BORDILLO=[0x8f8d88,0x868480,0x99968f],MARCA=[0xf3efe0,0xc99a2e,0x3f6da8]
 // Cota de un punto con altura h en milímetros (198 = acera, 61 = calzada). Los vados toman valores intermedios.
-const cota=(x,z,h,mas=0)=>{const p=point(x,z,198);p[1]-=(198-h)/1000;p[1]+=mas;if(enPlataforma44(p[0],p[2]))p[1]-=.14;return p}   // 0.44: bajo una calle enrasada, hundido
+const cota=(x,z,h,mas=0)=>{const p=point(x,z,198);p[1]-=(198-h)/1000;p[1]+=mas;if(cubierto44(p[0],p[2]))p[1]-=.14;return p}   // 0.44: bajo una calle enrasada, hundido
 // Giro del despiece: calle a la que pertenece el triángulo original que contiene el punto
 const indice=new Map(),clave=(x,z)=>Math.floor(x/4)+4096*Math.floor(z/4)
 for(const [,a,v] of datos.pavimento)for(let i=0;i<v.length;i+=9){
@@ -36,7 +38,7 @@ function pega(b,t,k,n=0){
  const p=t[m],q=t[(m+1)%3],r=t[(m+2)%3],c=medio(p,q);pega(b,[p,c,r],k,n+1);pega(b,[c,q,r],k,n+1)
 }
 // 0.44: lo que queda entero bajo una calle de plataforma única lo dibuja cero/pavimentos44.js
-const tapado=(v,i,n)=>enPlataforma44(v[i]/1000,v[i+1]/1000)&&enPlataforma44(v[i+n]/1000,v[i+n+1]/1000)&&enPlataforma44(v[i+2*n]/1000,v[i+2*n+1]/1000)
+const tapado=(v,i,n)=>cubierto44(v[i]/1000,v[i+1]/1000)&&cubierto44(v[i+n]/1000,v[i+n+1]/1000)&&cubierto44(v[i+2*n]/1000,v[i+2*n+1]/1000)
 // bor: lote en cotas absolutas para el bordillo (piezas de 1 m: se asientan vértice a vértice, sin recortarlas contra la malla del terreno)
 export function aceras40(b,bor=b,asiento=()=>0){
  for(const [m,,v] of datos.pavimento){
@@ -58,6 +60,8 @@ export function aceras40(b,bor=b,asiento=()=>0){
   const P=(i,d,h,mas=0)=>{const p=cota(v[i*3]+N[i][0]*d*1000,v[i*3+1]+N[i][1]*d*1000,h,mas);p[1]+=asiento(p[0],p[2]);return p}
   for(let i=0;i<n-1;i++){
    if(sinBordillo44((v[i*3]+v[i*3+3])/2000,(v[i*3+1]+v[i*3+4])/2000))continue   // 0.44: pavimento enrasado
+   // 0.44: entre calzada y aparcamiento no hay bordillo
+   {const x=(v[i*3]+v[i*3+3])/2000+(N[i][0]+N[i+1][0])*.3,z=(v[i*3+1]+v[i*3+4])/2000+(N[i][1]+N[i+1][1])*.3;if(superficie(x,z)==='parking'&&superficie(x+N[i][0]*.8,z+N[i][1]*.8)==='parking'){bor.quad(P(i,-.32,61,.004),P(i,.5,61,.004),P(i+1,.5,61,.004),P(i+1,-.32,61,.004),0x898983);continue}}
    const j=i+1,h=v[i*3+2],g=v[j*3+2],k=BORDILLO[(v[i*3]*7+v[i*3+1]*13>>9)%3+0]??BORDILLO[0]
    bor.quad(P(i,.02,h),P(i,.152,h),P(j,.152,g),P(j,.02,g),k)
    bor.quad(P(i,0,h-18),P(i,.02,h),P(j,.02,g),P(j,0,g-18),k)
@@ -65,5 +69,5 @@ export function aceras40(b,bor=b,asiento=()=>0){
    if(rigola)bor.quad(P(i,-.3,61,.006),P(i,0,61,.012),P(j,0,61,.012),P(j,-.3,61,.006),RIGOLA)
   }
  }
- marcas.t.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)if(!marcaVieja44((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))arriba(b,cota(v[i],v[i+1],61,.014),cota(v[i+2],v[i+3],61,.014),cota(v[i+4],v[i+5],61,.014),MARCA[c])})
+ marcas.t.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)if(!(c===0&&QUITAR44.villa.has(i/6))&&!marcaVieja44((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))arriba(b,cota(v[i],v[i+1],61,.014),cota(v[i+2],v[i+3],61,.014),cota(v[i+4],v[i+5],61,.014),MARCA[c])})
 }

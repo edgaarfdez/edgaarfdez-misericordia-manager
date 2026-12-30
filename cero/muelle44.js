@@ -53,4 +53,6 @@ export function verde44(){
  for(const [x,z,w] of [[97.9,474.2,.8],[100.2,478.1,.7],[105.2,485.8,.75],[108.6,492.4,.65],[111.7,499.4,.75],[114.2,505.0,.6]])anotarCopa(x,suelo(x,z)+.5,z,w,.62,w,0x5a7040)
  for(let i=0;i<20;i++){const t=(i+.5)/20,x=98.6+t*51,z=473.35-t*51*.1655+.15*Math.sin(i*4.1),r=.95+.3*Math.sin(i*2.1);anotarCopa(x,suelo(x,z)+.72,z,1.25,.8+.12*Math.sin(i*3.3),r*.85,i%3?0x4c6238:0x5f7444)}
 }
-export const SENALES44=[[95.6,516.5,'prohibida',Math.atan2(.9,-.45)],[60.6,512.3,'paso',Math.atan2(.6,.8)]]
+import SEN from './senales44.json'
+// Las de senales44.json salen de cero/fuente/marcas.py: deducidas de la marca vial o del paso, certeza C
+export const SENALES44=[...SEN,[95.6,516.5,'prohibida',Math.atan2(.9,-.45)],[60.6,512.3,'paso',Math.atan2(.6,.8)]]

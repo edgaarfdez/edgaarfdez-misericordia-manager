@@ -6,6 +6,9 @@ const caja=p=>[Math.min(...p.map(a=>a[0])),Math.max(...p.map(a=>a[0])),Math.min(
 export const en=p=>{const [a,b,c,d]=caja(p);return (x,z)=>x>a&&x<b&&z>c&&z<d&&dentroPoligono(p,x,z)}
 const plataformas=PAV.plataformas.map(en)
 export const enPlataforma44=(x,z)=>plataformas.some(f=>f(x,z))   // peatón y pavimento a la misma cota
+const llanas=PAV.llanas.map(en)
+export const enLlana44=(x,z)=>llanas.some(f=>f(x,z))            // isletas que en la realidad son pintura sobre la calzada
+export const cubierto44=(x,z)=>enPlataforma44(x,z)||enLlana44(x,z)
 /** Hoyo local del modelo del terreno en la embocadura de la Avenida de Cervantes (hasta 50 cm): el pavimento pasa recto por encima.
  *  Malla de cero/fuente/relleno.mjs, en metros. */
 export function relleno44(x,z){

@@ -1,3 +1,4 @@
+import {QUITAR44} from './cero/quitar44'
 import { rigido } from './altimetria'
 import {asentar,frente,zocaloCalle,umbral} from './asiento'
 import {documentada,muroPropio,describe,muro} from './fachadas_doc'
@@ -164,7 +165,7 @@ export function norte(b,id,H,fine,part='todo'){
  return true
 }
 export function espacios(b,H,arb=b){
- for(const [color,h,vs] of D.green)b.tri(...vs.map(([x,z])=>[x,H(z)+h,z]),color)
+ for(const [i44,[color,h,vs]] of D.green.entries())if(!QUITAR44.norte22.has(i44))b.tri(...vs.map(([x,z])=>[x,H(z)+h,z]),color)
  for(const [x,z] of D.lights){
   arb.block(x,H(z),z,.105,5.1,.105,iron);arb.block(x,H(z)+5,z,.62,.17,.27,0xd1d2c8)
  }
