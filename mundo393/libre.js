@@ -15,7 +15,7 @@ import {jornada,formato} from '../ciudad34.mjs'
 import {domicilio} from '../propiedades3611.mjs'
 import {empadronar} from '../salto/interior/familia45.mjs'
 import {dentro45,pose45} from '../salto/juego/dentro45.js'
-import {ruedaAbierta,cerrarRueda,teclaRueda} from '../salto/juego/rueda45.js'
+import {abrirRueda,ruedaAbierta,cerrarRueda,teclaRueda} from '../salto/juego/rueda45.js'
 import {puerta45} from '../salto/juego/sonido45.js'
 import {enlace45} from '../salto/enlace45.js'
 // La vivienda del presidente y el museo tienen interior propio; el resto conserva las salas comunes
@@ -306,6 +306,13 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
    if(id==='adiós'||m.actividad){cerrar();noticia(r)}else hablar(n,r)
   })
  }
+ // En la calle se habla con el mismo menú circular que en casa. Solo salen las acciones que esa persona admite ahora.
+ function charla45(n,respuesta){
+  const lejos=()=>{if(n.dentro||distancia(pos,n.a.punto)>4){noticia('Se ha alejado');return true}return false},icono={saludar:'mano',presentar:'persona',hablar:'hablar',preguntar:'hablar',invitar:'corazon','adiós':'salir'},c=m.contactos[n.id]
+  const motivo=id=>m.actividad&&id==='invitar'?'Ya tienes una actividad en curso':id==='presentar'&&c?.presentado?'Ya os conocéis':id==='invitar'&&(u.relaciones[n.id]?.valor??0)<24?'Os conocéis poco todavía':id==='invitar'&&n.edad<18?'No disponible':null
+  abrirRueda({titulo:n.nombre,detalle:respuesta||vinculo(u,n)+' · '+(n.ocupacion||n.estado),opciones:[...Object.entries(opciones).map(([id,[texto,clip]])=>({texto,icono:icono[id],no:motivo(id),fn(){if(lejos())return;const r=tratar(u,n,id,gente.reloj);gesto(clip);persistir();if(id==='adiós'||m.actividad)noticia(r);else charla45(n,r)}})),
+   n.hogar&&n.edad>=18&&{texto:'Pedir visitar su casa',icono:'casa',fn(){if(lejos())return;const e=solicitarVisita(u,n,reloj());gesto(e?'asentir':'saludar_cerca');charla45(n,e||'Te invito a casa durante 24 horas.')}}]})
+ }
  function usarCalle(o){
   if(o.id==='bus')return bus(o.i)
   if(o.id==='papelera'){
@@ -318,7 +325,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  }
  function exterior(j){
   const n=v.cercanos(pos,2.4)[0]?.[0]
-  if(n&&!n.conductor)return {titulo:'Hablar con '+n.nombre,fn:()=>hablar(n)}
+  if(n&&!n.conductor)return {titulo:'Hablar con '+n.nombre,fn:()=>typeof document.head==='undefined'?hablar(n):charla45(n)}
   for(const o of objetosCerca(pos))if(distancia(o,pos)<o.radio)return {titulo:o.nombre,fn:()=>usarCalle(o)}
   for(const q of gente.asientos)if(q.ocupante==null&&distancia(q,pos)<1.36)return {titulo:q.tipo==='banco'?'Descansar en el banco':'Sentarse a la mesa',fn:()=>sentar(q)}
   for(const a of trafico.parking?.lista||[])if(a.p&&Math.abs(a.v||0)<.1&&distancia(a.p,pos)<3.2){

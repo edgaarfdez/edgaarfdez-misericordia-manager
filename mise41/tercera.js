@@ -424,6 +424,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   trans={t:0,de:1,a:0,dur:1.1,iso};modo='saliendo';wake()
  }
  function fin(){modo='no';enlace45.ojo=1;trans=null;uso=null;conduce=false;maniobra=null;velo.hidden=true;aire=agacha=entero=false;alza=0;abreGestos(false);if(jugador)jugador.grupo.visible=false;vecinos?.ocultar();vida()?.ocultar41(false)}
+ const pie45={x:1e9,z:0,p:0}
  const pend45=d=>{const q=d.p;if(!d.plano.enEsc(q.x,q.z))return {rampa:0,escalera:false};const k=.25,a=d.plano.pisa(q.x+Math.sin(q.giro)*k,q.z+Math.cos(q.giro)*k,q.planta),b=d.plano.pisa(q.x,q.z,q.planta);return {rampa:lim((a-b)/k,-.75,.75),escalera:true}}
  function fotograma(dt,aspect){
   dt=Math.min(.09,Math.max(0,dt))
@@ -453,7 +454,8 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
    const v=!mundo.dentro&&rapidez<2.2&&!entero?vida()?.cercanos?.(pos,2.6)?.[0]?.[0]:null;if(v){const q=v.a.punto;jugador.mira(miraA.set(q.x,q.y+(v.edad<13?1.15:1.56),q.z))}else jugador.mira(null)
    if(tieso>0&&(tieso-=dt)<=0)jugador.siente('neutra')
    jugador.avanza(dt,false);jugador.vigila();util393?.()
-   if(mundo.en45&&!pose&&!entero)jugador.apoya((x,z)=>mundo.en45.suelo(x,z),dt)
+   const e45=mundo.en45;if(e45){const q=e45.p;if(Math.hypot(q.x-pie45.x,q.z-pie45.z)>.5||q.planta!==pie45.p)jugador.olvidaPies();pie45.x=q.x;pie45.z=q.z;pie45.p=q.planta}else pie45.x=1e9
+   if(e45&&!pose&&!entero)jugador.apoya((x,z)=>mundo.en45.suelo(x,z),dt)
    else if(uso||entero||mundo.dentro)jugador.olvidaPies();else jugador.apoya((x,z)=>col.suelo(x,z,pos.y+.42),dt,{suelto:aire||agacha})
   }
   if(trans){
@@ -467,6 +469,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
     cerca={tipo:'coche'};accion.hidden=ruedaAbierta();const texto=(tactil?'':'E · ')+(piloto()?'Tu coche':t('Conducir','Conducir'));if(accion.textContent!==texto)accion.textContent=texto}
    else{if(cerca?.tipo==='coche'){cerca=null;accion.hidden=true}
     if(!uso&&mundo.paso(dt))cerca=null
+    else if(mundo.dentro){cerca=null;accion.hidden=true}
     else{if(!cerca)accion.hidden=true;buscar()}}
   }
   if(modo==='si'){oir45(dt,pausa);ojo45(dt)}

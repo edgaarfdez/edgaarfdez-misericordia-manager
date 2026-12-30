@@ -1,0 +1,26 @@
+// node salto/prueba/video.mjs juego.html salida.mp4 guion · graba el juego fotograma a fotograma (tiempo de juego real a 24 por segundo; el equipo tarda más en dibujarlo)
+import {abrir} from '../../audit/fluido/arnes.mjs'
+import {spawn} from 'node:child_process'
+const [html,sal,guion]=process.argv.slice(2),W=+(process.env.ANCHO||960),H=+(process.env.ALTO||540),errores=[],{b,p}=await abrir(html,{dibujo:true,ancho:W,alto:H,q:process.env.Q||'high',errores})
+await p.evaluate("__gl.mudo=true;__gl.mip=true");await p.pose({x:-51,z:575,a:2.88,elev:.8,v:76});await p.aPie()
+const ff=spawn('ffmpeg',['-y','-f','image2pipe','-framerate','24','-c:v','mjpeg','-i','-','-c:v','libx264','-crf','23','-preset','medium','-pix_fmt','yuv420p','-movflags','+faststart',sal],{stdio:['pipe','ignore','ignore']})
+let n=0;const corre=(t,ms=41.667)=>p.evaluate(({t,ms})=>{__gl.mudo=true;for(let i=0;i<t;i++){__cap.wake();pintar(1,ms)}},{t,ms}),js=(f,a)=>p.evaluate(f,a)
+/** Graba s segundos. cada: código por fotograma. */
+async function graba(s,cada,arg){const N=Math.round(s*24);for(let i=0;i<N;i++){await p.evaluate(({c,i,N,arg})=>{const k=__cap.tercera;if(c)new Function('k','i','N','arg',c)(k,i,N,arg);__cap.wake();__gl.mudo=true;pintar(1,20.8335);__gl.mudo=false;__cap.wake();pintar(1,20.8335)},{c:cada,i,N,arg});ff.stdin.write(await p.screenshot({type:'jpeg',quality:90}));n++}}
+const tecla=(c,si=true)=>js(({c,si})=>dispatchEvent(new KeyboardEvent(si?'keydown':'keyup',{code:c,bubbles:true})),{c,si})
+const espera=async(cond,max=200)=>{for(let i=0;i<max;i++){if(await p.evaluate(cond))return true;await corre(2);await p.waitForTimeout(50)}return false}
+const G={
+ async paseo(){await js(()=>{const s=__estado(),k=__cap.tercera;s.ciudad.min=1010;s.ciudad.clima=0;k.poner({x:-70.3,z:534,yaw:.38+Math.PI,giro:.38,pitch:.13,dist:4.4})});for(let i=0;i<14;i++){await corre(20);await p.waitForTimeout(120)}
+  await tecla('KeyW');await graba(13,"k.poner({yaw:k.yaw+(i<150?-.0016:.004)})");await tecla('KeyW',false);await graba(1.5)},
+ async coche(){await js(()=>{const s=__estado(),k=__cap.tercera;s.ciudad.min=1010;s.ciudad.clima=0;k.poner({x:-23.75,z:5.6,yaw:1.5,giro:-1.5,pitch:.2,dist:4.6})});for(let i=0;i<8;i++){await corre(20);await p.waitForTimeout(100)}
+  await tecla('KeyW');await graba(1.25);await tecla('KeyW',false);await graba(.6);await js("__cap.tercera.actuar()");await graba(1.0);await js("document.querySelector('#rueda45 button').click()");await graba(.8);await js("[...document.querySelectorAll('#mapa45 .lista button')].find(b=>/muelle/i.test(b.textContent)).click()");await graba(1.4);await js("document.querySelector('[data-id=mapa45-ir]').click()");await graba(11);await corre(500);await graba(5);
+  await js("__cap.tercera.salta45()");await graba(1.6);await corre(40);await js("__cap.tercera.bajar()");await graba(3.4)},
+ async familia(){await js(()=>{const s=__estado(),k=__cap.tercera;s.ciudad.min=868;s.ciudad.clima=0;k.poner({x:-20.1,z:3.6,yaw:.38,giro:.38+Math.PI,pitch:.14,dist:3.4})});for(let i=0;i<10;i++){await corre(20);await p.waitForTimeout(250)}
+  await graba(.8);await js("__cap.tercera.actuar()");await graba(.4);await espera("!!__cap.tercera.mundo.dentro",400);await espera("[...__cap.tercera.mundo.dentro.personas.hab.values()].filter(h=>h.listo).length>=4",400);await js("__cap.tercera.mundo.dentro.estable()");await graba(1.2)
+  await tecla('KeyW');await graba(1.7,"const p=k.mundo.dentro.p;p.yaw+=((-.55+Math.PI*0+1.0)-p.yaw)*.05");await tecla('KeyW',false);await js(()=>{const D=__cap.tercera.mundo.dentro;D.poner({x:3.95,z:-6.6,planta:0,yaw:2.3,giro:2.3+Math.PI,pitch:.2,dist:2.8});D.estable()});await graba(1.6)
+  await js(()=>{const D=__cap.tercera.mundo.dentro,h=[...D.personas.hab.values()].find(h=>h.ficha.par==='hija');D.poner({x:h.x+.95,z:h.z+.1,giro:-1.6,yaw:1.9})});await corre(3);await js("__cap.tercera.actuar()");await graba(1.2);await js("document.querySelector('#rueda45 button')?.click()");await graba(3.2)
+  await js(()=>{const D=__cap.tercera.mundo.dentro;D.poner({x:2.35,z:-9.35,planta:0,yaw:.2,giro:Math.PI,pitch:.22,dist:2.7})});await graba(3,"k.mundo.dentro.p.yaw+=.004")},
+ async museo(){await js(()=>{const s=__estado(),k=__cap.tercera;s.ciudad.min=1080;s.ciudad.clima=0;k.poner({x:-33.6,z:10.9,yaw:-.34,giro:-.34+Math.PI,pitch:.14,dist:3.6})});for(let i=0;i<10;i++){await corre(20);await p.waitForTimeout(250)}
+  await graba(1);await js("__cap.tercera.actuar()");await espera("!!__cap.tercera.mundo.dentro",400);await corre(30);await js("__cap.tercera.mundo.dentro.estable()");await tecla('KeyW');await graba(3.0,"const p=k.mundo.dentro.p;const m=p.z<-3.4?1.45:0;p.yaw+=(m-p.yaw)*.05");await graba(5.5,"const p=k.mundo.dentro.p,m=p.x>13.8?1.50:p.z>-6.6?.0:.02;p.yaw+=(m-p.yaw)*.05");await tecla('KeyW',false);await graba(.5)
+  await js(()=>{const D=__cap.tercera.mundo.dentro;D.poner({x:4.9,z:-13.4,planta:0,yaw:.5,giro:.5+Math.PI,pitch:.12,dist:3});D.estable()});await graba(2.6,"k.mundo.dentro.p.yaw+=.006");await js(()=>{const D=__cap.tercera.mundo.dentro;D.poner({x:5.0,z:-18.6,planta:0,yaw:.7,giro:.7+Math.PI,pitch:.12,dist:3});D.estable()});await graba(2.6,"k.mundo.dentro.p.yaw-=.005")}}
+await G[guion]();ff.stdin.end();await new Promise(r=>ff.on('close',r));console.log(guion,n,'fotogramas',(n/24).toFixed(1)+' s',errores.slice(0,3));await b.close()

@@ -58,6 +58,8 @@ export function interior45(l,M,estado,{censo=[],post,u,hablaCon}={}){
  const hojas=[];if(casa){const mk=(m,k)=>material45(m,C,M.tex,{objeto:true});for(const q of M.d.puertas){const g=new T.Group(),mats=[mk('blanco'),mk('laton')];g.position.set(q.x,q.planta*P.alto,-q.y);const w=q.w,K=[.95,.94,.91]
    for(const [G,i] of [[caja(w,2.0,.036,w/2,1.008,0,K),0],[caja(w-.22,.74,.012,w/2,1.50,.019,K),0],[caja(w-.22,.74,.012,w/2,1.50,-.019,K),0],[caja(w-.22,.68,.012,w/2,.55,.019,K),0],[caja(w-.22,.68,.012,w/2,.55,-.019,K),0],[caja(.13,.016,.016,w-.105,1.02,.055),1],[caja(.13,.016,.016,w-.105,1.02,-.055),1],[caja(.016,.016,.09,w-.05,1.02,0),1]]){const o=new T.Mesh(G,mats[i]);g.add(o)}
    const base=q.giro*Math.PI/180;scene.add(g);hojas.push({q,g,mats,base,a:0,v:0,lado:1,luz:nueva(),cx:q.x+Math.cos(base)*w/2,cz:-q.y-Math.sin(base)*w/2})}}
+ // Umbral de piedra entre la recepción y la gran sala
+ let umbral=null;if(!casa){umbral=new T.Mesh(caja(.40,.012,3.2,19.30,.006,-4.12,[1.0,.98,.94]),material45('granito',C,M.tex,{objeto:true}));scene.add(umbral)}
  // Rótulos del museo
  for(const r of M.d.rotulos||[]){const pan=r.panel,W=pan?r.w:Math.min(1.5,Math.max(.5,r.texto.length*.022)),Hh=pan?r.h:W*.16,c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*Hh/W);const x=c.getContext('2d');if(pan){x.fillStyle=r.claro?'#d9d1c0':'#17191b';x.fillRect(0,0,c.width,c.height)}else{x.fillStyle='#1b1a18';x.fillRect(0,0,c.width,c.height);x.strokeStyle='#b08d4e';x.lineWidth=6;x.strokeRect(8,8,c.width-16,c.height-16)}
   x.fillStyle=pan?r.claro?'#26221c':'#efe6d2':'#efe6d2';x.textAlign='center';x.textBaseline='middle';let t=pan?Math.min(120,1500/r.texto.length*1.25):Math.min(64,1500/r.texto.length);x.font=`600 ${t}px Georgia,serif`;x.fillText(r.texto,512,c.height*(pan&&r.sub?.42:.5),960)
@@ -78,12 +80,12 @@ export function interior45(l,M,estado,{censo=[],post,u,hablaCon}={}){
   claveA=k;salaA=s;reflejo=r;C.entorno.value=r.texture;C.hayEntorno.value=1;C.cajaMin.value.set(s.x0,s.p*P.alto,-s.y1);C.cajaMax.value.set(s.x1,s.p*P.alto+(s.h??P.techo),-s.y0);C.centro.value.set((s.c?s.c[0]:(s.x0+s.x1)/2),s.p*P.alto+1.45,-(s.c?s.c[1]:(s.y0+s.y1)/2))
  }
  let pitch=.16,dist=2.5,libre=2.5,yC=p.y,exp=2,t=0,mirada=new T.Vector3(),dormido=0,pose=null
- const luzJ=nueva(),v1=new T.Vector3(),ojo=new T.Vector3()
+ const luzU=nueva(),luzJ=nueva(),v1=new T.Vector3(),ojo=new T.Vector3()
  const sentado=()=>pose
  function luzHora(j){
   const s=j.luz,nub=1-.45*(j.lluvia||0),am=j.hora<13?1:0,calido=Math.max(0,1-Math.abs(s-.45)/.45)
   C.dia.value.set(1+.10*calido,1,1-.16*calido).multiplyScalar(Math.pow(s,1.3)*nub);C.cielo.value.set(1+.12*calido,1,1-.12*calido).multiplyScalar(.012+1.75*Math.pow(s,1.2)*nub);C.cielo.value.z+=.012*(1-s)
-  const enc=casa?1-.72*T.MathUtils.smoothstep(s,.45,.85):.96;C.noche.value.set(casa?.93:.90,1,casa?1.15:1.20).multiplyScalar(enc*(1-.93*dormido));return Math.round(s*4)+(dormido>.5?'d':'')+(nub<.8?'n':'')
+  const enc=casa?1-.72*T.MathUtils.smoothstep(s,.45,.85):.96;C.noche.value.set(casa?.86:.80,1,casa?1.32:1.48).multiplyScalar(enc*(1-.93*dormido));return Math.round(s*4)+(dormido>.5?'d':'')+(nub<.8?'n':'')
  }
  // La exposición mira la estancia, no el punto exacto: media de las sondas a 1,2 m dentro de la misma sala
  const zona=nueva();function ambiente(x,z,pl){const s=donde(x,z,pl);let m=0,n=0;for(const [a,b] of [[0,0],[1.2,0],[-1.2,0],[0,1.2],[0,-1.2]]){const X=x+a,Z=z+b;if((a||b)&&s&&(X<s.x0+.3||X>s.x1-.3||-Z<s.y0+.3||-Z>s.y1-.3))continue;sondea(M,lim(X,.4,P.ancho-.4),lim(Z,-P.fondo+.4,-.4),pl,zona);const v=(zona.ad.dot(LUM)+zona.bd.dot(LUM))*.5*C.dia.value.y+(zona.an.dot(LUM)+zona.bn.dot(LUM))*.5*C.noche.value.y;m+=Math.log(v+.004);n++}return Math.exp(m/n)}
@@ -94,6 +96,7 @@ export function interior45(l,M,estado,{censo=[],post,u,hablaCon}={}){
   const J=jugador.grupo,prev=J.parent,vis=J.visible,antes=J.position.clone(),giro=J.rotation.y;scene.add(J);J.visible=true;const q=pose??p;J.position.set(q.x,q.y??p.y,q.z);J.rotation.y=q.giro
   personas.jugador=J;personas.avanza(dt,j,abierto,jugador)
   for(const h of hojas){let cerca=false,lado=h.lado;for(const a of personas.todos()){if(a.planta!==h.q.planta)continue;const dx=a.x-h.cx,dz=a.z-h.cz;if(dx*dx+dz*dz<1.05){cerca=true;if(h.a<.04)lado=Math.sign(-Math.sin(h.base)*dx-Math.cos(h.base)*dz)||1}}h.lado=lado;const meta=cerca?1.45*lado:0;h.v+=((meta-h.a)*38-h.v*11)*Math.min(dt,.03);h.a+=h.v*Math.min(dt,.03);h.g.rotation.y=h.base+h.a;h.g.visible=h.q.planta===p.planta||P.enEsc(p.x,p.z);sondea(M,h.cx,h.cz,h.q.planta,h.luz);for(const m of h.mats){m.uniforms.objD.value.copy(h.luz.ad).add(h.luz.bd).multiplyScalar(.52);m.uniforms.objN.value.copy(h.luz.an).add(h.luz.bn).multiplyScalar(.52)}}
+  if(umbral){sondea(M,19.3,-4.12,0,luzU);umbral.material.uniforms.objD.value.copy(luzU.ad).multiplyScalar(.9);umbral.material.uniforms.objN.value.copy(luzU.an).multiplyScalar(.9)}
   // Cámara: detrás del hombro, contra paredes, techos y muebles altos
   yC+=((q.y??p.y)-yC)*suave(10,dt);const sen=pose?1.05:1.5,alto=sen,e=lim(pitch,-.45,.95),dx=Math.sin(p.yaw)*Math.cos(e),dy=Math.sin(e),dz=Math.cos(p.yaw)*Math.cos(e),der=[Math.cos(p.yaw),-Math.sin(p.yaw)],pl=P.enEsc(p.x,p.z)?(p.y>P.alto/2?1:0):p.planta,hm=Math.min(.26,Math.max(0,P.rayo(q.x,yC+alto,q.z,der[0],0,der[1],.5,pl)-.2)),px=q.x+der[0]*hm,pz=q.z+der[1]*hm,py=yC+alto
   let r=pose?Math.max(dist,2.2):dist;for(const [a,b] of [[0,0],[.16,.1],[-.16,.1],[.16,-.1],[-.16,-.1]])r=Math.min(r,P.rayo(px+der[0]*a*.4,py+b*.4,pz+der[1]*a*.4,dx+der[0]*a/dist,dy+b/dist,dz+der[1]*a/dist,dist+.2,pl)-.2)
@@ -118,6 +121,6 @@ export function interior45(l,M,estado,{censo=[],post,u,hablaCon}={}){
   suelo:(x,z)=>P.pisa(x,z,p.planta),
   mueve(dx,dz){return P.mueve(p,dx,dz,personas.obstaculos())},
   objeto(){return personas.objeto()},
-  destruir(){personas.destruir();for(const g of M.plantas)scene.remove(g);for(const m of rot){m.material.map.dispose();m.material.dispose();m.geometry.dispose()}for(const h of hojas){h.g.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}}}
+  destruir(){personas.destruir();if(umbral){umbral.geometry.dispose();umbral.material.dispose()}for(const g of M.plantas)scene.remove(g);for(const m of rot){m.material.map.dispose();m.material.dispose();m.geometry.dispose()}for(const h of hojas){h.g.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}}}
 }
 const LUM=new T.Vector3(.2126,.7152,.0722)
