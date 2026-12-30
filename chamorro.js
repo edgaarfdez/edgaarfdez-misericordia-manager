@@ -1,4 +1,5 @@
 import D from './chamorro.json'
+import {arbol44,mata44} from './cero/verde44.js'
 import {asentar,frente} from './asiento'
 import {ShapeUtils,Vector2} from 'three'
 const iron=0x424844,white=0xe6e1d6,stone=0xaf9e85,glass=0x465b62,clay=0xab5b3e
@@ -94,7 +95,7 @@ export function casa21(b,id,H,fine,part='todo'){
  })
  return true
 }
-export function campo21(b,H,fine){
+export function campo21(b,H,fine,suelo){
  for(const [color,f] of D.faces)b.tri(...f.map(([x,z])=>[x,H(z)-.035,z]),color)
  for(const edge of D.edges)edge.slice(1).forEach(([u,v],i)=>{
   const [x,z]=edge[i],L=Math.hypot(u-x,v-z),a=Math.atan2(v-z,u-x),n=Math.ceil(L/2.5)
@@ -106,6 +107,7 @@ export function campo21(b,H,fine){
   for(const h of [.32,.86])b.quad([x,H(z)+h,z],[u,H(v)+h,v],[u,H(v)+h+.07,v],[x,H(z)+h+.07,z],0x665b4c)
  })
  for(const [x,z,r] of D.trees){
+  if(suelo){arbol44(x,z,r,suelo(x,z));for(let j=0;j<5;j++){const a=j*2.4+x,u=x+r*.72*Math.cos(a),v=z+r*.72*Math.sin(a);if(r>3)mata44(u,v,.55+.35*Math.abs(Math.sin(j+z)),suelo(u,v))}continue}   // 0.44: arbolado instanciado; la geometría antigua queda para la exportación
   const y=H(z),N=fine?9:6
   // Sotobosque dentro del radio libre, sin cruzar los accesos.
   for(let j=0;j<(fine?9:5);j++){

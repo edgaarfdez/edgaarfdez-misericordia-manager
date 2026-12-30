@@ -25,6 +25,7 @@ import {ceroPorPasos} from './cero/cero'
 import {coches44} from './cero/coches44'
 import {hundirSF} from './cero/sanfrancisco44'
 import {arboles44} from './cero/arboles44.mjs'
+import {verdear44,arbol44,NUEVAS44} from './cero/verde44.js'
 import {orilla41PorPasos} from './mise41/orilla41'
 import {aceras40,giro40} from './real/aceras40'
 import {explanada40} from './real/explanada40'
@@ -278,7 +279,7 @@ function* base() {
   yield
   paseo(b,H,data,objetos)
   yield
-  let surface = hundirSF(yield* b.meshPorPasos());   // 0.44: el MDT no asoma sobre la escalinata de San Francisco
+  let surface = verdear44(hundirSF(yield* b.meshPorPasos()));for(const [x,z,r] of NUEVAS44)arbol44(x,z,r,suelo(x,z));   // 0.44: el MDT no asoma sobre la escalinata de San Francisco
   yield
   // 0.39: aceras, bordillos, vados y marcas viales de la villa
   const pav=batch({contexto:'real',giro:giro40});const bor=batch({modelo:true,contexto:'real'});aceras40(pav,bor,rigido)
@@ -469,7 +470,7 @@ function district(rows, nivel, suelto = false) {
     if(SINGULARES41.has(id)||id==='172224249'||id==='206371442')continue                  // se dibujan una sola vez en Singulares_villa
     if(singular40(b,id,fine,nivel))continue
     if(estacion30(b,id,p,fine))continue
-    if(id==='321495091')campo21(b,H,fine)
+    if(id==='321495091')campo21(b,H,fine,suelo)
     if(lodeiro(b,id,H,fine)||este(b,id,H,fine))continue
     if(norte(b,id,H,fine))continue
     if(centro(b,id,H,fine)||casa14(b,id,fine)||manzana(b,id,fine)||parcela(b,id,H,fine))continue
