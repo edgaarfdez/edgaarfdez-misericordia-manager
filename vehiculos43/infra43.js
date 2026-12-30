@@ -6,6 +6,7 @@ import * as T from 'three'
 import piezas from './infra43.json'
 import {registrarFarola} from '../fachadas35.js'
 import {baculo45} from '../viveiro45/baculo45.js'
+import {crearCalle44} from '../rescate44/calle44.js'
 const COLOR={ROJO:0xff1c14,AMBAR:0xffa412,VERDE:0x14ffa0}
 export function crearInfra(flota){
  const g=new T.Group();g.name='Infra43';const m=new T.Matrix4(),q=new T.Quaternion(),Y=new T.Vector3(0,1,0),U=new T.Vector3(1,1,1),grupos=new Map(),semaforos=[]
@@ -22,8 +23,9 @@ export function crearInfra(flota){
   }
  }
  g.add(baculo45(semaforos))   // 0.45: SF01-V2 es un semáforo de báculo, no de poste
+ const calle44=crearCalle44();g.add(calle44.grupo)   // 0.44: kit urbano rescatado de Nueva Generación
  let ultima
- return {grupo:g,semaforos(fase){   // la fase es la del tráfico simulado; aquí solo se enciende la luz que toca
+ return {grupo:g,calle44,semaforos(fase){   // la fase es la del tráfico simulado; aquí solo se enciende la luz que toca
   if(fase===ultima)return;ultima=fase
   const v=fase==='verde'?'VERDE':fase==='ámbar'?'AMBAR':'ROJO',p=fase==='peatones'?'VERDE':'ROJO'
   for(const s of semaforos){const si=s.c===(s.peaton?p:v);if(s.o.visible!==si)s.o.visible=si}
