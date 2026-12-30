@@ -1,0 +1,52 @@
+name: Astra 1 · compilación y prueba de CPU
+on:
+  push:
+    branches: [astra1/hiperrendimiento-3012]
+    paths: ['.github/workflows/hiper-a1.yml']
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm ci
+          mkdir -p entrega/datos
+          node build.mjs entrega/Misericordia-Astra1.html
+          node --test audit/hiper/motor.test.mjs audit/astra2.test.mjs audit/fluido.test.mjs
+          git archive dec79257b834aa34fa7f6f2919ca86a7281fd6b5 -- escena35.js fluido/compactar.js fluido/sectores.js grafico/mapas.js mise41/colision.js mundo393/libre.js mundo393/salas.js urban.js | tar -xf -
+          node build.mjs entrega/Base-dec79257.html
+          git restore -- escena35.js fluido/compactar.js fluido/sectores.js grafico/mapas.js mise41/colision.js mundo393/libre.js mundo393/salas.js urban.js
+          sha256sum entrega/*.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HTML-Astra1
+          path: entrega/*.html
+          retention-days: 7
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          export CHROME="$(command -v google-chrome)"
+          for n in base1 hiper1 hiper2 base2 base3 hiper3; do
+            case "$n" in
+              base*) juego=Base-dec79257.html ;;
+              hiper*) juego=Misericordia-Astra1.html ;;
+            esac
+            node audit/hiper/cpu.mjs "entrega/$juego" "entrega/datos/$n.json"
+          done
+          node audit/hiper/informe.mjs entrega/datos entrega/Fluidez.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Medidas-Astra1
+          path: |
+            entrega/datos/
+            entrega/Fluidez.html*
+          retention-days: 7
