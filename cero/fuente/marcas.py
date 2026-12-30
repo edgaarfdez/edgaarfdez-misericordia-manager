@@ -130,4 +130,9 @@ for s in CAT['senales_pendientes']:
     p=Point(x,z)
     if EDI.distance(p)<.15 or any(math.hypot(a-x,b-z)<(12 if q==k else 1.2) for a,b,q in ya):continue
     ya.append((x,z,k));sen.append([round(x,2),round(z,2),k,round(math.atan2(-d[1],-d[0]),3)])
+# Postes que caían en la línea de paso de los peatones (red del juego): se apartan 10–50 cm, siempre dentro de la acera
+MUEVE={(-45.17,226.5):(.15,0),(-308.05,595.06):(-.11,.28),(203.83,587.9):(.04,.09),(193.5,594.33):(.07,-.39),(110.3,527.03):(-.37,-.15),(-296.33,610.8):(0,.2),(-257.7,680.57):(-.28,-.11),(175.75,689.16):(-.28,-.28),(157.21,695.27):(.17,.25),(175.99,702.08):(-.19,-.46)}
+for q in sen:
+    d=MUEVE.get((q[0],q[1]))
+    if d:q[0],q[1]=round(q[0]+d[0],2),round(q[1]+d[1],2)
 json.dump(sen,open(R+'cero/senales44.json','w'),separators=(',',':'));import collections;print('señales',len(sen),collections.Counter(s[2] for s in sen))

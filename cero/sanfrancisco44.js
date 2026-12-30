@@ -77,6 +77,8 @@ export function sanFrancisco44(b){
  // Tapia del convento, al norte, y su paso con tres peldaños bajos
  pano(b,[82.25,yA+1.75,602.3],[82.4,yA+1.75,613.9],0,.5);viga(b,[82.25,yA+1.8,602.3],[82.4,yA+1.8,613.9],.6,.12,GR)
  for(let i=0;i<3;i++)caja(b,82.6+i*.38,yA-.3,600.5,.4,.3+.1*(i+1),3.3,GR)
+ // Paño que une el atrio con el paso del este: quedaba una cuña de césped entre los dos enlosados
+ {const P=[[80.7,597.0],[82.5,596.9],[83.0,597.6],[82.7,598.9],[82.35,599.6],[80.7,599.6]].map(([x,z])=>[x,x<81.3?5.603:5.545,z]);for(let i=1;i<P.length-1;i++)b.tri(P[0],P[i+1],P[i],0xb4b0a7);P.forEach((a,i)=>{const c=P[(i+1)%P.length];b.quad(a,c,[c[0],c[1]-.45,c[2]],[a[0],a[1]-.45,a[2]],0xa9a69c)})}
 }
 export function verdeSF44(){
  const p=perfil44()

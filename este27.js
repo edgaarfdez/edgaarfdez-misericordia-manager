@@ -146,7 +146,7 @@ export function espacios27(b,H,objetos=b,suelo){
  for(const [x,z] of D.lights){
   objetos.block(x,H(z),z,.105,5.1,.105,iron);objetos.block(x,H(z)+5,z,.62,.17,.27,0xd1d2c8)
  }
- for(const [g,h,k] of D.lines)g.slice(1).forEach(([u,v],j)=>{
+ for(const [n44,[g,h,k]] of D.lines.entries())if(!(suelo&&n44===11))g.slice(1).forEach(([u,v],j)=>{   // 0.44: el muro 11 cruzaba las plazas de Nicolás Cora; no existe (ortofoto y Street View, ago 2026)
   const [x,z]=g[j],n=Math.ceil(Math.hypot(u-x,v-z)/2.65)
   const point=(t,e)=>[x+t*(u-x),H(z+t*(v-z))+e,z+t*(v-z)]
   function rail(a,c,color){b.quad(point(0,a),point(1,a),point(1,c),point(0,c),color)}
