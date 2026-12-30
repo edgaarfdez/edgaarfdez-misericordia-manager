@@ -85,7 +85,8 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
  ],
  [
   "store.js",
-  "a28f47c3771f55d411d7034dbc83052fb2d52ed6"
+  // 0.39.4: Astra comprime las partidas de censos grandes (6862c5b). Firma actualizada a propósito.
+  "d18686ac897bc489b062ed50d5f21f8bbeb9c3fe"
  ],
  [
   "sectores/itinerario.json",
