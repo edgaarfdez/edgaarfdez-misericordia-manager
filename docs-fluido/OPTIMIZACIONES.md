@@ -52,3 +52,25 @@ Desde `claude/assets/capilla-misericordia-ultrarealista` (`feffe5b`). Medido sin
 - El HTML pasa de 36,16 a 54,59 MB (gzip 18,26 a 30,35 MB). GitHub avisa a partir de 50 MB y rechaza a partir de 100 MB.
 - Unos 12,6 MB son el interior anterior (retablo, Ecce-Homo y Clemencia), que ya solo se usa si falla la lectura
   de la fase 4. No se ha quitado: pendiente de que Edgar apruebe la capilla.
+
+## 30-12-2026 · Operación Hiperrendimiento sobre la 0.39.3
+
+Base: `integracion/main-20261229` (58c5cb7). Medido en un contenedor de 2 núcleos sin gráfica, 1600×900, calidad Alta,
+Chrome sin interfaz: coste de CPU del hilo principal y contadores. **FPS, GPU y Apple Silicon: sin medir.**
+
+Las cuatro prioridades ya existían antes de esta pasada: rejilla de luces (`grafico/global.js`), instancias (arbolado,
+vecinos, vehículos, infraestructura), fusión y sectorizado de geometría (`urban.js`, `fluido/sectores.js`) y caché de
+sombras con sombra móvil aparte (`grafico/motor.js`).
+
+| Cambio | Antes → después | Veredicto |
+|---|---|---|
+| Asentar los cuerpos rígidos con una sola copia (`fluido/desplazar.js`) | memoria reservada en la travesía 3.859 → 3.101 MB (−20 %); geometría idéntica byte a byte en 5 lugares; tiempos sin diferencia distinguible | se mantiene por los contadores |
+| Sombras: agrupar las llegadas de manzanas (400 ms) y alternar las dos cascadas | redibujados ~268 → 141; triángulos de sombra ~206 M → 103 M; media y p99 mejoran solo dentro del ruido; tras asentarse, ≤0,07 % de píxeles distintos frente a un redibujado forzado | se mantiene por los contadores. Contrapartida: una manzana recién cargada puede tardar hasta 0,4 s en proyectar sombra |
+| Escribir el asiento sobre las matrices sin `slice` | memoria −4 %; tiempos dentro del ruido | descartado (sustituido por la copia única) |
+
+Comparación final (mediana de 3 tandas alternadas, `medir.mjs`), travesía a pie: media 7,37 → 7,32 ms; p99 19,1 → 19,2;
+peor 73 → 62 (el peor caso varía más de un 30 % entre tandas); llamadas 235 → 220; triángulos 1.218 → 1.128 mil.
+Vistas fijas: sin cambios fuera del ruido. Arranque: unos 10,5 s en ambas.
+
+Localizado y sin hacer: reservas por fotograma al dibujar vecinos y vehículos (`escena35`), y el compactado de vértices
+al cargar (`fluido/compactar.js`), ya bastante ajustado.

@@ -1,4 +1,6 @@
 [
+  ["grafico.ensuciar(true);", "grafico.ensuciar();"],
+  ["    if(grafico.sombraPendiente)wake()\n", ""],
   [
     "    tercera??=crearTercera({capilla:sincronizarCapilla,canvas,scene,wake,transitable,grupo:grupo41,t:opc41.t,puntos:puntos41,prefs:opc41.config||{},vida:()=>peaton,textos:lugar41,\n",
     "    tercera??=crearTercera({canvas,scene,wake,transitable,grupo:grupo41,t:opc41.t,puntos:puntos41,prefs:opc41.config||{},vida:()=>peaton,textos:lugar41,\n"
