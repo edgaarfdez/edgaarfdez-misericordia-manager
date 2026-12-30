@@ -961,7 +961,8 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
  }
  function guardar(){
   const resultado={version:1,tiempo,semilla,objetivo,metricas:{...metricas},puertas:portales.map(p=>[p.usuario,p.apertura]),
-   gente:gente.map(({ruta,indice,ultimaPosicion,...n})=>({...n,a:{punto:punto(n.a.punto)},amigos:[...n.amigos],siguiente:ruta[indice]}))}
+   // Las claves con __ son apuntes del dibujo (retrato, talla): no van en la partida y algunas no se pueden copiar
+   gente:gente.map(({ruta,indice,ultimaPosicion,...n})=>({...Object.fromEntries(Object.entries(n).filter(([k])=>!k.startsWith('__'))),a:{punto:punto(n.a.punto)},amigos:[...n.amigos],siguiente:ruta[indice]}))}
   return structuredClone(resultado)
  }
  if(guardado?.version===1&&Array.isArray(guardado.gente)&&guardado.gente.length<=1000&&guardado.gente.every(n=>nodos.has(n.nodo)&&nodos.has(n.casa)&&nodos.has(n.centro)&&(!n.meta||nodos.has(n.meta)))){
