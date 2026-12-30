@@ -24,8 +24,8 @@ for(const [k,l] of grupos){
    if(L)for(let c=0;c<2;c++)D.setUint16(a+16+c*2,Math.round((c?1-L[i*2+1]:L[i*2])*65535),true)
    if(dD)for(let c=0;c<3;c++){D.setUint8(a+24+c,lz(dD[i*3+c]));D.setUint8(a+28+c,lz(dE[i*3+c]))}}
   const J=U(p.I,p.ni);for(let i=0;i<J.length;i++)I[q+i]=J[i]+o;o+=p.nv;q+=p.ni}
- const [remap,uni]=E.reorderMesh(I,true,true),W=new Uint8Array(uni*32),src=new Uint8Array(V);for(let i=0;i<nv;i++)if(remap[i]!==0xffffffff)W.set(src.subarray(i*32,i*32+32),remap[i]*32)
- const [planta,mat]=k.split('|');piezas.push({planta:+planta,mat,nv:uni,ni,v:mete(E.encodeVertexBuffer(W,uni,32)),i:mete(E.encodeIndexBuffer(new Uint8Array(I.buffer),ni,4)),min:mn.map(v=>+v.toFixed(5)),ex:ex.map(v=>+v.toFixed(5))});tri+=ni/3;vert+=uni
+ const J2=I;const nf=J2.length;const [remap,uni]=E.reorderMesh(J2,true,true),W=new Uint8Array(uni*32),src=new Uint8Array(V);for(let i=0;i<nv;i++)if(remap[i]!==0xffffffff)W.set(src.subarray(i*32,i*32+32),remap[i]*32)
+ const [planta,mat]=k.split('|');piezas.push({planta:+planta,mat,nv:uni,ni:nf,v:mete(E.encodeVertexBuffer(W,uni,32)),i:mete(E.encodeIndexBuffer(new Uint8Array(J2.slice().buffer),nf,4)),min:mn.map(v=>+v.toFixed(5)),ex:ex.map(v=>+v.toFixed(5))});tri+=nf/3;vert+=uni
 }
 const luz={};for(const p of new Set(d.piezas.map(p=>p.planta)))for(const m of ['dia','noche'])luz[p+'_'+m]=mete(fs.readFileSync(`${t}/${nom}_${p}_${m}.webp`))
 const sonda={};for(const k in S){const a=Float32Array.from(S[k].flat(3));sonda[k]=mete(a);sonda.ny=S[k].length;sonda.nx=S[k][0].length}

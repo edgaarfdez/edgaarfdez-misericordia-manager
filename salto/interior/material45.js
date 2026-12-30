@@ -11,8 +11,8 @@ const V=/* glsl */`
  uniform float uvE;uniform mat4 modelMatrix,viewMatrix,projectionMatrix;
  out vec3 vP,vN,vC,vD,vE;out vec2 vU,vL;flat out float vF;
  void main(){vec4 w=modelMatrix*vec4(posicion.xyz,1.);vP=w.xyz;vN=OBJ?mat3(modelMatrix)*normal:normal;vU=uv*uvE;vL=uvLuz;vC=tinte*tinte*2.;vD=luzD*luzD*luzD*6.;vE=luzN*luzN*luzN*6.;vF=posicion.w;vec4 m=viewMatrix*w;gl_Position=projectionMatrix*m;
-  #if CLASE==3 // el visillo ondea delante del marco: se adelanta 9 cm en profundidad para que no asome
-   vec4 q=projectionMatrix*vec4(m.xyz*(1.-.055/max(.2,length(m.xyz))),1.);gl_Position.z=q.z/q.w*gl_Position.w;
+  #if defined(ADELANTA) // el visillo ondea delante del marco: se adelanta 2 cm en profundidad, y las cortinas otro poco, para que no asome
+   vec4 q=projectionMatrix*vec4(m.xyz*(1.-ADELANTA/max(.2,length(m.xyz))),1.);gl_Position.z=q.z/q.w*gl_Position.w;
   #endif
  }`
 const F=/* glsl */`
@@ -26,9 +26,12 @@ const F=/* glsl */`
  float ruido(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
  float suave(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ruido(i),ruido(i+vec2(1,0)),f.x),mix(ruido(i+vec2(0,1)),ruido(i+vec2(1,1)),f.x),f.y);}
  void main(){
-  vec3 N=normalize(vN),v=normalize(cameraPosition-vP);if(!gl_FrontFacing)N=-N;
+  vec3 N=normalize(vN),v=normalize(cameraPosition-vP);if(dot(N,v)<0.)N=-N;
   #if CLASE==4||CLASE==5||CLASE==1 // lámparas y cristales pegados a la cámara se deshacen para no tapar la vista
    if(smoothstep(.95,1.25,distance(cameraPosition,vP))<fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))))discard;
+  #endif
+  #if OBJ_ // una puerta que se cruza delante de la cámara tampoco tapa la vista
+   if(smoothstep(.7,1.15,distance(cameraPosition,vP))<fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))))discard;
   #endif
   vec3 alb=color*vC;float ru=rug;vec3 n=N;
   #ifdef TEXTURA
@@ -71,9 +74,10 @@ let blanco
 /** U: valores compartidos de la planta. objeto: pieza móvil (puertas), iluminada con la sonda. */
 export function material45(mat,U,tex,{objeto=false}={}){
  const [t,m,c=[1,1,1],ru=.5,me=0,cl]=CLASES[mat]??CLASES.blanco,k={cristal:1,vidrio:2,visillo:3,pantalla:4,bombilla:5,pc:6,fuego:7}[cl]??0,D={CLASE:k,OBJ:objeto?'true':'false',OBJ_:objeto?1:0,FUERZA:mat==='piedra'?'1.25':'1.0',}
+ if(mat==='visillo')D.ADELANTA='.022';if(mat==='lino')D.ADELANTA='.030'
  if(t){D.TEXTURA='';if(tex[t].n)D.RELIEVE=''}
  blanco??=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1)
- const s=new T.RawShaderMaterial({glslVersion:T.GLSL3,vertexShader:'#define OBJ '+D.OBJ+'\n'+V,fragmentShader:F,defines:D,side:['hoja','visillo','lino','algodon','lana','terciopelo','roble','cristal','ceramica'].includes(mat)?T.DoubleSide:T.FrontSide,transparent:k===1||k===3,depthWrite:!(k===1||k===3),
+ const s=new T.RawShaderMaterial({glslVersion:T.GLSL3,vertexShader:'#define OBJ '+D.OBJ+'\n'+V,fragmentShader:F,defines:D,side:['hoja','visillo','algodon','lana','terciopelo','roble','cristal','ceramica'].includes(mat)?T.DoubleSide:T.FrontSide,transparent:k===1||k===3,depthWrite:!(k===1||k===3),
   uniforms:{...U,mapa:{value:t?tex[t].c:blanco},relieve:{value:tex[t]?.n??blanco},color:{value:new T.Color(...c)},metros:{value:m},uvE:{value:objeto?1:m===0||/^pantalla[TP]|^fuego/.test(mat)?1/32767:1/1000},rug:{value:ru},metal:{value:me},objD:{value:new T.Vector3()},objN:{value:new T.Vector3()},}})
  s.name='I45_'+mat;return s
 }
