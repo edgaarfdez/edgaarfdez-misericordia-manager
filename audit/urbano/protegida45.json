@@ -1,0 +1,62 @@
+{
+ "nota": "Huella de los objetos de ambito.json > autorizado45 tras la Operación Viveiro Real. null: objeto retirado.",
+ "objetos": {
+  "Horizonte_IGN/MeshStandardMaterial#ffffff": {
+   "triangulos": 598,
+   "firma": "db14f401937d74ed96afd7d25e13445e36f8f4b8cbc0c34170112ce4411190dc"
+  },
+  "Viveiro45/MeshBasicMaterial#ffffff": {
+   "triangulos": 22,
+   "firma": "7ffa4fe7a4c7a9cd5c58e1432baa0e5351ac15d2d6bfdd79106341d269419835"
+  },
+  "Viveiro_fase2/MeshStandardMaterial#ffffff": {
+   "triangulos": 4,
+   "firma": "81dfdf792675c5848b744ab80313447e2872f661e9289f546c409929e4a32784"
+  },
+  "Viveiro_fase2/territorio38#ffffff": {
+   "triangulos": 6804,
+   "firma": "3df04ea3c89bc96ad48dfe8a0f639aac0d43d9ba2458d45d2cbf9ca788c4feb3"
+  },
+  "zona40/Viveiro_fase2/territorio38#ffffff": {
+   "triangulos": 4231,
+   "firma": "1451d6549152dbbe072d75a76bf160e0251322b82e6413073673a2ef3e08815f"
+  },
+  "zona41/Horizonte_IGN/MeshStandardMaterial#5d5b58": {
+   "triangulos": 270,
+   "firma": "1faef6ec8699abee9bf8a17378a5c768c5b3628d7068ecc2c591bc44bd6ca9f3"
+  },
+  "zona41/Horizonte_IGN/MeshStandardMaterial#ffffff": {
+   "triangulos": 40467,
+   "firma": "1516596e357d876bef86bf7333bbbadcf689b8e6fe451a08e678cb1c2e2ee39b"
+  },
+  "zona41/Orilla_Misericordia/territorio38#ffffff": {
+   "triangulos": 389168,
+   "firma": "821006d7238b34c043572e28503d64ee854cce0a9b0b8069ffbe9292cb969fbd"
+  },
+  "zona41/Punto_cero/territorio38#ffffff": {
+   "triangulos": 2477,
+   "firma": "16d8d4787a6019f5714015153ed209aa603f7e2f4403d60855423b2d406c4935"
+  },
+  "zona41/Viveiro45/MeshBasicMaterial#ffffff": {
+   "triangulos": 603,
+   "firma": "431188328291bfda493bf7545cfde2791447742c7ce86dbaa875278fbdee23ab"
+  },
+  "zona41/Viveiro45/territorio38#ffffff": {
+   "triangulos": 288,
+   "firma": "ba3cf77dc7f14d8bd23e4a5ce6427fcfe237f3b51da7a5513f6186e15f074f5f"
+  },
+  "zona41/Viveiro_fase2/MeshStandardMaterial#ffffff": {
+   "triangulos": 36,
+   "firma": "f00905f4e7901a2c114248e3afef355a3d05b0133fa6edc5ccd0686db74fc401"
+  },
+  "zona41/Viveiro_fase2/territorio38#ffffff": {
+   "triangulos": 198,
+   "firma": "8b0c69648e97a35aeabe79c24d95147e0eb36db25b2bc5a6668ab1abed7d9247"
+  },
+  "zona41/shell/13934664#d4a048": null,
+  "zona41/shell/MeshStandardMaterial#ffffff": {
+   "triangulos": 29392,
+   "firma": "1d27cca998a736c7085e71f9cb695927c78297182486fe0e802263ba868cfae8"
+  }
+ }
+}

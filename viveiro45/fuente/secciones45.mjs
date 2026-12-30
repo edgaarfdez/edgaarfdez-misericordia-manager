@@ -13,6 +13,8 @@ const aOtra=(x,z)=>{let m=1e9;for(const r of otras){const P=r[3];for(let i=1;i<P
 // Los 367 puntos de control altimétrico no se mueven: los tres nodos de su triángulo conservan la cota y la corrección crece desde ahí en 5 m
 const control=readFileSync('altimetria/puntos_control.csv','utf8').trim().split(/\r?\n/).slice(1).map(l=>l.split(',')).filter(q=>q[15]).map(q=>[+q[2],+q[3]])
 const fijos=new Set();for(const [x,z] of control){const i=Math.floor(x/3)*3,j=Math.floor(z/3)*3,alto=(x-i+z-j)/3>1;for(const [a,b] of [[i+3,j],[i,j+3],alto?[i+3,j+3]:[i,j]])fijos.add(a+4096*b)}
+// El inmueble 196865779 se asienta con la cota de su fachada larga: si la nivelación la baja, pierde una fila de huecos y deja 3 m de muro ciego (prueba de cimientos)
+{const P=ciudad.buildings.find(b=>b[0]==='196865779')[1];P.forEach(([x,z],i)=>{const [u,w]=P[(i+1)%P.length],n=Math.ceil(Math.hypot(u-x,w-z));for(let k=0;k<n;k++){const a=x+(u-x)*k/n,c=z+(w-z)*k/n,X=Math.floor(a/3)*3,Z=Math.floor(c/3)*3;for(const d of [0,3])for(const e of [0,3])fijos.add(X+d+4096*(Z+e))}})}
 const libre=(x,z)=>{if(fijos.has(x+4096*z))return 0;let m=1e9;for(const [a,b] of control)m=Math.min(m,Math.hypot(a-x,b-z));return Math.max(0,Math.min(1,(m-1)/5))}
 // 1. perfil de eje: una cota por punto de muestreo; los cruces entre estas calles comparten cota porque se promedian por posición
 const M=[]
