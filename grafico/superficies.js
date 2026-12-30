@@ -85,7 +85,7 @@ export function capaDe({r,g,b,ny,area,largo,sobre,contexto,tipo}){
  return N.revoco
 }
 // 0.39: aceras de la villa. El color fija el material; el giro sale de la calle (real/aceras40.js).
-const PAVIMENTO=new Map([[0x9c9a96,N.losagris],[0xa19c97,N.bicolor],[0x94938f,N.losagris],[0x8d8c89,N.hidraulica],[0xb4b0a7,N.losa],[0x85837f,N.adoquin],
+const PAVIMENTO=new Map([[0x9c9a96,N.losagris],[0xa19c97,N.bicolor],[0x94938f,N.losagris],[0x8d8c89,N.hidraulica],[0xb4b0a7,N.losa],[0x85837f,N.adoquin],[0xb3afa4,N.adoquin],
  [0x55595e,N.asfalto],[0x767470,N.asfalto],[0x898983,N.hormigon],[0x9a9994,N.losagris],[0x77766f,N.hormigon]])
 let suelo=()=>0
 export const usarSuelo=f=>{suelo=f}

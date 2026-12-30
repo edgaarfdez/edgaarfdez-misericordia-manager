@@ -6,16 +6,17 @@ import {TRAMOS,RELLANO,ATRIO44,borde,perfilSF,medianaSF,mundoSF,hundidoSF} from 
 import {F41,S41} from '../mise41/materiales41.js'
 import {viga,pasos,interp} from '../mise41/taller41.js'
 import {prisma,caja} from '../real/kit40.js'
-import {recorta44,enCervantes44} from './ambito44.js'
+import {recorta44,enCervantes44,enPlataforma44} from './ambito44.js'
 import {anotarCopa,anotarTronco} from '../grafico/copas.mjs'
 const GR=F41.granitoG,GR2=0xb0a48e,MAMP=F41.lajaC,PISO=S41.atrio
 let P=null,H=null
 export const perfil44=()=>P??=perfilSF(medianaSF(suelo),(u,v)=>suelo(...mundoSF(u,v)))
 /** Baja las capas de suelo que el MDT deja por encima de la obra. Se aplica a las mallas ya asentadas. */
+const obra=(x,z)=>enCervantes44(x,z)||enPlataforma44(x,z)
 export function hundirSF(malla){
  H??=hundidoSF(suelo,perfil44());const baja=o=>{const p=o.geometry?.attributes.position;if(p){const a=p.array;let n=0
   // Triángulos enteros bajo la obra o el enlosado nuevo: se retiran a 40 cm de profundidad
-  if(!o.geometry.index)for(let i=0;i<a.length;i+=9){const cx=(a[i]+a[i+3]+a[i+6])/3,cz=(a[i+2]+a[i+5]+a[i+8])/3;if(a[i+1]>0&&enCervantes44(cx,cz)&&enCervantes44(a[i],a[i+2])&&enCervantes44(a[i+3],a[i+5])&&enCervantes44(a[i+6],a[i+8])){a[i+1]-=.4;a[i+4]-=.4;a[i+7]-=.4;n++}}
+  if(!o.geometry.index)for(let i=0;i<a.length;i+=9){const cx=(a[i]+a[i+3]+a[i+6])/3,cz=(a[i+2]+a[i+5]+a[i+8])/3;if(a[i+1]>0&&obra(cx,cz)&&obra(a[i],a[i+2])&&obra(a[i+3],a[i+5])&&obra(a[i+6],a[i+8])){a[i+1]-=.4;a[i+4]-=.4;a[i+7]-=.4;n++}}
   for(let i=0;i<a.length;i+=3)if(a[i]>59.3&&a[i]<84&&a[i+2]>596&&a[i+2]<622){const d=H(a[i],a[i+2]);if(d&&a[i+1]>0){a[i+1]-=d;n++}}if(n){p.needsUpdate=true;o.geometry.computeVertexNormals()}}for(const h of o.children)baja(h)}
  baja(malla);return malla
 }

@@ -5,11 +5,11 @@ import datos from '../fase2/aceras42.json'
 import marcas from '../fase2/marcas42.json'
 import {point} from '../viarioP0'
 import {CAIDA} from './ambito40'
-import {marcaVieja44,sinBordillo44} from '../cero/ambito44'
+import {marcaVieja44,sinBordillo44,enPlataforma44} from '../cero/ambito44'
 const COLOR={losa_gris:0x9c9a96,bicolor:0xa19c97,losa_vial:0x94938f,hidraulica:0x8d8c89,losa_casco:0xb4b0a7,adoquin:0x85837f}
 const RIGOLA=0x898983,BORDILLO=[0x8f8d88,0x868480,0x99968f],MARCA=[0xf3efe0,0xc99a2e,0x3f6da8]
 // Cota de un punto con altura h en milímetros (198 = acera, 61 = calzada). Los vados toman valores intermedios.
-const cota=(x,z,h,mas=0)=>{const p=point(x,z,198);p[1]-=(198-h)/1000;p[1]+=mas;return p}
+const cota=(x,z,h,mas=0)=>{const p=point(x,z,198);p[1]-=(198-h)/1000;p[1]+=mas;if(enPlataforma44(p[0],p[2]))p[1]-=.14;return p}   // 0.44: bajo una calle enrasada, hundido
 // Giro del despiece: calle a la que pertenece el triángulo original que contiene el punto
 const indice=new Map(),clave=(x,z)=>Math.floor(x/4)+4096*Math.floor(z/4)
 for(const [,a,v] of datos.pavimento)for(let i=0;i<v.length;i+=9){
@@ -35,13 +35,18 @@ function pega(b,t,k,n=0){
  if(m<0||n>12)return arriba(b,...C,k)
  const p=t[m],q=t[(m+1)%3],r=t[(m+2)%3],c=medio(p,q);pega(b,[p,c,r],k,n+1);pega(b,[c,q,r],k,n+1)
 }
+// 0.44: lo que queda entero bajo una calle de plataforma única lo dibuja cero/pavimentos44.js
+const tapado=(v,i,n)=>enPlataforma44(v[i]/1000,v[i+1]/1000)&&enPlataforma44(v[i+n]/1000,v[i+n+1]/1000)&&enPlataforma44(v[i+2*n]/1000,v[i+2*n+1]/1000)
 // bor: lote en cotas absolutas para el bordillo (piezas de 1 m: se asientan vértice a vértice, sin recortarlas contra la malla del terreno)
 export function aceras40(b,bor=b,asiento=()=>0){
  for(const [m,,v] of datos.pavimento){
   const k=COLOR[datos.materiales[m]]
-  for(let i=0;i<v.length;i+=9)pega(b,[[v[i],v[i+1],v[i+2]],[v[i+3],v[i+4],v[i+5]],[v[i+6],v[i+7],v[i+8]]],k)
+  for(let i=0;i<v.length;i+=9){
+   if(tapado(v,i,3))continue
+   pega(b,[[v[i],v[i+1],v[i+2]],[v[i+3],v[i+4],v[i+5]],[v[i+6],v[i+7],v[i+8]]],k)
+  }
  }
- datos.calzada.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)pega(b,[[v[i],v[i+1],61],[v[i+2],v[i+3],61],[v[i+4],v[i+5],61]],c?0x85837f:0x767470)})
+ datos.calzada.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)if(!tapado(v,i,2))pega(b,[[v[i],v[i+1],61],[v[i+2],v[i+3],61],[v[i+4],v[i+5],61]],c?0x85837f:0x767470)})
  for(const [cerrado,rigola,v] of datos.bordillos){
   const n=v.length/3,q=i=>[v[i*3],v[i*3+1]],N=[]
   // normal interior (hacia la acera) a inglete en cada vértice

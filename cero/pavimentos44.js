@@ -1,14 +1,19 @@
-// Pavimento enrasado (0.44): calles de losa donde el viario dibujaba tiras de acera con bordillo que no existen.
-import {suelo} from '../altimetria.js'
+// Pavimento enrasado (0.44): calles de plataforma única donde el viario dibujaba asfalto, arena o tiras de acera con bordillo.
+// Datos: cero/fuente/pavimentos.py. El adoquín y la losa van a la cota de las aceras vecinas, sin escalón.
+import D from './pavimentos44.json'
 import {pega} from '../fase2/suelo42.js'
-import {recorta44} from './ambito44.js'
+import {cota44,acera44} from './ambito44.js'
 import {hundimientoSF} from './sanfrancisco44.js'
-const LOSA=0xb4b0a7
-// [polígono, espesor sobre el terreno, color]
-export const ENRASADO=[
- // Avenida de Cervantes ante la escalinata de San Francisco: granito de fachada a tapia (Street View, ago 2026)
- [[[58.4,596.3],[60.6,596.3],[61.75,598.2],[62.7,603],[62.75,602.75],[60.5,604.15],[61.05,608.2],[61.25,613.5],[61.4,615.6],[65.1,615.75],[65.3,619.8],[66.2,620.3],[65.4,622.6],[60.6,622.6],[59.7,612]],.19,LOSA]]
+const COLOR={losa:0xb4b0a7,adoquin:0xb3afa4}
+// Al pie de la escalinata de San Francisco el MDT mezcla calle, peldaños y jardín: se pasa a una superficie reglada
+const sua=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
+function cotaCalle(x,z){
+ const y=acera44(x,z)-hundimientoSF(x,z);if(!(x>60&&x<66.5&&z>615.4&&z<623.5))return y
+ const o=acera44(60,z)-hundimientoSF(60,z),e=z<617.5?3.24:3.24+(z-617.5)*.053,r=o+(e-o)*sua((x-60)/2.2);return r+(y-r)*sua((z-621)/2.5)
+}
 export function enrasado44(b){
- for(const [p,h,k] of ENRASADO){const xs=p.map(a=>a[0]),zs=p.map(a=>a[1]),q=2.5,f=(x,z)=>[x/1000,suelo(x/1000,z/1000)-hundimientoSF(x/1000,z/1000)+h,z/1000]
-  for(let x=Math.floor(Math.min(...xs)/q)*q;x<Math.max(...xs);x+=q)for(let z=Math.floor(Math.min(...zs)/q)*q;z<Math.max(...zs);z+=q){const r=recorta44(p,x,x+q,z,z+q);for(let i=2;i<r.length;i++)pega(b,[r[0],r[i-1],r[i]].map(a=>a.map(v=>v*1000)),f,k)}}
+ for(const {m,h,t} of D.zonas){const f=(x,z)=>[x/1000,cotaCalle(x/1000,z/1000)+h,z/1000];for(let i=0;i<t.length;i+=6)pega(b,[[t[i],t[i+1]],[t[i+2],t[i+3]],[t[i+4],t[i+5]]],f,COLOR[m])}
+ // Vado corrido: el enlosado baja hasta la calzada en 1,1 m
+ for(const [x,z,u,w] of D.vados){const L=Math.hypot(u-x,w-z),n=Math.ceil(L/1.2),nx=(w-z)/L*1.1,nz=-(u-x)/L*1.1
+  for(let i=0;i<n;i++){const p=t=>[x+(u-x)*t,z+(w-z)*t],a=p(i/n),c=p((i+1)/n),A=(q,d)=>{const X=q[0]+nx*d,Z=q[1]+nz*d;return [X,d?cota44(X,Z)+.012:acera44(X,Z)+.012,Z]};b.quad(A(a,1),A(c,1),A(c,0),A(a,0),COLOR.losa)}}
 }

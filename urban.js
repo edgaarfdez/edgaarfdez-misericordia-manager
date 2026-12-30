@@ -24,6 +24,7 @@ import {horizonte42} from './fase2/horizonte42'
 import {ceroPorPasos} from './cero/cero'
 import {coches44} from './cero/coches44'
 import {hundirSF} from './cero/sanfrancisco44'
+import {arboles44} from './cero/arboles44.mjs'
 import {orilla41PorPasos} from './mise41/orilla41'
 import {aceras40,giro40} from './real/aceras40'
 import {explanada40} from './real/explanada40'
@@ -925,7 +926,7 @@ export function mobiliario26(b){const B=b.block
   }
 }
 export function arboles26(b){
-  for (let [x, z] of data.trees) {
+  for (let [x, z] of arboles44(data.trees)) {   // 0.44: doble hilera de la Avenida de Cervantes
     // En Cervantes los dos alcorques se sitúan en la acera del mercado.
     if(x===64.53&&z===537.05)x=67.1;
     if(x===62.64&&z===544.42)x=64.63;

@@ -7,7 +7,7 @@ import mesh from './viario20.json' with {type:'json'}
 import {dentroNoriega,dentroHuerta} from './urbano25'
 import {viejo41,toca41,resto41,antiguo41,restos41} from './mise41/ambito41'
 import {enFase2,antiguo42,restos42} from './fase2/ambito42'
-import {enMuelle44} from './cero/ambito44'
+import {enMuelle44,enPlataforma44} from './cero/ambito44'
 import {resto40,fueraExplanada,enFrente,enPatio,CAIDA} from './real/ambito40'
 const losa=[0xbdb6a8,0xb7b0a2]
 // Posiciones milimétricas compartidas. Las dos salidas usan la misma rasante.
@@ -34,6 +34,7 @@ export function viario(b,part,salida){
   const park=name==='zona'||name==='jardin'||name==='acera'
   for(let i=0;i<v.length;i+=6){
    if(antiguo42.has(orden+':'+i))continue
+   if(enPlataforma44(v[i]/1000,v[i+1]/1000)&&enPlataforma44(v[i+2]/1000,v[i+3]/1000)&&enPlataforma44(v[i+4]/1000,v[i+5]/1000))continue   // 0.44: calle enrasada
    let k=c===0x55595e?0x767470:c,hh=h   // 0.42: el firme de la villa toma el tono gris medido en la orilla y en la ortofoto
    if(name==='borde'&&vado(v,i)){k=0x898983;hh=61}
    // Orilla de la Misericordia: el suelo lo dibuja mise41/suelo41.js; solo se conserva lo que cae fuera del ámbito

@@ -1,5 +1,6 @@
 // Grafo de preparación, sin estado de partida. Coordenadas de suelo en metros.
 // Los segmentos descartados se conservan para inspección, nunca se conectan por proximidad.
+import {arboles44} from './cero/arboles44.mjs'
 import {celda,distanciaTramo} from './atlas31.mjs'
 const pie=new Set(['footway','pedestrian','steps','path'])
 // Misma regla par/impar, sin crear un cierre por cada punto.
@@ -74,7 +75,7 @@ export function movilidad({data,extra,planta,transitable,terreno,puente,pasos,SM
    return invadeHuella(x,z)
   },.3)
  }
- for(const [u,v,r] of [...data.items.map(([,t,x,z])=>[x,z,t==='bench'?1.25:.49]),...data.trees.map(([x,z])=>[x,z,.48])])
+ for(const [u,v,r] of [...data.items.map(([,t,x,z])=>[x,z,t==='bench'?1.25:.49]),...arboles44(data.trees).map(([x,z])=>[x,z,.48])])
   indexar([[u,v]],(x,z)=>(x-u)**2+(z-v)**2<r*r,r)
  function bloqueo(x,z,nivel){
   if(!celda(x,z))return 'límite'

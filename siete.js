@@ -1,3 +1,4 @@
+import {enPlataforma44} from './cero/ambito44.js'
 import lotes from './siete.json'
 import {asentar,frente,zocaloCalle,umbral,cuerpos} from './asiento'
 import {documentada,muro,muroPropio,describe} from './fachadas_doc'
@@ -133,6 +134,7 @@ export function paseo(b,H,data,arb=b){
     const l=L*(m+.5)/N,X=x+C*l,Z=z+S*l
     const E=.362*X+.93218*Z,F=.93218*X-.362*Z
     if((E<553||E>674||F>75||F< -228)&&!(name.includes("Cervantes")&&Z>=579&&Z<646))continue
+    if(!stairs&&enPlataforma44(X,Z))continue   // 0.44: calle enrasada (cero/pavimentos44.js)
     if(!stairs&&w<4){
      const width=name.includes("Cervantes")?7.3:w+.84
      const point=(a,d)=>[X+C*a-S*d,H(Z+S*a+C*d)+.064,Z+S*a+C*d]
@@ -152,6 +154,7 @@ export function paseo(b,H,data,arb=b){
       if(m%3===0)b.block(X-S*d,H(Z)+.49,Z+C*d,.06,.54,.06,hierro,a)
       b.block(X-S*d,H(Z)+1,Z+C*d,L/N+.04,.063,.07,hierro,a)
      }else{
+      if(enPlataforma44(X-S*d,Z+C*d))continue
       if(/Galcerán|Canosa/.test(name)&&X<235&&invadeEnlace(X-S*d,Z+C*d,id,ramales))continue
       b.block(X-S*d,H(Z)-.12,Z+C*d,L/N-.016,.22,.53,m%2?0xbcb2a3:0xccc1b2,a)
       if(w>5&&side===1&&m%3===0)b.block(X,H(Z)+.05,Z,1.05,.014,.1,blanco,a)
