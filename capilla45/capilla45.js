@@ -110,7 +110,7 @@ export function crearCapilla45({scene,groups,cota,wake=()=>{},ensuciar=()=>{},av
   if(mueve){wake();const t=performance.now();if(t-previo>120){ensuciar();previo=t}}
   return mueve
  }
- const guardadas=[]
+ const guardadas=[];let nave=null
  function vista(ojo,mira,noche){
   // Deshace lo ocultado en el fotograma anterior antes de decidir de nuevo
   const d=listo&&dentro(ojo.x,ojo.z)&&ojo.y<suelo+9.6&&ojo.y>suelo-1
@@ -129,7 +129,13 @@ export function crearCapilla45({scene,groups,cota,wake=()=>{},ensuciar=()=>{},av
   get visible(){return listo&&(giro[1]>.01||giro[0]>.01||camDentro||pos.y>-90&&dentro(pos.x,pos.z))},
   restaurar(){for(const o of guardadas)o.visible=true;guardadas.length=0},
   /** Dentro, con el portalón cerrado o de espaldas a él, la villa no se ve: no se dibuja. */
-  aislar(cam){if(!camDentro)return 0;if(groups.cubierta.visible){groups.cubierta.visible=false;guardadas.push(groups.cubierta)}
+  aislar(cam){if(!camDentro){
+    // Desde la calle, con el cancel cerrado, solo se ve el zaguán: la nave, el altar y las imágenes no se dibujan (unos 500 000 triángulos)
+    if(!listo||giroCancel>.01||!(giro[1]>.01||giro[0]>.01))return 0
+    if(!nave){const B=new T.Box3();nave=[];scene.traverse(o=>{if(!o.isMesh)return;let r=o,c=false;while(r){if(r.name==='Capilla_interior'||r.name==='C4_Muros')c=true;r=r.parent}if(c&&!velo.includes(o)&&B.setFromObject(o).max.z<6.4)nave.push(o)})}
+    for(const o of nave)if(o.visible){o.visible=false;guardadas.push(o)}
+    return guardadas.length}
+   if(groups.cubierta.visible){groups.cubierta.visible=false;guardadas.push(groups.cubierta)}
    const dirZ=-cam.matrixWorld.elements[10];if((giro[1]>.01||giro[0]>.01)&&dirZ>-.35)return 0
    for(const o of scene.children)if(o.visible&&o!==techo&&o!==raiz&&o!==groups.shell&&o!==groups.base&&!o.isLight&&!/Exploracion41|Capilla|Cielo/i.test(o.name)&&!o.userData.siempre45){o.visible=false;guardadas.push(o)}
    return guardadas.length}
