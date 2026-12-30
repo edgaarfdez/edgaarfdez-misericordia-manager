@@ -54,3 +54,7 @@ CPU por fotograma, mediana, sin dibujar (Node + Chrome, sin tarjeta gráfica):
 - Portadores, banda y cruz guía con cuerpo articulado. Personas sentadas en bancos y terrazas, también.
 - Las personas de 62 a 64 años pueden salir sin canas de cerca.
 - El Museo de la Misericordia no se ha empezado: espera al cierre del casco.
+
+## Herramientas usadas
+
+Git, Node 22, esbuild, three.js r180, sharp, Chrome sin gráfica con Playwright (capturas, pruebas y medición de CPU) y la skill `game-detail-bar` como criterio de acabado. No se han usado Blender (no está instalado en este entorno), Unreal, QGIS ni el ordenador de Edgar.
