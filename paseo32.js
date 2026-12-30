@@ -14,6 +14,8 @@ import * as T from 'three'
 import {validar,caminante,destinos,inicio} from './rutas32.mjs'
 import datos from './pasos32.json'
 import {suelo} from './altimetria'
+import {enlazarAccesos} from './accesosAstra2.mjs'
+import {puntos41} from './mise41/puntos.js'
 import {escalinata} from './portales36.mjs'
 import {vecinos} from './vecinos35.mjs'
 import {circulacion35} from './trafico35.mjs'
@@ -25,6 +27,7 @@ let red
 export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,config,groups,estado,noticia,persistir,abrir,iluminar}){
  red??=validar(city.redPeatonal(),datos)
  const portalSF=escalinata(red,suelo)
+ enlazarAccesos(red,puntos41,suelo,city.redPeatonal().bloqueo)
  const actor=caminante(red,perfil),grupo=new T.Group(),gente=vecinos(red,estado().ciudad.vecinos,config.densidad,city.redPeatonal().bloqueo,351993,caja),trafico=circulacion35(estado().ciudad.trafico35,config.traficoMeta,[],suelo,red)
  // Un lote dinámico para los portales del encuadre.
  vincular(estado(),gente.gente)

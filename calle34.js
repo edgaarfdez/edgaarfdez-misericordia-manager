@@ -1,4 +1,5 @@
 import {enlace43} from './vehiculos43/enlace.js'
+import {cuerpo44} from './mise41/enlace.js'
 import {abierto} from './ciudad34.mjs'
 import * as T from 'three'
 import {persona} from './figuras33.mjs'
@@ -108,7 +109,7 @@ export function calle(grupo,ruta){
  foco.position.set(-53.46,-1.12,300.72)
  const luces=[0xf83e31,0xffae18,0x28e795].map((c,i)=>pieza(foco,new T.SphereGeometry(.117,10,8),c,0,3.04-i*.24,.19,true))
  function dibujar(j,v,event,dt,visible,cam,tiempo){
-  foco.visible=!enlace43.infra;enlace43.infra?.semaforos(j.luzVial)   // el poste genérico deja paso a los semáforos modelados
+  foco.visible=!enlace43.infra;enlace43.infra?.semaforos(j.luzVial);enlace43.infra?.calle44.ver(cam.x,cam.z,Math.round(cam.v/4)*4,cam.v<40)   // el poste genérico deja paso a los semáforos modelados
   luces.forEach((m,i)=>m.visible=i===(j.luzVial==='verde'?2:j.luzVial==='ámbar'?1:0))
   for(const a of v.lista){
    let m=visitantes.get(a.id)
@@ -118,6 +119,7 @@ export function calle(grupo,ruta){
     m.root.userData.visita={rol:a.sitio==='mercado'?'comerciante':a.id%2?'cofrade':'visitante',sitio:a.sitio}
     visitantes.set(a.id,m)
    }
+   if(a.alpha>.5&&cuerpo44(m.n44??={id:9100+a.id,nombre:'',edad:24+a.id*13%58},a.p,a.giro,a.estado==='espera'?0:1.04)){m.root.visible=false;continue}
    m.root.visible=true;m.fundido(a.alpha);m.root.position.copy(a.p)
    m.root.userData.visita.v=a.estado==='espera'?0:1.04
    m.animar(dt,m.root.userData.visita.v,a.giro,tiempo)
@@ -146,8 +148,10 @@ export function calle(grupo,ruta){
     const c=ruta.en(0,lado)
     b.x=c.x+(b.x-c.x)*u;b.y=c.y+(b.y-c.y)*u;b.z=c.z+(b.z-c.z)*u
    }
+   const mira=b.giro-(publico?Math.sign(lado)*Math.PI/2:0)
+   if((publico||tipo==='fila')&&cuerpo44(fig.n44??={id:9300+Math.round(s*7)+(lado>0?500:0),nombre:'',edad:publico?8+Math.round(s*17)%72:30+Math.round(s*11)%35},b,mira,publico||parada||formando?0:.94)){fig.root.visible=false;continue}
    fig.root.position.copy(b)
-   fig.animar(dt,publico||parada||formando?0:.94,b.giro-(publico?Math.sign(lado)*Math.PI/2:0),tiempo,true)
+   fig.animar(dt,publico||parada||formando?0:.94,mira,tiempo,true)
   }
  }
  return {dibujar,modelo:paso}

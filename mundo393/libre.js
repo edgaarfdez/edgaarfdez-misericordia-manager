@@ -14,7 +14,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  const m=iniciar(u),lista=destinos(puntos,gente.viviendas,u),porId=id=>lista.find(l=>l.id===id)
  const portal=puerta();grupo.add(portal.g);portal.g.visible=false
  const velo=document.createElement('div');velo.style='position:fixed;inset:0;background:#161c20;pointer-events:none;opacity:0;z-index:45';ui.append(velo)
- let dentro=null,cerca=null,t=0,cambio=null,abriendo=false,activo=false
+ let carga=0,dentro=null,cerca=null,t=0,cambio=null,abriendo=false,activo=false
  const fechaCorta=new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',timeZone:'UTC'})
  let actual,fechaAnterior,fechaTexto
  function reloj(){
@@ -33,11 +33,20 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   if(motivo&&!restaurar)return noticia(motivo)
   if(l.uso==='capilla'&&!capilla.listo){
    abriendo=true;noticia('Preparando la capilla…')
-   const ok=await capilla.precargar(true);abriendo=false
-   if(!activo)return
+   const id=++carga
+   let alarma,ok=false
+   try{
+    ok=await Promise.race([capilla.precargar(true),new Promise(resolve=>{
+     alarma=setTimeout(()=>resolve(false),15000)
+    })])
+   }catch(error){console.warn('Precarga de capilla',error)}
+   finally{clearTimeout(alarma);if(id===carga)abriendo=false}
+   if(!activo||id!==carga)return
    if(!ok){m.interior=m.pos=null;return noticia('No se pudo abrir la capilla')}
   }
   const montar=()=>{
+   const falta=acceso(l,reloj(),u)
+   if(falta&&!restaurar)return noticia(falta)
    m.interior=l.id
    m.parada=l.id
    if(!restaurar){m.pos=null;caja(u,l,reloj()).visitas++}
@@ -67,7 +76,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   const elegido=porId(m.parada)
   if(elegido){
    const q=destino(elegido)
-   if(q&&distancia(q,pos)<1.9)l=elegido
+   if(q&&distancia(q,pos)<1.9&&distancia(pos,elegido)<elegido.radio)l=elegido
    else m.parada=null
   }
   portal.g.visible=!!l&&distancia(pos,l)<4
@@ -255,7 +264,13 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   actualizar()
   if(cambio){
    const previo=t;t+=dt
-   if(previo<.48&&t>=.48)cambio()
+   if(previo<.48&&t>=.48){
+    try{cambio()}catch(error){
+     console.error('Transición de interior',error)
+     if(!dentro)m.interior=m.pos=null
+     cambio=null;t=0;noticia('No se pudo completar la transición')
+    }
+   }
    velo.style.opacity=String(Math.max(0,1-Math.abs(t-.48)/.25))
    if(t>.94){cambio=null;t=0}
   }
@@ -290,7 +305,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
    }
    if(k==='KeyQ'&&dentro){salir();return true}return false},
   activar(){activo=true;const l=porId(m.interior);if(l&&!dentro)entrar(l,true);if(!l)m.interior=m.pos=null},
-  ocultar(){cerrar();activo=false;portal.g.visible=false;cambio=null;t=0;velo.style.opacity=0;dentro?.destruir();dentro=null;cerca=null},
+  ocultar(){cerrar();carga++;abriendo=false;activo=false;portal.g.visible=false;cambio=null;t=0;velo.style.opacity=0;dentro?.destruir();dentro=null;cerca=null},
   pintar(renderer,jugador,dt,aspect){if(dentro&&jugador){const j=reloj();dentro.pintar(renderer,jugador,dt,aspect,j,!acceso(dentro.l,j,u),Math.min(1,t*3,(1-t)*3));return true}return false}
  }
 }

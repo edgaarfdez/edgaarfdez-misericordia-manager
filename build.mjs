@@ -13,8 +13,8 @@ for(const name of Object.keys(locked[''].dependencies)){
 const {humanos}=await import('./mundo393/paquete.mjs')
 const destino=process.argv[2]??'Misericordia.html',legible=process.argv.includes('--legible')
 // Bloques binarios del HTML. Los diferidos solo se leen cuando se usan (ver nucleo39.mjs)
-const BLOQUES={mapas:'grafico/mapas.bin',terreno:'altimetria/terreno.bin',flota43:'vehiculos43/flota43.bin',humanos:'mise41/avatar/humanos41.bin',capilla:'modules/capilla-interior/modelos/capilla-fase4.bin'}
-const DIFERIDOS=new Set(['humanos','capilla'])
+const BLOQUES={mapas:'grafico/mapas.bin',terreno:'altimetria/terreno.bin',flota43:'vehiculos43/flota43.bin',piezas44:'rescate44/piezas44.bin',humanos:'mise41/avatar/humanos41.bin',personas:'rescate44/personas44.bin',capilla:'modules/capilla-interior/modelos/capilla-fase4.bin'}
+const DIFERIDOS=new Set(['humanos','personas','capilla'])
 const porRuta=new Map(Object.entries(BLOQUES).map(([id,f])=>[path.resolve(f),id])),usados=new Set()
 const comunes={bundle:true,metafile:true,write:false,minify:!legible,minifyWhitespace:true,minifySyntax:true,legalComments:'inline',target:'es2021'}
 // Estado compartido entre los dos guiones: una sola copia, la del menú
@@ -43,7 +43,7 @@ fs.writeFileSync(destino,
     .replace("</body>",()=>"<!--\n"+['three','lucide','fflate'].map(n=>read(`node_modules/${n}/LICENSE`)).join("\n")+"\n--></body>")
     .replace("/*css*/",()=>read("style.css")+read("viva/interfaz.css"))
     .replace("/*bundle*/",()=>cuerpo(menu).replaceAll("</script","<\\/script"))
-    .replace("<!--bloques-->",()=>bloque('mapas',fs.readFileSync(BLOQUES.mapas))+bloque('terreno',fs.readFileSync(BLOQUES.terreno))+bloque('flota43',fs.readFileSync(BLOQUES.flota43))+bloque('mundo',Buffer.from(cuerpo(mundo)))+bloque('humanos',humanos)+bloque('capilla',fs.readFileSync(BLOQUES.capilla))
+    .replace("<!--bloques-->",()=>bloque('mapas',fs.readFileSync(BLOQUES.mapas))+bloque('terreno',fs.readFileSync(BLOQUES.terreno))+bloque('flota43',fs.readFileSync(BLOQUES.flota43))+bloque('piezas44',fs.readFileSync(BLOQUES.piezas44))+bloque('mundo',Buffer.from(cuerpo(mundo)))+bloque('humanos',humanos)+bloque('personas',fs.readFileSync(BLOQUES.personas))+bloque('capilla',fs.readFileSync(BLOQUES.capilla))
       +bloque('cuerpoViva',fs.readFileSync('personajes/01-movimiento-humano/modelos/hombre-LOD1.glb'))
       +bloque('ciclosViva',fs.readFileSync('personajes/01-movimiento-humano/animaciones/hombre/religiosa.glb'))),
 );

@@ -8,6 +8,8 @@ import {Caminante,medirPaso} from './paso39.js'
 import {hornearPorPasos} from './hornear39.js'
 import {porPasos,cede} from '../../pasos39.mjs'
 import {aligerar} from './aligerar.js'
+import {crearRetratos} from '../../rescate44/retratos44.js'
+import {enlace41} from '../enlace.js'
 const MUJERES=new Set('Aroa Mara Sabela Elba Carme Uxía Clara Alma Lara Olalla Alba Xiana Eva Cora Sara Antía Alicia Paula María Iria Berta Noa Carmen Rosalía Mariña Estela Luz Noelia Sofía Inés Carola Ana Lidia Xela Olga Pilar Amalia Amelia Nerea Celia Maruxa Helena Nuria Anaís Xoana Elena Isabel Rocío'.split(' '))
 // Descompresión nativa, fuera del hilo principal; fflate solo si el navegador no la tiene
 async function infla(b){
@@ -69,7 +71,9 @@ export async function crearVecinos(grupo,max=26){
   M[t]={m,R,libres:[],por:new Map(),n:0};await cede()
  }
  const az=(n,k)=>Math.abs(Math.sin(n*12.9898+k*78.233)*43758.5453)%1,de=(a,r)=>a[Math.floor(r*a.length)%a.length]
- let marca=0,hora=0
+ let marca=0,hora=0,retratos=null
+ crearRetratos(grupo,B,H,VECINO).then(r=>{retratos=r},e=>console.warn('Retratos:',e))   // hasta que llegan se dibuja el cuerpo ligero
+ const todos=()=>retratos?[...Object.values(M),...retratos.grupos]:Object.values(M)
  function talla(n){const pila=(n.nombre||'').split(' ')[0],f=pila?MUJERES.has(pila):az(n.id,3)>.5
   if(n.edad<13)return 'nino';if(n.edad>=65)return f?'mayora':'mayor';return f?'mujer':az(n.id,9)>.82?'robusto':'hombre'}
  /** La marcha propia de n a la velocidad v: gusto personal y ajuste a la velocidad, con apego a la que ya lleva. */
@@ -79,17 +83,23 @@ export async function crearVecinos(grupo,max=26){
   return mejor
  }
  return {
-  get lista(){return M},
+  get lista(){return M},get retratos(){return retratos},
   abrir(){marca++},
   emitir(n,p,giro,v,dt){
-   const t=n.__t41??=talla(n),g=M[t];let e=g.por.get(n)
+   const t=n.__t41??=talla(n),suerte=az(n.id,31),g=retratos?.para(n,t,suerte,Math.hypot(p.x-enlace41.x,p.z-enlace41.z))||M[t];let e=g.por.get(n)
    if(!e){
+    const otro=g.fino?M[t]:n.__c44?.g,antes=otro?.por.get(n)   // cambio de detalle: conserva clip, fase y giro
     let i=g.libres.pop()
-    const tintes={piel:de(ARMARIO.piel,az(n.id,1)),pelo:de(n.edad>=62?ARMARIO.canas:ARMARIO.pelo,az(n.id,2)),superior:de(ARMARIO.superior,az(n.id,4)),inferior:de(ARMARIO.inferior,az(n.id,5)),calzado:de(ARMARIO.calzado,az(n.id,6))}
+    const tintes={piel:de(ARMARIO.piel,az(n.id,1)),pelo:de(n.edad>=62?ARMARIO.canas:ARMARIO.pelo,az(n.id,2)),superior:de(ARMARIO.superior,az(n.id,4)),inferior:de(ARMARIO.inferior,az(n.id,5)),calzado:de(ARMARIO.calzado,az(n.id,6)),...retratos?.tintes(n,t,suerte)}
     const escala=(.96+.08*az(n.id,7))*(t==='nino'?Math.min(1.12,.72+n.edad*.035):n.edad<18?.95:1)
-    if(i===undefined){if(g.n>=max)return false;i=g.m.crea({x:p.x,y:p.y,z:p.z,giro,escala,clip:'espera',fase:az(n.id,8),tintes});g.n++}
+    if(i===undefined){if(g.n>=(g.max||max))return false;i=g.m.crea({x:p.x,y:p.y,z:p.z,giro,escala,clip:'espera',fase:az(n.id,8),tintes});g.n++}
     else{g.m.estado[i]={...g.m.estado[i],escala,clip:'espera'};tintar(g.m,i,tintes);g.m._pon(g.m.aA,i,'espera',1,az(n.id,8));g.m._pon(g.m.aB,i,'espera',1,az(n.id,8));g.m.aM.setXYZW(i,g.m.t,.001,g.m.t,0);g.m.aM.needsUpdate=true;g.m.estado[i].ini=g.m.t}
     e={i,escala,giro,t:0};g.por.set(n,e)
+    if(antes){
+     const v=otro.m,q=v.estado[antes.i],f=(((v.t-q.ini)*v.aA.getZ(antes.i)+v.aA.getW(antes.i))%1+1)%1
+     g.m._pon(g.m.aA,i,q.clip,q.ritmo||1,f);g.m._pon(g.m.aB,i,q.clip,q.ritmo||1,f);Object.assign(g.m.estado[i],{clip:q.clip,ritmo:q.ritmo,ini:g.m.t});g.m.aM.setXYZW(i,g.m.t,.001,g.m.t,0);g.m.aM.needsUpdate=true
+     e={...antes,i};g.por.set(n,e)
+    }
    }
    const dg=Math.atan2(Math.sin(giro-e.giro),Math.cos(giro-e.giro));e.giro+=transicion(e,v,dt,dg)
    // en una charla se turnan: quien habla pasa a escuchar cada pocos segundos
@@ -109,7 +119,7 @@ export async function crearVecinos(grupo,max=26){
   },
   cerrar(dt){
    hora+=dt
-   for(const g of Object.values(M)){
+   for(const g of todos()){
     for(const [n,e] of g.por)if(e.m!==marca){g.m.lleva(e.i,0,-900,0,0,e.escala);g.libres.push(e.i);g.por.delete(n)}
     g.m.malla.visible=g.por.size>0;g.m.avanza(dt)
    }

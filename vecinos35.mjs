@@ -565,7 +565,15 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
   while(q&&!red.cerrado(q.id)&&dist(q,pos)<(bordillo(q) ? (superficie(pos.x,pos.z)==='acera' ? .42 : .24) : atrio&&n.bloqueo>.8?1.18:n.indice===n.ruta.length-1?.66:.83)){
    if(n.nodo!==q.id)n.ultimoDesvio=null;n.anterior=n.nodo;n.nodo=q.id;q=nodos.get(n.ruta[++n.indice])
   }
-  if(q&&red.cerrado(q.id)){n.v=0;n.estado='Revisando ruta';return}
+  if(q&&red.cerrado(q.id)&&q.id!==n.nodo){
+   n.v=0;n.estado='Revisando ruta'
+   if(!(n.proximaRevision>tiempo)){
+    n.proximaRevision=tiempo+1+n.id%5*.1
+    const otra=red.ruta(n.nodo,n.meta)
+    if(otra){n.ruta=otra.camino;n.indice=0;n.control=null;metricas.desvios++}
+   }
+   return
+  }
   if(!q&&(!n.meta||n.nodo!==n.meta||dist(pos,nodos.get(n.nodo))>1.3)){
    metricas.agotadas++
    viaje(n,nodos.get(n.meta),n.actividad,n.puerta)
@@ -660,7 +668,13 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
     if(barreraSF(red.perfilSF,x,z)&&!barreraSF(red.perfilSF,pos.x,pos.z))continue
     if((q.nivel==='acceso'||origen.nivel==='acceso')&&bloqueo?.(x,z,'calle')&&!bloqueo(pos.x,pos.z,'calle'))continue
    }
-   if(bloqueo&&calle&&bloqueo(x,z,q.nivel)&&!bloqueo(pos.x,pos.z,q.nivel))continue
+   if(bloqueo&&calle){
+    let obstaculo=bloqueo(x,z,q.nivel)
+    const partes=Math.ceil(paso/.14)
+    for(let i=1;!obstaculo&&i<partes;i++)
+     obstaculo=bloqueo(pos.x+(x-pos.x)*i/partes,pos.z+(z-pos.z)*i/partes,q.nivel)
+    if(obstaculo&&!bloqueo(pos.x,pos.z,q.nivel))continue
+   }
    let libre=true
    for(const b of cerca){
     if(b===n||b.dentro)continue

@@ -57,8 +57,10 @@ export function conectar(nodos,aristas=[],indice=new Map(),baja=[]){
   }
   return res
  }
- const cache=new Map(),cerrados=new Set()
+ const cache=new Map(),cerrados=new Set(),derivadas=new Set()
  function cerrar(id,valor=true){
+  if(cerrados.has(id)===!!valor)return
+  for(const red of derivadas)red.cerrar(id,valor)
   if(valor)cerrados.add(id);else cerrados.delete(id)
   cache.clear()
  }
@@ -108,7 +110,14 @@ export function conectar(nodos,aristas=[],indice=new Map(),baja=[]){
   }
   return null
  }
- return {nodos,aristas,componentes,cerca,ruta,cerrar,cerrado:id=>cerrados.size!==0&&cerrados.has(id),baja}
+ return {nodos,aristas,componentes,cerca,ruta,cerrar,agregarAcceso(n){
+  const k=caja(n.x,n.z)
+  if(!indice.has(k))indice.set(k,[])
+  indice.get(k).push(n);nodos.set(n.id,n);componentes[n.grupo]++;cache.clear()
+ },vincularCierres(red){
+  derivadas.add(red)
+  for(const id of cerrados)red.cerrar(id)
+ },cerrado:id=>cerrados.size!==0&&cerrados.has(id),baja}
 }
 export {inicio}
 export const destinos=[
@@ -142,6 +151,10 @@ export function caminante(red,perfil={},origen=inicio){
  function avanzar(m){
   while(m>0&&cola.length){
    fraccion=null
+   if(red.cerrado?.(cola[0].id)&&cola[0]!==nodo){
+    if(!ir(destino)){cola=[];destino=null;break}
+    continue
+   }
    const q=cola[0],d=dist(pos,q)
    if(m>=d){
     nodo=extremo=q;cola.shift();m-=d

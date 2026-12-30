@@ -6,21 +6,27 @@ export const BLOQUE=16,CELDA=2,N=BLOQUE/CELDA
 export const ESCALON=.42            // desnivel que se sube andando
 const FUERA=/landro|agua|contacto|cielo|lluvia|reflejo|marca_|puntos_de_control|letrero|rotulo/i
 export function crearColision(scene,{fuera=()=>[]}={}){
- const bloques=new Map(),caja=new T.Box3(),v=new T.Vector3(),cache=new WeakMap();let mallas=[],turno=0
+ const bloques=new Map(),caja=new T.Box3(),v=new T.Vector3(),cache=new WeakMap();let revision=0;let mallas=[],turno=0
  // Mallas sólidas visibles. Los personajes, el agua y los planos transparentes no cuentan.
  function censar(){
+  scene.updateWorldMatrix(true,false)
   const lista=[],excluidos=new Set(fuera().filter(Boolean))
   const baja=o=>{
    if(!o.visible||excluidos.has(o)||o.userData.noColision)return
+   o.updateWorldMatrix(false,false)
    if(o.isMesh&&!o.isInstancedMesh&&!o.isSkinnedMesh&&o.geometry?.attributes.position&&!FUERA.test(o.name)){
     const m=o.material
     if(!(m&&!Array.isArray(m)&&m.transparent&&m.opacity<.6)&&!(m?.isShaderMaterial)){
      let c=cache.get(o)
-     if(!c||c.g!==o.geometry){
-      if(!o.geometry.boundingBox)o.geometry.computeBoundingBox()
-      o.updateWorldMatrix(true,false);c={g:o.geometry,b:o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)};cache.set(o,c)
+     const g=o.geometry,p=g.attributes.position,version=p.version??p.data?.version
+     const cambia=!c||c.g!==g||c.p!==p||c.version!==version
+     if(cambia||!c.m.equals(o.matrixWorld)||c.index!==g.index||c.iv!==g.index?.version){
+      if(!g.boundingBox||cambia&&c?.g===g)g.computeBoundingBox()
+      c={g,p,version,index:g.index,iv:g.index?.version,m:o.matrixWorld.clone(),
+       b:g.boundingBox.clone().applyMatrix4(o.matrixWorld),revision:++revision}
+      cache.set(o,c)
      }
-     lista.push([o,c.b])
+     lista.push([o,c.b,c.revision])
     }
    }
    for(const h of o.children)baja(h)
@@ -28,8 +34,8 @@ export function crearColision(scene,{fuera=()=>[]}={}){
   for(const h of scene.children)baja(h)
   mallas=lista
  }
- const tocan=(i,j)=>{const x=i*BLOQUE,z=j*BLOQUE;return mallas.filter(([,b])=>b.max.x>x&&b.min.x<x+BLOQUE&&b.max.z>z&&b.min.z<z+BLOQUE)}
- const firma=l=>{let s=l.length+'';for(const [o] of l)s+='|'+o.geometry.id;return s}
+ const tocan=(i,j)=>{const x=i*BLOQUE,z=j*BLOQUE;return mallas.filter(([,b])=>b.max.x>=x&&b.min.x<=x+BLOQUE&&b.max.z>=z&&b.min.z<=z+BLOQUE)}
+ const firma=l=>{let s=l.length+'';for(const [,,id] of l)s+='|'+id;return s}
  function construir(i,j,l){
   const x0=i*BLOQUE,z0=j*BLOQUE,x1=x0+BLOQUE,z1=z0+BLOQUE,tris=[]
   for(const [o] of l){
@@ -43,7 +49,7 @@ export function crearColision(scene,{fuera=()=>[]}={}){
     if(Math.max(ax,bx,cx)<x0||Math.min(ax,bx,cx)>x1||Math.max(az,bz,cz)<z0||Math.min(az,bz,cz)>z1)return
     tris.push(ax,ay,az,bx,by,bz,cx,cy,cz)
    }
-   if(sect){const I=ind.array;for(const s of sect)if(id?s.bounds.max.x>x0&&s.bounds.min.x<x1&&s.bounds.max.z>z0&&s.bounds.min.z<z1:true)for(let k=s.inicio,f=k+s.cuenta;k<f;k+=3)toma(I[k],I[k+1],I[k+2])}
+   if(sect){const I=ind.array;for(const s of sect)if(id?s.bounds.max.x>=x0&&s.bounds.min.x<=x1&&s.bounds.max.z>=z0&&s.bounds.min.z<=z1:true)for(let k=s.inicio,f=k+s.cuenta;k<f;k+=3)toma(I[k],I[k+1],I[k+2])}
    else if(ind)for(let k=0;k+2<ind.count;k+=3)toma(ind.getX(k),ind.getX(k+1),ind.getX(k+2))
    else for(let k=0;k+2<p.count;k+=3)toma(k,k+1,k+2)
   }
