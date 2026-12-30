@@ -38,6 +38,55 @@ const FRAG_P=/* glsl */`
   vec3 dia=c*(.030+.10*exp(p.z*.9))*(1.-noche);
   return dia+c*calida*luz*at*3.2;}
 `
+// 0.44: local comercial con fondo de verdad. Las coordenadas son metros sobre la fachada, así que las lunas de un mismo escaparate
+// enseñan la misma tienda. Género y mobiliario son genéricos: no representan el interior real de ningún comercio.
+const TIENDA44=/* glsl */`
+ float h44(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ vec3 genero44(float n){vec3 a=.5+.5*cos(6.2832*(n+vec3(0.,.33,.67)));return mix(vec3(.60,.56,.50),a,.27)*(.45+.5*fract(n*7.3));}
+ float caja44(vec2 p,vec2 r,float s){vec2 d=abs(p)-r;return 1.-smoothstep(-s,s,max(d.x,d.y));}
+ vec3 tienda44(vec2 m,vec3 rd,float sem,float luz,float noche,float px){
+  const float W=6.4,A=3.05;float cel=floor(m.x/W),s=h44(vec2(cel,sem)),tipo=h44(vec2(cel+7.,sem));
+  vec3 o=vec3(m.x-(cel+.5)*W,m.y,0.),d=normalize(vec3(rd.xy,-max(.10,abs(rd.z))));float F=3.6+2.2*s;
+  float tx=((d.x>0.?W*.5:-W*.5)-o.x)/d.x,ty=((d.y>0.?A:0.)-o.y)/d.y,tz=-F/d.z,t=min(min(tx,ty),tz);vec3 p=o+d*t;float aa=max(.004,px*(1.+t*.35));
+  vec3 pared=mix(vec3(.80,.77,.71),mix(vec3(.55,.62,.60),vec3(.70,.52,.42),h44(vec2(sem,cel+3.))),.55*step(.5,s)),c;float brilla=0.;
+  if(t==ty){
+   if(d.y>0.){vec2 q=abs(fract(p.xz/vec2(1.6,1.4))-.5)*vec2(1.6,1.4);brilla=caja44(q,vec2(.28,.09),.02);c=vec3(.80);}
+   else{vec2 q=fract(p.xz/.6);float j=smoothstep(0.,.02,min(min(q.x,1.-q.x),min(q.y,1.-q.y)));c=mix(vec3(.46,.36,.26),vec3(.58,.56,.52),step(.45,tipo))*mix(.7,1.,j)*(.92+.16*h44(floor(p.xz/.6)));}
+  }else{
+   float u=t==tz?p.x:p.z+11.;c=pared;
+   if(tipo<.42){                                   // estanterías con género
+    float e=.40,fy=fract(p.y/e),fi=floor(p.y/e);
+    if(p.y>.2&&p.y<2.2){float w=.075+.07*h44(vec2(fi+3.,cel+11.)),iu=floor(u/w),f=fract(u/w),gr=floor(iu/(3.+floor(4.*h44(vec2(fi,cel))))),al=.34+.42*h44(vec2(gr+31.,fi+7.))+.06*h44(vec2(iu,fi));
+     c=vec3(.15,.125,.10);c=mix(c,genero44(h44(vec2(gr+17.,fi*3.+cel)))*(.86+.28*h44(vec2(iu,fi+2.))),step(.13,f)*(1.-smoothstep(al-aa,al+aa,fy)));
+     c=mix(c,vec3(.52,.42,.31),step(fy,.07)+step(.985,fract(u/1.2)));}
+   }else if(tipo<.72){                             // ropa colgada en dos barras y espejo
+    float fi=step(1.32,p.y),y=p.y-fi*1.12-.20,w=.075,iu=floor(u/w);float larg=.72+.22*h44(vec2(floor(iu/6.),fi+sem));
+    if(p.y<2.4&&mod(floor(u/2.1),3.)<1.9){c*=.62;if(y>1.0-larg&&y<1.0)c=genero44(h44(vec2(floor(iu/5.),fi+cel+sem)))*(.62+.5*abs(sin(u/w*3.1416)));if(abs(y-1.03)<.018)c=vec3(.22);}
+   }else{                                          // barra, botellero y cuadros
+    if(p.y<1.12)c=mix(vec3(.27,.17,.10),vec3(.36,.24,.15),step(.06,fract(u/.42)))*(p.y>1.04?1.7:1.);
+    else if(p.y<2.15&&mod(floor(u/2.4),2.)<.9){float fy=fract(p.y/.34),iu=floor(u/.085);c=vec3(.13,.095,.07);vec2 b=vec2((fract(u/.085)-.5)*.085,fy*.34);
+     float bo=max(caja44(b-vec2(0.,.10),vec2(.030,.085),aa),caja44(b-vec2(0.,.20),vec2(.012,.05),aa));c=mix(c,mix(vec3(.10,.22,.10),vec3(.55,.32,.10),h44(vec2(iu,floor(p.y/.34))))*1.2,bo);if(fy<.07)c=vec3(.40,.27,.16);}
+    else if(caja44(vec2(fract(u/1.7)-.5,(p.y-1.72)/1.7)*1.7,vec2(.30,.22),.01)>.5)c=genero44(h44(vec2(floor(u/1.7),sem)))*.8;
+   }
+   c*=.72+.28*smoothstep(0.,.5,p.y);
+  }
+  // Luz: del día entra por la luna y se apaga hacia el fondo; la del local está encendida en horario comercial
+  float dia=(1.-noche)*(.035+.21*exp(p.z*.62)),art=luz*(.34+.30*smoothstep(0.,A,p.y));
+  vec3 calida=mix(vec3(1.,.80,.56),vec3(1.,.93,.84),s),r=c*(dia*vec3(.92,.97,1.05)+art*calida)+brilla*calida*(luz*1.8+.10);
+  // Muestra junto a la luna: tarima y piezas a medio metro, con paralaje propio
+  float t1=.55/-d.z;if(t1<t&&tipo<.72){bool rop=tipo>=.42;vec3 q=o+d*t1;float w=rop?.95:.36,iu=floor(q.x/w),x=(fract(q.x/w)-.5)*w,k=h44(vec2(iu,sem+cel*5.)),sa=max(.004,px*1.2),a=0.;vec3 col=genero44(k*3.7);
+   float y=q.y-.42;
+   if(k>.24){
+    if(rop){float tor=1.-smoothstep(-sa,sa,length(vec2(x/(.17+.05*smoothstep(.35,.75,y)),(y-.62)/.42))*.2-.2),pie=caja44(vec2(x,y-.12),vec2(.018,.14),sa);a=max(tor,pie);col=mix(vec3(.2),col*(.8+.12*sin(x*46.)),tor);}
+    else{ // cajas y botes pequeños, algunos apilados, con su etiqueta
+     float al=.05+.075*h44(vec2(iu,sem+2.)),an=.05+.075*fract(k*9.1),pila=step(.6,fract(k*5.3)),y2=y-2.*al;
+     float a1=caja44(vec2(x,y-al),vec2(an,al),sa),a2=pila*caja44(vec2(x-.02,y2-al*.8),vec2(an*.72,al*.8),sa);a=max(a1,a2);
+     col=mix(col,genero44(k*8.1),a2);col=mix(col,vec3(.78,.74,.66),.75*max(caja44(vec2(x,y-al),vec2(an*.6,al*.35),sa),a2*caja44(vec2(x-.02,y2-al*.8),vec2(an*.4,al*.3),sa)));}
+   }
+   a=max(a,step(y,0.)*step(-.5,y));if(y<0.)col=vec3(.42,.37,.31);
+   r=mix(r,col*((1.-noche)*.20+luz*.55*calida),a);}
+  return r;}
+`
 const FRAG=/* glsl */`
  {
   // Los códigos llegan interpolados: se redondean para que la semilla de cada estancia sea exacta
@@ -75,12 +124,13 @@ const FRAG=/* glsl */`
    float mv=(r1.r-.5)*.13+(r2.b-.5)*.09;
    base*=rel*(1.+mv);
    float gris=1.-smoothstep(.0,.22,max(max(base.r,base.g),base.b)-min(min(base.r,base.g),base.b));
+   if(capa==1||capa==2||capa==12)base=mix(base,vec3(dot(base,vec3(.30,.52,.18)))*vec3(1.03,1.,.95),.38);   // 0.44: el granito de la villa es gris con un punto cálido, no ocre
    if(pared>.01&&capa!=11&&capa!=13){
     // Humedad que sube del suelo, salpicadura y churretes de lluvia
     float pie=smoothstep(1.35,.05,sobre+(r2.g-.5)*1.3)*smoothstep(-1.5,-.1,sobre+1.4);
     vec4 ch=textureLod(ruido38,vec2(vUv38.x*.19+sem*.07,vUv38.y*.011+r1.g*.1),0.);
     float churro=smoothstep(.56,.86,ch.b)*(.35+.65*az38(sem+2.));
-    base*=mix(vec3(1.),vec3(.70,.685,.62),pared*(pie*.62+churro*.20));
+    base*=mix(vec3(1.),vec3(.74,.735,.70),pared*(pie*.55+churro*.20));
     float norte=smoothstep(.1,.9,-dot(N.xz,solDir38.xz)/max(.2,length(solDir38.xz)));
     base=mix(base,base*vec3(.80,.86,.68),pared*norte*smoothstep(.55,.82,r2.r)*pie*.6);
     rug38=min(1.,rug38+.06*pie);
@@ -138,11 +188,8 @@ const FRAG=/* glsl */`
    float tienda=max(clientes,smoothstep(8.1+1.6*turno,8.35+1.6*turno,hora)*(1.-smoothstep(20.+turno*2.,20.3+turno*2.,hora)));
    bool com=capa==33;
    float luz=com?tienda*(.12+1.12*noche):ocup*noche*mix(step(.46,turno)*.72,.5+.5*step(.2,turno),paso);
-   vec3 dentro=interior38(v,dim,rd,sem,luz*(com?1.5:1.),noche);
-   if(com)dentro=mix(dentro,vec3(dot(dentro,vec3(.34))),.55*(1.-noche)); // 0.42: de día la luz del local no compite con la calle
-   if(com){ // escaparate: zócalo de exposición iluminado
-    float vit=smoothstep(.42,.36,v.y);dentro=mix(dentro,vec3(.62,.55,.46)*(luz*.55+.04*(1.-noche)),vit*.6);
-   }else{ // visillo recogido o corrido, con pliegues
+   vec3 dentro=com?tienda44(vec2(vUv38.x,v.y*dim.y+.36),rd,floor(dot(P.xz,N.xz)*.5+.37),luz*mix(.42,1.05,noche),noche,pxv):interior38(v,dim,rd,sem,luz,noche);
+   if(!com){ // visillo recogido o corrido, con pliegues
     float tipo=az38(sem+21.),abre=tipo<.34?.0:tipo<.7?.26:.52;
     float tela=smoothstep(abre-.02,abre+.02,abs(v.x-.5)*-1.+.5<abre?1.:0.);
     float pl=.90+.10*sin(v.x*dim.x*34.+sem)*smoothstep(.02,.004,pxv);
@@ -184,7 +231,7 @@ export function material38(opciones={}){
   sombreadores.set(m,s);repartir(s);s.uniforms.medias38=medias38;s.uniforms.actividad38=ocupacion38()
   s.vertexShader=VERT_P+'uniform vec3 solDir38;\n'+s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n'+VERT)
   s.fragmentShader=s.fragmentShader
-   .replace('#include <lights_pars_begin>','#include <lights_pars_begin>\n'+FRAG_P)
+   .replace('#include <lights_pars_begin>','#include <lights_pars_begin>\n'+FRAG_P+TIENDA44)
    .replace('#include <color_fragment>','#include <color_fragment>\n'+FRAG)
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(rug38,.03,1.);')
    .replace('#include <metalnessmap_fragment>','float metalnessFactor=met38;')

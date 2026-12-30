@@ -147,6 +147,8 @@ export function escena35(grupo,config={},suave=null){
   const lod=(p,d)=>lejos?2:cam.v<d*calidad&&Math.abs(p.x-cam.x)+Math.abs(p.z-cam.z)<2.6*d?0:1
   enlace43.x=cam.x;enlace43.z=cam.z;enlace43.cerca=cam.v<20?18:0   // mallas completas solo a pie y muy cerca
   const h41=enlace41.vecinos;h41?.abrir()   // vista a pie: vecinos próximos con esqueleto
+  if(h41)for(const [n,p,giro,v] of enlace41.extra)h41.emitir(n,p,giro,v,dt)
+  enlace41.extra.length=0
   const vecino=n=>p=>{
    if(!visible(p,2)){cuentaNiveles[3]++;return}
    if(h41&&!n.sentado&&!n.banco36&&!n.interior&&Math.hypot(p.x-enlace41.x,p.z-enlace41.z)<enlace41.radio&&h41.emitir(n,{x:p.x,y:p.y-asiento40(n,p.x,p.z),z:p.z},n.giro||0,Math.max(0,n.v||0),dt)){cuentaNiveles[0]++;exponer(n,p);return}

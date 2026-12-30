@@ -136,11 +136,11 @@ C.aomap_fragment=C.aomap_fragment+`
  #endif
  {
   float ao38=AO38;
-  float rebote=max(0.,solDir38.y)*(.20+.10*(1.-abs(normalM38.y)));
+  float rebote=max(0.,solDir38.y)*(.25+.12*(1.-abs(normalM38.y)));
   #ifdef STANDARD
    vec3 dif38=material.diffuseColor*RECIPROCAL_PI;
-   reflectedLight.indirectDiffuse*=mix(.16,1.,vis38f)*ao38;
-   reflectedLight.indirectDiffuse+=dif38*solCol38*vec3(.86,.80,.70)*rebote*(1.-vis38f)*mix(.35,1.,solar38f)*ao38;
+   reflectedLight.indirectDiffuse*=mix(.27,1.,vis38f)*ao38;   // 0.44: antes .16; las calles estrechas quedaban casi negras a mediodía
+   reflectedLight.indirectDiffuse+=dif38*solCol38*vec3(.86,.83,.78)*rebote*(1.-vis38f)*mix(.35,1.,solar38f)*ao38;
    float oe38=clamp(vis38f*1.25+.8*max(0.,(vec4(reflect(-geometryViewDir,geometryNormal),0.)*viewMatrix).y)-.15,0.,1.);
    reflectedLight.indirectSpecular*=oe38*mix(1.,ao38,.8);
   #else
