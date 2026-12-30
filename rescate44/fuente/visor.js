@@ -3,7 +3,7 @@ import * as T from 'three'
 import {prepararHumanos} from '../../mise41/avatar/humanos.js'
 import {crearRetratos} from '../retratos44.js'
 const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);r.shadowMap.enabled=true;r.toneMapping=T.ACESFilmicToneMapping
-const s=new T.Scene();s.background=new T.Color(0x9fb0bd);s.add(new T.HemisphereLight(0xffffff,0x8a8274,1.6));const l=new T.DirectionalLight(0xfff0dc,2.6);l.position.set(3,6,5);l.castShadow=true;s.add(l)
+const s=new T.Scene();s.background=new T.Color(0x9fb0bd);s.add(new T.HemisphereLight(0xffffff,0x8a8274,1.6));const l=new T.DirectionalLight(0xfff0dc,2.6);l.position.set(3,6,5);l.castShadow=true;l.shadow.normalBias=.03;l.shadow.mapSize.set(2048,2048);Object.assign(l.shadow.camera,{left:-4,right:4,top:3,bottom:-3});s.add(l)
 window.lamina=async(clip='espera',caso='todas',giro=0,fase=.2)=>{
  const {B,H}=await prepararHumanos(),noms=[clip],R=await crearRetratos(s,B,H,noms);window.R=R;const c=new T.PerspectiveCamera(30,innerWidth/innerHeight,.05,60)
  const G=[];const listas=['hombre','robusto','mujer','mayor','mayora','nino'];let k=0

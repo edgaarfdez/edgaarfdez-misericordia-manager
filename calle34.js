@@ -109,7 +109,7 @@ export function calle(grupo,ruta){
  foco.position.set(-53.46,-1.12,300.72)
  const luces=[0xf83e31,0xffae18,0x28e795].map((c,i)=>pieza(foco,new T.SphereGeometry(.117,10,8),c,0,3.04-i*.24,.19,true))
  function dibujar(j,v,event,dt,visible,cam,tiempo){
-  foco.visible=!enlace43.infra;enlace43.infra?.semaforos(j.luzVial)   // el poste genérico deja paso a los semáforos modelados
+  foco.visible=!enlace43.infra;enlace43.infra?.semaforos(j.luzVial);enlace43.infra?.calle44.ver(cam.x,cam.z,Math.round(cam.v/4)*4,cam.v<40)   // el poste genérico deja paso a los semáforos modelados
   luces.forEach((m,i)=>m.visible=i===(j.luzVial==='verde'?2:j.luzVial==='ámbar'?1:0))
   for(const a of v.lista){
    let m=visitantes.get(a.id)

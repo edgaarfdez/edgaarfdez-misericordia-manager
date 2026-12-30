@@ -13,7 +13,6 @@ import {farolas38} from './fachadas35.js'
 import {enlace43} from './vehiculos43/enlace.js'
 import {crearFlota} from './vehiculos43/flota43.js'
 import {crearInfra} from './vehiculos43/infra43.js'
-import {crearCalle44} from './rescate44/calle44.js'
 import {puntos41,lugar41} from './mise41/puntos'
 import {ambiente} from './ambiente31'
 import {lluvia} from './grafico/lluvia'
@@ -195,7 +194,6 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     ray = new T.Raycaster();
   // Consola de captura y diagnóstico: solo con #captura en la dirección
   enlace43.infra=crearInfra(enlace43.flota);scene.add(enlace43.infra.grupo)
-  const calle44=crearCalle44();scene.add(calle44.grupo)   // 0.44: kit urbano rescatado
   if(/captura|medir/.test(location.hash))window.__cap={T,scene,renderer,camera,get activa(){return activa},modo:m=>{modoCamara=m},goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake,ojo:p=>{ojo41=p;wake()},get tercera(){return tercera},get vida(){return peaton},farolas:farolas38}
   function resize() {
     width = innerWidth;
@@ -557,7 +555,6 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
       persp = modoCamara !== 'iso' && !menu && !inside,
       e = persp ? now.elev : Math.max(.22, now.elev),
       requested = now.v * (height < 500 ? 1.11 : 1) * Math.max(1, 1.03 / aspect);
-    calle44.ver(now.x,now.z,persp?0:Math.round(now.v/4)*4,persp)
     city.horizonte.visible=persp   // relieve del IGN alrededor del mapa: solo a pie de calle
     const shift = menu && aspect > 1 ? -0.115 * aspect : 0;
     bias += reduce
