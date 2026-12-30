@@ -8,10 +8,12 @@ const clientes=j=>[6,12].filter(f=>(j.min+f)%14>.06&&(j.min+f)%14<13.94).length
 import {destinos,acceso,horarios} from './lugares.mjs'
 import {sala,puerta} from './salas.js'
 import {jornada,formato} from '../ciudad34.mjs'
+import {avisoLimite} from '../viveiro45/limites45.mjs'
 const distancia=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,gesto,viajar,sentar}){
  const v=vida(),{estado,gente,red,trafico,persistir,noticia}=v.contexto,u=v.personal.u
  const m=iniciar(u),lista=destinos(puntos,gente.viviendas,u),porId=id=>lista.find(l=>l.id===id)
+ const limite45=avisoLimite(noticia)
  const portal=puerta();grupo.add(portal.g);portal.g.visible=false
  const velo=document.createElement('div');velo.style='position:fixed;inset:0;background:#161c20;pointer-events:none;opacity:0;z-index:45';ui.append(velo)
  let dentro=null,cerca=null,t=0,cambio=null,abriendo=false,activo=false
@@ -276,7 +278,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  }
  hud.onclick=resumen;volver.onclick=salir
  function paso(dt){
-  actualizar();vigila45()
+  actualizar();vigila45();if(!dentro)limite45(pos.x,pos.z)
   if(cambio){
    const previo=t;t+=dt
    if(previo<.48&&t>=.48)cambio()

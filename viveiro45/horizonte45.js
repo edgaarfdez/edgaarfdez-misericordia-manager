@@ -1,10 +1,11 @@
-// Paisaje real que rodea el mapa (0.45). Mismo relieve MDT25 de fase2/horizonte42.json, con ortofoto PNOA a 6 m/px, grano de arbolado,
+// Paisaje real que rodea el mapa (0.45). Relieve MDT25 del IGN cosido al límite del mapa (relieve45.json), con ortofoto PNOA a 6 m/px, grano de arbolado,
 // masas de árboles donde la ortofoto muestra bosque y caseríos donde muestra tejados (posición real, forma genérica).
 // IGN, CC BY 4.0 scne.es · viveiro45/fuente/horizonte45.py. Solo a pie de calle, sin sombras ni colisión: tres lotes en total.
 import * as T from 'three'
-import D from '../fase2/horizonte42.json'
+import D from './relieve45.json'
 import O from './horizonte45_orto.json'
 import P from './paisaje45.json'
+import V from './limites45.json'
 const bytes=s=>typeof atob==='function'?Uint8Array.from(atob(s),c=>c.charCodeAt(0)):Uint8Array.from(Buffer.from(s,'base64'))
 const lee=s=>new Int16Array(bytes(s).buffer),azar=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)}
 const UV=(x,z)=>[D.u[0]*x+D.u[1]*z+D.u[2],D.v[0]*x+D.v[1]*z+D.v[2]]
@@ -12,12 +13,8 @@ const NAVEGADOR=typeof Image!=='undefined'&&typeof document!=='undefined'
 const RUIDO=`float r45(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float n45(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(r45(i),r45(i+vec2(1,0)),f.x),mix(r45(i+vec2(0,1)),r45(i+1.),f.x),f.y);}\n`
 function relieve(mapa){
- const q=lee(D.p),n=q.length/3,p=new Float32Array(q.length),uv=new Float32Array(n*2)
- for(let i=0;i<n;i++){const x=q[i*3],z=q[i*3+2];p[i*3]=x;p[i*3+1]=q[i*3+1]/10;p[i*3+2]=z;[uv[i*2],uv[i*2+1]]=UV(x,z)}
- const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));
- // Las astillas del contorno exterior quedaban casi verticales y levantaban un muro sobre el mar abierto
- const I=new Uint16Array(bytes(D.i).buffer),J=[];for(let i=0;i<I.length;i+=3){const [a,b,c]=[I[i]*3,I[i+1]*3,I[i+2]*3],l=(m,n)=>Math.hypot(p[m]-p[n],p[m+2]-p[n+2]),L=Math.max(l(a,b),l(b,c),l(c,a)),A=Math.abs((p[b]-p[a])*(p[c+2]-p[a+2])-(p[c]-p[a])*(p[b+2]-p[a+2]));if(!(L>250&&A/L<14))J.push(I[i],I[i+1],I[i+2])}
- g.setIndex(J);g.computeVertexNormals()
+ const p=new Float32Array(bytes(D.p).buffer),n=p.length/3,uv=new Float32Array(n*2);for(let i=0;i<n;i++)[uv[i*2],uv[i*2+1]]=UV(p[i*3],p[i*3+2])
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(new T.BufferAttribute(new Uint16Array(bytes(D.i).buffer),1));g.computeVertexNormals()
  const m=new T.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:0,map:mapa})
  // Grano de copas en el bosque y de matas en el campo: se apaga con la distancia, cuando ya no cabe en un píxel
  m.onBeforeCompile=s=>{
@@ -28,7 +25,7 @@ function relieve(mapa){
    diffuseColor.rgb*=1.+b45*((a45-.5)*1.1*f45+(c45-.5)*.55*e45)+(1.-b45)*(a45-.5)*.22*f45;
    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.80,.92,.74),b45*.8);diffuseColor.rgb*=mix(.84,1.,b45);
    // Ría y mar abierto: color de agua continuo con el del juego, sin las rayas de la foto a ras de vista
-   float s45=max(1.-smoothstep(-4.4,-3.6,vM45.y),1.-smoothstep(.3,.7,diffuseColor.a));diffuseColor.a=1.;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.055,.135,.150)*(.9+.2*n45(vM45.xz*.004)*e45),s45);}`)}
+   float s45=1.-smoothstep(-4.42,-4.30,vM45.y);diffuseColor.a=1.;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.055,.135,.150)*(.9+.2*n45(vM45.xz*.004)*e45)+vec3(.20,.27,.31)*pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),5.),s45);}`)}
  m.customProgramCacheKey=()=>'relieve45'
  return new T.Mesh(g,m)
 }
@@ -84,10 +81,25 @@ function caserios(){
  m.customProgramCacheKey=()=>'caserios45'
  const o=new T.Mesh(g,m);o.name='Horizonte_caserios45';return o
 }
+// Las carreteras que salen del mapa continúan sobre el relieve en vez de cortarse en el borde (viveiro45/fuente/limites45.py)
+function salidas(){
+ const p=[],u=[],I=[]
+ for(const {p:L,h,w,c} of V){const n0=p.length/3,n=L.length;let l=0
+  L.forEach(([x,z],i)=>{const a=L[Math.max(0,i-1)],b=L[Math.min(n-1,i+1)],m=Math.hypot(b[0]-a[0],b[1]-a[1])||1,k=[-(b[1]-a[1])/m,(b[0]-a[0])/m],y=h[i]+(i?.22:.30);if(i)l+=Math.hypot(x-a[0],z-a[1]);const W=w/2+.35
+   for(const s of [-1,1]){p.push(x+k[0]*s*W,y,z+k[1]*s*W);u.push(s*(w/2+.35),l,c==='service'||w<6?0:1)}
+   if(i){const q=n0+i*2;I.push(q-2,q,q-1,q-1,q,q+1)}})}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('via45',new T.Float32BufferAttribute(u,3));g.setIndex(I);g.computeVertexNormals()
+ const m=new T.MeshStandardMaterial({color:0x5d5b58,roughness:1,metalness:0,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6})
+ m.onBeforeCompile=s=>{s.vertexShader='attribute vec3 via45;varying vec3 vV45;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vV45=via45;')
+  s.fragmentShader='varying vec3 vV45;\n'+RUIDO+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+   diffuseColor.rgb*=.86+.26*n45(vV45.xy*vec2(2.1,.6));if(vV45.z>.5){float a45=abs(vV45.x),k45=fwidth(vV45.x)+.02,e45=smoothstep(.07+k45,.07,abs(a45-3.6)),c45=smoothstep(.06+k45,.06,a45)*step(fract(vV45.y/9.),.55);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.77,.72),max(e45,c45)*.85);}`)}
+ m.customProgramCacheKey=()=>'salidas45'
+ const o=new T.Mesh(g,m);o.name='Horizonte_salidas45';return o
+}
 export function horizonte45(){
  let mapa=null;if(NAVEGADOR){mapa=new T.TextureLoader().load(O.img);mapa.colorSpace=T.SRGBColorSpace;mapa.anisotropy=8}
  const o=relieve(mapa);o.name='Horizonte_IGN';o.visible=false
- o.add(arbolado(mapa),caserios())
+ o.add(arbolado(mapa),caserios(),salidas())
  o.traverse(q=>{q.userData.altimetria=q.userData.noColision=true;q.receiveShadow=q.castShadow=false;q.matrixAutoUpdate=false})
  return o
 }
