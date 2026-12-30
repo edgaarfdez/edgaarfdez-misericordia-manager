@@ -1,3 +1,4 @@
+import {PASO44,HOLGURA44} from './cruce3611.mjs'
 import {velocidad as prudente391} from './vida391/reglas.mjs'
 import {limites} from './viva/desvios.mjs'
 import {arbitrar} from './enlace38.mjs'
@@ -45,7 +46,7 @@ export const vias35=[
 const [ida,vuelta,acceso,salida,reversa]=vias35
 const giro=cercania(ida,42,3.2),union=cercania(vuelta,43.9,5.13)
 const cruce=cercania(ida,36.8,4.23),ceder=cercania(salida,35.65,-.3)
-const lineas=[ida,vuelta].map(v=>cercania(v,-58.37,302.62)-4)
+const lineas=[ida,vuelta].map(v=>cercania(v,...PASO44)-HOLGURA44)
 const pasoP2=[cercania(ida,108.62,-19.22),cercania(vuelta,108.947,-17.363)]
 const cierre=[lineas[0],cercania(vuelta,-37,515)]
 const portales=['Rúa da Misericordia','Ramón Canosa']

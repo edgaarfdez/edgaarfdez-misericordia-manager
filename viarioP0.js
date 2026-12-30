@@ -53,6 +53,7 @@ export function viario(b,part,salida){
    if((name==='zona'||name==='jardin'||name==='verde')&&enPatio((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))continue
    if((name==='plazas'||name==='pintura')&&enMuelle44((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))k=0x898983   // 0.44: las plazas del muelle las pinta cero/muelle44.js
    if(name==='pintura'&&z40(v,i)>497)k=0x767470
+   if(name==='pintura'&&v[i+1]>300200&&v[i+1]<305000&&v[i]>-64000&&v[i]<-52500)k=0x767470   // 0.44: paso duplicado del puente; el real es el PP05, a z 296,7
    // 0.25.0b: huerta de las Concepcionistas sin el bucle de servicio (césped).
    if(name!=='zona'&&name!=='jardin'&&dentroHuerta((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000)){
     if(name==='pintura')continue

@@ -22,7 +22,7 @@ def tri(p,q=4):
                 for t in cdt(g).geoms:
                     if t.area>3e-4:o+=[round(v*1000) for k in list(t.exterior.coords)[:3] for v in k]
     return o
-Z=[];plataformas=[];vados=[]
+Z=[];plataformas=[];vados=[];cantos=[]
 def zona(id,p,m,h):
     q=unary_union(limpia(p.buffer(0)));Z.append(dict(id=id,m=m,h=h,t=tri(q)));print(id,round(q.area),'m2',len(Z[-1]['t'])//6,'triángulos')
 def plataforma(p):plataformas.append([[round(a,2),round(b,2)] for a,b in p.exterior.coords[:-1]])
@@ -33,4 +33,7 @@ eje=LineString(json.loads(re.search(r'EJE_CERVANTES=(\[\[.*\]\])',open(R+'cero/a
 adq=eje.buffer(1.65,cap_style=2)
 zona('cervantes',cerv.difference(adq),LOSA,.012);zona('cervantes-calzada',adq,ADOQUIN,.012);plataforma(cerv)
 vados+=[[62.6,528.25,64.6,529.5],[64.6,529.5,69.4,530.7],[89.9,716.6,86.4,718.7],[86.4,718.7,82.7,720.5]]      # vado corrido en la embocadura
-json.dump(dict(zonas=Z,plataformas=plataformas,vados=vados),open(R+'cero/pavimentos44.json','w'),separators=(',',':'))
+# --- Arranque norte del Puente de la Misericordia: la acera oeste adoquinada se estrecha hasta el pretil en vez de cortarse a escuadra
+borde=[(-60.95,299.1),(-61.35,300.6),(-62.0,302.6),(-62.75,304.6),(-63.1,305.6)]
+zona('puente-norte',Polygon([(-62.7,299.1),*borde,(-63.5,305.6),(-62.62,302.0)]),'adoquin_ribera',.006);cantos.append([list(p) for p in borde])
+json.dump(dict(zonas=Z,plataformas=plataformas,vados=vados,cantos=cantos),open(R+'cero/pavimentos44.json','w'),separators=(',',':'))

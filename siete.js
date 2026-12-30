@@ -1,4 +1,4 @@
-import {enPlataforma44} from './cero/ambito44.js'
+import {enPlataforma44} from './cero/plataforma44.mjs'
 import lotes from './siete.json'
 import {asentar,frente,zocaloCalle,umbral,cuerpos} from './asiento'
 import {documentada,muro,muroPropio,describe} from './fachadas_doc'

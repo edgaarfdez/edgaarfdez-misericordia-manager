@@ -109,8 +109,9 @@ test('Control de la superficie integrada en 367 puntos del archivo altimétrico'
    assert(Math.abs(transitable(x,z).y+4.37-Number(f[15]))<.001,id)
    // San Francisco 0.36.7. Comprobar la capa expuesta y su espesor
    // respecto al MDT sin cambiar la medición histórica ni la red de control.
+   // 0.44: M330 queda ahora bajo el enlosado de la Avenida de Cervantes (cero44) y se contrasta abajo con el MDT, como el resto.
    const sf={M330:['atrio',.05]}[id]
-   if(sf){
+   if(sf&&m[i][1]!=='cero44'){
     assert.equal(m[i][1],sf[0])
     assert(Math.abs(m[i][0]-suelo(x,z)-sf[1])<.001,id)
     assert(Math.abs(m[i][0]+4.37-Number(f[12]))<.35,id)

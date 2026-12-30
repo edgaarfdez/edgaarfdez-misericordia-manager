@@ -4,7 +4,7 @@ import D from './pavimentos44.json'
 import {pega} from '../fase2/suelo42.js'
 import {cota44,acera44} from './ambito44.js'
 import {hundimientoSF} from './sanfrancisco44.js'
-const COLOR={losa:0xb4b0a7,adoquin:0xb3afa4}
+const COLOR={losa:0xb4b0a7,adoquin:0xb3afa4,adoquin_ribera:0x85837f}
 // Al pie de la escalinata de San Francisco el MDT mezcla calle, peldaños y jardín: se pasa a una superficie reglada
 const sua=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
 function cotaCalle(x,z){
@@ -16,4 +16,7 @@ export function enrasado44(b){
  // Vado corrido: el enlosado baja hasta la calzada en 1,1 m
  for(const [x,z,u,w] of D.vados){const L=Math.hypot(u-x,w-z),n=Math.ceil(L/1.2),nx=(w-z)/L*1.1,nz=-(u-x)/L*1.1
   for(let i=0;i<n;i++){const p=t=>[x+(u-x)*t,z+(w-z)*t],a=p(i/n),c=p((i+1)/n),A=(q,d)=>{const X=q[0]+nx*d,Z=q[1]+nz*d;return [X,d?cota44(X,Z)+.012:acera44(X,Z)+.012,Z]};b.quad(A(a,1),A(c,1),A(c,0),A(a,0),COLOR.losa)}}
+ // Bordillo de una línea abierta: canto y coronación de 15 cm hacia la acera (a la izquierda del sentido de la línea)
+ for(const p of D.cantos)for(let i=1;i<p.length;i++){const [x,z]=p[i-1],[u,w]=p[i],L=Math.hypot(u-x,w-z),nx=-(w-z)/L*.15,nz=(u-x)/L*.15,Q=([a,c],d,h)=>[a+nx*d,(h?acera44(a,c)+.014:cota44(a,c)-.05),c+nz*d]
+  b.quad(Q(p[i-1],0,0),Q(p[i],0,0),Q(p[i],0,1),Q(p[i-1],0,1),0x8f8d88);b.quad(Q(p[i-1],0,1),Q(p[i],0,1),Q(p[i],1,1),Q(p[i-1],1,1),0x99968f)}
 }

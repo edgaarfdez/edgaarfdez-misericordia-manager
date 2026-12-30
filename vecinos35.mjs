@@ -3,7 +3,7 @@ import {cajaNegra} from './ia394/caja.mjs'
 import {recordar,ocio} from './vida391/reglas.mjs'
 import {obstaculos,registrar as incidente,seguimiento,agenda} from './autonomia38.mjs'
 import {peatonal,superficie} from './suelo3612.mjs'
-import {sentido,calzada} from './cruce3611.mjs'
+import {sentido,calzada,PASO44} from './cruce3611.mjs'
 import {iniciales,rutina} from './necesidades3611.mjs'
 import {personalidad,anotar,encuentro,vinculo} from './relaciones3611.mjs'
 import {preparar,ocupar} from './propiedades3611.mjs'
@@ -631,7 +631,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
    }
    if(charlaPosible&&b.id&&x*x+z*z>=.76&&x*x+z*z<2.31&&
     b.cita<=tiempo&&!b.espera&&b.fase==='viaje'&&!b.corre&&
-    !calzada(b.nodo)&&!b.a.cruce&&!b.social&&Math.hypot(pos.x+58.37,pos.z-302.62)>7&&(n.amigos.includes(b.id)||((n.id+b.id)%13===0&&n.rol===b.rol)||((n.rasgo==='Sociable'||n.necesidades?.Social<35)&&b.rol===n.rol&&(n.id+b.id)%4===0))){
+    !calzada(b.nodo)&&!b.a.cruce&&!b.social&&Math.hypot(pos.x-PASO44[0],pos.z-PASO44[1])>7&&(n.amigos.includes(b.id)||((n.id+b.id)%13===0&&n.rol===b.rol)||((n.rasgo==='Sociable'||n.necesidades?.Social<35)&&b.rol===n.rol&&(n.id+b.id)%4===0))){
     if(!bloqueo?.((pos.x+c.x)/2,(pos.z+c.z)/2,'calle')){charla(n,b);return}
    }
   }

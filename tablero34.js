@@ -169,7 +169,7 @@ export function tablero({visor,t,estado,abrir,config,trafico,noticia,localizar,g
    const f=field(t('Indicadores','Indicadores'),config.filtro34||'todo','select',[['todo','Todos'],['actos','Actos'],['off',t('Ocultar','Agochar')]])
    f.onchange=()=>{config.filtro34=f.value;wake()}
    action(t('Diagnóstico vial','Diagnóstico viario')+' · '+(dep.hidden?'OFF':'ON'),()=>{dep.hidden=!dep.hidden;close();wake()},'debug34')
-   action(t('Ver semáforo','Ver semáforo'),()=>{close();localizar(-58,302,26)},'semaforo34')
+   action(t('Ver semáforo','Ver semáforo'),()=>{close();localizar(-57,297,26)},'semaforo34')
    visor.panel({h,row,action,field,p})
    h(t('Actividad simulada','Actividade simulada'))
    for(const [k,es,gl] of sedes)action(t(es,gl)+'   ·   '+(estadoLugar(k,j,s,evento,t)||'Mapa'),()=>ubicar(k),'viaje-'+k)

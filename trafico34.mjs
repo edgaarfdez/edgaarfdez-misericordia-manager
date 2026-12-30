@@ -1,3 +1,4 @@
+import {PASO44,HOLGURA44} from './cruce3611.mjs'
 // Posición del cruce OSM 1227767482. El plan de fases es de juego.
 export function fase(segundos){
  const t=segundos%41
@@ -13,7 +14,7 @@ export function regular(tipo,distancia,v,prioritario,luz,detenido=false){
 export function motorVial(vias,controles=[]){
  const autos=[],dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
  let serial=0,reloj=0,turno=0,salidas=0
- const lineas=vias.slice(0,2).map(v=>v.puntos.reduce((a,b)=>Math.abs(a.z-302.62)<Math.abs(b.z-302.62)?a:b).s-4)
+ const lineas=vias.slice(0,2).map(v=>v.puntos.reduce((a,b)=>Math.abs(a.z-PASO44[1])<Math.abs(b.z-PASO44[1])?a:b).s-HOLGURA44)
  function entrar(i,s,color){
   const via=vias[i],p=via.en(s)
   if(autos.some(a=>a.via===via&&Math.abs(a.s-s)<14||dist(a.p,p)<2.12))return

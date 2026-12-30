@@ -18,6 +18,7 @@ for(const [tipo,,,p] of datos.surfaces){
  }
 }
 export function superficie(x,z){
+ if(z>295&&z<304&&x>-64.6&&x<-59.9-.2*(z-292))return 'acera'   // 0.44: acera oeste real en el arranque norte del puente (mise41)
  const lista=indice.get(clave(x,z))
  if(!lista)return
  for(const t of lista){
@@ -34,7 +35,7 @@ export function invade(a,b){
  return false
 }
 import {conectar} from './rutas32.mjs'
-import {calzada} from './cruce3611.mjs'
+import {calzada,NODOS44,ENLACES44} from './cruce3611.mjs'
 const cache=new WeakMap()
 export const pasoP2=q=>Math.abs(q.x-108.7)<2.4&&Math.abs(q.z+18.28)<5
 export function peatonal(base){
@@ -43,10 +44,8 @@ export function peatonal(base){
  // Los identificadores históricos apuntaban al interior del carril.
  // Conservar los ID y la cota, situar el punto de detención sobre losa.
  const origenes=new Map(base.nodos)
- for(const [id,x,z] of [['calle:-61500:302340',-63.24,302.65],['calle:-54557:303493',-53.42,303.49]]){
-  const q=origenes.get(id)
-  if(q&&superficie(x,z)==='acera')origenes.set(id,{...q,x,z})
- }
+ for(const [id,x,z,y] of NODOS44){const q=origenes.get(id);if(q)origenes.set(id,{...q,x,z,y})}
+ for(const [a,b] of ENLACES44){const p=origenes.get(a),q=origenes.get(b);if(p&&q&&!p.salidas.some(([d])=>d===b)){origenes.set(a,{...p,salidas:[...p.salidas,[b,0,'acera']]});origenes.set(b,{...q,salidas:[...q.salidas,[a,0,'acera']]})}}
  for(const [id,q] of origenes){
   const salidas=[]
   for(const [dest,l,t] of q.salidas){

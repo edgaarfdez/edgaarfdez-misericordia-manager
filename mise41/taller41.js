@@ -72,7 +72,8 @@ export function faldones(b,p,y,h,{o=.45,k=F41.pizarra,k2=k,can=0x6b6f72,canto=.1
  const l=(A,B)=>viga(b,A.map((v,i)=>v+(i===1?.02:0)),B.map((v,i)=>v+(i===1?.02:0)),.16,.05,can);l(R,S);if(!hastial){l(Q[0],R);l(Q[3],R);l(Q[1],S);l(Q[2],S)}
  return {R,S,Q}
 }
-export function viga(b,A,B,w,h,k){const d=B.map((v,i)=>v-A[i]),l=Math.hypot(d[0],d[2])||1e-6,n=[-d[2]/l*w/2,0,d[0]/l*w/2],p=(X,s,y)=>[X[0]+n[0]*s,X[1]+y,X[2]+n[2]*s],a=[p(A,-1,-h/2),p(A,1,-h/2),p(A,1,h/2),p(A,-1,h/2)],c=[p(B,-1,-h/2),p(B,1,-h/2),p(B,1,h/2),p(B,-1,h/2)];for(let i=0;i<4;i++){const j=(i+1)%4;b.quad(a[i],c[i],c[j],a[j],k)}b.quad(...a,k);b.quad(...c,k)}
+// 0.44: una viga vertical no tiene dirección en planta; antes quedaba aplastada (barandillas sin balaustres)
+export function viga(b,A,B,w,h,k){const d=B.map((v,i)=>v-A[i]);if(Math.hypot(d[0],d[2])<1e-4)return caja(b,A[0],Math.min(A[1],B[1]),A[2],w,Math.abs(d[1]),h,k);const l=Math.hypot(d[0],d[2])||1e-6,n=[-d[2]/l*w/2,0,d[0]/l*w/2],p=(X,s,y)=>[X[0]+n[0]*s,X[1]+y,X[2]+n[2]*s],a=[p(A,-1,-h/2),p(A,1,-h/2),p(A,1,h/2),p(A,-1,h/2)],c=[p(B,-1,-h/2),p(B,1,-h/2),p(B,1,h/2),p(B,-1,h/2)];for(let i=0;i<4;i++){const j=(i+1)%4;b.quad(a[i],c[i],c[j],a[j],k)}b.quad(...a,k);b.quad(...c,k)}
 export function tapa(b,p,y,k){let a=p.map((q,i)=>i);const cr=(u,v,w)=>(v[0]-u[0])*(w[1]-u[1])-(v[1]-u[1])*(w[0]-u[0]);let s=0;p.forEach((q,i)=>{const r=p[(i+1)%p.length];s+=q[0]*r[1]-r[0]*q[1]});if(s<0)a.reverse()
  let g=0;while(a.length>2&&g++<200)for(let i=0;i<a.length;i++){const [A,B,C]=[a[(i+a.length-1)%a.length],a[i],a[(i+1)%a.length]].map(j=>p[j]);if(cr(A,B,C)<=1e-9){continue}
   if(a.some(j=>{const Q=p[j];return Q!==A&&Q!==B&&Q!==C&&cr(A,B,Q)>=-1e-9&&cr(B,C,Q)>=-1e-9&&cr(C,A,Q)>=-1e-9}))continue

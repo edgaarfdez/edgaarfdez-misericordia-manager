@@ -2,7 +2,7 @@
 // La elevación de las aceras del puente ya forma parte de la red.
 import {superficie} from '../suelo3612.mjs'
 import {CAIDA} from './ambito40.js'
-import {enPlataforma44,relleno44} from '../cero/ambito44.js'
+import {enPlataforma44,relleno44} from '../cero/plataforma44.mjs'
 import {toca43,asiento43} from '../fase2/estribo43.mjs'
 const apron=z=>Math.max(0,1-Math.max(0,309-z,z-491)/10)
 export const descenso=z=>{if(z<=491)return 0;const a=apron(z);return .04+.021*a-(.078+.12*a-.026*Math.min(1,Math.max(0,(z-540)/5))-CAIDA)}
