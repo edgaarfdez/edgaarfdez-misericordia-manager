@@ -61,3 +61,21 @@ test('Propiedad, invitación, matrícula, horarios y límites interiores',()=>{
  const l=limites('casa'),p={x:l.x,z:l.inicio}
  mover(p,l,20,20);assert(p.x<=l.ancho&&p.z<=l.fondo)
 })
+
+import {enlazarAccesos,umbralSupermercado} from '../accesosAstra2.mjs'
+test('Gadis y estación enlazan con su acera sin perforar cierres',()=>{
+ for(const [id,x,z,p] of [
+  ['estacion-acceso',139.163,529.575,{x:140.17,z:524.19}],
+  ['estacion-cafeteria',130.89,527.5,{x:132.41,z:522.57}],
+  ['supermercado-acceso',226.52,515.83,umbralSupermercado([225.65,.6,507.15])]
+ ]){
+  const red=conectar(new Map([['a',{id:'a',x,z,y:0,nivel:'calle',salidas:[]}]]))
+  const enlazar=b=>enlazarAccesos(red,[{...p,id}],()=>-.078,b)
+  enlazar(()=>true);assert.equal(red.nodos.size,1)
+  enlazar(()=>false);enlazar(()=>false)
+  assert.equal(red.aristas.length,1)
+  const q=red.cerca(p.x,p.z,.7)
+  assert.equal(q.id,'umbral:'+id)
+  assert(peatonal(red).ruta('a',q.id))
+ }
+})

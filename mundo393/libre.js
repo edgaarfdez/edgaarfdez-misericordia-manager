@@ -76,7 +76,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   const elegido=porId(m.parada)
   if(elegido){
    const q=destino(elegido)
-   if(q&&distancia(q,pos)<1.9)l=elegido
+   if(q&&distancia(q,pos)<1.9&&distancia(pos,elegido)<elegido.radio)l=elegido
    else m.parada=null
   }
   portal.g.visible=!!l&&distancia(pos,l)<4

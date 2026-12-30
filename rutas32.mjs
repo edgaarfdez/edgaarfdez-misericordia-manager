@@ -110,7 +110,11 @@ export function conectar(nodos,aristas=[],indice=new Map(),baja=[]){
   }
   return null
  }
- return {nodos,aristas,componentes,cerca,ruta,cerrar,vincularCierres(red){
+ return {nodos,aristas,componentes,cerca,ruta,cerrar,agregarAcceso(n){
+  const k=caja(n.x,n.z)
+  if(!indice.has(k))indice.set(k,[])
+  indice.get(k).push(n);nodos.set(n.id,n);componentes[n.grupo]++;cache.clear()
+ },vincularCierres(red){
   derivadas.add(red)
   for(const id of cerrados)red.cerrar(id)
  },cerrado:id=>cerrados.size!==0&&cerrados.has(id),baja}
