@@ -44,6 +44,7 @@ export function capaDe({r,g,b,ny,area,largo,sobre,contexto,tipo}){
  if(tipo===6)return N.madera
  if(tipo===7)return N.metal
  if(tipo===8)return N.corteza
+ if(hex===0x9aa0a2||hex===0x8b9194)return N.metal   // 0.44: aluminio de escaparates y zinc de bajantes; caían en hormigón y salían con coqueras
  const verde=h>62&&h<165&&s>.2
  const enSuelo=contexto==='real'&&ny>.86&&sobre<.45||contexto==='suelo'||contexto==='pavimento'||contexto==='puente'||(ny>.86&&sobre<.45)
  if(enSuelo&&ny>.3){

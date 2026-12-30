@@ -34,20 +34,21 @@ const MATERIAL=/* glsl */`
   float d=min(min(x-a,b-x),min(fy,hilada-fy));
   return vec4(d,azar(vec2(mod(c,nc),f),s+2.),azar(vec2(mod(c,nc),f),s+5.),b-a);}
  vec3 granito(vec2 u,float k,float s){ // feldespato claro, cuarzo gris, mica negra
-  float g=vr(u,k*96.,s),q=vr(u,k*150.,s+2.),m=vr(u,k*128.,s+4.);
-  vec3 c=vec3(1.)+.13*(g-.5);
-  c=mix(c,vec3(.80,.80,.82),smoothstep(.62,.8,q)*.55);
-  c=mix(c,vec3(1.15,1.12,1.06),smoothstep(.66,.84,g)*.5);
-  c=mix(c,vec3(.42,.41,.41),smoothstep(.77,.86,m)*.8);return c;}
+  // 0.44: el grano medía entre 1 y 2 cm y a pie de calle parecían gusanos. Ahora ronda los 6 mm, lo más fino que resuelve la matriz.
+  k=floor(k*2.3+.5);float g=vr(u,k*96.,s),q=vr(u,k*150.,s+2.),m=vr(u,k*128.,s+4.),nube=vr(u,floor(k*9.),s+6.);
+  vec3 c=vec3(1.)+.12*(g-.5)+.10*(nube-.5);
+  c=mix(c,vec3(.82,.82,.84),smoothstep(.60,.8,q)*.42);
+  c=mix(c,vec3(1.13,1.11,1.06),smoothstep(.66,.84,g)*.42);
+  c=mix(c,vec3(.50,.49,.49),smoothstep(.76,.88,m)*.52);return c;}
  void material(int capa,vec2 u,out vec3 c,out float h,out float r){
   float P=periodos[capa];vec2 m=u*P,loc;c=vec3(1.);h=.5;r=0.;
   float n0=fbm(u,4.,1.),n1=fbm(u,16.,2.),fino=vr(u,floor(P*170.),3.);
   if(capa==0){ // revoco a llana: aguas suaves, poro y fisura capilar
-   float llana=fbm(u+.03*vec2(n1,n0),9.,4.),poro=smoothstep(.80,.93,vr(u,P*60.,5.));
+   float llana=fbm(u+.03*vec2(n1,n0),9.,4.),poro=smoothstep(.80,.95,vr(u,P*150.,5.));
    vec3 g=celdas(u+.05*vec2(fbm(u,7.,6.),fbm(u,7.,8.)),vec2(3.),7.,.9);
-   float fis=(1.-smoothstep(.0,.006,g.y-g.x))*smoothstep(.52,.7,n0);
-   h=.5+.34*(llana-.5)+.09*(fino-.5)-.16*poro-.3*fis;
-   c=vec3(1.)+.07*(llana-.5)+.05*(n0-.5)-.10*poro-vec3(.24,.25,.27)*fis;r=.06*(llana-.5);
+   float fis=(1.-smoothstep(.0,.004,g.y-g.x))*smoothstep(.60,.76,n0);   // 0.44: fisura solo en zonas sueltas, no en todos los paños
+   h=.5+.34*(llana-.5)+.10*(fino-.5)-.08*poro-.18*fis;
+   c=vec3(1.)+.08*(llana-.5)+.07*(n0-.5)-.05*poro-vec3(.15,.155,.165)*fis;r=.06*(llana-.5);
   }else if(capa==1){ // sillería: hiladas de 0,40 m, sillar abujardado y junta rehundida
    vec4 a=aparejo(m,vec2(P),.4,.8,1.,11.,loc);float bor=a.x+.006*(vr(u,120.,12.)-.5);
    float j=smoothstep(.004,.016,bor),bis=smoothstep(.0,.045,bor);
