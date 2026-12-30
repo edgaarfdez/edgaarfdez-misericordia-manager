@@ -42,13 +42,12 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   if(l.uso==='capilla'&&!capilla.listo){
    abriendo=true;noticia('Preparando la capilla…')
    const id=++carga
-   let alarma,ok=false
-   try{
-    ok=await Promise.race([capilla.precargar(true),new Promise(resolve=>{
-     alarma=setTimeout(()=>resolve(false),15000)
-    })])
-   }catch(error){console.warn('Precarga de capilla',error)}
-   finally{clearTimeout(alarma);if(id===carga)abriendo=false}
+   // La misma precarga puede seguir subiendo texturas en un equipo lento.
+   // Dejar cancelar de forma explícita sin descartar un resultado válido por tiempo.
+   let ok=false
+   try{ok=await capilla.precargar(true)}
+   catch(error){console.warn('Precarga de capilla',error)}
+   finally{if(id===carga)abriendo=false}
    if(!activo||id!==carga)return
    if(!ok){m.interior=m.pos=null;return noticia('No se pudo abrir la capilla')}
   }
@@ -68,9 +67,14 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   cerrar()
   transicion(()=>{dentro.destruir();dentro=null;m.interior=m.pos=null;persistir()})
  }
+ function cancelarEntrada(){
+  carga++;abriendo=false
+  if(m.interior){m.interior=m.pos=null;persistir()}
+  noticia('Entrada cancelada')
+ }
  function buscar(){
   const j=reloj()
-  if(abriendo)return {titulo:'Preparando la capilla…',fn:()=>{}}
+  if(abriendo)return {titulo:'Cancelar entrada · Preparando la capilla…',fn:cancelarEntrada}
   if(m.actividad)return {titulo:'Interrumpir · '+tareas[m.actividad.id][0],fn:cancelar}
   if(dentro){
    lugar.textContent=dentro.l.nombre
@@ -370,8 +374,12 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   return ({dormir:'dormir_boca_arriba','sofá':'sentado_relajado',silla:'sentado_mirando',rezar:'rezar_de_pie'})[m.actividad?.id]
  },get dentro(){return dentro},get factor(){return ritmo(u)},get bloqueado(){return !!cambio||abriendo||!panel.hidden||!!m.actividad},
   mirar(dx){if(dentro)dentro.p.yaw-=dx},
-  actuar(){guiaPie.parar();if(!panel.hidden)return true;if(!cerca)return false;if(!cambio&&!abriendo)cerca.fn();return true},
+  actuar(){guiaPie.parar();if(abriendo){cancelarEntrada();return true}if(!panel.hidden)return true;if(!cerca)return false;if(!cambio&&!abriendo)cerca.fn();return true},
   tecla(k,repeat){
+   if(abriendo){
+    if(k==='Escape'||k==='KeyQ'||k==='KeyE'){if(!repeat)cancelarEntrada();return true}
+    return k!=='KeyV'
+   }
    if(k==='Escape'&&guiaPie.destino){guiaPie.parar('Recorrido cancelado');return true}
    if(['KeyI','KeyJ','KeyM','KeyB'].includes(k)){
     if(!repeat){if(k==='KeyI')mochila();if(k==='KeyJ')planes();if(k==='KeyM'&&!dentro)mapa();if(k==='KeyB')panel.hidden?resumen():cerrar()}

@@ -8,7 +8,8 @@ import {fresh,verify} from '../simulation.mjs'
 import {jornada,avanzar,abierto} from '../ciudad34.mjs'
 import {commit,recover} from '../store.js'
 import {validarMundo,iniciar} from '../mundo393/vida.mjs'
-import {oeste} from '../cruce3611.mjs'
+import {peatonal} from '../suelo3612.mjs'
+import {oeste,este} from '../cruce3611.mjs'
 
 test('Presidencia 24 horas, público, reserva y recorrido del museo',()=>{
  const s=fresh(),p={id:0},v={rol:'visitante'},cap={uso:'capilla'}
@@ -63,22 +64,29 @@ test('Inventario único y persistente, sin duplicar la pieza en el cortejo',()=>
 })
 test('Guía a pie, espera, cierre compartido, cancelación y llegada sin alterar la posición',()=>{
  const a='calle:-61500:302340',nodos=new Map()
- for(const [id,x] of [[a,-63.24],[oeste,-59.935],['fin',-57.5]])nodos.set(id,{x,y:0,z:302.65,id,salidas:[],nivel:'acceso'})
- for(const [i,k] of [[a,oeste],[oeste,'fin']]){
+ for(const [id,x] of [[a,-63.24],[oeste,-59.935],[este,-56.46]])nodos.set(id,{x,y:0,z:302.65,id,salidas:[],nivel:'acceso'})
+ for(const [i,k] of [[a,oeste],[oeste,este]]){
   nodos.get(i).salidas.push([k,2,'paso']);nodos.get(k).salidas.push([i,2,'paso'])
  }
- const red=conectar(nodos),pos={x:-63.24,z:302.65,y:0},avisos=[],l={id:'casa',x:-57.5,z:302.65,radio:1},q=nodos.get('fin')
+ // La versión Punto Cero conserva los identificadores y desplaza el
+ // paso seis metros. Tomar la posición física que usa el controlador.
+ const red=conectar(nodos),fisica=peatonal(red),acera=fisica.nodos.get(a)
+ const pos={x:acera.x,y:acera.y,z:acera.z},avisos=[]
+ const q=fisica.nodos.get(este),l={id:'meta',x:q.x,z:q.z,radio:1}
  const g=guia(red,pos,t=>avisos.push(t),l=>avisos.push(l.id))
  assert.equal(g.iniciar(l,q),'')
  const verde={luzVial:'peatones'}
  assert(!g.avanzar(1,{luzVial:'coches'}))
- assert.equal(g.avanzar(.1,verde).x,1)
- g.parar();assert(!g.avanzar(.1,verde));assert.equal(pos.x,-63.24)
+ assert(g.avanzar(.1,verde).x>.95)
+ g.parar();assert(!g.avanzar(.1,verde));assert.equal(pos.x,acera.x)
  g.iniciar(l,q);red.cerrar(oeste);g.avanzar(.1,verde)
  assert(!g.destino);red.cerrar(oeste,false)
  g.iniciar(l,q)
- for(let i=0;i<70;i++)pos.x+=(g.avanzar(.1,verde)?.x||0)*.1
- assert.equal(avisos.at(-1),'casa')
+ for(let i=0;i<130;i++){
+  const via=g.avanzar(.1,verde)
+  if(via){pos.x+=via.x*.1;pos.z+=via.z*.1}
+ }
+ assert.equal(avisos.at(-1),'meta')
 })
 import {enlace,conversar} from '../ia394/mente.mjs'
 import {tratar} from '../mundo393/social.mjs'
