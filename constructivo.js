@@ -233,10 +233,10 @@ export function detallada(b,id,n,j,g,q,filas,base){
   }
   if(!entra&&az(8)<.13){                                   // persiana metálica bajada
    R(x0+.03,x1-.03,e+.02,yt,p+.075,0xa6a9a8);for(let i=1;i<9;i++)C(x0+.03,x1-.03,e+(yt-e)*i/9-.012,e+(yt-e)*i/9+.012,p+.075,p+.095,0x8d9090,'b')
-  }else if(az(9)<.2&&ht>2.25&&w>1.7){                      // toldo de lona con faldón
-   const [k0,k1]=TOLDO[az(10)*TOLDO.length|0],n=Math.max(3,Math.round((w+.2)/.42)),Y=e+ht-.02,O=.82
-   for(let i=0;i<n;i++){const u=x0-.1+(w+.2)*i/n,v=x0-.1+(w+.2)*(i+1)/n,k=i%2?k1:k0;b.quad(pt(u,Y-.34,O),pt(v,Y-.34,O),pt(v,Y,.02),pt(u,Y,.02),k);b.quad(pt(v,Y-.35,O),pt(u,Y-.35,O),pt(u,Y-.01,.02),pt(v,Y-.01,.02),tono(k,.75));R(u,v,Y-.5,Y-.34,O,k)}
-   for(const u of [x0-.1,x1+.1])b.tri(pt(u,Y,.02),pt(u,Y-.34,O),pt(u,Y-.34,.02),k0)
+  }else if(az(9)<.2&&ht>2.5&&w>1.7){                       // toldo de lona con faldón; paso libre de 2,14 m
+   const [k0,k1]=TOLDO[az(10)*TOLDO.length|0],n=Math.max(3,Math.round((w+.2)/.42)),Y=e+ht-.02,O=.82,c=Math.min(.34,ht-2.3)
+   for(let i=0;i<n;i++){const u=x0-.1+(w+.2)*i/n,v=x0-.1+(w+.2)*(i+1)/n,k=i%2?k1:k0;b.quad(pt(u,Y-c,O),pt(v,Y-c,O),pt(v,Y,.02),pt(u,Y,.02),k);b.quad(pt(v,Y-c-.01,O),pt(u,Y-c-.01,O),pt(u,Y-.01,.02),pt(v,Y-.01,.02),tono(k,.75));R(u,v,Y-c-.14,Y-c,O,k)}
+   for(const u of [x0-.1,x1+.1])b.tri(pt(u,Y,.02),pt(u,Y-c,O),pt(u,Y-c,.02),k0)
   }
   if(!escaparates.has(id))escaparates.set(id,[])
   const c=pt(l,e+ht+.02,.05),o=pt(l,e+ht+.02,1.05),lista=escaparates.get(id),k=Number.isFinite(b.cota)?b.cota:0

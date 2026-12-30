@@ -7,6 +7,7 @@ import {auditarTodo,ocupante} from './auditar.mjs'
 import {portales} from '../escena29.mjs'
 import {protegido} from './ambito.mjs'
 import {celda} from '../../atlas31.mjs'
+import {relleno44} from '../../cero/plataforma44.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 auditarTodo()
 const f=malla(),red=validar(city.redPeatonal(),JSON.parse(readFileSync('pasos32.json')))
@@ -21,7 +22,7 @@ for(const [id,l] of portales)for(const p of l){
  let base=null
  // probar varias estaciones a lo ancho de la puerta: en cuesta se entra por el extremo alto
  for(const d of [.72,.95,1.25])for(const k of [0,.3,-.3]){
-  const X=p.x+p.nx*d-p.nz*k*p.ancho,Z=p.z+p.nz*d+p.nx*k*p.ancho,m=f(X,Z,suelo(X,Z)+.09,.28)
+  const X=p.x+p.nx*d-p.nz*k*p.ancho,Z=p.z+p.nz*d+p.nx*k*p.ancho,m=f(X,Z,suelo(X,Z)+relleno44(X,Z)+.09,.28)   // 0.44: donde el pavimento salva un hoyo del MDT, el piso es el pavimento
   if(m.error){r.error??=m.error;continue}
   if(!base||Math.abs(p.y-m.piso)<Math.abs(p.y-base.y))base={x:X,z:Z,y:m.piso}
  }

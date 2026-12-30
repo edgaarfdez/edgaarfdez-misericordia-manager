@@ -1,0 +1,49 @@
+{
+ "nota": "Huella de los objetos de la zona protegida que cambia la Operación Punto Cero (0.44, 30-12-2026). Base: e9433f0.",
+ "objetos": {
+  "Punto_cero/territorio38#ffffff": {
+   "triangulos": 12,
+   "firma": "768a35fc99a24fb0b66da6dcdb28d186900505fbf0d86ed06813bc2ab2b3352a"
+  },
+  "Viveiro_fase2/territorio38#ffffff": {
+   "triangulos": 6782,
+   "firma": "4fa8549ecf8f5ffd4ad86d7a4ae5ff76e5cddbe70b7c84c49477df1055f88ec9"
+  },
+  "base/territorio38#ffffff": {
+   "triangulos": 2896,
+   "firma": "1ec6e453c3e32e87a092330b8bbe0d24482333fb5ea4cd380d8577df8872adbd"
+  },
+  "zona40/Viveiro_fase2/territorio38#ffffff": {
+   "triangulos": 4197,
+   "firma": "509dfd3585198744f774107b44c62647418839aa077343b0e6ca42b4cf6f577d"
+  },
+  "zona40/base/territorio38#ffffff": {
+   "triangulos": 21091,
+   "firma": "8244bbc16a841db5a58ff20a07657494afc20643e89c01fbef185e416e7a4b2a"
+  },
+  "zona41/Coches_estacionados/MeshBasicMaterial#ffffff": {
+   "triangulos": 590,
+   "firma": "1d33b69cf5cb0dc21156f469fe44557e4c418588c91921a8d4baba30fe977d49"
+  },
+  "zona41/Orilla_Misericordia/territorio38#ffffff": {
+   "triangulos": 392365,
+   "firma": "fc5b6a8ce826e4430dadfc920f27ba0283ad44755847561670728dd364a7795c"
+  },
+  "zona41/Punto_cero/territorio38#ffffff": {
+   "triangulos": 2165,
+   "firma": "983cbc22f6696e516ab0877fb6dedd430c89752cb76fce1719629cc31a1e8cdc"
+  },
+  "zona41/Viveiro_fase2/MeshStandardMaterial#ffffff": {
+   "triangulos": 32,
+   "firma": "11612eb1cd41c1d274a72f7d8f0497d1d0498864a774a9cd86b2f92f9220c94b"
+  },
+  "zona41/Viveiro_fase2/territorio38#ffffff": {
+   "triangulos": 176,
+   "firma": "25a1df2fed638bf747edbd82b80852a8a4304c9cfb5c3ad75ad53e82f82200c9"
+  },
+  "zona41/base/territorio38#ffffff": {
+   "triangulos": 65254,
+   "firma": "88c332015e386ba51db2d83578a943a2af9f647989236536258b0fd60c86d62d"
+  }
+ }
+}

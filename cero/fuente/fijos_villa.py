@@ -28,4 +28,5 @@ for p in I['plazas']:
     if any(h.intersects(r.buffer(.1)) for h in hechos):baja['solape']+=1;continue
     f=math.pi if random.random()<.3 and p.get('disposicion')=='bateria' else 0
     s=(random.random()-.5)*.4;mete(x+math.sin(g)*s,z+math.cos(g)*s,g+f+(random.random()-.5)*.05,1 if random.random()<.08 else 0)
+sal=[c for c in sal if math.hypot(c[0]-75.81,c[1]-759.76)>.6]   # plaza libre: por ahí se llega al portal de 196526942
 f=R+'cero/fijos44.json';d=json.load(open(f));d['villa']=sal;json.dump(d,open(f,'w'),separators=(',',':'));print(len(sal),'coches fijos en la villa;',baja,'antiguos',len(P0['cars']))

@@ -273,5 +273,24 @@
    "urbano25.js",
    "entorno291.js"
   ]
+ },
+ "autorizado44": {
+  "nota": "Operación Punto Cero (30-12-2026), encargo de Edgar: casa del jugador (inmueble 204520319), barandillas con balaustres, dos báculos fuera de la calzada, coches estacionados y pintura duplicada del paso PP35. La capilla, las imágenes, los tronos y la piedra del puente siguen idénticos.",
+  "objetos": [
+   "Punto_cero/territorio38#ffffff",
+   "Viveiro_fase2/territorio38#ffffff",
+   "base/territorio38#ffffff",
+   "zona40/Viveiro_fase2/territorio38#ffffff",
+   "zona40/base/territorio38#ffffff",
+   "zona41/Coches_estacionados/MeshBasicMaterial#ffffff",
+   "zona41/Orilla_Misericordia/territorio38#ffffff",
+   "zona41/Punto_cero/territorio38#ffffff",
+   "zona41/Viveiro_fase2/MeshStandardMaterial#ffffff",
+   "zona41/Viveiro_fase2/territorio38#ffffff",
+   "zona41/base/territorio38#ffffff"
+  ],
+  "archivos": [
+   "exterior.js"
+  ]
  }
 }

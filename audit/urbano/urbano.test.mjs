@@ -35,15 +35,16 @@ test('Misericordia y puente idénticos a la referencia, salvo la arquitectura au
  execFileSync(process.execPath,['--max-old-space-size=6000','audit/urbano/huella_protegida.mjs',f])
  // 0.42: protegida41_entrega.json es la huella de la fase I entregada (1f5e2c2); protegida42.json, la de la fase II, que se exige íntegra.
  const a=JSON.parse(readFileSync('audit/urbano/protegida41_entrega.json')),b=JSON.parse(readFileSync(f))
- const {autorizado39:si,autorizado40:si40,autorizado41:si41,autorizado42:si42}=JSON.parse(readFileSync('audit/urbano/ambito.json')),libre=k=>k.startsWith('zona40/')||si42.objetos.includes(k)||si.inmuebles.includes(/^inmueble (\S+)/.exec(k)?.[1])||si.objetos.includes(k.split('/')[0])
+ const {autorizado39:si,autorizado40:si40,autorizado41:si41,autorizado42:si42,autorizado44:si44}=JSON.parse(readFileSync('audit/urbano/ambito.json')),libre=k=>k.startsWith('zona40/')||si44.objetos.includes(k)||si42.objetos.includes(k)||si.inmuebles.includes(/^inmueble (\S+)/.exec(k)?.[1])||si.objetos.includes(k.split('/')[0])
  const quita=(o,f)=>Object.fromEntries(Object.entries(o).filter(([k])=>!f(k)))
  assert.deepEqual(quita(b.objetos,libre),quita(a.objetos,libre))
  // 0.38.3: la única diferencia con la fase II es la baja del poste genérico de semáforo (tres cajas, 30 triángulos), sustituido por vehiculos43/infra43.js.
  // Y la acera que faltaba en el estribo este (fase2/estribo43.mjs), 52 triángulos en el lote de la fase II.
- const f2=JSON.parse(readFileSync('audit/urbano/protegida42.json')).objetos,POSTE='zona41/base/territorio38#ffffff',ACERA='zona40/Viveiro_fase2/territorio38#ffffff',cambia=k=>k===POSTE||k===ACERA
- assert.deepEqual(quita(b.objetos,cambia),quita(f2,cambia));assert.deepEqual(b.objetos[ACERA],{firma:'8b96642a96034f0d276ffbe304030126277f43fe1b276505e41ea4f59f2efa34',triangulos:f2[ACERA].triangulos+52});assert.deepEqual(b.objetos[POSTE],{firma:'6a8efb0a3688c732bb1c5c59fb4e6533ef7ac7c10379027b755dc3ad8868380b',triangulos:f2[POSTE].triangulos-30})
+ // 0.44: Punto Cero cambia once lotes de esta zona (ambito.json > autorizado44) y su huella exacta queda en protegida44.json; el resto sigue siendo el de la fase II.
+ const f2=JSON.parse(readFileSync('audit/urbano/protegida42.json')).objetos,f44=JSON.parse(readFileSync('audit/urbano/protegida44.json')).objetos,cambia=k=>si44.objetos.includes(k)
+ assert.deepEqual(quita(b.objetos,cambia),quita(f2,cambia));assert.deepEqual(quita(b.objetos,k=>!cambia(k)),f44)
  const h=JSON.parse(readFileSync('audit/urbano/protegida.json')).archivos,ref=JSON.parse(readFileSync('audit/grafico38/protegida.json'))
- for(const k in h)if(!ref.archivosConCambioGrafico.includes(k)&&!si.archivos.includes(k)&&!si40.archivos.includes(k)&&!si41.archivos.includes(k)&&!si42.archivos.includes(k))assert.equal(createHash('sha256').update(readFileSync(k)).digest('hex'),h[k],k)
+ for(const k in h)if(!ref.archivosConCambioGrafico.includes(k)&&!si.archivos.includes(k)&&!si40.archivos.includes(k)&&!si41.archivos.includes(k)&&!si42.archivos.includes(k)&&!si44.archivos.includes(k))assert.equal(createHash('sha256').update(readFileSync(k)).digest('hex'),h[k],k)
 })
 
 // ---- Fase 2
