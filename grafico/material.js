@@ -188,7 +188,7 @@ const FRAG=/* glsl */`
    float tienda=max(clientes,smoothstep(8.1+1.6*turno,8.35+1.6*turno,hora)*(1.-smoothstep(20.+turno*2.,20.3+turno*2.,hora)));
    bool com=capa==33;
    float luz=com?tienda*(.12+1.12*noche):ocup*noche*mix(step(.46,turno)*.72,.5+.5*step(.2,turno),paso);
-   vec3 dentro=com?tienda44(vec2(vUv38.x,v.y*dim.y+.36),rd,floor(dot(P.xz,N.xz)*.5+.37),luz*mix(.42,1.05,noche),noche,pxv):interior38(v,dim,rd,sem,luz,noche);
+   vec3 dentro=com?tienda44(vec2(vUv38.x,v.y*dim.y+(dim.y<.6?2.35:.36)),rd,floor(dot(P.xz,N.xz)*.5+.37),luz*mix(.42,1.05,noche),noche,pxv):interior38(v,dim,rd,sem,luz,noche);
    if(!com){ // visillo recogido o corrido, con pliegues
     float tipo=az38(sem+21.),abre=tipo<.34?.0:tipo<.7?.26:.52;
     float tela=smoothstep(abre-.02,abre+.02,abs(v.x-.5)*-1.+.5<abre?1.:0.);
