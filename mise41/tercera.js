@@ -137,7 +137,9 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   maniobra={t:0,sube:true,x:q.x,z:q.z,g:Math.atan2(c.x-q.x,c.z-q.z)}
   conduce=true;uso=null;aire=agacha=entero=false;alza=0;vel.set(0,0);rapidez=rampa=giroV=acel=lateral=0;abreGestos(false);suelta()
   cerca=null;accion.hidden=true;if(jugador){jugador.sueltaGesto();if(jugador.tiene('entrar_coche'))jugador.pon('entrar_coche',{prioridad:'forzado',fundido:.15})}
-  if(tactil)bCorrer.hidden=bGesto.hidden=bSalto.hidden=true;wake()
+  if(tactil)bCorrer.hidden=bGesto.hidden=bSalto.hidden=true
+  mostrarAviso(tactil?t('Palanca: arriba acelera, abajo frena y da marcha atrás','Panca: arriba acelera, abaixo frea e dá marcha atrás'):t('W · acelerar   /   S · frenar y marcha atrás   /   A D · girar   /   Espacio · freno de mano   /   E · bajar','W · acelerar   /   S · frear e marcha atrás   /   A D · xirar   /   Espazo · freo de man   /   E · baixar'))
+  wake()
  }
  function bajar(ya=false){
   const q=coche.salida()||(ya?coche.punto(...PUERTA):null)

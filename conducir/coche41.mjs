@@ -26,7 +26,7 @@ export function crearCoche41({col,vida,vias}){
   const delante=suelo(c.x+s*1.3,c.z+k*1.3,c.y),detras=suelo(c.x-s*1.3,c.z-k*1.3,c.y)
   if(delante!==null&&detras!==null&&Math.abs(delante-detras)<.9){pendiente=(delante-detras)/2.6;c.y=(delante+detras)/2}
   if(!dibujo){
-   dibujo={id:'coche41',tipo:'turismo',color:COLOR,p:{x:0,y:0,z:0},s:0,v:0,puerta:0,intermitente:0}
+   dibujo={id:'coche41',tipo:'turismo',color:COLOR,p:{x:0,y:0,z:0},s:0,v:0,puerta:0,puertaLado:-1,intermitente:0}
    dibujo.via={en:q=>{const d=q-dibujo.s,s=Math.sin(c.rumbo),k=Math.cos(c.rumbo);return {x:c.x+s*d,y:c.y+pendiente*d,z:c.z+k*d}}}
   }
   Object.assign(dibujo.p,{x:c.x,y:c.y,z:c.z})

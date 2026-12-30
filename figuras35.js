@@ -269,8 +269,9 @@ function modelo43(flota,{poner},a,m,[ancho,alto,largo],c,tipo,lod,noche,reloj){
  else if(frena||noche)poner(k+'trasera',frena?rojo:0xb3261a,0,0,0,x,y,z)
  if(!lod&&a.intermitente&&reloj%1<.52)poner(k+(a.intermitente>0?'inter_I':'inter_D'),naranja,0,0,0,x,y,z)
  if(a.puerta){
-  const g=a.puerta*1.12,px=-w-.49*sin(g),pz=.81-.49*cos(g)
-  poner('caja',c,px,.62,pz,.072,.63,.98,0,g);poner('caja',0x385563,px,1.12,pz,.051,.37,.98,0,g)
+  // puertaLado -1: puerta del conductor (izquierda, +x en el modelo); por defecto la del acompañante
+  const lado=a.puertaLado||1,g=a.puerta*1.12,px=lado*(-w-.49*sin(g)),pz=.81-.49*cos(g)
+  poner('caja',c,px,.62,pz,.072,.63,.98,0,lado*g);poner('caja',0x385563,px,1.12,pz,.051,.37,.98,0,lado*g)
  }
  // Distintivos de servicio genéricos, los mismos que ya llevaban
  const franja=tipo==='policía'?marfil:tipo==='ambulancia'?0xbee637:null
