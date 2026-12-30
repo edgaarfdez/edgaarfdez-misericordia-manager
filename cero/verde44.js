@@ -24,11 +24,11 @@ export function verdear44(malla){
  return malla
 }
 /** Árbol de porte natural: copa principal y lóbulos alrededor. r = radio de copa en planta. */
-export function arbol44(x,z,r,y){
+export function arbol44(x,z,r,y,ralo=1){
  const a0=Math.abs(Math.sin(x*3.1+z*1.7))*6.28,s=Math.sin(x*.7+z*1.1),H=2.6+r*1.45+s*.8,k=[0x4d7038,0x5a7d40,0x476a3a,0x668646][Math.abs(Math.round(x*3+z))%4],n=r>5?4:r>3?3:0
- anotarCopa(x,y+H-r*.35,z,r*(n?.66:.95),r*.62,r*(n?.66:.95),k)
- for(let i=0;i<n;i++){const a=a0+i*6.283/n+.3*Math.sin(i*2+x),q=r*.5;anotarCopa(x+q*Math.cos(a),y+H-r*(.72+.12*Math.sin(i*3+z)),z+q*Math.sin(a),r*.52,r*.42,r*.52,k)}
+ anotarCopa(x,y+H-r*.35,z,r*(n?.66:.95),r*.62,r*(n?.66:.95),k,0,ralo)
+ for(let i=0;i<n;i++){const a=a0+i*6.283/n+.3*Math.sin(i*2+x),q=r*.5;anotarCopa(x+q*Math.cos(a),y+H-r*(.72+.12*Math.sin(i*3+z)),z+q*Math.sin(a),r*.52,r*.42,r*.52,k,0,ralo)}
  anotarTronco(x,y-.25,z,y+H-r*.7,.10+r*.035,r*.8)
 }
-export const mata44=(x,z,r,y,k=0x55733c)=>anotarCopa(x,y+r*.3,z,r,r*.62,r,k,1)
+export const mata44=(x,z,r,y,k=0x55733c)=>anotarCopa(x,y+r*.3,z,r,r*.62,r,k,1,.6)
 export const NUEVAS44=D.copas

@@ -22,10 +22,11 @@ function componentes(pos,tris){
   return {t:l,a,b,c:a.map((q,i)=>(q+b[i])/2),d:a.map((q,i)=>b[i]-q)}
  })
 }
-export function anotarCopa(x,y,z,rx,ry,rz,color=0x5b7a42,especie=0){
+// ralo<1: arbolado de fondo, con menos hojas y más grandes
+export function anotarCopa(x,y,z,rx,ry,rz,color=0x5b7a42,especie=0,ralo=1){
  const k=[x,y,z].map(v=>Math.round(v*4)).join()
  if(vistos.has(k))return;vistos.add(k)
- copas.push({x,y,z,rx,ry,rz,color,especie});copas.version++
+ copas.push({x,y,z,rx,ry,rz,color,especie,ralo});copas.version++
 }
 export function anotarTronco(x,y0,z,y1,r,copa){
  const k='t'+[x,z].map(v=>Math.round(v*2)).join()

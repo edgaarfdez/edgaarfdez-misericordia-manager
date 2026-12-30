@@ -279,7 +279,7 @@ function* base() {
   yield
   paseo(b,H,data,objetos)
   yield
-  let surface = verdear44(hundirSF(yield* b.meshPorPasos()));for(const [x,z,r] of NUEVAS44)arbol44(x,z,r,suelo(x,z));   // 0.44: el MDT no asoma sobre la escalinata de San Francisco
+  let surface = verdear44(hundirSF(yield* b.meshPorPasos()));for(const [x,z,r] of NUEVAS44)arbol44(x,z,r,suelo(x,z),.42);   // 0.44: el MDT no asoma sobre la escalinata de San Francisco
   yield
   // 0.39: aceras, bordillos, vados y marcas viales de la villa
   const pav=batch({contexto:'real',giro:giro40});const bor=batch({modelo:true,contexto:'real'});aceras40(pav,bor,rigido)
@@ -732,6 +732,7 @@ export function* urbanPorPasos(scene) {
       levantado=true
   }
   api.levantar=levantar
+  api.encuadre=cam=>estacionados.userData.encuadre(cam)   // 0.44: coches estacionados que caen en la vista
   function update(x, z, v, level, radius=v*1.6) {
     const near=Math.hypot(x-138,z-35)<262+radius
     const detail=v<120&&level>0

@@ -103,12 +103,12 @@ export function crearArbolado(scene){
    for(const c of cs){
     let s=Math.abs(Math.round(c.x*131)*7919^Math.round(c.z*131)*104729)+1
     const az=()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)
-    const R=(c.rx+c.rz+c.ry)/3,lado=T.MathUtils.clamp(R*.74,.42,1.75),N=Math.round(T.MathUtils.clamp(15*(R/lado)**2*2.6,18,120))
+    const R=(c.rx+c.rz+c.ry)/3,lado=T.MathUtils.clamp(R*.74,.42,1.75),ralo=c.ralo??1,N=Math.round(T.MathUtils.clamp(15*(R/lado)**2*2.6,18,120)*ralo)
     base.set(c.color);base.getHSL(hsl)
     for(let i=0;i<N;i++){
      const h=1-2*(i+.5)/N,a=i*2.39996+az(),q=Math.sqrt(1-h*h);n.set(q*Math.cos(a),h,q*Math.sin(a))
      const f=.52+.44*Math.sqrt(az())
-     fichas.push({p:[c.x+n.x*c.rx*f,c.y+n.y*c.ry*f,c.z+n.z*c.rz*f],n:n.toArray(),ao:T.MathUtils.clamp(.18+.62*((f-.5)/.46)+.26*(h*.5+.5),.16,1),s:lado*(.8+.5*az()),r:[az()*6.28,az()*6.28,az()*6.28],
+     fichas.push({p:[c.x+n.x*c.rx*f,c.y+n.y*c.ry*f,c.z+n.z*c.rz*f],n:n.toArray(),ao:T.MathUtils.clamp(.18+.62*((f-.5)/.46)+.26*(h*.5+.5),.16,1),s:lado*(ralo<1?1.4:1)*(.8+.5*az()),r:[az()*6.28,az()*6.28,az()*6.28],
       c:[hsl.h+(az()-.5)*.035,Math.min(.55,hsl.s*(.92+.3*az())),hsl.l*(.78+.42*az())],k:az()})
     }
    }
@@ -139,12 +139,17 @@ export function crearArbolado(scene){
   }
  }
  return {grupo,
-  actualizar({estacion=2,v=60}){
+  actualizar({estacion=2,v=60,ojo=null}){
    if(copas.version!==version)recibir()
    if(sucias.size)construir()
    // Densidad: calidad, estación (caduco en invierno) y zoom. Lo que se quita en número se compensa en tamaño.
-   const q=[.34,.6,1,1][calidad.vegetacion],e=[.42,.92,1,.86][estacion]??1,z=calidad.vegetacion>2?1:v>420?.45:v>200?.7:1,f=[calidad.vegetacion,estacion,z].join()
-   if(f!==firma){firma=f;for(const l of lotes)if(l.isInstancedMesh)l.count=Math.max(6,Math.round(l.userData.total*q*e*z))}
+   const q=[.34,.6,1,1][calidad.vegetacion],e=[.42,.92,1,.86][estacion]??1,z=calidad.vegetacion>2?1:v>420?.45:v>200?.7:1,f=[calidad.vegetacion,estacion,z,ojo?Math.round(ojo.x/8)+','+Math.round(ojo.z/8):''].join()
+   if(f!==firma){firma=f;for(const l of lotes){
+     // 0.44: a pie, los cuadros lejanos dibujan parte de sus hojas y, muy lejos, no dibujan los troncos
+     if(ojo&&!l.boundingSphere&&!l.geometry.boundingSphere)l.geometry.computeBoundingSphere()
+     const s=ojo&&(l.boundingSphere??l.geometry.boundingSphere),d=s?s.center.distanceTo(ojo)-s.radius:0
+     if(l.isInstancedMesh)l.count=Math.max(6,Math.round(l.userData.total*q*e*z*(d>170?.4:d>85?.7:1)));else l.visible=d<230
+    }}
   },
   /** Termina todo lo pendiente (arranque y capturas). Generador: un cuadro por paso. */
   *completar(){recibir();while(sucias.size){construir(0);yield}},

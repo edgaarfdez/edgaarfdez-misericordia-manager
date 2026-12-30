@@ -15,3 +15,6 @@ export function relleno44(x,z){
  const u=(x-R.x0)/R.p,v=(z-R.z0)/R.p,i=Math.floor(u),j=Math.floor(v);if(!(i>=0&&j>=0&&i<R.nx-1&&j<R.nz-1))return 0
  const a=u-i,b=v-j,q=(m,n)=>R.h[n*R.nx+m];return (q(i,j)*(1-a)+q(i+1,j)*a)*(1-b)+(q(i,j+1)*(1-a)+q(i+1,j+1)*a)*b
 }
+
+export const FUERA44=new Set(PAV.fuera)   // cantos del viario antiguo que ya no se dibujan
+export const RESTOS44=PAV.restos,FALDAS44=PAV.faldas

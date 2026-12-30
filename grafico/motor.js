@@ -110,7 +110,7 @@ export function motor(renderer,scene,{suelo}){
   if(ahora-ultimoEquipo>600||censo!==hijos){equiparEscena(scene);ordenar(scene);ultimoEquipo=ahora;hijos=censo}
   if(actualizarFaroles(ahora))sucias=sucias||false
   const cambio=cielo.entorno(ahora),est=menu||!j?1:j.estacion??1
-  U.estacion38.value.fromArray(TINTE[est]);U.vista38.value.z=reducido?0:1;arbolado.actualizar({estacion:est,v})
+  U.estacion38.value.fromArray(TINTE[est]);U.vista38.value.z=reducido?0:1;arbolado.actualizar({estacion:est,v,ojo:persp?ojo:null})
   // Con el tejado retirado manda la luz de la capilla: exposición de interior, sin lluvia dentro
   abierto+=((interiorAbierto?1:0)-abierto)*(reducido?1:Math.min(1,dt*4));estado.exposicion+=(.98-estado.exposicion)*abierto*.86
   if(abierto>.01)atenuarSecciones(.62/estado.exposicion*(1-.62*estado.noche))

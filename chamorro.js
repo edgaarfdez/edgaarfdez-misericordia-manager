@@ -107,7 +107,7 @@ export function campo21(b,H,fine,suelo){
   for(const h of [.32,.86])b.quad([x,H(z)+h,z],[u,H(v)+h,v],[u,H(v)+h+.07,v],[x,H(z)+h+.07,z],0x665b4c)
  })
  for(const [x,z,r] of D.trees){
-  if(suelo){arbol44(x,z,r,suelo(x,z));for(let j=0;j<5;j++){const a=j*2.4+x,u=x+r*.72*Math.cos(a),v=z+r*.72*Math.sin(a);if(r>3)mata44(u,v,.55+.35*Math.abs(Math.sin(j+z)),suelo(u,v))}continue}   // 0.44: arbolado instanciado; la geometría antigua queda para la exportación
+  if(suelo){arbol44(x,z,r,suelo(x,z),.42);for(let j=0;j<5;j++){const a=j*2.4+x,u=x+r*.72*Math.cos(a),v=z+r*.72*Math.sin(a);if(r>3)mata44(u,v,.55+.35*Math.abs(Math.sin(j+z)),suelo(u,v))}continue}   // 0.44: arbolado instanciado; la geometría antigua queda para la exportación
   const y=H(z),N=fine?9:6
   // Sotobosque dentro del radio libre, sin cruzar los accesos.
   for(let j=0;j<(fine?9:5);j++){

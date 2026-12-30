@@ -8,6 +8,7 @@ import {dentroNoriega,dentroHuerta} from './urbano25'
 import {viejo41,toca41,resto41,antiguo41,restos41} from './mise41/ambito41'
 import {enFase2,antiguo42,restos42} from './fase2/ambito42'
 import {enMuelle44,cubierto44} from './cero/ambito44'
+import {FUERA44,RESTOS44} from './cero/plataforma44.mjs'
 import {resto40,fueraExplanada,enFrente,enPatio,CAIDA} from './real/ambito40'
 const losa=[0xbdb6a8,0xb7b0a2]
 // Posiciones milimétricas compartidas. Las dos salidas usan la misma rasante.
@@ -72,8 +73,9 @@ export function viario(b,part,salida){
   }
  }
  if(part==='Calzadas')return
- const w=mesh.walls
+ const w=mesh.walls.concat(RESTOS44)
  for(let i=0;i<w.length;i+=6){
+  if(FUERA44.has(i/6))continue   // 0.44: canto antiguo que quedó dentro de la acera nueva
   const [x,z,u,v,lo,hi]=w.slice(i,i+6)
   if(cubierto44((x+u)/2000,(z+v)/2000))continue
   if(viejo41((x+u)/2000,(z+v)/2000)||enFase2((x+u)/2000,(z+v)/2000)||rebaje((x+u)/2000,(z+v)/2000))continue

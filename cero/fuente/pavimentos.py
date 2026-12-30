@@ -6,8 +6,8 @@ from shapely.ops import unary_union
 from shapely import affinity
 R=os.path.dirname(os.path.abspath(__file__))+'/../../';C=json.load(open(R+'city.json'))
 E=unary_union([Polygon(b[1]).buffer(0) for b in C['buildings'] if len(b[1])>2])
-def limpia(p):
-    q=p.difference(E.buffer(-.25));return [g for g in getattr(q,'geoms',[q]) if g.geom_type=='Polygon' and g.area>.6]
+def limpia(p,m=.6):
+    q=p.difference(E.buffer(-.25));return [g for g in getattr(q,'geoms',[q]) if g.geom_type=='Polygon' and g.area>m]
 LOSA,ADOQUIN='losa','adoquin'
 import math
 from shapely import constrained_delaunay_triangles as cdt
@@ -20,11 +20,11 @@ def tri(p,q=4):
         for b in range(math.floor(y0/q),math.ceil(y1/q)):
             for g in piezas(p.intersection(box(a*q,b*q,a*q+q,b*q+q))):
                 for t in cdt(g).geoms:
-                    if t.area>3e-4:o+=[round(v*1000) for k in list(t.exterior.coords)[:3] for v in k]
+                    if t.area>1e-4:o+=[round(v*1000) for k in list(t.exterior.coords)[:3] for v in k]
     return o
 Z=[];plataformas=[];vados=[];cantos=[]
-def zona(id,p,m,h,q=4):
-    g=unary_union(limpia(p.buffer(0)));Z.append(dict(id=id,m=m,h=h,t=tri(g,q)));print(id,round(g.area),'m2',len(Z[-1]['t'])//6,'triángulos')
+def zona(id,p,m,h,q=4,a=.6):
+    g=unary_union(limpia(p.buffer(0),a));Z.append(dict(id=id,m=m,h=h,t=tri(g,q)));print(id,round(g.area),'m2',len(Z[-1]['t'])//6,'triángulos')
 def plataforma(p):plataformas.append([[round(a,2),round(b,2)] for a,b in p.exterior.coords[:-1]])
 # --- Avenida de Cervantes, de la Avenida de Galicia a San Francisco, con la explanada de la Praza de Abastos (pescadería)
 cerv=Polygon([(53.3,527.1),(59.6,527.95),(62.6,528.25),(64.6,529.5),(69.4,530.7),(71.2,534.6),(63.9,549.4),(66.6,550.9),(65.4,556.6),(62.6,566),(61.1,575),(60.6,596.3),(61.75,598.2),(62.75,602.75),(60.5,604.15),(61.05,608.2),(61.25,613.5),(61.4,615.6),(65.1,615.75),(65.3,619.8),(66.2,620.3),(65.4,622.6),(67.5,634),(69.5,650),(71.5,661.4),(78.8,660.9),(80.2,667.5),(83.2,671.8),(84.6,679),(83.2,684),(85.6,697.5),(89.9,716.6),(86.4,718.7),(82.7,720.5),(79.6,722.3),(68.6,717.2),(67.5,716.2),(79,716),(75,707),(70.6,688),(69.3,688.6),(66,676),(58.8,650),(57.2,638),(56.4,625),(53,623),(52.2,616),(50.8,612),(50.5,597),(44.5,588),(45.5,570),(47.6,557.4),(49.3,554.6),(52.6,534.2)]).buffer(0)
@@ -37,7 +37,9 @@ isl=Polygon([(197.5,538.6),(198.6,537.8),(199.8,538.4),(206.4,546.4),(206.1,548.
 # --- Huecos entre acera y fachada (cero/fuente/huecos.py), con el material de la acera contigua
 import collections;hu=collections.defaultdict(list)
 for m,g in json.load(open(R+'cero/fuente/huecos.json')):hu[m].append(Polygon(g[0],g[1:]).buffer(0))
-for m,l in hu.items():zona('huecos-'+m,unary_union(l).difference(isl),m,.006,14)
+for m,l in hu.items():zona('huecos-'+m,unary_union(l).difference(isl),m,.006,14,.01)
+JU=json.load(open(R+'cero/fuente/juntas.json'))
+if JU['juntas']:g=unary_union([Polygon(p[0],p[1:]).buffer(0) for p in JU['juntas']]);Z.append(dict(id='juntas-paso',m='asfalto',h=.024,c=1,t=tri(g,14)));print('juntas-paso',round(g.area,1),'m2')
 # --- Isleta pintada del acceso al supermercado: en la ortofoto es calzada con cebreado, no una acera con bordillo
 llanas=[[[round(a,2),round(b,2)] for a,b in isl.exterior.coords[:-1]]]
 Z.append(dict(id='isleta-pintada',m='asfalto',h=0,c=1,t=tri(isl)))
@@ -48,4 +50,4 @@ zona('parque-azul',par.intersection(a).difference(c),'caucho_azul',.05);zona('pa
 # --- Arranque norte del Puente de la Misericordia: la acera oeste adoquinada se estrecha hasta el pretil en vez de cortarse a escuadra
 borde=[(-60.95,299.1),(-61.35,300.6),(-62.0,302.6),(-62.75,304.6),(-63.1,305.6)]
 zona('puente-norte',Polygon([(-62.7,299.1),*borde,(-63.5,305.6),(-62.62,302.0)]),'adoquin_ribera',.006);cantos.append([list(p) for p in borde])
-json.dump(dict(zonas=Z,plataformas=plataformas,vados=vados,cantos=cantos,llanas=llanas),open(R+'cero/pavimentos44.json','w'),separators=(',',':'))
+json.dump(dict(zonas=Z,plataformas=plataformas,vados=vados,cantos=cantos,llanas=llanas,fuera=JU['cantos'],restos=sum(JU['restos'],[]),faldas=sum(JU['faldas'],[])),open(R+'cero/pavimentos44.json','w'),separators=(',',':'))

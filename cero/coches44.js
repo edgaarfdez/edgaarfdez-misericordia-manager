@@ -21,19 +21,31 @@ export function coches44(){
  {const p=[],i=[];for(const o of lista){const n=p.length/3,w=.88,l=o.m==='F01'?2.45:2.0,t=o.m==='F01'?1.9:1.4;for(const y of [.0,t])for(const [a,b] of [[-w,-l],[w,-l],[w,l],[-w,l]]){O.set(a,y,b).applyMatrix4(o.mat);p.push(O.x,O.y,O.z)}
    for(const [a,b,c,d] of [[4,7,6,5],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]])i.push(n+a,n+b,n+c,n+a,n+c,n+d)}
   const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setIndex(i);const m=new T.Mesh(G,new T.MeshBasicMaterial());m.name='Coches_estacionados_cuerpo';m.layers.disableAll();m.userData.altimetria=true;m.castShadow=false;g.add(m)}
- if(!flota){g.userData.mover=()=>{};return g}
+ if(!flota){g.userData.mover=g.userData.encuadre=()=>{};return g}
  const cupo={T01:lista.filter(o=>o.m==='T01').length,F01:lista.filter(o=>o.m==='F01').length},mallas={}
  for(const m of ['T01','F01'])for(const n of ['b','c'])for(const pieza of ['cuerpo','rueda']){
   const k=`v43${m}${n}_${pieza}`,I=new T.InstancedMesh(flota.formas[k](),flota.material(k),cupo[m]*(pieza==='rueda'?4:1));I.name='Estacionados_'+k;I.count=0;I.castShadow=true;I.receiveShadow=true;I.frustumCulled=false;I.userData.altimetria=true
   I.setColorAt(0,lista[0].c);mallas[m+n+pieza]=I;g.add(I)}
  const ruedas={};for(const m of ['T01','F01'])ruedas[m]=Object.values(flota.ruedas[m]).map(([x,y,z])=>new T.Matrix4().compose(O.set(x,flota.radios[m],z),q.setFromAxisAngle(Y.set(0,1,0),x>0?0:Math.PI),S.set(1,1,1)))
- let ux=1e9,uz=1e9,ur=0
+ let ux=1e9,uz=1e9,ur=0,uv=0,cerca=lista,vieja=true
  g.userData.mover=(x,z,radio,v)=>{
   g.visible=v<420;if(!g.visible)return
-  const r=Math.min(LEJOS+60,Math.max(110,radio*1.15));if(Math.hypot(x-ux,z-uz)<6&&Math.abs(r-ur)<12)return;ux=x;uz=z;ur=r
-  const n={};for(const k in mallas)n[k]=0
-  for(const o of lista){const d=Math.hypot(o.x-x,o.z-z);if(d>r)continue;const c=o.m+(d<CERCA&&v<60?'b':'c'),A=mallas[c+'cuerpo'],B=mallas[c+'rueda'];A.setMatrixAt(n[c+'cuerpo'],o.mat);A.setColorAt(n[c+'cuerpo']++,o.c);for(const w of ruedas[o.m]){B.setMatrixAt(n[c+'rueda'],R.multiplyMatrices(o.mat,w));B.setColorAt(n[c+'rueda']++,o.c)}}
-  for(const k in mallas){const I=mallas[k];I.count=n[k];I.visible=n[k]>0;I.instanceMatrix.needsUpdate=true;if(I.instanceColor)I.instanceColor.needsUpdate=true}
+  const r=Math.min(LEJOS+60,Math.max(110,radio*1.15));if(Math.hypot(x-ux,z-uz)<6&&Math.abs(r-ur)<12)return;ux=x;uz=z;ur=r;uv=v
+  cerca=lista.filter(o=>(o.d=Math.hypot(o.x-x,o.z-z))<=r);vieja=true
+ }
+ // Solo se dibujan los coches del encuadre (con holgura para el giro y las sombras). Se rehace al girar 4° o avanzar 1,5 m.
+ const F=new T.Frustum(),V=new T.Matrix4(),D=new T.Vector3(),pd=new T.Vector3(),pp=new T.Vector3(1e9),B=new T.Sphere()
+ g.userData.encuadre=cam=>{
+  if(!g.visible)return
+  cam.getWorldDirection(D);if(!vieja&&D.dot(pd)>.9976&&cam.position.distanceTo(pp)<1.5&&cam.zoom===g.userData.zoom)return
+  vieja=false;pd.copy(D);pp.copy(cam.position);g.userData.zoom=cam.zoom;cam.updateMatrixWorld();F.setFromProjectionMatrix(V.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse))
+  const n={},persp=cam.isPerspectiveCamera;for(const k in mallas)n[k]=0
+  for(const o of cerca){
+   const d=persp?Math.hypot(o.x-cam.position.x,o.z-cam.position.z):o.d;B.center.setFromMatrixPosition(o.mat);B.radius=persp?7+d*.09:16;if(!F.intersectsSphere(B))continue
+   const c=o.m+(d<CERCA&&(persp||uv<60)?'b':'c'),A=mallas[c+'cuerpo'],W=mallas[c+'rueda'];A.setMatrixAt(n[c+'cuerpo'],o.mat);A.setColorAt(n[c+'cuerpo']++,o.c)
+   if(d<85)for(const w of ruedas[o.m]){W.setMatrixAt(n[c+'rueda'],R.multiplyMatrices(o.mat,w));W.setColorAt(n[c+'rueda']++,o.c)}
+  }
+  for(const k in mallas){const I=mallas[k];I.count=n[k];I.visible=n[k]>0;if(!n[k])continue;for(const [a,m] of [[I.instanceMatrix,16],[I.instanceColor,3]])if(a){a.clearUpdateRanges();a.addUpdateRange(0,n[k]*m);a.needsUpdate=true}}
  }
  return g
 }
