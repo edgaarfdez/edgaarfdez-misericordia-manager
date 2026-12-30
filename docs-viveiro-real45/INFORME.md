@@ -37,7 +37,7 @@ No se fuerza más porque los 367 puntos de control altimétrico no se mueven.
 | Puertas | 160 de 160 alcanzables, sin fallos |
 | Recorridos (14 a pie, 7 muros, 4 en coche) | 25/25 |
 | Portalón andando con teclado | Completo; cerrado no se atraviesa |
-| `npm run test:grafico` | GRAFICO_PENDIENTE |
+| `npm run test:grafico` | Sin fallos en capilla, Carlos V, plaza, Santa María, Concepcionistas, San Francisco, paseo y calle. La primera pasada dio 11 avisos: mi luz del casco aclaraba también la vista de gestión. Se limitó a la altura de la calle; no se tocó la referencia |
 
 **Referencias de prueba que cambian, y por qué.** Ninguna se ha ajustado para tapar un fallo:
 - `escena35` y `patrimonio35`: exigían la puerta que se ha pedido retirar.
@@ -45,9 +45,16 @@ No se fuerza más porque los 367 puntos de control altimétrico no se mueven.
 - `ambito.json > autorizado45_viveiro`: 15 objetos nominales con huella exacta. Las huellas anteriores no se tocan. La piedra de la capilla, las imágenes y los tronos salen idénticos.
 - `pasos32.json` y `banda33.json`: trasladados a la red nueva; donde no hay cambios se conserva lo validado.
 
-**Fallos propios encontrados y corregidos por las pruebas:** calles niveladas que movían 4 controles del IGN; índices de peatones desplazados, que provocaban roces entre vecinos; un edificio que perdía una fila de ventanas; geometría no numérica en dos cipreses.
+**Fallos propios encontrados y corregidos por las pruebas:** calles niveladas que movían 4 controles del IGN; índices de peatones desplazados, que provocaban roces entre vecinos; un edificio que perdía una fila de ventanas; geometría no numérica en dos cipreses; la luz de la vista de gestión; el interior completo de la capilla dibujándose desde la calle; la hoja del portalón tapando la cámara al salir.
 
 ## Pendiente de Edgar
 1. Autoría de las fotos de la cúpula, o repositorio privado.
 2. Si el cancel interior es como se ve.
 3. Probar los FPS en el Mac.
+
+## Observado, fuera de este encargo
+- Algún visitante de la capilla aparece con la figura antigua, de bloques. Es del sistema de personajes (Salto Generacional). Aquí solo se evita que tape la cámara en el umbral: no se dibuja a quien queda a menos de 1,5 m de ella; su recorrido no cambia.
+- Las tiendas siguen usando la puerta de paso que aparece al acercarse, el mismo recurso que se ha retirado de la capilla.
+
+## Comparativas
+En `comparativas/`. La cámara es la misma antes (`782b0c5`) y ahora. «Ahora» incluye el 0.44, así que las macetas, algunas tapas y los escaparates con fondo son de esa operación.

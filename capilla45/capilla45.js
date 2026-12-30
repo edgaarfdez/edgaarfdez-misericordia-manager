@@ -82,6 +82,8 @@ export function crearCapilla45({scene,groups,cota,wake=()=>{},ensuciar=()=>{},av
    if(!sal.position.length)return;const q=new T.BufferGeometry();for(const k in sal)q.setAttribute(k,new T.Float32BufferAttribute(sal[k],g.attributes[k].itemSize));suelta(q,o.material,padre,nombre)}
   espejo(obj('C4_Muros_1'),p=>p.every(q=>q[2]>8.36&&q[1]<3.95)&&Math.max(...p.map(q=>q[0]))<-.385,f.muros,marco,'Derrame45_derecho')
   espejo(obj('C4_Suelo_2'),p=>p.every(q=>q[2]>8.3&&q[0]<-.6)&&p.some(q=>q[1]>.03),f.fijo.parent,marcoF,'Peldanos45_derecho')
+  // Losa de umbral en los dos vanos: tapa el canto del terreno entre el zaguán y la acera
+  {const k=new T.MeshStandardMaterial({color:0x8d8272,roughness:.92,metalness:0});for(const [x0,x1] of [[.155,2.79],[-3.035,-.4]]){const g=new T.BoxGeometry(x1-x0,.5,.56);g.translate((x0+x1)/2,.485,9.35);suelta(g,k,f.muros,'Umbral45')}}
   // 4. Techo
   let lienzos=null;try{if(globalThis.document?.getElementById('b39-cupula45'))lienzos=await globalThis.__nucleo.leer('cupula45')}catch(e){console.warn('Cúpula:',e)}
   techo=techo45(lienzos);techo.visible=false;techo.position.y=suelo;scene.add(techo);techo.updateMatrixWorld(true)
@@ -110,7 +112,7 @@ export function crearCapilla45({scene,groups,cota,wake=()=>{},ensuciar=()=>{},av
   if(mueve){wake();const t=performance.now();if(t-previo>120){ensuciar();previo=t}}
   return mueve
  }
- const guardadas=[];let nave=null
+ const guardadas=[];let nave=null,vida=null;const copias=[]
  function vista(ojo,mira,noche){
   // Deshace lo ocultado en el fotograma anterior antes de decidir de nuevo
   const d=listo&&dentro(ojo.x,ojo.z)&&ojo.y<suelo+9.6&&ojo.y>suelo-1
@@ -127,9 +129,16 @@ export function crearCapilla45({scene,groups,cota,wake=()=>{},ensuciar=()=>{},av
   get listo(){return listo},get camaraDentro(){return camDentro},get techo(){return techo},get cancel(){return cancel},get apertura(){return giro[1]},
   /** El interior se dibuja si se puede ver: puerta abierta o alguien dentro. */
   get visible(){return listo&&(giro[1]>.01||giro[0]>.01||camDentro||pos.y>-90&&dentro(pos.x,pos.z))},
-  restaurar(){for(const o of guardadas)o.visible=true;guardadas.length=0},
+  restaurar(){for(const o of guardadas)o.visible=true;guardadas.length=0;for(const [o,k,a] of copias){o.instanceMatrix.array.set(a,k);o.instanceMatrix.needsUpdate=true}copias.length=0},
   /** Dentro, con el portalón cerrado o de espaldas a él, la villa no se ve: no se dibuja. */
-  aislar(cam){if(!camDentro){
+  aislar(cam){
+   // En el umbral no hay sitio para apartar la cámara: a quien quede pegado a ella no se le dibuja en ese fotograma. Su recorrido no cambia.
+   const e=cam.matrixWorld.elements,cx=e[12],cz=e[14]
+   if(pos.y>-90&&Math.hypot(cx-1.41,cz-9.45)<3.2){vida??=scene.getObjectByName('Vida urbana')
+    for(const o of vida?.children||[]){if(!o.visible)continue
+     if(o.isInstancedMesh){const A=o.instanceMatrix.array;let toca=false;for(let i=0;i<o.count;i++){const k=i*16;if(Math.hypot(A[k+12]-cx,A[k+14]-cz)<1.5){copias.push([o,k,A.slice(k,k+11)]);A.fill(0,k,k+11);toca=true}}if(toca)o.instanceMatrix.needsUpdate=true}
+     else if(Math.hypot(o.position.x-cx,o.position.z-cz)<1.5){o.visible=false;guardadas.push(o)}}}
+   if(!camDentro){
     // Desde la calle, con el cancel cerrado, solo se ve el zaguán: la nave, el altar y las imágenes no se dibujan (unos 500 000 triángulos)
     if(!listo||giroCancel>.01||!(giro[1]>.01||giro[0]>.01))return 0
     if(!nave){const B=new T.Box3();nave=[];scene.traverse(o=>{if(!o.isMesh)return;let r=o,c=false;while(r){if(r.name==='Capilla_interior'||r.name==='C4_Muros')c=true;r=r.parent}if(c&&!velo.includes(o)&&B.setFromObject(o).max.z<6.4)nave.push(o)})}
