@@ -1,4 +1,5 @@
 import {accesos} from './vecinos35.mjs'
+import {portalon} from './capilla45/estado45.mjs'
 // Posición contrastada contra las caras del propio modelo, usando sus marcos
 // de fachadas y la cota final muestreada en cada acceso. Los muebles son de
 // simulación, no un levantamiento de la posición del mobiliario municipal.
@@ -15,6 +16,7 @@ function abrir({situar,poner},p,valor,detalle){
  const {x,y,z,puerta35:tipo,marco:[giro,w,h]}=p
  const f=Math.min(1,Math.max(0,valor||0)),ang=1.38*f*f*(3-2*f)
  const mercado=tipo==='mercado',cap=tipo==='cap'
+ if(cap){portalon.vecinos[x<0?0:1]=f;return}   // 0.45: la capilla mueve sus postigos reales (capilla45), sin hojas superpuestas
  // El espesor oscuro representa la transición al interior lógico. En fachada
  // las hojas reproducen la disposición de cuarterones y tachuelas de model.js.
  situar(p,x,y,z,giro)

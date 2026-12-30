@@ -44,6 +44,7 @@ fs.writeFileSync(destino,
     .replace("/*css*/",()=>read("style.css")+read("viva/interfaz.css"))
     .replace("/*bundle*/",()=>cuerpo(menu).replaceAll("</script","<\\/script"))
     .replace("<!--bloques-->",()=>bloque('mapas',fs.readFileSync(BLOQUES.mapas))+bloque('terreno',fs.readFileSync(BLOQUES.terreno))+bloque('flota43',fs.readFileSync(BLOQUES.flota43))+bloque('mundo',Buffer.from(cuerpo(mundo)))+bloque('humanos',humanos)+bloque('capilla',fs.readFileSync(BLOQUES.capilla))
+      +(fs.existsSync('capilla45/privado/cupula45.webp')&&!process.argv.includes('--publico')?bloque('cupula45',fs.readFileSync('capilla45/privado/cupula45.webp')):'')   // lienzos de la cúpula: solo en copia privada
       +bloque('cuerpoViva',fs.readFileSync('personajes/01-movimiento-humano/modelos/hombre-LOD1.glb'))
       +bloque('ciclosViva',fs.readFileSync('personajes/01-movimiento-humano/animaciones/hombre/religiosa.glb'))),
 );

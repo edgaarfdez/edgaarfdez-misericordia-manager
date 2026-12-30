@@ -1,3 +1,4 @@
+import {portalon} from '../capilla45/estado45.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
@@ -52,8 +53,10 @@ test('Seis accesos con giro reversible de las hojas y estados independientes del
   for(let i=0;i<m.count;i++)if(m.userData.ids35[i]?.puerta35)p.push(m.instanceMatrix.array.slice(i*16,i*16+16))
   return p
  }
- const a=hojas(0),b=hojas(.3),c=hojas(1)
- assert.equal(new Set(porTipo('caja').userData.ids35.filter(o=>o?.puerta35)).size,6)
+ // 0.45 (Operación Viveiro Real, D2): las dos puertas de la capilla ya no son hojas superpuestas; mueven los postigos reales de capilla45
+ const cap=[],a=hojas(0);cap.push([...portalon.vecinos]);const b=hojas(.3);cap.push([...portalon.vecinos]);const c=hojas(1);cap.push([...portalon.vecinos])
+ assert.equal(new Set(porTipo('caja').userData.ids35.filter(o=>o?.puerta35)).size,4)
+ assert.notDeepEqual(cap[0],cap[1]);assert.notDeepEqual(cap[1],cap[2])
  assert.notDeepEqual(a,b);assert.notDeepEqual(b,c);assert.deepEqual(a,hojas(0))
  e.destruir()
 })

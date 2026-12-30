@@ -1,3 +1,4 @@
+import {BAJA,dentro as dentro45} from '../capilla45/datos45.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {scene,city,groups,roofs,T,suelo} from './escena29.mjs'
@@ -52,12 +53,13 @@ test('El interior antiguo no está en la escena y el nuevo se abre y se cierra s
  assert.equal(cuenta(),n,'abrir y cerrar no crea ni quita objetos')
 })
 
-test('El pavimento nuevo cubre la planta de la nave por encima del terreno',()=>{
- const cap=vista(true),y=cota+ANCHOR.y,suelos=[];cap.traverse(o=>{if(o.isMesh&&/C4_Suelo/.test(o.name+o.parent?.name)){o.material.side=T.DoubleSide;suelos.push(o)}});assert.ok(suelos.length)
+// 0.45 (Operación Viveiro Real, D3): la nave está a su cota real, por debajo de la calle, y el terreno se abre bajo ella (abrirSuelo)
+test('El pavimento cubre la planta de la nave a su cota y el terreno se abre bajo él',()=>{
+ const cap=vista(true),y=cota+ANCHOR.y+BAJA,suelos=[];cap.traverse(o=>{if(o.isMesh&&/C4_Suelo/.test(o.name+o.parent?.name)){o.material.side=T.DoubleSide;suelos.push(o)}});assert.ok(suelos.length)
  const r=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0),0,1.6);let n=0,min=9,fuera=0
  for(let i=-7;i<=7;i++)for(let j=0;j<=15;j++){
   const x=i*.4+.007,z=j*.5+.003;r.ray.origin.set(x,y+.6,z);const h=r.intersectObjects(suelos,false)[0];if(!h){fuera++;continue}
-  assert.ok(Math.abs(h.point.y-y)<.06,'cota del suelo en '+x+', '+z+': '+(h.point.y-y));min=Math.min(min,h.point.y-suelo(x,z));n++
+  assert.ok(Math.abs(h.point.y-y)<.06,'cota del suelo en '+x+', '+z+': '+(h.point.y-y));assert.ok(dentro45(x,z),'fuera del hueco del terreno en '+x+', '+z);min=Math.min(min,suelo(x,z)-h.point.y);n++
  }
- console.log('Pavimento de la fase 4:',n,'puntos,',fuera,'sin losa, sobre el terreno',min.toFixed(3),'m');assert.ok(n>200&&fuera<n*.1);assert.ok(min>.01)
+ console.log('Pavimento de la fase 4:',n,'puntos,',fuera,'sin losa, bajo la calle',min.toFixed(3),'m');assert.ok(n>200&&fuera<n*.1);assert.ok(min>.3)
 })

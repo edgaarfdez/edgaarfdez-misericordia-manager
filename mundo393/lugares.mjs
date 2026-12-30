@@ -16,6 +16,7 @@ export function destinos(puntos,casas,u){
  return lista.concat(locales)
 }
 export function acceso(l,j,u){
+ if(l.uso==='capilla')return ''                         // el presidente tiene llave: abierta para él las 24 horas
  const [a,b]=horarios[l.uso]
  if(j.hora<a||j.hora>=b)return 'Cerrado · '+a+'–'+b+' h'
  if(l.uso==='colegio'&&!u.mundo.permiso)return 'Falta matrícula'

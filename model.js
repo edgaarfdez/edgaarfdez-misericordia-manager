@@ -336,7 +336,7 @@ export function build(scene) {
   for (let x of [-1.49, 1.49]) {
     for(let f of [-1,1]){
       box(x+f*.79,1.74,9.57,.14,3.19,.56,trim)
-      box(x+f*.715,1.72,9.63,.045,3.12,.32,0x765844)
+      box(x+f*.735,1.74,9.6,.03,3.26,.4,0xa58c72)
     }
     for (let i = 0; i < 9; i++) {
       let a = 0.48 + (i * (pi - 0.96)) / 9;
@@ -353,7 +353,7 @@ export function build(scene) {
       );
     }
     for (let s of [-1, 1]) {
-      box(x + s * 0.765, 1.73, 9.87, 0.064, 3.17, 0.094, 0x806248);
+      box(x + s * 0.775, 1.73, 9.87, 0.064, 3.17, 0.094, 0xb19a81);
       for (let j = 0; j < 3; j++)
         box(
           x + s * 0.94,
@@ -381,19 +381,7 @@ export function build(scene) {
       ball(x+s*1.04,4.1,9.96,.085,trim)
     }
     arc(x, 3.875, 9.89, 0.175, 0.038, 0x8c715c, 0, 2 * pi);
-    for (let dx of [-0.54, -0.13, 0.13, 0.54])
-      for (let y of [0.44, 1.01, 1.39, 1.93, 2.29, 2.84])
-        ball(x + dx, y, 9.605, 0.018, 0xa18356);
-
-    box(x, 1.68, 9.31, 1.78, 3.18, 0.19, 0x5d574d);
-    box(x, 1.63, 9.43, 1.44, 3.02, 0.16, 0x241d1c);
-    for (let dx of [-0.34, 0.34]) {
-      for (let y of [0.73, 1.66, 2.56]) {
-        box(x + dx, y, 9.53, 0.596, 0.805, 0.07, 0x4d4943);
-        box(x + dx, y, 9.57, 0.48, 0.69, 0.04, 0x38352f);
-      }
-      ball(x + dx * 0.38, 1.42, 9.63, 0.052, gold);
-    }
+    // 0.45: las hojas las pone capilla45/portalon45.js; aquí solo queda la portada de piedra
     for (let s of [-1, 1]) {
       box(x + s * 0.93, 1.83, 9.77, 0.23, 3.37, 0.32, trim);
       for (let y of [0.33, 3.38])

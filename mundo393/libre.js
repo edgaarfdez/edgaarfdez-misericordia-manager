@@ -30,6 +30,9 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  async function entrar(l,restaurar=false){
   if(abriendo||cambio||dentro)return
   const motivo=acceso(l,reloj(),u)
+  if(l.uso==='capilla'&&capilla.fisica){                 // partida guardada dentro con el sistema anterior: se aparece en la nave
+   m.interior=m.pos=null;return void capilla.precargar(true).then(ok=>{if(ok&&activo)viajar({x:-.45,y:capilla.fisica.suelo,z:6.9})})
+  }
   if(motivo&&!restaurar)return noticia(motivo)
   if(l.uso==='capilla'&&!capilla.listo){
    abriendo=true;noticia('Preparando la capilla…')
@@ -53,6 +56,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  }
  function buscar(){
   const j=reloj()
+  const real=capilla.fisica&&portalon45(j);if(real!==undefined&&real!==false)return real
   if(abriendo)return {titulo:'Preparando la capilla…',fn:()=>{}}
   if(m.actividad)return {titulo:'Interrumpir · '+tareas[m.actividad.id][0],fn:cancelar}
   if(dentro){
@@ -70,6 +74,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
    if(q&&distancia(q,pos)<1.9)l=elegido
    else m.parada=null
   }
+  if(l?.uso==='capilla'&&capilla.fisica)l=null           // 0.45: la capilla no lleva puerta de paso, sino su portalón
   portal.g.visible=!!l&&distancia(pos,l)<4
   if(l){
    const nx=l.nx??0,nz=l.nz??1
@@ -81,6 +86,25 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   }
   return exterior(j)
  }
+ // 0.45 · Capilla: el portalón derecho se abre y se cierra a mano y se entra andando. Devuelve la acción, null (dentro y sin nada que hacer) o false (no toca).
+ let dentroCap=false,rotulo=''
+ function portalon45(j){
+  const c=capilla.fisica,adentro=c.dentro(pos),d=Math.hypot(pos.x-1.41,pos.z-9.45)
+  if(m.actividad)return adentro?{titulo:'Interrumpir · '+tareas[m.actividad.id][0],fn:cancelar}:false
+  if(adentro!==dentroCap){if(adentro)rotulo=lugar.textContent;lugar.textContent=adentro?'Capilla de la Misericordia':rotulo;dentroCap=adentro}
+  if(abriendo)return {titulo:'Preparando la capilla…',fn:()=>{}}
+  if(d<(adentro?1.75:2.6)){
+   if(c.estado.jugador)return {titulo:'Cerrar el portalón',fn:()=>{c.estado.jugador=0;m.portalon=0;gesto('cerrar_puerta');persistir()}}
+   return {titulo:'Abrir el portalón',fn:async()=>{
+    if(!capilla.listo){abriendo=true;const ok=await capilla.precargar(true);abriendo=false;if(!ok)return noticia('No se pudo abrir la capilla')}
+    c.estado.jugador=1;m.portalon=1;gesto('abrir_puerta_empujar')
+    if(!adentro){caja(u,porId('capilla-puerta'),reloj()).visitas++;m.parada=null}persistir()}}
+  }
+  if(!adentro)return false
+  const o=objeto({l:{uso:'capilla'},p:pos});return o?{titulo:o.nombre,fn:()=>comenzar(o.id)}:null
+ }
+ // Se cierra solo cuando el presidente ya está lejos del portalón, por dentro o por fuera
+ function vigila45(){const c=capilla.fisica;if(!c?.estado.jugador)return;const d=Math.hypot(pos.x-1.41,pos.z-9.45);if(d>(c.dentro(pos)?12:7)){c.estado.jugador=0;m.portalon=0;persistir()}}
  const calles=urbano(puntos,bancos,paradas)
  calles.push({id:'fuente',nombre:'Beber en la fuente',x:-102.18,z:491.14,radio:2})
  const hud=document.createElement('button'),panel=document.createElement('section'),volver=document.createElement('button')
@@ -252,7 +276,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  }
  hud.onclick=resumen;volver.onclick=salir
  function paso(dt){
-  actualizar()
+  actualizar();vigila45()
   if(cambio){
    const previo=t;t+=dt
    if(previo<.48&&t>=.48)cambio()
@@ -273,7 +297,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   return dt?Math.hypot(a-p.x,b-p.z)/dt:0
  }
  return {paso,andar,get pose(){
-  if(!dentro)return null
+  if(!dentro&&!(capilla.fisica?.dentro(pos)&&m.actividad))return null
   return ({dormir:'dormir_boca_arriba','sofá':'sentado_relajado',silla:'sentado_mirando',rezar:'rezar_de_pie'})[m.actividad?.id]
  },get dentro(){return dentro},get factor(){return ritmo(u)},get bloqueado(){return !!cambio||abriendo||!panel.hidden||!!m.actividad},
   mirar(dx){if(dentro)dentro.p.yaw-=dx},
@@ -289,7 +313,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
     return !['Tab','Space','Enter'].includes(k)
    }
    if(k==='KeyQ'&&dentro){salir();return true}return false},
-  activar(){activo=true;const l=porId(m.interior);if(l&&!dentro)entrar(l,true);if(!l)m.interior=m.pos=null},
+  activar(){activo=true;if(capilla.fisica&&m.portalon)capilla.precargar(true).then(ok=>{if(ok)capilla.fisica.estado.jugador=1});const l=porId(m.interior);if(l&&!dentro)entrar(l,true);if(!l)m.interior=m.pos=null},
   ocultar(){cerrar();activo=false;portal.g.visible=false;cambio=null;t=0;velo.style.opacity=0;dentro?.destruir();dentro=null;cerca=null},
   pintar(renderer,jugador,dt,aspect){if(dentro&&jugador){const j=reloj();dentro.pintar(renderer,jugador,dt,aspect,j,!acceso(dentro.l,j,u),Math.min(1,t*3,(1-t)*3));return true}return false}
  }

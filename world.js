@@ -41,6 +41,7 @@ import { IN as SMI, SM_FIGURES } from "./santamaria_interior";
 import { SM } from "./santamaria";
 import { build } from "./model";
 import { tejados } from "./tejados";
+import {crearCapilla45} from './capilla45/capilla45'
 import { PRIMERA_PERSONA } from "./config";
 /** Levanta el mundo cediendo el turno entre piezas: el menú responde mientras tanto. avisa(0..1) informa del avance. */
 const MEDIDA39=typeof location!=='undefined'&&/captura/.test(location.hash)
@@ -139,6 +140,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     mostrar: () => [],                           // el interior lo enciende interior33.js
   });
   const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY,renderer,wake,camera,{ensayar,armar:()=>armar(roofs,'capilla',{tapas:()=>[groups.cubierta],cortadas:()=>[groups.base,groups.shell]},ensayar,{a:now.a,elev:Math.max(.22,now.elev)})})
+  const capilla45=sincronizarCapilla.fisica=crearCapilla45({scene,groups,cota:capillaY,wake,ensuciar:()=>grafico?.ensuciar()})   // 0.45: portalón, entrada a pie y techo
   let humanosPedidos=false,capillaPedida=false,sombraTejado=false,ultimaSombraTejado=0
   let consecutive = false,
     raf = 0,
@@ -194,7 +196,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     ray = new T.Raycaster();
   // Consola de captura y diagnóstico: solo con #captura en la dirección
   enlace43.infra=crearInfra(enlace43.flota);scene.add(enlace43.infra.grupo)
-  if(/captura|medir/.test(location.hash))window.__cap={T,scene,renderer,camera,get activa(){return activa},modo:m=>{modoCamara=m},goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake,ojo:p=>{ojo41=p;wake()},get tercera(){return tercera},get vida(){return peaton},farolas:farolas38}
+  if(/captura|medir/.test(location.hash))window.__cap={T,scene,renderer,camera,get activa(){return activa},modo:m=>{modoCamara=m},goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake,ojo:p=>{ojo41=p;wake()},get tercera(){return tercera},get vida(){return peaton},get fisica45(){return capilla45},farolas:farolas38}
   function resize() {
     width = innerWidth;
     height = innerHeight;
@@ -606,6 +608,8 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     if(roofs.update(dt,{a,elev:e})){sombraTejado=true;wake()}
     // La sombra del edificio abierto se rehace unas nueve veces por segundo mientras se mueve y una última al parar, no en cada fotograma
     if(sombraTejado){if(!enMarcha(roofs)||t-ultimaSombraTejado>110){grafico.ensuciar();sombraTejado=false;ultimaSombraTejado=t}else wake()}
+    capilla45.paso(dt,tercera?.modo==='si'&&!tercera.conduce?tercera.pos:null)
+    if(capilla45.vista(activa.position,null,grafico.estado.noche)!==capilla45.antes){capilla45.antes=!capilla45.antes;grafico.ensuciar()}
     const detalle=sincronizarCapilla(roofs.activo('capilla'),night)
     // El interior se prepara al acercarse, cuando ya no falta nada por levantar alrededor
     if(!menu&&!capillaPedida&&!city.pendiente&&Math.hypot(now.x,now.z)<150){capillaPedida=true;sincronizarCapilla.precargar()}
@@ -677,9 +681,10 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     }else {
       const mideGPU=cronoGPU.hay&&(M.activo||mode==='auto'&&!menu&&++cuadros%30===0)
       if(mideGPU)cronoGPU.abrir()
+      capilla45.aislar(activa)
       espejo(renderer,scene,activa,alturaMar,menu||inside?0:grafico.ajustes.calidad.reflejos||(level?1:0),t,ambiente.reflejos)
       M.marca('reflejo')
-      grafico.pintar(activa,v)
+      grafico.pintar(activa,v);capilla45.restaurar()
       if(mideGPU)cronoGPU.cerrar()
       const g=cronoGPU.hay?cronoGPU.leer():null;if(g!==null)gpuMs=M.gpu=gpuMs===null?g:gpuMs+(g-gpuMs)*.3
       M.marca('dibujo')
@@ -1030,7 +1035,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     iniciarPaseo(t,destino){
       stop();peaton.seleccionar(destino)
     },
-    get vida(){return peaton},
+    get vida(){return peaton},get fisica45(){return capilla45},
     diagnostics() {
       diag.hidden = !diag.hidden;
       summary = "";
