@@ -9,7 +9,9 @@ const sharp=createRequire(import.meta.url)(process.env.SHARP||'sharp')
 const CAR='personajes/02-viveiro-humano/modelos/',ROP='assets/nueva-generacion/personas/glb/conjuntos/',BASE='personajes/01-movimiento-humano/modelos/'
 // talla, rostro, conjunto
 export const REPARTO=[['hombre','01','01'],['hombre','04','02'],['hombre','07','03'],['hombre','09','01'],['robusto','10','04'],['robusto','11','05'],
- ['mujer','13','06'],['mujer','14','07'],['mujer','16','08'],['mujer','18','06'],['mayor','26','09'],['mayor','25','09'],['mayora','30','10'],['mayora','31','10'],['nino','38','12'],['nino','40','12']]
+ ['mujer','13','06'],['mujer','14','07'],['mujer','16','08'],['mujer','18','06'],['mayor','26','09'],['mayor','25','09'],['mayora','30','10'],['mayora','31','10'],['nino','38','12'],['nino','40','12'],
+ // 0.46: rostros de la biblioteca que no se usaban
+ ['hombre','02','03'],['hombre','05','02'],['hombre','06','02'],['hombre','08','01'],['robusto','12','04'],['mujer','15','07'],['mujer','17','06'],['mujer','20','08'],['mujer','21','07'],['mayor','28','09'],['mayora','32','10'],['mayora','33','10'],['nino','39','12']]
 const Z={propia:6,ojos:7,pelo:2,superior:3,inferior:4,calzado:5}
 const ZONA={PIEL_ROSTRO:Z.propia,BOCA:Z.propia,OJOS:Z.ojos,PESTANAS:Z.propia,PELO:Z.pelo,PIEL_MANOS:Z.propia,PRENDA_INFERIOR:Z.inferior,PRENDA_SUPERIOR:Z.superior,CUELLO:Z.superior,CALZADO:Z.calzado}
 // Hoja de 1024 px: [x,y,lado]
@@ -25,6 +27,8 @@ function mismosHuesos(a,b,q){
  const h=x=>x.j.skins[0].joints.map(i=>x.j.nodes[i].name).join(),m=x=>x.dato(x.j.skins[0].inverseBindMatrices),A=m(a),B=m(b)
  if(h(a)!==h(b)||A.some((v,i)=>Math.abs(v-B[i])>1e-4))throw Error('Esqueleto distinto: '+q)
 }
+// 0.46: cada componente por separado y en diferencias (los de 16 bits, byte bajo y alto aparte). Mismos datos, un tercio menos.
+const planos=(geo,nv,ni)=>{let o=0;const sale=[],b16=(n,k)=>{for(let c=0;c<k;c++){const lo=Buffer.alloc(n),hi=Buffer.alloc(n);let a=0;for(let e=0;e<n;e++){const v=geo.readUInt16LE(o+(e*k+c)*2),d=(v-a)<<16>>16,z=(d<<1^d>>31)&65535;a=v;lo[e]=z&255;hi[e]=z>>8}sale.push(lo,hi)}o+=n*k*2},b8=(n,k)=>{for(let c=0;c<k;c++){const x=Buffer.alloc(n);let a=0;for(let e=0;e<n;e++){const v=geo[o+e*k+c];x[e]=v-a;a=v}sale.push(x)}o+=n*k};b16(nv,3);b16(nv,2);b16(ni,1);if(ni%2)o+=2;for(const k of [3,4,4,3,1])b8(nv,k);return Buffer.concat(sale)}
 const partes=[],ficha=[];let pos=0
 const mete=b=>{const r=[pos,b.length];partes.push(b);pos+=b.length;return r}
 for(const [talla,c,r] of REPARTO){
@@ -55,7 +59,7 @@ for(const [talla,c,r] of REPARTO){
    for(const i of g.dato(q.indices))V.i.push(o+i)
   }
  }
- const mp=cara.j.materials.find(m=>m.name==='PELO').pbrMetallicRoughness.baseColorFactor,pelo=mp.slice(0,3).map(v=>+(v*medias.PELO).toFixed(4))
+ const mp=cara.j.materials.find(m=>m.name==='PELO')?.pbrMetallicRoughness.baseColorFactor,pelo=mp?mp.slice(0,3).map(v=>+(v*medias.PELO).toFixed(4)):[.02,.014,.01]   // sin melena: tono de las cejas
  const nv=V.p.length/3;if(nv>65535)throw Error('demasiados vértices')
  const claro=v=>({input:Buffer.alloc(24*24*4,Buffer.from([v,v,v,255])),raw:{width:24,height:24,channels:4}})
  capas.push({...claro(255),left:HOJA.UNO[0],top:HOJA.UNO[1]},{...claro(Math.round(255*S(.5))),left:HOJA.MEDIO[0],top:HOJA.MEDIO[1]})
@@ -64,7 +68,7 @@ for(const [talla,c,r] of REPARTO){
  const nor=await sharp(lienzo(512,3,[128,128,255],normales),{raw:{width:512,height:512,channels:3}}).webp({quality:86,effort:6}).toBuffer()
  const por=(T,a,f)=>Buffer.from(T.from(a,f).buffer),lim=v=>Math.max(0,Math.min(255,Math.round(v)))
  const pes=[];for(let e=0;e<nv;e++){const w=V.w.slice(e*4,e*4+4),s=w.reduce((a,b)=>a+b,0)||1,k=w.map(v=>Math.round(255*v/s));k[k.indexOf(Math.max(...k))]+=255-k.reduce((a,b)=>a+b,0);pes.push(...k)}
- const geo=Buffer.concat([por(Int16Array,V.p,v=>Math.round(v*16000)),por(Uint16Array,V.u,v=>Math.round(v*65535)),por(Uint16Array,V.i,v=>v),...(V.i.length%2?[Buffer.alloc(2)]:[]),por(Int8Array,V.n,v=>Math.round(v*127)),por(Uint8Array,V.h,v=>v),por(Uint8Array,pes,v=>v),por(Uint8Array,V.c,v=>lim(255*S(Math.max(0,Math.min(1,v))))),por(Uint8Array,V.z,v=>v)]),gz=deflateRawSync(geo,{level:9})
+ const geo=Buffer.concat([por(Int16Array,V.p,v=>Math.round(v*16000)),por(Uint16Array,V.u,v=>Math.round(v*65535)),por(Uint16Array,V.i,v=>v),...(V.i.length%2?[Buffer.alloc(2)]:[]),por(Int8Array,V.n,v=>Math.round(v*127)),por(Uint8Array,V.h,v=>v),por(Uint8Array,pes,v=>v),por(Uint8Array,V.c,v=>lim(255*S(Math.max(0,Math.min(1,v))))),por(Uint8Array,V.z,v=>v)]),gz=deflateRawSync(planos(geo,nv,V.i.length),{level:9})
  ficha.push({id:`MM-CAR-${c}+MM-ROP-${r}`,talla,tono:tono.map(v=>+v.toFixed(4)),pelo,nv,ni:V.i.length,geo:mete(gz),color:mete(tex),normal:mete(nor)})
  console.log(ficha.at(-1).id,talla,'vért',nv,'tri',V.i.length/3,'geo',gz.length>>10,'KB color',tex.length>>10,'KB normal',nor.length>>10,'KB')
  if(process.env.MIRAR)fs.writeFileSync(process.env.MIRAR+'/'+c+'.png',await sharp(tex).png().toBuffer())

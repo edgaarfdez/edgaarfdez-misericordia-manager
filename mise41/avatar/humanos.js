@@ -118,7 +118,7 @@ export async function crearVecinos(grupo,max=26){
    return true
   },
   cerrar(dt){
-   hora+=dt
+   hora+=dt;retratos?.poda(dt)
    for(const g of todos()){
     for(const [n,e] of g.por)if(e.m!==marca){g.m.lleva(e.i,0,-900,0,0,e.escala);g.libres.push(e.i);g.por.delete(n)}
     g.m.malla.visible=g.por.size>0;g.m.avanza(dt)

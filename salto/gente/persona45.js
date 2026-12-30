@@ -9,6 +9,7 @@ import {prepararHumanos} from '../../mise41/avatar/humanos.js'
 import {aligerar} from '../../mise41/avatar/aligerar.js'
 import {porPasos} from '../../pasos39.mjs'
 import {PROTAGONISTAS} from './reparto45.mjs'
+import {comprimida46} from '../../texturas46/comprime46.js'
 import * as paquete from './gente45.bin.js'
 export {PROTAGONISTAS,ROSTROS,ROPAS} from './reparto45.mjs'
 let abierto
@@ -19,7 +20,11 @@ const abrir=()=>abierto??=(async()=>{
  return {ind,fichas,trozo,comun,l}
 })().catch(e=>{abierto=null;throw e})
 const escenas={}
-const escena=k=>escenas[k]??=(async()=>{const P=await abrir(),g=(await P.l.parseAsync(P.trozo(k).buffer,'')).scene;g.traverse(o=>{if(o.isMesh)for(const c of ['map','normalMap','roughnessMap','metalnessMap']){const t=o.material[c];if(t&&P.comun[t.name]&&t.image!==P.comun[t.name]){t.image=P.comun[t.name];t.needsUpdate=true}}});return g})()
+const escena=k=>escenas[k]??=(async()=>{const P=await abrir(),g=(await P.l.parseAsync(P.trozo(k).buffer,'')).scene;g.traverse(o=>{if(o.isMesh)for(const c of ['map','normalMap','roughnessMap','metalnessMap']){const t=o.material[c];if(t&&P.comun[t.name]&&t.image!==P.comun[t.name]){t.image=P.comun[t.name];t.needsUpdate=true}}});await comprime(g);return g})()
+// Color y pelo, a la cuarta parte de memoria. Los relieves se quedan como están. La media de luz se mide antes: el tinte la necesita.
+const hechas=new Map()
+async function comprime(g){const T0=new Set();g.traverse(o=>{if(o.isMesh&&o.material.map)T0.add(o.material.map)});await Promise.all([...T0].map(async t=>{const i=t.image;if(!(i instanceof ImageBitmap))return;if(!hechas.has(i))hechas.set(i,comprimida46(i,{repite:t.wrapS===T.RepeatWrapping}));const c=await hechas.get(i);if(!c)return;c.name=t.name;c.userData.media=media(i);g.traverse(o=>{if(o.isMesh&&o.material.map===t){o.material.map=c;o.material.needsUpdate=true}})}))}
+const media=i=>{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,24,24);const d=x.getImageData(0,0,24,24).data,k=new T.Color();let s=0;for(let j=0;j<d.length;j+=4){k.setRGB(d[j]/255,d[j+1]/255,d[j+2]/255,T.SRGBColorSpace);s+=.2126*k.r+.7152*k.g+.0722*k.b}return s/(d.length/4)}
 const tallas={}
 /** Clips de una talla: los de la biblioteca del juego más los de casa, coche y vida diaria. */
 export function talla45(t){
@@ -41,7 +46,7 @@ export function acabado(m){
  return m
 }
 function tenir(m,color){
- const i=m.map?.image;if(!i)return;const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,24,24);const d=x.getImageData(0,0,24,24).data,k=new T.Color();let s=0;for(let j=0;j<d.length;j+=4){k.setRGB(d[j]/255,d[j+1]/255,d[j+2]/255,T.SRGBColorSpace);s+=.2126*k.r+.7152*k.g+.0722*k.b}s/=d.length/4
+ const i=m.map?.image;if(!i)return;const s=m.map.userData.media??media(i)
  const u={uTinte:{value:new T.Color(color)},uMedia:{value:Math.max(.004,s)}},p=m.onBeforeCompile,q=m.customProgramCacheKey;m.onBeforeCompile=(h,r)=>{p?.call(m,h,r);Object.assign(h.uniforms,u);h.fragmentShader=h.fragmentShader.replace('void main() {','uniform vec3 uTinte;uniform float uMedia;\nvoid main() {').replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=uTinte*clamp(dot(diffuseColor.rgb,vec3(.2126,.7152,.0722))/uMedia,.15,2.6);')};m.customProgramCacheKey=()=>(q?q.call(m):'')+'|tinte45'
 }
 /** Gafas de elaboración propia, ajustadas a la cabeza. */

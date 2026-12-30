@@ -142,6 +142,7 @@ export function vehiculo35(api,a,j,reloj,lod,anim){
  anim.inclinar=(anim.inclinar||0)+(inclinar-(anim.inclinar||0))*(1-Math.exp(-7*Math.max(0,dt)))
  situar(a,a.p.x,(v.y+u.y)*.5+.013,a.p.z,giro,pendiente,anim.inclinar)
  if(tipo==='autobús'){
+  if(lod<2&&enlace43.flota){micro46(enlace43.flota,api,a,lod,noche);return}
   const azul=0x116177,vidrio=0x253a45
   poner('caja',azul,0,.68,0,1.98,.8,5.78)
   poner('caja',vidrio,0,1.68,0,1.96,1.23,5.72)
@@ -256,6 +257,16 @@ export function vehiculo35(api,a,j,reloj,lod,anim){
  }
 }
 
+// 0.46 · L1 con el autobús de la flota Nueva Generación, en versión corta. Mismas medidas de circulación que antes.
+function micro46(flota,{poner},a,lod,noche){
+ const e=.82,k='v43B02'+nivel43(a,lod)+'_',R=flota.ruedas.B02,r=R.RUEDA_DI[1]*e,frena=a.freno||a.v<.05
+ poner('sombra',0,0,.022,0,2.5,1,6.4);poner(k+'cuerpo',marfil,0,0,0,e,e,e)
+ for(const n in R){const p=R[n],l=p[0]>0?1:-1;poner(k+'rueda',0,p[0]*e,r,p[2]*e,e,e,e,l*a.s/r,(l>0?0:pi)+(/_D.$/.test(n)?a.volante||0:0))}
+ // Las hojas salen y corren por fuera
+ const q=a.puerta||0,x=-.10*Math.min(1,q*4);if(flota.hay('B02'+nivel43(a,lod)+'_puertaA')){poner(k+'puertaA',marfil,x,0,q*.50,e,e,e);poner(k+'puertaB',marfil,x,0,-q*.50,e,e,e)}
+ if(noche)poner(k+'cruce',0xfff5dc,0,0,0,e,e,e)
+ if((frena||noche)&&!lod)poner(k+'trasera',frena?rojo:0xb3261a,0,0,0,e,e,e)
+}
 // Carrocería de cada tipo: berlina, familiar, todocamino o compacto. El coche del presidente (id de texto) es la berlina.
 function modeloDe45(tipo,id){if(tipo==='suv')return 'T04';if(tipo==='familiar')return 'T03';if(tipo==='utilitario')return 'T01';if(tipo==='taxi')return id%2?'T02':'T03';if(tipo==='policía')return 'T04';return typeof id!=='number'||id%3===1?'T02':id%3===0?'T01':'T03'}
 // Coche o furgoneta del paquete Nueva Generación, ajustado a las medidas que ya usa la simulación.

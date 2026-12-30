@@ -9,12 +9,14 @@ import {PUNTOS45,SALAS45} from './puntos45.mjs'
 import {piezas46} from '../../museo46/piezas46.js'
 import {TOPES46,rotulo46,sobra46,ZOCALOS46} from '../../museo46/montaje46.mjs'
 import {observador46} from '../../museo46/observar46.js'
+import {comprimida46} from '../../texturas46/comprime46.js'
 import * as mTex from './texturas45.bin.js'
 import * as mCasa from './casa45.bin.js'
 import * as mMuseo from './museo45.bin.js'
 const FUENTE={casa:mCasa,museo:mMuseo},suave=(k,dt)=>1-Math.exp(-k*dt),lim=(v,a,b)=>Math.min(b,Math.max(a,v)),corto=a=>Math.atan2(Math.sin(a),Math.cos(a))
 const abre=b=>{const n=new DataView(b.buffer,b.byteOffset).getUint32(0,true);return [JSON.parse(new TextDecoder().decode(b.subarray(4,4+n))),([o,l])=>b.subarray(4+n+o,4+n+o+l)]}
 async function imagen(b,{srgb=true,repite=true,mip=true}={}){
+ const z=srgb&&mip&&await comprimida46(b,{repite,anisotropia:6});if(z)return z
  const i=await createImageBitmap(new Blob([b],{type:'image/webp'}),{premultiplyAlpha:'none',colorSpaceConversion:'none'}),t=new T.Texture(i);t.flipY=false;t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;if(repite)t.wrapS=t.wrapT=T.RepeatWrapping
  t.generateMipmaps=mip;t.minFilter=mip?T.LinearMipmapLinearFilter:T.LinearFilter;t.anisotropy=mip?6:1;t.needsUpdate=true;return t
 }

@@ -11,6 +11,7 @@ import {prepararHumanos} from './mise41/avatar/humanos'
 import {enlace41} from './mise41/enlace'
 import {farolas38} from './fachadas35.js'
 import {enlace43} from './vehiculos43/enlace.js'
+import {iniciar46} from './texturas46/comprime46.js'
 import {crearFlota} from './vehiculos43/flota43.js'
 import {crearInfra} from './vehiculos43/infra43.js'
 import {puntos41,lugar41} from './mise41/puntos'
@@ -58,6 +59,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
   const scene = new T.Scene(),
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 180);
   enlace43.flota=crearFlota()
+  iniciar46(renderer)
   scene.matrixWorldAutoUpdate = false;   // se actualiza una vez por fotograma, no en cada pasada (sombra móvil, reflejo, escena)
   renderer.localClippingEnabled = true;
   scene.background = new T.Color(0xc3d6d5);

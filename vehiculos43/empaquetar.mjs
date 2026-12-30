@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import * as T from 'three'
 import {deflateSync} from 'fflate'
-import {VARIANTE} from './variantes.mjs'
+import {VARIANTE,recorta,mueve} from './variantes.mjs'
 const DIR='assets/nueva-generacion/vehiculos/glb/MM-VEH-',NIVEL={a:1,b:2,c:3}
 // El habitáculo no se ve: el cristal se dibuja opaco. El reflector del faro queda a la vista sin su tulipa.
 const FUERA=/^(SALPICADERO|TAPICERIA|INTERIOR|PANTALLA|VIDRIO_FARO)/,NODOS_FUERA=/^(INTERIOR|ANCLA|PATA_CABRA|VOLANTE)/
@@ -31,18 +31,20 @@ const guarda=(id,d)=>{
  indice.push([id,nv,d.i.length]);trozos.push(...partes);total+=d.i.length/3;console.log(id.padEnd(16),String(d.i.length/3).padStart(6),'triángulos')
 }
 const ruedas={}
-for(const modelo of ['T01','T02','T03','T04','F01','M01'])for(const [k,lod] of Object.entries(NIVEL)){
+for(const modelo of ['T01','T02','T03','T04','F01','M01','B02'])for(const [k,lod] of Object.entries(NIVEL)){
  const V=VARIANTE[modelo],{j,dato}=lee(`${DIR}${V?.base??modelo}_LOD${lod}.glb`),D={cuerpo:vacia(),cruce:vacia(),trasera:vacia(),inter_I:vacia(),inter_D:vacia()},R={}
  const anda=(i,M,rueda)=>{
   const o=j.nodes[i],nombre=o.name||'';if(NODOS_FUERA.test(nombre))return
   const L=new T.Matrix4();if(o.matrix)L.fromArray(o.matrix);else L.compose(new T.Vector3(...o.translation||[0,0,0]),new T.Quaternion(...o.rotation||[0,0,0,1]),new T.Vector3(...o.scale||[1,1,1]))
   let W=M.clone().multiply(L)
-  if(/^RUEDA_/.test(nombre)){const p=new T.Vector3().setFromMatrixPosition(W);if(V){const y=p.y;p.set(...V.f(p.x,p.y,p.z));p.y=y*V.rueda}(ruedas[modelo]??={})[nombre]=p.toArray().map(v=>+v.toFixed(4));rueda=nombre;R[nombre]=vacia();W=W.clone().setPosition(0,0,0)}
+  if(/^RUEDA_/.test(nombre)){const p=new T.Vector3().setFromMatrixPosition(W);if(V?.corta)p.z=mueve(p.z,V.corta);else if(V){const y=p.y;p.set(...V.f(p.x,p.y,p.z));p.y=y*V.rueda}(ruedas[modelo]??={})[nombre]=p.toArray().map(v=>+v.toFixed(4));rueda=nombre;R[nombre]=vacia();W=W.clone().setPosition(0,0,0)}
   if(o.mesh!==undefined)for(const q of j.meshes[o.mesh].primitives){
    const m=j.materials[q.material],n=m.name;if(FUERA.test(n))continue
    const r=m.pbrMetallicRoughness,f=n.startsWith('VIDRIO')?[.012,.018,.022]:r.baseColorFactor||[1,1,1],tinte=n==='PINTURA'?255:0
    const color=n==='MATRICULA'?[205,206,200]:f.slice(0,3).map(lineal),extra=[tinte,Math.round(255*(n.startsWith('VIDRIO')?.09:r.roughnessFactor??1)),Math.round(255*Math.min(.6,r.metallicFactor??1)),0]
    const pos=dato(q.attributes.POSITION),nor=dato(q.attributes.NORMAL),ind=q.indices===undefined?[...Array(pos.length/3).keys()]:dato(q.indices)
+   if(V?.corta&&!rueda&&!/^PUERTA_1/.test(nombre)){if(/^(PUERTA_2|LETRERO)/.test(nombre))continue;const v=new T.Vector3(),NM=new T.Matrix3().getNormalMatrix(W),q0=[],n0=[];for(let k=0;k<pos.length;k+=3){v.set(pos[k],pos[k+1],pos[k+2]).applyMatrix4(W);q0.push(v.x,v.y,v.z);v.set(nor[k],nor[k+1],nor[k+2]).applyMatrix3(NM).normalize();n0.push(v.x,v.y,v.z)}const [p2,n2,i2]=recorta(q0,n0,ind,V.corta),I=new T.Matrix4();suma(D.cuerpo,p2,n2,i2,I,color,extra);if(/^LUZ_/.test(n)){const s=/CRUCE|DIURNA/.test(n)?'cruce':/POSICION|FRENO/.test(n)?'trasera':null;if(s)suma(D[s],p2,n2,i2,I,[255,255,255],[0,255,0,0])}continue}
+   if(V?.corta&&/^PUERTA_1/.test(nombre)){const M2=W.clone().premultiply(new T.Matrix4().makeTranslation(0,0,mueve(4,V.corta)-4));suma(D[/1A/.test(nombre)?'puertaA':'puertaB']??=vacia(),pos,nor,ind,M2,color,extra);continue}
    deforma=V&&!rueda?V.f:null;const WR=V&&rueda?W.clone().premultiply(new T.Matrix4().makeScale(V.rueda,V.rueda,V.rueda)):W
    suma(rueda?R[rueda]:D.cuerpo,pos,nor,ind,WR,color,extra)
    if(!rueda&&/^LUZ_/.test(n)){const s=/CRUCE|DIURNA/.test(n)?'cruce':/POSICION|FRENO/.test(n)?'trasera':/INTERMITENTE/.test(n)?'inter_'+(new T.Vector3(...pos.slice(0,3)).applyMatrix4(W).x<0?'D':'I'):null;if(s)suma(D[s],pos,nor,ind,W,[255,255,255],[0,255,0,0])}
@@ -64,5 +66,5 @@ for(const n of ['SEM_VEHICULO','SEM_PEATON','FAROLA_BACULO','CONTENEDOR_VERDE','
   for(const c of o.children||[])anda(c,W)}
  for(const i of j.scenes[0].nodes)anda(i,new T.Matrix4());guarda('K'+n,fijo);for(const l in luces)guarda(`K${n}_${l}`,luces[l])
 }
-const cab=Buffer.from(JSON.stringify({indice,ruedas,medidas:{T01:[1.77,1.46,4.083],T02:[1.77,1.45,4.65],T03:[1.79,1.495,4.62],T04:[1.86,1.65,4.33],F01:[1.93,1.97,5.094],M01:[.8,1.284,2.05]},radios:{T01:.317,T02:.317,T03:.317,T04:.358,F01:.338}})),n=Buffer.alloc(4);n.writeUInt32LE(cab.length)
+const cab=Buffer.from(JSON.stringify({indice,ruedas,medidas:{T01:[1.77,1.46,4.083],T02:[1.77,1.45,4.65],T03:[1.79,1.495,4.62],T04:[1.86,1.65,4.33],F01:[1.93,1.97,5.094],M01:[.8,1.284,2.05],B02:[2.5,3.23,7.05]},radios:{T01:.317,T02:.317,T03:.317,T04:.358,F01:.338}})),n=Buffer.alloc(4);n.writeUInt32LE(cab.length)
 const z=deflateSync(Buffer.concat([n,cab,...trozos]),{level:9});fs.writeFileSync('vehiculos43/flota43.bin',z);console.log('total',total,'triángulos ·',(z.length/1024).toFixed(0),'KB')
