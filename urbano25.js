@@ -413,9 +413,8 @@ export function parque(b) {
     const u = -7.2, v = .4, L = 3.4, y = 2.35
     for (const dv of [-L / 2, L / 2]) for (const du of [-.7, .7]) {
       const [x0, z0] = P(u + du, v + dv), [x1, z1] = P(u, v + dv)
-      // Pata inclinada de una pieza (0.46): antes eran seis tacos escalonados
-      const e = .06, Q = (x, h, z) => [[-e, -e], [e, -e], [e, e], [-e, e]].map(([p, q]) => [x + c * p - s * q, h, z + s * p + c * q]), q0 = Q(x0, 0, z0), q1 = Q(x1, y, z1)
-      for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; b.tri(q0[i], q1[i], q1[j], wood2); b.tri(q0[i], q1[j], q0[j], wood2) }
+      const n = 6
+      for (let i = 0; i < n; i++) { const t = (i + .5) / n; b.block(x0 + (x1 - x0) * t, y * i / n, z0 + (z1 - z0) * t, .12, y / n + .02, .12, wood2, a) }
     }
     B(u, y, v, .14, .14, L + .2, wood)
     for (const dv of [-.7]) {   // 0.46: el otro asiento se mueve (acciones46.js)

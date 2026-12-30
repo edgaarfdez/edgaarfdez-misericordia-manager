@@ -317,5 +317,11 @@
    "interior33.js",
    "model.js"
   ]
+ },
+ "autorizado46": {
+  "motivo": "Columpio del parque infantil: uno de los dos asientos pasa a ser móvil para la animación jugar_columpio. Nada más cambia en el lote.",
+  "objetos": [
+   "zona41/Parque_infantil_Misericordia/territorio38#ffffff"
+  ]
  }
 }
