@@ -1,3 +1,4 @@
+import {entrada as museo} from './mundo393/museo.mjs'
 import {iniciarMente,experiencia,valorar,intencion,pagar,precio,enlace,conversar,nivel} from './ia394/mente.mjs'
 import {cajaNegra} from './ia394/caja.mjs'
 import {recordar,ocio} from './vida391/reglas.mjs'
@@ -52,6 +53,8 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
   return {tipo,q,dest,i,ys,x,z,usuario:null,apertura:0}
  })
  const viviendas=entradas(red,bloqueo).lista.map(preparar),porId=new Map(viviendas.map(p=>[p.id,p]))
+ const umbralMuseo=red.cerca(2.15,12.425,1,null,principal)
+ if(umbralMuseo)porId.set(museo.id,{...museo,q:umbralMuseo,residentes:[],capacidad:0})
  function asignar(q,id,plazas=1){
   const candidatos=viviendas.filter(p=>p.q.grupo===q.grupo&&p.residentes.length+plazas<=p.capacidad).sort((a,b)=>d2(q,a.q)-d2(q,b.q))
   return candidatos[id%Math.min(7,candidatos.length)]
@@ -395,6 +398,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
    if(n.actividad!=='visita'&&(j.festivo||j.min>=(n.edad<19?820:940)+n.id%65)){
     n.estado='Fin del turno';n.jornada=j.fecha?.getTime();evento(n,'cambio',n.estado);return
    }
+   if(n.actividad==='visita'&&n.anfitrion===museo.id&&(j.hora<10||j.hora>=19)){n.invitacion=0;return}
    n.acceso=n.actividad==='visita'?n.anfitrion:n.trabajo
    n.fase='portal';return
   }
@@ -867,6 +871,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
     n.dentro=null;n.fase='calle';registrar(n)
    }
    if(n.acceso&&n.dentro){
+    if(n.acceso===museo.id&&(j.hora<10||j.hora>=19))n.espera=0
     if(n.dentro==='laboral'||n.dentro==='estudio'){
      const cierre=(n.dentro==='estudio'?820:940)+n.id%65
      if(n.jornada!==j.fecha?.getTime()||j.min>=cierre)n.espera=0
@@ -897,6 +902,10 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
       n.dentro=n.actividad
       if(n.actividad==='visita'){
        n.invitacion=0;n.estado='De visita';n.espera=28+azar()*22
+       if(n.acceso===museo.id){
+        n.estado=n.personalMuseo?'Recepción del museo':'Visitando el museo'
+        n.espera=n.personalMuseo?Math.max(1,1140-j.min):16+n.id%18
+       }
        const amigo=gente.find(b=>b.hogar===n.acceso&&b.dentro==='casa')
        if(amigo)encuentro(n,amigo,tiempo,16)
       }else{
@@ -992,7 +1001,20 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
   }
  }else{arranque();ampliar()}
  caja.reloj(tiempo);caja.registrar('inicio',0,'semilla '+semilla+' · '+gente.length)
- return {gente,paso,caja,coste,invitar(n,id){
+ let proxima=0
+ function atenderMuseo(j){
+  if(!umbralMuseo||tiempo<proxima||j.hora<10||j.hora>=18.8)return
+  proxima=tiempo+8
+  const presentes=gente.filter(n=>n.acceso===museo.id||n.actividad==='visita'&&n.anfitrion===museo.id&&n.invitacion>tiempo)
+  if(presentes.length>=5)return
+  const personal=!presentes.some(n=>n.personalMuseo)
+  const candidatos=gente.filter(n=>!n.dentro&&!n.conductor&&n.edad>=18&&!n.interlocutor&&!n.social&&!n.espera&&n.fase==='viaje'&&n.puerta==null&&n.asiento==null&&
+   ['paseo','plaza','jardin','arco','puente'].includes(n.actividad)&&nodos.get(n.nodo)?.grupo===principal&&dist(n.a.punto,umbralMuseo)<95&&tiempo>=(n.regresoMuseo??0))
+  const n=candidatos.sort((a,b)=>dist(a.a.punto,umbralMuseo)-dist(b.a.punto,umbralMuseo))[0]
+  if(!n||!viaje(n,umbralMuseo,'visita'))return
+  n.anfitrion=museo.id;n.personalMuseo=personal;n.invitacion=tiempo+180;n.regresoMuseo=tiempo+480
+ }
+ return {gente,paso,caja,coste,atenderMuseo,invitar(n,id){
    const p=porId.get(id)
    if(!p||n.conductor||n.edad<18||p.q.grupo!==nodos.get(n.nodo).grupo||n.dentro||n.asiento!==null||n.puerta!==null||n.social||n.fase!=='viaje'||n.actividad==='casa'||!red.ruta(n.nodo,p.q.id))return false
    n.anfitrion=id;n.invitacion=tiempo+240

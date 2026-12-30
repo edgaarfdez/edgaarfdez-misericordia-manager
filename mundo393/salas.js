@@ -1,9 +1,11 @@
+import {construirCasa,representacion} from './casa.js'
+import {expositores,ubicacion,museo} from './museo.mjs'
 import * as T from 'three'
 import {estancia} from '../hogar3611.js'
 import {persona} from '../figuras33.mjs'
 import {limites,mover} from './lugares.mjs'
 const materiales=new Map(),cubo=new T.BoxGeometry()
-function pieza(g,c,x,y,z,w,h,d){
+export function pieza(g,c,x,y,z,w,h,d){
  if(!materiales.has(c))materiales.set(c,new T.MeshStandardMaterial({color:c}))
  const o=new T.Mesh(cubo,materiales.get(c));o.position.set(x,y,z);o.scale.set(w,h,d);g.add(o);return o
 }
@@ -65,7 +67,9 @@ function comercio(g,l){
  }
  return cartel
 }
-export function sala(l,capilla,estado,censo=[]){
+export function sala(l,capilla,estado,censo=[],entorno={}){
+ const museoActivo=l.uso==='museo', {modelo,partida,u,jornada}=entorno
+ let refrescar
  const casa=['casa','privado'].includes(l.uso),cap=l.uso==='capilla',lim=limites(l.uso)
  const scene=casa?estancia(null,null,s=>s):new T.Scene()
  const cam=new T.PerspectiveCamera(65,1,.045,65),p=estado.pos??={x:lim.x||0,z:lim.inicio,yaw:0,giro:Math.PI}
@@ -75,7 +79,19 @@ export function sala(l,capilla,estado,censo=[]){
   const fijo=capilla.fijo.clone(),paredes=capilla.muros.clone()
   paredes.position.set(0,0,0);paredes.updateMatrix();paredes.visible=true;fijo.visible=true
   scene.add(fijo,paredes)
- }else if(!casa)cartel=comercio(scene,l)
+  if(partida){
+   const piezas=expositores.map(([id],i)=>{
+    const g=representacion(id,modelo,pieza);g.position.set(i===0?-1.8:1.8,0,i===2?6.6:1.65);g.scale.setScalar(.68);scene.add(g);return [id,g]
+   })
+   refrescar=()=>{for(const [id,g] of piezas)g.visible=ubicacion(partida(),id)?.lugar==='capilla'}
+  }
+ }else if(museoActivo)refrescar=construirCasa(scene,pieza,modelo,partida,u,jornada,lim)
+ else if(!casa)cartel=comercio(scene,l)
+ else{
+  pieza(scene,0x293334,.21,1.05,-.8,.59,.37,.03)
+  pieza(scene,0x2d595b,.21,1.05,-.78,.53,.31,.012)
+  pieza(scene,0x393336,.21,.845,-.53,.61,.035,.36)
+ }
  const luz=new T.HemisphereLight(0xfff1de,0xd4b496,1.8),sol=new T.DirectionalLight(0xffe6c6,1.55)
  sol.position.set(3,6,5);scene.add(luz,sol)
  const salida=puerta();salida.g.position.set(lim.x||0,0,lim.fondo+.36);salida.g.rotation.y=Math.PI
@@ -84,11 +100,11 @@ export function sala(l,capilla,estado,censo=[]){
  function poner(i,x,z){
   const a=persona(i);a.root.position.set(x,0,z);scene.add(a.root);gente.push(a)
  }
- if(!cap&&!casa){poner(3,.45,-1.23);poner(7,-1.65,1.15);poner(9,1.68,1.2)}
+ if(!cap&&!casa&&!museoActivo){poner(3,.45,-1.23);poner(7,-1.65,1.15);poner(9,1.68,1.2)}
  // La ocupación de capilla y vivienda procede del censo persistente.
  // Reutilizar los modelos de interior por identidad mientras dure la visita.
  const visitas=new Map()
- const presentes=()=>censo.filter(n=>cap?n.dentro==='cap':casa&&(
+ const presentes=()=>censo.filter(n=>museoActivo?n.dentro==='visita'&&n.acceso===museo.id:cap?n.dentro==='cap':casa&&(
   n.dentro==='casa'&&'c'+n.hogar===l.id||n.dentro==='visita'&&'c'+n.acceso===l.id))
  function actualizarVisitas(dt){
   const lista=presentes()
@@ -99,7 +115,11 @@ export function sala(l,capilla,estado,censo=[]){
    let a=visitas.get(n.id)
    if(!a){a=persona(n.id);visitas.set(n.id,a);scene.add(a.root)}
    const k=n.sitio36??i
-   if(cap)a.root.position.set(k%2?.79:-.79,0,1.3+Math.floor(k/2)*.94)
+   if(museoActivo){
+    const t=paso*.38+n.id
+    if(n.personalMuseo)a.root.position.set(.4,0,2.38)
+    else a.root.position.set((i%2?1:-1)*1.41,0,1.33*Math.sin(t))
+   }else if(cap)a.root.position.set(k%2?.79:-.79,0,1.3+Math.floor(k/2)*.94)
    else a.root.position.set(-1.5+(i%4)*.85,0,.65-Math.floor(i/4)*2.12)
    a.animar(dt,0,cap?Math.PI:Math.atan2(p.x-a.root.position.x,p.z-a.root.position.z),paso,false,!cap&&paso%9<1)
   }
@@ -116,7 +136,7 @@ export function sala(l,capilla,estado,censo=[]){
   luz.intensity=(casa?.3:1.55)+j.luz*.8+(abierto?.45:0)
   sol.intensity=.45+j.luz*1.1
   paso+=dt
-  if(cap||casa)actualizarVisitas(dt)
+  refrescar?.();if(cap||casa||museoActivo)actualizarVisitas(dt)
   for(const [i,n] of gente.entries()){
    const t=(j.min+i*6)%14,f=Math.max(0,Math.min(1,t/3,(14-t)/3))
    n.root.visible=abierto&&(!i||f>.02)
@@ -125,7 +145,8 @@ export function sala(l,capilla,estado,censo=[]){
   }
   const s=Math.sin(p.yaw),c=Math.cos(p.yaw)
   if(!cap)salida.g.visible=c<0
-  const d=cap?Math.max(.38,Math.min(2.28,(7.86-p.z)/Math.max(.01,c),(3.1-Math.abs(p.x))/Math.max(.01,Math.abs(s)*1.1))):2.78
+  const tabique=museoActivo&&p.z< -3.8&&c>0?(-3.85-p.z)/c:3
+  const d=museoActivo?Math.max(.35,Math.min(2.6,tabique,(4.68-Math.sign(s)*p.x)/Math.max(.01,Math.abs(s)),c<0?(7.6+p.z)/-c:3)):cap?Math.max(.38,Math.min(2.28,(7.86-p.z)/Math.max(.01,c),(3.1-Math.abs(p.x))/Math.max(.01,Math.abs(s)*1.1))):2.78
   cam.position.set(p.x+s*d,1.55+d*(cap?.16:.36),p.z+c*d)
   cam.lookAt(p.x-s*1.55,1.19,p.z-c*1.55)
   if(accion==='dormir'||accion==='sofá'||accion==='silla'){

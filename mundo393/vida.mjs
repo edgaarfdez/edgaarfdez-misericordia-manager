@@ -60,6 +60,8 @@ export function validarMundo(m){
  if(m==null)return
  const entero=n=>Number.isSafeInteger(n)&&n>=0,fin=Number.isFinite
  if(!entero(m.dinero)||!fin(m.agua)||m.agua<0||m.agua>100||!m.bolsa||!Object.values(m.bolsa).every(entero)||!m.locales||!m.contactos||!Array.isArray(m.planes)||m.planes.length>12)throw Error('Datos de vida libre inválidos')
+ if(!entero(m.ahorro??0)||!Number.isSafeInteger((m.ahorro??0)+m.dinero))throw Error('Ahorro inválido')
+ if(m.familia&&(!fin(m.proximaFamilia??0)||Object.entries(m.familia).some(([id,f])=>!entero(+id)||typeof f?.parentesco!=='string'||![f.llamada,f.mensaje,f.comida].every(t=>t==null||fin(t)))))throw Error('Familia inválida')
  const i=m.invitacion
  if(i&&(typeof i.puerta!=='string'||!/^c[0-9]+$/.test(i.puerta)||!entero(i.anfitrion)||!fin(i.hasta)))throw Error('Invitación inválida')
  const a=m.actividad,p=m.pos

@@ -37,6 +37,12 @@ export function migrar37(s){
  for(const a of m.citas)exigir(Number.isSafeInteger(a.coste)&&a.coste>0&&Number.isFinite(a.fecha)&&Array.isArray(a.equipo)&&
   (Object.hasOwn(actos,a.tipo)||CATALOG.some(b=>b.id===a.tipo))&&typeof a.fin==='boolean')
  const ids=new Set(m.socios.map(a=>a.id))
+ if(m.traslado){
+  const t=m.traslado,lugares=['capilla','atrio','museo']
+  exigir(['trono-ecce','trono-clemencia','cruz-guia'].includes(t.id)&&s.inventory.some(a=>a.id===t.id&&a.ubicacion===t.origen))
+  exigir(lugares.includes(t.origen)&&lugares.includes(t.destino)&&t.origen!==t.destino&&Number.isFinite(t.tiempo)&&t.tiempo>=0&&t.tiempo<16)
+  exigir(Array.isArray(t.equipo)&&t.equipo.length===(t.id==='cruz-guia'?1:6)&&new Set(t.equipo).size===t.equipo.length&&t.equipo.every(id=>ids.has(id)))
+ }
  for(const a of m.bajas){exigir(Number.isInteger(a.id)&&!ids.has(a.id));ids.add(a.id)}
  for(const a of m.citas){
   const bien=CATALOG.find(b=>b.id===a.tipo)

@@ -1,3 +1,5 @@
+import {representacion} from '../mundo393/casa.js'
+import {avanzarTraslado,expositores,trayecto,ubicacion} from '../mundo393/museo.mjs'
 import {cargarCuadrilla} from './portadores.js'
 import * as T from 'three'
 import {persona} from '../figuras33.mjs'
@@ -48,10 +50,29 @@ export function escenaViva(grupo,modelo,goal,config){
   f.animar(dt,marcha?1.12:0,pos.a,tiempo,rol!=='carga',false,rol==='carga')
   f.root.rotation.y=pos.a
  }
+ const soportes=expositores.map(([id])=>{
+  const g=representacion(id,modelo,(padre,color,x,y,z,w,h,d)=>pieza(padre,'caja',color,x,y,z).scale.set(w,h,d))
+  g.visible=false;raiz.add(g);return [id,g]
+ })
  function actualizar(s,dt,j,libre){
+  avanzarTraslado(s,dt)
   const p=s.hermandad.salida
   n=0;cuadrilla?.abrir(dt)
   for(const a of andas)a.visible=false
+  const t=s.hermandad.traslado
+  for(const [i,[id,g]] of soportes.entries()){
+   const lugar=ubicacion(s,id)?.lugar
+   g.visible=lugar==='atrio'||lugar==='traslado'
+   if(!g.visible)continue
+   const a=lugar==='atrio'?{x:1.55+i*1.95,z:12.15,a:0}:trayecto(t)
+   g.position.set(a.x,transitable(a.x,a.z).y,a.z)
+   g.rotation.y=a.a
+   if(lugar==='traslado')for(const [k,socio] of t.equipo.entries()){
+    const cruz=id==='cruz-guia',dx=cruz?.24:k%2?.66:-.66,dz=cruz?0:Math.floor(k/2)-1
+    const x=a.x+dx*Math.cos(a.a)+dz*Math.sin(a.a),z=a.z+dz*Math.cos(a.a)-dx*Math.sin(a.a)
+    figura(socio,'carga',{x,z,y:transitable(x,z).y,a:a.a},dt,a.marcha,t.tiempo)
+   }
+  }
   if(p){
    cargando??=cargarCuadrilla(raiz).then(c=>{if(fin)c.destruir();else cuadrilla=c}).catch(e=>console.warn('Se mantiene el portador de reserva',e))
    simular(p,dt,j.lluvia)
@@ -132,7 +153,7 @@ export function escenaViva(grupo,modelo,goal,config){
  }
  function convocados(s){
   const m=s.hermandad,p=m.salida,fecha=ahora(s)
-  const ids=p?inscritos(p):m.citas.find(c=>!c.pedido&&fecha>=c.fecha-35&&fecha<c.fecha+24)?.equipo.slice(0,18)
+  const ids=p?inscritos(p):m.traslado?.equipo??m.citas.find(c=>!c.pedido&&fecha>=c.fecha-35&&fecha<c.fecha+24)?.equipo.slice(0,18)
   if(!ids)return
   const asistentes=new Set(ids)
   return new Set(m.socios.filter(a=>a.vecino!=null&&asistentes.has(a.id)).map(a=>a.vecino))

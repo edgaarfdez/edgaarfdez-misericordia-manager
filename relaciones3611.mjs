@@ -9,6 +9,7 @@ export function anotar(n,t,evento){
  if(n.historial.length>10)n.historial.shift()
 }
 export function vinculo(a,b){
+ if(a.mundo?.familia?.[b.id])return a.mundo.familia[b.id].parentesco
  if(a.grupo==='pareja'&&a.pareja===b.id)return 'Pareja'
  if(a.familia&&a.familia===b.familia)return 'Familia'
  const v=a.relaciones[b.id]?.valor??0

@@ -260,6 +260,7 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
   const coches=traficoActivo?trafico.autos:[]
   const limite=config.densidad
   const avisosAntes=s.hermandad.avisos.length
+  if(dt)gente.atenderMuseo(j)
   const inicioPaso=performance.now()
   acumulado+=dt
   const pasos=Math.floor((acumulado+1e-8)/.05)
@@ -415,7 +416,7 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
    camara:{...goal}}
  }
  const datosFluido=()=>({renderizados:gente.gente.reduce((s,n)=>s+activos.has(n),0),vecinos:gente.gente.length,fuera:gente.gente.reduce((s,n)=>s+!n.dentro,0),vehiculosActivos:trafico.autos.length,vehiculos:trafico.autos.length+(trafico.parking?.lista?.length||0),cochesVistos:[...activos.keys()].filter(a=>a.via||a.tipo&&!a.rol).length})
- return {contexto:{estado,gente,red,trafico,persistir,noticia},grupo,personal,ui,datosFluido,...tercera41,visor,datos35,instantanea,restaurar,actualizar,elegir,destruir,soltar,seleccionar,salir,guardarPos,localizar,inspeccion,
+ return {contexto:{estado,gente,red,trafico,persistir,noticia,modelo:vida.modelo},grupo,personal,ui,datosFluido,...tercera41,visor,datos35,instantanea,restaurar,actualizar,elegir,destruir,soltar,seleccionar,salir,guardarPos,localizar,inspeccion,
   get enRuta(){return !!actor.cola.length},get id(){return perfil.id},
   get sitio(){return actor.nodo.id===inicio?'inicio':actor.nodo.celda},
   nombre(v){nombre.textContent=v||'Presidente'}}

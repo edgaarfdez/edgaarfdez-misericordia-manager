@@ -1,3 +1,4 @@
+import {aproximacion,redGuia} from './redGuia.mjs'
 import {objeto,urbano} from './objetos.mjs'
 import {paradas} from '../linea3612.mjs'
 import {iniciar,empezar,tareas,usar,efecto,ritmo} from './vida.mjs'
@@ -6,7 +7,8 @@ import {opciones,tratar} from './social.mjs'
 import {vinculo} from '../relaciones3611.mjs'
 import {guia,umbral} from './guia.mjs'
 import {solicitarVisita} from './permisos.mjs'
-import {ubicacion} from './museo.mjs'
+import {instituciones} from './instituciones.mjs'
+import {instalar,ubicacion} from './museo.mjs'
 const clientes=j=>[6,12].filter(f=>(j.min+f)%14>.06&&(j.min+f)%14<13.94).length
 import {destinos,acceso,horarios} from './lugares.mjs'
 import {sala,puerta} from './salas.js'
@@ -15,11 +17,12 @@ const distancia=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,gesto,viajar,sentar}){
  const v=vida(),{estado,gente,red,trafico,persistir,noticia}=v.contexto,u=v.personal.u
  const m=iniciar(u),lista=destinos(puntos,gente.viviendas,u),porId=id=>lista.find(l=>l.id===id)
+ instalar(estado())
  const portal=puerta();grupo.add(portal.g);portal.g.visible=false
  const velo=document.createElement('div');velo.style='position:fixed;inset:0;background:#161c20;pointer-events:none;opacity:0;z-index:45';ui.append(velo)
  let carga=0,dentro=null,cerca=null,t=0,cambio=null,abriendo=false,activo=false
  const fechaCorta=new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',timeZone:'UTC'})
- const guiaPie=guia(red,pos,noticia,l=>{m.parada=l.id;noticia('Llegada · '+l.nombre+' · E para interactuar')})
+ const guiaPie=guia(red,pos,noticia,l=>{m.parada=l.id;noticia('Llegada · '+l.nombre+' · E para interactuar')},()=>trafico.autos)
  let actual,fechaAnterior,fechaTexto
  function reloj(){
   const s=estado()
@@ -57,7 +60,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
    m.interior=l.id
    m.parada=l.id
    if(!restaurar){m.pos=null;caja(u,l,reloj()).visitas++}
-   dentro=sala(l,capilla.fase4,m,gente.gente);portal.g.visible=false
+   dentro=sala(l,capilla.fase4,m,gente.gente,{modelo:v.contexto.modelo,partida:estado,u,jornada:reloj()});portal.g.visible=false
    v.situar41(pos,0,0);persistir()
   }
   if(restaurar)montar();else transicion(montar)
@@ -166,7 +169,8 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   if(m.actividad)boton('Interrumpir '+tareas[m.actividad.id][0],cancelar)
   boton('Inventario · I',mochila);boton('Agenda · J',planes)
   if(!dentro)boton('Destinos · M',mapa)
-  boton('Contactos',contactos)
+  boton('Familia',casa.familia);boton('Contactos',contactos)
+  if(dentro?.l.uso==='casa')boton('Despacho personal',casa.personal)
   boton('Vecinos cercanos',()=>{
    abrir('Vecinos cercanos')
    const lista=dentro?dentro.presentes():v.cercanos(pos,35).map(([n])=>n)
@@ -182,6 +186,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   texto('WASD · caminar   /   Mayús · correr   /   E · interactuar   /   Q · salir   /   V · gestión')
   for(const [,s] of u.historial.slice(-3).reverse())texto(s)
  }
+ const casa=instituciones({u,gente,reloj,estado,abrir,crear,boton,texto,noticia,cerrar,salir,planes,mochila})
  function contactos(){
   abrir('Contactos')
   for(const [id,c] of Object.entries(m.contactos)){
@@ -200,8 +205,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  }
  function cancelar(){m.actividad=null;cerrar();noticia('Actividad interrumpida');persistir()}
  function destino(l){
-  if(l.q)return l.q
-  return red.cerca(l.x,l.z,12,null)??(l.uso==='cine'?{x:l.x,z:l.z}:null)
+  return aproximacion(l,red.nodos?redGuia(red):red)
  }
  function trayecto(l,precio){
   if(cambio||abriendo)return
@@ -219,7 +223,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   texto('A pie · WASD para retomar el control. Viaje rápido · 5 min · 2 €.')
   function fila(l){
    const q=destino(l),[a,b]=horarios[l.uso]
-   const horario=l.uso==='capilla'?'Presidencia · 24 h':l.uso==='privado'?'Invitación':a+'–'+b+' h'
+   const horario=['capilla','museo'].includes(l.uso)&&!acceso(l,{hora:1},u)?'Presidencia · 24 h':l.uso==='privado'?'Invitación':a+'–'+b+' h'
    const rotulo=l.nombre+' · '+Math.round(distancia(pos,l))+' m'
    boton(rotulo+' · '+horario+' · 2 €',()=>trayecto(l,200))
    boton('Ir andando · '+l.nombre,()=>{
@@ -231,7 +235,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   }
   const visita=porId(m.invitacion?.puerta)
   if(visita&&!acceso(visita,reloj(),u))fila(visita)
-  for(const uso of ['casa','capilla','café','bar','panadería','restaurante','tienda','súper','farmacia','cine','estación','oficina','colegio']){
+  for(const uso of ['casa','capilla','museo','café','bar','panadería','restaurante','tienda','súper','farmacia','cine','estación','oficina','colegio']){
    const l=lista.filter(l=>l.uso===uso).sort((a,b)=>distancia(pos,a)-distancia(pos,b)).find(l=>destino(l))
    if(!l)continue
    fila(l)
@@ -300,12 +304,13 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   const o=objeto(s)
   if(!o)return {titulo:'Salir a la calle',fn:salir}
   return {titulo:o.nombre,fn:()=>{
+   if(s.l.uso==='museo')return casa.exposicion(o.id)
    switch(o.id){
     case 'estante':gesto('elegir_producto');return negocio(s.l)
     case 'caja':return negocio(s.l)
     case 'armario':gesto('coger_estante');return mochila()
     case 'mesa':
-     if(s.l.uso==='casa')return mochila()
+     if(s.l.uso==='casa')return casa.personal()
      abrir('Mesa');boton('Descansar',()=>comenzar('silla'));boton('Tomar algo del inventario',mochila);return
     default:comenzar(o.id)
    }
@@ -313,6 +318,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  }
  function actualizar(){
   const j=reloj(),a=m.actividad
+  casa.paso(j)
   if(u.invitado){
    const n=gente.gente?.[u.invitado-1]
    if(!n||n.actividad!=='visita'||n.anfitrion!==u.hogar||(!n.dentro&&n.invitacion<=gente.reloj))u.invitado=null
