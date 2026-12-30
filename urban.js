@@ -749,7 +749,11 @@ export function* urbanPorPasos(scene) {
     fixed[1].visible=visible&&!high
     let changed = false;
     if(letreros)letreros.visible=v<230&&level>0
-    const A=api.ajustes,plazo=A?.progresivo?performance.now()+(api.vacio?A.progresivo:A.progresivo*.55):Infinity;api.pendiente=false;api.vacio=false
+    // Si ya hay cobertura, fraccionar el detalle. Un hueco mantiene todo el presupuesto.
+    const A=api.ajustes,inicio=performance.now()
+    const plazo=A?.progresivo?inicio+Math.min(2.4,A.progresivo*.55):Infinity
+    const cobertura=A?.progresivo?inicio+A.progresivo:Infinity
+    api.pendiente=false;api.vacio=false
     // Las manzanas más próximas se generan primero; el resto entra en los fotogramas siguientes, sin parones
     // Prioridad: primero lo que falta, luego lo que mejora; y entre iguales, lo que queda por delante de la marcha
     if(Math.hypot(x-previoX,z-previoZ)<12){rumboX+=(x-previoX-rumboX)*.1;rumboZ+=(z-previoZ-rumboZ)*.1}else rumboX=rumboZ=0
@@ -779,12 +783,13 @@ export function* urbanPorPasos(scene) {
       if (old?.userData.fine === fine) continue;
       // El detalle completo es siempre una mejora sobre algo ya visible: nunca deja un solar vacío mientras se levanta.
       if (fine===2 && plazo<Infinity && !reserva.has(key+':2')) { mejoras.push([key,t]); if(old?.userData.fine===1)continue; fine=1 }
-      if (performance.now() > plazo && !reserva.has(key+':'+fine)) { api.pendiente = true; enCola++; if(!old)api.vacio=true; continue }
+      const fin=old?plazo:cobertura
+      if (performance.now() > fin && !reserva.has(key+':'+fine)) { api.pendiente = true; enCola++; if(!old)api.vacio=true; continue }
       const id=key+':'+fine
       let m=reserva.get(id)
       if(m)reserva.delete(id)
       else{
-       m=montar(id,t.rows,fine,plazo)
+       m=montar(id,t.rows,fine,fin)
        if(!m){api.pendiente=true;if(!old)api.vacio=true;continue}
        vestido(m,t,fine)
       }

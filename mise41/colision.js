@@ -6,7 +6,7 @@ export const BLOQUE=16,CELDA=2,N=BLOQUE/CELDA
 export const ESCALON=.42            // desnivel que se sube andando
 const FUERA=/landro|agua|contacto|cielo|lluvia|reflejo|marca_|puntos_de_control|letrero|rotulo/i
 export function crearColision(scene,{fuera=()=>[]}={}){
- const bloques=new Map(),caja=new T.Box3(),v=new T.Vector3(),cache=new WeakMap();let revision=0;let mallas=[],turno=0
+ const bloques=new Map(),caja=new T.Box3(),v=new T.Vector3(),cache=new WeakMap();let revision=0,censo=0;let mallas=[],turno=0
  // Mallas sólidas visibles. Los personajes, el agua y los planos transparentes no cuentan.
  function censar(){
   scene.updateWorldMatrix(true,false)
@@ -24,20 +24,24 @@ export function crearColision(scene,{fuera=()=>[]}={}){
       if(!g.boundingBox||cambia&&c?.g===g)g.computeBoundingBox()
       c={g,p,version,index:g.index,iv:g.index?.version,m:o.matrixWorld.clone(),
        b:g.boundingBox.clone().applyMatrix4(o.matrixWorld),revision:++revision}
-      cache.set(o,c)
+      c.entrada=[o,c.b,c.revision];cache.set(o,c)
      }
-     lista.push([o,c.b,c.revision])
+     lista.push(c.entrada)
     }
    }
    for(const h of o.children)baja(h)
   }
   for(const h of scene.children)baja(h)
+  // También invalidar al ocultar, quitar o reordenar una malla ya conocida.
+  if(lista.length!==mallas.length||lista.some((e,i)=>e!==mallas[i]))censo++
   mallas=lista
  }
  const tocan=(i,j)=>{const x=i*BLOQUE,z=j*BLOQUE;return mallas.filter(([,b])=>b.max.x>=x&&b.min.x<=x+BLOQUE&&b.max.z>=z&&b.min.z<=z+BLOQUE)}
  const firma=l=>{let s=l.length+'';for(const [,,id] of l)s+='|'+id;return s}
+ // Temporal común. Cada bloque conserva únicamente una copia del tramo usado.
+ let tris=new Float32Array(9216)
  function construir(i,j,l){
-  const x0=i*BLOQUE,z0=j*BLOQUE,x1=x0+BLOQUE,z1=z0+BLOQUE,tris=[]
+  const x0=i*BLOQUE,z0=j*BLOQUE,x1=x0+BLOQUE,z1=z0+BLOQUE;let usados=0
   for(const [o] of l){
    const p=o.geometry.attributes.position,A=p.array,simple=p.isBufferAttribute&&A instanceof Float32Array&&p.itemSize===3,M=o.matrixWorld,id=esIdentidad(M),sect=o.userData.sectores
    const ind=o.geometry.index
@@ -47,13 +51,20 @@ export function crearColision(scene,{fuera=()=>[]}={}){
     else{v.fromBufferAttribute(p,a);ax=v.x;ay=v.y;az=v.z;v.fromBufferAttribute(p,b);bx=v.x;by=v.y;bz=v.z;v.fromBufferAttribute(p,c);cx=v.x;cy=v.y;cz=v.z}
     if(!id){v.set(ax,ay,az).applyMatrix4(M);ax=v.x;ay=v.y;az=v.z;v.set(bx,by,bz).applyMatrix4(M);bx=v.x;by=v.y;bz=v.z;v.set(cx,cy,cz).applyMatrix4(M);cx=v.x;cy=v.y;cz=v.z}
     if(Math.max(ax,bx,cx)<x0||Math.min(ax,bx,cx)>x1||Math.max(az,bz,cz)<z0||Math.min(az,bz,cz)>z1)return
-    tris.push(ax,ay,az,bx,by,bz,cx,cy,cz)
+    if(usados===tris.length){
+     const mayor=new Float32Array(usados*2)
+     mayor.set(tris);tris=mayor
+    }
+    tris[usados++]=ax;tris[usados++]=ay;tris[usados++]=az
+    tris[usados++]=bx;tris[usados++]=by;tris[usados++]=bz
+    tris[usados++]=cx;tris[usados++]=cy;tris[usados++]=cz
    }
    if(sect){const I=ind.array;for(const s of sect)if(id?s.bounds.max.x>=x0&&s.bounds.min.x<=x1&&s.bounds.max.z>=z0&&s.bounds.min.z<=z1:true)for(let k=s.inicio,f=k+s.cuenta;k<f;k+=3)toma(I[k],I[k+1],I[k+2])}
    else if(ind)for(let k=0;k+2<ind.count;k+=3)toma(ind.getX(k),ind.getX(k+1),ind.getX(k+2))
    else for(let k=0;k+2<p.count;k+=3)toma(k,k+1,k+2)
   }
-  const t=Float32Array.from(tris),n=t.length/9,ny=new Float32Array(n),fino=new Uint8Array(n),celdas=Array.from({length:N*N},()=>[])
+  const t=tris.slice(0,usados),n=t.length/9,ny=new Float32Array(n),fino=new Uint8Array(n),celdas=Array.from({length:N*N},()=>[])
+  if(tris.length>36864)tris=new Float32Array(9216)
   for(let k=0;k<n;k++){
    const q=k*9,ux=t[q+3]-t[q],uy=t[q+4]-t[q+1],uz=t[q+5]-t[q+2],wx=t[q+6]-t[q],wy=t[q+7]-t[q+1],wz=t[q+8]-t[q+2]
    const nx=uy*wz-uz*wy,yy=uz*wx-ux*wz,nz=ux*wy-uy*wx,L=Math.hypot(nx,yy,nz);if(L<1e-9){ny[k]=0;fino[k]=1;continue}
@@ -62,24 +73,33 @@ export function crearColision(scene,{fuera=()=>[]}={}){
    const a0=Math.max(0,Math.floor((Math.min(t[q],t[q+3],t[q+6])-x0-.02)/CELDA)),a1=Math.min(N-1,Math.floor((Math.max(t[q],t[q+3],t[q+6])-x0+.02)/CELDA)),b0=Math.max(0,Math.floor((Math.min(t[q+2],t[q+5],t[q+8])-z0-.02)/CELDA)),b1=Math.min(N-1,Math.floor((Math.max(t[q+2],t[q+5],t[q+8])-z0+.02)/CELDA))
    for(let b=b0;b<=b1;b++)for(let a=a0;a<=a1;a++)celdas[b*N+a].push(k)
   }
-  return {t,ny,fino,celdas:celdas.map(c=>Uint32Array.from(c)),n}
+  const Indice=n<=65536?Uint16Array:Uint32Array
+  return {t,ny,fino,celdas:celdas.map(c=>Indice.from(c)),n}
  }
  const clave=(i,j)=>i+','+j
  // Prepara los bloques alrededor de (x,z). Con prisa=true los termina todos; si no, uno por llamada.
+ let ultimoI,ultimoJ,completa=-1
  function preparar(x,z,prisa=false,dx=0,dz=0){
   if(prisa||turno++%24===0)censar()
-  const ci=Math.floor(x/BLOQUE),cj=Math.floor(z/BLOQUE),pend=[]
+  const ci=Math.floor(x/BLOQUE),cj=Math.floor(z/BLOQUE)
+  // Solo omitir trabajo tras validar los nueve bloques de la misma revisión.
+  if(ci===ultimoI&&cj===ultimoJ&&completa===censo)return
+  completa=-1
+  const pend=[]
   for(let j=cj-1;j<=cj+1;j++)for(let i=ci-1;i<=ci+1;i++){
    const cx=(i+.5)*BLOQUE-x,cz=(j+.5)*BLOQUE-z;pend.push([Math.hypot(cx-dx*8,cz-dz*8),i,j])
   }
   pend.sort((a,b)=>a[0]-b[0])
   for(const [,i,j] of pend){
-   const k=clave(i,j),l=tocan(i,j),f=firma(l),b=bloques.get(k)
+   const k=clave(i,j),b=bloques.get(k)
    if(b){bloques.delete(k);bloques.set(k,b)}
-   if(b?.f===f)continue
-   bloques.set(k,{...construir(i,j,l),f})
-   if(!prisa)break
+   if(b?.censo===censo)continue
+   const l=tocan(i,j),f=firma(l)
+   if(b?.f===f){b.censo=censo;continue}
+   bloques.set(k,{...construir(i,j,l),f,censo})
+   if(!prisa){while(bloques.size>30)bloques.delete(bloques.keys().next().value);return}
   }
+  ultimoI=ci;ultimoJ=cj;completa=censo
   while(bloques.size>30)bloques.delete(bloques.keys().next().value)
  }
  const celda=(x,z)=>{const b=bloques.get(clave(Math.floor(x/BLOQUE),Math.floor(z/BLOQUE)));if(!b)return null;const a=Math.floor((x-Math.floor(x/BLOQUE)*BLOQUE)/CELDA),c=Math.floor((z-Math.floor(z/BLOQUE)*BLOQUE)/CELDA);return [b,b.celdas[Math.min(N-1,c)*N+Math.min(N-1,a)]]}

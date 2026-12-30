@@ -94,7 +94,7 @@ export function escena35(grupo,config={},suave=null){
    m=crear(k,m.geometry,2*m.count)
    m.count=viejo.count;m.instanceMatrix.array.set(viejo.instanceMatrix.array)
    if(viejo.instanceColor){
-    m.setColorAt(0,paleta(0));m.instanceColor.array.set(viejo.instanceColor.array)
+    m.setColorAt(0,paleta(0));m.instanceColor.setUsage(T.DynamicDrawUsage);m.instanceColor.array.set(viejo.instanceColor.array);m.userData.colorCambia=true
    }
    m.userData.ids35=viejo.userData.ids35
    grupo.remove(viejo);viejo.dispose()
@@ -103,7 +103,14 @@ export function escena35(grupo,config={},suave=null){
   // base×local afín, directo al lote: sin objetos intermedios
   for(let q=0;q<16;q+=4){const x=L[q],y=L[q+1],z=L[q+2],w=q===12?1:0
    A[o+q]=B[0]*x+B[4]*y+B[8]*z+B[12]*w;A[o+q+1]=B[1]*x+B[5]*y+B[9]*z+B[13]*w;A[o+q+2]=B[2]*x+B[6]*y+B[10]*z+B[14]*w;A[o+q+3]=w}
-  if(k!=='sombra'){const p=paleta(c);if(!m.instanceColor)m.setColorAt(i,p);const C=m.instanceColor.array;C[i*3]=p.r;C[i*3+1]=p.g;C[i*3+2]=p.b}
+  if(k!=='sombra'){
+   const p=paleta(c)
+   if(!m.instanceColor){m.setColorAt(i,p);m.instanceColor.setUsage(T.DynamicDrawUsage);m.userData.colorCambia=true}
+   const C=m.instanceColor.array,j=i*3,r=Math.fround(p.r),g=Math.fround(p.g),b=Math.fround(p.b)
+   if(C[j]!==r||C[j+1]!==g||C[j+2]!==b){
+    C[j]=r;C[j+1]=g;C[j+2]=b;m.userData.colorCambia=true
+   }
+  }
   m.userData.ids35[i]=sujeto
  }
  const api={
@@ -178,9 +185,12 @@ export function escena35(grupo,config={},suave=null){
    m.visible=!!m.count
    m.userData.ids35.length=m.count
    if(!m.count)continue
+   // El movimiento cambia matrices, pero no siempre los colores del lote.
    for(const a of [m.instanceMatrix,m.instanceColor])if(a){
+    if(a===m.instanceColor&&!m.userData.colorCambia)continue
     a.clearUpdateRanges();a.addUpdateRange(0,m.count*a.itemSize);a.needsUpdate=true
    }
+   m.userData.colorCambia=false
    // Los lotes se desplazan, su esfera anterior invalidaría la selección por rayo.
    m.boundingSphere=null
   }

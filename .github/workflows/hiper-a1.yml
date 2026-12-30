@@ -1,0 +1,41 @@
+name: Astra 1 · equivalencia visual y 64 centros
+on:
+  push:
+    branches: [astra1/hiperrendimiento-3012]
+    paths: ['.github/workflows/hiper-a1.yml']
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 8
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm ci
+          mkdir -p entrega/datos
+          node build.mjs entrega/Misericordia-Astra1.html
+          node --test audit/hiper/motor.test.mjs audit/astra2.test.mjs audit/fluido.test.mjs
+          git archive dec79257b834aa34fa7f6f2919ca86a7281fd6b5 -- escena35.js fluido/compactar.js fluido/sectores.js grafico/mapas.js mise41/colision.js mundo393/libre.js mundo393/salas.js urban.js | tar -xf -
+          node build.mjs entrega/Base-dec79257.html
+          git restore -- escena35.js fluido/compactar.js fluido/sectores.js grafico/mapas.js mise41/colision.js mundo393/libre.js mundo393/salas.js urban.js
+          echo 'faeccb32b93cb9873a81a82d294da7c9bcb3388edeb30d943b077a6b55a06908  entrega/Misericordia-Astra1.html' | sha256sum -c
+          echo '2f7962e586093fcf7e32c008f8a010e1c3577047ddefa1edcb49c2f110650330  entrega/Base-dec79257.html' | sha256sum -c
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          export CHROME="$(command -v google-chrome)"
+          node audit/hiper/ciudad.mjs entrega/Base-dec79257.html entrega/Misericordia-Astra1.html entrega/datos
+          node audit/hiper/visual.mjs entrega/Base-dec79257.html entrega/Misericordia-Astra1.html entrega/datos/visual
+          for p in entrega/datos/visual/antes-*.png; do cmp "$p" "${p/antes-/despues-}"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Atlas-Astra1
+          path: entrega/datos/
+          retention-days: 7

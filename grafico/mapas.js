@@ -1,4 +1,5 @@
 // Carga de los mapas estáticos y rejilla de faroles.
+import {llenarRejilla} from './rejilla.mjs'
 import * as T from 'three'
 import {inflateSync} from 'fflate'
 import binario from './mapas.bin'
@@ -21,9 +22,11 @@ export function cargarMapas(){
  }
  const tex=(d,tipo)=>{const t=new T.DataTexture(d,N,N,T.RGBAFormat,tipo);t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t}
  U.vis38.value=tex(vis,T.UnsignedByteType);U.suelo38.value=tex(sue,T.HalfFloatType)
- return mapas={vis,altura:h,cesped:(x,z2)=>{const i=Math.floor((x+640)*.8),j=Math.floor((z2+240)*.8);return i>=0&&j>=0&&i<N&&j<N&&z[7*n+j*N+i]>0},
+ // Conservar solo la altura edificada. El césped ya está en la textura de suelo.
+ const alturas=z.slice(8*n,9*n)
+ return mapas={vis,altura:h,cesped:(x,z2)=>{const i=Math.floor((x+640)*.8),j=Math.floor((z2+240)*.8);return i>=0&&j>=0&&i<N&&j<N&&sue[(j*N+i)*4+2]!==0},
   // Altura edificada sobre la calle, para que la cámara no entre en los edificios
-  edificado:(x,z2)=>{const i=Math.floor((x+640)*.8),j=Math.floor((z2+240)*.8);return i>=0&&j>=0&&i<N&&j<N?z[8*n+j*N+i]/4:0},bytes:n*12}
+  edificado:(x,z2)=>{const i=Math.floor((x+640)*.8),j=Math.floor((z2+240)*.8);return i>=0&&j>=0&&i<N&&j<N?alturas[j*N+i]/4:0},bytes:n*12}
 }
 // Focos monumentales: posición, alcance, color y sentido (-1: proyecta hacia arriba). Ver docs-grafico/FUENTES.md
 export const focos=[]
@@ -44,7 +47,7 @@ export function actualizarFaroles(ahora=1e12){
   U.lamparas38.value=tl;U.celdas38.value=tc
  }
  const a=tl.image.data,c=tc.image.data,lista=[]
- a.fill(0);c.fill(0)
+ a.fill(0)
  for(const f of farolas38.values()){
   const k=Math.abs(Math.sin(f.x*12.9898+f.z*78.233)*43758.5453)%1 // tono propio de cada lámpara
   lista.push([f.x,f.y,f.z,17,1*(24+7*k),.60*(24+7*k)*(.94+.16*k),.27*(24+7*k)*(.85+.5*k),1])
@@ -57,16 +60,7 @@ export function actualizarFaroles(ahora=1e12){
  }
  lista.length=Math.min(lista.length,MAX)
  lista.forEach((l,i)=>{a.set(l.slice(0,4),i*4);a.set(l.slice(4),(MAX+i)*4)})
- const celdas=new Map()
- lista.forEach((l,i)=>{
-  const r=l[3],x0=Math.floor((l[0]-r+640)/8),x1=Math.floor((l[0]+r+640)/8),z0=Math.floor((l[2]-r+240)/8),z1=Math.floor((l[2]+r+240)/8)
-  for(let z=Math.max(0,z0);z<=Math.min(CEL-1,z1);z++)for(let x=Math.max(0,x0);x<=Math.min(CEL-1,x1);x++){
-   const cx=Math.max(x*8-640,Math.min(l[0],x*8-632)),cz=Math.max(z*8-240,Math.min(l[2],z*8-232)),d=Math.hypot(cx-l[0],cz-l[2])
-   if(d>=r)continue
-   const k=z*CEL+x;(celdas.get(k)??celdas.set(k,[]).get(k)).push([(l[7]<0?-6:l[7]>1?5:0)+Math.hypot(x*8-636-l[0],z*8-236-l[2]),i])
-  }
- })
- for(const [k,q] of celdas){q.sort((m,n)=>m[0]-n[0]);q.slice(0,4).forEach(([,i],j)=>{c[k*4+j]=i+1})}
+ llenarRejilla(lista,c)
  tl.needsUpdate=tc.needsUpdate=true
  return true
 }
