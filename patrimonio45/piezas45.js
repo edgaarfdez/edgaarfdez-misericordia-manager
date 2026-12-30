@@ -29,7 +29,7 @@ export function piezas45({scene,M,estado,mundo,sondea,nueva}){
   luz.U.i45K.value.set(Math.sin(g.rotation.y)*.62+Math.cos(g.rotation.y)*.30,.72,Math.cos(g.rotation.y)*.62-Math.sin(g.rotation.y)*.30).normalize()
   if(/^cortejo/.test(k))luz.U.i45K.value.y*=.55,luz.U.i45K.value.normalize()          // rostros: luz más baja, sin sombras duras en los ojos
   // Tejidos y madera, sin brillo de foco: si no, el negro del hábito se ve gris. El metal lo da el reflejo de la sala
-  luz.U.i45S.value=.16;for(const q of luz.copia.values()){q.userData.env0=q.metalness>.4?({'corona-clemencia':2.6,'trono-clemencia':1.7,farol:1.5}[k]??1.15):q.roughness<.35?.55:.16;if(/encaje/i.test(q.name)){q.transparent=true;q.alphaTest=.03;q.depthWrite=false;q.side=T.DoubleSide;q.alphaToCoverage=false}}
+  luz.U.i45S.value=.16;for(const q of luz.copia.values()){q.userData.env0=q.metalness>.4?({'corona-clemencia':2.6,'trono-clemencia':1.7,farol:1.5}[k]??1.15):q.roughness<.35?.55:.16;if(/encaje/i.test(q.name)){q.roughness=1;q.userData.env0=0;q.transparent=true;q.alphaTest=.03;q.depthWrite=false;q.side=T.DoubleSide;q.alphaToCoverage=false}}
   if(k==='corona-clemencia'){const n=new T.Mesh(new T.CylinderGeometry(.085,.11,.21,40),new T.MeshStandardMaterial({color:0x14090a,roughness:.9,name:'Soporte_Terciopelo'}));n.position.y=-.105;g.add(n);luz.poner(n)}
   L.push({k,id,a,g,luz,s,e,sala:a.sala})
  }
