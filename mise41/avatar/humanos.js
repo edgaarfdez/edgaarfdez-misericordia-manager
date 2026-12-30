@@ -88,7 +88,7 @@ export async function crearVecinos(grupo,max=26){
   emitir(n,p,giro,v,dt){
    const t=n.__t41??=talla(n),suerte=az(n.id,31),g=retratos?.para(n,t,suerte,Math.hypot(p.x-enlace41.x,p.z-enlace41.z))||M[t];let e=g.por.get(n)
    if(!e){
-    const otro=g.fino?M[t]:n.__c44?.g,antes=otro?.por.get(n)   // cambio de detalle: conserva clip, fase y giro
+    const otro=g.fino?M[t]:retratos?.anterior(n),antes=otro?.por.get(n)   // cambio de detalle: conserva clip, fase y giro
     let i=g.libres.pop()
     const tintes={piel:de(ARMARIO.piel,az(n.id,1)),pelo:de(n.edad>=62?ARMARIO.canas:ARMARIO.pelo,az(n.id,2)),superior:de(ARMARIO.superior,az(n.id,4)),inferior:de(ARMARIO.inferior,az(n.id,5)),calzado:de(ARMARIO.calzado,az(n.id,6)),...retratos?.tintes(n,t,suerte)}
     const escala=(.96+.08*az(n.id,7))*(t==='nino'?Math.min(1.12,.72+n.edad*.035):n.edad<18?.95:1)
@@ -120,7 +120,7 @@ export async function crearVecinos(grupo,max=26){
   cerrar(dt){
    hora+=dt
    for(const g of todos()){
-    for(const [n,e] of g.por)if(e.m!==marca){g.m.lleva(e.i,0,-900,0,0,e.escala);g.libres.push(e.i);g.por.delete(n)}
+    for(const [n,e] of g.por)if(e.m!==marca){g.m.lleva(e.i,0,-900,0,0,e.escala);g.m.malla.userData.ids35[e.i]=null;g.libres.push(e.i);g.por.delete(n)}
     g.m.malla.visible=g.por.size>0;g.m.avanza(dt)
    }
   },

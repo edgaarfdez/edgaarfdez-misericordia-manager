@@ -1,5 +1,5 @@
 import {rotulos} from './rotulos39'
-import {vestir,usarSuelo} from './grafico/superficies'
+import {vestir,vestirPorPasos,usarSuelo} from './grafico/superficies'
 import {extraerCopas} from './grafico/copas.mjs'
 import {material38,compartido38} from './grafico/material'
 import {zocalo,pizarra} from './apoyo32'
@@ -137,8 +137,9 @@ export function batch(opciones = {}) {
   // Igual que mesh(), cediendo el turno: en un lote grande el asiento en el terreno y el vestido duran cientos de milisegundos
   function* meshPorPasos() {
     let g = new T.BufferGeometry();
-    let fuera = opciones.modelo || soloModelo ? { pos, rgb } : opciones.puente ? puente29(pos,rgb,anc,PASO,PASO_ANCLA) : exa.length ? asentados() : pos.length>54000 ? yield* asentarPorTandas() : desplazar(pos, rgb, anc, ALT, opciones.huecos);
-    if(pos.length>54000)yield
+    const escalonar=pos.length>54000||opciones.lote&&pos.length>1152&&!rigidos(anc,0,anc.length/3)
+    let fuera = opciones.modelo || soloModelo ? { pos, rgb } : opciones.puente ? puente29(pos,rgb,anc,PASO,PASO_ANCLA) : exa.length ? yield* asentados() : escalonar ? yield* asentarPorTandas() : desplazar(pos, rgb, anc, ALT, opciones.huecos);
+    if(escalonar)yield
     // Cortar las losas después de desplazar la cara para no rectificar el MDT.
     if(opciones.jardin){
       fuera={pos:fuera.pos===pos?pos.slice():fuera.pos,rgb:fuera.rgb===rgb?rgb.slice():fuera.rgb}
@@ -178,7 +179,9 @@ export function batch(opciones = {}) {
     if(grande)yield
     // 0.38: material físico según de qué está hecha cada superficie. Mismo color y misma geometría.
     const contexto = opciones.contexto || (opciones.jardin ? 'suelo' : opciones.puente ? 'puente' : 'edificio');
-    vestir(g, { contexto, id: opciones.inmueble, giro: opciones.giro });
+    const acabado={contexto,id:opciones.inmueble,giro:opciones.giro}
+    if(opciones.lote&&grande)yield* vestirPorPasos(g,acabado)
+    else vestir(g,acabado)
     let m = new T.Mesh(g, opciones.lote ? compartido38() : material38());
     m.userData.contexto = contexto;
     m.castShadow = m.receiveShadow = true;
@@ -187,7 +190,7 @@ export function batch(opciones = {}) {
   }
   // Cada triángulo se asienta por separado: hacerlo por tandas da exactamente lo mismo
   function* asentarPorTandas(){
-    const n=pos.length/9|0,T3=2000;
+    const n=pos.length/9|0,T3=opciones.lote?(rigidos(anc,0,n)?480:24):2000;
     if(rigidos(anc,0,n)){
       const P=pos.slice(0,n*9);
       for(let t=0;t<n;t+=T3){alzar(P,pos,anc,ALT,t,Math.min(n,t+T3));yield}
@@ -198,14 +201,16 @@ export function batch(opciones = {}) {
     return {pos:P,rgb:C}
   }
   // Huecos y zócalos calculados sobre la rasante real (asiento.js): se trasladan con su cuerpo tal cual.
-  function asentados() {
+  function* asentados() {
+    const tanda=opciones.lote&&pos.length>1152?(rigidos(anc,0,anc.length/3)?480:24):Infinity;
     const n = anc.length / 3;
     let todos = true;
     for (let t = 0; t < n && todos; t++) if (!exa[t] && !rigidos(anc, t, t + 1)) todos = false;
     if (todos) {                                  // todo se traslada triángulo a triángulo: una sola copia
       const P = pos.slice();
       for (let t = 0, d = 0; t < n; t = d) {
-        while (d < n && !!exa[d] === !!exa[t]) d++;
+        if(t>0&&tanda<Infinity)yield;
+        while (d < n && d-t<tanda && !!exa[d] === !!exa[t]) d++;
         if (exa[t]) for (let v = t * 3; v < d * 3; v++) P[v * 3 + 1] = pos[v * 3 + 1] + anc[v];
         else alzar(P, pos, anc, ALT, t, d);
       }
@@ -213,7 +218,8 @@ export function batch(opciones = {}) {
     }
     const P = [], C = [];
     for (let t = 0, d = 0; t < n; t = d) {        // por tandas, conservando el orden de los triángulos
-      while (d < n && !!exa[d] === !!exa[t]) d++;
+      if(t>0&&tanda<Infinity)yield;
+      while (d < n && d-t<tanda && !!exa[d] === !!exa[t]) d++;
       if (exa[t]) { for (let v = t * 3; v < d * 3; v++) { const i = v * 3; P.push(pos[i], pos[i + 1] + anc[v], pos[i + 2]); C.push(rgb[i], rgb[i + 1], rgb[i + 2]) } }
       else { const f = desplazar(pos.slice(t * 9, d * 9), rgb.slice(t * 9, d * 9), anc.slice(t * 3, d * 3), ALT, opciones.huecos); for (let k = 0; k < f.pos.length; k++) { P.push(f.pos[k]); C.push(f.rgb[k]) } }
     }
@@ -459,7 +465,7 @@ export function gate(b) {
   m.rotation.y = -0.052;
   return m;
 }
-function district(rows, nivel, suelto = false) {
+function district(rows, nivel, suelto = false, diferir = false) {
   const fine=nivel>0,opciones={lote:true,nivel:+nivel}
   let b = batch(opciones),
     B = b.block;
@@ -578,6 +584,7 @@ function district(rows, nivel, suelto = false) {
     }
 
   }
+  if(diferir)return b.meshPorPasos()
   const result=b.mesh();return !suelto&&result.geometry.attributes.position.count>1800?sectorizar(result,14):result;
 }
 export const ANCLAS = new Map();
@@ -610,7 +617,18 @@ export function* urbanPorPasos(scene) {
   function montar(id,rows,nivel,plazo){
     if(obra?.id!==id){obra=obras.get(id)??{id,i:0,partes:[]};obras.set(id,obra);if(obras.size>6)obras.delete(obras.keys().next().value)}
     if(obra.i<rows.length){
-      do{const g=district([rows[obra.i++]],nivel,true).geometry;if(g.attributes.position.count)obra.partes.push(g)}while(obra.i<rows.length&&performance.now()<plazo)
+      // Una sola fila, como el campo de Chamorro, puede superar el tiempo
+      // de un fotograma. Reanudar el generador del mismo edificio y publicar
+      // la geometría solo al completar el terreno y sus atributos visuales.
+      do{
+        obra.fila??=district([rows[obra.i]],nivel,true,true)
+        const paso=obra.fila.next()
+        if(paso.done){
+          const g=paso.value.geometry
+          if(g.attributes.position.count)obra.partes.push(g)
+          obra.i++;obra.fila=null
+        }
+      }while(obra.i<rows.length&&performance.now()<plazo)
       // La unión tiene su propio fotograma: levantar y unir a la vez era el tirón que se notaba al andar
       if(obra.i<rows.length)return null
     }
@@ -637,6 +655,9 @@ export function* urbanPorPasos(scene) {
   }
   function retirar(key,m){
     scene.remove(m)
+    reservar(key,m)
+  }
+  function reservar(key,m){
     reserva.set(key+':'+m.userData.fine,m)
     while(reserva.size>Math.max(0,api.ajustes?.reserva??12)){
       const [id,viejo]=reserva.entries().next().value
@@ -749,7 +770,11 @@ export function* urbanPorPasos(scene) {
     fixed[1].visible=visible&&!high
     let changed = false;
     if(letreros)letreros.visible=v<230&&level>0
-    const A=api.ajustes,plazo=A?.progresivo?performance.now()+(api.vacio?A.progresivo:A.progresivo*.55):Infinity;api.pendiente=false;api.vacio=false
+    // Si ya hay cobertura, fraccionar el detalle. Un hueco mantiene todo el presupuesto.
+    const A=api.ajustes,inicio=performance.now()
+    const plazo=A?.progresivo?inicio+Math.min(2.4,A.progresivo*.55):Infinity
+    const cobertura=A?.progresivo?inicio+A.progresivo:Infinity
+    api.pendiente=false;api.vacio=false
     // Las manzanas más próximas se generan primero; el resto entra en los fotogramas siguientes, sin parones
     // Prioridad: primero lo que falta, luego lo que mejora; y entre iguales, lo que queda por delante de la marcha
     if(Math.hypot(x-previoX,z-previoZ)<12){rumboX+=(x-previoX-rumboX)*.1;rumboZ+=(z-previoZ-rumboZ)*.1}else rumboX=rumboZ=0
@@ -779,12 +804,13 @@ export function* urbanPorPasos(scene) {
       if (old?.userData.fine === fine) continue;
       // El detalle completo es siempre una mejora sobre algo ya visible: nunca deja un solar vacío mientras se levanta.
       if (fine===2 && plazo<Infinity && !reserva.has(key+':2')) { mejoras.push([key,t]); if(old?.userData.fine===1)continue; fine=1 }
-      if (performance.now() > plazo && !reserva.has(key+':'+fine)) { api.pendiente = true; enCola++; if(!old)api.vacio=true; continue }
+      const fin=old?plazo:cobertura
+      if (performance.now() > fin && !reserva.has(key+':'+fine)) { api.pendiente = true; enCola++; if(!old)api.vacio=true; continue }
       const id=key+':'+fine
       let m=reserva.get(id)
       if(m)reserva.delete(id)
       else{
-       m=montar(id,t.rows,fine,plazo)
+       m=montar(id,t.rows,fine,fin)
        if(!m){api.pendiente=true;if(!old)api.vacio=true;continue}
        vestido(m,t,fine)
       }
@@ -796,6 +822,23 @@ export function* urbanPorPasos(scene) {
         if(m){poner(key,vestido(m,t,2));mejoras.length--}
       }
       if(mejoras.length)api.pendiente=true
+    }
+    // Adelantar solo la siguiente manzana exterior, sin añadirla a la escena.
+    // Si hay trabajo visible o cambia la marcha no retrasar el detalle actual.
+    const anticipo=Math.min(plazo,inicio+.85)
+    if(!api.pendiente&&A?.progresivo&&r>.04&&(A.reserva??12)>0&&performance.now()<anticipo){
+      for(const [key,t] of orden){
+        if(active.has(key))break
+        if(t.turno>135+radius)break
+        const dist=Math.hypot(t.x-x,t.z-z)
+        if(dist>135+radius+12)continue
+        const nivel=A.fino&&135+radius<A.fino[0]&&v<A.fino[1]?1:0
+        const id=key+':'+nivel
+        if(reserva.has(id))continue
+        const m=montar(id,t.rows,nivel,anticipo)
+        if(m)reservar(key,vestido(m,t,nivel))
+        break
+      }
     }
     api.enCola=enCola+mejoras.length;return changed;
   }

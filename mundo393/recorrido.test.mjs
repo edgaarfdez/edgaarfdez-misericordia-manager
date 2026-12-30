@@ -57,3 +57,20 @@ test('Interior fase 4, acción en el banco, altar y salida',async()=>{
  pasoVida(u,4,4);l.andar(0,-1,4);tick();assert.match(accion.textContent,/altar/);usar()
  assert.equal(l.pose,'rezar_de_pie');pasoVida(u,5,9);tecla('Q');tick();assert.ok(!l.dentro)
 })
+
+test('Una precarga lenta se puede cancelar y reintentar sin entrar dos veces',async()=>{
+ let resolver
+ const tarea=new Promise(resolve=>{resolver=resolve})
+ const capilla={listo:false,precargar:()=>tarea,fase4:{fijo:new T.Group(),muros:new T.Group()}}
+ const {u,l,usar,accion,tick}=entorno(capilla)
+ usar()
+ assert.match(accion.textContent,/Cancelar entrada/)
+ assert(l.bloqueado)
+ l.tecla('Escape',false);tick()
+ assert(!l.bloqueado)
+ resolver(true);await tarea;tick()
+ assert(!l.dentro);assert(!u.mundo.interior)
+ usar();await tarea;tick()
+ assert.equal(u.mundo.interior,'capilla-puerta')
+ assert.equal(u.mundo.locales['capilla-puerta'].visitas,1)
+})

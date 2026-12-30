@@ -1,6 +1,6 @@
 import {rutas} from './ruta.mjs'
-// Los conductores que estarían en el tramo cortado durante la convocatoria
-// se contabilizan como salidas por desvío al saltar a la hora del acto.
+// Los límites impiden nuevas entradas. El tráfico que ya circula por
+// el tramo sale por su carril respetando al cortejo y los cruces.
 const cache=new Map()
 export function limites(ruta,vias){
  if(!cache.has(ruta)){

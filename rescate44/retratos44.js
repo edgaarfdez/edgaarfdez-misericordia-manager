@@ -34,8 +34,17 @@ export async function crearRetratos(grupo,B,H,nombres){
   m.malla.name='Retrato44_'+f.id;m.malla.visible=false;m.malla.userData.noColision=true;m.malla.userData.ids35=[];grupo.add(m.malla)
   c.g={m,R,libres:[],por:new Map(),n:0,fino:true,max:RETRATO.porCara}
  }
- const cara=(n,t,r)=>{const l=porTalla[t];return l&&(n.__c44??=l[Math.floor(r*l.length)%l.length])}
+ // La asociación vive en este renderizador. Una ficha de simulación debe poder clonarse siempre.
+ const asignadas=new WeakMap()
+ function cara(n,t,r){
+  const lista=porTalla[t]
+  if(!lista)return
+  let c=asignadas.get(n)
+  if(!c){c=lista[Math.floor(r*lista.length)%lista.length];asignadas.set(n,c)}
+  return c
+ }
  return {
+  anterior:n=>asignadas.get(n)?.g,
   /** Piel y pelo de la cara que le toca, para que el cuerpo lejano tenga los mismos. */
   tintes(n,t,r){const c=cara(n,t,r);return c&&(c.tintes??={piel:'#'+tono.setRGB(...c.f.tono).getHexString(),pelo:'#'+tono.setRGB(...c.f.pelo).getHexString()})},
   /** Grupo de dibujo de la persona si está cerca y su cara ya está lista. */

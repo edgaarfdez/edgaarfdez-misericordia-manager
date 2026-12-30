@@ -1,3 +1,5 @@
+import {solicitarVisita} from './permisos.mjs'
+import {indice,puertaCercana} from './proximidad.mjs'
 import {objeto,urbano} from './objetos.mjs'
 import {paradas} from '../linea3612.mjs'
 import {iniciar,empezar,tareas,usar,efecto,ritmo} from './vida.mjs'
@@ -9,12 +11,23 @@ import {destinos,acceso,horarios} from './lugares.mjs'
 import {sala,puerta} from './salas.js'
 import {jornada,formato} from '../ciudad34.mjs'
 const distancia=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
+// El portal puede estar a varios metros del último nodo de acera.
+// portales36 ya ha comprobado el segmento. Se recorre con la cápsula.
+function umbral(l,q){
+ const d=distancia(l,q)
+ if(!l.q||d<l.radio-.35)return q
+ const t=1-Math.min(1.05,l.radio*.65)/d
+ return {x:q.x+(l.x-q.x)*t,z:q.z+(l.z-q.z)*t,y:q.y}
+}
 export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,gesto,viajar,sentar}){
  const v=vida(),{estado,gente,red,trafico,persistir,noticia}=v.contexto,u=v.personal.u
- const m=iniciar(u),lista=destinos(puntos,gente.viviendas,u),porId=id=>lista.find(l=>l.id===id)
+ const m=iniciar(u),lista=destinos(puntos,gente.viviendas,u),puertas=indice(lista)
+ const ids=new Map()
+ for(const a of lista)if(!ids.has(a.id))ids.set(a.id,a)
+ const porId=id=>ids.get(id)
  const portal=puerta();grupo.add(portal.g);portal.g.visible=false
  const velo=document.createElement('div');velo.style='position:fixed;inset:0;background:#161c20;pointer-events:none;opacity:0;z-index:45';ui.append(velo)
- let dentro=null,cerca=null,t=0,cambio=null,abriendo=false,activo=false
+ let carga=0,dentro=null,cerca=null,t=0,cambio=null,abriendo=false,activo=false
  const fechaCorta=new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',timeZone:'UTC'})
  let actual,fechaAnterior,fechaTexto
  function reloj(){
@@ -30,14 +43,26 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  async function entrar(l,restaurar=false){
   if(abriendo||cambio||dentro)return
   const motivo=acceso(l,reloj(),u)
-  if(motivo&&!restaurar)return noticia(motivo)
+  if(motivo&&(!restaurar||['privado','casa'].includes(l.uso))){
+   if(restaurar){m.interior=m.pos=null;persistir()}
+   else if(l.uso==='privado')gesto('llamar_puerta')
+   return noticia(motivo)
+  }
   if(l.uso==='capilla'&&!capilla.listo){
    abriendo=true;noticia('Preparando la capilla…')
-   const ok=await capilla.precargar(true);abriendo=false
-   if(!activo)return
+   const id=++carga
+   // La misma precarga puede seguir subiendo texturas en un equipo lento.
+   // Dejar cancelar de forma explícita sin descartar un resultado válido por tiempo.
+   let ok=false
+   try{ok=await capilla.precargar(true)}
+   catch(error){console.warn('Precarga de capilla',error)}
+   finally{if(id===carga)abriendo=false}
+   if(!activo||id!==carga)return
    if(!ok){m.interior=m.pos=null;return noticia('No se pudo abrir la capilla')}
   }
   const montar=()=>{
+   const falta=acceso(l,reloj(),u)
+   if(!restaurar&&(falta||distancia(l,pos)>=l.radio))return noticia(falta||'Acércate a la puerta')
    m.interior=l.id
    m.parada=l.id
    if(!restaurar){m.pos=null;caja(u,l,reloj()).visitas++}
@@ -51,23 +76,24 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   cerrar()
   transicion(()=>{dentro.destruir();dentro=null;m.interior=m.pos=null;persistir()})
  }
+ function cancelarEntrada(){
+  carga++;abriendo=false
+  if(m.interior){m.interior=m.pos=null;persistir()}
+  noticia('Entrada cancelada')
+ }
  function buscar(){
   const j=reloj()
-  if(abriendo)return {titulo:'Preparando la capilla…',fn:()=>{}}
+  if(abriendo)return {titulo:'Cancelar entrada · Preparando la capilla…',fn:cancelarEntrada}
   if(m.actividad)return {titulo:'Interrumpir · '+tareas[m.actividad.id][0],fn:cancelar}
   if(dentro){
    lugar.textContent=dentro.l.nombre
    return interior(dentro,j)
   }
-  let l,d=Infinity
-  for(const a of lista){
-   const r=distancia(pos,a)
-   if(r<a.radio&&r<d&&(a.uso!=='privado'||!l)){l=a;d=r}
-  }
+  let l=puertaCercana(puertas(pos),pos)
   const elegido=porId(m.parada)
   if(elegido){
    const q=destino(elegido)
-   if(q&&distancia(q,pos)<1.9)l=elegido
+   if(q&&distancia(q,pos)<1.9&&distancia(pos,elegido)<elegido.radio)l=elegido
    else m.parada=null
   }
   portal.g.visible=!!l&&distancia(pos,l)<4
@@ -83,6 +109,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  }
  const calles=urbano(puntos,bancos,paradas)
  calles.push({id:'fuente',nombre:'Beber en la fuente',x:-102.18,z:491.14,radio:2})
+ const objetosCerca=indice(calles)
  const hud=document.createElement('button'),panel=document.createElement('section'),volver=document.createElement('button')
  hud.className='reloj393';panel.className='ficha393';volver.className='salir393'
  panel.hidden=volver.hidden=true;volver.textContent='Q · Salir'
@@ -157,11 +184,14 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  }
  function mapa(){
   abrir('Destinos');texto('Viaje rápido · 5 min · 2 € por trayecto. Horarios del juego.')
+  const invitada=porId(m.invitacion?.puerta)
+  if(invitada&&!acceso(invitada,reloj(),u))boton('Vivienda con invitación',()=>trayecto(invitada,200))
   for(const uso of ['casa','capilla','café','bar','panadería','restaurante','tienda','súper','farmacia','cine','estación','oficina','colegio']){
    const l=lista.filter(l=>l.uso===uso).sort((a,b)=>distancia(pos,a)-distancia(pos,b)).find(l=>destino(l))
    if(!l)continue
    const [a,b]=horarios[uso]
-   boton(l.nombre+' · '+Math.round(distancia(pos,l))+' m · '+a+'–'+b+' h',()=>trayecto(l,200))
+   const horario=uso==='capilla'&&!acceso(l,{hora:0},u)?'Presidencia · 24 h':a+'–'+b+' h'
+   boton(l.nombre+' · '+Math.round(distancia(pos,l))+' m · '+horario,()=>trayecto(l,200))
   }
  }
  function bus(i){
@@ -191,6 +221,11 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  function hablar(n,respuesta){
   abrir(n.nombre)
   texto(respuesta||vinculo(u,n)+' · '+(n.ocupacion||n.estado))
+  if(n.hogar&&n.edad>=18)boton('Pedir invitación a su casa',()=>{
+   if(n.dentro||distancia(pos,n.a.punto)>4){cerrar();return noticia('Se ha alejado')}
+   const error=solicitarVisita(u,n,reloj())
+   hablar(n,error||'Te invito a casa durante 24 horas. Tienes la dirección en Destinos.')
+  })
   for(const [id,[nombre,clip]] of Object.entries(opciones))boton(nombre,()=>{
    if(n.dentro||distancia(pos,n.a.punto)>4){cerrar();return noticia('Se ha alejado')}
    const r=tratar(u,n,id,gente.reloj);gesto(clip)
@@ -210,7 +245,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  function exterior(j){
   const n=v.cercanos(pos,2.4)[0]?.[0]
   if(n&&!n.conductor)return {titulo:'Hablar con '+n.nombre,fn:()=>hablar(n)}
-  for(const o of calles)if(distancia(o,pos)<o.radio)return {titulo:o.nombre,fn:()=>usarCalle(o)}
+  for(const o of objetosCerca(pos))if(distancia(o,pos)<o.radio)return {titulo:o.nombre,fn:()=>usarCalle(o)}
   for(const q of gente.asientos)if(q.ocupante==null&&distancia(q,pos)<1.36)return {titulo:q.tipo==='banco'?'Descansar en el banco':'Sentarse a la mesa',fn:()=>sentar(q)}
   for(const a of trafico.parking?.lista||[])if(a.p&&Math.abs(a.v||0)<.1&&distancia(a.p,pos)<3.2){
    return {titulo:'Vehículo · '+a.tipo,fn:()=>{abrir('Aparcamiento');texto(a.estado+' · '+a.tipo);boton('Recordar ubicación',()=>{m.vehiculo={id:a.id,x:a.p.x,z:a.p.z};cerrar();noticia('Ubicación guardada')});if(m.vehiculo)texto('Última ubicación · '+Math.round(distancia(m.vehiculo,pos))+' m')}}
@@ -244,7 +279,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
    const l=porId(id)||(parada&&{x:parada[0],z:parada[1]})
    if(!l)return noticia('El destino ha cambiado')
    const q=destino(l)
-   if(q){viajar(q);m.parada=porId(id)?id:null;noticia('Llegada · '+(l.nombre||'L1'))}
+   if(q){viajar(q,umbral(l,q));m.parada=porId(id)?id:null;noticia('Llegada · '+(l.nombre||'L1'))}
    persistir()
   }
   const i=m.planes.findIndex(e=>e.fin<=gente.reloj)
@@ -255,7 +290,13 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   actualizar()
   if(cambio){
    const previo=t;t+=dt
-   if(previo<.48&&t>=.48)cambio()
+   if(previo<.48&&t>=.48){
+    try{cambio()}catch(error){
+     console.error('Transición de interior',error)
+     if(!dentro)m.interior=m.pos=null
+     cambio=null;t=0;noticia('No se pudo completar la transición')
+    }
+   }
    velo.style.opacity=String(Math.max(0,1-Math.abs(t-.48)/.25))
    if(t>.94){cambio=null;t=0}
   }
@@ -277,8 +318,12 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   return ({dormir:'dormir_boca_arriba','sofá':'sentado_relajado',silla:'sentado_mirando',rezar:'rezar_de_pie'})[m.actividad?.id]
  },get dentro(){return dentro},get factor(){return ritmo(u)},get bloqueado(){return !!cambio||abriendo||!panel.hidden||!!m.actividad},
   mirar(dx){if(dentro)dentro.p.yaw-=dx},
-  actuar(){if(!panel.hidden)return true;if(!cerca)return false;if(!cambio&&!abriendo)cerca.fn();return true},
+  actuar(){if(abriendo){cancelarEntrada();return true}if(!panel.hidden)return true;if(!cerca)return false;if(!cambio&&!abriendo)cerca.fn();return true},
   tecla(k,repeat){
+   if(abriendo){
+    if(k==='Escape'||k==='KeyQ'||k==='KeyE'){if(!repeat)cancelarEntrada();return true}
+    return k!=='KeyV'
+   }
    if(['KeyI','KeyJ','KeyM','KeyB'].includes(k)){
     if(!repeat){if(k==='KeyI')mochila();if(k==='KeyJ')planes();if(k==='KeyM'&&!dentro)mapa();if(k==='KeyB')panel.hidden?resumen():cerrar()}
     return true
@@ -290,7 +335,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
    }
    if(k==='KeyQ'&&dentro){salir();return true}return false},
   activar(){activo=true;const l=porId(m.interior);if(l&&!dentro)entrar(l,true);if(!l)m.interior=m.pos=null},
-  ocultar(){cerrar();activo=false;portal.g.visible=false;cambio=null;t=0;velo.style.opacity=0;dentro?.destruir();dentro=null;cerca=null},
+  ocultar(){cerrar();carga++;abriendo=false;activo=false;portal.g.visible=false;cambio=null;t=0;velo.style.opacity=0;dentro?.destruir();dentro=null;cerca=null},
   pintar(renderer,jugador,dt,aspect){if(dentro&&jugador){const j=reloj();dentro.pintar(renderer,jugador,dt,aspect,j,!acceso(dentro.l,j,u),Math.min(1,t*3,(1-t)*3));return true}return false}
  }
 }

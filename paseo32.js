@@ -14,6 +14,8 @@ import * as T from 'three'
 import {validar,caminante,destinos,inicio} from './rutas32.mjs'
 import datos from './pasos32.json'
 import {suelo} from './altimetria'
+import {enlazarAccesos} from './accesosAstra2.mjs'
+import {puntos41} from './mise41/puntos.js'
 import {escalinata} from './portales36.mjs'
 import {vecinos} from './vecinos35.mjs'
 import {circulacion35} from './trafico35.mjs'
@@ -25,6 +27,7 @@ let red
 export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,config,groups,estado,noticia,persistir,abrir,iluminar}){
  red??=validar(city.redPeatonal(),datos)
  const portalSF=escalinata(red,suelo)
+ enlazarAccesos(red,puntos41,suelo,city.redPeatonal().bloqueo)
  const actor=caminante(red,perfil),grupo=new T.Group(),gente=vecinos(red,estado().ciudad.vecinos,config.densidad,city.redPeatonal().bloqueo,351993,caja),trafico=circulacion35(estado().ciudad.trafico35,config.traficoMeta,[],suelo,red)
  // Un lote dinámico para los portales del encuadre.
  vincular(estado(),gente.gente)
@@ -166,18 +169,22 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
   coche41:()=>estado().ciudad.coche41,
   ponerCoche41(o){coche41=o;estado().ciudad.coche41={x:+o.p.x.toFixed(3),y:+o.p.y.toFixed(3),z:+o.p.z.toFixed(3),rumbo:+o.rumbo.toFixed(3)}},
   origen41(){
-   personal.u.enCasa=false
+   const u=personal.u
+   if(u.enCasa){u.mundo.interior='c'+u.hogar;u.fraccion=0;u.enCasa=false}
    const g=estado().ciudad.tercera41,p=actor.punto
    return g&&['x','y','z','giro'].every(k=>Number.isFinite(g[k]))&&Math.hypot(g.x-p.x,g.z-p.z)<9?{...g}:{x:p.x,y:p.y,z:p.z,giro}
   },
   situar41(p,a,v){giro=a;velocidad=v;actor.situar(p.x,p.y,p.z);estado().ciudad.tercera41={x:+p.x.toFixed(3),y:+p.y.toFixed(3),z:+p.z.toFixed(3),giro:+a.toFixed(3)}},
   ocultar41(si){libre41=si;if(si)salir();principal.root.visible=!si;aro.visible=marca.visible=!si;if(si)via.visible=false},
-  cercanos(p,r){const o=[];for(const n of gente.gente){if(n.dentro)continue;const q=n.a.punto,d=Math.hypot(q.x-p.x,q.z-p.z);if(d<r&&Math.abs(q.y-p.y)<1.5)o.push([n,d])}return o.sort((a,b)=>a[1]-b[1])},
+  cercanos(p,r){const o=[];for(const n of gente.gente){if(n.dentro)continue;const q=n.a.punto;if(Math.abs(q.x-p.x)>=r||Math.abs(q.z-p.z)>=r||Math.abs(q.y-p.y)>=1.5)continue;const d=Math.hypot(q.x-p.x,q.z-p.z);if(d<r)o.push([n,d])}return o.sort((a,b)=>a[1]-b[1])},
   // Empuje para no atravesar vehículos ni vecinos
   estorbo(x,z,y,sinMio){
    let ex=0,ez=0
    for(const [n] of this.cercanos({x,z,y},.5)){const q=n.a.punto,d=Math.hypot(x-q.x,z-q.z)||.01;ex+=(x-q.x)/d*(.5-d);ez+=(z-q.z)/d*(.5-d)}
-   for(const a of [...(config.trafico!==false?[...trafico.autos,...(trafico.parking?.lista||[])]:[]),...(coche41&&!sinMio?[coche41]:[])]){
+   // No concatenar toda la flota por cada sonda de la carrocería.
+   const activos=config.trafico!==false,na=activos?trafico.autos.length:0,np=activos?(trafico.parking?.lista.length??0):0
+   for(let i=0,total=na+np+(coche41&&!sinMio?1:0);i<total;i++){
+    const a=i<na?trafico.autos[i]:i<na+np?trafico.parking.lista[i-na]:coche41
     const p=a.p;if(!p||Math.abs(p.x-x)+Math.abs(p.z-z)>9||Math.abs(p.y-y)>2)continue
     const e=a.tipo==='autobús'?1.6:1.28,A=a.via?.en(a.s-e),B=a.via?.en(a.s+e),g=A&&B?Math.atan2(B.x-A.x,B.z-A.z):0,s=Math.sin(g),c=Math.cos(g),dx=x-p.x,dz=z-p.z,u=dx*c-dz*s,w=dx*s+dz*c,dos=/bicicleta|moto/.test(a.tipo||''),W=(a.tipo==='autobús'?2.05:dos?.6:1.75)/2+.27,L=(a.tipo==='autobús'?5.9:dos?1.8:4.1)/2+.27
     if(Math.abs(u)<W&&Math.abs(w)<L){const pu=W-Math.abs(u),pw=L-Math.abs(w);if(pu<pw){const k=Math.sign(u)||1;ex+=k*pu*c;ez-=k*pu*s}else{const k=Math.sign(w)||1;ex+=k*pw*s;ez+=k*pw*c}}
@@ -197,6 +204,13 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
    caja?.registrar('sin ruta jugador',0,n?.id,actor.punto)
    aviso(t('Destino sin conexión segura','Destino sen conexión segura'),'bloqueado')
    return
+  }
+  if(actor.cola.length){
+   // La ruta de gestión parte del umbral. No restaurar la sala al
+   // volver a tercera persona después de desplazarse por el mapa.
+   const c=estado().ciudad
+   c.tercera41=null;c.alVolante=false
+   personal.u.mundo.interior=personal.u.mundo.pos=null
   }
   traza();espera=0
   aviso(actor.cola.length?t('En camino','En camiño'):t('Destino alcanzado','Destino acadado'),actor.cola.length?'andando':'fin')
@@ -267,8 +281,9 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
    vial.evento=event?.activa?event:null
    vial.corte=corte.cierre||vial.evento?.corte;vial.cortejo=corte.puntos;vial.rutaViva=propia?.ruta;vial.luz=j.luzVial;vial.lluvia=j.lluvia;vial.festivo=j.festivo;vial.verano=j.verano
    personal.paso(h,j,velocidad,carrera)
-   gente.paso(h,j,personal.u.enCasa?null:actor,coches,limite,vial)
-   peatonal38.length=0;if(!personal.u.enCasa)peatonal38.push(actor)
+   const enExterior=!personal.u.enCasa&&!personal.u.mundo?.interior&&!c.alVolante
+   gente.paso(h,j,enExterior?actor:null,coches,limite,vial)
+   peatonal38.length=0;if(enExterior)peatonal38.push(actor)
    for(const n of gente.gente)if(!n.dentro)peatonal38.push(n.a)
    // El coche propio también frena a los que circulan: morro, centro y cola
    if(coche41){const {p,rumbo}=coche41,s=Math.sin(rumbo),k=Math.cos(rumbo);for(const f of [-1.6,0,1.6])peatonal38.push({punto:{x:p.x+s*f,y:p.y,z:p.z+k*f}})}
@@ -296,7 +311,7 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
     continue
    }
    espera=0
-   const meta=(carrera?2.85:1.42)*(personal.u.animo==='Cansado'?.77:1)
+   const meta=carrera?2.85:1.42
    velocidad=Math.min(meta,velocidad+h*4.8)
    actor.avanzar(h*velocidad*marcha);avanzo=true
   }

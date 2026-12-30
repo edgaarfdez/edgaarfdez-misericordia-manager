@@ -46,7 +46,7 @@ import {
 } from "lucide";
 import { balance, CATALOG, CATEGORIES } from "./engine.mjs";
 import { fresh, events, play, verify } from "./simulation.mjs";
-import { commit, recover, copiaGuardada } from "./store";
+import { commit, recover, guardarActual } from "./store";
 import { audio, ring, volumes, adjust } from "./sound";
 import {cargarMundo,marcas} from './nucleo39.mjs'
 const $ = (q) => document.querySelector(q),
@@ -302,10 +302,7 @@ addEventListener('pageshow',()=>{guardadoAlOcultar=false})
 document.addEventListener('visibilitychange',()=>{guardadoAlOcultar=document.hidden&&persistir()})
 function persistir(){
  if(!state||home||M.prueba)return   // la prueba de rendimiento mueve el reloj y al presidente: no debe quedar guardada
- try{game?.vida?.instantanea();commit(state,recoverCopia());caja394.registrar('guardado');return true}catch(e){caja394.registrar('error de guardado',0,e.message);saveError();return false}
-}
-function recoverCopia(){
- return copiaGuardada()
+ try{game?.vida?.instantanea();guardarActual(state);caja394.registrar('guardado');return true}catch(e){caja394.registrar('error de guardado',0,e.message);saveError();return false}
 }
 function enter(m,luego) {
  if(!m&&!listo){entrada={luego};carga.classList.add('entra39');progreso(avance);return}   // se entra en cuanto el mundo esté listo

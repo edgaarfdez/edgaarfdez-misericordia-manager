@@ -24,7 +24,6 @@ export function empezar(u,id,datos={}){
  const m=u.mundo
  if(m.actividad||u.tarea||u.puerta)return 'Ya tienes una actividad en curso'
  if(id==='cocina'&&!u.provisiones)return 'No hay provisiones'
- if(id==='turno'&&Math.min(m.agua,u.necesidades.Saciedad,u.necesidades.Energía)<16)return 'Come, bebe o descansa antes del turno'
  m.actividad={id,resto:tareas[id][1],...datos}
  return ''
 }
@@ -47,7 +46,7 @@ export function pasoVida(u,h,t){
  const fin=tareas[a.id][0]+(a.id==='turno'?' · +14,50 €':' · completado')
  anotar(u,t,fin);m.aviso=fin
 }
-export function ritmo(u){return Math.min(u.mundo.agua,u.necesidades.Energía,u.necesidades.Saciedad)<18?.68:1}
+export function ritmo(){return 1} // Necesidades voluntarias
 export function usar(u,id){
  const m=u.mundo,b=m.bolsa
  if(!(b[id]>0))return false
@@ -61,6 +60,8 @@ export function validarMundo(m){
  if(m==null)return
  const entero=n=>Number.isSafeInteger(n)&&n>=0,fin=Number.isFinite
  if(!entero(m.dinero)||!fin(m.agua)||m.agua<0||m.agua>100||!m.bolsa||!Object.values(m.bolsa).every(entero)||!m.locales||!m.contactos||!Array.isArray(m.planes)||m.planes.length>12)throw Error('Datos de vida libre inválidos')
+ const i=m.invitacion
+ if(i&&(typeof i.puerta!=='string'||!/^c[0-9]+$/.test(i.puerta)||!entero(i.anfitrion)||!fin(i.hasta)))throw Error('Invitación inválida')
  const a=m.actividad,p=m.pos
  if(a&&(!Object.hasOwn(tareas,a.id)||!fin(a.resto)||a.resto<=0||a.resto>tareas[a.id][1]))throw Error('Actividad inválida')
  if(p&&(![p.x,p.z,p.yaw,p.giro].every(fin)||Math.abs(p.x)>5||Math.abs(p.z)>9))throw Error('Posición inválida')

@@ -48,6 +48,9 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
  const MAPA={KeyW:'f',ArrowUp:'f',KeyS:'b',ArrowDown:'b',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r',ShiftLeft:'run',ShiftRight:'run'}
  function baja(e){
   if(!activo()||escribe(e)||e.ctrlKey||e.metaKey||e.altKey)return
+  if((conduce||maniobra||uso||aire)&&['KeyI','KeyJ','KeyB','KeyM'].includes(e.code)){
+   e.stopImmediatePropagation();mostrarAviso(conduce?'Baja del coche para usar el menú':'Termina el movimiento antes de abrir el menú');return
+  }
   if(mundo.tecla(e.code,e.repeat)){e.preventDefault();e.stopImmediatePropagation();return}
   const k=MAPA[e.code]
   if(k){teclas.add(k);if(tactil){tactil=false;pintarTactil()}e.preventDefault();e.stopImmediatePropagation();wake();return}
@@ -130,27 +133,32 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   return true
  }
  // ---- Coche ----------------------------------------------------------------------------------
- const PUERTA=[-1.25,.25],DURA=.75
+ const PUERTA=[-1.25,.25],DURA=1.65
  function subir(){
   if(!coche.junto(pos)||maniobra)return
   const q=coche.punto(...PUERTA),c=coche.estado
-  maniobra={t:0,sube:true,x:q.x,z:q.z,g:Math.atan2(c.x-q.x,c.z-q.z)}
-  conduce=true;uso=null;aire=agacha=entero=false;alza=0;vel.set(0,0);rapidez=rampa=giroV=acel=lateral=0;abreGestos(false);suelta()
-  cerca=null;accion.hidden=true;if(jugador){jugador.sueltaGesto();if(jugador.tiene('entrar_coche'))jugador.pon('entrar_coche',{prioridad:'forzado',fundido:.15})}
+  const dx=q.x-pos.x,dz=q.z-pos.z,d=Math.hypot(dx,dz)
+  if(d>2||d>.01&&col.rayo(pos.x,pos.y+.72,pos.z,dx/d,0,dz/d,d,true)<d){
+   mostrarAviso('Acércate a la puerta del conductor');return
+  }
+  maniobra={t:0,sube:true,x:q.x,z:q.z,g:c.rumbo}
+  vida().contexto.estado().ciudad.alVolante=true;conduce=true;uso=null;aire=agacha=entero=false;alza=0;vel.set(0,0);rapidez=rampa=giroV=acel=lateral=0;abreGestos(false);suelta()
+  cerca=null;accion.hidden=true;if(jugador){jugador.sueltaGesto();if(jugador.tiene('entrar_coche'))jugador.pon('entrar_coche',{prioridad:'forzado',fundido:.18,ritmo:2.77/DURA})}
   if(tactil)bCorrer.hidden=bGesto.hidden=bSalto.hidden=true
   mostrarAviso(tactil?t('Palanca: arriba acelera, abajo frena y da marcha atrás','Panca: arriba acelera, abaixo frea e dá marcha atrás'):t('W · acelerar   /   S · frenar y marcha atrás   /   A D · girar   /   Espacio · freno de mano   /   E · bajar','W · acelerar   /   S · frear e marcha atrás   /   A D · xirar   /   Espazo · freo de man   /   E · baixar'))
   wake()
  }
  function bajar(ya=false){
-  const q=coche.salida()||(ya?coche.punto(...PUERTA):null)
+  if(!ya&&Math.abs(coche.estado.v)>=1.2){mostrarAviso('Frena antes de bajar');return false}
+  const q=coche.salida()
   if(!q){accion.hidden=false;accion.textContent=t('No hay sitio para bajar','Non hai sitio para baixar');return false}
-  const c=coche.estado;coche.parar();conduce=false;suelta()
+  const c=coche.estado;coche.parar();vida().contexto.estado().ciudad.alVolante=false;conduce=false;suelta()
   pos.set(q.x,q.y??c.y,q.z);pie=pos.y;vy=0;vel.set(0,0);rapidez=0;giro=Math.atan2(q.x-c.x,q.z-c.z);velo.hidden=true;accion.hidden=true;cerca=null
-  maniobra=ya?null:{t:0,sube:false};coche.dibujo.puerta=0;jugador?.olvidaPies();if(jugador){jugador.prio=0;if(jugador.tiene('salir_coche')&&!ya)jugador.gesto('salir_coche',{veces:1})}
+  maniobra=ya?null:{t:0,sube:false};coche.dibujo.puerta=0;jugador?.olvidaPies();if(jugador){jugador.prio=0;if(jugador.tiene('salir_coche')&&!ya)jugador.pon('salir_coche',{prioridad:'forzado',fundido:.18,ritmo:2.57/DURA})}
   if(tactil)pintarTactil();vida()?.situar41(pos,giro,0);wake();return true
  }
  function traerCoche(){
-  if(conduce||mundo.dentro)return
+  if(conduce||mundo.dentro||mundo.bloqueado||maniobra||uso||aire)return
   if(coche.aparcar(pos)){vida()?.personal&&(calle='');mostrarAviso(t('Tu coche está aparcado al lado','O teu coche está aparcado ao lado'))}
   else mostrarAviso(t('No hay calzada libre cerca para traer el coche','Non hai calzada libre preto para traer o coche'))
   wake()
@@ -159,7 +167,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
  function animarPuerta(dt){
   if(!maniobra)return
   maniobra.t+=dt;if(coche.dibujo){coche.dibujo.puerta=maniobra.t<DURA?Math.sin(Math.PI*maniobra.t/DURA):0;coche.sincronizar()}
-  if(maniobra.t>=DURA){maniobra=null;if(jugador&&conduce){jugador.prio=0}}
+  if(maniobra.t>=DURA){maniobra=null;if(jugador){jugador.prio=0;jugador.pon('espera',{fundido:.25})}}
  }
  function manejar(x,y,dt){
   if(!maniobra){
@@ -179,13 +187,25 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
  const mundo=crearLibre({bancos:datos41.bancos,vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,
   sentar(q){if(jugador)sentarse({x:q.x,z:q.z,g:q.giro})},
   gesto(c){if(jugador?.tiene(c))jugador.gesto(c,{veces:1});wake()},
-  viajar(q){
-   if(conduce)bajar(true)
+  viajar(q,fin=q){
+   if(conduce&&!bajar(true))return
    col.preparar(q.x,q.z,true)
    const z0=q.y??transitable(q.x,q.z).y
    const y=col.suelo(q.x,q.z,z0+.8)??z0
    const libre=col.apartar(q.x,q.z,y,RADIO)
    pie=col.suelo(libre.x,libre.z,y+ESCALON)??y
+   // Extender solo el tramo libre al portal, sin atravesar vallas ni desniveles.
+   const n=Math.ceil(Math.hypot(fin.x-libre.x,fin.z-libre.z)/.1)
+   const {x,z}=libre
+   for(let i=1;fin!==q&&i<=n;i++){
+    const a=x+(fin.x-x)*i/n,b=z+(fin.z-z)*i/n
+    const h=col.suelo(a,b,pie+ESCALON)
+    if(h===null||h<=ORILLA||h<pie-CAIDA)break
+    const p=col.apartar(a,b,h,RADIO)
+    if(Math.hypot(p.x-a,p.z-b)>.01||vida()?.estorbo?.(a,b,h))break
+    libre.x=a;libre.z=b;pie=h
+    if(Math.hypot(fin.x-a,fin.z-b)<.05)break
+   }
    pos.set(libre.x,pie,libre.z);vel.set(0,0);rapidez=0;iniciado=false
    vida().situar41(pos,giro,0);wake()
   }})
@@ -233,6 +253,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   animarPuerta(dt)
   let x=(teclas.has('r')?1:0)-(teclas.has('l')?1:0)+toque.x+mando.x,y=(teclas.has('b')?1:0)-(teclas.has('f')?1:0)+toque.y+mando.y
   if(conduce){manejar(mundo.bloqueado?0:lim(x,-1,1),mundo.bloqueado?0:lim(y,-1,1),dt);return}
+  if(maniobra){vel.set(0,0);rapidez=0;return}
   const l=Math.hypot(x,y),m=Math.min(1,l);if(l>1){x/=l;y/=l}
   if(mundo.dentro||mundo.bloqueado){vel.set(0,0);rapidez=mundo.dentro?mundo.andar(x,y,dt):0;return}
   if(jugador&&ocupado(dt,m>.3)){vel.set(0,0);rapidez=rampa=giroV=acel=lateral=0;const g=cota(pos.x,pos.z,pos.y+.05);if(g!==null)pie=pos.y=g;vida()?.situar41?.(pos,giro,0);return}
@@ -329,12 +350,18 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   giro=corto(yaw+Math.PI);pitch=.17;dist=aj.distancia;libre=dist;iniciado=false
   if(!coche.estado&&!coche.recuperar())coche.aparcar(pos)
   else coche.sincronizar()
+  const ciudad=v.contexto.estado().ciudad
+  conduce=!!(ciudad.alVolante&&coche.estado&&coche.junto(pos)&&!v.personal.u.mundo.interior)
+  ciudad.alVolante=conduce
   cargar();v.ocultar41(true);v.situar41(pos,giro,0);ui.hidden=false;mostrarAyuda();cerca=null;accion.hidden=true;calle='';pintarTactil();document.body.classList.add('explora41')
   mundo.activar();trans=reducido?null:{t:0,de:0,a:1,dur:1.35,iso:{...iso}};modo='si';wake();return true
  }
  function salir(iso,{reducido=false}={}){
   if(modo==='no')return
-  if(conduce)bajar(true)
+  if(conduce&&!bajar(true)){
+   // Sin salida segura la posición de gestión sigue al vehículo.
+   coche.parar();vida().contexto.estado().ciudad.alVolante=true
+  }
   maniobra=null;document.exitPointerLock?.();suelta();mundo.ocultar();ui.hidden=true;document.body.classList.remove('explora41')
   if(reducido){fin();return}
   trans={t:0,de:1,a:0,dur:1.1,iso};modo='saliendo';wake()
@@ -348,7 +375,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   const {fov}=colocar(dt,aspect)
   if(jugador&&conduce){
    // Al volante no se ve; mientras abre la puerta, está de pie junto a ella
-   const antes=maniobra?.sube&&maniobra.t<DURA*.55,j=jugador.grupo;j.visible=!!antes
+   const antes=maniobra?.sube&&maniobra.t<DURA*.88,j=jugador.grupo;j.visible=!!antes
    if(antes){j.position.set(maniobra.x,pos.y,maniobra.z);j.rotation.y=maniobra.g;jugador.avanza(dt,false)}
   }else if(jugador){
    const j=jugador.grupo;j.visible=!(libre<.62&&!trans)
@@ -360,7 +387,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
     jugador.prio=0
     if(pose&&jugador.tiene(pose)){jugador.sueltaGesto();jugador.pon(pose,{prioridad:'forzado',fundido:.3})}
    }
-   if(!pose&&!uso&&!entero)jugador.marcha39({v:rapidez,rampa,escalera:escalon>.5,agachado:agacha,enSuelo:!aire,acel,curva:lateral,cansancio:1-aliento,paseo:lento,dt})
+   if(!pose&&!uso&&!entero&&!maniobra)jugador.marcha39({v:rapidez,rampa,escalera:escalon>.5,agachado:agacha,enSuelo:!aire,acel,curva:lateral,cansancio:1-aliento,paseo:lento,dt})
    else jugador.marcha39quieto(dt)
    // mira a quien tiene cerca; al dejarlo atrás vuelve a mirar al frente
    const v=!mundo.dentro&&rapidez<2.2&&!entero?vida()?.cercanos?.(pos,2.6)?.[0]?.[0]:null;if(v){const q=v.a.punto;jugador.mira(miraA.set(q.x,q.y+(v.edad<13?1.15:1.56),q.z))}else jugador.mira(null)
@@ -375,7 +402,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   if(modo==='si'){
    if(!mundo.dentro){if(calle===null)calle=' ';rotular()}else calle=null
    if(conduce){}
-   else if(!uso&&!aire&&!mundo.dentro&&coche.junto(pos,.9)){mundo.paso(dt)
+   else if(!uso&&!aire&&!maniobra&&!mundo.bloqueado&&!mundo.dentro&&coche.junto(pos,.9)){mundo.paso(dt)
     cerca={tipo:'coche'};accion.hidden=false;const texto=(tactil?'':'E · ')+t('Conducir','Conducir');if(accion.textContent!==texto)accion.textContent=texto}
    else{if(cerca?.tipo==='coche'){cerca=null;accion.hidden=true}
     if(!uso&&mundo.paso(dt))cerca=null

@@ -1,6 +1,6 @@
 import datos from '../comercios39.json' with {type:'json'}
 const grupos={pharmacy:'farmacia',bank:'oficina',insurance:'oficina',restaurant:'restaurante',bar:'bar',pub:'bar',cafe:'café',bakery:'panadería',pastry:'panadería',supermarket:'súper'}
-export const horarios={casa:[0,24],privado:[0,24],capilla:[8,21],colegio:[8,18],oficina:[8,17],estación:[6,23],cine:[12,24],farmacia:[8,22],restaurante:[12,24],bar:[9,24],café:[7,22],panadería:[6,20],súper:[8,22],tienda:[9,21]}
+export {horarios,acceso} from './permisos.mjs'
 const marcas=['Bruma','O Candil','Mar de Lúa','A Cunca','Salseiro','Lume','O Miradoiro','Faro','Area','Orballo','Linde','A Dorna','Xabre','Nacar','Ronsel','A Vela','Serea','Solpor','A Fiestra','Albor']
 export const locales=datos.map(([,tipo,,x,,z,nx,nz],i)=>{
  const uso=grupos[tipo]||'tienda',nombre=uso[0].toUpperCase()+uso.slice(1)+' '+marcas[i%20]+' '+(1+Math.floor(i/20))
@@ -14,14 +14,6 @@ export function destinos(puntos,casas,u){
   lista.push({id:'c'+p.id,uso:mia?'casa':'privado',nombre:mia?'Mi vivienda':'Vivienda privada',x:p.x,z:p.z,nx:-Math.sin(p.a)*p.signo,nz:Math.cos(p.a)*p.signo,q:p.q,residentes:p.residentes,radio:mia?3:1.55})
  }
  return lista.concat(locales)
-}
-export function acceso(l,j,u){
- const [a,b]=horarios[l.uso]
- if(j.hora<a||j.hora>=b)return 'Cerrado · '+a+'–'+b+' h'
- if(l.uso==='colegio'&&!u.mundo.permiso)return 'Falta matrícula'
- if(l.uso==='privado'&&!l.residentes.some(id=>u.relaciones[id]?.valor>=32))return 'Sin invitación'
- if(l.uso==='casa'&&l.id!=='c'+u.hogar)return 'Sin llave'
- return ''
 }
 export function limites(tipo){
  if(tipo==='capilla')return {ancho:2.52,fondo:7.7,inicio:5.7,min:-.55,topes:[[-1.85,3.35,1.3,3],[1.85,3.35,1.3,3]]}

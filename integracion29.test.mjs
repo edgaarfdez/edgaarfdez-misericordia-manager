@@ -86,7 +86,8 @@ test('Fuentes originales por ID Git y contrato de perímetro, gestión, cámara 
  [
   "store.js",
   // 0.39.4: Astra comprime las partidas de censos grandes (6862c5b). Firma actualizada a propósito.
-  "d18686ac897bc489b062ed50d5f21f8bbeb9c3fe"
+  // Núcleo estable sustituye d18686ac897bc489b062ed50d5f21f8bbeb9c3fe. Contrato de respaldo en audit/nucleo/estable.test.mjs.
+  "e11fca9d2a75aec3c97f84ed690675278ffae695"
  ],
  [
   "sectores/itinerario.json",

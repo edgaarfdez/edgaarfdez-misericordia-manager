@@ -57,10 +57,25 @@ export function conectar(nodos,aristas=[],indice=new Map(),baja=[]){
   }
   return res
  }
- const cache=new Map(),cerrados=new Set()
+ const cache=new Map(),cerrados=new Set(),derivadas=new Set()
  function cerrar(id,valor=true){
+  if(cerrados.has(id)===!!valor)return
+  for(const ref of derivadas){
+   const red=ref.deref()
+   if(red)red.cerrar(id,valor)
+   else derivadas.delete(ref)
+  }
   if(valor)cerrados.add(id);else cerrados.delete(id)
   cache.clear()
+ }
+ // A* síncrono. Una ficha por nodo alcanzado y una cola reutilizable por red.
+ // Solo salen del buscador caminos congelados, nunca referencias a la cola.
+ const fichas=new Map(),heap=[]
+ let turno=0
+ function ficha(id){
+  let f=fichas.get(id)
+  if(!f){f={id,nodo:nodos.get(id),turno:0,g:0,prev:null,vecinas:[]};fichas.set(id,f)}
+  return f
  }
  function ruta(a,b,sinEscaleras=false,modo='cache',evitar=null){
   peticiones.rutas++
@@ -68,32 +83,36 @@ export function conectar(nodos,aristas=[],indice=new Map(),baja=[]){
   const ori=nodos.get(a),fin=nodos.get(b),clave=[a,b,+sinEscaleras].join('|')
   if(!ori||!fin||ori.grupo!==fin.grupo||cerrados.has(b))return null
   if(modo==='cache'&&cache.has(clave))return cache.get(clave)
-  const d=new Map([[a,0]]),prev=new Map(),q=[]
-  let visitas=0
-  function push(id,g){
-   const row=[id,g,g+(modo==='dijkstra'?0:dist(nodos.get(id),fin))]
-   let i=q.length
-   while(i&&q[(i-1)>>1][2]>row[2]){q[i]=q[(i-1)>>1];i=(i-1)>>1}
-   q[i]=row
+  turno++
+  let n=0,visitas=0
+  function push(f,g,prev){
+   f.turno=turno;f.g=g;f.prev=prev
+   // La prioridad queda fijada al insertar, incluso si luego se encuentra un atajo.
+   const row=heap[n]??{f:null,g:0,p:0}
+   row.f=f;row.g=g;row.p=g+(modo==='dijkstra'?0:dist(f.nodo,fin))
+   let i=n++
+   while(i&&heap[(i-1)>>1].p>row.p){heap[i]=heap[(i-1)>>1];i=(i-1)>>1}
+   heap[i]=row
   }
-  push(a,0)
-  while(q.length){
-   const [id,g]=q[0],ultimo=q.pop()
-   if(q.length){
+  push(ficha(a),0,null)
+  while(n){
+   const primero=heap[0],{f,g}=primero,ultimo=heap[--n]
+   heap[n]=primero
+   if(n){
     let i=0
-    while(i*2+1<q.length){
+    while(i*2+1<n){
      let j=i*2+1
-     if(j+1<q.length&&q[j+1][2]<q[j][2])j++
-     if(q[j][2]>=ultimo[2])break
-     q[i]=q[j];i=j
+     if(j+1<n&&heap[j+1].p<heap[j].p)j++
+     if(heap[j].p>=ultimo.p)break
+     heap[i]=heap[j];i=j
     }
-    q[i]=ultimo
+    heap[i]=ultimo
    }
-   if(d.get(id)!==g)continue
+   if(f.g!==g)continue
    visitas++
-   if(id===b){
+   if(f.id===b){
     const camino=[]
-    for(let k=b;k;k=prev.get(k))camino.push(k)
+    for(let k=f;k;k=k.prev)camino.push(k.id)
     const result={camino:Object.freeze(camino.reverse()),metros:g,visitas}
     if(modo==='cache'){
      if(cache.size>=512)cache.delete(cache.keys().next().value)
@@ -101,14 +120,29 @@ export function conectar(nodos,aristas=[],indice=new Map(),baja=[]){
     }
     return result
    }
-   for(const [v,l,t] of nodos.get(id).salidas){
-    if(v===evitar||cerrados.has(v)||sinEscaleras&&t==='steps'||(d.get(v)??Infinity)<=g+l)continue
-    d.set(v,g+l);prev.set(v,id);push(v,g+l)
+   // Las aristas de las escaleras y los umbrales se agregan después de conectar().
+   // Leer el coste actual y respetar los cierres aunque la ficha ya exista.
+   const salidas=f.nodo.salidas
+   for(let i=0;i<salidas.length;i++){
+    const [v,l,t]=salidas[i]
+    if(v===evitar||cerrados.size&&cerrados.has(v)||sinEscaleras&&t==='steps')continue
+    let sig=f.vecinas[i]
+    if(!sig||sig.id!==v)sig=f.vecinas[i]=ficha(v)
+    if(sig.turno!==turno||sig.g>g+l)push(sig,g+l,f)
    }
   }
   return null
  }
- return {nodos,aristas,componentes,cerca,ruta,cerrar,cerrado:id=>cerrados.size!==0&&cerrados.has(id),baja}
+ return {nodos,aristas,componentes,cerca,ruta,cerrar,agregarAcceso(n){
+  const k=caja(n.x,n.z)
+  if(!indice.has(k))indice.set(k,[])
+  indice.get(k).push(n);nodos.set(n.id,n);componentes[n.grupo]++;cache.clear()
+ },vincularCierres(red){
+  // Una recarga sustituye la red de vecinos. El mapa base vive toda la sesión.
+  for(const ref of derivadas)if(!ref.deref())derivadas.delete(ref)
+  derivadas.add(new WeakRef(red))
+  for(const id of cerrados)red.cerrar(id)
+ },cerrado:id=>cerrados.size!==0&&cerrados.has(id),baja}
 }
 export {inicio}
 export const destinos=[
@@ -142,6 +176,10 @@ export function caminante(red,perfil={},origen=inicio){
  function avanzar(m){
   while(m>0&&cola.length){
    fraccion=null
+   if(red.cerrado?.(cola[0].id)&&cola[0]!==nodo){
+    if(!ir(destino)){cola=[];destino=null;break}
+    continue
+   }
    const q=cola[0],d=dist(pos,q)
    if(m>=d){
     nodo=extremo=q;cola.shift();m-=d

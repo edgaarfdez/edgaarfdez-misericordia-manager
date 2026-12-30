@@ -93,13 +93,20 @@ export const usarSuelo=f=>{suelo=f}
 const azar=n=>{n=Math.imul(n^n>>>15,2246822519);n=Math.imul(n^n>>>13,3266489917);return (n^n>>>16)>>>0}
 const huella=id=>{let h=2166136261;for(const c of String(id??''))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 // Genera acabado35 (turnos y esquinas de vano, ya existente), capa38 y uv38 en metros sobre la propia superficie.
-export function vestir(g,{contexto='edificio',id,giro}={}){
+export function vestir(g,opciones){
+ const it=vestirPorPasos(g,opciones)
+ let paso;do paso=it.next();while(!paso.done)
+ return paso.value
+}
+// Mantener la base UV del paño entre tandas, sin cortar el material en la diagonal.
+export function* vestirPorPasos(g,{contexto='edificio',id,giro}={}){
  superficieLote(g)
  const p=g.attributes.position.array,n=g.attributes.normal.array,c=g.attributes.color.array,q=g.attributes.acabado35.array
  const total=g.attributes.position.count,capa=new Uint8Array(total*4),uv=new Float32Array(total*2)
  const lote=huella(id)
  let tx=0,tz=0,bx=0,by=0,bz=0,ax=9,ay=9,az=9,af=-1
  for(let t=0,i=0;t<total;t+=3,i+=9){
+  if(t>0&&t%3072===0)yield
   const nx=n[i],ny=n[i+1],nz=n[i+2]
   const ux=p[i+3]-p[i],uy=p[i+4]-p[i+1],uz=p[i+5]-p[i+2],vx=p[i+6]-p[i],vy=p[i+7]-p[i+1],vz=p[i+8]-p[i+2]
   const area=Math.sqrt((uy*vz-uz*vy)**2+(uz*vx-ux*vz)**2+(ux*vy-uy*vx)**2) // cuadrilátero de dos triángulos

@@ -1,19 +1,47 @@
 // El turismo propio en el paseo: dónde está aparcado, cuándo se puede subir, por dónde se baja y contra qué choca.
 // El movimiento está en fisica.mjs; aquí se cruza con la geometría dibujada (col) y con la ciudad viva (vida).
 import {crearCoche,conducir,huella,COCHE} from './fisica.mjs'
+import {superficie} from '../suelo3612.mjs'
+const acera=(x,z)=>{const s=superficie(x,z);return s==='acera'||s==='borde'}
 const COLOR=1,MARGEN=.2,ALTURAS=[.45,.8,1.2],ORILLA=-3.45
 const libreDe=(col,x,z,y,r,alturas)=>{const q=col.apartar(x,z,y,r,alturas);return Math.hypot(q.x-x,q.z-z)<.03}
 
 export function crearCoche41({col,vida,vias}){
  let c=null,pendiente=0,dibujo=null
- const enCarril=(x,z,d)=>vias.some(v=>{for(let s=0;s<=v.largo;s+=1.5){const q=v.en(s);if(Math.abs(q.x-x)<d&&Math.abs(q.z-z)<d&&Math.hypot(q.x-x,q.z-z)<d)return true}return false})
+ // Los ejes son fijos durante la sesión. Indexar una vez las mismas muestras
+ // que se comprobaban para cada candidato. El suelo y los ocupantes siguen siendo dinámicos.
+ let muestras
+ const ejes=new Map(),clave=(i,j)=>i+4096*j
+ function prepararEjes(){
+  muestras=[]
+  for(const v of vias){
+   for(let s=0;s<=v.largo;s+=1.5){
+    const q=v.en(s),k=clave(Math.floor(q.x/8),Math.floor(q.z/8))
+    if(!ejes.has(k))ejes.set(k,[])
+    ejes.get(k).push(q)
+   }
+   for(let s=2;s<v.largo-2;s+=1.5)muestras.push({v,s,q:v.en(s)})
+  }
+ }
+ function orientacion(v,s){
+  const a=v.en(s-1),b=v.en(s+1)
+  return Math.atan2(b.x-a.x,b.z-a.z)
+ }
+ function enCarril(x,z,d){
+  for(let i=Math.floor((x-d)/8);i<=Math.floor((x+d)/8);i++)
+   for(let j=Math.floor((z-d)/8);j<=Math.floor((z+d)/8);j++){
+    const lista=ejes.get(clave(i,j))
+    if(lista)for(const q of lista)if(Math.hypot(q.x-x,q.z-z)<d)return true
+   }
+  return false
+ }
  const suelo=(x,z,y)=>col.suelo(x,z,y+.4)
  // Puntos de la carrocería que tocan un muro, el vacío, otro vehículo o a una persona
  function choca(x,z,rumbo){
   let n=0;const y=c?.y??0
   for(const [px,pz] of huella(x,z,rumbo,MARGEN)){
    const g=suelo(px,pz,y)
-   if(g===null||g<y-.55||g<=ORILLA||!libreDe(col,px,pz,y,MARGEN,ALTURAS)||vida()?.estorbo?.(px,pz,y,true))n++
+   if(g===null||g<y-.55||acera(px,pz)||g<=ORILLA||!libreDe(col,px,pz,y,MARGEN,ALTURAS)||vida()?.estorbo?.(px,pz,y,true))n++
   }
   return n
  }
@@ -41,14 +69,20 @@ export function crearCoche41({col,vida,vias}){
  // Busca hueco junto al carril más cercano a p: primero al borde, fuera de la circulación
  function aparcar(p){
   const sitios=[]
-  for(const v of vias)for(let s=2;s<v.largo-2;s+=1.5){
-   const q=v.en(s),d=Math.hypot(q.x-p.x,q.z-p.z);if(d<18)sitios.push({d,q,a:v.en(s-1),b:v.en(s+1)})
+  if(!muestras)prepararEjes()
+  for(const m of muestras){
+   const {v,s,q}=m
+   if(Math.abs(q.x-p.x)>=18||Math.abs(q.z-p.z)>=18)continue
+   const d=Math.hypot(q.x-p.x,q.z-p.z)
+   if(d<18){
+    m.rumbo??=orientacion(v,s)
+    sitios.push({d,q,rumbo:m.rumbo})
+   }
   }
   sitios.sort((a,b)=>a.d-b.d)
   col.preparar(p.x,p.z,true)
   const prueba=lados=>{
-   for(const {q,a,b} of sitios){
-    const rumbo=Math.atan2(b.x-a.x,b.z-a.z)
+   for(const {q,rumbo} of sitios){
     for(const lado of lados){
      // lado>0: a la derecha del sentido de la marcha
      const x=q.x-Math.cos(rumbo)*lado,z=q.z+Math.sin(rumbo)*lado
@@ -76,6 +110,9 @@ export function crearCoche41({col,vida,vias}){
  function salida(){
   for(const [d,f] of [[-1.35,.25],[1.35,.25],[-1.35,-1.1],[1.35,-1.1],[0,-2.75],[0,2.75]]){
    const q=punto(d,f),y=suelo(q.x,q.z,c.y)
+   // No desembarcar al otro lado de una valla aunque el destino esté libre.
+   const dx=q.x-c.x,dz=q.z-c.z,l=Math.hypot(dx,dz)
+   if(col.rayo?.(c.x,c.y+.65,c.z,dx/l,0,dz/l,l,true)<l)continue
    if(y!==null&&y>c.y-.55&&y>ORILLA&&libreDe(col,q.x,q.z,y,.27)&&!vida()?.estorbo?.(q.x,q.z,y,true))return {...q,y}
   }
   return null

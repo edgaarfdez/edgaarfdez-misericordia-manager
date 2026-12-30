@@ -6,7 +6,7 @@
 import * as T from 'three'
 import {compactarPorPasos} from './compactar.js'
 const caja=new T.Box3(),frustum=new T.Frustum(),matriz=new T.Matrix4(),v=new T.Vector3(),rayo=new T.Ray(),inversa=new T.Matrix4()
-const PL=new Float64Array(24),CUBO=new Uint32Array(34)
+const offsets=new Uint8Array(24),PL=new Float64Array(24),CUBO=new Uint32Array(34)
 let pendiente=null                       // tramos que consumirá el próximo drawElements
 const instalados=new WeakSet()
 export const cuentaSectores={llamadas:0,tramos:0}
@@ -37,10 +37,35 @@ export function* sectorizarPorPasos(m,size=52){
  for(const s of orden){s.inicio=s.cursor=c;s.cuenta=s.n*3;c+=s.n*3;s.bounds=new T.Box3(new T.Vector3(s.x0-margen,s.y0-margen,s.z0-margen),new T.Vector3(s.x1+margen,s.y1+margen,s.z1+margen))}
  o.I=p.count<65536?new Uint16Array(N):new Uint32Array(N)
  for(let t=0;t<nt;t+=TROZO){ordenar(o,t,Math.min(nt,t+TROZO));yield}
- for(const s of L)for(const k of ['n','x0','y0','z0','x1','y1','z1','cursor','k','id'])delete s[k]
+ // Objetos compactos de forma estable. No conservar los cursores de construcción.
+ for(let i=0;i<orden.length;i++){
+  const {bounds,inicio,cuenta}=orden[i]
+  orden[i]={bounds,inicio,cuenta}
+ }
  g.setIndex(new T.BufferAttribute(o.I,1));yield* compactarPorPasos(g)
- if(!g.boundingSphere){g.computeBoundingSphere();yield}
+ // Las cajas ya contienen los extremos de todos los vértices compactados.
+ // Reutilizarlas evita dos barridos de posiciones (esfera y primer censo).
+ if(!viejo&&nt&&N===3*nt&&!margen&&!p.normalized&&p.itemSize===3&&!p.isInterleavedBufferAttribute&&!g.morphAttributes.position){
+  const box=new T.Box3()
+  for(const s of orden)box.union(s.bounds)
+  g.boundingBox=box
+  if(!g.boundingSphere){
+   const centro=box.getCenter(new T.Vector3()),a=g.attributes.position.array
+   let r2=0
+   for(let i=0;i<a.length;i+=3*TROZO){
+    r2=radio2(a,i,Math.min(i+3*TROZO,a.length),centro,r2);yield
+   }
+   g.boundingSphere=new T.Sphere(centro,Math.sqrt(r2))
+  }
+ }else if(!g.boundingSphere){g.computeBoundingSphere();yield}
  preparar(m,g,p,orden)
+}
+function radio2(a,desde,hasta,c,r){
+ for(let i=desde;i<hasta;i+=3){
+  const x=a[i]-c.x,y=a[i+1]-c.y,z=a[i+2]-c.z
+  r=Math.max(r,x*x+y*y+z*z)
+ }
+ return r
 }
 function repartir({A,at,mapa,de,L,size},desde,hasta){
  for(let t=desde;t<hasta;t++){
@@ -76,10 +101,12 @@ function preparar(m,g,p,orden){
    if(!camara.isPerspectiveCamera){const e=camara.matrixWorld.elements;ux=-e[8];uy=-e[9];uz=-e[10];base=1e9;let tope=-1e9
     for(let i=0,o=0;i<K;i++,o+=6){const d=(ux>0?F[o]:F[o+3])*ux+(uy>0?F[o+1]:F[o+4])*uy+(uz>0?F[o+2]:F[o+5])*uz;prof[i]=d;if(d<base)base=d;if(d>tope)tope=d}
     paso=31.9/Math.max(1,tope-base)}}
-  for(let q=0;q<6;q++){const {normal:u,constant:c}=frustum.planes[q];PL[q*4]=u.x;PL[q*4+1]=u.y;PL[q*4+2]=u.z;PL[q*4+3]=c}
+  for(let q=0;q<6;q++){const {normal:u,constant:c}=frustum.planes[q];PL[q*4]=u.x;PL[q*4+1]=u.y;PL[q*4+2]=u.z;PL[q*4+3]=c
+   offsets[q*4]=u.x>0?3:0;offsets[q*4+1]=u.y>0?4:1;offsets[q*4+2]=u.z>0?5:2
+  }
   if(cerca)CUBO.fill(0)
   fuera:for(let i=0,o=0;i<K;i++,o+=6){
-   for(let q=0;q<24;q+=4)if(PL[q]*F[PL[q]>0?o+3:o]+PL[q+1]*F[PL[q+1]>0?o+4:o+1]+PL[q+2]*F[PL[q+2]>0?o+5:o+2]+PL[q+3]<0)continue fuera
+   for(let q=0;q<24;q+=4)if(PL[q]*F[o+offsets[q]]+PL[q+1]*F[o+offsets[q+1]]+PL[q+2]*F[o+offsets[q+2]]+PL[q+3]<0)continue fuera
    if(!cerca){turno[n++]=i;continue}
    let d
    if(ux||uy||uz)d=(prof[i]-base)*paso|0
