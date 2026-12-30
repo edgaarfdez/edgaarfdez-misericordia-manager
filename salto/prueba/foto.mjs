@@ -11,7 +11,7 @@ for(const t of tomas){
   __gl.mudo=true;if(t.x!=null)k.poner({x:t.x,z:t.z,yaw:t.yaw??0,pitch:t.pitch??.14,giro:(t.yaw??0)+Math.PI,dist:t.dist??3.4});let i=0;do{c.wake();pintar(1);i++}while((c.city.pendiente||i<40)&&i<500)},{t})
  if(t.antes)await p.evaluate(t.antes)
  for(let i=0;i<(t.espera??6);i++){await p.evaluate("__cap.wake();pintar(12)");await p.waitForTimeout(150)}
- await p.evaluate(n=>{__gl.mudo=false;for(let i=0;i<n;i++){__cap.wake();pintar(1)}},t.cuadros??3)
+ await p.evaluate(n=>{__gl.mudo=false;for(let i=0;i<n;i++){__cap.wake();pintar(1)}},t.cuadros??10   /* el espejo de la ría se refresca cada 110 ms: con menos cuadros puede salir sin pintar */)
  if(!t.ui)await p.addStyleTag({content:'body>*:not(canvas):not(#app):not(main){}'})
  await p.screenshot({path:`${dir}/${t.n}.jpg`,type:'jpeg',quality:88});await p.evaluate("__gl.mudo=true")
  console.log(t.n,((Date.now()-t0)/1000).toFixed(1)+' s',t.log?JSON.stringify(await p.evaluate(t.log)):'')

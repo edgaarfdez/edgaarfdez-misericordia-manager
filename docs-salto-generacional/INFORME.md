@@ -14,7 +14,7 @@ Rama `claude/salto-generacional`. Parte de `main` (c0fb7fe) y reúne el trabajo 
 | Museo | 8 zonas en las naves de la izquierda. Montaje **provisional**, sin imágenes ni patrimonio, pendiente de aprobación |
 | Menú, cámara y sonido | Menú circular con ratón o teclado, cámara más cercana y sonido sintetizado |
 | Luz | La exposición se adapta en la calle y en los interiores |
-| Calle | La escollera del paseo ya no sale embaldosada |
+| Calle | La escollera del paseo ya no sale embaldosada y los coches aparcados llevan las luces apagadas. **Por lo demás, las calles se ven casi igual que en `main`** |
 
 ## Pruebas del juego recompilado
 
@@ -24,7 +24,7 @@ Rama `claude/salto-generacional`. Parte de `main` (c0fb7fe) y reúne el trabajo 
 | `node --test salto/prueba/*.test.mjs` | 11 de 11 |
 | `npm run test:urbano` | 10 de 10, con una excepción nueva (ver abajo) |
 | `npm run test:grafico` | Sin fallos |
-| `salto/prueba/partida.mjs`, partida completa con teclado y ratón | 26 de 26 |
+| `salto/prueba/partida.mjs`, partida completa con teclado y ratón | 28 de 28 |
 | `salto/prueba/pies.mjs`, apoyo de los pies en interiores | Sin fallos |
 | `cero/prueba/puertas.mjs` | Sin fallos |
 | `cero/prueba/recorrido.mjs` | **2 fallos**, solo con la conducción manual, que está oculta |
@@ -33,6 +33,18 @@ Rama `claude/salto-generacional`. Parte de `main` (c0fb7fe) y reúne el trabajo 
 **Los dos fallos.** El coche manual se detiene en (−20, 514) y (120, 546). Viene de la regla «el coche no pisa la acera» de Astra 2 (commit 990fc65). Su rama, compilada sola, falla en los mismos dos puntos. `main` no tiene esa regla y pasa. No la he quitado: decide Astra.
 
 **La excepción urbana.** El portón de la casa ahora está abierto, y está en la zona protegida de la Misericordia. La prueba habría fallado, así que he anotado ese objeto con su huella exacta en `audit/urbano/protegida45.json`. Cambian 864 de 392.365 triángulos, todos del portón. Cualquier otro cambio sigue haciendo fallar la prueba.
+
+## Fallos encontrados al revisar los vídeos y corregidos
+
+- Dentro de casa y del museo, los pies del protagonista quedaban a 37 cm del suelo. Ahora, a 1 cm.
+- El reloj se paraba durante el viaje en coche.
+- Los coches aparcados llevaban las luces encendidas de noche.
+
+## Evidencias
+
+- `evidencias/`: capturas de todas las estancias, los protagonistas y las cuadrículas, y comparativas con `main` desde la misma cámara y a la misma hora.
+- `evidencias/videos/`: paseo, coche, familia y museo.
+- Todo sale del juego en marcha. Los vídeos se graban fotograma a fotograma: **no sirven para juzgar la fluidez**.
 
 ## Rendimiento
 

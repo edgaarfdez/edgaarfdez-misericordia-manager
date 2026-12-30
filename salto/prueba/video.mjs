@@ -6,7 +6,7 @@ await p.evaluate("__gl.mudo=true;__gl.mip=true");await p.pose({x:-51,z:575,a:2.8
 const ff=spawn('ffmpeg',['-y','-f','image2pipe','-framerate','24','-c:v','mjpeg','-i','-','-c:v','libx264','-crf','23','-preset','medium','-pix_fmt','yuv420p','-movflags','+faststart',sal],{stdio:['pipe','ignore','ignore']})
 let n=0;const corre=(t,ms=41.667)=>p.evaluate(({t,ms})=>{__gl.mudo=true;for(let i=0;i<t;i++){__cap.wake();pintar(1,ms)}},{t,ms}),js=(f,a)=>p.evaluate(f,a)
 /** Graba s segundos. cada: código por fotograma. */
-async function graba(s,cada,arg){const N=Math.round(s*24);for(let i=0;i<N;i++){await p.evaluate(({c,i,N,arg})=>{const k=__cap.tercera;if(c)new Function('k','i','N','arg',c)(k,i,N,arg);__cap.wake();__gl.mudo=true;pintar(1,20.8335);__gl.mudo=false;__cap.wake();pintar(1,20.8335)},{c:cada,i,N,arg});ff.stdin.write(await p.screenshot({type:'jpeg',quality:90}));n++}}
+async function graba(s,cada,arg){const N=Math.round(s*24);for(let i=0;i<N;i++){await p.evaluate(({c,i,N,arg})=>{const k=__cap.tercera;if(c)new Function('k','i','N','arg',c)(k,i,N,arg);__gl.mudo=false;__cap.wake();pintar(1,41.667)},{c:cada,i,N,arg});ff.stdin.write(await p.screenshot({type:'jpeg',quality:90}));n++}}
 const tecla=(c,si=true)=>js(({c,si})=>dispatchEvent(new KeyboardEvent(si?'keydown':'keyup',{code:c,bubbles:true})),{c,si})
 const espera=async(cond,max=200)=>{for(let i=0;i<max;i++){if(await p.evaluate(cond))return true;await corre(2);await p.waitForTimeout(50)}return false}
 const G={
