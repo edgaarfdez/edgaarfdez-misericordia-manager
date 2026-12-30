@@ -131,7 +131,8 @@ export function interior45(l,M,estado,{censo=[],post,u,hablaCon,patrimonio,parti
   M.plantas.forEach((g,i)=>g.visible=!casa||i===pl||P.enEsc(p.x,p.z)||i===1-pl&&q.x>4.5&&q.x<7.6)
   const vj=J.visible
   const dib=()=>{if(post)post.pintar(scene,cam,{exp,night:.12*(1-j.luz),metros:12});else renderer.render(scene,cam)},t1=performance.now()
-  try{if(!frio)dib();else do{const fin=templa(renderer);if(!fin)break;dib();fin()}while(frio&&performance.now()-t1<22)   // presupuesto por fotograma: un equipo rápido acaba en unos pocos}finally{(prev??scene).add(J);J.position.copy(antes);J.rotation.y=giro;J.visible=vis;void vj}
+  // Presupuesto por fotograma: un equipo rápido acaba en unos pocos
+  try{if(!frio)dib();else do{const fin=templa(renderer);if(!fin)break;dib();fin()}while(frio&&performance.now()-t1<22)}finally{(prev??scene).add(J);J.position.copy(antes);J.rotation.y=giro;J.visible=vis;void vj}
  }
  return {p,l,plano:P,M,pintar,personas,piezas,get frio(){return !!frio},get pose(){return pose},get luz(){return {exp,medio:C.medio.value}},cam,
   get abiertas(){return hojas.filter(h=>Math.abs(h.a)>.12).length},piso(){if(!casa)return p.x>19.2?'baldosa':p.x>6.4?'museo':'madera';if(P.enEsc(p.x,p.z))return 'madera';const s=donde(p.x,p.z,p.planta)?.id;return ['cocina','recibidor','aseo','bano','bano2','lavadero'].includes(s)?'baldosa':(s==='salon'&&p.x>1.4&&p.x<3.4&&-p.z>2.2&&-p.z<4)||(s==='comedor'&&-p.z>6.3&&-p.z<8.6&&p.x>1&&p.x<3.8)?'alfombra':'madera'},
