@@ -223,7 +223,8 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
      const x=r.x-p.x,z=r.z-p.z,delante=(x*(q.x-p.x)+z*(q.z-p.z))/d
      if(delante>0&&delante<42&&Math.hypot(x,z)**2-delante**2<8)limite(Math.max(0,delante-6),'cortejo en marcha')
     }
-    if(m.corte&&s<=cierre[i])limite(cierre[i]-s,'corte procesional')
+    // No bloquear la evacuación con un segundo corte genérico dentro del tramo.
+    if(m.corte&&!Number.isFinite(tramos?.[i]?.inicio)&&s<=cierre[i])limite(cierre[i]-s,'corte procesional')
     if(a.plaza&&i===0&&s<=giro&&giro-s<14){
      a.intermitente=1
      vmax=Math.min(vmax,Math.sqrt(2.4+1.7*(giro-s)))
