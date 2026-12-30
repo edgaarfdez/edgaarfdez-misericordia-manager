@@ -470,7 +470,7 @@ function district(rows, nivel, suelto = false) {
     if(SINGULARES41.has(id)||id==='172224249'||id==='206371442')continue                  // se dibujan una sola vez en Singulares_villa
     if(singular40(b,id,fine,nivel))continue
     if(estacion30(b,id,p,fine))continue
-    if(id==='321495091')campo21(b,H,fine,suelo)
+    if(id==='321495091'){b.anchor();campo21(b,H,fine,suelo);b.anchor(p?.length>2?rigidoEdificio(p,z,h):rigido(x,z))}   // 0.44: el campo se asienta en el terreno; antes subía en bloque con la casa y tapaba la calle
     if(lodeiro(b,id,H,fine)||este(b,id,H,fine))continue
     if(norte(b,id,H,fine))continue
     if(centro(b,id,H,fine)||casa14(b,id,fine)||manzana(b,id,fine)||parcela(b,id,H,fine))continue
