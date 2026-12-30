@@ -8,7 +8,7 @@ await p.pose({x:1.4,z:16,a:0,elev:.8,v:60},{min:+min});await p.asentar();await p
 for(let i=0;i<900&&await p.evaluate(()=>document.documentElement.dataset.patrimonio)!=='completo';i++){await p.waitForTimeout(100);await p.evaluate('pintar(1,33)')}
 await p.evaluate(min=>{__estado().ciudad.min=min;__cap.tercera.poner({x:1.4,z:15.2,yaw:0,pitch:.1,giro:Math.PI,dist:3})},+min);await p.asentar()
 let n=0;const R=[]
-const foto=async q=>{await p.evaluate(()=>{__gl.mudo=false;__cap.wake();pintar(1,33);__gl.mudo=true});await p.screenshot({path:`${dir}/${q}.jpg`,type:'jpeg',quality:88})}
+const foto=async q=>{await p.evaluate(()=>{__gl.mudo=false;__cap.grafico.ensuciar();__cap.wake();pintar(2,33);__gl.mudo=true});await p.screenshot({path:`${dir}/${q}.jpg`,type:'jpeg',quality:88})}
 const cuadros=async k=>{for(let i=0;i<k;i++){if(+graba&&i%+graba===0)await foto('f'+String(n).padStart(4,'0'));else await p.evaluate(()=>{__cap.wake();pintar(1,33)});n++}}
 const est=()=>p.evaluate(()=>{const t=__cap.tercera,c=__cap.fisica45;return {pos:[t.pos.x,t.pos.y,t.pos.z].map(v=>+v.toFixed(2)),ap:+c.apertura.toFixed(2),dentro:c.dentro(t.pos),boton:document.querySelector('.accion41').hidden?'':document.querySelector('.accion41').textContent,lugar:document.querySelector('.lugar41').textContent,cam:c.camaraDentro}})
 // anda hacia un punto girando la cámara poco a poco, con la tecla W

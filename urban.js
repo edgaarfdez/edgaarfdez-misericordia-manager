@@ -20,7 +20,7 @@ import {sectorizarPorPasos} from './fluido/sectores'
 import {viejo41,mar41,tierra41,asiento41} from './mise41/ambito41'
 import {enFase2} from './fase2/ambito42'
 import {fase2PorPasos} from './fase2/fase2'
-import {horizonte42} from './fase2/horizonte42'
+import {horizonte45} from './viveiro45/horizonte45'
 import {ceroPorPasos} from './cero/cero'
 import {coches44} from './cero/coches44'
 import {hundirSF} from './cero/sanfrancisco44'
@@ -597,7 +597,7 @@ export function* urbanPorPasos(scene) {
   const cero=yield* ceroPorPasos(batch,porCajas);scene.add(cero)   // 0.44: Punto Cero
   const estacionados=coches44();scene.add(estacionados)
   yield
-  const horizonte=horizonte42();scene.add(horizonte)
+  const horizonte=horizonte45();scene.add(horizonte)
   const tiles = new Map(),
     fixed = [],
     active = new Map();

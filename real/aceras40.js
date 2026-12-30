@@ -31,9 +31,11 @@ function arriba(b,A,B,C,k){((B[2]-A[2])*(C[0]-A[0])-(B[0]-A[0])*(C[2]-A[2])>0)?b
 // El pavimento sigue el terreno: cada arista se parte por la mitad mientras se separe más de 4 cm de él. La decisión
 // depende solo de la arista, así que los triángulos vecinos parten igual y no se abren grietas.
 const medio=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2,(p[2]+q[2])/2]
+// 0.45: también en los cuartos de la arista (ondulaciones en S)
+const ondula=(f,p,q,y,Y,tol)=>{for(const t of [.5,.25,.75])if(Math.abs(f(...p.map((v,j)=>v+(q[j]-v)*t))[1]-(y+(Y-y)*t))>tol)return true;return false}
 function pega(b,t,k,n=0){
  const C=t.map(p=>cota(...p));let m=-1,L=1
- for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=((p[0]-q[0])**2+(p[1]-q[1])**2)/1e6;if(l<=L)continue;if(Math.abs(cota(...medio(p,q))[1]-(C[i][1]+C[(i+1)%3][1])/2)>.04){L=l;m=i}}
+ for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=((p[0]-q[0])**2+(p[1]-q[1])**2)/1e6;if(l<=L)continue;if(ondula(cota,p,q,C[i][1],C[(i+1)%3][1],.04)){L=l;m=i}}
  if(m<0||n>12)return arriba(b,...C,k)
  const p=t[m],q=t[(m+1)%3],r=t[(m+2)%3],c=medio(p,q);pega(b,[p,c,r],k,n+1);pega(b,[c,q,r],k,n+1)
 }
