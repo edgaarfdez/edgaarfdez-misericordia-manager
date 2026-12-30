@@ -1,6 +1,7 @@
 // Aceras de la villa (0.39). Datos: real/fuente/aceras.py y marcas.py. Cada calle lleva su pavimento y su despiece
 // girado; el bordillo es una pieza de 15 cm con canto achaflanado, juntas cada metro, rigola y vados reales.
 // Fase II (0.42): dentro de su ámbito el suelo lo dibuja fase2/suelo42.js; aquí llega ya recortado
+import {amarillo45} from '../viveiro45/amarillo45.mjs'
 import datos from '../fase2/aceras42.json'
 import marcas from '../fase2/marcas42.json'
 import {point} from '../viarioP0'
@@ -65,7 +66,7 @@ export function aceras40(b,bor=b,asiento=()=>0){
    // 0.44: entre calzada y aparcamiento no hay bordillo
    {const x=(v[i*3]+v[i*3+3])/2000,z=(v[i*3+1]+v[i*3+4])/2000,nx=(N[i][0]+N[i+1][0])/2,nz=(N[i][1]+N[i+1][1])/2,S=[-.6,.6].map(d=>superficie(x+nx*d,z+nz*d))
     if(S.includes('parking')&&S.every(q=>q==='parking'||q==='asfalto')){bor.quad(P(i,-.32,61,.004),P(i,.5,61,.004),P(i+1,.5,61,.004),P(i+1,-.32,61,.004),0x898983);continue}}
-   const j=i+1,h=v[i*3+2],g=v[j*3+2],k=BORDILLO[(v[i*3]*7+v[i*3+1]*13>>9)%3+0]??BORDILLO[0]
+   const j=i+1,h=v[i*3+2],g=v[j*3+2],k=amarillo45((v[i*3]+v[j*3])/2000,(v[i*3+1]+v[j*3+1])/2000)??BORDILLO[(v[i*3]*7+v[i*3+1]*13>>9)%3+0]??BORDILLO[0]
    bor.quad(P(i,.02,h),P(i,.152,h),P(j,.152,g),P(j,.02,g),k)
    bor.quad(P(i,0,h-18),P(i,.02,h),P(j,.02,g),P(j,0,g-18),k)
    bor.quad(P(i,0,55),P(i,0,h-18),P(j,0,g-18),P(j,0,55),k)
