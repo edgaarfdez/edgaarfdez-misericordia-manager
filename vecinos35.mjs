@@ -6,7 +6,8 @@ import {peatonal,superficie} from './suelo3612.mjs'
 import {sentido,calzada,PASO44} from './cruce3611.mjs'
 import {iniciales,rutina} from './necesidades3611.mjs'
 import {personalidad,anotar,encuentro,vinculo} from './relaciones3611.mjs'
-import {preparar,ocupar} from './propiedades3611.mjs'
+import {preparar,ocupar,domicilio} from './propiedades3611.mjs'
+import {enCasa45} from './salto/interior/familia45.mjs'
 // Un segundo de marcha equivale a un minuto de calendario, como en la procesión.
 // Los domicilios y empleos son destinos de simulación asociados a nodos transitables.
 // Ningún plan ni identificador depende de la posición de cámara.
@@ -290,7 +291,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
  function decidir(n,j,vial){
   const q=nodos.get(n.nodo),h=j.hora,i=n.id,b=gente[n.pareja-1]
   const localAbierto=portales.filter(p=>p.q.grupo===q.grupo&&p.tipo!==n.ultimo&&colas[p.i]<2&&n.ia.saldo>=(precio[p.tipo]??0)&&abierto(p.tipo,j)&&dist(q,p.q)<220&&tiempo-n.visita>130)
-  if(descanso(n,j,vial)&&n.hogar){
+  if((descanso(n,j,vial)||n.familiar45&&enCasa45(n.familiar45,h,j.festivo,j.lluvia))&&n.hogar){
    if(q.id!==n.casa)return viaje(n,nodos.get(n.casa),'casa')
    n.fase='portal';return
   }
@@ -857,7 +858,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
     if(!direccion(n,p.dest,dt))continue
     p.usuario=null;n.interior=null
    }
-   const casa=porId.get(n.acceso??n.hogar),noche=descanso(n,j,vial)
+   const casa=porId.get(n.acceso??n.hogar),noche=descanso(n,j,vial)||!!n.familiar45&&enCasa45(n.familiar45,j.hora,j.festivo,j.lluvia)
    // En el reloj comprimido, cruzar Viveiro puede consumir más de ocho horas.
    const lejos=casa&&!n.conductor&&!n.dentro&&j.hora>=19&&j.hora<22&&
     !(vial.evento&&n.rol==='cofrade')&&dist(n.a.punto,casa.q)>n.ritmo*(26-j.hora)*60
@@ -974,6 +975,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
    else if(id!=null)caja.registrar('puerta liberada',id,p.tipo)
    p.apertura=Number.isFinite(apertura)?Math.max(0,Math.min(1,apertura)):0
   })
+  for(const p of viviendas)if(p.id===domicilio)p.capacidad=1+guardado.gente.filter(n=>n.hogar===domicilio).length   // la familia del presidente vive en su casa
   for(const {siguiente,...dato} of guardado.gente){
    const n={...dato,a:{punto:punto(dato.a.punto)},amigos:[...dato.amigos],ruta:[],indice:0}
    const previo=porId.get(n.hogar)

@@ -6,6 +6,8 @@ export const locales=datos.map(([,tipo,,x,,z,nx,nz],i)=>{
  const uso=grupos[tipo]||'tienda',nombre=uso[0].toUpperCase()+uso.slice(1)+' '+marcas[i%20]+' '+(1+Math.floor(i/20))
  return {id:'local'+i,uso,nombre,x:x+nx*.8,z:z+nz*.8,nx,nz,radio:2.55}
 })
+// Entrada del museo: portón derecho de la nave contigua a la vivienda del presidente (mise41/edificios41.js, naveBlanca)
+export const MUSEO45={id:'casa-hermandad-museo',uso:'museo',nombre:'Museo de la Cofradía',x:-32.95,z:8.95,nx:-.3355,nz:.942,radio:2.8}
 export function destinos(puntos,casas,u){
  const sitios={'capilla-puerta':['capilla','Capilla de la Misericordia'],'cine-entrada':['cine','Cine Arume'],'ceip-puerta':['colegio','Colegio · Aula abierta'],'aulas-puerta':['colegio','Aulas del paseo'],'ies-porton':['colegio','Instituto · Formación'],'estacion-acceso':['estación','Estación de autobuses'],'estacion-cafeteria':['café','Café Billete'],'supermercado-acceso':['súper','Súper A Cesta']}
  const lista=puntos.filter(p=>sitios[p.id]).map(p=>({...p,x:p.x??0,radio:p.radio||2.6,uso:sitios[p.id][0],nombre:sitios[p.id][1]}))
@@ -13,6 +15,7 @@ export function destinos(puntos,casas,u){
   const mia=u.hogar===p.id
   lista.push({id:'c'+p.id,uso:mia?'casa':'privado',nombre:mia?'Mi vivienda':'Vivienda privada',x:p.x,z:p.z,nx:-Math.sin(p.a)*p.signo,nz:Math.cos(p.a)*p.signo,q:p.q,residentes:p.residentes,radio:mia?3:1.55})
  }
+ lista.push({...MUSEO45})
  return lista.concat(locales)
 }
 export function limites(tipo){

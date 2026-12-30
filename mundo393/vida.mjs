@@ -13,6 +13,8 @@ export const tareas={
  rezar:['Oración',5,{Comodidad:25,Diversión:12},'rezar_de_pie'],
  banco:['Recogimiento',4,{Comodidad:14,Energía:6},'santiguarse'],
  silla:['Descansar en la terraza',6,{Energía:12,Diversión:9},'sentado_mirando'],
+ leer:['Leer',15,{Diversión:16,Comodidad:10},'leer_sentado'],
+ comer:['Comer a la mesa',8,{Saciedad:46,Social:6},'comer_sentado'],
  deporte:['Ejercicio',9,{Energía:-9,Higiene:-10,Diversión:25},'celebrar'],
  turno:['Turno de trabajo',30,{Energía:-12,Higiene:-5,Social:9},'teclear'],
  sesión:['Sesión de cine',35,{Diversión:54,Comodidad:20},'aplaudir'],
@@ -64,6 +66,8 @@ export function validarMundo(m){
  if(i&&(typeof i.puerta!=='string'||!/^c[0-9]+$/.test(i.puerta)||!entero(i.anfitrion)||!fin(i.hasta)))throw Error('Invitación inválida')
  const a=m.actividad,p=m.pos
  if(a&&(!Object.hasOwn(tareas,a.id)||!fin(a.resto)||a.resto<=0||a.resto>tareas[a.id][1]))throw Error('Actividad inválida')
- if(p&&(![p.x,p.z,p.yaw,p.giro].every(fin)||Math.abs(p.x)>5||Math.abs(p.z)>9))throw Error('Posición inválida')
+ if(p&&(![p.x,p.z,p.yaw,p.giro].every(fin)||Math.abs(p.x)>(p.v===45?30:5)||Math.abs(p.z)>(p.v===45?28:9)))throw Error('Posición inválida')
+ const h=m.museo45
+ if(h&&(![h.abre??10,h.cierra??19].every(v=>fin(v)&&v>=0&&v<=24)||(h.abre??10)>=(h.cierra??19)))throw Error('Horario del museo inválido')
  for(const l of Object.values(m.locales))if(!entero(l.ventas)||!entero(l.visitas)||!l.stock||!Object.values(l.stock).every(entero))throw Error('Inventario de local inválido')
 }

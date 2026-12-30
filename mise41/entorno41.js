@@ -52,7 +52,9 @@ function villa(b){
  const frente=[[-10.6,14.2],[-17.4,12.8],[-24.2,11.3]],resto=[[-28.3,10.4],[-30.2,10.0]];blanco(frente);blanco(resto)
  for(const [x,z] of [...lado,frente[1],frente[2],resto[0],resto[1]])pilar(b,x,z,.36,1.78,F41.granitoG,{cop:F41.granitoG,remate:true})
  const [A0,B0]=[frente[2],resto[0]],m=interp(A0,B0,.5)
- for(const [p,q] of [[A0,m],[B0,m]]){const M=marco41(b,p,q),Y=Math.max(terr(...p),terr(...q))+.1,L=M.L,N=0x24262a
+ // Las dos hojas quedan abiertas hacia el patio: es la entrada de la vivienda del presidente, a pie y en coche
+ const g=Math.hypot(m[0]-A0[0],m[1]-A0[1]),dentro=[-(B0[1]-A0[1]),B0[0]-A0[0]].map(v=>v/Math.hypot(B0[0]-A0[0],B0[1]-A0[1]));if(dentro[1]>0)dentro[0]*=-1,dentro[1]*=-1
+ for(const [p,q] of [A0,B0].map(p=>[p,[p[0]+dentro[0]*g,p[1]+dentro[1]*g]])){const M=marco41(b,p,q),Y=Math.max(terr(...p),terr(...q))+.1,L=M.L,N=0x24262a
   M.caja(L/2+.09,Y,0,L-.2,1.02,.05,N);for(const e of [.08,.58])for(const u of [.3,.72])M.caja(L*u,Y+e,.03,L*.36,.36,.03,0x2f3237)
   for(let i=0;i<=11;i++){const u=.22+(L-.28)*i/11,h=1.78+.3*Math.sin(Math.PI/2*i/11);M.caja(u,Y+1,0,.022,h-1,.022,N);const [x,,z]=M.P(u,0,0);prisma(b,x,z,[[Y+h,.028],[Y+h+.1,.004]],N,4)}
   for(let i=1;i<=11;i++){const g=j=>[M.P(.22+(L-.28)*j/11,0,0)[0],Y+1.62+.3*Math.sin(Math.PI/2*j/11),M.P(.22+(L-.28)*j/11,0,0)[2]];viga(b,g(i-1),g(i),.03,.035,N)}}

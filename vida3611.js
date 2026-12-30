@@ -35,6 +35,7 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
  // Las entregas intermedias usaban otro edificio. Conservar progreso y posición de calle.
  if(u.hogar!==domicilio){u.hogar=domicilio;u.enCasa=false;u.fraccion=0;u.puerta=null;u.tarea=null}
  iniciar(u)
+ if(u.mundo.interior&&u.mundo.interior[0]==='c'&&u.mundo.interior!=='c'+domicilio&&u.hogar===domicilio&&!u.mundo.invitacion)u.mundo.interior=u.mundo.pos=null
  const lugares=rutas.map(([id,nombre,x,z,accion])=>({id,nombre,accion,q:red.cerca(x,z,4,null,actor.nodo.grupo)})).filter(l=>l.q)
  const ubicar=()=>lugares.find(l=>d(actor.punto,l.q)<4)
  const social=()=>gente.gente.filter(n=>!n.dentro&&!n.espera&&n.fase==='viaje'&&!(n.citaJugador>gente.reloj)&&d(n.a.punto,actor.punto)<3.8)

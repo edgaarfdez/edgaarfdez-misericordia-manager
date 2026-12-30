@@ -86,7 +86,9 @@ export function crearCoche41({col,vida,vias}){
   return null
  }
  function paso(mando,dt){const r=conducir(c,mando,dt,choca),avance=c.v*dt;sincronizar();dibujo.s+=avance;return r}
- return {aparcar,recuperar,junto,salida,choca,sincronizar,conducir:paso,local,punto,
+ /** Coloca el coche donde dice la conducción automática. */
+ function desde(q){c??=crearCoche({x:q.x,y:q.y,z:q.z,rumbo:q.rumbo});const avance=Math.abs(q.v)*(q.dt||0),y=Math.abs(c.y-q.y)>.9||Math.hypot(c.x-q.x,c.z-q.z)>4?q.y:c.y+(q.y-c.y)*.02;Object.assign(c,{x:q.x,z:q.z,y,rumbo:q.rumbo,v:q.v,volante:q.volante,freno:q.freno,atras:q.atras});sincronizar();dibujo.s+=q.atras?-avance:avance;dibujo.intermitente=q.intermitente||0}
+ return {desde,aparcar,recuperar,junto,salida,choca,sincronizar,conducir:paso,local,punto,
   parar(){if(c){c.v=0;c.freno=c.atras=false;sincronizar()}},
   get estado(){return c},get dibujo(){return dibujo}}
 }

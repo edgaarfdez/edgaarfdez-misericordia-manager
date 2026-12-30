@@ -6,6 +6,7 @@ import {hornearTexturas,ruidoBase,texturasActuales} from './texturas.js'
 import {cargarMapas,actualizarFaroles,totalFaroles,mapas} from './mapas.js'
 import {crearCielo,estado} from './cielo.js'
 import {crearPost} from './post.js'
+import {enlace45} from '../salto/enlace45.js'
 import {recompilar,atenuarSecciones} from './material.js'
 import {hornearOndas,recompilarAgua} from './agua.js'
 import {crearArbolado} from './arboles.js'
@@ -25,7 +26,7 @@ export function motor(renderer,scene,{suelo}){
  for(const l of [cerca,lejos]){l.castShadow=true;l.shadow.autoUpdate=false;l.name='Sol';scene.add(l,l.target)}
  scene.add(hemi)
  ruidoBase();cargarMapas();hornearOndas(renderer);instalarFocos()
- const cielo=crearCielo(renderer,scene,cerca,lejos,hemi),post=crearPost(renderer),arbolado=crearArbolado(scene)
+ const cielo=crearCielo(renderer,scene,cerca,lejos,hemi),post=enlace45.post=crearPost(renderer),arbolado=crearArbolado(scene)
  const lote={cerca:{x:1e9,z:0,h:0},lejos:{x:1e9,z:0,h:0}},dirS=new T.Vector3()
  let abierto=0,sucias=true,llegada=false,ultimaLlegada=-1e9,lejosPendiente=false,vacias=true,ultimaS=-1e9,ultimoEquipo=-1e9,hijos=0,ajustes=resolver('high')
  const b1=new T.Vector3(),b2=new T.Vector3(),arriba=new T.Vector3(0,1,0),centro=new T.Vector3()
@@ -125,7 +126,7 @@ export function motor(renderer,scene,{suelo}){
  const compilar=renderer.compile,ensayo=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType})
  renderer.compile=function(raiz,...a){equiparEscena(raiz);const d=renderer.getRenderTarget();renderer.setRenderTarget(ensayo);try{return compilar.call(renderer,raiz,...a)}finally{renderer.setRenderTarget(d)}}
  // 0.44: scene.userData.encuadre recorta a la vista los lotes instanciados (coches estacionados) justo antes de dibujar
- const pintar=(camera,metros)=>{scene.userData.encuadre?.(camera);return post.pintar(scene,camera,{escala:ajustes.adaptable&&!FIJA?ritmo.escala:1,exp:estado.exposicion,night:estado.noche,metros})}
+ const pintar=(camera,metros)=>{scene.userData.encuadre?.(camera);return post.pintar(scene,camera,{escala:ajustes.adaptable&&!FIJA?ritmo.escala:1,exp:estado.exposicion*enlace45.ojo,night:estado.noche,metros})}
  return {cerca,lejos,hemi,estado,ajustar,fotograma,pintar,cielo,post,arbolado,get mapas(){return mapas},ensuciar(diferida){if(diferida)llegada=true;else sucias=true},get sombraPendiente(){return renderer.shadowMap.enabled&&(llegada||lejosPendiente)},get ajustes(){return ajustes},get escala(){return ritmo.escala},objetivo:ms=>ritmo.objetivo(ms),
   informe(){const t=texturasActuales();return {escala:ritmo.escala,texturas:t&&{lado:t.n,ms:Math.round(t.ms),MB:+(t.bytes/1048576).toFixed(1)},mapasMB:+(mapas.bytes/1048576).toFixed(1),postMB:+(post.bytes/1048576).toFixed(1),
    sombrasMB:+([cerca,lejos].reduce((s,l)=>s+(l.shadow.map?l.shadow.mapSize.x**2*8:0),0)/1048576).toFixed(1),faroles:totalFaroles(),arbolado:arbolado.total,calidad:{...calidad},estado:{...estado,dirLuz:estado.dirLuz?.toArray()}}}}
