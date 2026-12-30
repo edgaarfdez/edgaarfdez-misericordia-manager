@@ -25,7 +25,9 @@ function relieve(mapa){
    diffuseColor.rgb*=1.+b45*((a45-.5)*1.1*f45+(c45-.5)*.55*e45)+(1.-b45)*(a45-.5)*.22*f45;
    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.80,.92,.74),b45*.8);diffuseColor.rgb*=mix(.84,1.,b45);
    // Ría y mar abierto: color de agua continuo con el del juego, sin las rayas de la foto a ras de vista
-   float s45=1.-smoothstep(-4.42,-4.30,vM45.y);diffuseColor.a=1.;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.055,.135,.150)*(.9+.2*n45(vM45.xz*.004)*e45)+vec3(.20,.27,.31)*pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),5.),s45);}`)}
+   float s45=1.-smoothstep(-4.42,-4.30,vM45.y);diffuseColor.a=1.;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.055,.135,.150)*(.9+.2*n45(vM45.xz*.004)*e45)+vec3(.20,.27,.31)*pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),5.),s45);
+   // Muro de muelle: cara casi vertical junto al agua
+   vec3 g45=normalize(cross(dFdx(vM45),dFdy(vM45)));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.275,.235)*(.75+.5*n45(vec2(vM45.x+vM45.z,vM45.y*2.2)*1.6)),(1.-smoothstep(.30,.42,abs(g45.y)))*(1.-smoothstep(1.,3.,vM45.y))*(1.-smoothstep(250.,500.,length(vViewPosition))));}`)}
  m.customProgramCacheKey=()=>'relieve45'
  return new T.Mesh(g,m)
 }
@@ -85,21 +87,36 @@ function caserios(){
 function salidas(){
  const p=[],u=[],I=[]
  for(const {p:L,h,w,c} of V){const n0=p.length/3,n=L.length;let l=0
-  L.forEach(([x,z],i)=>{const a=L[Math.max(0,i-1)],b=L[Math.min(n-1,i+1)],m=Math.hypot(b[0]-a[0],b[1]-a[1])||1,k=[-(b[1]-a[1])/m,(b[0]-a[0])/m],y=h[i]+(i?.22:.30);if(i)l+=Math.hypot(x-a[0],z-a[1]);const W=w/2+.35
+  L.forEach(([x,z],i)=>{const a=L[Math.max(0,i-1)],b=L[Math.min(n-1,i+1)],m=Math.hypot(b[0]-a[0],b[1]-a[1])||1,k=[-(b[1]-a[1])/m,(b[0]-a[0])/m],y=h[i]+(i?.22:.12);if(i)l+=Math.hypot(x-a[0],z-a[1]);const W=w/2+.35
    for(const s of [-1,1]){p.push(x+k[0]*s*W,y,z+k[1]*s*W);u.push(s*(w/2+.35),l,c==='service'||w<6?0:1)}
-   if(i){const q=n0+i*2;I.push(q-2,q,q-1,q-1,q,q+1)}})}
+   if(i){const q=n0+i*2;I.push(q-2,q-1,q,q-1,q+1,q)}})}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('via45',new T.Float32BufferAttribute(u,3));g.setIndex(I);g.computeVertexNormals()
- const m=new T.MeshStandardMaterial({color:0x5d5b58,roughness:1,metalness:0,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6})
+ const m=new T.MeshStandardMaterial({color:0x5d5b58,roughness:1,metalness:0,side:T.FrontSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6})
  m.onBeforeCompile=s=>{s.vertexShader='attribute vec3 via45;varying vec3 vV45;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vV45=via45;')
   s.fragmentShader='varying vec3 vV45;\n'+RUIDO+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
    diffuseColor.rgb*=.86+.26*n45(vV45.xy*vec2(2.1,.6));if(vV45.z>.5){float a45=abs(vV45.x),k45=fwidth(vV45.x)+.02,e45=smoothstep(.07+k45,.07,abs(a45-3.6)),c45=smoothstep(.06+k45,.06,a45)*step(fract(vV45.y/9.),.55);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.77,.72),max(e45,c45)*.85);}`)}
  m.customProgramCacheKey=()=>'salidas45'
  const o=new T.Mesh(g,m);o.name='Horizonte_salidas45';return o
 }
+// Puerto deportivo de Viveiro: dos pantalanes y su flota, situados sobre la ortofoto (fuera del mapa jugable). Barcos genéricos sin nombre ni matrícula.
+const PANTALANES=[[[403.1,374.6],[415.4,442.7],[[.28,.97,1],[.32,.62,-1]]],[[436.8,356.4],[451.6,437.4],[[.10,.97,1],[.12,.97,-1]]]]
+function marina(){
+ const p=[],c=[],k=new T.Color(),tri=(a,b,d,h)=>{k.setHex(h);for(const v of [a,b,d]){p.push(...v);c.push(k.r,k.g,k.b)}},quad=(a,b,d,e,h)=>{tri(a,b,d,h);tri(a,d,e,h)},Y=-4.44
+ const prisma=(P,y0,y1,h,tapa=h)=>{for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];quad([a[0],y0,a[1]],[b[0],y0,b[1]],[b[0],y1,b[1]],[a[0],y1,a[1]],h)}for(let i=2;i<P.length;i++)tri([P[0][0],y1,P[0][1]],[P[i-1][0],y1,P[i-1][1]],[P[i][0],y1,P[i][1]],tapa)}
+ for(const [A,B,L] of PANTALANES){const l=Math.hypot(B[0]-A[0],B[1]-A[1]),t=[(B[0]-A[0])/l,(B[1]-A[1])/l],n=[t[1],-t[0]],q=(u,v)=>[A[0]+t[0]*u+n[0]*v,A[1]+t[1]*u+n[1]*v]
+  prisma([q(0,-1.1),q(l,-1.1),q(l,1.1),q(0,1.1)],Y,Y+.62,0x9a9c99,0xb9b2a2)
+  for(let u=3;u<l;u+=11)prisma([q(u,-1.35),q(u+.35,-1.35),q(u+.35,-1),q(u,-1)],Y,Y+3.1,0x5e6468)
+  for(const [f0,f1,e] of L)for(let u=f0*l,i=0;u<f1*l;u+=4.1,i++){const s=azar(u*3.7+e*9+A[0]);if(s<.12)continue
+   const E=7+4.2*azar(u+e),a=1.25+.3*azar(u*2),v0=e>0?1.6:-1.6,d=v=>v0+e*v,color=[0xe9ebea,0xf1f1ee,0xdfe3e4,0x2e4a66,0xe8e6df][Math.floor(azar(u*5.1)*5)],W=[q(u-a,d(0)),q(u+a,d(0)),q(u+a,d(E*.62)),q(u,d(E)),q(u-a,d(E*.62))]
+   prisma(W,Y-.1,Y+1.15,color,0xd9d6cc);const m=.62*a,z=E*.2;prisma([q(u-m,d(z)),q(u+m,d(z)),q(u+m*.8,d(z+E*.34)),q(u-m*.8,d(z+E*.34))],Y+1.15,Y+1.15+(s>.5?.75:1.35),0xeef0ef,s>.8?0x35506e:0xe2e3e0)
+   if(s>.62){const M=q(u,d(E*.5)),r=.07;prisma([[M[0]-r,M[1]-r],[M[0]+r,M[1]-r],[M[0]+r,M[1]+r],[M[0]-r,M[1]+r]],Y+1,Y+9+E*.45,0xc9cccd);const V=q(u,d(E*.12));quad([M[0],Y+2.5,M[1]],[V[0],Y+2.4,V[1]],[V[0],Y+2.75,V[1]],[M[0],Y+2.85,M[1]],0x3c5a86)}}}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.computeVertexNormals()
+ const o=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.6,metalness:0,side:T.DoubleSide}));o.name='Horizonte_marina45';return o
+}
 export function horizonte45(){
  let mapa=null;if(NAVEGADOR){mapa=new T.TextureLoader().load(O.img);mapa.colorSpace=T.SRGBColorSpace;mapa.anisotropy=8}
  const o=relieve(mapa);o.name='Horizonte_IGN';o.visible=false
- o.add(arbolado(mapa),caserios(),salidas())
+ o.add(arbolado(mapa),caserios(),salidas(),marina())
  o.traverse(q=>{q.userData.altimetria=q.userData.noColision=true;q.receiveShadow=q.castShadow=false;q.matrixAutoUpdate=false})
  return o
 }

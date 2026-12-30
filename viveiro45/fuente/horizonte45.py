@@ -30,6 +30,9 @@ n,lab,st,_=cv2.connectedComponentsWithStats(ag);ag=(st[lab,4]>700)&(lab>0);print
 for C in ([(368,185),(384,188),(388,240),(385,285),(372,310),(366,325),(370,350),(355,372),(330,370),(318,352),(318,325),(328,308),(345,300),(343,280),(352,268),(368,258),(371,225)],
  [(318,350),(310,348),(285,362),(262,385),(260,405),(264,450),(268,480),(245,497),(228,505),(218,530),(215,570),(222,590),(238,598),(250,585),(262,565),(268,520),(285,512),(300,498),(300,480),(285,450),(283,425),(305,418),(318,410),(322,395),(320,375)]):
     m=ag.astype(np.uint8);cv2.fillPoly(m,[np.array(C)+(560,360)],1);ag=m>0
+# dársena del puerto deportivo: contorno sobre la ortofoto a 0,23 m/px, en metros del juego
+MARINA=[(439.6,353.5),(422.8,361.5),(424.2,370.3),(395.0,376.7),(410.1,455.6),(423.6,453.1),(425.2,456.9),(411.2,461.2),(411.9,464.9),(425.3,461.9),(426.5,468.2),(467.0,462.9),(485.1,465.1)]
+m=ag.astype(np.uint8);q=np.array([[(au[0]*x+au[1]*z+au[2])*W/2,(1-(av[0]*x+av[1]*z+av[2]))*H/2] for x,z in MARINA]);cv2.fillPoly(m,[np.round(q).astype(int)],1);ag=m>0
 # --- malla: la del MDT25 lejos; hasta 1,5 km del límite se afina, con agua plana y orillas que suben desde ella ---
 import shapely;from shapely.geometry import Polygon;from scipy.spatial import Delaunay
 AGUA=-4.46;PASO=5.02;pe=Polygon(json.load(open(R+'city.json'))['edge']);BR=np.array(json.load(open(sys.argv[2])));C0=np.array([-41,398])
@@ -40,10 +43,11 @@ lejos=P[shapely.distance(shapely.points(P[:,0],P[:,2]),pe)>60];Q=[np.c_[lejos[:,
 for paso,a,b in ((26,9,260),(48,260,700),(85,700,1700)):
     n=int(5200/paso);g=np.arange(n)*paso-2600;X,Z=np.meshgrid(g+C0[0],g+C0[1]);X=(X+rng.uniform(-.2,.2,X.shape)*paso).ravel();Z=(Z+rng.uniform(-.2,.2,Z.shape)*paso).ravel();d=shapely.distance(shapely.points(X,Z),pe);o=(d>a)&(d<b);Q.append(np.c_[X[o],nueva(X[o],Z[o]),Z[o]])
 # límite: la cota exacta del juego (o la lámina de agua) y un pie 1,2 m por dentro para que nunca se vea la junta
-v=C0-BR[:,:2];v/=np.hypot(*v.T)[:,None];yb=np.where((BR[:,2]<-4.0)|(np.hypot(BR[:,0]+574,BR[:,1]-163)<14),AGUA,BR[:,2]-.03);Q+=[np.c_[BR[:,0],yb,BR[:,1]],np.c_[BR[:,0]+v[:,0]*1.2,yb-.45,BR[:,1]+v[:,1]*1.2]]
+v=C0-BR[:,:2];v/=np.hypot(*v.T)[:,None];yb=np.where((BR[:,2]<-4.0)|(np.hypot(BR[:,0]+574,BR[:,1]-163)<14),AGUA,BR[:,2]-.03);Q+=[np.c_[BR[:,0],yb,BR[:,1]],np.c_[BR[:,0]+v[:,0]*1.2,yb-2.8,BR[:,1]+v[:,1]*1.2]]
+fu2=BR[:,:2]-v*4;o=h2(fu2[:,0],fu2[:,1])<=0;Q.append(np.c_[(BR[:,0]-v[:,0]*.6)[o],np.full(o.sum(),AGUA),(BR[:,1]-v[:,1]*.6)[o]])
 # transición de 40 m desde la cota del límite hasta el relieve
 N=np.vstack(Q);d=shapely.distance(shapely.points(N[:,0],N[:,2]),pe);from scipy.spatial import cKDTree
-k=cKDTree(BR[:,:2]).query(N[:,[0,2]])[1];w=np.clip(1-d/70,0,1);w=w*w*(3-2*w);o=(d>.5)&(d<70)&(h2(N[:,0],N[:,2])>0);N[o,1]+=((yb[k]-nueva(BR[k,0],BR[k,1]))*w)[o];N[o,1]=np.maximum(N[o,1],AGUA+.1)
+k=cKDTree(BR[:,:2]).query(N[:,[0,2]])[1];w=np.clip(1-d/70,0,1);w=w*w*(3-2*w);o=(d>.9)&(d<70)&(h2(N[:,0],N[:,2])>0);N[o,1]+=((yb[k]-nueva(BR[k,0],BR[k,1]))*w)[o];N[o,1]=np.maximum(N[o,1],AGUA+.1)
 _,o=np.unique(np.round(N[:,[0,2]]*2),axis=0,return_index=True);N=N[np.sort(o)];t=Delaunay(N[:,[0,2]]).simplices;c=N[t][:,:,[0,2]].mean(1);t=t[~shapely.contains_xy(pe.buffer(-.6),c[:,0],c[:,1])]
 a,b,c=(N[t[:,i]] for i in range(3));s2=(b[:,2]-a[:,2])*(c[:,0]-a[:,0])-(b[:,0]-a[:,0])*(c[:,2]-a[:,2]);t[s2<0]=t[s2<0][:,::-1]
 l=np.max([np.hypot(*(p-q)[:,[0,2]].T) for p,q in ((a,b),(b,c),(c,a))],0);fu=lambda p:np.minimum.reduce([au[0]*p[:,0]+au[1]*p[:,2]+au[2],1-(au[0]*p[:,0]+au[1]*p[:,2]+au[2]),av[0]*p[:,0]+av[1]*p[:,2]+av[2],1-(av[0]*p[:,0]+av[1]*p[:,2]+av[2])])<.03
