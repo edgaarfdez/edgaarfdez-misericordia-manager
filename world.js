@@ -1031,7 +1031,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
       }
       window.__movilidad=()=>peaton.inspeccion(activa)
       peaton.restaurar()
-      if(!precalentado&&typeof requestIdleCallback==='function'){precalentado=true;const cola=city.precalentar(),sig=()=>{const f=cola.shift();if(f)requestIdleCallback(()=>{f();scene.updateMatrixWorld();sig()},{timeout:4000})};sig()}
+      if(!software&&!precalentado&&typeof requestIdleCallback==='function'){precalentado=true;const cola=city.precalentar(),sig=()=>{const f=cola.shift();if(f)requestIdleCallback(()=>{f();scene.updateMatrixWorld();sig()},{timeout:4000})};sig()}
     },
     iniciarPaseo(t,destino){
       stop();peaton.seleccionar(destino)

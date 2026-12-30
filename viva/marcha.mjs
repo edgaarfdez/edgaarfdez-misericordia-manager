@@ -109,6 +109,7 @@ function cerrar(s,p,exito){
 }
 export function orden(prev,c){
  const s=structuredClone(prev),m=s.hermandad,p=m.salida
+ if(!p)exigir(!m.traslado,'Espera a que termine el traslado del patrimonio')
  if(c.op==='programar'){
   exigir(!p&&!m.convocada);comprobar(s,c.plan,false,true)
   m.convocada={plan:structuredClone(c.plan),importe:precio(s,c.plan)}

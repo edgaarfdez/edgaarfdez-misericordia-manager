@@ -14,7 +14,7 @@ import {destinos,acceso,horarios} from './lugares.mjs'
 import {sala,puerta} from './salas.js'
 import {jornada,formato} from '../ciudad34.mjs'
 const distancia=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
-export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,gesto,viajar,sentar}){
+export function libre({reducido=()=>false,bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,gesto,viajar,sentar}){
  const v=vida(),{estado,gente,red,trafico,persistir,noticia}=v.contexto,u=v.personal.u
  const m=iniciar(u),lista=destinos(puntos,gente.viviendas,u),porId=id=>lista.find(l=>l.id===id)
  instalar(estado())
@@ -348,7 +348,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  function paso(dt){
   actualizar()
   if(cambio){
-   const previo=t;t+=dt
+   const previo=t;t+=reducido()?1:dt
    if(previo<.48&&t>=.48){
     try{cambio()}catch(error){
      console.error('Transición de interior',error)
@@ -357,7 +357,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
     }
    }
    velo.style.opacity=String(Math.max(0,1-Math.abs(t-.48)/.25))
-   if(t>.94){cambio=null;t=0}
+   if(t>.94){cambio=null;t=0;velo.style.opacity=0}
   }
   portal.hoja.rotation.y=-1.42*Math.min(1,t*3,(1-t)*3)
   cerca=buscar()

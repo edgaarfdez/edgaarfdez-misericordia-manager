@@ -185,7 +185,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   vida()?.situar41?.(pos,giro,Math.abs(v))
  }
  // ---- Interacción ----------------------------------------------------------------------------
- const mundo=crearLibre({bancos:datos41.bancos,vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,
+ const mundo=crearLibre({reducido:()=>!!prefs.reduce,bancos:datos41.bancos,vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,
   sentar(q){if(jugador)sentarse({x:q.x,z:q.z,g:q.giro})},
   gesto(c){if(jugador?.tiene(c))jugador.gesto(c,{veces:1});wake()},
   viajar(q,fin=q){

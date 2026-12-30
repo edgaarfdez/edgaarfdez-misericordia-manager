@@ -21,7 +21,7 @@ export function ubicacion(s,id){
  return {lugar:pieza.ubicacion??'sin asignar'}
 }
 export function trasladar(s,id,origen,destino){
- if(!['museo','atrio','capilla'].includes(destino)||origen==='cortejo'||ubicacion(s,id)?.lugar!==origen)return false
+ if(!['museo','atrio','capilla'].includes(destino)||['cortejo','traslado'].includes(origen)||ubicacion(s,id)?.lugar!==origen)return false
  const pieza=s.inventory.find(p=>p.id===id)
  if(!pieza)return false
  pieza.ubicacion=destino
