@@ -21,6 +21,8 @@ import {viejo41,mar41,tierra41,asiento41} from './mise41/ambito41'
 import {enFase2} from './fase2/ambito42'
 import {fase2PorPasos} from './fase2/fase2'
 import {horizonte42} from './fase2/horizonte42'
+import {ceroPorPasos} from './cero/cero'
+import {coches44} from './cero/coches44'
 import {orilla41PorPasos} from './mise41/orilla41'
 import {aceras40,giro40} from './real/aceras40'
 import {explanada40} from './real/explanada40'
@@ -589,6 +591,9 @@ export function* urbanPorPasos(scene) {
   yield
   const vila42=yield* fase2PorPasos(batch,porCajas,anclaPuente());scene.add(vila42)
   yield
+  const cero=yield* ceroPorPasos(batch,porCajas);scene.add(cero)   // 0.44: Punto Cero
+  const estacionados=coches44();scene.add(estacionados)
+  yield
   const horizonte=horizonte42();scene.add(horizonte)
   const tiles = new Map(),
     fixed = [],
@@ -729,7 +734,7 @@ export function* urbanPorPasos(scene) {
     const detail=v<120&&level>0
     if(near)costaDe(detail)
     for(const [key,m] of coast)m.visible=near&&key===detail
-    zona.visible=Math.hypot(x,z)<205+radius;orilla.visible=Math.hypot(x-40,z-90)<330+radius;orilla.userData.nivel?.(v);vila42.visible=Math.hypot(x+110,z-450)<330+radius;vila42.userData.nivel?.(v)
+    zona.visible=Math.hypot(x,z)<205+radius;orilla.visible=Math.hypot(x-40,z-90)<330+radius;orilla.userData.nivel?.(v);vila42.visible=Math.hypot(x+110,z-450)<330+radius;vila42.userData.nivel?.(v);cero.userData.nivel?.(v);estacionados.userData.mover(x,z,radius,v)
     if(!levantado)agotar(levantar())
 
 

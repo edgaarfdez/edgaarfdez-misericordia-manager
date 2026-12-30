@@ -6,6 +6,7 @@ import {enlosado42,boca42,firme42,bordillos42,giro42} from './suelo42'
 import {muelle42,quiosco42,xardin42,pabellon42,arboles42} from './xardin42'
 import {conservatorio42} from './conservatorio42'
 import {mobiliario42,SENALES42,postes42} from './mobiliario42'
+import {SENALES44} from '../cero/muelle44'
 import {tablero42} from './puente42'
 import {EXTREMO43} from './estribo43.mjs'
 import {S41,F41} from '../mise41/materiales41'
@@ -27,11 +28,11 @@ export function* fase2PorPasos(batch,porCajas,anclaPuente){
  const lote=function*(nombre,f,celda,{sombra=true,...o}={}){const b=batch({modelo:true,contexto:'mise',...o});f(b);yield;const m=yield* b.meshPorPasos();yield;m.name=nombre;m.castShadow=sombra;m.userData.suelo=/suelo|bordillos/.test(nombre)?'fase2':'fase2-alzado';if(m.geometry.attributes.position.count){g.add(yield* porCajas(m,celda));yield}}
  yield* lote('F2_suelo_enlosado',b=>{enlosado42(b);boca42(b)},24,{sombra:false,contexto:'real',giro:giro42});yield* lote('F2_suelo_firme',firme42,24,{sombra:false,giro:giro42});yield* lote('F2_bordillos',bordillos42,30,{sombra:false})
  yield* lote('F2_muelle',muelle42,24);yield* lote('F2_monumento',monumento42,40);yield* lote('F2_remates',remates42,40);yield* lote('F2_quiosco',quiosco42,24);yield* lote('F2_conservatorio',conservatorio42,24);yield* lote('F2_jardin_mobiliario',b=>{xardin42(b);pabellon42(b);monolito42(b)},20);yield* lote('F2_suelo_rosa',rosa42,40,{sombra:false});yield* lote('F2_paseo_mobiliario',rosaMuebles42,40)
- yield* lote('F2_calle_mobiliario',b=>{mobiliario42(b);postes42(b)},22)
+ yield* lote('F2_calle_mobiliario',b=>{mobiliario42(b);postes42(b,SENALES44)},22)
  yield* lote('Ponte_tablero',tablero42,24,{modelo:false,puente:true,ancla:anclaPuente})
  yield* lote('F2_estribo43',estribo43,24)
  arboles42()
- if(typeof document!=='undefined'){g.add(placas(SENALES42,[],'F2_senales'));g.add(letrasMonolito42())}
+ if(typeof document!=='undefined'){g.add(placas([...SENALES42,...SENALES44],[],'F2_senales'));g.add(letrasMonolito42())}
  const menudo=g.children.filter(m=>/mobiliario|bordillos|senales/.test(m.name));g.userData.nivel=v=>{for(const m of menudo)m.visible=v<300}
  return g
 }

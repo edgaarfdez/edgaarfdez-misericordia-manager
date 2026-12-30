@@ -2,6 +2,7 @@ import {accesos} from './pasos37.mjs'
 import {peatonal,superficie} from './suelo3612.mjs'
 import {itinerario} from './muelle3612.mjs'
 import gis from './ribeira14.json' with {type:'json'}
+import muelle44 from './cero/muelle44.json' with {type:'json'}
 // Plazas de la batería cartografiada. Una reserva de maniobra en el vial común.
 export function estacion(via,suelo,copia,red,vuelta=via,antigua=false){
  const origen=red?.cerca(39.14,503.77,2)
@@ -34,6 +35,8 @@ export function estacion(via,suelo,copia,red,vuelta=via,antigua=false){
   const x=u+1.24*Math.sin(a),z=v-1.24*Math.cos(a)
   if(!sitios.some(([r,s])=>Math.hypot(x-r,z-s)<.2))sitios.push([x,z,a])
  }
+ // 0.44: cada plaza conserva su identificador y pasa a la plaza medida en la ortofoto (cero/fuente/muelle.py)
+ muelle44.E.forEach((q,i)=>{if(sitios[i])sitios[i]=q})
  const acceso=accesos(sitios,punto)
  const aceras=red?[...peatonal(red).nodos.values()].filter(q=>q.x>3&&q.x<85&&q.z>509&&q.z<527&&q.nivel==='calle'&&superficie(q.x,q.z)==='acera'):[]
  const plazas=sitios.map(([x,z,a],i)=>{

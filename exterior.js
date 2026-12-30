@@ -2,7 +2,7 @@ import detail from './pulido.json'
 const granite=0xa8a397, iron=0x354149, ivory=0xede9d8
 export function calle(b,fine,segments,strip){
  const B=b.block
- for(const [i,[x,z,a]] of detail.cars.entries()){
+ for(const [i,[x,z,a]] of (typeof document==='undefined'?detail.cars:[]).entries()){   // 0.44: en el juego los dibuja cero/coches44.js con la flota
   const body=[0xd4d7d4,0x44607a,0x843d39,0x3e464c,0xebece5,0x838991][i%6]
   const at=(u,y,v)=>[x+Math.cos(a)*u-Math.sin(a)*v,y,z+Math.sin(a)*u+Math.cos(a)*v]
   const box=(u,y,v,w,h,d,c)=>B(...at(u,y,v),w,h,d,c,a)

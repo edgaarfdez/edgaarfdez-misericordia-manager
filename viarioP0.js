@@ -7,6 +7,7 @@ import mesh from './viario20.json' with {type:'json'}
 import {dentroNoriega,dentroHuerta} from './urbano25'
 import {viejo41,toca41,resto41,antiguo41,restos41} from './mise41/ambito41'
 import {enFase2,antiguo42,restos42} from './fase2/ambito42'
+import {enMuelle44} from './cero/ambito44'
 import {resto40,fueraExplanada,enFrente,enPatio,CAIDA} from './real/ambito40'
 const losa=[0xbdb6a8,0xb7b0a2]
 // Posiciones milimétricas compartidas. Las dos salidas usan la misma rasante.
@@ -49,6 +50,7 @@ export function viario(b,part,salida){
    if(name!=='asfalto'&&enFrente((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))continue
    if(name!=='asfalto'&&!fueraExplanada((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))continue
    if((name==='zona'||name==='jardin'||name==='verde')&&enPatio((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))continue
+   if((name==='plazas'||name==='pintura')&&enMuelle44((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))k=0x898983   // 0.44: las plazas del muelle las pinta cero/muelle44.js
    if(name==='pintura'&&z40(v,i)>497)k=0x767470
    // 0.25.0b: huerta de las Concepcionistas sin el bucle de servicio (césped).
    if(name!=='zona'&&name!=='jardin'&&dentroHuerta((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000)){

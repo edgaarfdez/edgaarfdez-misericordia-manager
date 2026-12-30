@@ -3,6 +3,7 @@
 import D from './suelo42.json'
 import {suelo42,rampa42,cota42,CALZADA42} from './ambito42'
 import {S41} from '../mise41/materiales41'
+import {enMuelle44,marcaVieja44,franja44} from '../cero/ambito44'
 const MARCA=[0xe9e6da,0xc99a2e,0x3f6da8],BORDILLO=[0x9b9891,0x918e87,0xa5a29a],RIGOLA=0x85827c
 export const COL42={jardin:0x9a9994,laja:0x94938f,gris:0x9c9a96}
 const V=(x,z,h)=>[x/1000,cota42(x/1000,z/1000,h),z/1000],cal=(x,z,mas=0)=>[x/1000,suelo42(x/1000,z/1000)+rampa42(x/1000,z/1000)+CALZADA42+mas,z/1000]
@@ -30,8 +31,8 @@ export function boca42(b){
  for(let j=1;j<Z.length;j++)for(let i=1;i<X.length;i++)b.quad([X[i-1],y(Z[j-1],i-1),Z[j-1][0]],[X[i-1],y(Z[j],i-1),Z[j][0]],[X[i],y(Z[j],i),Z[j][0]],[X[i],y(Z[j-1],i),Z[j-1][0]],COL42.jardin)
 }
 export function firme42(b){
- for(const [m,k] of [['cesped',S41.cesped],['seco',S41.jabre],['cinta',S41.losaclara],['pieza',S41.bicolor],['hormigon',S41.hormigon]])nueve(D.suelos[m],t=>pega(b,t,(x,z,h)=>V(x,z,h+(m==='cinta'?42:m==='cesped'||m==='seco'&&x<-140000?18:0)),k))
- const c=D.calzada;for(let i=0;i<c.length;i+=6)pega(b,[[c[i],c[i+1]],[c[i+2],c[i+3]],[c[i+4],c[i+5]]],(x,z)=>cal(x,z),S41.asfalto,0,.014)
+ for(const [m,k] of [['cesped',S41.cesped],['seco',S41.jabre],['cinta',S41.losaclara],['pieza',S41.bicolor],['hormigon',S41.hormigon]])nueve(D.suelos[m],t=>{if(m==='seco'&&franja44((t[0][0]+t[1][0]+t[2][0])/3000,(t[0][1]+t[1][1]+t[2][1])/3000))return;pega(b,t,(x,z,h)=>V(x,z,h+(m==='cinta'?42:m==='cesped'||m==='seco'&&x<-140000?18:0)),k)})   // 0.44: la franja del muelle la dibuja cero/muelle44.js
+ const c=D.calzada;for(let i=0;i<c.length;i+=6)pega(b,[[c[i],c[i+1]],[c[i+2],c[i+3]],[c[i+4],c[i+5]]],(x,z)=>cal(x,z),enMuelle44((c[i]+c[i+2]+c[i+4])/3000,(c[i+1]+c[i+3]+c[i+5])/3000)?0x898983:S41.asfalto,0,.014)
 }
 export function bordillos42(b){
  for(const c of D.bordillos){
@@ -44,6 +45,6 @@ export function bordillos42(b){
    b.quad(P(i,0,cal,-.01),P(i,0,V,h-16),P(j,0,V,g-16),P(j,0,cal,-.01),k);b.quad(P(i,-.2,cal,.005),P(i,0,cal,.01),P(j,0,cal,.01),P(j,-.2,cal,.005),RIGOLA)
   }
  }
- D.marcas.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)pega(b,[[v[i],v[i+1]],[v[i+2],v[i+3]],[v[i+4],v[i+5]]],(x,z)=>cal(x,z,.016),MARCA[c],0,.008)})
+ D.marcas.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)if(!marcaVieja44((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))pega(b,[[v[i],v[i+1]],[v[i+2],v[i+3]],[v[i+4],v[i+5]]],(x,z)=>cal(x,z,.016),MARCA[c],0,.008)})
 }
 export {D as datos42}

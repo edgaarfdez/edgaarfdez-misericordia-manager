@@ -36,4 +36,4 @@ const registro=registrarFarola
 // Señales: x, z, tipo, rumbo de la placa. Prohibida (salida de sentido único) y paso de peatones: Street View. Ceda: marca en la calzada.
 const R=(dx,dz)=>Math.atan2(dz,dx)
 export const SENALES42=[[-92.2,505.2,'prohibida',R(1,-.1)],[-99.4,505.0,'cebra',R(-1,.1)],[-93.2,515.9,'cebra',R(1,-.1)],[-251.8,525.0,'cebra',R(-.9,.45)],[54.2,527.0,'cebra',R(-1,-.1)],[63.4,516.6,'cebra',R(.95,.35)],[-61.2,494.6,'paso',R(-.2,-1)],[-313.2,575.2,'cebra',R(.9,-.45)]]
-export function postes42(b){for(const [x,z] of SENALES42){const y=suelo(x,z);prisma(b,x,z,[[y-.1,.03],[y+2.75,.03]],0x9a9fa2,8)}}
+export function postes42(b,mas=[]){for(const [x,z] of [...SENALES42,...mas]){const y=suelo(x,z);prisma(b,x,z,[[y-.1,.03],[y+2.75,.03]],0x9a9fa2,8)}}
