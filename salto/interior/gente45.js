@@ -75,7 +75,7 @@ export function gente45({scene,M,P,l,censo,u,p,sondea,nueva,sitios,casa,puntos})
   for(const n of censo)if(n.dentro==='visita'&&'c'+n.acceso===l.id&&!hab.has(n.id)){const h=nuevo(n.id,{talla:n.edad>=65?'mayora':n.id%2?'hombre':'mujer',cara:n.edad>=65?'33':n.id%2?['04','09','01','05'][n.id%4]:['18','15','13','19'][n.id%4],ropa:n.edad>=65?'10':n.id%2?['01','02','03'][n.id%3]:['06','07','08'][n.id%3]},{x:5.8,z:-.9,planta:0},{nombre:n.nombre,par:'visita'});h.n=n;h.visita=true;manda(h,{tipo:'sofa',p:0,x:2.6,y:4.62,clip:'sentado_hablando',id:'visita',n:'De visita'})}
   for(const [id,h] of hab)if(h.visita&&!censo.some(n=>n.id===id&&n.dentro==='visita'))quita(id)
  }
- const RECO=[[[25.8,2.2],[22.3,5.9]],[[12.8,6.0],[12.8,3.75]],[[8.3,9.2],[12.8,9.2]],[[8.3,15.6],[12.8,15.6]],[[3.4,4.6],[.95,4.5]],[[3.0,11.6],[.95,11.7]],[[4.7,21.9],[3.3,20.6]],[[16.9,20.0],[12.8,22]],[[17.6,9.2],[19.1,9.2]]]
+ const RECO=[[[25.0,4.6],[25.9,6.3]],[[14.2,7.2],[15.9,12]],[[7.6,7.4],[9.75,11.6]],[[3.0,2.9],[.7,2.45]],[[3.0,6.2],[.7,6.65]],[[2.75,11.5],[1.05,11.6]],[[3.9,10.2],[5.5,10.2]],[[4.6,19.9],[3.3,21.6]],[[3.2,23.9],[3.2,25.8]],[[18.3,18.4],[19.1,18.4]],[[12.8,17.4],[15.9,13]]]
  function museo(j,dt,abierto){
   if(casa)return;const cuantos=abierto?j.hora<11?2:j.hora<13?4:j.hora<16?2:4:0
   for(let i=0;i<4;i++){const id='v'+i;let h=hab.get(id);if(i>=cuantos){if(h&&!h.sale){h.sale=true;manda(h,{tipo:'pie',p:0,x:25.76,y:.8,m:[25.76,0],clip:'espera',n:'Saliendo'})}if(h?.sale&&h.fase==='sitio')quita(id);continue}

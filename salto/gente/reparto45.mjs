@@ -14,7 +14,9 @@ export const PROTAGONISTAS=[
 const CASA=['espera','espera_b','andar','andar_lento','subir_escaleras','bajar_escaleras','sentarse','levantarse','sentado','sentado_mirando','sentado_relajado','sentado_hablando','comer_sentado','beber_sentado','leer_sentado','remover_olla','cortar','fregar_platos','dormir_boca_arriba','dormir_de_lado','conversar_a','conversar_b','escuchar_a','escuchar_b','saludar_mano','saludar_cerca','abrazar','movil_sentado','movil_mirar','limpiar_mesa','estudiar','copiloto','mirar_arriba','escuchar_manos_atras','espera_cadera','frotarse_manos']
 const JUGAR=['andar_c','andar','andar_deprisa','trote','correr','esprint','cuesta_arriba','cuesta_abajo','cuesta_arriba_fuerte','cuesta_abajo_fuerte','subir_escaleras','bajar_escaleras','subir_escaleras_rapido','bajar_escaleras_rapido','andar_agachado','agacharse','agachado','incorporarse_agachado','salto_aire','salto_aterriza','espera_c','espera_un_bolsillo','espera_brazos_cruzados','senalar','aplaudir','asentir','encogerse_hombros','hacer_foto','rezar_de_pie','santiguarse','celebrar','pagar','coger_estante','abrir_puerta_empujar','cerrar_puerta','comer_de_pie','beber_de_pie','teclear','recoger_suelo','abrir_llave','llamar_puerta','elegir_producto','tirar_papelera']
 const COCHE=['entrar_coche','salir_coche','conduciendo','volante_izq','volante_der','arrancar_coche']
-export const CLIPS={hombre:[...CASA,...COCHE],mujer:[...CASA,...JUGAR,...COCHE],mayora:CASA,adolescente:CASA,nino:CASA}
+// Operación Patrimonio: recogimiento en la capilla y en los altares del museo
+const CULTO=['arrodillarse','de_rodillas','de_rodillas_rezando','levantarse_de_rodillas','rezar_sentado','genuflexion']
+export const CLIPS={hombre:[...CASA,...COCHE,...CULTO],mujer:[...CASA,...JUGAR,...COCHE,...CULTO],mayora:CASA,adolescente:CASA,nino:CASA}
 
 export function validarAspecto(a){
  if(a==null)return

@@ -12,7 +12,7 @@ export const SALAS45={
   {id:'recepcion',n:'Recepción',p:0,x0:19.46,x1:28.1,y0:.3,y1:9.12,h:4.25,c:[24,4]},{id:'conservacion',n:'Conservación',p:0,x0:19.46,x1:28.1,y0:9.28,y1:17.32,h:4.25,c:[25.4,13],zona:'reserva'},
   {id:'almacen',n:'Almacén y administración',p:0,x0:19.46,x1:28.1,y0:17.48,y1:26.3,h:4.25,c:[25.4,20.6],zona:'despacho'},
   {id:'tronos1',n:'Gran sala de tronos',p:0,x0:6.5,x1:19.14,y0:.3,y1:12.4,h:6.05,c:[9.2,6.2]},{id:'tronos2',n:'Gran sala de tronos',p:0,x0:6.5,x1:19.14,y0:12.4,y1:26.3,h:6.05,c:[8.6,18.8]},
-  {id:'imagenes',n:'Sala de imágenes',p:0,x0:.3,x1:6.3,y0:.3,y1:8.72,h:4,c:[3.6,4.4]},{id:'habitos',n:'Hábitos y bordados',p:0,x0:.3,x1:6.3,y0:8.88,y1:17.12,h:4,c:[4.6,13]},{id:'orfebreria',n:'Orfebrería',p:0,x0:.3,x1:6.3,y0:17.28,y1:26.3,h:4,c:[4.7,21.6]}]}
+  {id:'imagenes',n:'Altares',p:0,x0:.3,x1:6.3,y0:.3,y1:8.72,h:4,c:[3.6,4.4]},{id:'habitos',n:'Hábitos y cortejo',p:0,x0:.3,x1:6.3,y0:8.88,y1:17.12,h:4,c:[4.6,13]},{id:'orfebreria',n:'Enseres y orfebrería',p:0,x0:.3,x1:6.3,y0:17.28,y1:26.3,h:4,c:[4.7,21.6]}]}
 // [id, rótulo, planta, x, y, alcance, mira hacia (x,y)] · tarea: actividad de mundo393/vida.mjs que se inicia; clip: gesto suelto
 export const PUNTOS45={
  casa:[
@@ -30,6 +30,10 @@ export const PUNTOS45={
  museo:[
   {id:'salir',n:'Salir a la calle',p:0,x:25.76,y:.7,r:1.3},
   {id:'mostrador',n:'Recepción',p:0,x:22.3,y:6.0,r:1.5,m:[22.3,7],op:[['Consultar el museo','museo'],['Abrir o cerrar al público','horario']]},
-  {id:'maqueta',n:'Maqueta de Viveiro',p:0,x:12.8,y:5.55,r:1.5,m:[12.8,3.75],op:[['Observar la maqueta','clip:senalar']]},
+  {id:'maqueta',n:'Maqueta de Viveiro',p:0,x:25.95,y:4.75,r:1.15,m:[25.95,6.35],op:[['Observar la maqueta','clip:senalar']]},
+  {id:'altar-magdalena',n:'Altar de Santa María Magdalena',p:0,x:2.75,y:2.45,r:1.25,m:[.7,2.45],op:[['Rezar','clip:rezar_de_pie'],['Santiguarse','clip:santiguarse'],['Ficha','pieza:magdalena']]},
+  {id:'altar-san-juan',n:'Altar de San Juan Evangelista',p:0,x:2.75,y:6.65,r:1.25,m:[.7,6.65],op:[['Rezar','clip:rezar_de_pie'],['Santiguarse','clip:santiguarse'],['Ficha','pieza:san-juan']]},
+  {id:'reserva',n:'Reserva del trono antiguo',p:0,x:12.8,y:19.45,r:1.2,m:[12.8,23],op:[['Ajustar la reserva','reserva'],['Ficha','pieza:trono-antiguo']]},
+  {id:'historia',n:'Muro de la historia',p:0,x:18.2,y:20.8,r:1.5,m:[19,20.8],op:[['Leer la cronología','historia']]},
   {id:'mesa1',n:'Mesa de conservación',p:0,x:22.6,y:13.1,r:1.3,m:[22.6,12],op:[['Consultar la zona','conservacion']]}]}
 export const nombreSala=(nom,x,z,p)=>SALAS45[nom].find(s=>s.p===p&&x>=s.x0-.1&&x<=s.x1+.1&&-z>=s.y0-.1&&-z<=s.y1+.1)?.n??''

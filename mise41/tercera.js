@@ -88,7 +88,11 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
  }
  const sube=e=>{const k=e.code==='Space'?'mano':MAPA[e.code];if(k)teclas.delete(k)}
  const suelta=()=>{teclas.clear();arrastre=null;toque.mov=toque.mira=null;toque.x=toque.y=0;palanca.hidden=true}
- function mirar(dx,dy,k=.0024){sinMirar=0;if(mundo.dentro){mundo.mirar(dx*k*aj.sensibilidad,(aj.invertir?-1:1)*dy*k*aj.sensibilidad);wake();return}yaw=corto(yaw-dx*k*aj.sensibilidad);pitch=lim(pitch+(aj.invertir?-1:1)*dy*k*aj.sensibilidad,...PITCH);wake()}
+ const tope=()=>capilla?.fisica?.camaraDentro&&!mundo.dentro?[-1.2,PITCH[1]]:PITCH   // en la capilla se puede mirar del todo hacia arriba: hay pinturas en el techo
+ let vistaA=null                                            // giro suave de la cámara hacia lo que se contempla; cualquier movimiento del jugador lo suelta
+ function llevaVista(dt){if(!vistaA)return;vistaA.t+=dt;const k=1-Math.exp(-3.2*dt);yaw=corto(yaw+corto(vistaA.yaw-yaw)*k);pitch+=(lim(vistaA.pitch,...tope())-pitch)*k;if(!uso&&vistaA.giro!=null)giro=corto(giro+corto(vistaA.giro-giro)*k);if(vistaA.t>2.4)vistaA=null;wake()}
+ let vz=0,fija45=null                                       // contemplar: la cámara se adelanta a los ojos y acerca la imagen; se suelta al andar
+ function mirar(dx,dy,k=.0024){vistaA=null;sinMirar=0;if(mundo.dentro){mundo.mirar(dx*k*aj.sensibilidad,(aj.invertir?-1:1)*dy*k*aj.sensibilidad);wake();return}yaw=corto(yaw-dx*k*aj.sensibilidad);pitch=lim(pitch+(aj.invertir?-1:1)*dy*k*aj.sensibilidad,...tope());wake()}
  function raton(e){if(!activo())return;if(document.pointerLockElement===canvas)mirar(e.movementX,e.movementY)}
  const pide=()=>{if(aj.captura&&!tactil&&document.pointerLockElement!==canvas)try{canvas.requestPointerLock?.()?.catch?.(()=>{})}catch{}}
  addEventListener('keydown',baja,true);addEventListener('keyup',sube,true);addEventListener('blur',suelta);document.addEventListener('mousemove',raton)
@@ -142,10 +146,10 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   if(!uso)return false
   uso.t+=dt;const k=suave(9,dt)
   if(uso.fase===2&&vida()?.personal?.u){const n=vida().personal.u.necesidades;n.Energía=Math.min(100,n.Energía+dt*.75)}
-  if(uso.fase===0){pos.x+=(uso.x-pos.x)*k;pos.z+=(uso.z-pos.z)*k;giro=corto(giro+corto(uso.g-giro)*k);if(uso.t>.55){giro=uso.g;uso.fase=1;jugador.pon('sentarse',{prioridad:'forzado',fundido:.25})}}
-  else if(uso.fase===1&&jugador.acabado){uso.fase=2;uso.t=0;jugador.pon('sentado_mirando',{prioridad:'forzado',fundido:.4})}
-  else if(uso.fase===2){if(uso.t>14){uso.t=0;jugador.pon(jugador.nombre==='sentado_mirando'?'sentado_relajado':'sentado_mirando',{prioridad:'forzado',fundido:.8})}if(quiereAndar){uso.fase=3;jugador.pon('levantarse',{prioridad:'forzado',fundido:.25})}}
-  else if(uso.fase===3&&jugador.acabado){uso=null;jugador.prio=0;return false}
+  if(uso.fase===0){pos.x+=(uso.x-pos.x)*k;pos.z+=(uso.z-pos.z)*k;giro=corto(giro+corto(uso.g-giro)*k);if(uso.t>.55){giro=uso.g;uso.fase=1;jugador.pon(uso.entra??'sentarse',{prioridad:'forzado',fundido:.25})}}
+  else if(uso.fase===1&&jugador.acabado){uso.fase=2;uso.t=0;jugador.pon(uso.base??'sentado_mirando',{prioridad:'forzado',fundido:.4})}
+  else if(uso.fase===2){if(uso.t>14){uso.t=0;jugador.pon(jugador.nombre===(uso.base??'sentado_mirando')?uso.alterna??'sentado_relajado':uso.base??'sentado_mirando',{prioridad:'forzado',fundido:.8})}if(quiereAndar){uso.fase=3;jugador.pon(uso.sale??'levantarse',{prioridad:'forzado',fundido:.25})}}
+  else if(uso.fase===3&&jugador.acabado){if(uso.vuelta){pos.x=uso.vuelta.x;pos.z=uso.vuelta.z}uso=null;jugador.prio=0;return false}
   return true
  }
  // ---- Coche ----------------------------------------------------------------------------------
@@ -232,6 +236,10 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
  // ---- Interacción ----------------------------------------------------------------------------
  const mundo=crearLibre({bancos:datos41.bancos,vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,
   sentar(q){if(jugador)sentarse({x:q.x,z:q.z,g:q.giro})},
+  // Operación Patrimonio: bancos de la capilla, arrodillarse y volver la cámara hacia una imagen
+  recoger(q){if(!jugador||uso||aire||!jugador.tiene(q.entra??'sentarse')||!jugador.tiene(q.base??'sentado_mirando'))return false;sentarse(q);return true},
+  tiene:c=>!!jugador?.tiene(c),get ocupado(){return !!uso},
+  mirarA(m){vistaA={...m,t:0};fija45=m.fov?{fov:m.fov,ojo:m.ojo}:null;wake()},
   vestir(){jugador?.grupo.removeFromParent();jugador?.destruye();jugador=null;cargar()},
   gesto(c){if(jugador?.tiene(c))jugador.gesto(c,{veces:1});wake()},
   viajar(q,fin=q){
@@ -308,6 +316,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   }
   const l=Math.hypot(x,y),m=Math.min(1,l);if(l>1){x/=l;y/=l}
   if(mundo.dentro||mundo.bloqueado){vel.set(0,0);rapidez=mundo.dentro?mundo.andar(x,y,dt,teclas.has('run')!==siempre||mando.correr):0;return}
+  if(m>.3){vistaA=null;fija45=null}llevaVista(dt)
   if(jugador&&ocupado(dt,m>.3)){vel.set(0,0);rapidez=rampa=giroV=acel=lateral=0;const g=cota(pos.x,pos.z,pos.y+.05);if(g!==null)pie=pos.y=g;vida()?.situar41?.(pos,giro,0);return}
   const quiere=l>.05,corre=(teclas.has('run')!==siempre||mando.correr)&&!agacha
   // Sostener la carrera pasa a esprint mientras quede aliento; se recupera andando o parado
@@ -348,10 +357,10 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
  }
  // ---- Cámara ---------------------------------------------------------------------------------
  const miraA=new T.Vector3(),dir=new T.Vector3(),der=new T.Vector3(),ojo=new T.Vector3(),mira=new T.Vector3(),SOND=[[0,0],[.2,.12],[-.2,.12],[.2,-.12],[-.2,-.12]]
- let yCam=0,iniciado=false
+ let yCam=0,iniciado=false,ult45=null;const v45=new T.Vector3()
  function colocar(dt,aspect){
   yCam=iniciado?yCam+(pos.y-yCam)*suave(Math.abs(pos.y-yCam)>.6?30:11,dt):pos.y;iniciado=true
-  const estrecho=aspect<1,e=lim(pitch,...PITCH)
+  const estrecho=aspect<1,e=lim(pitch,...tope())
   dir.set(Math.sin(yaw)*Math.cos(e),Math.sin(e),Math.cos(yaw)*Math.cos(e));der.set(Math.cos(yaw),0,-Math.sin(yaw))
   // pivote sobre el hombro; si hay un muro pegado al costado, se recoge hacia la cabeza
   const h=conduce?0:estrecho?aj.hombro*.4:aj.hombro,alto=conduce?1.5:aj.altura,hl=Math.max(0,col.rayo(pos.x,yCam+alto,pos.z,Math.sign(h)*der.x,0,Math.sign(h)*der.z,Math.abs(h)+.24)-.24)
@@ -366,7 +375,9 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   if(golpe>.005){golpe*=1-suave(6,dt);if(!prefs.reduce)ojo.y+=Math.sin(performance.now()*.06)*golpe*.3}
   fovExtra+=((conduce?Math.min(9,Math.abs(coche.estado.v)*.7):rapidez>4?6:rapidez>2.8?3.5:0)*(prefs.reduce?0:1)-fovExtra)*suave(3,dt)
   mira.copy(pivote).addScaledVector(dir,-6)
-  return {fov:lim(aj.fov+(estrecho?10:0),45,96)+fovExtra}
+  let fov=lim(aj.fov+(estrecho?10:0),45,96)+fovExtra
+  if(fija45||vz>.001){if(fija45)ult45=fija45;vz+=((fija45?1:0)-vz)*suave(fija45?2.6:5,dt);if(vz<.002&&!fija45)vz=0;const o=ult45.ojo??{x:pos.x-Math.sin(yaw)*.25,z:pos.z-Math.cos(yaw)*.25};v45.set(o.x,yCam+(uso?1.15:1.58),o.z);ojo.lerp(v45,vz);mira.copy(ojo).addScaledVector(dir,-6);fov+=(ult45.fov+(estrecho?14:0)-fov)*vz;if(jugador)jugador.grupo.visible=vz<.45;wake()}
+  return {fov}
  }
  const A={p:new T.Vector3(),m:new T.Vector3()}
  function aplicar(p,m,fov,aspect,near=.06){cam.position.copy(p);cam.fov=fov;cam.aspect=aspect;cam.near=near;cam.far=14000;cam.lookAt(m);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
@@ -376,7 +387,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
  function fundido(k,iso,fov,aspect){
   // k: 0 = isométrica, 1 = tercera persona. La distancia se interpola en escala logarítmica y el campo de visión la acompaña
   const d0=poseIso(iso,A),d1=Math.max(.4,ojo.distanceTo(mira)),u=curva(k)
-  const e0=Math.max(.22,iso.elev),a0=iso.a,a1=a0+corto(yaw-a0),e1=lim(pitch,...PITCH),a=a0+(a1-a0)*u,e=e0+(e1-e0)*u**3   // la elevación baja al final: la cámara llega por encima de los tejados
+  const e0=Math.max(.22,iso.elev),a0=iso.a,a1=a0+corto(yaw-a0),e1=lim(pitch,...tope()),a=a0+(a1-a0)*u,e=e0+(e1-e0)*u**3   // la elevación baja al final: la cámara llega por encima de los tejados
   const mx=T.MathUtils.lerp(iso.x,mira.x,u),my=T.MathUtils.lerp(iso.y,mira.y,u),mz=T.MathUtils.lerp(iso.z,mira.z,u)
   const f=Math.exp(T.MathUtils.lerp(Math.log(F0),Math.log(fov),u));let d=Math.exp(T.MathUtils.lerp(Math.log(d0),Math.log(d1),u))
   if(d<26&&u>.5)d=Math.max(d1,Math.min(d,col.rayo(mx,my,mz,Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e),d+.4)-.3))

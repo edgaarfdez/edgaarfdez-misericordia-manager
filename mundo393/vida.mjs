@@ -1,5 +1,6 @@
 import {sumar,animo} from '../necesidades3611.mjs'
 import {anotar} from '../relaciones3611.mjs'
+import {validarPiezas} from '../patrimonio45/registro.mjs'
 export function iniciar(u){
  const m=u.mundo??={}
  m.dinero??=8500;m.agua??=82;m.bolsa??={Agua:2,Bocadillo:1};m.locales??={};m.planes??=[];m.contactos??={}
@@ -69,5 +70,8 @@ export function validarMundo(m){
  if(p&&(![p.x,p.z,p.yaw,p.giro].every(fin)||Math.abs(p.x)>(p.v===45?30:5)||Math.abs(p.z)>(p.v===45?28:9)))throw Error('Posición inválida')
  const h=m.museo45
  if(h&&(![h.abre??10,h.cierra??19].every(v=>fin(v)&&v>=0&&v<=24)||(h.abre??10)>=(h.cierra??19)))throw Error('Horario del museo inválido')
+ validarPiezas(m.piezas45)
+ const r45=m.reserva45
+ if(r45&&(!fin(r45.largo)||!fin(r45.ancho)||r45.largo<0||r45.largo>12||r45.ancho<0||r45.ancho>12))throw Error('Reserva del museo inválida')
  for(const l of Object.values(m.locales))if(!entero(l.ventas)||!entero(l.visitas)||!l.stock||!Object.values(l.stock).every(entero))throw Error('Inventario de local inválido')
 }

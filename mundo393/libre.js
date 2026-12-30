@@ -12,6 +12,8 @@ const clientes=j=>[6,12].filter(f=>(j.min+f)%14>.06&&(j.min+f)%14<13.94).length
 import {destinos,acceso,horarios} from './lugares.mjs'
 import {sala,puerta} from './salas.js'
 import {jornada,formato} from '../ciudad34.mjs'
+import {plazaCerca,CONTEMPLA,mirada,contempla} from '../patrimonio45/recogimiento45.mjs'
+import {lugarDe} from '../patrimonio45/registro.mjs'
 import {avisoLimite} from '../viveiro45/limites45.mjs'
 import {domicilio} from '../propiedades3611.mjs'
 import {empadronar} from '../salto/interior/familia45.mjs'
@@ -21,11 +23,11 @@ import {puerta45} from '../salto/juego/sonido45.js'
 import {enlace45} from '../salto/enlace45.js'
 // La vivienda del presidente y el museo tienen interior propio; el resto conserva las salas comunes
 const nombre45=l=>l.id==='c'+domicilio&&l.uso==='casa'?'casa':l.uso==='museo'?'museo':null,listo45={}
-const alista45=(l,u)=>{const k=nombre45(l);return Promise.all([import('../salto/interior/interior45.js'),import('../salto/gente/persona45.js')]).then(([I,G])=>Promise.all([I.preparar45(k),G.talla45(G.datosDe(u)?.talla??'hombre')]).then(([M])=>{listo45.crea=I.interior45;return listo45[k]=M}))}
+const alista45=(l,u)=>{const k=nombre45(l);return Promise.all([import('../salto/interior/interior45.js'),import('../salto/gente/persona45.js')]).then(([I,G])=>Promise.all([I.preparar45(k),G.talla45(G.datosDe(u)?.talla??'hombre'),k==='museo'&&import('../patrimonio45/piezas45.js').then(P=>P.prepararPiezas().then(()=>listo45.piezas=P.piezas45))]).then(([M])=>{listo45.crea=I.interior45;return listo45[k]=M}))}
 import {nombreSala} from '../salto/interior/puntos45.mjs'
 const corto45=a=>Math.atan2(Math.sin(a),Math.cos(a))
 const distancia=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
-export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,gesto,viajar,sentar,vestir}){
+export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,gesto,viajar,sentar,vestir,recoger,tiene=()=>false,mirarA}){
  const v=vida(),{estado,gente,red,trafico,persistir,noticia}=v.contexto,u=v.personal.u
  const m=iniciar(u),lista=destinos(puntos,gente.viviendas,u),puertas=indice(lista)
  const ids=new Map()
@@ -85,7 +87,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
    if(!restaurar){m.pos=null;caja(u,l,reloj()).visitas++}
    if(nombre45(l)){
     if(l.uso==='casa')alta45()
-    dentro=listo45.crea(l,listo45[nombre45(l)],m,{censo:gente.gente,post:enlace45.post,u})
+    dentro=listo45.crea(l,listo45[nombre45(l)],m,{censo:gente.gente,post:enlace45.post,u,patrimonio:listo45.piezas,partida:estado})
     mira45=dentro45({u,m,sala:dentro,gesto,comenzar(id,datos){const e=empezar(u,id,datos);if(e)return e;if(!datos)gesto(tareas[id][3]);cerrar();persistir();return ''},mochila,noticia,persistir,salir,efecto,reloj,estado,gente,aspecto,panel:{abrir,texto,boton,crear,cerrar,agenda:planes}})
    }else{dentro=sala(l,capilla.fase4,m,gente.gente);mira45=null}
    portal.g.visible=false
@@ -139,7 +141,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   return exterior(j)
  }
  // 0.45 · Capilla: el portalón derecho se abre y se cierra a mano y se entra andando. Devuelve la acción, null (dentro y sin nada que hacer) o false (no toca).
- let dentroCap=false,rotulo=''
+ let relevo=0,dentroCap=false,rotulo=''
  function portalon45(j){
   const c=capilla.fisica,adentro=c.dentro(pos),d=Math.hypot(pos.x-1.41,pos.z-9.45)
   if(m.actividad)return adentro?{titulo:'Interrumpir · '+tareas[m.actividad.id][0],fn:cancelar}:false
@@ -153,7 +155,15 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
     if(!adentro){caja(u,porId('capilla-puerta'),reloj()).visitas++;m.parada=null}persistir()}}
   }
   if(!adentro)return false
-  const o=objeto({l:{uso:'capilla'},p:pos});return o?{titulo:o.nombre,fn:()=>comenzar(o.id)}:null
+  // Dentro: sentarse, arrodillarse, rezar o contemplar. Todo desde el mismo menú, sin letreros sobre las imágenes
+  return {titulo:'Recogerse',fn:()=>{
+   const q=plazaCerca(pos.x,pos.z),mira=c=>()=>{mirarA?.(contempla(pos,c));if(c.id==='techo')gesto('mirar_arriba')},falta='Falta la animación para este personaje'
+   const giro=()=>{const m=mirada(pos,CONTEMPLA[0]);return m.giro}
+   abrirRueda({titulo:'Capilla de la Misericordia',detalle:'Recogimiento',opciones:[
+    {texto:'Sentarse en el banco',icono:'silla',no:q?null:'Acércate a un banco',fn(){recoger?.({...q,alterna:'rezar_sentado'});efecto(u,{Comodidad:10,Energía:4});persistir()}},
+    {texto:'Arrodillarse',icono:'mano',no:tiene('arrodillarse')?null:falta,fn(){recoger?.({x:pos.x,z:pos.z,g:giro(),entra:'arrodillarse',base:'de_rodillas_rezando',alterna:'de_rodillas',sale:'levantarse_de_rodillas'});efecto(u,{Comodidad:12});persistir()}},
+    {texto:'Rezar de pie',icono:'mano',fn:()=>{mirarA?.(mirada(pos,CONTEMPLA[0]));comenzar('rezar')}},{texto:'Santiguarse',icono:'mano',fn:()=>gesto('santiguarse')},
+    ...['ecce-homo','clemencia','altar','techo'].map(id=>{const c=CONTEMPLA.find(c=>c.id===id);return {texto:c.n,icono:'ojo',pista:'Contemplar',fn:mira(c)}})]})}}
  }
  // Se cierra solo cuando el presidente ya está lejos del portalón, por dentro o por fuera
  function vigila45(){const c=capilla.fisica;if(!c?.estado.jugador)return;const d=Math.hypot(pos.x-1.41,pos.z-9.45);if(d>(c.dentro(pos)?12:7)){c.estado.jugador=0;m.portalon=0;persistir()}}
@@ -406,7 +416,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  }
  hud.onclick=resumen;volver.onclick=salir
  function paso(dt){
-  actualizar();vigila45();if(!dentro)limite45(pos.x,pos.z)
+  actualizar();vigila45();if((relevo-=dt)<0){relevo=.5;capilla.fisica?.corona(lugarDe(estado(),u.mundo,'corona-clemencia')==='capilla')}if(!dentro)limite45(pos.x,pos.z)
   // Al acercarse a casa o al museo se leen sus datos, para que la puerta se abra sin espera
   if((adelanto-=dt)<0){adelanto=1.5;if(!dentro&&!abriendo)for(const l of lista){const k=nombre45(l);if(k&&!listo45[k]&&!alista45.en&&distancia(l,pos)<38){alista45.en=true;alista45(l,u).catch(e=>console.warn('Interior',e)).finally(()=>alista45.en=false);break}}}
   if(cambio){

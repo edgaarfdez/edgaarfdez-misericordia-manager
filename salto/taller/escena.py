@@ -3,7 +3,7 @@ import bpy,numpy as np,os,json
 TEX=os.environ.get('TEX','/tmp/tex')
 #            textura       metros  color base          rug  met
 MAT={'enlucido':('enlucido',1.5),'roble_suelo':('roble_suelo',1.6),'roble':('roble',1.),'nogal':('nogal',1.),'piedra':('piedra',1.7),'granito':('granito',.8),'marmol':('marmol',1.6),'porcelanico':('porcelanico',1.6),'azulejo':('azulejo',1.),'lino':('lino',.25),'algodon':('algodon',.3),'lana':('lana',.5),'terciopelo':('terciopelo',.5),'cuero':('cuero',.3),'cemento':('cemento',2.),
- 'blanco':None,'metal':None,'laton':(.78,.58,.30),'ceramica':None,'papel':None,'negro':None,'hoja':None,'lamina':'lamina','pantalla':'emi','bombilla':'emi','visillo':'vis','cristal':'cri','vidrio':'cri','espejo':'esp','pantallaTV':'osc','pantallaPC':'osc','fuego':'emi','vista':'osc'}
+ 'blanco':None,'metal':None,'laton':(.78,.58,.30),'ceramica':None,'papel':None,'negro':None,'hoja':None,'lamina':'lamina','pantalla':'emi','bombilla':'emi','visillo':'vis','cristal':'cri','vidrio':'cri','espejo':'esp','pantallaTV':'osc','pantallaPC':'osc','fuego':'emi','vista':'osc','oculto':None}
 def limpia():
     bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.use_denoising=True;s.render.threads_mode='FIXED';s.render.threads=2;s.view_settings.view_transform='AgX';return s
 def material(n):

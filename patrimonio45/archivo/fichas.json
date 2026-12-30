@@ -1,0 +1,471 @@
+[
+ {
+  "id": "ecce-homo",
+  "nombre": "Santísimo Ecce-Homo de la Misericordia",
+  "titular": "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia",
+  "aprobacion": "provisional",
+  "version": "4 en el juego · 5 entregada por chat el 29-12",
+  "maestro": "01_imagenes/ecce-homo (Mac de Edgar)",
+  "fuentes": "14 fotos de Drive «Ecce-Homo y Capilla Mise»",
+  "licencia": "Textura con proyección de fotos: maestro solo en copia privada",
+  "optimizado": null,
+  "lugar_habitual": "capilla",
+  "lugares_posibles": [
+   "capilla"
+  ],
+  "ancla_museo": null,
+  "ancla_almacen": null,
+  "procesion_futura": "trono-ecce",
+  "defectos": "Espalda, nuca y lado izquierdo de la cabeza sin fotos. Escala estimada",
+  "nota": "En la capilla se ve la versión 4. La versión 5 está entregada y sin aprobar."
+ },
+ {
+  "id": "clemencia",
+  "nombre": "Nuestra Señora de la Clemencia",
+  "titular": "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia",
+  "aprobacion": "provisional",
+  "version": "5 en el juego · 6 entregada por chat el 29-12",
+  "maestro": "01_imagenes/clemencia (Mac de Edgar)",
+  "fuentes": "Fotos posteriores a la restauración de 2009",
+  "licencia": "Policromía sacada de fotos: maestro solo en copia privada",
+  "optimizado": null,
+  "lugar_habitual": "capilla",
+  "lugares_posibles": [
+   "capilla"
+  ],
+  "ancla_museo": null,
+  "ancla_almacen": null,
+  "procesion_futura": "trono-clemencia",
+  "defectos": "Falta probar la 6 en el trono. Trasera y medidas reales",
+  "nota": "En la capilla se ve la versión 5 con corona. La versión 6 (rostro nuevo y vestimenta procesional) está entregada y sin aprobar."
+ },
+ {
+  "id": "san-antonio",
+  "nombre": "San Antonio de Padua",
+  "titular": "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia",
+  "aprobacion": "pendiente",
+  "version": "Capilla 4.1, entregada por chat el 29-12",
+  "maestro": "Paquete capilla 4.1 (chat «Capilla dosier y planos»)",
+  "fuentes": "Fotos IMG_2582–2615 de Edgar",
+  "licencia": "Privado",
+  "optimizado": null,
+  "lugar_habitual": "capilla",
+  "lugares_posibles": [
+   "capilla"
+  ],
+  "ancla_museo": null,
+  "ancla_almacen": null,
+  "procesion_futura": null,
+  "defectos": "Rostros de San Antonio y del Niño adaptados de otra talla, no fieles",
+  "nota": "El modelo del 29-12 no está en el repositorio. Su rostro no es fiel: faltan fotos."
+ },
+ {
+  "id": "san-juan",
+  "nombre": "San Juan Evangelista",
+  "titular": "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia",
+  "aprobacion": "pendiente",
+  "version": "4.0, entregada por chat el 29-12 (la 1 y la 2, rechazadas)",
+  "maestro": "San-Juan-v4.0.zip (chat) · v3.0 en Descargas del Mac",
+  "fuentes": "Fotografías de María Simón, compradas por la Cofradía según Edgar; licencia no vista. Solo consulta",
+  "licencia": "Privado",
+  "optimizado": null,
+  "lugar_habitual": "museo",
+  "lugares_posibles": [
+   "museo",
+   "almacen"
+  ],
+  "ancla_museo": {
+   "x": 0.7,
+   "y": 6.65,
+   "z": 1.17,
+   "g": 90,
+   "sala": "altares"
+  },
+  "ancla_almacen": null,
+  "procesion_futura": "trono-clemencia",
+  "defectos": "Espalda, nuca y medida real",
+  "nota": "Altar preparado. La versión 4 espera aprobación."
+ },
+ {
+  "id": "magdalena",
+  "nombre": "Santa María Magdalena",
+  "titular": "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia",
+  "aprobacion": "pendiente",
+  "version": "3.0 (la 1 y la 2, rechazadas)",
+  "maestro": "San-Juan-y-Magdalena-v3.0.zip (Descargas del Mac)",
+  "fuentes": "Fotografías de María Simón, compradas por la Cofradía según Edgar; licencia no vista. Solo consulta",
+  "licencia": "Privado",
+  "optimizado": null,
+  "lugar_habitual": "museo",
+  "lugares_posibles": [
+   "museo",
+   "almacen"
+  ],
+  "ancla_museo": {
+   "x": 0.7,
+   "y": 2.45,
+   "z": 1.17,
+   "g": 90,
+   "sala": "altares"
+  },
+  "ancla_almacen": null,
+  "procesion_futura": "trono-clemencia",
+  "defectos": "Espalda, nuca y medida real",
+  "nota": "Altar preparado. La versión 3 espera aprobación."
+ },
+ {
+  "id": "trono-ecce",
+  "nombre": "Trono del Santísimo Ecce-Homo",
+  "titular": "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia",
+  "aprobacion": "provisional",
+  "version": "1.2 (varales de 13 cm)",
+  "maestro": "patrimonio/02-trono-ecce-homo",
+  "fuentes": "Fotos P1130xxx de Drive y anuncio de venta (4,18 × 2,18 m)",
+  "licencia": "Elaboración propia, sin fotos",
+  "optimizado": {
+   "archivo": "patrimonio45/museo/piezas45.bin#trono-ecce",
+   "triangulos": 122112,
+   "dibujos": 26,
+   "kb": 2692,
+   "medidas_m": [
+    2.569,
+    3.424,
+    6.62
+   ]
+  },
+  "lugar_habitual": "museo",
+  "lugares_posibles": [
+   "museo"
+  ],
+  "ancla_museo": {
+   "x": 15.9,
+   "y": 12.1,
+   "z": 0.006,
+   "g": 0,
+   "sala": "tronos"
+  },
+  "ancla_almacen": null,
+  "procesion_futura": null,
+  "defectos": "Trasera por simetría; dos cartelas sin documentar",
+  "nota": "Trasera deducida por simetría. Se expone sin flores ni velas encendidas."
+ },
+ {
+  "id": "trono-clemencia",
+  "nombre": "Trono de Nuestra Señora de la Clemencia",
+  "titular": "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia",
+  "aprobacion": "provisional",
+  "version": "1.0",
+  "maestro": "patrimonio/02-trono-clemencia",
+  "fuentes": "Fotografías de María Simón, compradas por la Cofradía según Edgar; licencia no vista. Solo consulta",
+  "licencia": "Elaboración propia, sin fotos",
+  "optimizado": {
+   "archivo": "patrimonio45/museo/piezas45.bin#trono-clemencia",
+   "triangulos": 106836,
+   "dibujos": 7,
+   "kb": 3011,
+   "medidas_m": [
+    2.192,
+    1.903,
+    5.815
+   ]
+  },
+  "lugar_habitual": "museo",
+  "lugares_posibles": [
+   "museo"
+  ],
+  "ancla_museo": {
+   "x": 9.75,
+   "y": 11.7,
+   "z": 0.046,
+   "g": 0,
+   "sala": "tronos"
+  },
+  "ancla_almacen": null,
+  "procesion_futura": null,
+  "defectos": "Trasera plana; escudos laterales; medidas estimadas",
+  "nota": "Trasera y escudos laterales sin documentar. Medidas estimadas."
+ },
+ {
+  "id": "trono-antiguo",
+  "nombre": "Trono antiguo",
+  "titular": "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia",
+  "aprobacion": "sin modelo",
+  "version": null,
+  "maestro": null,
+  "fuentes": "Ninguna disponible",
+  "licencia": null,
+  "optimizado": null,
+  "lugar_habitual": "museo",
+  "lugares_posibles": [
+   "museo"
+  ],
+  "ancla_museo": {
+   "x": 12.8,
+   "y": 22.95,
+   "z": 0.01,
+   "g": 0,
+   "sala": "tronos"
+  },
+  "ancla_almacen": null,
+  "procesion_futura": null,
+  "defectos": "Fotos por los cuatro lados y medidas de largo, ancho y alto",
+  "nota": "Espacio reservado. No se modela hasta tener fotografías y medidas."
+ },
+ {
+  "id": "corona-clemencia",
+  "nombre": "Corona de Nuestra Señora de la Clemencia",
+  "titular": "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia",
+  "aprobacion": "provisional",
+  "version": "1.0",
+  "maestro": "patrimonio/03-corona-clemencia",
+  "fuentes": "33 fotos de Edgar (carpeta «Corona»)",
+  "licencia": "Sin fotos originales en el repositorio",
+  "optimizado": {
+   "archivo": "patrimonio45/museo/piezas45.bin#corona-clemencia",
+   "triangulos": 67110,
+   "dibujos": 11,
+   "kb": 1019,
+   "medidas_m": [
+    0.701,
+    0.62,
+    0.272
+   ]
+  },
+  "lugar_habitual": "museo",
+  "lugares_posibles": [
+   "museo",
+   "almacen",
+   "capilla"
+  ],
+  "ancla_museo": {
+   "x": 3.3,
+   "y": 21.6,
+   "z": 1.27,
+   "g": 0,
+   "sala": "enseres"
+  },
+  "ancla_almacen": {
+   "x": 21.9,
+   "y": 14.6,
+   "z": 0.97,
+   "g": 0,
+   "sala": "conservacion"
+  },
+  "procesion_futura": null,
+  "defectos": "Trasera provisional; escala ± 9 %",
+  "nota": "Pieza única: si se lleva a la capilla, la luce la imagen y la vitrina queda vacía. Trasera provisional; escala con margen del 9 %."
+ },
+ {
+  "id": "cruz-guia",
+  "nombre": "Cruz de Guía",
+  "titular": "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia",
+  "aprobacion": "provisional",
+  "version": "1.0",
+  "maestro": "patrimonio/05-enseres-cortejo",
+  "fuentes": "Galería web, «Cruz de Guía» (María Simón). Solo consulta",
+  "licencia": "Elaboración propia, sin fotos",
+  "optimizado": {
+   "archivo": "patrimonio45/museo/piezas45.bin#cruz-guia",
+   "triangulos": 8064,
+   "dibujos": 2,
+   "kb": 71,
+   "medidas_m": [
+    1.463,
+    2.427,
+    0.076
+   ]
+  },
+  "lugar_habitual": "museo",
+  "lugares_posibles": [
+   "museo",
+   "almacen"
+  ],
+  "ancla_museo": {
+   "x": 3.2,
+   "y": 25.86,
+   "z": 0.16,
+   "g": 0,
+   "sala": "enseres"
+  },
+  "ancla_almacen": {
+   "x": 24.3,
+   "y": 26.12,
+   "z": 0,
+   "g": 0,
+   "sala": "almacen"
+  },
+  "procesion_futura": null,
+  "defectos": "Pie y trasera sin ver; medidas ± 6 %",
+  "nota": "Medida sobre una foto. El pie de la cruz no se ve en ella."
+ },
+ {
+  "id": "farol-1",
+  "nombre": "Farol de escolta (1)",
+  "titular": "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia",
+  "aprobacion": "provisional",
+  "version": "1.0",
+  "maestro": "patrimonio/05-enseres-cortejo",
+  "fuentes": "Galería web, «Cruz de Guía» (María Simón). Solo consulta",
+  "licencia": "Elaboración propia, sin fotos",
+  "optimizado": {
+   "archivo": "patrimonio45/museo/piezas45.bin#farol",
+   "triangulos": 14660,
+   "dibujos": 4,
+   "kb": 80,
+   "medidas_m": [
+    0.328,
+    2.235,
+    0.377
+   ]
+  },
+  "lugar_habitual": "museo",
+  "lugares_posibles": [
+   "museo",
+   "almacen"
+  ],
+  "ancla_museo": {
+   "x": 1.85,
+   "y": 25.7,
+   "z": 0.16,
+   "g": 0,
+   "sala": "enseres"
+  },
+  "ancla_almacen": {
+   "x": 23.2,
+   "y": 26,
+   "z": 0,
+   "g": 0,
+   "sala": "almacen"
+  },
+  "procesion_futura": null,
+  "defectos": "Asta supuesta; relieve de la cubierta simplificado",
+  "nota": "Medido sobre una foto. Relieve de la cubierta simplificado."
+ },
+ {
+  "id": "farol-2",
+  "nombre": "Farol de escolta (2)",
+  "titular": "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia",
+  "aprobacion": "provisional",
+  "version": "1.0",
+  "maestro": "patrimonio/05-enseres-cortejo",
+  "fuentes": "Galería web, «Cruz de Guía» (María Simón). Solo consulta",
+  "licencia": "Elaboración propia, sin fotos",
+  "optimizado": {
+   "archivo": "patrimonio45/museo/piezas45.bin#farol",
+   "triangulos": 14660,
+   "dibujos": 4,
+   "kb": 80,
+   "medidas_m": [
+    0.328,
+    2.235,
+    0.377
+   ]
+  },
+  "lugar_habitual": "museo",
+  "lugares_posibles": [
+   "museo",
+   "almacen"
+  ],
+  "ancla_museo": {
+   "x": 4.55,
+   "y": 25.7,
+   "z": 0.16,
+   "g": 0,
+   "sala": "enseres"
+  },
+  "ancla_almacen": {
+   "x": 27.7,
+   "y": 23.2,
+   "z": 0,
+   "g": -90,
+   "sala": "almacen"
+  },
+  "procesion_futura": null,
+  "defectos": "Asta supuesta; relieve de la cubierta simplificado",
+  "nota": "Medido sobre una foto. Relieve de la cubierta simplificado."
+ },
+ {
+  "id": "crucificado-cortejo",
+  "nombre": "Crucificado del cortejo",
+  "titular": "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia",
+  "aprobacion": "sin modelo",
+  "version": null,
+  "maestro": null,
+  "fuentes": "Galería web, «Crucifijo del cortejo»: vista trasera",
+  "licencia": null,
+  "optimizado": null,
+  "lugar_habitual": "museo",
+  "lugares_posibles": [
+   "museo",
+   "almacen"
+  ],
+  "ancla_museo": null,
+  "ancla_almacen": null,
+  "procesion_futura": null,
+  "defectos": "Fotos del rostro, el frente y los costados",
+  "nota": "Solo hay una foto por detrás. Faltan el rostro y el frente."
+ },
+ {
+  "id": "estandarte",
+  "nombre": "Estandarte",
+  "titular": "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia",
+  "aprobacion": "sin modelo",
+  "version": null,
+  "maestro": null,
+  "fuentes": "Anuncio de 2014",
+  "licencia": null,
+  "optimizado": null,
+  "lugar_habitual": "museo",
+  "lugares_posibles": [
+   "museo",
+   "almacen"
+  ],
+  "ancla_museo": null,
+  "ancla_almacen": null,
+  "procesion_futura": null,
+  "defectos": "Una foto de la pieza extendida, por las dos caras",
+  "nota": "Hay constancia de uno nuevo en 2014. Falta una fotografía de la pieza."
+ },
+ {
+  "id": "varas",
+  "nombre": "Varas presidenciales",
+  "titular": "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia",
+  "aprobacion": "sin modelo",
+  "version": null,
+  "maestro": null,
+  "fuentes": "Fotos parciales del 29-12",
+  "licencia": null,
+  "optimizado": null,
+  "lugar_habitual": "museo",
+  "lugares_posibles": [
+   "museo",
+   "almacen"
+  ],
+  "ancla_museo": null,
+  "ancla_almacen": null,
+  "procesion_futura": null,
+  "defectos": "Foto entera, con el pie",
+  "nota": "Faltan fotografías completas, con el pie."
+ },
+ {
+  "id": "libro-reglas",
+  "nombre": "Libro de Reglas",
+  "titular": "Cofradía del Santísimo Ecce-Homo de la Misericordia y Nuestra Señora de la Clemencia",
+  "aprobacion": "sin modelo",
+  "version": null,
+  "maestro": null,
+  "fuentes": "Presentación de 2024",
+  "licencia": null,
+  "optimizado": null,
+  "lugar_habitual": "museo",
+  "lugares_posibles": [
+   "museo",
+   "almacen"
+  ],
+  "ancla_museo": null,
+  "ancla_almacen": null,
+  "procesion_futura": null,
+  "defectos": "Foto de las tapas y medida",
+  "nota": "Presentado en 2024. Falta una fotografía de la pieza."
+ }
+]

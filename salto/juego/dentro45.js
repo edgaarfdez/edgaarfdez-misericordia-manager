@@ -5,6 +5,8 @@ import {ROSTROS,ROPAS} from '../gente/reparto45.mjs'
 import {nombreSala} from '../interior/puntos45.mjs'
 import {horarioMuseo} from '../../mundo393/permisos.mjs'
 import {museo as contrato,ubicacion} from '../../mundo393/museo.mjs'
+import {PIEZAS,pieza,lugarDe,mover,reserva,RESERVA} from '../../patrimonio45/registro.mjs'
+import {HITOS} from '../../patrimonio45/historia45.mjs'
 const POSE={dormir:'dormir_boca_arriba',leer:'leer_sentado',comer:'comer_sentado','sofá':'sentado_relajado',silla:'sentado_mirando',charlar:'sentado_hablando'}
 /** Pose del cuerpo durante una actividad sentada o acostada; null si se hace de pie. */
 export const pose45=a=>a&&a.sitio!=null?POSE[a.id]??'sentado_mirando':null
@@ -38,18 +40,28 @@ export function dentro45({u,m,sala,gesto,comenzar,mochila,noticia,persistir,sali
  }
  const TEXTO={
   museo(){const [a,b]=horarioMuseo(u);panel.abrir('Museo de la Cofradía');panel.texto('Edificio de la Casa de Hermandad · distribución provisional, pendiente de aprobación.');panel.texto(b>a?'Abierto al público de '+a+' a '+b+' h. La presidencia entra a cualquier hora.':'Cerrado al público. La presidencia entra a cualquier hora.')
-   panel.texto('Las peanas, vitrinas y maniquíes están vacíos: esperan las piezas que decida la Cofradía.');const s=estado(),L=s.inventory.filter(q=>ubicacion(s,q.id).lugar==='museo');panel.texto(L.length?'Piezas asignadas al museo: '+L.map(q=>q.name).join(', '):'Ninguna pieza del patrimonio está asignada al museo todavía.')},
+   const s=estado(),L=PIEZAS.filter(q=>lugarDe(s,m,q.id)==='museo');panel.texto('En las salas: '+L.filter(q=>q.aprobacion==='provisional').map(q=>q.nombre).join(', ')+'.');panel.texto('Con su sitio preparado, a la espera del modelo: '+L.filter(q=>q.aprobacion!=='provisional').map(q=>q.nombre).join(', ')+'.');panel.texto('El Santísimo Ecce-Homo y Nuestra Señora de la Clemencia están en la Capilla.')},
+  historia(){panel.abrir('Historia');for(const h of HITOS)panel.texto(h.a+' · '+h.t+'. '+h.d+' ('+h.f+')');panel.texto('Resumen del archivo del Museo Digital de la Misericordia.')},
+  reserva(){panel.abrir('Reserva del trono antiguo');panel.texto('El espacio queda vacío hasta tener fotografías y medidas del trono. Ajusta aquí lo que debe ocupar.');const r=reserva(m),n=v=>v.toFixed(1).replace('.',',')+' m';for(const [k,rot] of [['largo','Largo'],['ancho','Ancho']]){const l=panel.crear('label',rot+' · '+n(r[k])),i=document.createElement('input');i.type='range';[i.min,i.max]=RESERVA[k];i.step=.1;i.value=r[k];i.oninput=()=>{r[k]=+i.value;m.reserva45={...r};l.firstChild.data=rot+' · '+n(r[k]);D.piezas?.refresca()};i.onchange=persistir;l.append(i)}},
   horario(){const M=m.museo45??={abre:10,cierra:19};panel.abrir('Horario del museo');const pon=(k,rot,min,max)=>{const l=panel.crear('label',rot+' · '+M[k]+' h'),i=document.createElement('input');i.type='range';i.min=min;i.max=max;i.step=1;i.value=M[k];i.oninput=()=>{const v=+i.value;if(k==='abre'?v>=M.cierra:v<=M.abre){i.value=M[k];return}M[k]=v;l.firstChild.data=rot+' · '+v+' h'};i.onchange=persistir;l.append(i)}
    M.abre??=10;M.cierra??=19;pon('abre','Apertura',7,20);pon('cierra','Cierre',9,23);panel.boton(M.cerrado?'Abrir al público':'Cerrar al público',()=>{M.cerrado=!M.cerrado;TEXTO.horario()})},
   conservacion(){panel.abrir('Conservación y reserva');const s=estado();panel.texto('Acceso: '+contrato.zonas.reserva.join(' y ')+'.');for(const q of s.inventory.slice(0,14))panel.texto(q.name+' · '+q.condition+' % · '+ubicacion(s,q.id).lugar);panel.texto('Los trabajos de restauración se encargan desde Gestión.')}}
+ const LUGAR={capilla:'Capilla de la Misericordia',museo:'Museo',almacen:'Almacén del museo',atrio:'Atrio',cortejo:'En la calle'},APRUEBA={provisional:'Expuesta de forma provisional, pendiente de aprobación',pendiente:'Modelo entregado, pendiente de aprobación','sin modelo':'Sin modelo: falta documentación'}
+ function verPieza(id){
+  const q=pieza(id),s=estado(),l=lugarDe(s,m,id);if(!q)return;panel.abrir(q.nombre);panel.texto(q.titular);panel.texto('Lugar: '+LUGAR[l]+' · '+APRUEBA[q.aprobacion]+'.');panel.texto(q.nota)
+  if(q.aprobacion==='provisional')for(const a of q.admite)if(a!==l)panel.boton(a==='almacen'?'Guardar en el almacén':'Llevar a: '+LUGAR[a],()=>{const e=mover(s,m,id,a);if(e)return noticia(e);D.piezas?.refresca();persistir();verPieza(id);noticia(q.nombre+' · '+LUGAR[a])})
+ }
  function haz(op){
+  if(op.startsWith('pieza:'))return verPieza(op.slice(6))
   if(op.startsWith('clip:')){gesto(op.slice(5));return}
   if(op==='mochila'){gesto('coger_estante');return mochila()}if(op==='agua'){gesto('beber_de_pie');efecto(u,{},45);noticia('Has bebido agua');return persistir()}
   if(op==='aspecto')return aspecto();if(TEXTO[op])return TEXTO[op]();const e=comenzar(op);if(e)noticia(e)
  }
  /** {titulo,fn} para la acción de la tecla E, o null. */
  return ()=>{
-  const o=personas.objeto();if(!o)return null
+  const o=personas.objeto(),cerca=D.piezas?.cerca(p,1.5)
+  if(cerca&&(!o||o.tipo==='asiento')){const q=pieza(cerca);return {titulo:q.nombre,fn:()=>abrirRueda({titulo:q.nombre,detalle:nombreSala(D.M.nom,p.x,p.z,p.planta),opciones:[{texto:'Contemplar',icono:'ojo',fn(){const c=D.piezas.lista.find(x=>x.id===cerca);if(c)mirarA(c.a.x,c.a.y);gesto('mirar_arriba')}},{texto:'Santiguarse',icono:'mano',fn:()=>gesto('santiguarse')},{texto:'Ficha de la pieza',icono:'editar',fn:()=>verPieza(cerca)}]})}}
+  if(!o)return null
   if(o.tipo==='persona')return {titulo:nombre(o.h)+(o.h.act?.n?' · '+o.h.act.n:''),fn:()=>persona(o.h)}
   if(o.tipo==='punto'){const q=o.q;if(q.id==='salir')return {titulo:q.n,fn:salir};return {titulo:q.op.length===1?q.op[0][0]:q.n,fn(){if(q.m)mirarA(...q.m);if(q.op.length===1)return haz(q.op[0][1])
    abrirRueda({titulo:q.n,detalle:nombreSala(D.M.nom,p.x,p.z,p.planta),opciones:q.op.map(([t,op])=>({texto:t,icono:{cocina:'olla',agua:'agua',mochila:'mano',aseo:'agua',museo:'ojo',horario:'reloj',conservacion:'ojo'}[op]??'mano',no:op==='cocina'&&!u.provisiones?'No quedan provisiones':null,fn:()=>haz(op)}))})}}}

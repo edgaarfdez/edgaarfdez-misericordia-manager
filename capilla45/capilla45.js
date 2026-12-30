@@ -40,6 +40,7 @@ function solido(cajas,prismas=[],nombre){
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));const m=new T.Mesh(g,sinColor());m.name=nombre;m.userData.colision45=true;return m
 }
 export function crearCapilla45({scene,groups,cota,wake=()=>{},ensuciar=()=>{},aviso=()=>{}}){
+ let luce=true
  const suelo=cota+ANCHOR.y+BAJA                                     // cota absoluta de la nave
  UL.uCota45.value=suelo
  // --- Portalones: sustituyen a las hojas genéricas de model.js ---
@@ -127,6 +128,8 @@ export function crearCapilla45({scene,groups,cota,wake=()=>{},ensuciar=()=>{},av
  }
  return {
   antes:false,montar,paso,vista,abreHoyo,suelo,estado,puertas,dentro:(p)=>dentro(p.x,p.z)&&p.y<suelo+1.6,luz:UL,
+  /** Corona de la Clemencia: es una sola pieza; si está en el museo, la imagen no la lleva (patrimonio45/registro.mjs). */
+  corona(v){if(!listo||v===luce)return;luce=v;raiz.traverse(o=>{if(o.isMesh&&/^CC_/.test(o.material?.name??''))o.visible=v;ensuciar();wake()})},
   get listo(){return listo},get camaraDentro(){return camDentro},get techo(){return techo},get cancel(){return cancel},get apertura(){return giro[1]},
   /** El interior se dibuja si se puede ver: puerta abierta o alguien dentro. */
   get visible(){return listo&&(giro[1]>.01||giro[0]>.01||camDentro||pos.y>-90&&dentro(pos.x,pos.z))},

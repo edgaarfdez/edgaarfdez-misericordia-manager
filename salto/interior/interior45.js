@@ -50,7 +50,7 @@ const nueva=()=>({ad:new T.Vector3(),an:new T.Vector3(),bd:new T.Vector3(),bn:ne
 const caja=(w,h,g,x,y,z,k=[1,1,1])=>{const G=new T.BoxGeometry(w,h,g).translate(x,y,z).toNonIndexed(),n=G.attributes.position.count,p=G.attributes.position.array,P=new Float32Array(n*4),U=new Float32Array(n*2);for(let i=0;i<n;i++){P.set([p[i*3],p[i*3+1],p[i*3+2],0],i*4);const N=G.attributes.normal;U.set(Math.abs(N.getZ(i))>.5?[p[i*3+1],p[i*3]]:Math.abs(N.getX(i))>.5?[p[i*3+1],p[i*3+2]]:[p[i*3],p[i*3+2]],i*2)}
  const g2=new T.BufferGeometry();g2.setAttribute('posicion',new T.BufferAttribute(P,4));g2.setAttribute('normal',G.attributes.normal);g2.setAttribute('uv',new T.BufferAttribute(U,2));const cero=new T.BufferAttribute(new Float32Array(n*3),3);g2.setAttribute('uvLuz',new T.BufferAttribute(new Float32Array(n*2),2));g2.setAttribute('luzD',cero);g2.setAttribute('luzN',cero);g2.setAttribute('tinte',new T.BufferAttribute(new Float32Array(n*3).map((_,i)=>Math.sqrt(k[i%3]/2)),3));g2.setIndex([...Array(n).keys()]);g2.boundingSphere=new T.Sphere(new T.Vector3(x,y,z),2);return g2}
 /** l: destino. M: interior preparado. estado: mundo del jugador (guarda pos). vecinos: censo. */
-export function interior45(l,M,estado,{censo=[],post,u,hablaCon}={}){
+export function interior45(l,M,estado,{censo=[],post,u,hablaCon,patrimonio,partida}={}){
  const casa=M.nom==='casa',P=M.plano,scene=new T.Scene(),cam=new T.PerspectiveCamera(66,1,.05,60),C=M.comunes,rot=[]
  scene.background=new T.Color(0x05060a);scene.add(...M.plantas)
  const inicio=casa?{x:6.35,z:-1.75,yaw:0,giro:Math.PI}:{x:25.76,z:-1.9,yaw:0,giro:Math.PI}
@@ -68,7 +68,8 @@ export function interior45(l,M,estado,{censo=[],post,u,hablaCon}={}){
  for(const r of M.d.rotulos||[]){const pan=r.panel,W=pan?r.w:Math.min(1.5,Math.max(.5,r.texto.length*.022)),Hh=pan?r.h:W*.16,c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*Hh/W);const x=c.getContext('2d');if(pan){x.fillStyle=r.claro?'#d9d1c0':'#17191b';x.fillRect(0,0,c.width,c.height)}else{x.fillStyle='#1b1a18';x.fillRect(0,0,c.width,c.height);x.strokeStyle='#b08d4e';x.lineWidth=6;x.strokeRect(8,8,c.width-16,c.height-16)}
   x.fillStyle=pan?r.claro?'#26221c':'#efe6d2':'#efe6d2';x.textAlign='center';x.textBaseline='middle';let t=pan?Math.min(120,1500/r.texto.length*1.25):Math.min(64,1500/r.texto.length);x.font=`600 ${t}px Georgia,serif`;x.fillText(r.texto,512,c.height*(pan&&r.sub?.42:.5),960)
   if(r.sub){x.font=`400 ${Math.min(44,t*.5)}px system-ui,sans-serif`;x.globalAlpha=.75;x.fillText(r.sub,512,c.height*.66,960);x.globalAlpha=1}if(pan){x.fillStyle='#b08d4e';x.fillRect(462,c.height*.54,100,4)}
-  const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=4;const m=new T.Mesh(new T.PlaneGeometry(W-(pan?.02:0),Hh-(pan?.02:0)),new T.MeshBasicMaterial({map:tx})),g=r.g*Math.PI/180,sx=Math.sin(g),cy=-Math.cos(g),d=pan?.047:(r.d||0)/2+.012;m.position.set(r.x+sx*d,pan?r.z:r.frente?r.z:r.z-.10,-(r.y+cy*d));m.rotation.y=g;scene.add(m);rot.push(m)}
+  const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=4;const m=new T.Mesh(new T.PlaneGeometry(W-(pan?.02:0),Hh-(pan?.02:0)),new T.MeshBasicMaterial({map:tx})),g=r.g*Math.PI/180,sx=Math.sin(g),cy=-Math.cos(g),d=pan?.047:(r.d||0)/2+.012;m.position.set(r.x+sx*d,pan?r.z:r.frente?r.z:r.z-.10,-(r.y+cy*d));m.rotation.y=g;if(r.atril){m.position.set(r.x,r.z+.010,-r.y+.007);m.rotation.set(-55*Math.PI/180,0,0)}m.material.color.setScalar(pan?.80:.72);scene.add(m);rot.push(m)}
+ const piezas=!casa&&patrimonio?patrimonio({scene,M,estado:partida??(()=>null),mundo:estado,sondea:(M_,x,z,pl,r)=>sondea(M_,x,z,pl,r),nueva}):null
  const personas=gente45({scene,M,P,l,censo,u,p,sondea:(x,z,pl,r)=>sondea(M,x,z,pl,r),nueva,sitios:M.d.sitios,casa,puntos:PUNTOS45[M.nom]})
  // Reflejos: un cubo por estancia, tomado la primera vez que se pisa
  const salas=SALAS45[M.nom],cubo=new T.CubeCamera(.08,40,new T.WebGLCubeRenderTarget(128,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}))
@@ -79,9 +80,11 @@ export function interior45(l,M,estado,{censo=[],post,u,hablaCon}={}){
 
   let r=M.cubos.get(k);if(!r){
    r=new T.WebGLCubeRenderTarget(casa?128:160,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});const q=new T.CubeCamera(.08,40,r),y=s.p*P.alto+1.45;q.position.set((s.x0+s.x1)/2,y,-(s.y0+s.y1)/2);if(s.c)q.position.set(s.c[0],y,-s.c[1])
-   const h=C.hayEntorno.value,tm=renderer.toneMapping,vis=personas.grupo.visible,j=personas.jugador;C.hayEntorno.value=0;personas.grupo.visible=false;const jv=j?.visible;if(j)j.visible=false;renderer.toneMapping=T.NoToneMapping;M.plantas.forEach((g,i)=>g.visible=i===s.p||casa&&s.escalera);q.update(renderer,scene);renderer.toneMapping=tm;C.hayEntorno.value=h;personas.grupo.visible=vis;if(j)j.visible=jv;M.cubos.set(k,r)
+   const pv=piezas?.grupo.visible;if(piezas)piezas.grupo.visible=false
+   const h=C.hayEntorno.value,tm=renderer.toneMapping,vis=personas.grupo.visible,j=personas.jugador;C.hayEntorno.value=0;personas.grupo.visible=false;const jv=j?.visible;if(j)j.visible=false;renderer.toneMapping=T.NoToneMapping;M.plantas.forEach((g,i)=>g.visible=i===s.p||casa&&s.escalera);q.update(renderer,scene);renderer.toneMapping=tm;C.hayEntorno.value=h;personas.grupo.visible=vis;if(piezas)piezas.grupo.visible=pv;if(j)j.visible=jv;M.cubos.set(k,r)
    if(M.cubos.size>26){const [v]=M.cubos.keys();if(v!==k){M.cubos.get(v).dispose();M.cubos.delete(v)}}
   }
+  piezas?.reflejo(renderer,s,r,momento)
   claveA=k;salaA=s;reflejo=r;C.entorno.value=r.texture;C.hayEntorno.value=1;C.cajaMin.value.set(s.x0,s.p*P.alto,-s.y1);C.cajaMax.value.set(s.x1,s.p*P.alto+(s.h??P.techo),-s.y0);C.centro.value.set((s.c?s.c[0]:(s.x0+s.x1)/2),s.p*P.alto+1.45,-(s.c?s.c[1]:(s.y0+s.y1)/2))
  }
  let pitch=.16,dist=2.5,libre=2.5,yC=p.y,exp=2,t=0,mirada=new T.Vector3(),dormido=0,pose=null
@@ -112,7 +115,7 @@ export function interior45(l,M,estado,{censo=[],post,u,hablaCon}={}){
   r=Math.max(.3,r)
   if(r<libre)libre=r;else libre+=Math.min(3.2*dt,(r-libre)*suave(4,dt))
   ojo.set(px+dx*libre,py+dy*libre,pz+dz*libre);cam.position.copy(ojo);cam.lookAt(px-dx*4,py-dy*4,pz-dz*4);cam.aspect=aspect;cam.fov=aspect<1?78:66;cam.updateProjectionMatrix();cam.updateMatrixWorld()
-  J.visible=libre>.62
+  J.visible=libre>.62;piezas?.avanza(cam,q,C.dia.value,C.noche.value)
   sondea(M,lim(q.x,.4,P.ancho-.4),lim(q.z,-P.fondo+.4,-.4),pl,luzJ);personas.iluminaJugador(jugador,luzJ,C.dia.value,C.noche.value)
   const s=donde(q.x,q.z,pl)??donde(ojo.x,ojo.z,pl)??salaA??salas[0];reflejar(renderer,s,momento)
   const m=ambiente(q.x,q.z,pl);C.medio.value+=(m-C.medio.value)*suave(3,dt)
@@ -121,7 +124,7 @@ export function interior45(l,M,estado,{censo=[],post,u,hablaCon}={}){
   const vj=J.visible
   try{if(post)post.pintar(scene,cam,{exp,night:.12*(1-j.luz),metros:12});else renderer.render(scene,cam)}finally{(prev??scene).add(J);J.position.copy(antes);J.rotation.y=giro;J.visible=vis;void vj}
  }
- return {p,l,plano:P,M,pintar,personas,get pose(){return pose},get luz(){return {exp,medio:C.medio.value}},cam,
+ return {p,l,plano:P,M,pintar,personas,piezas,get pose(){return pose},get luz(){return {exp,medio:C.medio.value}},cam,
   get abiertas(){return hojas.filter(h=>Math.abs(h.a)>.12).length},piso(){if(!casa)return p.x>19.2?'baldosa':p.x>6.4?'museo':'madera';if(P.enEsc(p.x,p.z))return 'madera';const s=donde(p.x,p.z,p.planta)?.id;return ['cocina','recibidor','aseo','bano','bano2','lavadero'].includes(s)?'baldosa':(s==='salon'&&p.x>1.4&&p.x<3.4&&-p.z>2.2&&-p.z<4)||(s==='comedor'&&-p.z>6.3&&-p.z<8.6&&p.x>1&&p.x<3.8)?'alfombra':'madera'},
   presentes:()=>personas.presentes(),
   mirar(dx,dy){p.yaw=corto(p.yaw-dx);pitch=lim(pitch+dy,-.45,.95)},acercar(k){dist=lim(dist*k,1.2,4.2)},
@@ -130,6 +133,6 @@ export function interior45(l,M,estado,{censo=[],post,u,hablaCon}={}){
   suelo:(x,z)=>P.pisa(x,z,p.planta),
   mueve(dx,dz){return P.mueve(p,dx,dz,personas.obstaculos())},
   objeto(){return personas.objeto()},
-  destruir(){personas.destruir();for(const o of cantos){o.geometry.dispose();o.material.dispose()}if(umbral){umbral.geometry.dispose();umbral.material.dispose()}for(const g of M.plantas)scene.remove(g);for(const m of rot){m.material.map.dispose();m.material.dispose();m.geometry.dispose()}for(const h of hojas){h.g.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}}}
+  destruir(){personas.destruir();piezas?.destruir();for(const o of cantos){o.geometry.dispose();o.material.dispose()}if(umbral){umbral.geometry.dispose();umbral.material.dispose()}for(const g of M.plantas)scene.remove(g);for(const m of rot){m.material.map.dispose();m.material.dispose();m.geometry.dispose()}for(const h of hojas){h.g.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}}}
 }
 const LUM=new T.Vector3(.2126,.7152,.0722)

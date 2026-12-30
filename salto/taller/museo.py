@@ -1,6 +1,6 @@
 # Museo de la Cofradía: primera propuesta interior (FICTICIA, pendiente de aprobación) dentro de las dos naves contiguas a la vivienda.
 # Envolvente: «talleres» (19,26 m de frente) y «naveBlanca» (9,15 m) de mise41/edificios41.js. X: a lo largo de la fachada, Y: hacia el fondo.
-# No contiene patrimonio: peanas, vitrinas y maniquíes están vacíos y rotulados como espacio reservado. La maqueta sale de city.json.
+# Operación Patrimonio (30-12-2026): arquitectura, altares museográficos y soportes. El patrimonio no se modela aquí: lo coloca patrimonio45/piezas45.js en los anclajes de patrimonio45/colocacion45.mjs. La maqueta sale de city.json.
 from casco import *
 import json,os
 ANCHO,FONDO,ALTO=28.4,26.6,6.
@@ -23,7 +23,7 @@ def vitrina(m,x,y,g,w=1.2,d=.6,h=2.15,base=.85,rot='Orfebrería · espacio reser
         z=base+.02+(h-base-.1)*(i+1)/(estantes+1);o.pon('cristal',en(caja(w-.05,d-.12,.008,.002,1).mueve(0,0,z),x,y,0,g),lm=False)
         for q in(-.25,.25):o.pon('terciopelo',en(caja(.20,.20,.05,.004,1).mueve(q*w,0,z+.009),x,y,0,g),BURD)
     for q in(-.25,.25):o.pon('terciopelo',en(caja(.24,.24,.10,.004,1).mueve(q*w,0,base+.02),x,y,0,g),BURD)
-    o.pon('bombilla',en(caja(w-.12,.03,.006,.002,1).mueve(0,-d/2+.06,h-.094),x,y,0,g),lm=False);a=np.radians(g);o.luz(x+(d/2-.06)*np.sin(a),y-(d/2-.06)*np.cos(a),h-.11,24*w,4000,.05,'A',lx=w-.12,ly=.03,g=g);m.huella(x,y,g,w,d,h);o.rotulos.append(dict(texto=rot,x=round(x,3),y=round(y,3),z=base-.14,g=g,w=w,d=d,frente=True))
+    o.pon('bombilla',en(caja(w-.12,.03,.006,.002,1).mueve(0,-d/2+.06,h-.094),x,y,0,g),lm=False);a=np.radians(g);o.luz(x+(d/2-.06)*np.sin(a),y-(d/2-.06)*np.cos(a),h-.11,24*w,4000,.05,'A',lx=w-.12,ly=.03,g=g);m.huella(x,y,g,w,d,h);rot and o.rotulos.append(dict(texto=rot,x=round(x,3),y=round(y,3),z=base-.14,g=g,w=w,d=d,frente=True))
 def maniqui(m,x,y,g,rot=None):
     o=m.o;o.pon('nogal',en(cil(.22,.05,28),x,y,0,g));o.pon('laton',tubo([(x,y,.05),(x,y,.95)],.012,8));o.pon('lino',en(torno([(.0,.90),(.13,.92),(.165,1.0),(.135,1.17),(.165,1.36),(.175,1.44),(.12,1.52),(.05,1.555),(.048,1.62),(0,1.64)],26),x,y,0,g),HUESO);o.pon('nogal',en(cil(.045,.03,16).mueve(0,0,1.635),x,y,0,g));m.huella(x,y,g,.45,.45,1.6)
 def panel(m,x,y,z,g,w,h,texto,sub='',claro=False):
@@ -63,6 +63,8 @@ def maqueta(m,x,y,w=3.3,d=2.5):
             if L<1e-4 or not all(abs(v[0]-x)<w/2-.02 and abs(v[1]-y)<d/2-.02 for v in(a,b)):continue
             v=(b-a)/L;u=np.array([-v[1],v[0]])*w_/2;o.pon('blanco',P([[*(a-u),zb-.0005],[*(b-u),zb-.0005],[*(b+u),zb-.0005],[*(a+u),zb-.0005]],np.tile([0,0,1.],(4,1)),[[0,1,2],[0,2,3]]),(.42,.40,.37))
     o.pon('cristal',junta([caja(w+.14,.008,.32,.001,1).mueve(x,y+q*(d/2+.07),.80) for q in(-1,1)]+[caja(.008,d+.14,.32,.001,1).mueve(x+q*(w/2+.07),y,.80) for q in(-1,1)]),lm=False);print("maqueta",n,"edificios",locals().get("fallos"));o.rotulos.append(dict(texto='Maqueta de Viveiro',x=round(x,3),y=round(y,3),z=.62,g=0,w=w,d=d+.18,frente=True))
+def atril(m,x,y,t,s):
+    o=m.o;o.pon('metal',cil(.16,.012,24).mueve(x,y,0),NEG);o.pon('metal',tubo([(x,y,.012),(x,y,.96)],.014,10),NEG);p=caja(.62,.02,.30,.003,1).mueve(0,0,-.15).mueve(0,0,0,rx=-55).mueve(x,y,1.02);o.pon('metal',p,NEG);o.tope(x-.2,y-.12,x+.2,y+.12,1.1);o.rotulos.append(dict(texto=t,sub=s,x=round(x,3),y=round(y,3),z=1.02,g=0,w=.60,h=.28,panel=True,atril=True))
 def museo():
     o=Obra();o.rotulos=[];Z=4.25;c=Casco(o,Z);m=c.m;I=.30;L=19.26;X1=ANCHO-I;Y0,Y1=I,FONDO-I;S=6.05
     def nave(x0,y0,x1,y1,zt,mats,tint,huecos={}):                    # sala con techo propio
@@ -84,8 +86,8 @@ def museo():
     c.suelo(a-.32,Y0,X1,rec,'porcelanico',tinte=(.92,.90,.87));techo(a,Y0,X1,rec,Z)
     # mostrador
     mx,my=22.3,6.9;o.pon('nogal',caja(3.4,.62,1.02,.008,2).mueve(mx,my,.04));o.pon('marmol',caja(3.6,.78,.045,.008,2).mueve(mx,my-.04,1.06));o.pon('bombilla',caja(3.3,.012,.014,.002,1).mueve(mx,my-.318,.05),lm=False);m.huella(mx,my,0,3.6,.78,1.1);o.pon('metal',caja(.46,.03,.30,.004,1).mueve(mx-.9,my+.05,1.16),NEG);o.pon('metal',cil(.09,.05,16).mueve(mx-.9,my+.08,1.105),NEG);m.jarron(mx+1.3,my,1.105,.30,(.86,.84,.80),True,3);m.sillon_oficina(mx-.2,my+.85,180,(.16,.16,.17));o.luz(mx,my-.42,.10,10,3000,.02,'A',lx=3.2,ly=.02)
-    panel(m,mx,rec-.09,3.35,0,4.2,1.0,'MUSEO DE LA COFRADÍA','Propuesta interior provisional');banco(m,24.9,3.3,90 if False else 0,1.8);m.planta(27.55,.95,1.9,5);m.planta(19.95,.95,1.7,6)
-    for i,(t,s) in enumerate((('Exposición','Salas 1 a 4'),('Conservación','Acceso restringido'))):panel(m,X1-.01,6.6+i*1.25,2.05,-90,1.0,1.35,t,s,True)
+    panel(m,mx,rec-.09,3.35,0,4.2,1.0,'MUSEO DE LA MISERICORDIA','Distribución provisional, pendiente de aprobación');maqueta(m,25.95,6.35,2.7,2.05);carril(m,24.6,4.6,Z,(25.7,6.2,.9),34,46);carril(m,27.2,4.6,Z,(26.3,6.2,.9),34,46);banco(m,22.3,1.0,180,1.8);m.planta(27.55,.95,1.9,5);m.planta(19.95,.95,1.7,6)
+    for i,(t,s) in enumerate((('Exposición','Tronos · Altares · Hábitos · Enseres'),('Conservación','Acceso restringido'))):panel(m,X1-.01,6.6+i*1.25,2.05,-90,1.0,1.35,t,s,True)
     for u in(20.6,22.3,24.0):m.colgante(u,my-.1,Z,1.75,.17,34,GRAF)
     for x,y in((21.2,2.2),(24.,2.2),(26.8,2.2),(26.8,5.6),(20.6,4.6)):m.foco(x,y,Z,20,110)
     # conservación (sin tareas inventadas: mesas, armarios y luz de trabajo)
@@ -109,65 +111,130 @@ def museo():
         m.o.tope(20.1,y-.42,23.7,y+.42,2.8)
     m.escritorio(26.3,24.9,0,1.7);m.sillon_oficina(26.3,25.6,0,(.16,.16,.17));m.silla(26.0,23.9,180,(.30,.31,.32),'nogal');m.estanteria(X1-.18,21.4,-90,2.6,2.3,.34,4,6,'nogal',13);m.lampara_mesa(25.7,24.95,.756,.42)
     for x,y in((21.9,20.4),(21.9,22.8),(26.2,19.3),(26.2,22.),(26.2,25.)):m.foco(x,y,Z,20,115)
-    # ---------------- nave alta: gran sala de tronos (doble altura), galería de imágenes, bordados y orfebrería
-    g1=6.4;H0,H1=8.6,Y1                                                        # galería izquierda | gran sala
-    nave(g1+.1,Y0,L-.12,H1,S,{'*':'enlucido','b':'piedra'},{'*':TOPO,'b':(1.05,1.03,1.0)},{'d':[(2.52-Y0,5.72-Y0,0,3.0)],'i':[(H1-22.4,H1-19.6,0,3.0),(H1-14.6,H1-11.8,0,3.0),(H1-5.6,H1-2.8,0,3.0)]})
-    c.suelo(g1-.1,Y0,L-.12,H1,'granito',tinte=(1.12,1.09,1.05));c.suelo(L-.12,2.52,a,5.72,'granito',tinte=(1.12,1.09,1.05))
+    # ---------------- nave alta: gran sala de tronos, con el portón azul de la fachada como salida real (5,2 × 4,2 m)
+    g1=6.4;H1=Y1;xc=(g1+L)/2;PX0,PX1=13.3,18.5;NEGRO=(.115,.112,.11);CARB=(.17,.165,.16);ORO=(1,1,1);ROJO=(.42,.045,.055)
+    nave(g1+.1,Y0,L-.12,H1,S,{'*':'enlucido','b':'piedra'},{'*':CARB,'b':(.92,.89,.85)},{'d':[(2.52-Y0,5.72-Y0,0,3.0)],'f':[(PX0-g1-.1,PX1-g1-.1,0,4.2)],'i':[(H1-22.4,H1-19.6,0,3.0),(H1-14.6,H1-11.8,0,3.0),(H1-5.6,H1-2.8,0,3.0)]})
+    c.suelo(g1-.1,Y0,L-.12,H1,'porcelanico',tinte=(.36,.345,.33));c.suelo(L-.12,2.52,a,5.72,'granito',tinte=(.80,.78,.75))
     for y0,y1 in((2.8,5.6),(11.8,14.6),(19.6,22.4)):
         for e,n in((y0,1),(y1,-1)):o.pon('piedra',P_([(g1-.1,e,0),(g1+.1,e,0),(g1+.1,e,3.0),(g1-.1,e,3.0)],(0,n,0)))
         o.pon('piedra',P_([(g1-.1,y0,3.0),(g1+.1,y0,3.0),(g1+.1,y1,3.0),(g1-.1,y1,3.0)],(0,0,-1)))
+        # cerco de piedra y filo dorado alrededor del paso
+        for q,e in((-1,y0),(1,y1)):o.pon('piedra',caja(.07,.22,3.22,.006,1).mueve(g1+.135,e+q*.11,0),(.95,.92,.88));o.pon('laton',caja(.012,.014,3.24,.002,1).mueve(g1+.176,e+q*.225,0))
+        o.pon('piedra',caja(.07,y1-y0,.22,.006,1).mueve(g1+.135,(y0+y1)/2,3.0),(.95,.92,.88));o.pon('laton',caja(.012,y1-y0+.46,.014,.002,1).mueve(g1+.176,(y0+y1)/2,3.225))
     for u0,u1 in((Y0,2.8),(5.6,11.8),(14.6,19.6),(22.4,Y1)):muro(g1-.1,u0,g1+.1,u1)
     for y0,y1 in((2.8,5.6),(11.8,14.6),(19.6,22.4)):muro(g1-.1,y0,g1+.1,y1,3.0)
     for e,n in((2.52,1),(5.72,-1)):o.pon('piedra',P_([(L-.12,e,0),(a,e,0),(a,e,3.0),(L-.12,e,3.0)],(0,n,0)))
     o.pon('piedra',P_([(L-.12,2.52,3.0),(a,2.52,3.0),(a,5.72,3.0),(L-.12,5.72,3.0)],(0,0,-1)))
-    # techo con cerchas de madera y lucernario corrido entre las dos naves de cubierta
-    techo(g1+.1,Y0,L-.12,H1,S+.35,(.48,.46,.44))
-    for (p,q,n) in(((g1+.1,Y0),(L-.12,Y0),(0,1,0)),((L-.12,H1),(g1+.1,H1),(0,-1,0)),((g1+.1,H1),(g1+.1,Y0),(1,0,0)),((L-.12,Y0),(L-.12,H1),(-1,0,0))):o.pon('enlucido',P_([(*p,S),(*q,S),(*q,S+.35),(*p,S+.35)],n),(.30,.29,.28))
-    xc=(g1+L)/2
-    for i in range(9):
-        y=1.9+i*2.9;o.pon('roble',caja(L-g1-.22,.18,.34,.010,1).mueve(xc,y,S-.02),(.72,.68,.64),veta=0)
-    for u in(9.2,12.8,16.4):o.pon('metal',caja(.05,H1-Y0-.6,.05,.003,1).mueve(u,(Y0+H1)/2,S-.16),NEG)
-    o.pon('bombilla',caja(.10,H1-Y0-2,.03,.004,1).mueve(g1+.45,(Y0+H1)/2,S-.10),lm=False);o.pon('bombilla',caja(.10,H1-Y0-2,.03,.004,1).mueve(L-.47,(Y0+H1)/2,S-.10),lm=False)
-    for u in(g1+.45,L-.47):
-        for y in(5.,11.,17.,23.):o.luz(u,y,S-.14,95,3500,.05,'A',lx=.12,ly=5.5)
-    # peanas para tronos: vacías
+    # portón de tronos visto por dentro: cuatro hojas de chapa azul, como en la fachada, con bastidor negro
+    for i in range(4):
+        w=(PX1-PX0)/4;u=PX0+w*(i+.5);o.pon('blanco',caja(w-.03,.05,4.14,.004,1).mueve(u,.13,.02),(.12,.25,.42))
+        for k in range(6):o.pon('blanco',caja(.030,.03,4.06,.004,1).mueve(u-w/2+w*(k+.5)/6,.165,.05),(.105,.22,.38))
+        for z in(.35,2.05,3.85):o.pon('metal',caja(w-.05,.035,.09,.004,1).mueve(u,.185,z),NEG)
+    for q,x in((-1,PX0),(1,PX1)):o.pon('metal',caja(.10,.30,4.2,.005,1).mueve(x+q*-.05,.15,0),NEG)
+    o.pon('metal',caja(PX1-PX0,.30,.10,.005,1).mueve((PX0+PX1)/2,.15,4.11),NEG);o.pon('laton',tubo([(15.80,.235,.95),(15.80,.235,1.45)],.014,10));o.pon('laton',tubo([(16.00,.235,.95),(16.00,.235,1.45)],.014,10))
+    for x in(PX0,PX1):o.pon('granito',cuadro((x,0,0),(x,Y0,0),(x,Y0,4.2),(x,0,4.2)) if x==PX0 else cuadro((x,Y0,0),(x,0,0),(x,0,4.2),(x,Y0,4.2)),(.3,.3,.3))
+    # techo negro con cerchas de madera oscura
+    techo(g1+.1,Y0,L-.12,H1,S+.35,(.16,.155,.15))
+    for (p,q,n) in(((g1+.1,Y0),(L-.12,Y0),(0,1,0)),((L-.12,H1),(g1+.1,H1),(0,-1,0)),((g1+.1,H1),(g1+.1,Y0),(1,0,0)),((L-.12,Y0),(L-.12,H1),(-1,0,0))):o.pon('enlucido',P_([(*p,S),(*q,S),(*q,S+.35),(*p,S+.35)],n),(.13,.125,.12))
+    for i in range(9):o.pon('nogal',caja(L-g1-.22,.18,.34,.010,1).mueve(xc,1.9+i*2.9,S-.02),(.62,.55,.50),veta=0)
+    for u in(9.0,12.8,16.6):o.pon('metal',caja(.05,H1-Y0-.6,.05,.003,1).mueve(u,(Y0+H1)/2,S-.16),NEG)
+    # zócalo alto de listones de nogal en los dos costados y luz rasante escondida detrás
+    def listones(y0,y1,x,s,h=3.0):
+        o.pon('nogal',caja(.02,y1-y0,h,.002,1).mueve(x+s*.012,(y0+y1)/2,0),(.40,.36,.33),veta=2)
+        n=int((y1-y0)/.12)
+        for k in range(n):o.pon('nogal',caja(.045,.065,h,.004,1).mueve(x+s*.045,y0+(k+.5)*(y1-y0)/n,0),(.70,.62,.56),veta=2)
+        o.pon('laton',caja(.05,y1-y0,.02,.002,1).mueve(x+s*.045,(y0+y1)/2,h))
+    for y0,y1 in((6.1,11.3),(15.1,19.1),(22.9,Y1)):listones(y0,y1,g1+.1,1)
+    for u in(g1+.32,L-.34):
+        o.pon('bombilla',caja(.05,H1-Y0-2,.02,.003,1).mueve(u,(Y0+H1)/2,S-.10),lm=False)
+        for y in(5.,11.,17.,23.):o.luz(u,y,S-.14,58,3200,.05,'A',lx=.10,ly=5.5)
+    # cabecera: piedra entre dos colgaduras de terciopelo rojo
+    def colgadura(x,y,w,h,g=0,amp=.045,k=9):
+        n=k*8;f=lambda u,v:((u-.5)*w,-(.055+amp*np.sin(u*2*np.pi*k)*(1-.25*v)+.012*np.sin(u*17+v*5)),h*v);p=rejilla(f,n,8,doble=True);o.pon('terciopelo',en(p,x,y,0,g),ROJO,veta=2);o.pon('laton',en(tubo([(-w/2-.08,-.06,h+.02),(w/2+.08,-.06,h+.02)],.018,10),x,y,0,g))
+        for q in(-1,1):o.pon('laton',en(cil(.034,.05,14).mueve(q*(w/2+.10),-.06,h-.005),x,y,0,g))
+    for x in(8.3,17.4):colgadura(x,H1,2.6,5.0)
+    # sitio de los dos tronos: losa negra enrasada con filete dorado, sin escalón, para que puedan salir rodando o a hombros hacia el portón
+    for x,lw,ld,y in((15.9,3.3,7.4,12.1),(9.75,2.9,6.6,11.7)):
+        o.pon('marmol',cuadro((x-lw/2,y-ld/2,.004),(x+lw/2,y-ld/2,.004),(x+lw/2,y+ld/2,.004),(x-lw/2,y+ld/2,.004)),(.13,.125,.12),desvio=False)
+        for q in(-1,1):o.pon('laton',caja(.02,ld,.006,.001,1).mueve(x+q*lw/2,y,.002));o.pon('laton',caja(lw+.02,.02,.006,.001,1).mueve(x,y+q*ld/2,.002))
+        o.oculto=getattr(o,'oculto',[])
+    # sombra de los tronos en el horneado: volúmenes que no se exportan
+    for x,y,w,d,z0,z1 in((15.9,12.1,2.3,4.3,.42,1.25),(9.75,11.7,2.0,2.9,.22,.72)):o.pon('oculto',caja(w,d,z1-z0,.01,1).mueve(x,y,z0),(.55,.42,.22) if x>12 else (.6,.6,.6),lm=False)
+    for x,ps in((15.9,(-.9,-.3,.3,.9)),(9.75,(-.99,-.33,.33,.99))):
+        for p in ps:o.pon('oculto',caja(.12,6.2 if x>12 else 5.6,.2,.01,1).mueve(x+p,12.1 if x>12 else 11.7,.02),(.1,.1,.1),lm=False)
+    o.pon('oculto',caja(1.5,1.5,1.6,.01,1).mueve(15.9,12.1,1.25),(.25,.2,.15),lm=False)
     zl=S-.18
-    for y,t in((9.2,'Trono procesional · espacio reservado 1'),(15.6,'Trono procesional · espacio reservado 2'),(22.0,'Trono procesional · espacio reservado 3')):
-        peana(m,xc,y,5.2,3.0,.42,0,t,False)
-        for sx in(-1.9,0,1.9):
-            for sy in(-1,1):carril(m,xc+sx,y+sy*3.0,zl,(xc+sx*.8,y,.9),62,42)
-        for q in(-1,1):                                                          # catenaria: postes y cordón
-            P0=[(xc-3.3,y+q*2.15),(xc-1.1,y+q*2.15),(xc+1.1,y+q*2.15),(xc+3.3,y+q*2.15)]
-            for p in P0:o.pon('laton',torno([(0,0),(.13,0),(.13,.012),(.03,.03),(.016,.05),(.016,.88),(.03,.90),(.028,.95),(0,.97)],20).mueve(*p,0));o.tope(p[0]-.08,p[1]-.08,p[0]+.08,p[1]+.08,1.)
-            for p,r in zip(P0,P0[1:]):o.pon('terciopelo',tubo([(p[0]+(r[0]-p[0])*k,p[1],.86-.16*np.sin(np.pi*k)) for k in np.linspace(0,1,13)],.018,8),BURD);o.tope(p[0],p[1]-.04,r[0],p[1]+.04,.9)
-    maqueta(m,xc,3.75);[carril(m,xc+sx,1.2,zl,(xc+sx*.7,3.75,.9),60,46) for sx in(-1.4,0,1.4)];[carril(m,xc+sx,6.3,zl,(xc+sx*.7,3.75,.9),46,46) for sx in(-1,1)]
-    for y in(9.2,15.6,22.0):panel(m,L-.13,y,2.3,-90,1.5,1.2,{9.2:'La sala de tronos',15.6:'Llevar un trono',22.0:'Cuidar el patrimonio'}[y],'Texto pendiente de la Cofradía');carril(m,L-1.9,y,zl,(L-.13,y,1.8),30,34)
-    for y in(12.4,18.8):banco(m,8.2,y,90,1.8)
-    # galería: tres salas de 6 m
+    for x,y in((15.9,12.1),(9.75,11.7)):
+        for sy in(-3.4,0,3.4):
+            for q in(-1,1):carril(m,x+q*2.0,y+sy,zl,(x,y+sy*.45,1.0),66,38)
+        carril(m,x,y-5.2,zl,(x,y-1.2,1.3),80,30)
+    # catenaria: postes de latón y cordón de terciopelo. Los de delante son móviles; por ahí sale el trono
+    def catenaria(P0):
+        for p in P0:o.pon('laton',torno([(0,0),(.13,0),(.13,.012),(.03,.03),(.016,.05),(.016,.88),(.03,.90),(.028,.95),(0,.97)],20).mueve(*p,0));o.tope(p[0]-.08,p[1]-.08,p[0]+.08,p[1]+.08,1.)
+        for p,r in zip(P0,P0[1:]):o.pon('terciopelo',tubo([(p[0]+(r[0]-p[0])*k,p[1]+(r[1]-p[1])*k,.86-.16*np.sin(np.pi*k)) for k in np.linspace(0,1,13)],.018,8),ROJO)
+    for x,y,w,d in((15.9,12.1,2.0,3.95),(9.75,11.7,1.75,3.55)):
+        catenaria([(x-w,y+d),(x-w,y+d/3),(x-w,y-d/3),(x-w,y-d),(x,y-d),(x+w,y-d),(x+w,y-d/3),(x+w,y+d/3),(x+w,y+d),(x,y+d),(x-w,y+d)]);o.tope(x-w,y-d,x+w,y+d,1.3)
+    for x,t,s,y in((15.9,'Trono del Santísimo Ecce-Homo','Sin la imagen: el titular está en la Capilla',7.75),(9.75,'Trono de Nuestra Señora de la Clemencia','Sin las imágenes: la titular está en la Capilla',7.75)):atril(m,x,y,t,s)
+    # muro cronológico: solo hechos con fuente en el catálogo del Museo Digital de la Cofradía (patrimonio45/historia45.mjs)
+    o.pon('blanco',caja(.05,18.6,2.35,.004,1).mueve(L-.145,16.4,.75),NEGRO);o.pon('laton',caja(.012,18.6,.018,.002,1).mueve(L-.176,16.4,1.35))
+    for y in np.arange(8.3,25.5,2.1):o.pon('laton',cil(.032,.012,18).mueve(0,0,0,ry=-90).mueve(L-.176,y,1.359));carril(m,L-1.5,y,zl,(L-.15,y,1.7),30,36)
+    for y in(9.4,16.4,23.4):pass
+    for y in(18.6,):banco(m,12.8,y,0,2.2)
+    # reserva del trono antiguo: suelo libre. El rectángulo ajustable lo dibuja el juego; aquí solo la luz, más baja
+    for q in(-1,1):carril(m,12.8+q*2.2,20.6,zl,(12.8+q*1.0,22.6,0),40,46)
+    atril(m,12.8,20.0,'Trono antiguo','Espacio reservado. Vacío hasta tener fotografías y medidas')
+    # ---------------- galería: altares, hábitos y enseres
     G=4.0;c.zt=G;s1,s2=8.8,17.2
-    for y0,y1,t,hu in((Y0,s1-.08,(.40,.41,.43),{'d':[(2.8-Y0,5.6-Y0,0,3.0)],'b':[(g1-.1-4.2,g1-.1-2.6,0,2.6)]}),(s1+.08,s2-.08,(.46,.17,.17),{'d':[(11.8-s1-.08,14.6-s1-.08,0,3.0)],'f':[(2.6-I,4.2-I,0,2.6)],'b':[(g1-.1-4.2,g1-.1-2.6,0,2.6)]}),(s2+.08,Y1,(.33,.38,.41),{'d':[(19.6-s2-.08,22.4-s2-.08,0,3.0)],'f':[(2.6-I,4.2-I,0,2.6)]})):
-        nave(I,y0,g1-.1,y1,G,{'*':'enlucido'},{'*':t},hu);techo(I,y0,g1-.1,y1,G,(.62,.61,.59));c.suelo(I,y0,g1-.1,y1,'roble_suelo',tinte=(.92,.88,.84))
-        for u in(I+.16,g1-.26):o.pon('bombilla',caja(.05,y1-y0-1.2,.02,.002,1).mueve(u,(y0+y1)/2,G-.10),lm=False);o.luz(u+(.06 if u<3 else -.06),(y0+y1)/2,G-.16,34,3600,.05,'A',lx=.08,ly=y1-y0-1.4)
+    for y0,y1,t,hu in((Y0,s1-.08,(.20,.195,.19),{'d':[(2.8-Y0,5.6-Y0,0,3.0)],'b':[(g1-.1-4.2,g1-.1-2.6,0,2.6)]}),(s1+.08,s2-.08,(.26,.050,.055),{'d':[(11.8-s1-.08,14.6-s1-.08,0,3.0)],'f':[(2.6-I,4.2-I,0,2.6)],'b':[(g1-.1-4.2,g1-.1-2.6,0,2.6)]}),(s2+.08,Y1,(.15,.147,.143),{'d':[(19.6-s2-.08,22.4-s2-.08,0,3.0)],'f':[(2.6-I,4.2-I,0,2.6)]})):
+        nave(I,y0,g1-.1,y1,G,{'*':'enlucido'},{'*':t},hu);techo(I,y0,g1-.1,y1,G,(.20,.195,.19));c.suelo(I,y0,g1-.1,y1,'roble_suelo',tinte=(.52,.46,.41))
+        for u in(I+.16,g1-.26):o.pon('bombilla',caja(.03,y1-y0-1.2,.016,.002,1).mueve(u,(y0+y1)/2,G-.10),lm=False);o.luz(u+(.06 if u<3 else -.06),(y0+y1)/2,G-.16,26,3100,.05,'A',lx=.08,ly=y1-y0-1.4)
     for y in(s1,s2):
         muro(I,y-.08,2.6,y+.08);muro(4.2,y-.08,g1-.1,y+.08);c.suelo(2.6,y-.08,4.2,y+.08,'granito')
         for e,n in((2.6,1),(4.2,-1)):o.pon('piedra',P_([(e,y-.08,0),(e,y+.08,0),(e,y+.08,2.6),(e,y-.08,2.6)],(n,0,0)))
         o.pon('piedra',P_([(2.6,y-.08,2.6),(4.2,y-.08,2.6),(4.2,y+.08,2.6),(2.6,y+.08,2.6)],(0,0,-1)))
-    # sala 1: imágenes (hornacinas con peana vacía)
-    for i,y in enumerate((2.1,4.5,6.9)):
-        peana(m,.95,y,.9,.9,1.05,90,'Imagen · espacio reservado %d'%(i+1),False);o.pon('blanco',caja(.05,1.5,3.1,.004,1).mueve(I+.03,y,.25),(.10,.105,.115));carril(m,3.0,y,G,(.95,y,1.7),46,34)
-        for q in(-1,1):o.pon('laton',caja(.03,.018,3.1,.003,1).mueve(I+.06,y+q*.75,.25))
-    banco(m,3.9,7.4,90 if False else 0,1.6);panel(m,3.4,Y0+.0,2.3,180,1.6,1.2,'Imágenes','Colección pendiente de incorporar');carril(m,3.4,2.2,G,(3.4,Y0,1.8),24,34)
-    # sala 2: hábitos y bordados
-    for i,y in enumerate((10.2,11.7,13.2,14.7)):maniqui(m,.95,y,90);carril(m,2.7,y,G,(.95,y,1.3),34,32)
-    o.pon('granito',caja(1.15,6.2,.14,.008,1).mueve(.95,12.45,0),(.5,.48,.46));o.rotulos.append(dict(texto='Hábitos y bordados · espacio reservado',x=1.53,y=12.45,z=.02,g=90,w=3,d=0,frente=True))
-    vitrina(m,3.4,16.6,0,2.2,.62,2.3,.75,'Bordados · espacio reservado',0);vitrina(m,5.75,10.1,-90,1.5,.62,2.3,.75,'Estandartes · espacio reservado',0);banco(m,3.6,12.9,90,1.8)
-    # sala 3: orfebrería
-    for y in(18.9,21.0,23.1,25.0):vitrina(m,.78,y,90,1.5,.62)
-    vitrina(m,3.3,23.6,0,1.2,.9,2.15,.85);vitrina(m,3.3,20.6,0,1.2,.9,2.15,.85);panel(m,5.0,Y1,2.3,0,1.4,1.1,'Orfebrería','Colección pendiente de incorporar')
-    for y in(18.9,22.2,25.2):carril(m,4.6,y,G,(3.3,y,.4),26,60)
-    for y in(4.5,13.0,21.5):carril(m,3.4,y,G,(3.4,y+.6,0),22,80)
+    # sala 1: dos altares museográficos (propuesta nueva, no copia de ningún altar real)
+    def altar(y,t,s):
+        x=I;K=lambda mat,p,tin=(1,1,1),**k:o.pon(mat,en(p,x,y,0,90),tin,**k)      # en local: +y hacia el muro, x a lo largo del muro
+        MAD=(.55,.49,.44);W=2.9
+        K('piedra',caja(W+.5,1.75,.15,.012,2).mueve(0,-.875,0),(.92,.89,.85));K('piedra',caja(W+.1,1.35,.15,.012,2).mueve(0,-.675,.15),(.92,.89,.85))
+        # cuerpo de madera oscura: dos pilastras cajeadas, entablamento y frontón recto
+        for q in(-1,1):
+            K('nogal',caja(.36,.34,.26,.010,2).mueve(q*1.18,-.18,.30),MAD);K('nogal',caja(.30,.28,2.52,.008,2).mueve(q*1.18,-.16,.56),MAD,veta=2);K('nogal',caja(.38,.36,.12,.012,2).mueve(q*1.18,-.18,3.08),MAD)
+            for e in(-1,1):K('laton',caja(.012,.012,2.2,.002,1).mueve(q*1.18+e*.095,-.305,.72))
+            for z in(.72,2.92):K('laton',caja(.20,.012,.012,.002,1).mueve(q*1.18,-.305,z))
+        K('nogal',caja(2.86,.40,.10,.012,2).mueve(0,-.20,3.20),MAD);K('nogal',caja(2.70,.30,.22,.008,2).mueve(0,-.16,3.30),MAD);K('nogal',caja(3.00,.48,.10,.016,2).mueve(0,-.24,3.52),MAD);K('laton',caja(2.72,.012,.018,.002,1).mueve(0,-.316,3.32));K('laton',caja(2.72,.012,.018,.002,1).mueve(0,-.316,3.49))
+        # fondo de terciopelo capitoné liso y arco dorado
+        K('terciopelo',caja(2.06,.04,2.64,.004,1).mueve(0,-.03,.56),ROJO)
+        ar=[(-.92,-.07,.62),(-.92,-.07,2.15)]+[(-.92*np.cos(k),-.07,2.15+.92*np.sin(k)) for k in np.linspace(0,np.pi,25)][1:-1]+[(.92,-.07,2.15),(.92,-.07,.62)];K('laton',tubo(ar,.016,10))
+        # mesa de altar y pedestal de la imagen
+        K('marmol',caja(2.06,.62,.05,.008,2).mueve(0,-.42,1.02),(.95,.92,.88));K('nogal',caja(1.90,.52,.72,.008,2).mueve(0,-.42,.30),MAD);K('terciopelo',caja(1.50,.012,.56,.003,1).mueve(0,-.686,.38),ROJO)
+        for z in(.38,.94):K('laton',caja(1.52,.012,.014,.002,1).mueve(0,-.692,z-.007))
+        for q in(-1,1):K('laton',caja(.014,.012,.57,.002,1).mueve(q*.757,-.692,.38))
+        K('nogal',caja(.86,.60,.10,.014,2).mueve(0,-.40,1.07),MAD);K('laton',caja(.87,.61,.012,.002,1).mueve(0,-.40,1.09))
+        o.tope(I,y-1.7,I+1.75,y+1.7,1.2);carril(m,3.0,y-1.0,G,(I+.4,y,2.0),50,34);carril(m,3.0,y+1.0,G,(I+.4,y,2.0),50,34);carril(m,2.6,y,G,(I+.5,y,.8),22,40)
+        o.rotulos.append(dict(texto=t,x=I+.70,y=y,z=.33,g=90,w=1.5,d=0,frente=True));panel(m,I,y+(1.95 if y<4 else -1.95),1.95,90,.62,.95,t.split(' ')[-1] if len(t)<12 else ' '.join(t.split(' ')[1:]),s)
+    altar(2.45,'Santa María Magdalena','Imagen pendiente de aprobación');altar(6.65,'San Juan Evangelista','Imagen pendiente de aprobación')
+    banco(m,4.3,7.6,0,1.6)
+    # sala 2: hábitos de nazareno a la izquierda y mujeres del cortejo a la derecha, sobre tarimas negras
+    def tarima(x,y,w,d,h=.16):o.pon('nogal',caja(w,d,h-.02,.008,1).mueve(x,y,0),(.30,.27,.25));o.pon('terciopelo',caja(w-.05,d-.05,.02,.004,1).mueve(x,y,h-.02),(.11,.105,.10));o.pon('laton',caja(w+.01,d+.01,.012,.002,1).mueve(x,y,h-.045));o.tope(x-w/2,y-d/2,x+w/2,y+d/2,1.2)
+    tarima(1.05,13.0,1.35,7.4)
+    for y in(10.0,11.75,13.0,14.25,16.0):carril(m,3.1,y,G,(1.0,y,1.35),44,32)
+    for y in(10.875,12.4,13.6,15.125):o.pon('oculto',caja(.45,.45,1.6,.01,1).mueve(1.05,y,.16),(.08,.05,.05),lm=False)
+    tarima(5.55,10.2,1.2,2.5);tarima(5.55,16.0,1.2,1.9)
+    for y in(9.6,10.8,16.0):carril(m,3.7,y,G,(5.5,y,1.35),40,32);o.pon('oculto',caja(.42,.36,1.5,.01,1).mueve(5.55,y,.16),(.05,.05,.05),lm=False)
+    o.rotulos.append(dict(texto='Hábitos de la Cofradía',x=1.735,y=13.0,z=.045,g=90,w=2.2,d=0,frente=True));o.rotulos.append(dict(texto='Mujeres del cortejo',x=4.94,y=10.2,z=.045,g=-90,w=1.6,d=0,frente=True));o.rotulos.append(dict(texto='Mantilla · propuesta',x=4.94,y=16.0,z=.045,g=-90,w=1.6,d=0,frente=True))
+    banco(m,3.3,13.0,90,1.8)
+    # sala 3: enseres. Corona en vitrina exenta; Cruz de Guía y faroles sobre peana mural; vitrinas de piezas del hábito
+    vitrina(m,3.3,21.6,0,1.15,1.15,2.25,.95,None,0)
+    for q in(-1,1):carril(m,3.3+q*1.5,20.2,G,(3.3,21.6,1.35),46,28)
+    carril(m,3.3,23.4,G,(3.3,21.6,1.35),40,28)
+    tarima(3.2,25.55,4.6,1.1);o.pon('terciopelo',caja(4.4,.03,3.5,.004,1).mueve(3.2,Y1-.02,.2),ROJO);[o.pon('laton',caja(.02,.02,3.5,.002,1).mueve(3.2+q*2.2,Y1-.05,.2)) for q in(-1,1)]
+    for x in(1.7,3.2,4.7):carril(m,x,23.4,G,(x,25.7,1.9),44,30)
+    vitrina(m,.70,19.0,90,1.6,.62,2.15,.85,None,0);vitrina(m,.70,22.6,90,1.6,.62,2.15,.85,None,0)
+    o.rotulos.append(dict(texto='Corona de la Clemencia',x=3.3,y=21.6-.575,z=.70,g=0,w=1.1,d=0,frente=True));o.rotulos.append(dict(texto='Hachón, medalla y escudo',x=1.01,y=19.0,z=.62,g=90,w=1.4,d=0,frente=True));o.rotulos.append(dict(texto='Capirote y cíngulo',x=1.01,y=22.6,z=.62,g=90,w=1.4,d=0,frente=True));o.rotulos.append(dict(texto='Cruz de Guía y faroles',x=3.2,y=24.99,z=.045,g=0,w=2.0,d=0,frente=True))
+    for y in(4.5,13.0,19.0):carril(m,3.4,y,G,(3.4,y+.6,0),18,80)
     return o
 from casa import P_
-VISTAS=[('recepcion',0,(26.6,1.0,1.65),(21.0,8.4,1.4),85),('gran_sala',0,(18.2,1.4,1.7),(10.5,16,1.3),85),('gran_sala2',0,(7.4,25.4,1.7),(15,8,1.2),85),('imagenes',0,(5.8,1.2,1.65),(1.0,6.2,1.4),85),('habitos',0,(5.4,16.2,1.65),(1.2,10.8,1.2),85),('orfebreria',0,(5.6,18.0,1.65),(1.4,24.2,1.2),85),('conservacion',0,(27.6,16.6,1.65),(21,10.6,1.1),85),('almacen',0,(27.6,18.2,1.65),(21.5,24.5,1.2),85)]
+VISTAS=[('recepcion',0,(26.6,1.0,1.65),(21.0,8.4,1.4),85),('gran_sala',0,(18.4,1.3,1.8),(11.5,14,1.2),88),('gran_sala2',0,(7.4,25.4,1.8),(15,9,1.2),88),('porton',0,(12.8,17.5,1.8),(15.9,.3,1.9),85),('altares',0,(5.9,1.0,1.65),(.6,5.6,1.7),88),('habitos',0,(5.0,16.9,1.7),(1.6,10.8,1.1),88),('enseres',0,(5.8,18.0,1.65),(1.8,24.6,1.3),88)]
 if __name__=='__main__':
     o=museo();t=o.total();print('triángulos',sum(t.values()),'materiales',len(t),'muros',len(o.muros),'topes',len(o.topes),'sitios',len(o.sitios),'luces',len(o.luces),'rótulos',len(o.rotulos))

@@ -85,7 +85,7 @@ for (p,cl),g in PZ.items():
             v=np.arange(len(V));f=F
             if cl=='vert':q['D']=LV[p,'dia'][vo:vo+len(V)].astype('f4');q['E']=LV[p,'noche'][vo:vo+len(V)].astype('f4')
         lo+=n;vo+=len(V)
-        if mt=='sonda':continue
+        if mt in('sonda','oculto'):continue
         d=dict(planta=p,mat=mt,luz=cl,nv=len(v),ni=f.size,P=mete((V[v]+[0,0,p*alto])[:,[0,2,1]].astype('f4')*np.array([1,1,-1],'f4')),N=mete((N[v][:,[0,2,1]]*[1,1,-1]).astype('f4')),U=mete(U[v].astype('f4')),C=mete(C[v].astype('f4')),I=mete(f.astype('u4')))
         for k,a in q.items():d[k]=mete(a)
         pr.append(d)
