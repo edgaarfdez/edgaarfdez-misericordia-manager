@@ -6,7 +6,8 @@ import {peatonal,superficie} from './suelo3612.mjs'
 import {sentido,calzada,PASO44} from './cruce3611.mjs'
 import {iniciales,rutina} from './necesidades3611.mjs'
 import {personalidad,anotar,encuentro,vinculo} from './relaciones3611.mjs'
-import {preparar,ocupar} from './propiedades3611.mjs'
+import {preparar,ocupar,domicilio} from './propiedades3611.mjs'
+import {enCasa45} from './salto/interior/familia45.mjs'
 // Un segundo de marcha equivale a un minuto de calendario, como en la procesión.
 // Los domicilios y empleos son destinos de simulación asociados a nodos transitables.
 // Ningún plan ni identificador depende de la posición de cámara.
@@ -290,7 +291,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
  function decidir(n,j,vial){
   const q=nodos.get(n.nodo),h=j.hora,i=n.id,b=gente[n.pareja-1]
   const localAbierto=portales.filter(p=>p.q.grupo===q.grupo&&p.tipo!==n.ultimo&&colas[p.i]<2&&n.ia.saldo>=(precio[p.tipo]??0)&&abierto(p.tipo,j)&&dist(q,p.q)<220&&tiempo-n.visita>130)
-  if(descanso(n,j,vial)&&n.hogar){
+  if((descanso(n,j,vial)||n.familiar45&&enCasa45(n.familiar45,h,j.festivo,j.lluvia))&&n.hogar){
    if(q.id!==n.casa)return viaje(n,nodos.get(n.casa),'casa')
    n.fase='portal';return
   }
@@ -305,8 +306,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
    if(a&&dist(q,a)<230)return viaje(n,a,'evento')
   }
   if((n.jornada==null||n.jornada!==j.fecha?.getTime())&&!j.festivo&&h>=n.turno/60&&h<11&&n.edad<66&&n.rol!=='turista'&&n.centro!==q.id&&(!j.verano||n.edad>=19)&&n.actividad!=='laboral'&&n.actividad!=='estudio')return viaje(n,nodos.get(n.centro),n.edad<19?'estudio':'laboral')
-  if(n.invitacion&&n.invitacion>tiempo&&porId.has(n.anfitrion)){
-   n.invitacion=0
+  if(n.invitacion>tiempo&&porId.has(n.anfitrion)&&n.actividad!=='visita'){
    return viaje(n,porId.get(n.anfitrion).q,'visita')
   }
   if(n.hogar&&!n.conductor&&q.id!==n.casa&&!(n.domestico>tiempo)&&Math.min(n.necesidades.Energía,n.necesidades.Higiene,n.necesidades.Saciedad)<26){
@@ -324,8 +324,8 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
    }
   }
   if(h>15&&h<19&&!(n.proximaVisita>tiempo)&&n.amigos.length){
-   const amigo=n.amigos.map(id=>gente[id-1]).find(a=>a?.dentro==='casa'&&a.hogar!==n.hogar&&dist(q,a.a.punto)<90)
-   if(amigo&&porId.get(amigo.hogar)?.q.grupo===q.grupo){n.anfitrion=amigo.hogar;n.proximaVisita=tiempo+380;return viaje(n,porId.get(n.anfitrion).q,'visita')}
+   const amigo=n.amigos.map(id=>gente[id-1]).find(a=>a?.dentro==='casa'&&a.edad>=18&&n.edad>=18&&a.hogar!==n.hogar&&(a.relaciones[n.id]?.valor??0)>=32&&dist(q,a.a.punto)<90)
+   if(amigo&&porId.get(amigo.hogar)?.q.grupo===q.grupo){n.anfitrion=amigo.hogar;n.invitacion=tiempo+120;n.proximaVisita=tiempo+380;return viaje(n,porId.get(n.anfitrion).q,'visita')}
   }
   const acto=localAbierto.find(p=>j.agenda?.some(a=>a.activa&&a.sitio===p.tipo))
   if(acto&&i%3)return visitar(n,acto.i)
@@ -390,6 +390,12 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
   n.fase='libre'
   if(n.actividad==='casa'){n.fase='portal';return}
   if(!n.conductor&&(n.actividad==='visita'||['laboral','estudio'].includes(n.actividad)&&n.trabajo)){
+   if(n.actividad==='visita'&&(!(n.invitacion>tiempo)||!porId.has(n.anfitrion))){
+    n.invitacion=0;n.estado='Invitación caducada';evento(n,'cambio',n.estado);return
+   }
+   if(n.actividad!=='visita'&&(j.festivo||j.min>=(n.edad<19?820:940)+n.id%65)){
+    n.estado='Fin del turno';n.jornada=j.fecha?.getTime();evento(n,'cambio',n.estado);return
+   }
    n.acceso=n.actividad==='visita'?n.anfitrion:n.trabajo
    n.fase='portal';return
   }
@@ -419,7 +425,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
   const pos=n.a.punto
   const salida=n.fase==='salida',dest=salida?p.q:p.dest
   if(n.fase==='cola'){
-   if(p.usuario!==null){
+   if(p.usuario!==null||gente.some(b=>b.dentro===p.tipo&&b.puerta===p.i&&b.espera<=0)){
     n.inicioCola??=tiempo
     if(tiempo-n.inicioCola>2+4*n.ia.paciencia){
      experiencia(n,p.q.id,-33,tiempo);evento(n,'cola','espera agotada')
@@ -455,7 +461,11 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
    }
    return
   }
-  if(!salida&&cederAcceso(n,dest,dt*1.08)){n.v=0;return}
+  if(!salida&&cederAcceso(n,dest,dt*1.08)){
+   n.v=0
+   if((n.cola36||0)>4){n.fase='salida';n.estado='Salida';n.visita=tiempo;metricas.interrupciones++;evento(n,'cambio','umbral ocupado')}
+   return
+  }
   if(salida&&d<1.6){
    const siguiente={x:pos.x+(dest.x-pos.x)*Math.min(1,dt*1.08/d),z:pos.z+(dest.z-pos.z)*Math.min(1,dt*1.08/d)}
    if(proximos(pos).some(b=>b!==n&&!b.dentro&&d2(siguiente,b.a.punto)<.57**2&&d2(siguiente,b.a.punto)<d2(pos,b.a.punto))){
@@ -485,7 +495,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
    pos.x=x;pos.z=z;n.giro=Math.atan2(signo*dz,-signo*dx)
    return true
   }
-  return n.cola36<2.8
+  return true
  }
  function direccion(n,q,dt){
   const p=n.a.punto,d=dist(p,q)
@@ -565,7 +575,15 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
   while(q&&!red.cerrado(q.id)&&dist(q,pos)<(bordillo(q) ? (superficie(pos.x,pos.z)==='acera' ? .42 : .24) : atrio&&n.bloqueo>.8?1.18:n.indice===n.ruta.length-1?.66:.83)){
    if(n.nodo!==q.id)n.ultimoDesvio=null;n.anterior=n.nodo;n.nodo=q.id;q=nodos.get(n.ruta[++n.indice])
   }
-  if(q&&red.cerrado(q.id)){n.v=0;n.estado='Revisando ruta';return}
+  if(q&&red.cerrado(q.id)&&q.id!==n.nodo){
+   n.v=0;n.estado='Revisando ruta'
+   if(!(n.proximaRevision>tiempo)){
+    n.proximaRevision=tiempo+1+n.id%5*.1
+    const otra=red.ruta(n.nodo,n.meta)
+    if(otra){n.ruta=otra.camino;n.indice=0;n.control=null;metricas.desvios++}
+   }
+   return
+  }
   if(!q&&(!n.meta||n.nodo!==n.meta||dist(pos,nodos.get(n.nodo))>1.3)){
    metricas.agotadas++
    viaje(n,nodos.get(n.meta),n.actividad,n.puerta)
@@ -660,7 +678,13 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
     if(barreraSF(red.perfilSF,x,z)&&!barreraSF(red.perfilSF,pos.x,pos.z))continue
     if((q.nivel==='acceso'||origen.nivel==='acceso')&&bloqueo?.(x,z,'calle')&&!bloqueo(pos.x,pos.z,'calle'))continue
    }
-   if(bloqueo&&calle&&bloqueo(x,z,q.nivel)&&!bloqueo(pos.x,pos.z,q.nivel))continue
+   if(bloqueo&&calle){
+    let obstaculo=bloqueo(x,z,q.nivel)
+    const partes=Math.ceil(paso/.14)
+    for(let i=1;!obstaculo&&i<partes;i++)
+     obstaculo=bloqueo(pos.x+(x-pos.x)*i/partes,pos.z+(z-pos.z)*i/partes,q.nivel)
+    if(obstaculo&&!bloqueo(pos.x,pos.z,q.nivel))continue
+   }
    let libre=true
    for(const b of cerca){
     if(b===n||b.dentro)continue
@@ -834,7 +858,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
     if(!direccion(n,p.dest,dt))continue
     p.usuario=null;n.interior=null
    }
-   const casa=porId.get(n.acceso??n.hogar),noche=descanso(n,j,vial)
+   const casa=porId.get(n.acceso??n.hogar),noche=descanso(n,j,vial)||!!n.familiar45&&enCasa45(n.familiar45,j.hora,j.festivo,j.lluvia)
    // En el reloj comprimido, cruzar Viveiro puede consumir más de ocho horas.
    const lejos=casa&&!n.conductor&&!n.dentro&&j.hora>=19&&j.hora<22&&
     !(vial.evento&&n.rol==='cofrade')&&dist(n.a.punto,casa.q)>n.ritmo*(26-j.hora)*60
@@ -844,6 +868,10 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
     n.dentro=null;n.fase='calle';registrar(n)
    }
    if(n.acceso&&n.dentro){
+    if(n.dentro==='laboral'||n.dentro==='estudio'){
+     const cierre=(n.dentro==='estudio'?820:940)+n.id%65
+     if(n.jornada!==j.fecha?.getTime()||j.min>=cierre)n.espera=0
+    }
     if(n.espera>0&&!noche){n.espera-=dt;continue}
     if(proximos(n.a.punto).some(b=>b!==n&&!b.dentro&&d2(n.a.punto,b.a.punto)<1))continue
     if(n.dentro==='laboral')n.ia.saldo=Math.min(25000,n.ia.saldo+1250)
@@ -853,7 +881,15 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
    if(casa&&(n.fase==='portal'||n.fase==='calle')){
     const entrando=n.fase==='portal',fin=entrando?{x:casa.x,z:casa.z,y:casa.q.y}:casa.q
     n.estado=entrando?'Entrada':'Salida'
-    if(cederAcceso(n,fin,dt*.95)){n.v=0;continue}
+    if(cederAcceso(n,fin,dt*.95)){
+     n.v=0
+     if(n.cola36>4){
+      n.cola36=0;n.estado='Cediendo el portal'
+      if(entrando){n.fase='calle';n.invitacion=0}
+      n.espera=.4+n.ia.paciencia
+     }
+     continue
+    }
     if(!entrando&&dist(n.a.punto,fin)<.72&&proximos(fin).some(b=>b!==n&&!b.dentro&&d2(fin,b.a.punto)<.55)){n.fase='libre';n.acceso=null;n.v=0;continue}
     if(direccion(n,fin,dt)){
      n.v=0;n.fase='libre'
@@ -861,12 +897,12 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
      else if(n.acceso){
       n.dentro=n.actividad
       if(n.actividad==='visita'){
-       n.estado='De visita';n.espera=28+azar()*22
+       n.invitacion=0;n.estado='De visita';n.espera=28+azar()*22
        const amigo=gente.find(b=>b.hogar===n.acceso&&b.dentro==='casa')
        if(amigo)encuentro(n,amigo,tiempo,16)
       }else{
        n.jornada=j.fecha?.getTime();n.estado=n.edad<19?'Estudiando':'Trabajando'
-       n.espera=Math.max(45,Math.min(430,(n.edad<19?820:940)+n.id%65-j.min))
+       n.espera=Math.max(0,Math.min(430,(n.edad<19?820:940)+n.id%65-j.min))
       }
       anotar(n,tiempo,n.estado)
      }else{anotar(n,tiempo,'Llegada a casa');n.dentro='casa';n.ia.ultimoHogar=tiempo;n.estado='Descanso';n.espera=48+n.id%31;n.domestico=tiempo+180;metricas.regresos++}
@@ -939,6 +975,7 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
    else if(id!=null)caja.registrar('puerta liberada',id,p.tipo)
    p.apertura=Number.isFinite(apertura)?Math.max(0,Math.min(1,apertura)):0
   })
+  for(const p of viviendas)if(p.id===domicilio)p.capacidad=1+guardado.gente.filter(n=>n.hogar===domicilio).length   // la familia del presidente vive en su casa
   for(const {siguiente,...dato} of guardado.gente){
    const n={...dato,a:{punto:punto(dato.a.punto)},amigos:[...dato.amigos],ruta:[],indice:0}
    const previo=porId.get(n.hogar)
@@ -960,10 +997,10 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
  return {gente,paso,caja,coste,invitar(n,id){
    const p=porId.get(id)
    if(!p||n.conductor||n.edad<18||p.q.grupo!==nodos.get(n.nodo).grupo||n.dentro||n.asiento!==null||n.puerta!==null||n.social||n.fase!=='viaje'||n.actividad==='casa'||!red.ruta(n.nodo,p.q.id))return false
-   n.anfitrion=id
+   n.anfitrion=id;n.invitacion=tiempo+240
    return viaje(n,p.q,'visita')
   },conversar(n,u){
-   if(n.dentro||n.interlocutor||n.espera>0||n.fase!=='viaje'||tiempo<n.citaJugador)return false
+   if(n.dentro||n.interlocutor||calzada(n.nodo)||n.puerta!=null||n.espera>0||n.fase!=='viaje'||tiempo<n.citaJugador)return false
    n.espera=9;n.social=true;n.estado='Conversando';n.v=0;n.citaJugador=tiempo+35
    encuentro(u,n,tiempo,12);metricas.conversaciones++;return true
   },get reloj(){return tiempo},guardar,visitas,datos,asientos,viviendas}

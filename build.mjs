@@ -13,8 +13,8 @@ for(const name of Object.keys(locked[''].dependencies)){
 const {humanos}=await import('./mundo393/paquete.mjs')
 const destino=process.argv[2]??'Misericordia.html',legible=process.argv.includes('--legible')
 // Bloques binarios del HTML. Los diferidos solo se leen cuando se usan (ver nucleo39.mjs)
-const BLOQUES={mapas:'grafico/mapas.bin',terreno:'altimetria/terreno.bin',flota43:'vehiculos43/flota43.bin',piezas44:'rescate44/piezas44.bin',humanos:'mise41/avatar/humanos41.bin',personas:'rescate44/personas44.bin',capilla:'modules/capilla-interior/modelos/capilla-fase4.bin'}
-const DIFERIDOS=new Set(['humanos','personas','capilla'])
+const BLOQUES={mapas:'grafico/mapas.bin',terreno:'altimetria/terreno.bin',flota43:'vehiculos43/flota43.bin',piezas44:'rescate44/piezas44.bin',humanos:'mise41/avatar/humanos41.bin',personas:'rescate44/personas44.bin',capilla:'modules/capilla-interior/modelos/capilla-fase4.bin',texturas45:'salto/interior/texturas45.bin',casa45:'salto/interior/casa45.bin',museo45:'salto/interior/museo45.bin',gente45:'salto/gente/gente45.bin'}
+const DIFERIDOS=new Set(['humanos','personas','capilla','texturas45','casa45','museo45','gente45'])
 const porRuta=new Map(Object.entries(BLOQUES).map(([id,f])=>[path.resolve(f),id])),usados=new Set()
 const comunes={bundle:true,metafile:true,write:false,minify:!legible,minifyWhitespace:true,minifySyntax:true,legalComments:'inline',target:'es2021'}
 // Estado compartido entre los dos guiones: una sola copia, la del menú
@@ -45,6 +45,7 @@ fs.writeFileSync(destino,
     .replace("/*bundle*/",()=>cuerpo(menu).replaceAll("</script","<\\/script"))
     .replace("<!--bloques-->",()=>bloque('mapas',fs.readFileSync(BLOQUES.mapas))+bloque('terreno',fs.readFileSync(BLOQUES.terreno))+bloque('flota43',fs.readFileSync(BLOQUES.flota43))+bloque('piezas44',fs.readFileSync(BLOQUES.piezas44))+bloque('mundo',Buffer.from(cuerpo(mundo)))+bloque('humanos',humanos)+bloque('personas',fs.readFileSync(BLOQUES.personas))+bloque('capilla',fs.readFileSync(BLOQUES.capilla))
       +(fs.existsSync('capilla45/privado/cupula45.webp')&&!process.argv.includes('--publico')?bloque('cupula45',fs.readFileSync('capilla45/privado/cupula45.webp')):'')   // lienzos de la cúpula: solo en copia privada
+      +['texturas45','casa45','museo45','gente45'].map(k=>bloque(k,fs.readFileSync(BLOQUES[k]))).join('')
       +bloque('cuerpoViva',fs.readFileSync('personajes/01-movimiento-humano/modelos/hombre-LOD1.glb'))
       +bloque('ciclosViva',fs.readFileSync('personajes/01-movimiento-humano/animaciones/hombre/religiosa.glb'))),
 );

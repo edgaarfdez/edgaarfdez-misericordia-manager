@@ -1,11 +1,13 @@
 import datos from '../comercios39.json' with {type:'json'}
 const grupos={pharmacy:'farmacia',bank:'oficina',insurance:'oficina',restaurant:'restaurante',bar:'bar',pub:'bar',cafe:'café',bakery:'panadería',pastry:'panadería',supermarket:'súper'}
-export const horarios={casa:[0,24],privado:[0,24],capilla:[8,21],colegio:[8,18],oficina:[8,17],estación:[6,23],cine:[12,24],farmacia:[8,22],restaurante:[12,24],bar:[9,24],café:[7,22],panadería:[6,20],súper:[8,22],tienda:[9,21]}
+export {horarios,acceso} from './permisos.mjs'
 const marcas=['Bruma','O Candil','Mar de Lúa','A Cunca','Salseiro','Lume','O Miradoiro','Faro','Area','Orballo','Linde','A Dorna','Xabre','Nacar','Ronsel','A Vela','Serea','Solpor','A Fiestra','Albor']
 export const locales=datos.map(([,tipo,,x,,z,nx,nz],i)=>{
  const uso=grupos[tipo]||'tienda',nombre=uso[0].toUpperCase()+uso.slice(1)+' '+marcas[i%20]+' '+(1+Math.floor(i/20))
  return {id:'local'+i,uso,nombre,x:x+nx*.8,z:z+nz*.8,nx,nz,radio:2.55}
 })
+// Entrada del museo: portón derecho de la nave contigua a la vivienda del presidente (mise41/edificios41.js, naveBlanca)
+export const MUSEO45={id:'casa-hermandad-museo',uso:'museo',nombre:'Museo de la Cofradía',x:-32.95,z:8.95,nx:-.3355,nz:.942,radio:2.8}
 export function destinos(puntos,casas,u){
  const sitios={'capilla-puerta':['capilla','Capilla de la Misericordia'],'cine-entrada':['cine','Cine Arume'],'ceip-puerta':['colegio','Colegio · Aula abierta'],'aulas-puerta':['colegio','Aulas del paseo'],'ies-porton':['colegio','Instituto · Formación'],'estacion-acceso':['estación','Estación de autobuses'],'estacion-cafeteria':['café','Café Billete'],'supermercado-acceso':['súper','Súper A Cesta']}
  const lista=puntos.filter(p=>sitios[p.id]).map(p=>({...p,x:p.x??0,radio:p.radio||2.6,uso:sitios[p.id][0],nombre:sitios[p.id][1]}))
@@ -13,16 +15,8 @@ export function destinos(puntos,casas,u){
   const mia=u.hogar===p.id
   lista.push({id:'c'+p.id,uso:mia?'casa':'privado',nombre:mia?'Mi vivienda':'Vivienda privada',x:p.x,z:p.z,nx:-Math.sin(p.a)*p.signo,nz:Math.cos(p.a)*p.signo,q:p.q,residentes:p.residentes,radio:mia?3:1.55})
  }
+ lista.push({...MUSEO45})
  return lista.concat(locales)
-}
-export function acceso(l,j,u){
- if(l.uso==='capilla')return ''                         // el presidente tiene llave: abierta para él las 24 horas
- const [a,b]=horarios[l.uso]
- if(j.hora<a||j.hora>=b)return 'Cerrado · '+a+'–'+b+' h'
- if(l.uso==='colegio'&&!u.mundo.permiso)return 'Falta matrícula'
- if(l.uso==='privado'&&!l.residentes.some(id=>u.relaciones[id]?.valor>=32))return 'Sin invitación'
- if(l.uso==='casa'&&l.id!=='c'+u.hogar)return 'Sin llave'
- return ''
 }
 export function limites(tipo){
  if(tipo==='capilla')return {ancho:2.52,fondo:7.7,inicio:5.7,min:-.55,topes:[[-1.85,3.35,1.3,3],[1.85,3.35,1.3,3]]}

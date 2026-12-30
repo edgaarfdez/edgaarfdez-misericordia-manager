@@ -8,7 +8,7 @@ for(const [r,l] of ind){map.set(r,z.subarray(k,k+l));k+=l}
 const ruta='animaciones/catalogo.json',cat=JSON.parse(map.get(ruta))
 const fuente=JSON.parse(fs.readFileSync('personajes/02-viveiro-humano/'+ruta)).clips
 const audit=JSON.parse(fs.readFileSync('vida391/inventario.json'))
-const extras=[...gestos.map(a=>a[2]),'dormir_boca_arriba','pagar','coger_estante','abrir_puerta_empujar','cerrar_puerta','comer_de_pie','beber_de_pie','teclear','recoger_suelo','abrir_llave']
+const extras=[...gestos.map(a=>a[2]),'dormir_boca_arriba','pagar','coger_estante','abrir_puerta_empujar','cerrar_puerta','comer_de_pie','beber_de_pie','teclear','recoger_suelo','abrir_llave','entrar_coche','salir_coche','llamar_puerta','elegir_producto','tirar_papelera']
 for(const c of extras){
  const f=fuente[c],r=audit.find(x=>x.c===c)
  if(!f.tallas.hombre||f.raiz||r.errores.length)throw Error(c)

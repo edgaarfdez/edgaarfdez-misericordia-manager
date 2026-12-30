@@ -2,6 +2,7 @@ import {perfilSF,medianaSF,mundoSF,caminoSF} from './accesoSF.mjs'
 import data from './city.json' with {type:'json'}
 import extra from './volumes.json' with {type:'json'}
 import {celda} from './atlas31.mjs'
+import {VILLA} from './propiedades3611.mjs'
 // Accesos estimados en frentes secundarios. Excluir monumentos y edificios con nombre.
 const portales=new WeakMap()
 export function entradas(red,bloqueo){
@@ -32,6 +33,8 @@ export function entradas(red,bloqueo){
   }
   if(mejor){lista.push(mejor);zona.portales++}
  }
+ // La vivienda del presidente se añade aparte: del portón abierto a la puerta se cruza el patio en línea recta
+ {const [x,z]=VILLA.puerta,q=red.cerca(VILLA.porton[0]-.2,VILLA.porton[1]+2,6);if(q)lista.push({id:VILLA.id,q,d:Math.hypot(q.x-x,q.z-z),a:VILLA.a,area:VILLA.area,x,z,signo:1})}
  portales.set(red,{bloqueo,n:red.nodos.size,lista:lista.map(p=>({...p})),atlas:structuredClone(atlas)})
  return {lista,atlas}
 }

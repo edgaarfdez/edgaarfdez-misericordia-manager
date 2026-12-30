@@ -118,12 +118,13 @@ export function estacion(via,suelo,copia,red,vuelta=via,antigua=false){
   const {indice,id,hasta}=copia.reserva
   reservar(indice,id,hasta)
  }
+ const mundo={externo:false}   // el coche del presidente maniobra en el vial común
  function paso(dt,h,autos,corte,festivo=false,cerrado=false){
   reloj+=dt
   const dia=h>=7&&h<22
   const punta=h>=8&&h<10||h>=12&&h<15||h>=18&&h<21
   const intervalo=!dia?420:festivo?40:punta?48:85
-  let esperando,salidaPendiente,ocupado=false
+  let esperando,salidaPendiente,ocupado=!!mundo.externo
   for(const a of lista){
    if(a.estado==='espera'&&(!esperando||a.espera>esperando.espera))esperando=a
    if(a.estado==='aparcado'&&reloj>a.hasta&&(dia||a.id%13===0)&&(!salidaPendiente||a.hasta<salidaPendiente.hasta))salidaPendiente=a
@@ -200,5 +201,5 @@ export function estacion(via,suelo,copia,red,vuelta=via,antigua=false){
   }
   for(let i=lista.length-1;i>=0;i--)if(lista[i].fin)lista.splice(i,1)
  }
- return {lista,plazas,paso,guardar:()=>({formato37:1,reserva:reserva&&{...reserva},reloj,turno,proxima,lista:lista.map(({via,p,...a})=>({...a,peaton:{...a.peaton,a:{}}}))})}
+ return {lista,plazas,paso,get externo(){return mundo.externo},set externo(v){mundo.externo=v},guardar:()=>({formato37:1,reserva:reserva&&{...reserva},reloj,turno,proxima,lista:lista.map(({via,p,...a})=>({...a,peaton:{...a.peaton,a:{}}}))})}
 }

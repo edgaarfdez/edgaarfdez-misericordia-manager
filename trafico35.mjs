@@ -55,9 +55,11 @@ const tipos=['furgoneta','moto','turismo','bicicleta','suv','utilitario','famili
 const motivos={reparto:'reparto',taxi:'traslado',mantenimiento:'mantenimiento',bicicleta:'deporte',furgoneta:'trabajo'}
 const dosRuedas=t=>['bicicleta','moto','ciclomotor'].includes(t)
 function situar(a,i,s){
+ if(a.i!==i){a.stop=null;a.pasar=false}
  a.i=i;a.via=vias35[i];a.s=s;a.p=a.via.en(s)
 }
 export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
+ const externos=[]   // coches que entran en un carril desde una trazada propia (salto/coche/piloto45.mjs)
  const autos=[],plazas=[{id:'P2',estado:'libre',auto:null}],plaza=plazas[0]
  const servicioBus=suelo?linea(suelo,copia?.linea):null
  const parking=suelo?estacion(ida,suelo,structuredClone(copia?.estacion),red,vuelta,!!copia&&!copia.linea):null
@@ -84,7 +86,7 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
   return true
  }
  function guardar(){
-  const lista=autos.map(({p,via,previo,...a})=>({...a}))
+  const lista=autos.filter(a=>!a.propio).map(({p,via,previo,...a})=>({...a}))
   return {version:1,linea:servicioBus?.guardar(),estacion:parking?.guardar(),lista,serial,t,proxima,turno,salidas,servicio,previoParking:Number.isFinite(previoParking)?previoParking:null,
    regreso:regreso&&{...regreso},plaza:{...plaza},diagnostico:{...diagnostico}}
  }
@@ -115,12 +117,7 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
    }
   }
   const tramos=m.rutaViva?limites(m.rutaViva,vias35):null
-  if(tramos)for(let k=autos.length-1;k>=0;k--){
-   const a=autos[k],zona=tramos[a.i]
-   if(!zona||a.plaza||a.s<=zona.inicio||a.s>zona.fin)continue
-   autos.splice(k,1);salidas++
-   diagnostico.desviados=(diagnostico.desviados||0)+1
-  }
+  // Los que ya entraron evacúan por su carril. El cortejo conserva prioridad.
   const luz=m.luz||fase(t)
   const punta=!m.festivo&&(hora>=8&&hora<10||hora>=17&&hora<20)
   const meta=Math.max(2,Math.min(240,Math.round((m.traficoMeta||60)*(hora<5?.055:hora<7?.055+.32*(hora-5):hora>=23?.11:hora>=21?.64-.265*(hora-21):punta?1.18:m.festivo?.86:1)*
@@ -205,6 +202,8 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
     const hueco=(pequena&&dosRuedas(b.tipo)?3.55:6.1)+Math.max(0,a.v-b.v)*.7+Math.max(0,a.v*(.65+estilo*.08)-2)
     limite(b.s-s-hueco,'cola #'+b.id)
    }
+   if(a.hasta!=null)limite(Math.max(0,a.hasta-s),'destino')
+   for(const e of externos)if(e.i===i&&e.s>s-1&&e.s-s<40)limite(Math.max(0,e.s-s-5.4),'incorporación')
    if(!maniobra){
     for(let n=0;n<controles.length;n++){
      const ctrl=controles[n],x=ctrl.s-s
@@ -223,12 +222,13 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
      if(luz==='ámbar'&&!regular('semáforo',l,a.v,false,luz))a.pasar=true
      if(!a.pasar&&regular('semáforo',l,a.v,false,luz))limite(l,'semáforo · '+luz)
     }
-    if(tramos&&s<=tramos[i].inicio)limite(tramos[i].inicio-s,'desvío por procesión')
+    if(tramos?.[i]&&s<=tramos[i].inicio)limite(tramos[i].inicio-s,'desvío por procesión')
     if(m.cortejo)for(const r of m.cortejo){
      const x=r.x-p.x,z=r.z-p.z,delante=(x*(q.x-p.x)+z*(q.z-p.z))/d
      if(delante>0&&delante<42&&Math.hypot(x,z)**2-delante**2<8)limite(Math.max(0,delante-6),'cortejo en marcha')
     }
-    if(m.corte&&s<=cierre[i])limite(cierre[i]-s,'corte procesional')
+    // No bloquear la evacuación con un segundo corte genérico dentro del tramo.
+    if(m.corte&&!Number.isFinite(tramos?.[i]?.inicio)&&s<=cierre[i])limite(cierre[i]-s,'corte procesional')
     if(a.plaza&&i===0&&s<=giro&&giro-s<14){
      a.intermitente=1
      vmax=Math.min(vmax,Math.sqrt(2.4+1.7*(giro-s)))
@@ -299,8 +299,8 @@ export function circulacion35(copia,metaInicial=60,controles=[],suelo,red){
    if(autos.length>antes)diagnostico.entradas+=autos.length-antes
    else salidas+=antes-autos.length
   }
-  if(diagnostico.entradas-salidas!==autos.length)diagnostico.perdidos++
+  if(diagnostico.entradas-salidas!==autos.length-autos.filter(a=>a.propio).length)diagnostico.perdidos++
   if(plaza.auto!=null&&!autos.some(a=>a.id===plaza.auto))diagnostico.huérfanos++
  }
- return {servicioBus,parking,autos,paso,lineas,guardar,diagnostico,plazas,vias:vias35,get salidas(){return salidas}}
+ return {externos,servicioBus,parking,autos,paso,lineas,guardar,diagnostico,plazas,vias:vias35,get salidas(){return salidas}}
 }

@@ -1,4 +1,5 @@
-import {pasoVida} from './mundo393/vida.mjs'
+import {acceso,solicitarVisita} from './mundo393/permisos.mjs'
+import {pasoVida,iniciar} from './mundo393/vida.mjs'
 import {domicilio} from './propiedades3611.mjs'
 import {iniciales,evolucion,sumar,animo,claves} from './necesidades3611.mjs'
 import {anotar,vinculo,encuentro} from './relaciones3611.mjs'
@@ -33,6 +34,8 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
   nombre:estado().presidente.nombre||'Presidente',provisiones:3,bolsa:1,enCasa:false,ropa:0,pelo:0}
  // Las entregas intermedias usaban otro edificio. Conservar progreso y posición de calle.
  if(u.hogar!==domicilio){u.hogar=domicilio;u.enCasa=false;u.fraccion=0;u.puerta=null;u.tarea=null}
+ iniciar(u)
+ if(u.mundo.interior&&u.mundo.interior[0]==='c'&&u.mundo.interior!=='c'+domicilio&&u.hogar===domicilio&&!u.mundo.invitacion)u.mundo.interior=u.mundo.pos=null
  const lugares=rutas.map(([id,nombre,x,z,accion])=>({id,nombre,accion,q:red.cerca(x,z,4,null,actor.nodo.grupo)})).filter(l=>l.q)
  const ubicar=()=>lugares.find(l=>d(actor.punto,l.q)<4)
  const social=()=>gente.gente.filter(n=>!n.dentro&&!n.espera&&n.fase==='viaje'&&!(n.citaJugador>gente.reloj)&&d(n.a.punto,actor.punto)<3.8)
@@ -155,7 +158,7 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
   if(gente.reloj-ultimaNota>40)nota.textContent=''
   const lugar=ubicar(),interlocutor=social()[0]
   const hoy=j?.agenda?.find(a=>a.activa&&a.sitio===lugar?.id)
-  const disponible=lugar&&(!['mercado','cap','sf','sm'].includes(lugar.id)||j&&abierto(lugar.id,j))
+  const disponible=lugar&&(!['mercado','cap','sf','sm'].includes(lugar.id)||j&&(lugar.id==='cap'?!acceso({uso:'capilla'},j,u):abierto(lugar.id,j)))
   ciudad.hidden=!!(u.enCasa||u.tarea||actor.cola.length||u.puerta)
   if(!ciudad.hidden&&j){
    agenda.replaceChildren()
@@ -199,11 +202,19 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
      if(ok)u.invitado=n.id
      decir(ok?'Invitación aceptada. Viene a pie.':'Ahora no puede venir.');guardar()
     })
-   }else if(n.dentro==='casa'&&n.hogar&&u.relaciones[n.id].valor>=32){
+   }else if(j&&n.dentro==='casa'&&n.hogar&&u.relaciones[n.id].valor>=32&&n.edad>=18){
+    const l={id:'c'+n.hogar,uso:'privado',residentes:[n.id]}
+    if(acceso(l,j,u)){
+     boton(amistades,'pedir-'+n.id,'Pedir invitación',()=>{
+      const error=solicitarVisita(u,n,actual)
+      decir(error||'Invitación aceptada por 24 horas');guardar();refrescar(true)
+     })
+     continue
+    }
     const q=red.nodos.get(n.casa)
     boton(amistades,'visitar-'+n.id,actor.nodo===q?'Visitar':'Ir al portal',()=>{
      if(actor.nodo!==q)viajar(q)
-     else if(n.dentro==='casa'){encuentro(u,n,gente.reloj,13);hacer('visita')}
+     else if(n.dentro==='casa'&&!acceso(l,actual,u)){encuentro(u,n,gente.reloj,13);hacer('visita')}
     })
    }
   }
@@ -226,10 +237,11 @@ export function vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wa
     u.enCasa=u.fraccion===1;u.puerta=null;anotar(u,gente.reloj,u.enCasa?'Entrada en casa':'Salida a la calle')
    }
   }
-  if(u.invitado||u.enCasa&&u.delta===0)for(const n of gente.gente){
+  const enCasa=u.enCasa||u.mundo?.interior==='c'+u.hogar
+  if(u.invitado||enCasa&&u.delta===0)for(const n of gente.gente){
    if(n.dentro==='visita'&&n.acceso===u.hogar){
-    if(u.enCasa&&n.recibido!==n.viajes){encuentro(u,n,gente.reloj,19);n.recibido=n.viajes;decir(n.nombre+' ha llegado.')}
-    if(!u.enCasa)n.espera=0
+    if(enCasa&&n.recibido!==n.viajes){encuentro(u,n,gente.reloj,19);n.recibido=n.viajes;decir(n.nombre+' ha llegado.')}
+    if(!enCasa)n.espera=0
     if(n.id===u.invitado)u.invitado=null
    }
   }

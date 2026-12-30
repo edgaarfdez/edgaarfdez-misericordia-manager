@@ -129,7 +129,7 @@ const cotas={
 export function vehiculo35(api,a,j,reloj,lod,anim){
  const {situar,poner}=api,tipo=a.tipo||'turismo'
  const bici=tipo==='bicicleta',dosRuedas=bici||tipo==='moto'||tipo==='ciclomotor'
- const id=semilla(a.id),noche=j.luz<.35||j.lluvia>.35
+ const id=semilla(a.id),noche=(j.luz<.35||j.lluvia>.35)&&a.estado!=='aparcado'&&!a.reposo   // aparcado, con las luces apagadas
  const ext=tipo==="autobús"?1.6:dosRuedas?.58:1.28
  const u=a.via.en(a.s-ext),v=a.via.en(a.s+ext)
  const pendiente=-Math.atan2(v.y-u.y,Math.hypot(v.x-u.x,v.z-u.z)),giro=Math.atan2(v.x-u.x,v.z-u.z)
@@ -166,7 +166,7 @@ export function vehiculo35(api,a,j,reloj,lod,anim){
  if(dosRuedas){moto(api,a,id,noche,bici,base,lod,tipo==='moto'&&flota);return}
  const [ancho,largo,alto,c=base]=cotas[tipo]||cotas.turismo
  // Bomberos conserva su carrozado con persianas: el furgón modelado no lo tiene.
- if(flota&&tipo!=='bomberos'){modelo43(flota,api,a,alto>1.8?'F01':'T01',[ancho,alto,largo],c,tipo,lod,noche,reloj);return}
+ if(flota&&tipo!=='bomberos'){modelo43(flota,api,a,alto>1.8?'F01':modeloDe45(tipo,a.id),[ancho,alto,largo],c,tipo,lod,noche,reloj);return}
  const w=ancho/2,d=largo/2,altoChasis=alto>1.8?.946:alto*.56
  if(a.puerta){
   const ang=a.puerta*1.12,x=-w-.49*sin(ang),z=.81-.49*cos(ang)
@@ -252,6 +252,8 @@ export function vehiculo35(api,a,j,reloj,lod,anim){
  }
 }
 
+// Carrocería de cada tipo: berlina, familiar, todocamino o compacto. El coche del presidente (id de texto) es la berlina.
+function modeloDe45(tipo,id){if(tipo==='suv')return 'T04';if(tipo==='familiar')return 'T03';if(tipo==='utilitario')return 'T01';if(tipo==='taxi')return id%2?'T02':'T03';if(tipo==='policía')return 'T04';return typeof id!=='number'||id%3===1?'T02':id%3===0?'T01':'T03'}
 // Coche o furgoneta del paquete Nueva Generación, ajustado a las medidas que ya usa la simulación.
 function nivel43(a,lod){return lod?'c':Math.hypot(a.p.x-enlace43.x,a.p.z-enlace43.z)<enlace43.cerca?'a':'b'}
 function modelo43(flota,{poner},a,m,[ancho,alto,largo],c,tipo,lod,noche,reloj){

@@ -26,3 +26,5 @@ resultados.json
 
 # Lienzos de la cúpula de la capilla: proceden de fotografías cuya autoría falta por confirmar. Solo copia privada.
 capilla45/privado/
+patrimonio45/privado/
+node_modules

@@ -141,7 +141,9 @@ export function procesion(s,j,ruta){
   foco:ruta.en(metros-9),fraccion:clamp(metros/ruta.largo,0,1)}
 }
 
+import {acceso} from './mundo393/permisos.mjs'
 export function abierto(id,j){
+ if(id==='cap'||id==='museo')return !acceso({uso:id==='cap'?'capilla':id},j)
  const h=j.hora,d=j.fecha.getUTCDay()
  if(id==='mercado')return d!==0&&h>=8&&h<15
  if(id==='biblioteca')return d!==0&&h>=10&&h<20

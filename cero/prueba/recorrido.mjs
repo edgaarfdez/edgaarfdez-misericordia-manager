@@ -28,7 +28,8 @@ const MUROS={ // desde, hacia: no se debe poder llegar
  'pretil del puente':[[-61.4,400],[-57,400]],
  'coche estacionado':[[75.3,457.5],[80.2,462.9]]
 }
-const html=process.argv[2]??'Misericordia.html',{b,p,errores}=await abrir(html),R={rutas:{},muros:{},coche:{}};let mal=0
+// 0.45: la conducción a mano ya no es la de serie; aquí se activa con su ajuste para seguir probándola. La automática se prueba en salto/prueba
+const html=process.argv[2]??'Misericordia.html',{b,p,errores}=await abrir(html,{prefs:{t41_manual:1}}),R={rutas:{},muros:{},coche:{}};let mal=0
 await p.pose({x:-51,z:575,a:2.88,elev:.8,v:76});await p.asentar();await p.aPie()
 const anda=(puntos,tope)=>p.evaluate(({R,tope})=>{const t=__cap.tercera;t.poner({x:R[0][0],z:R[0][1]});let i=0;do{__cap.wake();pintar(1);i++}while((__cap.city.pendiente||i<25)&&i<600)
  const o=[];for(const [x,z] of R.slice(1)){let n=0,quieto=0,salto=0,lado=1,desv=0,L=0

@@ -13,6 +13,8 @@ export const tareas={
  rezar:['Oración',5,{Comodidad:25,Diversión:12},'rezar_de_pie'],
  banco:['Recogimiento',4,{Comodidad:14,Energía:6},'santiguarse'],
  silla:['Descansar en la terraza',6,{Energía:12,Diversión:9},'sentado_mirando'],
+ leer:['Leer',15,{Diversión:16,Comodidad:10},'leer_sentado'],
+ comer:['Comer a la mesa',8,{Saciedad:46,Social:6},'comer_sentado'],
  deporte:['Ejercicio',9,{Energía:-9,Higiene:-10,Diversión:25},'celebrar'],
  turno:['Turno de trabajo',30,{Energía:-12,Higiene:-5,Social:9},'teclear'],
  sesión:['Sesión de cine',35,{Diversión:54,Comodidad:20},'aplaudir'],
@@ -24,7 +26,6 @@ export function empezar(u,id,datos={}){
  const m=u.mundo
  if(m.actividad||u.tarea||u.puerta)return 'Ya tienes una actividad en curso'
  if(id==='cocina'&&!u.provisiones)return 'No hay provisiones'
- if(id==='turno'&&Math.min(m.agua,u.necesidades.Saciedad,u.necesidades.Energía)<16)return 'Come, bebe o descansa antes del turno'
  m.actividad={id,resto:tareas[id][1],...datos}
  return ''
 }
@@ -47,7 +48,7 @@ export function pasoVida(u,h,t){
  const fin=tareas[a.id][0]+(a.id==='turno'?' · +14,50 €':' · completado')
  anotar(u,t,fin);m.aviso=fin
 }
-export function ritmo(u){return Math.min(u.mundo.agua,u.necesidades.Energía,u.necesidades.Saciedad)<18?.68:1}
+export function ritmo(){return 1} // Necesidades voluntarias
 export function usar(u,id){
  const m=u.mundo,b=m.bolsa
  if(!(b[id]>0))return false
@@ -61,8 +62,12 @@ export function validarMundo(m){
  if(m==null)return
  const entero=n=>Number.isSafeInteger(n)&&n>=0,fin=Number.isFinite
  if(!entero(m.dinero)||!fin(m.agua)||m.agua<0||m.agua>100||!m.bolsa||!Object.values(m.bolsa).every(entero)||!m.locales||!m.contactos||!Array.isArray(m.planes)||m.planes.length>12)throw Error('Datos de vida libre inválidos')
+ const i=m.invitacion
+ if(i&&(typeof i.puerta!=='string'||!/^c[0-9]+$/.test(i.puerta)||!entero(i.anfitrion)||!fin(i.hasta)))throw Error('Invitación inválida')
  const a=m.actividad,p=m.pos
  if(a&&(!Object.hasOwn(tareas,a.id)||!fin(a.resto)||a.resto<=0||a.resto>tareas[a.id][1]))throw Error('Actividad inválida')
- if(p&&(![p.x,p.z,p.yaw,p.giro].every(fin)||Math.abs(p.x)>5||Math.abs(p.z)>9))throw Error('Posición inválida')
+ if(p&&(![p.x,p.z,p.yaw,p.giro].every(fin)||Math.abs(p.x)>(p.v===45?30:5)||Math.abs(p.z)>(p.v===45?28:9)))throw Error('Posición inválida')
+ const h=m.museo45
+ if(h&&(![h.abre??10,h.cierra??19].every(v=>fin(v)&&v>=0&&v<=24)||(h.abre??10)>=(h.cierra??19)))throw Error('Horario del museo inválido')
  for(const l of Object.values(m.locales))if(!entero(l.ventas)||!entero(l.visitas)||!l.stock||!Object.values(l.stock).every(entero))throw Error('Inventario de local inválido')
 }

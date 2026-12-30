@@ -1,3 +1,16 @@
+# Misericordia Manager · Viveiro jugable · Astra 2
+
+**Abre Viveiro-Jugable-Astra2.html y selecciona Vida libre.** El archivo Misericordia.html que figura en la raíz es una compilación histórica. Para generar la versión de esta rama desde el código fuente, ejecuta en la raíz con Node 24 los siguientes comandos.
+
+```sh
+npm ci
+node build.mjs Viveiro-Jugable-Astra2.html
+```
+
+Camina con WASD. Pulsa E junto a una puerta, un vecino o un objeto. Q sale del interior, M permite elegir el recorrido, I abre el inventario, B muestra contactos y guardado, J abre la agenda y V alterna con gestión. Consulta la [guía de partida, pruebas y límites de la entrega](ASTRA2-JUGABLE.md).
+
+---
+
 # Misericordia Manager 0.39.1 experimental
 
 Rama de integración de Cimientos. Para probar esta versión ejecutar `npm ci` y `node build.mjs Misericordia-0391.html` desde la raíz con Node 24. Abrir **Misericordia-0391.html**. La compilación histórica Misericordia.html corresponde a 0.39.0. Ver [informe y controles](docs-0391/INFORME.md), [pruebas](docs-0391/RESULTADOS.md) e [intercambio](docs-0391/INTERCAMBIO.md).

@@ -1,6 +1,8 @@
 // El turismo propio en el paseo: dónde está aparcado, cuándo se puede subir, por dónde se baja y contra qué choca.
 // El movimiento está en fisica.mjs; aquí se cruza con la geometría dibujada (col) y con la ciudad viva (vida).
 import {crearCoche,conducir,huella,COCHE} from './fisica.mjs'
+import {superficie} from '../suelo3612.mjs'
+const acera=(x,z)=>{const s=superficie(x,z);return s==='acera'||s==='borde'}
 const COLOR=1,MARGEN=.2,ALTURAS=[.45,.8,1.2],ORILLA=-3.45
 const libreDe=(col,x,z,y,r,alturas)=>{const q=col.apartar(x,z,y,r,alturas);return Math.hypot(q.x-x,q.z-z)<.03}
 
@@ -13,7 +15,7 @@ export function crearCoche41({col,vida,vias}){
   let n=0;const y=c?.y??0
   for(const [px,pz] of huella(x,z,rumbo,MARGEN)){
    const g=suelo(px,pz,y)
-   if(g===null||g<y-.55||g<=ORILLA||!libreDe(col,px,pz,y,MARGEN,ALTURAS)||vida()?.estorbo?.(px,pz,y,true))n++
+   if(g===null||g<y-.55||acera(px,pz)||g<=ORILLA||!libreDe(col,px,pz,y,MARGEN,ALTURAS)||vida()?.estorbo?.(px,pz,y,true))n++
   }
   return n
  }
@@ -76,12 +78,17 @@ export function crearCoche41({col,vida,vias}){
  function salida(){
   for(const [d,f] of [[-1.35,.25],[1.35,.25],[-1.35,-1.1],[1.35,-1.1],[0,-2.75],[0,2.75]]){
    const q=punto(d,f),y=suelo(q.x,q.z,c.y)
+   // No desembarcar al otro lado de una valla aunque el destino esté libre.
+   const dx=q.x-c.x,dz=q.z-c.z,l=Math.hypot(dx,dz)
+   if(col.rayo?.(c.x,c.y+.65,c.z,dx/l,0,dz/l,l,true)<l)continue
    if(y!==null&&y>c.y-.55&&y>ORILLA&&libreDe(col,q.x,q.z,y,.27)&&!vida()?.estorbo?.(q.x,q.z,y,true))return {...q,y}
   }
   return null
  }
  function paso(mando,dt){const r=conducir(c,mando,dt,choca),avance=c.v*dt;sincronizar();dibujo.s+=avance;return r}
- return {aparcar,recuperar,junto,salida,choca,sincronizar,conducir:paso,local,punto,
+ /** Coloca el coche donde dice la conducción automática. */
+ function desde(q){c??=crearCoche({x:q.x,y:q.y,z:q.z,rumbo:q.rumbo});const avance=Math.abs(q.v)*(q.dt||0),y=Math.abs(c.y-q.y)>.9||Math.hypot(c.x-q.x,c.z-q.z)>4?q.y:c.y+(q.y-c.y)*.02;Object.assign(c,{x:q.x,z:q.z,y,rumbo:q.rumbo,v:q.v,volante:q.volante,freno:q.freno,atras:q.atras});sincronizar();dibujo.s+=q.atras?-avance:avance;dibujo.intermitente=q.intermitente||0}
+ return {desde,aparcar,recuperar,junto,salida,choca,sincronizar,conducir:paso,local,punto,
   parar(){if(c){c.v=0;c.freno=c.atras=false;sincronizar()}},
   get estado(){return c},get dibujo(){return dibujo}}
 }

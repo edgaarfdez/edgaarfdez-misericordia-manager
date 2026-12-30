@@ -1,0 +1,2 @@
+// Comprobación del coche del presidente en partidas guardadas. Aparte, porque también la usa el menú.
+export function validarPiloto(g){if(g==null)return;const f=Number.isFinite;if(g.v!==1||!['aparcado','sale','carril','rotonda','detenido','entra'].includes(g.modo)||![g.S,g.d,g.vel].every(f)||g.S<0||g.S>1700||g.d<0||g.plaza!=null&&!/^(casa|E\d{1,3})$/.test(g.plaza)||g.modo==='aparcado'&&!g.plaza||g.fin&&(g.fin.S!=null&&!f(g.fin.S)||g.fin.plaza!=null&&!/^(casa|E\d{1,3})$/.test(g.fin.plaza)))throw Error('Coche del presidente inválido')}

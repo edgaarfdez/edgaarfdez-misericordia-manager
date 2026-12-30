@@ -11,7 +11,7 @@ for(const base of [import.meta.url,'file://'+(process.env.PLAYWRIGHT_DIR??execSy
 if(!chromium)throw Error('Falta Playwright: npm i -g playwright')
 const CHROME=process.env.CHROME??['/usr/bin/google-chrome','/usr/bin/chromium','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(existsSync)
 export async function abrir(html,{q='high',dibujo=false,ancho=1600,alto=900,hash='medir',prefs={},errores=[]}={}){
- const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox','--use-gl=angle','--enable-precise-memory-info','--js-flags=--expose-gc',...(process.env.GPU?[]:['--use-angle=swiftshader','--enable-unsafe-swiftshader']),'--ignore-gpu-blocklist','--disable-dev-shm-usage']})
+ const b=await chromium.launch({executablePath:CHROME,args:[...(process.env.MM_SHELL==='1'?['--single-process','--in-process-gpu']:[]),'--no-sandbox','--use-gl=angle','--enable-precise-memory-info','--js-flags=--expose-gc',...(process.env.GPU?[]:[process.env.MM_SHELL==='1'?'--use-angle=swiftshader-webgl':'--use-angle=swiftshader','--enable-unsafe-swiftshader']),'--ignore-gpu-blocklist','--disable-dev-shm-usage']})
  const p=await b.newPage({viewport:{width:ancho,height:alto}});p.setDefaultTimeout(1800000)
  p.on('pageerror',e=>errores.push('página: '+String(e.stack).slice(0,500)))
  p.on('console',m=>{const t=m.text();if((m.type()==='error'||/THREE\.|GLSL/i.test(t))&&!/GPU stall|software WebGL|swiftshader|ERR_|parallel_shader/i.test(t))errores.push('consola: '+t.slice(0,400))})
@@ -29,7 +29,7 @@ export async function abrir(html,{q='high',dibujo=false,ancho=1600,alto=900,hash
   const ge=G.getExtension;G.getExtension=function(n){const e=ge.call(this,n);if(n==='WEBGL_multi_draw'&&e&&!e.__m){e.__m=true;const o=e.multiDrawElementsWEBGL.bind(e);e.multiDrawElementsWEBGL=(m,c,a,t,s,b,k)=>{let n=0;for(let i=0;i<k;i++)n+=c[i];cuenta(m,n);if(!C.mudo)o(m,c,a,t,s,b,k)}}return e}
   for(const k of ['blitFramebuffer','clear','generateMipmap']){const o=G[k];G[k]=function(...a){if(!C.mudo||k==='generateMipmap'&&C.mip)return o.apply(this,a)}}
   envuelve('useProgram',()=>C.programas++);envuelve('bindVertexArray',()=>C.estados++)
-  for(const k of ['bufferData','bufferSubData'])envuelve(k,(t,a,b)=>{C.subidas++;const d=k==='bufferData'?a:b;C.bytes+=typeof d==='number'?0:d?.byteLength??0})
+  for(const k of ['bufferData','bufferSubData'])envuelve(k,(t,a,b,offset,len)=>{C.subidas++;const d=k==='bufferData'?a:b;C.bytes+=typeof d==='number'?0:len>0?len*d.BYTES_PER_ELEMENT:d?.byteLength??0})
   window.__cero=()=>{C.llamadas=C.tri=C.programas=C.subidas=C.bytes=C.pases=C.estados=0;C.porPase.clear()}
  },{q,dibujo,prefs})
  const t0=Date.now();await p.goto('file://'+path.resolve(html)+'#'+hash)

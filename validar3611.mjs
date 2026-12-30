@@ -6,10 +6,11 @@ function relaciones(r){
  return r&&typeof r==='object'&&Object.entries(r).every(([i,v])=>positivo(+i)&&finito(v?.valor)&&positivo(v.veces)&&finito(v.ultimo))
 }
 export function validarVida(c){
+ validarPiloto(c.piloto45)
  const u=c.personal,v=c.vecinos
  if(u){
   if(u.mundo&&Object.keys(u.mundo).length===0)iniciar(u)
-  validarMundo(u.mundo)
+  validarMundo(u.mundo);validarFamilia(u.familia45);validarAspecto(u.aspecto45)
   const a=u.tarea
   if(u.id!==0||typeof u.nombre!=='string'||!necesidades(u.necesidades)||!Array.isArray(u.historial)||
    !positivo(u.bolsa)||!positivo(u.provisiones)||!relaciones(u.relaciones)||!u.habilidades||
@@ -42,3 +43,6 @@ export function validarVida(c){
  }
 }
 import {validarMundo,iniciar} from './mundo393/vida.mjs'
+import {validarPiloto} from './salto/coche/validar45.mjs'
+import {validarFamilia} from './salto/interior/familia45.mjs'
+import {validarAspecto} from './salto/gente/reparto45.mjs'

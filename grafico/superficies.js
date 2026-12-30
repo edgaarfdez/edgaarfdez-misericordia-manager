@@ -88,6 +88,9 @@ export function capaDe({r,g,b,ny,area,largo,sobre,contexto,tipo}){
 // 0.39: aceras de la villa. El color fija el material; el giro sale de la calle (real/aceras40.js).
 const PAVIMENTO=new Map([[0x9c9a96,N.losagris],[0xa19c97,N.bicolor],[0x94938f,N.losagris],[0x8d8c89,N.hidraulica],[0xb4b0a7,N.losa],[0x85837f,N.adoquin],[0xb3afa4,N.adoquin],
  [0x55595e,N.asfalto],[0x767470,N.asfalto],[0x898983,N.hormigon],[0x9a9994,N.losagris],[0x77766f,N.hormigon]])
+// 0.45: bloques de la escollera del paseo (mise41/entorno41.js). Por el suelo caían en losa, asfalto o adoquín y la piedra salía embaldosada.
+// Los dos últimos tonos se comparten con tapas y adoquines, que son planos y están a cota de calle.
+const ESCOLLERA=new Set([0x8f8b82,0x7d7a73,0xa09b90,0x55564f,0x4d5048]),ESCOLLERA_COMUN=new Set([0x6d6a64,0x86827a])
 let suelo=()=>0
 export const usarSuelo=f=>{suelo=f}
 const azar=n=>{n=Math.imul(n^n>>>15,2246822519);n=Math.imul(n^n>>>13,3266489917);return (n^n>>>16)>>>0}
@@ -108,6 +111,7 @@ export function vestir(g,{contexto='edificio',id,giro}={}){
   if(any>.24&&contexto!=='suelo'&&contexto!=='pavimento')sobre=(p[i+1]+p[i+4]+p[i+7])/3-suelo((p[i]+p[i+3]+p[i+6])/3,(p[i+2]+p[i+5]+p[i+8])/3)
   let k=contexto==='real'&&any>.5?PAVIMENTO.get(perfil(c[i],c[i+1],c[i+2]).hex):undefined
   if(contexto==='mise'&&tipo!==1&&tipo!==2&&tipo!==3){const m=MAT41.get(perfil(c[i],c[i+1],c[i+2]).hex);if(m)k=N[m];else if(any>.86&&sobre<.4&&perfil(c[i],c[i+1],c[i+2]).v>.7)k=PINTURA}
+  if(contexto==='mise'&&tipo===0){const h=perfil(c[i],c[i+1],c[i+2]).hex;if(ESCOLLERA.has(h)||ESCOLLERA_COMUN.has(h)&&(any<.97||p[i+1]<-1.7||h===0x6d6a64&&area>.3))k=N.granito}
   if(k===undefined)k=capaDe({r:c[i],g:c[i+1],b:c[i+2],ny:any,area,sobre,contexto,tipo})
   // Linternas del Puente de la Misericordia: el modelo las distingue por su color (ffdd92)
   if(contexto==='puente'&&c[i]>.97&&Math.abs(c[i+1]-.723)<.02&&c[i+2]<.4){

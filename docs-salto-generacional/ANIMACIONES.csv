@@ -1,0 +1,374 @@
+﻿clip;familia;ciclo;desplaza;tallas;estado;motivo
+abdominales;deporte;sí;no;hombre mujer robusto adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+abrazar;social;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;nueva en esta operación
+abrir_llave;cotidiano;no;no;hombre mujer robusto mayor mayora adolescente;integrada;ya estaba
+abrir_puerta_empujar;vida;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+abrir_puerta_tirar;vida;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+abrir_ventana;cotidiano;no;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;en la biblioteca
+aburrido;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+acostarse;vida;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+agachado;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+agacharse;movimiento;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+agua_bendita;culto;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+ajustar_chaqueta;posturas;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+ajustar_tunica;culto;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+alto_mano;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_abatido;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+andar_agachado;movimiento;sí;no;hombre mujer robusto adolescente nino;integrada;ya estaba
+andar_alegre;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_anciano;movimiento;sí;no;hombre mujer robusto mayor mayora;integrada;ya estaba
+andar_atras;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+andar_b;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_balanceo;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+andar_bandeja;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;en la biblioteca
+andar_baston;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+andar_bolsillos;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_c;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_cansado;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_cojeando;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+andar_con_prisa;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_conversando;social;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_corpulento;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_del_brazo;social;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+andar_del_brazo_b;social;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+andar_deprisa;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_dos_bolsas;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+andar_escuchando;social;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_euforico;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_frio;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_giro_der;desplazamiento;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+andar_giro_izq;desplazamiento;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+andar_irregular;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+andar_lento;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_mano_adulto;movimiento;sí;no;hombre mujer robusto mayor mayora;disponible sin integrar;en la biblioteca
+andar_mano_nino;movimiento;sí;no;nino;disponible sin integrar;en la biblioteca
+andar_mayor;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_nino;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_paraguas;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+andar_presumido;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_relajado;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_rodilla_mala;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_seguro;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_solemne;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+andar_timido;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+andar_triste;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+andar_vivo;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+aplaudir;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+aplaudir_sentado;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+apoyado_barandilla;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+apoyado_hombro;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+apoyado_pared;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+arrancar_coche;transporte;no;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;va en el paquete; ninguna acción la llama
+arrodillarse;religiosa;no;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+asentir;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+atender_mostrador;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;en la biblioteca
+aterrizar_fuerte;movimiento;no;no;hombre mujer robusto adolescente nino;disponible sin integrar;en la biblioteca
+autobus_de_pie;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+autobus_dormido;transporte;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+autobus_frenazo;transporte;no;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+autobus_sentado;transporte;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+avanzar_cola;cotidiano;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+bailar_suelto;deporte;sí;no;hombre mujer robusto adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+bailar_twist;deporte;sí;no;hombre mujer robusto adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+bajar_autobus;vida;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+bajar_bordillo;movimiento;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+bajar_escaleras;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+bajar_escaleras_pasamanos;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;en la biblioteca
+bajar_escaleras_rapido;movimiento;sí;no;hombre mujer robusto adolescente nino;integrada;ya estaba
+balon_botar;deporte;sí;no;hombre mujer robusto adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+balon_lanzar;deporte;no;no;hombre mujer robusto adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+barrer;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+beber_de_pie;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+beber_sentado;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;nueva en esta operación
+bici_desmontar;transporte;no;no;hombre mujer robusto adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+bici_montar;transporte;no;no;hombre mujer robusto adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+bici_parado;transporte;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+bici_pedalear;transporte;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+bici_rodar;transporte;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+bombo_andar;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente;pendiente;espera a los sistemas procesionales: fuera de este encargo
+bombo_parado;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente;pendiente;espera a los sistemas procesionales: fuera de este encargo
+bostezar;posturas;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+buscar_refugio;cotidiano;sí;no;hombre mujer robusto adolescente nino;disponible sin integrar;en la biblioteca
+cafe_barra;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;en la biblioteca
+cafe_sentado;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+calor_abanicarse;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+calor_secarse;posturas;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+cantar;culto;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+capuz_poner;culto;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+capuz_quitar;culto;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+cargar_caja_andar;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+celebrar;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+cerrar_puerta;vida;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+chocar_mano;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+cirio_der_andar;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+cirio_der_llegada;religiosa;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+cirio_der_parado;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+cirio_der_salida;religiosa;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+cirio_izq_andar;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+cirio_izq_llegada;religiosa;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+cirio_izq_parado;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+cirio_izq_salida;religiosa;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+clarinete_andar;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+clarinete_parado;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+coger_caja_suelo;vida;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+coger_estante;vida;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+colocar_flores;culto;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+colocarse_pelo;posturas;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+comer_de_pie;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+comer_sentado;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;nueva en esta operación
+comulgar;religiosa;no;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+conduciendo;vida;sí;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;va en el paquete; ninguna acción la llama
+consolar;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+contar_secreto;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+conversar_a;social;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+conversar_b;social;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+conversar_c;social;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+conversar_d;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+conversar_e;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+conversar_f;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+conversar_viva;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+copiloto;transporte;sí;no;hombre mujer robusto mayor mayora adolescente;integrada;nueva en esta operación
+corneta_andar;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+corneta_parado;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+correr;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+correr_giro_der;movimiento;no;sí;hombre mujer robusto adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+correr_giro_izq;movimiento;no;sí;hombre mujer robusto adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+cortar;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente;integrada;nueva en esta operación
+cortejo_adelante;culto;no;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;en la biblioteca
+cortejo_alto;culto;no;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;en la biblioteca
+cortejo_igualar;culto;no;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;en la biblioteca
+cruz_andar;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+cruz_parado;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+cuesta_abajo;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+cuesta_abajo_fuerte;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+cuesta_arriba;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+cuesta_arriba_fuerte;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+dar_de_comer_aves;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+dar_la_paz;culto;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+de_rodillas;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+de_rodillas_rezando;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+despedirse;social;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+despertar;posturas;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+diagonal_atras_der;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+diagonal_atras_izq;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+diagonal_der;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+diagonal_izq;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+disculparse;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+discutir;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+discutir_b;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+dormir_boca_arriba;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+dormir_de_lado;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;nueva en esta operación
+elegir_producto;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+empezar_andar;desplazamiento;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+empezar_correr;desplazamiento;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+empujar_carrito;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+empujar_pesado;movimiento;sí;no;hombre mujer robusto adolescente;disponible sin integrar;en la biblioteca
+encender_vela;culto;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+encogerse_hombros;social;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+enfado;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+entrar_coche;vida;no;no;hombre mujer robusto mayor mayora adolescente;integrada;ya estaba
+entregar;cotidiano;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+escribir_sentado;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+escuchar_a;social;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+escuchar_b;social;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+escuchar_c;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+escuchar_manos_atras;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+escuchar_musica;deporte;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+espera;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+espera_autobus;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+espera_b;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+espera_bolsillos;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+espera_brazos_cruzados;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+espera_c;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+espera_cadera;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+espera_impaciente;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+espera_mayor;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+espera_semaforo;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+espera_un_bolsillo;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+esprint;movimiento;sí;no;hombre mujer robusto adolescente nino;integrada;ya estaba
+esprintar;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+estandarte_andar;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+estandarte_parado;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+estirar_lateral;deporte;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+estirar_muslo;deporte;sí;no;hombre mujer robusto adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+estirarse;posturas;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+estornudar;posturas;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+estrechar_mano;social;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+estudiar;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;nueva en esta operación
+explicar_pizarra;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+farol_andar;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+farol_parado;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+flexiones;deporte;sí;no;hombre mujer robusto adolescente;pendiente;espera a los sistemas procesionales: fuera de este encargo
+fregar_platos;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente;integrada;nueva en esta operación
+fregar_suelo;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;en la biblioteca
+frenazo;movimiento;no;sí;hombre mujer robusto adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+frotarse_manos;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;nueva en esta operación
+futbol_celebrar_gol;deporte;sí;no;hombre mujer robusto adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+futbol_chutar;deporte;no;sí;hombre mujer robusto adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+futbol_conducir;deporte;sí;no;hombre mujer robusto adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+futbol_control;deporte;no;no;hombre mujer robusto adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+futbol_pase;deporte;no;sí;hombre mujer robusto adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+futbol_saque_banda;deporte;no;no;hombre mujer robusto adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+gaita_andar;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+gaita_parado;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+genuflexion;religiosa;no;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+girar_45_der;movimiento;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+girar_45_izq;movimiento;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+girar_90_der;desplazamiento;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+girar_90_izq;desplazamiento;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+golpe_pecho;religiosa;no;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+hacer_foto;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+inclinacion;religiosa;no;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+incorporarse;vida;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+incorporarse_agachado;movimiento;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+interruptor;cotidiano;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+invitar_pasar;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+jugar_columpio;deporte;sí;no;adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+lateral_der;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+lateral_izq;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+leer_ambon;culto;sí;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;en la biblioteca
+leer_de_pie;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+leer_sentado;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;nueva en esta operación
+levantarse;vida;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+levantarse_de_rodillas;religiosa;no;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+levantarse_de_suelo;posturas;no;no;hombre mujer robusto adolescente nino;disponible sin integrar;en la biblioteca
+levantarse_suelo;movimiento;no;no;hombre mujer robusto adolescente nino;disponible sin integrar;en la biblioteca
+limpiar_cristal;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;en la biblioteca
+limpiar_mesa;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;va en el paquete; ninguna acción la llama
+llamar_atencion;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+llamar_puerta;cotidiano;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+llevar_bolsa_andar;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+llevar_flores_andar;culto;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+llevarse_mano_pecho;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+llorar;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+mano_a_la_cabeza;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+mano_lluvia;cotidiano;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+marcha_atras;transporte;sí;no;hombre mujer robusto mayor mayora adolescente;pendiente;espera a los sistemas procesionales: fuera de este encargo
+media_vuelta;desplazamiento;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+mirar_abajo;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+mirar_arriba;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;va en el paquete; ninguna acción la llama
+mirar_atras;posturas;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+mirar_escaparate;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+mirar_mano_visera;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+mirar_reloj;posturas;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+mirar_retrovisor;transporte;no;no;hombre mujer robusto mayor mayora adolescente;pendiente;espera a los sistemas procesionales: fuera de este encargo
+misa_de_pie;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+misa_sentado;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+mostrar;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+moto_conducir;transporte;sí;no;hombre mujer robusto mayor mayora adolescente;pendiente;espera a los sistemas procesionales: fuera de este encargo
+moto_parado;transporte;sí;no;hombre mujer robusto adolescente;pendiente;espera a los sistemas procesionales: fuera de este encargo
+movil_andar;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+movil_andar_llamada;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+movil_escribir;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+movil_llamar;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+movil_mirar;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;nueva en esta operación
+movil_sentado;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;nueva en esta operación
+negar;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+negar_mano;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+ordenar_estante;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;en la biblioteca
+pagar;vida;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+paraguas_espera;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+parar;desplazamiento;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+parar_carrera;desplazamiento;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+pasajero_nino;transporte;sí;no;adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+pasar_pagina;cotidiano;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+pasear_perro;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+pedir_ayuda;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+persignarse;religiosa;no;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+pintar_pared;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;en la biblioteca
+platillos_andar;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+platillos_parado;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+ponerse_chaqueta;cotidiano;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+ponerse_gorro;cotidiano;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+posar;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+posar_grupo;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+posar_victoria;gestos;sí;no;hombre mujer robusto adolescente nino;disponible sin integrar;en la biblioteca
+preocupado;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+pulgar_arriba;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+pulsar_parada;transporte;no;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+rascarse_brazo;posturas;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+rascarse_cabeza;posturas;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+rastrillar;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;en la biblioteca
+recibir;cotidiano;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+recoger_suelo;cotidiano;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+recuperar_aliento;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+recuperar_equilibrio;movimiento;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+regar_plantas;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+reir;social;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+remover_olla;cotidiano;sí;no;hombre mujer robusto mayor mayora adolescente;integrada;nueva en esta operación
+rezar_de_pie;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+rezar_rosario;culto;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+rezar_rosario_sentado;culto;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+rezar_sentado;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+rotar_tronco;deporte;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+sacar_dinero;cotidiano;no;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;en la biblioteca
+sacudir_ropa;posturas;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+salir_coche;vida;no;no;hombre mujer robusto mayor mayora adolescente;integrada;ya estaba
+saltar;movimiento;no;no;hombre mujer robusto adolescente nino;disponible sin integrar;en la biblioteca
+saltar_adelante;movimiento;no;sí;hombre mujer robusto adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+saltar_alegria;gestos;sí;no;hombre mujer robusto adolescente nino;disponible sin integrar;en la biblioteca
+saltar_alto;movimiento;no;no;hombre mujer robusto adolescente nino;disponible sin integrar;en la biblioteca
+saltar_corriendo;movimiento;no;sí;hombre mujer robusto adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+salto_aire;movimiento;sí;no;hombre mujer robusto adolescente nino;integrada;ya estaba
+salto_aterriza;movimiento;no;no;hombre mujer robusto adolescente nino;integrada;ya estaba
+salto_impulso;movimiento;no;no;hombre mujer robusto adolescente nino;disponible sin integrar;en la biblioteca
+saltos_tijera;deporte;sí;no;hombre mujer robusto adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+saludar_cerca;social;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+saludar_mano;social;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+saludo_dos_besos;social;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+santiguarse;religiosa;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+selfie;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+senalar;social;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+senalar_izq;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+senalar_lejos;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+sentadillas;deporte;sí;no;hombre mujer robusto adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+sentado;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;nueva en esta operación
+sentado_brazos_cruzados;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+sentado_hablando;social;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;nueva en esta operación
+sentado_impaciente;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+sentado_inclinado;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+sentado_mirando;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+sentado_pensativo;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+sentado_reir;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+sentado_relajado;vida;sí;no;hombre mujer robusto mayor mayora adolescente;integrada;ya estaba
+sentado_suelo;posturas;sí;no;hombre mujer robusto adolescente nino;disponible sin integrar;en la biblioteca
+sentarse;vida;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+sentarse_suelo;posturas;no;no;hombre mujer robusto adolescente nino;disponible sin integrar;en la biblioteca
+sorpresa;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+subir_autobus;vida;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+subir_bordillo;movimiento;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+subir_escaleras;desplazamiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+subir_escaleras_pasamanos;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;en la biblioteca
+subir_escaleras_rapido;movimiento;sí;no;hombre mujer robusto adolescente nino;integrada;ya estaba
+tambor_andar;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+tambor_parado;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+teclear;vida;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+tirar_papelera;cotidiano;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+tiritar;posturas;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+tocar_timbre;cotidiano;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+toser;posturas;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+tristeza;gestos;sí;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+trono_der_andar;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+trono_der_bajar;religiosa;no;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+trono_der_levantar;religiosa;no;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+trono_der_llegada;religiosa;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+trono_der_parado;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+trono_der_paso_der;culto;sí;no;hombre mujer robusto mayor adolescente;disponible sin integrar;en la biblioteca
+trono_der_paso_izq;culto;sí;no;hombre mujer robusto mayor adolescente;disponible sin integrar;en la biblioteca
+trono_der_salida;religiosa;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+trono_izq_andar;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+trono_izq_bajar;religiosa;no;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+trono_izq_levantar;religiosa;no;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+trono_izq_llegada;religiosa;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+trono_izq_parado;religiosa;sí;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+trono_izq_paso_der;culto;sí;no;hombre mujer robusto mayor adolescente;disponible sin integrar;en la biblioteca
+trono_izq_paso_izq;culto;sí;no;hombre mujer robusto mayor adolescente;disponible sin integrar;en la biblioteca
+trono_izq_salida;religiosa;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+tropezar;movimiento;no;sí;hombre mujer robusto mayor mayora adolescente nino;incompatible;mueve la raíz: el juego desplaza el cuerpo por código
+trote;movimiento;sí;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+validar_billete;transporte;no;no;hombre mujer robusto mayor mayora adolescente nino;pendiente;espera a los sistemas procesionales: fuera de este encargo
+ven_aqui;gestos;no;no;hombre mujer robusto mayor mayora adolescente nino;integrada;ya estaba
+venerar_beso;culto;no;no;hombre mujer robusto mayor mayora adolescente nino;disponible sin integrar;en la biblioteca
+volante_der;transporte;no;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;va en el paquete; ninguna acción la llama
+volante_izq;transporte;no;no;hombre mujer robusto mayor mayora adolescente;disponible sin integrar;va en el paquete; ninguna acción la llama
