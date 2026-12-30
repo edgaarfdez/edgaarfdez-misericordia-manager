@@ -129,7 +129,7 @@ const cotas={
 export function vehiculo35(api,a,j,reloj,lod,anim){
  const {situar,poner}=api,tipo=a.tipo||'turismo'
  const bici=tipo==='bicicleta',dosRuedas=bici||tipo==='moto'||tipo==='ciclomotor'
- const id=semilla(a.id),noche=j.luz<.35||j.lluvia>.35
+ const id=semilla(a.id),noche=(j.luz<.35||j.lluvia>.35)&&a.estado!=='aparcado'&&!a.reposo   // aparcado, con las luces apagadas
  const ext=tipo==="autobús"?1.6:dosRuedas?.58:1.28
  const u=a.via.en(a.s-ext),v=a.via.en(a.s+ext)
  const pendiente=-Math.atan2(v.y-u.y,Math.hypot(v.x-u.x,v.z-u.z)),giro=Math.atan2(v.x-u.x,v.z-u.z)

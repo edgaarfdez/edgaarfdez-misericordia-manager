@@ -15,8 +15,8 @@
 
 | Recurso | Archivo | Tamaño |
 |---|---|---|
-| Vivienda del presidente, dos plantas y 14 estancias | `salto/interior/casa45.bin` | @CASA@ |
-| Museo, 8 zonas | `salto/interior/museo45.bin` | @MUSEO@ |
+| Vivienda del presidente, dos plantas y 14 estancias | `salto/interior/casa45.bin` | 12,4 MB |
+| Museo, 8 zonas | `salto/interior/museo45.bin` | 6,1 MB |
 | Texturas de interior (procedurales) | `salto/interior/texturas45.bin` | 1,5 MB |
 | Personas de casa, con rostro, ropa y clips | `salto/gente/gente45.bin` | 11,4 MB |
 | Berlina, familiar y todocamino | `vehiculos43/flota43.bin` | 0,9 MB (antes 0,4) |

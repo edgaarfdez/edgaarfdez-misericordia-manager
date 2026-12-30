@@ -1,0 +1,61 @@
+# Operación Salto Generacional: informe
+
+Rama `claude/salto-generacional`. Parte de `main` (c0fb7fe) y reúne el trabajo de Astra 1 y Astra 2 del 30 de diciembre. No se ha fusionado en `main`.
+
+## Qué hay de nuevo en el juego
+
+| Bloque | Estado |
+|---|---|
+| Protagonistas | 8 para elegir al empezar, con nombre, ropa y colores. La elección se guarda |
+| Animaciones | 15 clips más en uso. Los 373 de la biblioteca están clasificados en `ANIMACIONES.csv` |
+| Vehículos | Berlina, familiar y todocamino nuevos, con tres niveles de detalle |
+| Coche automático | Destino en el plano, cambio de destino en marcha, salto del trayecto y aparcamiento solo. Sin controles manuales en pantalla |
+| Casa del presidente | 14 estancias en dos plantas, familia ficticia y editable con rutina, y coche en el patio |
+| Museo | 8 zonas en las naves de la izquierda. Montaje **provisional**, sin imágenes ni patrimonio, pendiente de aprobación |
+| Menú, cámara y sonido | Menú circular con ratón o teclado, cámara más cercana y sonido sintetizado |
+| Luz | La exposición se adapta en la calle y en los interiores |
+| Calle | La escollera del paseo ya no sale embaldosada |
+
+## Pruebas del juego recompilado
+
+| Prueba | Resultado |
+|---|---|
+| `npm test` | 249 de 249 |
+| `node --test salto/prueba/*.test.mjs` | 11 de 11 |
+| `npm run test:urbano` | 10 de 10, con una excepción nueva (ver abajo) |
+| `npm run test:grafico` | Sin fallos |
+| `salto/prueba/partida.mjs`, partida completa con teclado y ratón | 26 de 26 |
+| `salto/prueba/pies.mjs`, apoyo de los pies en interiores | Sin fallos |
+| `cero/prueba/puertas.mjs` | Sin fallos |
+| `cero/prueba/recorrido.mjs` | **2 fallos**, solo con la conducción manual, que está oculta |
+| `salto/prueba/cuadriculas.mjs` | 47 cuadrículas a pie, 16 de ría y 1 en el puente. Sin errores en consola |
+
+**Los dos fallos.** El coche manual se detiene en (−20, 514) y (120, 546). Viene de la regla «el coche no pisa la acera» de Astra 2 (commit 990fc65). Su rama, compilada sola, falla en los mismos dos puntos. `main` no tiene esa regla y pasa. No la he quitado: decide Astra.
+
+**La excepción urbana.** El portón de la casa ahora está abierto, y está en la zona protegida de la Misericordia. La prueba habría fallado, así que he anotado ese objeto con su huella exacta en `audit/urbano/protegida45.json`. Cambian 864 de 392.365 triángulos, todos del portón. Cualquier otro cambio sigue haciendo fallar la prueba.
+
+## Rendimiento
+
+Tiempo medio de procesador por fotograma, en ms y sin dibujar:
+
+| Zona | A pie, `main` | A pie, esta rama | Vista aérea, `main` | Vista aérea, esta rama |
+|---|---|---|---|---|
+| Capilla | 6,87 | 5,44 | 7,21 | 6,38 |
+| Puente | 8,64 | 6,88 | 5,11 | 4,39 |
+| Praza Maior | 8,46 | 6,43 | 8,26 | 7,09 |
+| Casco | 6,85 | 5,98 | 6,04 | 4,72 |
+| Estación | 9,45 | 7,80 | 6,60 | 5,57 |
+
+- Buena parte de la mejora es de la rama de Astra 1.
+- Las llamadas de dibujo suben entre un 3 y un 8 %.
+- El archivo pasa de 40 a 66,5 MB por los interiores y las personas. GitHub avisa a partir de 50 MB; el límite es 100.
+- **Sin medir:** FPS, memoria gráfica, temperatura y arranque en menos de 2 s. Este entorno no tiene tarjeta gráfica. Hay que medirlos en el Mac.
+
+## Cómo volver atrás
+
+- Para descartarlo todo, basta con seguir en `main`: no se ha tocado.
+- Para quitar solo un paso, `git revert <commit>` en esta rama.
+- La conducción manual sigue en el código: `t41_manual: 1` en `mm.v02.settings`.
+- Las partidas anteriores se abren sin conversión.
+
+Los archivos cambiados están en `ARCHIVOS.txt`.

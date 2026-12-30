@@ -2,7 +2,7 @@
 import {abrir} from '../../audit/fluido/arnes.mjs'
 import {spawn} from 'node:child_process'
 const [html,sal,guion]=process.argv.slice(2),W=+(process.env.ANCHO||960),H=+(process.env.ALTO||540),errores=[],{b,p}=await abrir(html,{dibujo:true,ancho:W,alto:H,q:process.env.Q||'high',errores})
-await p.evaluate("__gl.mudo=true;__gl.mip=true");await p.pose({x:-51,z:575,a:2.88,elev:.8,v:76});await p.aPie()
+await p.evaluate("__gl.mudo=true;__gl.mip=true");await p.pose({x:-51,z:575,a:2.88,elev:.8,v:76});await p.evaluate("__estado().week=1");await p.aPie()
 const ff=spawn('ffmpeg',['-y','-f','image2pipe','-framerate','24','-c:v','mjpeg','-i','-','-c:v','libx264','-crf','23','-preset','medium','-pix_fmt','yuv420p','-movflags','+faststart',sal],{stdio:['pipe','ignore','ignore']})
 let n=0;const corre=(t,ms=41.667)=>p.evaluate(({t,ms})=>{__gl.mudo=true;for(let i=0;i<t;i++){__cap.wake();pintar(1,ms)}},{t,ms}),js=(f,a)=>p.evaluate(f,a)
 /** Graba s segundos. cada: código por fotograma. */
@@ -10,8 +10,8 @@ async function graba(s,cada,arg){const N=Math.round(s*24);for(let i=0;i<N;i++){a
 const tecla=(c,si=true)=>js(({c,si})=>dispatchEvent(new KeyboardEvent(si?'keydown':'keyup',{code:c,bubbles:true})),{c,si})
 const espera=async(cond,max=200)=>{for(let i=0;i<max;i++){if(await p.evaluate(cond))return true;await corre(2);await p.waitForTimeout(50)}return false}
 const G={
- async paseo(){await js(()=>{const s=__estado(),k=__cap.tercera;s.ciudad.min=1010;s.ciudad.clima=0;k.poner({x:-70.3,z:534,yaw:.38+Math.PI,giro:.38,pitch:.13,dist:4.4})});for(let i=0;i<14;i++){await corre(20);await p.waitForTimeout(120)}
-  await tecla('KeyW');await graba(13,"k.poner({yaw:k.yaw+(i<150?-.0016:.004)})");await tecla('KeyW',false);await graba(1.5)},
+ async paseo(){const R=JSON.parse(process.env.RUTA||'[[-32.4,604],[-32,592],[-31.4,575.5],[-45,565]]');await js(R=>{const s=__estado(),k=__cap.tercera,y=Math.atan2(R[0][0]-R[1][0],R[0][1]-R[1][1]);s.ciudad.min=1010;s.ciudad.clima=0;window.__R=R.slice(1);k.poner({x:R[0][0],z:R[0][1],yaw:y,giro:y+Math.PI,pitch:.13,dist:4.4})},R);for(let i=0;i<14;i++){await corre(20);await p.waitForTimeout(120)}
+  const guia="const p=k.pos;let q=__R[0];if(__R.length>1&&Math.hypot(q[0]-p.x,q[1]-p.z)<2.2){__R.shift();q=__R[0]}const m=Math.atan2(p.x-q[0],p.z-q[1]);let d=m-k.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));k.poner({yaw:k.yaw+Math.max(-.022,Math.min(.022,d*.07))})";await tecla('KeyW');if(process.env.ENSAYO){for(let i=0;i<14;i++){for(let j=0;j<24;j++){await js(c=>new Function('k',c)(__cap.tercera),guia);await corre(1)}console.log(i,JSON.stringify(await js('[__cap.tercera.pos.x.toFixed(1),__cap.tercera.pos.z.toFixed(1)]')))}}else await graba(14,guia);await tecla('KeyW',false);await graba(1.5)},
  async coche(){await js(()=>{const s=__estado(),k=__cap.tercera;s.ciudad.min=1010;s.ciudad.clima=0;k.poner({x:-23.75,z:5.6,yaw:1.5,giro:-1.5,pitch:.2,dist:4.6})});for(let i=0;i<8;i++){await corre(20);await p.waitForTimeout(100)}
   await tecla('KeyW');await graba(1.25);await tecla('KeyW',false);await graba(.6);await js("__cap.tercera.actuar()");await graba(1.0);await js("document.querySelector('#rueda45 button').click()");await graba(.8);await js("[...document.querySelectorAll('#mapa45 .lista button')].find(b=>/muelle/i.test(b.textContent)).click()");await graba(1.4);await js("document.querySelector('[data-id=mapa45-ir]').click()");await graba(11);await corre(500);await graba(5);
   await js("__cap.tercera.salta45()");await graba(1.6);await corre(40);await js("__cap.tercera.bajar()");await graba(3.4)},

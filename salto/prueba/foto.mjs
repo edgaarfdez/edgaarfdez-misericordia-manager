@@ -4,10 +4,10 @@ import {abrir} from '../../audit/fluido/arnes.mjs'
 import fs from 'node:fs'
 const [html,dir,lista]=process.argv.slice(2),errores=[],tomas=JSON.parse(fs.readFileSync(lista,'utf8'));fs.mkdirSync(dir,{recursive:true})
 const {b,p}=await abrir(html,{dibujo:true,ancho:+(process.env.ANCHO||1280),alto:+(process.env.ALTO||720),q:process.env.Q||'high',errores})
-await p.evaluate("__gl.mudo=true;__gl.mip=true");await p.pose({x:-51,z:575,a:2.88,elev:.8,v:76});await p.aPie()
+await p.evaluate("__gl.mudo=true;__gl.mip=true");await p.pose({x:-51,z:575,a:2.88,elev:.8,v:76});await p.evaluate("__estado().week=1");await p.aPie()
 for(const t of tomas){
  const t0=Date.now()
- await p.evaluate(({t})=>{const s=__estado(),c=__cap,k=c.tercera;s.week=13;s.ciudad.min=t.min??780;s.ciudad.clima=t.clima??0;s.ciudad.vel=1;c.grafico.estado.min=null
+ await p.evaluate(({t})=>{const s=__estado(),c=__cap,k=c.tercera;s.ciudad.min=t.min??780;s.ciudad.clima=t.clima??0;s.ciudad.vel=1;c.grafico.estado.min=null
   __gl.mudo=true;if(t.x!=null)k.poner({x:t.x,z:t.z,yaw:t.yaw??0,pitch:t.pitch??.14,giro:(t.yaw??0)+Math.PI,dist:t.dist??3.4});let i=0;do{c.wake();pintar(1);i++}while((c.city.pendiente||i<40)&&i<500)},{t})
  if(t.antes)await p.evaluate(t.antes)
  for(let i=0;i<(t.espera??6);i++){await p.evaluate("__cap.wake();pintar(12)");await p.waitForTimeout(150)}

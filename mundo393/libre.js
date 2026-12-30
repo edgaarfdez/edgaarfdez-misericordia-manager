@@ -348,15 +348,18 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
    }
   }}
  }
+ function rotulo45(j=reloj(),a=m.actividad){
+  if(fechaAnterior!==+j.fecha){fechaAnterior=+j.fecha;fechaTexto=fechaCorta.format(j.fecha)}
+  const txt=fechaTexto+'  '+formato(j.min)+'   ·   '+euros(m.dinero)+'   ·   '+(a?tareas[a.id][0]+' '+Math.ceil(a.resto)+' min':u.animo)+(guiaPie.destino?' · A pie · '+guiaPie.destino.nombre:'   /   Mi vida')
+  if(hud.textContent!==txt)hud.textContent=txt
+ }
  function actualizar(){
   const j=reloj(),a=m.actividad
   if(u.invitado){
    const n=gente.gente?.[u.invitado-1]
    if(!n||n.actividad!=='visita'||n.anfitrion!==u.hogar||(!n.dentro&&n.invitacion<=gente.reloj))u.invitado=null
   }
-  if(fechaAnterior!==+j.fecha){fechaAnterior=+j.fecha;fechaTexto=fechaCorta.format(j.fecha)}
-  const txt=fechaTexto+'  '+formato(j.min)+'   ·   '+euros(m.dinero)+'   ·   '+(a?tareas[a.id][0]+' '+Math.ceil(a.resto)+' min':u.animo)+(guiaPie.destino?' · A pie · '+guiaPie.destino.nombre:'   /   Mi vida')
-  if(hud.textContent!==txt)hud.textContent=txt
+  rotulo45(j,a)
   volver.hidden=!dentro||!!a
   if(m.aviso){noticia(m.aviso);delete m.aviso;if(!m.llegada)persistir()}
   if(m.llegada){
@@ -419,7 +422,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   for(const uso in usos){const l=lista.filter(l=>l.uso===uso).sort((a,b)=>Math.abs(a.x+40)+Math.abs(a.z-520)-Math.abs(b.x+40)-Math.abs(b.z-520))[0];if(l&&!r.some(q=>q.nombre===usos[uso]))r.push({id:l.id,uso,nombre:l.uso==='casa'||l.uso==='capilla'||l.uso==='museo'?usos[uso]:l.nombre,x:l.x,z:l.z})}
   for(const [id,nombre,x,z] of [['carlos-v','Porta de Carlos V',-70.8,516],['praza-maior','Praza Maior',-51,575],['muelle','Aparcamiento del muelle',44,475],['jardines','Jardines Noriega Varela',-179,499],['santa-maria','Santa María do Campo',-87.7,673],['san-francisco','San Francisco',74.1,605.5],['mercado','Mercado',87.8,528],['teatro','Teatro Pastor Díaz',-1,650]])r.push({id,nombre,x,z})
   return r}
- return {lugares45,get en45(){return mira45&&dentro},get probando(){return !!probador},get probador(){return probador},aspecto,paso,andar,guiar(dt,manual){
+ return {lugares45,rotulo:()=>rotulo45(),get en45(){return mira45&&dentro},get probando(){return !!probador},get probador(){return probador},aspecto,paso,andar,guiar(dt,manual){
   if(manual)guiaPie.parar()
   return guiaPie.avanzar(dt,reloj())
  },parar:guiaPie.parar,get destino(){return guiaPie.destino?.id},get pose(){

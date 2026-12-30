@@ -228,7 +228,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   vida()?.situar41?.(pos,giro,Math.abs(v))
  }
  let modo45=null
- function rodar45(dt){const P=piloto();if(!P)return;const n=Math.max(1,Math.ceil(dt/.05));if(!maniobra)for(let i=0;i<n;i++)P.paso(dt/n);const q=P.pose(dt);q.dt=dt;coche.desde(q)}
+ function rodar45(dt){const P=piloto();if(!P)return;const n=Math.max(1,Math.ceil(dt/.05));if(!maniobra)for(let i=0;i<n;i++)P.paso(dt/n);const q=P.pose(dt);q.dt=dt;coche.desde(q);coche.dibujo.reposo=P.g.modo==='aparcado'}
  // ---- Interacción ----------------------------------------------------------------------------
  const mundo=crearLibre({bancos:datos41.bancos,vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,
   sentar(q){if(jugador)sentarse({x:q.x,z:q.z,g:q.giro})},
@@ -403,7 +403,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   // Entra con el mismo rumbo que la vista de gestión; si detrás hay un muro, mira hacia donde ya miraba el personaje
   yaw=corto(iso.a);if(col.rayo(pos.x,pos.y+aj.altura,pos.z,Math.sin(yaw),.12,Math.cos(yaw),3)<1.9)yaw=corto((p.giro??giro)+Math.PI)
   giro=corto(yaw+Math.PI);pitch=.17;dist=aj.distancia;libre=dist;iniciado=false
-  if(piloto())coche.desde(piloto().pose())
+  if(piloto()){coche.desde(piloto().pose());coche.dibujo.reposo=piloto().g.modo==='aparcado'}
   else if(!coche.estado&&!coche.recuperar())coche.aparcar(pos)
   else coche.sincronizar()
   const ciudad=v.contexto.estado().ciudad
@@ -455,7 +455,9 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
    if(tieso>0&&(tieso-=dt)<=0)jugador.siente('neutra')
    jugador.avanza(dt,false);jugador.vigila();util393?.()
    const e45=mundo.en45;if(e45){const q=e45.p;if(Math.hypot(q.x-pie45.x,q.z-pie45.z)>.5||q.planta!==pie45.p)jugador.olvidaPies();pie45.x=q.x;pie45.z=q.z;pie45.p=q.planta}else pie45.x=1e9
-   if(e45&&!pose&&!entero)jugador.apoya((x,z)=>mundo.en45.suelo(x,z),dt)
+   if(e45&&!pose&&!entero){   // los pies se apoyan donde está el cuerpo dentro de la vivienda, no en la calle
+    const q=e45.p;j.position.set(q.x,q.y,q.z);j.rotation.y=q.giro;jugador.apoya((x,z)=>e45.suelo(x,z),dt);j.position.set(pos.x,yCam+alza,pos.z);j.rotation.y=giro
+   }
    else if(uso||entero||mundo.dentro)jugador.olvidaPies();else jugador.apoya((x,z)=>col.suelo(x,z,pos.y+.42),dt,{suelto:aire||agacha})
   }
   if(trans){
@@ -464,7 +466,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   }else aplicar(ojo,mira,fov,aspect,libre<1?.045:.08)
   if(modo==='si'){
    if(!mundo.dentro){if(calle===null)calle=' ';rotular()}else calle=null
-   if(conduce){}
+   if(conduce)mundo.rotulo()   // la hora sigue corriendo durante el viaje
    else if(!uso&&!aire&&!maniobra&&!mundo.bloqueado&&!mundo.dentro&&coche.junto(pos,.9)&&(!piloto()||['aparcado','detenido'].includes(piloto().g.modo))){mundo.paso(dt)
     cerca={tipo:'coche'};accion.hidden=ruedaAbierta();const texto=(tactil?'':'E · ')+(piloto()?'Tu coche':t('Conducir','Conducir'));if(accion.textContent!==texto)accion.textContent=texto}
    else{if(cerca?.tipo==='coche'){cerca=null;accion.hidden=true}
