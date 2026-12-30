@@ -17,10 +17,10 @@ export function coches44(){
  const lista=FIJOS.map(([x,z,a,m,c,e0],i)=>{const mod=m?'F01':TURNO[(i*5+(i>>3))%7],e=e0*(AJUSTE[mod]??1)
   const s=Math.sin(a),k=Math.cos(a),h=(u,v)=>cota44(x+s*u+k*v,z+k*u-s*v),A=h(1.28,0),B=h(-1.33,0),C=h(0,.74),D=h(0,-.74)
   Z.set(s*2.61,A-B,k*2.61).normalize();X.set(k*1.48,C-D,-s*1.48).normalize();Y.crossVectors(Z,X).normalize();X.crossVectors(Y,Z)
-  const y=(A+B+C+D)/4,mat=new T.Matrix4().makeBasis(X,Y,Z).setPosition(x,y+.004,z).scale(S.set(e,e,e));return {x,z,m:mod,c:new T.Color(c),mat}
+  const y=(A+B+C+D)/4,mat=new T.Matrix4().makeBasis(X,Y,Z).setPosition(x,y+.004,z).scale(S.set(e,e,e));return {x,z,m:mod,c:new T.Color(c),mat,caja:e===e0?mat:mat.clone().scale(new T.Vector3(e0/e,e0/e,e0/e))}
  })
  // Cuerpos para la colisión del jugador: una malla de cajas que la cámara no dibuja
- {const p=[],i=[];for(const o of lista){const n=p.length/3,w=.88,l=o.m==='F01'?2.45:2.0,t=o.m==='F01'?1.9:1.4;for(const y of [.0,t])for(const [a,b] of [[-w,-l],[w,-l],[w,l],[-w,l]]){O.set(a,y,b).applyMatrix4(o.mat);p.push(O.x,O.y,O.z)}
+ {const p=[],i=[];for(const o of lista){const n=p.length/3,w=.88,l=o.m==='F01'?2.45:2.0,t=o.m==='F01'?1.9:1.4;for(const y of [.0,t])for(const [a,b] of [[-w,-l],[w,-l],[w,l],[-w,l]]){O.set(a,y,b).applyMatrix4(o.caja);p.push(O.x,O.y,O.z)}
    for(const [a,b,c,d] of [[4,7,6,5],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]])i.push(n+a,n+b,n+c,n+a,n+c,n+d)}
   const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setIndex(i);const m=new T.Mesh(G,new T.MeshBasicMaterial());m.name='Coches_estacionados_cuerpo';m.layers.disableAll();m.userData.altimetria=true;m.castShadow=false;g.add(m)}
  if(!flota){g.userData.mover=g.userData.encuadre=()=>{};return g}
