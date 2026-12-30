@@ -4,7 +4,7 @@ import {caja,prisma} from '../real/kit40.js'
 import {parasol40,mesa40,cota40,PLAZA,X1} from '../real/praza40.js'
 import {barrotes,viga} from '../mise41/taller41.js'
 import {anotarCopa} from '../grafico/copas.mjs'
-import ciudad from '../city.json'
+import ciudad from '../city.json' with {type:'json'}
 import {ALCORQUES44} from './arboles44.mjs'
 import {acera44} from './ambito44.js'
 const PARASOLES=[[48.9,560.4,2.7],[48.4,564.4,2.9],[48.9,567.6,2.7],[48.1,571.4,2.9]]

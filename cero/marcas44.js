@@ -1,6 +1,6 @@
 // Señalización horizontal de Punto Cero (0.44): líneas de borde y eje leídas en la ortofoto, pasos que faltaban, detenciones y plazas con una
 // sola línea entre contiguas. Datos: cero/fuente/marcas.py.
-import D from './marcas44.json'
+import D from './marcas44.json' with {type:'json'}
 import {suelo} from '../altimetria.js'
 import {pega} from '../fase2/suelo42.js'
 import {viejo41,calzada41} from '../mise41/ambito41.js'

@@ -1,6 +1,6 @@
 // Pavimento enrasado (0.44): calles de plataforma única donde el viario dibujaba asfalto, arena o tiras de acera con bordillo.
 // Datos: cero/fuente/pavimentos.py. El adoquín y la losa van a la cota de las aceras vecinas, sin escalón.
-import D from './pavimentos44.json'
+import D from './pavimentos44.json' with {type:'json'}
 import {pega} from '../fase2/suelo42.js'
 import {cota44,acera44} from './ambito44.js'
 import {hundimientoSF} from './sanfrancisco44.js'

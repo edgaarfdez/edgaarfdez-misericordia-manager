@@ -1,7 +1,7 @@
 // Aparcamiento del muelle viejo (0.44): plazas con una sola línea, franja ajardinada con bordillo, isleta y glorieta de
 // bordillo amarillo, rampa de varada, separación con la estación y valla verde de la calle lateral.
 // Datos y certezas: cero/fuente/muelle.py. Contornos medidos en la ortofoto PNOA (IGN, CC BY 4.0).
-import D from './muelle44.json'
+import D from './muelle44.json' with {type:'json'}
 import {point} from '../viarioP0.js'
 import {suelo} from '../altimetria.js'
 import {cota44} from './ambito44.js'
@@ -53,6 +53,6 @@ export function verde44(){
  for(const [x,z,w] of [[97.9,474.2,.8],[100.2,478.1,.7],[105.2,485.8,.75],[108.6,492.4,.65],[111.7,499.4,.75],[114.2,505.0,.6]])anotarCopa(x,suelo(x,z)+.5,z,w,.62,w,0x5a7040)
  for(let i=0;i<20;i++){const t=(i+.5)/20,x=98.6+t*51,z=473.35-t*51*.1655+.15*Math.sin(i*4.1),r=.95+.3*Math.sin(i*2.1);anotarCopa(x,suelo(x,z)+.72,z,1.25,.8+.12*Math.sin(i*3.3),r*.85,i%3?0x4c6238:0x5f7444)}
 }
-import SEN from './senales44.json'
+import SEN from './senales44.json' with {type:'json'}
 // Las de senales44.json salen de cero/fuente/marcas.py: deducidas de la marca vial o del paso, certeza C
 export const SENALES44=[...SEN,[95.6,516.5,'prohibida',Math.atan2(.9,-.45)],[60.6,512.3,'paso',Math.atan2(.6,.8)]]

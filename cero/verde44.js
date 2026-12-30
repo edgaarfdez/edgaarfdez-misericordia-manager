@@ -2,7 +2,7 @@
 // seca según la ortofoto, vértice a vértice; las copas poliédricas pasan al arbolado instanciado, en el mismo pie y con el
 // mismo radio, y se añaden las que faltaban. Datos: cero/fuente/verde.py → verde44.json.
 import * as T from 'three'
-import D from './verde44.json'
+import D from './verde44.json' with {type:'json'}
 import {N} from '../grafico/capas.mjs'
 import {anotarCopa,anotarTronco} from '../grafico/copas.mjs'
 const [X0,Z0]=D.o,mapa=new Uint8Array(D.w*D.h);{let i=0;for(const q of D.r.split(',')){const n=parseInt(q.slice(1),36);mapa.fill(+q[0],i,i+n);i+=n}}
