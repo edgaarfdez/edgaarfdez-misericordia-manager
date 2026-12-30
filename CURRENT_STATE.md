@@ -1,3 +1,9 @@
+# 0.46 · Consolidación en `main` · 31 de diciembre de 2026
+
+Versión vigente. Empezar por `docs-consolidacion-046/INFORME.md`; Astra, por `docs-consolidacion-046/PARA-ASTRA.md`. Restauración: `backup/main-antes-consolidacion-046` (6707a0f). Lo que sigue es el estado anterior.
+
+---
+
 # Operación Cimientos · 0.39.1-experimental.1 · 28/12/2026
 
 Rama `astra/0391-cimientos`. Fusión recuperable 8214dcd sobre 4aaccff y fba06a6. Implementación 14217ab. Compilar con Node 24 como indica el [informe](docs-0391/INFORME.md). La compilación 0.39.0 de la raíz se conserva. Ver [resultados](docs-0391/RESULTADOS.md) y [contrato entre motores](docs-0391/INTERCAMBIO.md). Sin cambios territoriales ni de motor. El atlas vigente sigue siendo Atlas-0390.geojson. Sin fusión con main ni aprobación para producción. La decisión corresponde a Edgar.

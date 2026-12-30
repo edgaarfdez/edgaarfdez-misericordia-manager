@@ -1,3 +1,15 @@
+# 0.46 · Consolidación
+
+31 de diciembre de 2026. En `main`. Informe en `docs-consolidacion-046/INFORME.md`.
+
+- Museo con el patrimonio montado, cartelas y vista de cerca. Todo provisional.
+- Las 74 animaciones pendientes se usan jugando: capilla, parque, taller de porte, bicicleta, coche, autobús y tráfico.
+- 13 rostros más; vecinos sentados y viajeros con cuerpo. Microbús B01 en la L1, habitáculo en el coche y ciclomotor nuevo.
+- Texturas comprimidas en memoria y asfalto rehecho.
+- Corregido: la partida no se guardaba con vecinos con rostro cerca, y el autobús al muelle no arrancaba.
+
+---
+
 # 0.39.0-alpha.1 · Fluidez Total
 
 25 de diciembre de 2026. Rama `claude/039-fluidez-total`. Informe en `docs-0390/INFORME.md`.
