@@ -1,3 +1,4 @@
+import {PUNTOS46} from '../../museo46/montaje46.mjs'
 // Estancias (para reflejos y rótulos) y puntos de uso de cada interior, en coordenadas de plano: x por la fachada, y hacia el fondo.
 export const SALAS45={
  casa:[
@@ -31,5 +32,6 @@ export const PUNTOS45={
   {id:'salir',n:'Salir a la calle',p:0,x:25.76,y:.7,r:1.3},
   {id:'mostrador',n:'Recepción',p:0,x:22.3,y:6.0,r:1.5,m:[22.3,7],op:[['Consultar el museo','museo'],['Abrir o cerrar al público','horario']]},
   {id:'maqueta',n:'Maqueta de Viveiro',p:0,x:12.8,y:5.55,r:1.5,m:[12.8,3.75],op:[['Observar la maqueta','clip:senalar']]},
-  {id:'mesa1',n:'Mesa de conservación',p:0,x:22.6,y:13.1,r:1.3,m:[22.6,12],op:[['Consultar la zona','conservacion']]}]}
+  {id:'mesa1',n:'Mesa de conservación',p:0,x:22.6,y:13.1,r:1.3,m:[22.6,12],op:[['Consultar la zona','conservacion']]},
+  ...PUNTOS46]}
 export const nombreSala=(nom,x,z,p)=>SALAS45[nom].find(s=>s.p===p&&x>=s.x0-.1&&x<=s.x1+.1&&-z>=s.y0-.1&&-z<=s.y1+.1)?.n??''

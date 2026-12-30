@@ -116,7 +116,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   if(m.actividad)return {titulo:'Interrumpir · '+tareas[m.actividad.id][0],fn:cancelar}
   if(dentro){
    const rot=mira45?dentro.l.nombre+' · '+nombreSala(dentro.M.nom,dentro.p.x,dentro.p.z,dentro.p.planta):dentro.l.nombre;if(lugar.textContent!==rot)lugar.textContent=rot
-   if(mira45)return ruedaAbierta()?null:mira45()
+   if(mira45)return ruedaAbierta()||dentro.obs?.activo?null:mira45()
    return interior(dentro,j)
   }
   let l=puertaCercana(puertas(pos),pos)
@@ -455,12 +455,13 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   if(!dentro&&!(capilla.fisica?.dentro(pos)&&m.actividad))return null
   if(mira45)return pose45(m.actividad)
   return ({dormir:'dormir_boca_arriba','sofá':'sentado_relajado',silla:'sentado_mirando',rezar:'rezar_de_pie'})[m.actividad?.id]
- },get dentro(){return dentro},get factor(){return ritmo(u)},get bloqueado(){return !!cambio||abriendo||!panel.hidden||!!m.actividad||!!probador||ruedaAbierta()},
+ },get dentro(){return dentro},get factor(){return ritmo(u)},get bloqueado(){return !!cambio||abriendo||!panel.hidden||!!m.actividad||!!probador||ruedaAbierta()||!!dentro?.obs?.activo},
   mirar(dx,dy=0){if(!dentro)return;if(mira45)dentro.mirar(dx,dy);else dentro.p.yaw-=dx},acercar(k){if(mira45)dentro.acercar(k)},
-  actuar(){if(probador||ruedaAbierta())return true;guiaPie.parar();if(abriendo){cancelarEntrada();return true}if(!panel.hidden)return true;if(!cerca)return false;if(!cambio&&!abriendo)cerca.fn();return true},
+  actuar(){if(dentro?.obs?.activo){dentro.obs.cerrar();return true}if(probador||ruedaAbierta())return true;guiaPie.parar();if(abriendo){cancelarEntrada();return true}if(!panel.hidden)return true;if(!cerca)return false;if(!cambio&&!abriendo)cerca.fn();return true},
   tecla(k,repeat){
    if(probador)return k!=='Tab'&&k!=='Enter'&&k!=='Space'
    if(ruedaAbierta())return repeat||teclaRueda(k)
+   if(dentro?.obs?.activo)return dentro.obs.tecla(k)
    if(abriendo){
     if(k==='Escape'||k==='KeyQ'||k==='KeyE'){if(!repeat)cancelarEntrada();return true}
     return k!=='KeyV'

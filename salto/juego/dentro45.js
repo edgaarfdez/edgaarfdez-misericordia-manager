@@ -38,12 +38,13 @@ export function dentro45({u,m,sala,gesto,comenzar,mochila,noticia,persistir,sali
  }
  const TEXTO={
   museo(){const [a,b]=horarioMuseo(u);panel.abrir('Museo de la Cofradía');panel.texto('Edificio de la Casa de Hermandad · distribución provisional, pendiente de aprobación.');panel.texto(b>a?'Abierto al público de '+a+' a '+b+' h. La presidencia entra a cualquier hora.':'Cerrado al público. La presidencia entra a cualquier hora.')
-   panel.texto('Las peanas, vitrinas y maniquíes están vacíos: esperan las piezas que decida la Cofradía.');const s=estado(),L=s.inventory.filter(q=>ubicacion(s,q.id).lugar==='museo');panel.texto(L.length?'Piezas asignadas al museo: '+L.map(q=>q.name).join(', '):'Ninguna pieza del patrimonio está asignada al museo todavía.')},
+   panel.texto('Acércate a una pieza y pulsa E para verla de cerca y leer su cartela. Todas son reproducciones digitales provisionales. Las vitrinas con «espacio reservado» esperan pieza.');const s=estado(),L=s.inventory.filter(q=>ubicacion(s,q.id).lugar==='museo');panel.texto(L.length?'Piezas asignadas al museo: '+L.map(q=>q.name).join(', '):'Ninguna pieza del patrimonio está asignada al museo todavía.')},
   horario(){const M=m.museo45??={abre:10,cierra:19};panel.abrir('Horario del museo');const pon=(k,rot,min,max)=>{const l=panel.crear('label',rot+' · '+M[k]+' h'),i=document.createElement('input');i.type='range';i.min=min;i.max=max;i.step=1;i.value=M[k];i.oninput=()=>{const v=+i.value;if(k==='abre'?v>=M.cierra:v<=M.abre){i.value=M[k];return}M[k]=v;l.firstChild.data=rot+' · '+v+' h'};i.onchange=persistir;l.append(i)}
    M.abre??=10;M.cierra??=19;pon('abre','Apertura',7,20);pon('cierra','Cierre',9,23);panel.boton(M.cerrado?'Abrir al público':'Cerrar al público',()=>{M.cerrado=!M.cerrado;TEXTO.horario()})},
   conservacion(){panel.abrir('Conservación y reserva');const s=estado();panel.texto('Acceso: '+contrato.zonas.reserva.join(' y ')+'.');for(const q of s.inventory.slice(0,14))panel.texto(q.name+' · '+q.condition+' % · '+ubicacion(s,q.id).lugar);panel.texto('Los trabajos de restauración se encargan desde Gestión.')}}
  function haz(op){
   if(op.startsWith('clip:')){gesto(op.slice(5));return}
+  if(op.startsWith('observar:')){if(!D.obs?.abrir(op.slice(9)))noticia('La pieza todavía no está montada');return}
   if(op==='mochila'){gesto('coger_estante');return mochila()}if(op==='agua'){gesto('beber_de_pie');efecto(u,{},45);noticia('Has bebido agua');return persistir()}
   if(op==='aspecto')return aspecto();if(TEXTO[op])return TEXTO[op]();const e=comenzar(op);if(e)noticia(e)
  }
