@@ -39,3 +39,10 @@ El último paso necesita un HTML **sin** el kit (el de `dec7925`): si no, cuenta
 ## Volver atrás
 
 `git revert` de los commits de esta rama, o usar `dec7925`.
+
+## Fusión a main (30-12-2026) · pendiente para Astra 2
+
+- `990fc65` y `dec7925` (`astra2/viveiro-jugable-3012`) no han entrado en `main`.
+- Motivo: con las calles de Punto Cero, `conducir/coche41.mjs` (`acera()` tratada como choque) detiene el coche propio en los trayectos «avenida → puente» (hacia x -20, z 514) y «glorieta y supermercado» (hacia x 120, z 546). Sin esa condición, los cuatro trayectos de `cero/prueba/recorrido.mjs` pasan.
+- Propuesta: revisar `superficie()` de `suelo3612.mjs` contra la calzada nueva antes de usarla como límite, y volver a pasar `node cero/prueba/recorrido.mjs juego.html`.
+- Escaparates: queda la versión de 0.44 (`tienda44` en `grafico/material.js`) en lugar del «género expuesto» de Punto Cero, con sus montantes acristalados conservados.

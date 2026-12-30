@@ -1,5 +1,7 @@
 # Rescate artístico 0.44 · 30 de diciembre de 2026
 
+> **Actualización 30-12-2026 (fusión a `main`).** A `main` entran solo los commits de arte, sobre Punto Cero, **sin** `990fc65` ni `dec7925` de Astra 2. El texto siguiente describe la rama antes de fusionar.
+
 Rama `claude/viveiro-real-rescate-artistico`. Parte de `astra2/integracion-tecnica-mapa-3012` en `dec7925`. Sin fusionar. `main` y las ramas de Astra no se han tocado. `world.js` es idéntico al de Astra 2.
 
 ## Auditoría de ramas
