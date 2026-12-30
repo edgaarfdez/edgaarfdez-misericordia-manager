@@ -62,10 +62,10 @@ import oidn
 def sin_grano(a):                                           # OpenImageDenoise, filtro propio de mapas de luz
     a=np.ascontiguousarray(a,np.float32);r=np.zeros_like(a);d=oidn.NewDevice();oidn.CommitDevice(d);f=oidn.NewFilter(d,'RTLightmap');oidn.SetSharedFilterImage(f,'color',a,oidn.FORMAT_FLOAT3,a.shape[1],a.shape[0]);oidn.SetSharedFilterImage(f,'output',r,oidn.FORMAT_FLOAT3,a.shape[1],a.shape[0]);oidn.CommitFilter(f);oidn.ExecuteFilter(f);oidn.ReleaseFilter(f);oidn.ReleaseDevice(d);return r
 LV={}
-for modo in('dia','noche'):
+for modo in('noche','dia'):                                  # cada paso se guarda: si se corta, se vuelve a lanzar y sigue
     luces(o,alto,0. if modo=='dia' else 1.,1. if modo=='dia' else 0.)
     for p in plantas:
-        t=time.time();a=sin_grano(hornea(OB[p,'mapa'],LADO,LADO,SPP));np.save(f'{sal}/{nom}_{p}_{modo}.npy',a.astype(np.float16));print(' mapa',round(time.time()-t),flush=True);LV[p,modo]=por_vertice(OB[p,'vert'],SPP*2);G_=[(mt,len(q[0])) for mt,q in PZ[p,'vert'].items()];VV=np.vstack([q[0] for q in PZ[p,'vert'].values()]);NN=np.vstack([q[1] for q in PZ[p,'vert'].values()]);k_=np.concatenate([np.full(n,mt!='sonda') for mt,n in G_]);LV[p,modo][k_]=alisa(VV[k_],NN[k_],LV[p,modo][k_]);print(' vert',len(LV[p,modo]),round(time.time()-t),flush=True);g=PZ[p,'vert'];i=0
+        t=time.time();fm,fv=f'{sal}/{nom}_{p}_{modo}.npy',f'{sal}/{nom}_{p}_{modo}_vert.npy';a=np.load(fm).astype(np.float32) if os.path.exists(fm) else sin_grano(hornea(OB[p,'mapa'],LADO,LADO,SPP));np.save(fm,a.astype(np.float16));print(' mapa',round(time.time()-t),flush=True);LV[p,modo]=np.load(fv) if os.path.exists(fv) else por_vertice(OB[p,'vert'],int(SPP*1.3));np.save(fv,LV[p,modo]);G_=[(mt,len(q[0])) for mt,q in PZ[p,'vert'].items()];VV=np.vstack([q[0] for q in PZ[p,'vert'].values()]);NN=np.vstack([q[1] for q in PZ[p,'vert'].values()]);k_=np.concatenate([np.full(n,mt!='sonda') for mt,n in G_]);LV[p,modo][k_]=alisa(VV[k_],NN[k_],LV[p,modo][k_]);print(' vert',len(LV[p,modo]),round(time.time()-t),flush=True);g=PZ[p,'vert'];i=0
         for mt in g:
             if mt=='sonda':V,N=g[mt][:2];L=LV[p,modo][i:i+len(V)];b=np.zeros((len(GY),len(GX),2,3));c=np.zeros((len(GY),len(GX),2,1));ix=(V[:,0]//PASO).astype(int);iy=(V[:,1]//PASO).astype(int);k=(N[:,2]<0).astype(int);np.add.at(b,(iy,ix,k),L);np.add.at(c,(iy,ix,k),1);b/=np.maximum(c,1)
             i+=len(g[mt][0])

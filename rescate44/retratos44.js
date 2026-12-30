@@ -34,7 +34,9 @@ export async function crearRetratos(grupo,B,H,nombres){
   m.malla.name='Retrato44_'+f.id;m.malla.visible=false;m.malla.userData.noColision=true;m.malla.userData.ids35=[];grupo.add(m.malla)
   c.g={m,R,libres:[],por:new Map(),n:0,fino:true,max:RETRATO.porCara}
  }
- const cara=(n,t,r)=>{const l=porTalla[t];return l&&(n.__c44??=l[Math.floor(r*l.length)%l.length])}
+ // El cuerpo es un objeto de dibujo: no enumerable, para que no entre en la partida al guardar (structuredClone fallaba y no se guardaba nada)
+ const rostro=(n,c)=>{Object.defineProperty(n,'__c44',{value:c,writable:true,configurable:true,enumerable:false});return c}
+ const cara=(n,t,r)=>{const l=porTalla[t];return l&&(n.__c44??rostro(n,l[Math.floor(r*l.length)%l.length]))}
  return {
   /** Piel y pelo de la cara que le toca, para que el cuerpo lejano tenga los mismos. */
   tintes(n,t,r){const c=cara(n,t,r);return c&&(c.tintes??={piel:'#'+tono.setRGB(...c.f.tono).getHexString(),pelo:'#'+tono.setRGB(...c.f.pelo).getHexString()})},

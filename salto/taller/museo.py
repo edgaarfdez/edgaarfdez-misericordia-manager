@@ -212,9 +212,9 @@ def museo():
         for q in(-1,1):K('laton',caja(.014,.012,.57,.002,1).mueve(q*.757,-.692,.38))
         K('nogal',caja(.86,.60,.10,.014,2).mueve(0,-.40,1.07),MAD);K('laton',caja(.87,.61,.012,.002,1).mueve(0,-.40,1.09))
         o.tope(I,y-1.7,I+1.75,y+1.7,1.2);carril(m,3.0,y-1.0,G,(I+.4,y,2.0),50,34);carril(m,3.0,y+1.0,G,(I+.4,y,2.0),50,34);carril(m,2.6,y,G,(I+.5,y,.8),22,40)
-        o.rotulos.append(dict(texto=t,x=I+.70,y=y,z=.33,g=90,w=1.5,d=0,frente=True));panel(m,I,y+(1.95 if y<4 else -1.95),1.95,90,.62,.95,t.split(' ')[-1] if len(t)<12 else ' '.join(t.split(' ')[1:]),s)
+        o.rotulos.append(dict(texto=t,x=I+.70,y=y,z=.33,g=90,w=1.5,d=0,frente=True))
     altar(2.45,'Santa María Magdalena','Imagen pendiente de aprobación');altar(6.65,'San Juan Evangelista','Imagen pendiente de aprobación')
-    banco(m,4.3,7.6,0,1.6)
+    banco(m,4.3,7.6,0,1.6);panel(m,I,4.55,1.95,90,.70,.95,'Altares','Imágenes pendientes de aprobación')
     # sala 2: hábitos de nazareno a la izquierda y mujeres del cortejo a la derecha, sobre tarimas negras
     def tarima(x,y,w,d,h=.16):o.pon('nogal',caja(w,d,h-.02,.008,1).mueve(x,y,0),(.30,.27,.25));o.pon('terciopelo',caja(w-.05,d-.05,.02,.004,1).mueve(x,y,h-.02),(.11,.105,.10));o.pon('laton',caja(w+.01,d+.01,.012,.002,1).mueve(x,y,h-.045));o.tope(x-w/2,y-d/2,x+w/2,y+d/2,1.2)
     tarima(1.05,13.0,1.35,7.4)

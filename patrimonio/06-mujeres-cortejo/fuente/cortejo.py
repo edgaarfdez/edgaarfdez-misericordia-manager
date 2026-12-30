@@ -81,7 +81,7 @@ def tubo(n,Q,R,m,seg=10):
 def recogido(X,ztop,nom,tono,r):                             # pelo estirado hacia atrás con moño bajo: envolvente del cráneo por rayos, sin copiar ningún peinado real
     from scipy.spatial import cKDTree
     K=X[X[:,2]>ztop-.17];ce=np.array([K[:,0].mean(),(K[:,1].min()+K[:,1].max())/2+.012,ztop-.092]);d=X-ce;l=np.linalg.norm(d,axis=1);kd=cKDTree(d/l[:,None]);na,nf=72,26;V=[];U=[]
-    pm=np.interp(np.abs(np.linspace(-180,180,na,endpoint=False)),[0,25,48,66,82,100,125,180],[44,45,54,70,80,100,116,122])
+    pm=np.interp(np.abs(np.linspace(-180,180,na,endpoint=False)),[0,25,48,66,82,100,125,180],[53,54,62,76,84,102,117,123])
     RR=np.zeros((na,nf))
     for i,a in enumerate(np.linspace(-np.pi,np.pi,na,endpoint=False)):
         for j in range(nf):
@@ -89,7 +89,7 @@ def recogido(X,ztop,nom,tono,r):                             # pelo estirado hac
     RR=gaussian_filter(RR,(1.6,1.2),mode=('wrap','nearest'))
     for i,a in enumerate(np.linspace(-np.pi,np.pi,na,endpoint=False)):
         for j in range(nf):
-            s=j/(nf-1);f=math.radians(pm[i])*s;q=np.array([math.sin(a)*math.sin(f),-math.cos(a)*math.sin(f),math.cos(f)]);p=ce+q*(RR[i,j]+.0105*(1-s**7)+.0005+.0012*math.sin(i*2.6)*s);V.append(p);x,y=p[0]-ce[0],p[1]-ce[1];U.append(((math.atan2(x,.10-(p[2]-ce[2])*.0+.02))*3.,(y*1.6+p[2])*4))
+            s=j/(nf-1);f=math.radians(pm[i])*s;q=np.array([math.sin(a)*math.sin(f),-math.cos(a)*math.sin(f),math.cos(f)]);p=ce+q*(RR[i,j]+.0165*(1-s**6)+.0005+.0012*math.sin(i*2.6)*s);V.append(p);x,y=p[0]-ce[0],p[1]-ce[1];U.append(((math.atan2(x,.10-(p[2]-ce[2])*.0+.02))*3.,(y*1.6+p[2])*4))
     Mp=mat('Pelo_'+tono,(.03,.02,.015),.38,0,True)
     if len(Mp.node_tree.nodes)<4:
         h=np.random.default_rng(9).standard_normal((256,512));h=gaussian_filter(h,(18,.7),mode='wrap');h/=h.std();b=np.array({'castano':(.055,.028,.014),'oscuro':(.020,.014,.011),'cano':(.36,.35,.34)}[tono]);tex(Mp,img('pelo_'+tono,np.clip(b*(1+.38*h)[...,None],.002,1)**(1/2.2)));gx=np.gradient(h*.9,axis=1);n=np.stack([-gx,0*gx,np.ones_like(gx)],-1);n/=np.linalg.norm(n,axis=-1,keepdims=True);tex(Mp,img('pelo_nrm_'+tono,n*.5+.5,'Non-Color'),'Normal')

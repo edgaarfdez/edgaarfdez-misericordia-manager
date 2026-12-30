@@ -27,6 +27,10 @@ export function piezas45({scene,M,estado,mundo,sondea,nueva}){
   g.add(m);luz.poner(m);grupo.add(g);g.updateMatrixWorld(true);const c=new T.Box3().setFromObject(g),e=c.getBoundingSphere(new T.Sphere()),s=nueva();sondea(M,Math.min(M.plano.ancho-.5,Math.max(.5,a.x+Math.sin(g.rotation.y)*1.2)),Math.min(-.5,Math.max(-M.plano.fondo+.5,-a.y+Math.cos(g.rotation.y)*1.2)),0,s)
   // Foco de sala: alto y por delante de la pieza, algo a un lado, como los carriles del techo
   luz.U.i45K.value.set(Math.sin(g.rotation.y)*.62+Math.cos(g.rotation.y)*.30,.72,Math.cos(g.rotation.y)*.62-Math.sin(g.rotation.y)*.30).normalize()
+  if(/^cortejo/.test(k))luz.U.i45K.value.y*=.55,luz.U.i45K.value.normalize()          // rostros: luz más baja, sin sombras duras en los ojos
+  // Tejidos y madera, sin brillo de foco: si no, el negro del hábito se ve gris. El metal lo da el reflejo de la sala
+  luz.U.i45S.value=.16;for(const q of luz.copia.values()){q.userData.env0=q.metalness>.4?({'corona-clemencia':2.6,'trono-clemencia':1.7,farol:1.5}[k]??1.15):q.roughness<.35?.55:.16;if(/encaje/i.test(q.name)){q.transparent=true;q.alphaTest=.03;q.depthWrite=false;q.side=T.DoubleSide;q.alphaToCoverage=false}}
+  if(k==='corona-clemencia'){const n=new T.Mesh(new T.CylinderGeometry(.085,.11,.21,40),new T.MeshStandardMaterial({color:0x14090a,roughness:.9,name:'Soporte_Terciopelo'}));n.position.y=-.105;g.add(n);luz.poner(n)}
   L.push({k,id,a,g,luz,s,e,sala:a.sala})
  }
  function coloca(){                                          // solo se rehace si algo ha cambiado de sitio
@@ -38,7 +42,7 @@ export function piezas45({scene,M,estado,mundo,sondea,nueva}){
  // Reserva del trono antiguo: contorno de latón en el suelo y su medida. Vacía a propósito
  let cerco=null
  function marco({largo,ancho}){
-  if(cerco){cerco.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});cerco.removeFromParent()}cerco=new T.Group();const a=ANCLAS.reserva,la=new T.MeshBasicMaterial({color:0x7a5c2c}),lin=(w,d,x,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,.006,d),la);m.position.set(x,.004,z);cerco.add(m)}
+  if(cerco){cerco.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});cerco.removeFromParent()}cerco=new T.Group();const a=ANCLAS.reserva,la=new T.MeshBasicMaterial({color:0x5a4420}),lin=(w,d,x,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,.006,d),la);m.position.set(x,.004,z);cerco.add(m)}
   for(const q of [-1,1]){lin(largo,.035,0,q*ancho/2);lin(.035,ancho,q*largo/2,0);for(const e of [-1,1]){lin(.42,.035,q*(largo/2-.42),e*(ancho/2-.14));lin(.035,.32,q*(largo/2-.14),e*(ancho/2-.32))}}
   const n=(x,d=2)=>x.toFixed(d).replace('.',','),t=rotulo(1024,300,(x,w)=>{x.textAlign='center';x.fillStyle='#b08d4e';x.font='600 74px Georgia,serif';x.fillText('TRONO ANTIGUO',w/2,92);x.fillStyle='#cfc6b4';x.font='400 46px Georgia,serif';x.fillText('Espacio reservado · '+n(largo,1)+' × '+n(ancho,1)+' m',w/2,172);x.fillStyle='#8f877a';x.font='400 34px system-ui,sans-serif';x.fillText('Medida ajustable, a la espera de documentación',w/2,232)}),m=new T.Mesh(new T.PlaneGeometry(2.6,.76),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,color:0xb8b8b8}));m.rotation.x=-Math.PI/2;m.position.set(0,.012,.1);cerco.add(m);cerco.position.set(a.x,0,-a.y);scene.add(cerco)
  }
@@ -55,7 +59,7 @@ export function piezas45({scene,M,estado,mundo,sondea,nueva}){
   for(const q of L){
    const r=q.sala===yo||ve.includes(q.sala);q.g.visible=r&&frus.intersectsSphere(q.e);if(!q.g.visible)continue;n++
    A.copy(q.s.ad).multiply(dia).add(v.copy(q.s.an).multiply(noche));B.copy(q.s.bd).multiply(dia).add(v.copy(q.s.bn).multiply(noche));const U=q.luz.U;U.i45A.value.copy(A).multiplyScalar(.80).add(v.copy(B).multiplyScalar(.3));U.i45B.value.copy(B).multiplyScalar(.9).add(v.copy(A).multiplyScalar(.12))
-   const f=q.sala==='tronos'?.95:.80;U.i45C.value.copy(A).multiplyScalar(.45).add(foco.set(1,.84,.64).multiply(noche).multiplyScalar(f));const i=.32+.68*Math.min(1,noche.y);for(const m of q.luz.copia.values())m.envMapIntensity=i
+   const f=q.k==='trono-clemencia'?.55:q.k==='corona-clemencia'?1.5:/^cortejo/.test(q.k)?.62:q.sala==='tronos'?1.05:.85;U.i45C.value.copy(A).multiplyScalar(.45).add(foco.set(1,.84,.64).multiply(noche).multiplyScalar(f));const i=.32+.68*Math.min(1,noche.y);for(const m of q.luz.copia.values())m.envMapIntensity=i*(m.userData.env0??1)
   }
   return n
  }

@@ -3,7 +3,7 @@
 export const ANCLAS={
  'trono-ecce':{x:15.9,y:12.1,z:.006,g:0,sala:'tronos'},'trono-clemencia':{x:9.75,y:11.7,z:.046,g:0,sala:'tronos'},reserva:{x:12.8,y:22.95,z:.01,g:0,sala:'tronos'},
  'altar-magdalena':{x:.70,y:2.45,z:1.17,g:90,sala:'altares'},'altar-san-juan':{x:.70,y:6.65,z:1.17,g:90,sala:'altares'},
- corona:{x:3.3,y:21.6,z:1.27,g:0,sala:'enseres'},cruz:{x:3.2,y:25.86,z:.16,g:0,sala:'enseres'},'farol-1':{x:1.85,y:25.7,z:.16,g:0,sala:'enseres'},'farol-2':{x:4.55,y:25.7,z:.16,g:0,sala:'enseres'}}
+ corona:{x:3.3,y:21.6,z:1.18,g:0,sala:'enseres'},cruz:{x:3.2,y:25.86,z:.16,g:0,sala:'enseres'},'farol-1':{x:1.85,y:25.7,z:.16,g:0,sala:'enseres'},'farol-2':{x:4.55,y:25.7,z:.16,g:0,sala:'enseres'}}
 /** Sitio de cada pieza cuando está guardada: almacén o mesa de conservación. */
 export const ALMACEN={'corona-clemencia':{x:21.9,y:14.6,z:.97,g:0,sala:'conservacion'},'cruz-guia':{x:24.3,y:26.12,z:0,g:0,sala:'almacen'},'farol-1':{x:23.2,y:26.0,z:0,g:0,sala:'almacen'},'farol-2':{x:27.7,y:23.2,z:0,g:-90,sala:'almacen'}}
 /** Lo que siempre está expuesto y no es una pieza única: hábitos, figuras y complementos. */

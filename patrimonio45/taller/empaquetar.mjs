@@ -21,7 +21,7 @@ function fija(d,clip,frac=.3){
 }
 const quita=(d,re)=>{for(const n of d.getRoot().listNodes())if(n.getMesh()&&re.test(n.getName()))n.dispose()},deja=(d,re)=>{for(const n of d.getRoot().listNodes())if(n.getMesh()&&!re.test(n.getName()))n.dispose()}
 async function pieza(f,{q=80,lado=1024,ratio=1,err=.0004,antes,texturas}={}){
- const d=await io.read(f);if(antes)await antes(d);await d.transform(F.prune({keepLeaves:true}));for(const m of d.getRoot().listMaterials())if(m.getAlphaMode()==='BLEND'&&/encaje|peineta/i.test(m.getName()))m.setAlphaMode('MASK').setAlphaCutoff(.42)
+ const d=await io.read(f);if(antes)await antes(d);await d.transform(F.prune({keepLeaves:true}));for(const m of d.getRoot().listMaterials()){if(/encaje/i.test(m.getName()))m.setAlphaMode('BLEND');else if(/peineta/i.test(m.getName()))m.setAlphaMode('MASK').setAlphaCutoff(.42)}
  await d.transform(F.dedup(),F.dequantize(),F.flatten(),F.join({keepNamed:false}),F.weld());if(ratio<1)await d.transform(F.simplify({simplifier:MeshoptSimplifier,ratio,error:err}))
  await d.transform(F.prune({keepLeaves:true}),F.textureCompress({encoder:sharp,targetFormat:'webp',quality:q,effort:6,resize:[lado,lado]}))
  for(const t of d.getRoot().listTextures()){const s=t.getSize();if(texturas&&s&&Math.max(...s)>texturas(t.getName(),t))await F.compressTexture(t,{encoder:sharp,targetFormat:'webp',quality:q,resize:[texturas(t.getName(),t),texturas(t.getName(),t)]})}
@@ -37,7 +37,7 @@ const L={
  'habito-portador':[T+'suelto-portador.glb',{ratio:.5,lado:768,q:76,antes:d=>fija(d,'parado')}],
  'habito-capa':[T+'suelto-cruz-de-guia.glb',{ratio:.5,lado:768,q:76,antes:d=>fija(d,'parado')}],
  'habito-capuz-negro':[T+'suelto-capuz-negro.glb',{ratio:.5,lado:768,q:76,antes:d=>fija(d,'parado')}],
- 'cortejo-1':[C+'/cortejo_1.glb',{ratio:.7,lado:1024}],'cortejo-2':[C+'/cortejo_2.glb',{ratio:.7,lado:1024}],'cortejo-3':[C+'/cortejo_3.glb',{ratio:.7,lado:1024}],
+ 'cortejo-1':[C+'/cortejo_1.glb',{lado:1024}],'cortejo-2':[C+'/cortejo_2.glb',{lado:1024}],'cortejo-3':[C+'/cortejo_3.glb',{lado:1024}],
  'cruz-guia':[E+'/cruz-de-guia.glb',{q:88}],'farol':[E+'/farol-de-escolta.glb',{ratio:.7}],
  'capirote':[T+'suelto-penitente.glb',{ratio:.6,lado:768,q:76,antes:d=>{fija(d,null);deja(d,/^(Capuz|Cordon|Escudo)_Capirote/)}}],
  'hachon':[T+'suelto-penitente.glb',{antes:d=>{fija(d,null);deja(d,/^(Hachon|Mecha)/)}}],

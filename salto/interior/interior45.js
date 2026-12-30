@@ -30,7 +30,7 @@ export function preparar45(nom){
     const G=new T.BufferGeometry(),u16=new T.InterleavedBuffer(new Uint16Array(V.buffer),16),i8=new T.InterleavedBuffer(new Int8Array(V.buffer),32),i16=new T.InterleavedBuffer(new Int16Array(V.buffer),16),u8=new T.InterleavedBuffer(V,32),A=(k,b,n,o,no)=>G.setAttribute(k,new T.InterleavedBufferAttribute(b,n,o,no))
     A('posicion',u16,4,0,true);A('normal',i8,3,8,true);A('uv',i16,2,6,false);A('uvLuz',u16,2,8,true);A('tinte',u8,3,20,true);A('luzD',u8,3,24,true);A('luzN',u8,3,28,true)
     const idx=new Uint32Array(I.buffer);G.setIndex(new T.BufferAttribute(p.nv<65536?Uint16Array.from(idx):idx,1));G.boundingSphere=new T.Sphere(new T.Vector3(.5,.5,.5),.9)
-    const m=new T.Mesh(G,material45(p.mat,U,tex));m.name=p.mat;m.position.fromArray(p.min);m.scale.fromArray(p.ex);m.updateMatrix();m.matrixAutoUpdate=false;m.renderOrder={vidrio:1,visillo:2,cristal:3}[p.mat]??0;g.add(m)
+    const m=new T.Mesh(G,material45(p.mat,U,tex));m.name=p.mat;m.userData.zona=p.zona;m.position.fromArray(p.min);m.scale.fromArray(p.ex);m.updateMatrix();m.matrixAutoUpdate=false;m.renderOrder={vidrio:1,visillo:2,cristal:3}[p.mat]??0;g.add(m)
    }
    plantas.push(g)
   }
@@ -119,7 +119,7 @@ export function interior45(l,M,estado,{censo=[],post,u,hablaCon,patrimonio,parti
   sondea(M,lim(q.x,.4,P.ancho-.4),lim(q.z,-P.fondo+.4,-.4),pl,luzJ);personas.iluminaJugador(jugador,luzJ,C.dia.value,C.noche.value)
   const s=donde(q.x,q.z,pl)??donde(ojo.x,ojo.z,pl)??salaA??salas[0];reflejar(renderer,s,momento)
   const m=ambiente(q.x,q.z,pl);C.medio.value+=(m-C.medio.value)*suave(3,dt)
-  const meta=lim(.50/(C.medio.value+.055),.7,casa?4.6:5.2)*(1-.55*dormido);exp+=(meta-exp)*suave(1.8,dt)
+  const meta=lim((casa?.50:.62)/(C.medio.value+.055),.7,casa?4.6:5.2)*(1-.55*dormido);exp+=(meta-exp)*suave(1.8,dt)
   M.plantas.forEach((g,i)=>g.visible=!casa||i===pl||P.enEsc(p.x,p.z)||i===1-pl&&q.x>4.5&&q.x<7.6)
   const vj=J.visible
   try{if(post)post.pintar(scene,cam,{exp,night:.12*(1-j.luz),metros:12});else renderer.render(scene,cam)}finally{(prev??scene).add(J);J.position.copy(antes);J.rotation.y=giro;J.visible=vis;void vj}
@@ -129,7 +129,7 @@ export function interior45(l,M,estado,{censo=[],post,u,hablaCon,patrimonio,parti
   presentes:()=>personas.presentes(),
   mirar(dx,dy){p.yaw=corto(p.yaw-dx);pitch=lim(pitch+dy,-.45,.95)},acercar(k){dist=lim(dist*k,1.2,4.2)},
   poner(o){Object.assign(p,o);P.situa(p);libre=dist=o.dist??dist;if(o.pitch!=null)pitch=o.pitch;yC=p.y;C.medio.value=.2;for(let i=0;i<3;i++)exp=2},
-  estable(){const m=ambiente(p.x,p.z,p.planta);C.medio.value=m;exp=lim(.50/(m+.055),.7,casa?4.6:5.2)},
+  estable(){const m=ambiente(p.x,p.z,p.planta);C.medio.value=m;exp=lim((casa?.50:.62)/(m+.055),.7,casa?4.6:5.2)},
   suelo:(x,z)=>P.pisa(x,z,p.planta),
   mueve(dx,dz){return P.mueve(p,dx,dz,personas.obstaculos())},
   objeto(){return personas.objeto()},

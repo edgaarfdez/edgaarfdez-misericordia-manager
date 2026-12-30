@@ -6,9 +6,9 @@ const corto=a=>Math.atan2(Math.sin(a),Math.cos(a)),suave=(k,dt)=>1-Math.exp(-k*d
 const DELANTE={sofa:.40,butaca:.36,silla:.40,oficina:.40,taburete:.30,banco:.38}
 // --- Luz de interior sobre personas: ambiente de arriba y de abajo de la sonda, y una luz principal suave que da volumen ---
 export function luzPersona(p){
- const U={i45A:{value:new T.Vector3()},i45B:{value:new T.Vector3()},i45K:{value:new T.Vector3(.35,.75,.55).normalize()},i45C:{value:new T.Vector3()}},copia=new Map()
+ const U={i45A:{value:new T.Vector3()},i45B:{value:new T.Vector3()},i45K:{value:new T.Vector3(.35,.75,.55).normalize()},i45C:{value:new T.Vector3()},i45S:{value:1}},copia=new Map()
  const hazlo=m=>{if(copia.has(m))return copia.get(m);const q=m.clone();q.name=m.name;q.defines={...m.defines};for(const k of ['GRAFICO38','FAROLES38','MUESTRAS38'])delete q.defines[k];q.userData={...m.userData,g38:true};const f=m.onBeforeCompile,k=m.customProgramCacheKey
-  q.onBeforeCompile=(s,r)=>{f?.call(m,s,r);Object.assign(s.uniforms,U);s.fragmentShader=s.fragmentShader.replace('void main() {','uniform vec3 i45A,i45B,i45K,i45C;\nvoid main() {').replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+  q.onBeforeCompile=(s,r)=>{f?.call(m,s,r);Object.assign(s.uniforms,U);s.fragmentShader=s.fragmentShader.replace('void main() {','uniform vec3 i45A,i45B,i45K,i45C;uniform float i45S;\nvoid main() {').replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
   {vec3 n45=(vec4(geometryNormal,0.)*viewMatrix).xyz;vec3 k45=normalize((viewMatrix*vec4(i45K,0.)).xyz);
    #ifdef STANDARD
     vec3 d45=material.diffuseColor;float ro45=max(.09,material.roughness);
@@ -16,7 +16,7 @@ export function luzPersona(p){
     vec3 d45=diffuseColor.rgb;float ro45=.7;
    #endif
    reflectedLight.indirectDiffuse+=d45*mix(i45B,i45A,.5+.5*n45.y);float w45=clamp((dot(geometryNormal,k45)+.35)/1.35,0.,1.);reflectedLight.directDiffuse+=d45*i45C*w45*w45;
-   vec3 h45=normalize(k45+geometryViewDir);float a45=ro45*ro45,nh45=clamp(dot(geometryNormal,h45),0.,1.),q45=nh45*nh45*(a45*a45-1.)+1.;reflectedLight.directSpecular+=i45C*w45*.045*min(8.,a45*a45/(q45*q45));}`)};q.customProgramCacheKey=()=>(k?k.call(m):'')+'|i45';copia.set(m,q);return q}
+   vec3 h45=normalize(k45+geometryViewDir);float a45=ro45*ro45,nh45=clamp(dot(geometryNormal,h45),0.,1.),q45=nh45*nh45*(a45*a45-1.)+1.;reflectedLight.directSpecular+=i45S*i45C*w45*.045*min(8.,a45*a45/(q45*q45));}`)};q.customProgramCacheKey=()=>(k?k.call(m):'')+'|i45';copia.set(m,q);return q}
  return {U,copia,poner(malla){malla.traverse(o=>{if(o.isMesh&&!o.userData.fuera45){o.userData.fuera45=o.material;o.material=hazlo(o.material)}})},quitar(malla){malla.traverse(o=>{if(o.isMesh&&o.userData.fuera45){o.material=o.userData.fuera45;delete o.userData.fuera45}})},libera(){for(const m of copia.values())m.dispose()}}
 }
 export function ilumina(L,s,dia,noche){
