@@ -18,6 +18,14 @@ const grupos=series.map(s=>{
  return {dt,m:[s.arranques[0].mundo,s.arranques[1].mundo,a.fps,a.fpsP5,a.fpsP1,a.bajo1,a.p50,a.p95,a.p99,a.max,...[16.7,33.3,50].map(x=>dt.filter(t=>t>x).length),resumen(cpu).media,resumen(gpu)?.media]}
 })
 const etiquetas=['Mundo en sesión nueva (ms)','Mundo al repetir (ms)','FPS medios','FPS p5','FPS p1','Media del 1 % más lento (FPS)','p50 (ms)','p95 (ms)','p99 (ms)','Máximo (ms)','Más de 16,7 ms','Más de 33,3 ms','Más de 50 ms','CPU media (ms)','GPU suavizada por el motor (ms)']
+for(const [i,v] of (series[0].interiores??[]).entries()){
+ etiquetas.push(v.id+' · '+v.key.toUpperCase()+' (ms)')
+ series.forEach((s,j)=>{
+  const e=s.interiores[i]
+  assert(!e.oculta&&e.id===v.id&&e.key===v.key)
+  grupos[j].m.push(e.ms)
+ })
+}
 const tabla=etiquetas.map((k,i)=>'<tr><th>'+k+'</th>'+grupos.map(g=>'<td>'+f(g.m[i])+'</td>').join('')+'</tr>').join('')
 const plots=grupos.map(({dt},i)=>{
  const s=dt.slice().sort((a,b)=>a-b)

@@ -1,4 +1,5 @@
 // node audit/hiper/real.mjs juego.html resultados.json [segundos por recorrido] [vueltas]
+import {interiores} from './interiores.mjs'
 import {chromium} from 'playwright'
 import {writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
@@ -75,4 +76,5 @@ try{
   salidaDatos.recorridos.push(r);guardar()
   if(i===0)await p.screenshot({path:salida+'.png',timeout:60000})
  }
+ if(!software){salidaDatos.interiores=await interiores(p);guardar()}
 }finally{guardar();await browser.close()}
