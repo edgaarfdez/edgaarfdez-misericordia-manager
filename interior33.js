@@ -34,7 +34,7 @@ export function adaptarCapilla(scene,groups,cota,renderer,wake,camera,{armar=()=
   for(const g of [fase4.fijo,fase4.muros])g.traverse(o=>{if(!o.isMesh)return;mallas.push(o);for(const k of ['map','normalMap','roughnessMap','metalnessMap','emissiveMap','aoMap'])if(o.material[k])texturas.add(o.material[k])})
   const turno=crearTurno(prisa)
   for(const t of texturas){await turno();renderer.initTexture(t)}
-  for(const m of mallas){await turno();ensayar([m])}
+  for(let i=0;i<mallas.length;i+=24){await turno();ensayar(mallas.slice(i,i+24))}
  }
  let urgente=false
  /** Deja el interior listo para abrirse al instante. Se puede llamar las veces que haga falta. */

@@ -366,7 +366,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   }
   return dt?Math.hypot(a-p.x,b-p.z)/dt:0
  }
- return {paso,andar,guiar(dt,manual){
+ return {get esperandoPuerta(){return abriendo||!!cambio&&!dentro},paso,andar,guiar(dt,manual){
   if(manual)guiaPie.parar()
   return guiaPie.avanzar(dt,reloj())
  },parar:guiaPie.parar,get destino(){return guiaPie.destino?.id},get pose(){

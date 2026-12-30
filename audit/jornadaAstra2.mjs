@@ -1,3 +1,4 @@
+import {writeFileSync,renameSync,existsSync,readFileSync} from 'node:fs'
 // Desde la raíz, node audit/jornadaAstra2.mjs [semilla] [--muestreo]. Por defecto usa el paso de 0,05 de paseo32.
 import {city,json,suelo} from './escena29.mjs'
 import {validar} from '../rutas32.mjs'
@@ -15,12 +16,25 @@ assert.equal(jornada(s).fecha.getUTCDate(),1)
 const muestreo=process.argv.includes('--muestreo'),h=muestreo?.2:.05,porMinuto=Math.round(1/h),poblacion=muestreo?50:150,flota=muestreo?12:60
 const inicio=s.ciudad.min,horas=[],atascos=new Map(),quietos=new Map(),trabajo=new Set(),casa=new Set()
 let g=vecinos(r,null,poblacion,base.bloqueo,semilla),c=circulacion35(null,flota,[],suelo,r)
-for(let i=0;i<1440*porMinuto;i++){
+const rutaArchivo=process.env.MM_JORNADA
+let desde=0
+if(rutaArchivo&&existsSync(rutaArchivo)){
+ const a=JSON.parse(readFileSync(rutaArchivo))
+ assert.deepEqual([a.semilla,a.h],[semilla,h])
+ desde=a.desde;Object.assign(s,a.s)
+ g=vecinos(r,a.g,poblacion,base.bloqueo);c=circulacion35(a.c,flota,[],suelo,r)
+ horas.push(...a.horas)
+ for(const [k,v] of a.quietos)quietos.set(k,v)
+ for(const [k,v] of a.atascos)atascos.set(k,v)
+ a.trabajo.forEach(k=>trabajo.add(k));a.casa.forEach(k=>casa.add(k))
+}
+for(let i=desde;i<1440*porMinuto;i++){
  s.ciudad.vel=[1,4,12][Math.floor(i/(120*porMinuto))%3]
  s.ciudad.clima=i>=180*porMinuto&&i<360*porMinuto?6:0
  const j=avanzar(s,h/s.ciudad.vel),a=procesion(s,j,ruta),evento=a?.activa?a:null
  const vial={luz:j.luzVial,lluvia:j.lluvia,corte:evento?.corte,evento,festivo:j.festivo,verano:j.verano,
   vecinos:g.gente,traficoMeta:flota,transporte:c.servicioBus.bus,muelle:c.parking.lista}
+ g.atenderMuseo?.(j)
  g.paso(h,j,null,c.autos,poblacion,vial)
  c.paso(h,j.hora,g.gente.filter(n=>!n.dentro).map(n=>n.a),null,true,vial)
  if(i%porMinuto===0)for(const n of g.gente){
@@ -39,6 +53,11 @@ for(let i=0;i<1440*porMinuto;i++){
   horas.push([Math.floor(j.hora),activos,enCasa,bloqueados,sinDestino])
   assert.equal(g.gente.length,poblacion)
   validarVida({vecinos:g.guardar()})
+  assert(c.autos.every(a=>Number.isFinite(a.p.x+a.p.y+a.p.z)))
+  if(rutaArchivo){
+   writeFileSync(rutaArchivo+'.tmp',JSON.stringify({desde:i+1,s,semilla,h,horas,g:g.guardar(),c:c.guardar(),quietos:[...quietos],atascos:[...atascos],trabajo:[...trabajo],casa:[...casa]}))
+   renameSync(rutaArchivo+'.tmp',rutaArchivo)
+  }
  }
  if(i+1===720*porMinuto){
   const v=JSON.parse(JSON.stringify(g.guardar()))

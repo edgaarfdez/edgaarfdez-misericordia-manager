@@ -79,6 +79,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
   const gpuName = String(
     gl.getParameter(gpu ? gpu.UNMASKED_RENDERER_WEBGL : gl.RENDERER),
   );
+  const software=/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(gpuName)
   const path = recorrido29(T,routePath,transitable);
   const car = new T.Mesh(
     new T.BoxGeometry(1.2, 1.35, 2.4),
@@ -138,7 +139,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     cortar: () => [groups.base, groups.shell],   // los muros del interior cuelgan de la envolvente
     mostrar: () => [],                           // el interior lo enciende interior33.js
   });
-  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY,renderer,wake,camera,{ensayar,armar:()=>armar(roofs,'capilla',{tapas:()=>[groups.cubierta],cortadas:()=>[groups.base,groups.shell]},ensayar,{a:now.a,elev:Math.max(.22,now.elev)})})
+  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY,software?null:renderer,wake,camera,{ensayar,armar:()=>software?[]:armar(roofs,'capilla',{tapas:()=>[groups.cubierta],cortadas:()=>[groups.base,groups.shell]},ensayar,{a:now.a,elev:Math.max(.22,now.elev)})})
   let humanosPedidos=false,capillaPedida=false,sombraTejado=false,ultimaSombraTejado=0
   let consecutive = false,
     raf = 0,
@@ -542,6 +543,13 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
       enlace41.vecinos=tercera.vecinos;enlace41.x=p.x;enlace41.z=p.z
       if(a41.acabada){modoCamara='iso';enlace41.vecinos=null;Object.assign(now,goal);grafico.ensuciar();opc41.cambio?.('iso')}
       wake()
+      // Reloj, entrada y simulación siguen activos. Omitir las pasadas exteriores en una sala.
+      if(tercera.modo==='si'&&(tercera.esperandoPuerta||tercera.interior393(renderer,dt,aspecto))){
+        M.marca('dibujo')
+        if(M.activo){M.fin({llamadas:renderer.info.render.calls,triangulos:renderer.info.render.triangles,sectores:city.active.size,x:p.x,z:p.z});panel.actualizar()}
+        prev=t
+        return
+      }
     }else for (let k in goal) {
       let d = goal[k] - now[k];
       if (Math.abs(d) > 0.00025) {
@@ -608,7 +616,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     if(sombraTejado){if(!enMarcha(roofs)||t-ultimaSombraTejado>110){grafico.ensuciar();sombraTejado=false;ultimaSombraTejado=t}else wake()}
     const detalle=sincronizarCapilla(roofs.activo('capilla'),night)
     // El interior se prepara al acercarse, cuando ya no falta nada por levantar alrededor
-    if(!menu&&!capillaPedida&&!city.pendiente&&Math.hypot(now.x,now.z)<150){capillaPedida=true;sincronizarCapilla.precargar()}
+    if(!menu&&!capillaPedida&&(tercera?.activa||!city.pendiente)&&Math.hypot(now.x,now.z)<150){capillaPedida=true;sincronizarCapilla.precargar()}
     // Santa María y San Francisco, igual: al rondarlas se levanta el interior y se ensaya el corte
     if(!menu&&!city.pendiente&&!armando)for(const [id,x,z,tapas,cortadas] of templos39)if(!armados.has(id)&&Math.hypot(now.x-x,now.z-z)<130){
       armados.add(id);armando=true
@@ -650,9 +658,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     consecutive = dirty;
     fill.intensity=walk?(night?9:24):0;fill.distance=14
     alumbrar(lamparas[0],glow);alumbrar(lamparas[1],walk?fill:altarLight)
-    if(tercera?.modo==="si"&&tercera.interior393(renderer,dt,aspect)){
-      M.marca("dibujo")
-    }else if(walk){
+    if(walk){
       groups.ArcoEntrada.visible=groups.ArcoAltar.visible=true
       eye.aspect=aspect
       eye.fov=Math.min(94,goal.v*2.7*Math.max(1,Math.min(1.38,1/aspect)))
@@ -1172,12 +1178,12 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
   };
   // Los programas se compilan en paralelo antes del primer fotograma: si se dejan para el dibujo, el hilo se para en cada uno
   scene.updateMatrixWorld();await cede()
-  await renderer.compileAsync(scene,camera).catch(()=>{});avisa(.9);await cede()
+  if(!software)await renderer.compileAsync(scene,camera).catch(()=>{});avisa(.9);await cede()
   // Y un ensayo por material: deja listos los programas exactos con sus luces, uno por turno, en vez de todos en el primer fotograma
-  {
+  if(!software){
     const vistos=new Set(),lista=[];ensayar([]);
     scene.traverse(o=>{if(!o.isMesh||!o.geometry?.attributes.position)return;for(const m of [].concat(o.material)){const k=m.uuid+(o.isInstancedMesh?'i':'')+(o.geometry.attributes.color?'c':'');if(!vistos.has(k)){vistos.add(k);lista.push(o);break}}})
-    for(const [i,o] of lista.entries()){ensayar([o]);avisa(.9+.1*(i+1)/lista.length);await cede()}
+    for(let i=0;i<lista.length;i+=24){ensayar(lista.slice(i,i+24));avisa(.9+.1*Math.min(i+24,lista.length)/lista.length);await cede()}
   }
   montado=true;wake()
   return api41;

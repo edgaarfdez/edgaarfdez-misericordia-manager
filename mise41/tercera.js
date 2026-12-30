@@ -416,7 +416,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   }
   return {camara:cam,acabada:false}
  }
- return {interior393:(r,d,a)=>mundo.pintar(r,jugador,d,a),fotograma,entrar,salir,puntero,col,ajustes:aj,limites:LIMITES41,cam,
+ return {get esperandoPuerta(){return mundo.esperandoPuerta},interior393:(r,d,a)=>mundo.pintar(r,jugador,d,a),fotograma,entrar,salir,puntero,col,ajustes:aj,limites:LIMITES41,cam,
   ajustar(k,v){aj[k]=v;if(k==='distancia')dist=v;guardarAjuste(k,v);wake()},
   subir,bajar,traerCoche,coche,get destino(){return mundo.destino},get conduce(){return conduce},get maniobra(){return !!maniobra},
   get modo(){return modo},get activa(){return modo!=='no'},get pos(){return pos},get yaw(){return yaw},get pitch(){return pitch},get giro(){return giro},get transicion(){return !!trans},
