@@ -18,5 +18,5 @@ export function avenida45(b){
 export function cipreses45(){
  for(const [x,z,H] of [[174.3,539.1,7.1],[178.3,530.8,6.8]]){const y=terr(x,z),N=7
   for(let i=0;i<N;i++){const t=i/(N-1),r=1.28*(1-.80*t**1.25)+.12;anotarCopa(x+.1*Math.sin(i*2.4+x),y+.75+t*(H-1.35),z+.1*Math.cos(i*3.1+z),r,.86,r,i%2?0x46572f:0x3f5230,1,1)}
-  anotarTronco(x,y,z,y+1.2,.16)}
+  anotarTronco(x,y,z,y+1.2,.16,1.2)}
 }

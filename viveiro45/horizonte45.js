@@ -87,7 +87,7 @@ function caserios(){
 function salidas(){
  const p=[],u=[],I=[]
  for(const {p:L,h,w,c} of V){const n0=p.length/3,n=L.length;let l=0
-  L.forEach(([x,z],i)=>{const a=L[Math.max(0,i-1)],b=L[Math.min(n-1,i+1)],m=Math.hypot(b[0]-a[0],b[1]-a[1])||1,k=[-(b[1]-a[1])/m,(b[0]-a[0])/m],y=h[i]+(i?.22:.12);if(i)l+=Math.hypot(x-a[0],z-a[1]);const W=w/2+.35
+  L.forEach(([x,z],i)=>{const a=L[Math.max(0,i-1)],b=L[Math.min(n-1,i+1)],m=Math.hypot(b[0]-a[0],b[1]-a[1])||1,k=[-(b[1]-a[1])/m,(b[0]-a[0])/m],y=h[i]+(i<3?.36:.24);if(i)l+=Math.hypot(x-a[0],z-a[1]);const W=w/2+.35
    for(const s of [-1,1]){p.push(x+k[0]*s*W,y,z+k[1]*s*W);u.push(s*(w/2+.35),l,c==='service'||w<6?0:1)}
    if(i){const q=n0+i*2;I.push(q-2,q-1,q,q-1,q+1,q)}})}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('via45',new T.Float32BufferAttribute(u,3));g.setIndex(I);g.computeVertexNormals()
