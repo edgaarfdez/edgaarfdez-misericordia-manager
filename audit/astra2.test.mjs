@@ -53,7 +53,7 @@ test('Propiedad, invitación, matrícula, horarios y límites interiores',()=>{
  const u={hogar:1,mundo:{},relaciones:{}},j={hora:12}
  const [casa,otra]=destinos([], [1,2].map(id=>({id,capacidad:2,a:0,signo:1,residentes:[3]})),u)
  assert.equal(acceso(casa,j,u),'');assert(acceso(otra,j,u))
- u.relaciones[3]={valor:32};assert.equal(acceso(otra,j,u),'')
+ u.relaciones[3]={valor:32};assert.equal(acceso(otra,j,u),'Sin invitación')
  assert(acceso({uso:'colegio'},j,u))
  for(const uso of ['estación','capilla','súper']){
   assert(acceso({uso},{hora:2},u));assert.equal(acceso({uso},j,u),'')
