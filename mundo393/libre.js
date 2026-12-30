@@ -1,3 +1,4 @@
+import {indice,puertaCercana} from './proximidad.mjs'
 import {objeto,urbano} from './objetos.mjs'
 import {paradas} from '../linea3612.mjs'
 import {iniciar,empezar,tareas,usar,efecto,ritmo} from './vida.mjs'
@@ -11,7 +12,10 @@ import {jornada,formato} from '../ciudad34.mjs'
 const distancia=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,gesto,viajar,sentar}){
  const v=vida(),{estado,gente,red,trafico,persistir,noticia}=v.contexto,u=v.personal.u
- const m=iniciar(u),lista=destinos(puntos,gente.viviendas,u),porId=id=>lista.find(l=>l.id===id)
+ const m=iniciar(u),lista=destinos(puntos,gente.viviendas,u),puertas=indice(lista)
+ const ids=new Map()
+ for(const a of lista)if(!ids.has(a.id))ids.set(a.id,a)
+ const porId=id=>ids.get(id)
  const portal=puerta();grupo.add(portal.g);portal.g.visible=false
  const velo=document.createElement('div');velo.style='position:fixed;inset:0;background:#161c20;pointer-events:none;opacity:0;z-index:45';ui.append(velo)
  let carga=0,dentro=null,cerca=null,t=0,cambio=null,abriendo=false,activo=false
@@ -68,11 +72,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
    lugar.textContent=dentro.l.nombre
    return interior(dentro,j)
   }
-  let l,d=Infinity
-  for(const a of lista){
-   const r=distancia(pos,a)
-   if(r<a.radio&&r<d&&(a.uso!=='privado'||!l)){l=a;d=r}
-  }
+  let l=puertaCercana(puertas(pos),pos)
   const elegido=porId(m.parada)
   if(elegido){
    const q=destino(elegido)
@@ -92,6 +92,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  }
  const calles=urbano(puntos,bancos,paradas)
  calles.push({id:'fuente',nombre:'Beber en la fuente',x:-102.18,z:491.14,radio:2})
+ const objetosCerca=indice(calles)
  const hud=document.createElement('button'),panel=document.createElement('section'),volver=document.createElement('button')
  hud.className='reloj393';panel.className='ficha393';volver.className='salir393'
  panel.hidden=volver.hidden=true;volver.textContent='Q · Salir'
@@ -219,7 +220,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  function exterior(j){
   const n=v.cercanos(pos,2.4)[0]?.[0]
   if(n&&!n.conductor)return {titulo:'Hablar con '+n.nombre,fn:()=>hablar(n)}
-  for(const o of calles)if(distancia(o,pos)<o.radio)return {titulo:o.nombre,fn:()=>usarCalle(o)}
+  for(const o of objetosCerca(pos))if(distancia(o,pos)<o.radio)return {titulo:o.nombre,fn:()=>usarCalle(o)}
   for(const q of gente.asientos)if(q.ocupante==null&&distancia(q,pos)<1.36)return {titulo:q.tipo==='banco'?'Descansar en el banco':'Sentarse a la mesa',fn:()=>sentar(q)}
   for(const a of trafico.parking?.lista||[])if(a.p&&Math.abs(a.v||0)<.1&&distancia(a.p,pos)<3.2){
    return {titulo:'Vehículo · '+a.tipo,fn:()=>{abrir('Aparcamiento');texto(a.estado+' · '+a.tipo);boton('Recordar ubicación',()=>{m.vehiculo={id:a.id,x:a.p.x,z:a.p.z};cerrar();noticia('Ubicación guardada')});if(m.vehiculo)texto('Última ubicación · '+Math.round(distancia(m.vehiculo,pos))+' m')}}

@@ -10,7 +10,7 @@ export function* compactarPorPasos(g){
  const {position:p,normal:n,color:c,capa38:k,uv38:u,acabado35:a}=g.attributes,ix=g.index
  if(typeof WebGL2RenderingContext==='undefined'||!ix||!n||!c||!k||!u||!a||Object.keys(g.attributes).length!==6||p.isInterleavedBufferAttribute||n.isInterleavedBufferAttribute)return
  const o={P:p.array,N:n.array,C:c.array,K:new Uint32Array(k.array.buffer,k.array.byteOffset,k.count),V:u.array,A:new Uint16Array(a.array.buffer,a.array.byteOffset,a.count),R:a.array,I:ix.array,m:0,z:0,anillo:new Uint32Array(VENTANA).fill(0xffffffff)}
- const t=o.I.length;o.de=new Uint32Array(t);o.J=new Uint32Array(t)
+ const t=o.I.length;o.de=new Uint32Array(t);o.J=t<65536?new Uint16Array(t):new Uint32Array(t)
  for(let i=0;i<t;i+=TROZO){unir(o,i,Math.min(t,i+TROZO));yield}
  const m=o.m;o.X=new Float32Array(m*3);o.Q=new Int16Array(m*8);o.W=new Uint8Array(m*4);o.B=new Uint32Array(m);o.U=new Float32Array(m*2)
  for(let i=0;i<m;i+=TROZO){copiar(o,i,Math.min(m,i+TROZO));yield}
@@ -19,7 +19,7 @@ export function* compactarPorPasos(g){
  g.setAttribute('position',new T.BufferAttribute(o.X,3))
  g.setAttribute('normal',new T.InterleavedBufferAttribute(nc,3,0,true));g.setAttribute('color',new T.InterleavedBufferAttribute(nc,3,4,true))
  g.setAttribute('acabado35',new T.InterleavedBufferAttribute(ac,2,0));g.setAttribute('capa38',new T.BufferAttribute(new Uint8Array(o.B.buffer),4));g.setAttribute('uv38',new T.BufferAttribute(o.U,2))
- g.setIndex(new T.BufferAttribute(m<65536?Uint16Array.from(o.J):o.J,1))
+ g.setIndex(new T.BufferAttribute(m<65536&&o.J.BYTES_PER_ELEMENT===4?Uint16Array.from(o.J):o.J,1))
 }
 function unir(o,desde,hasta){
  const {P,N,C,K,V,A,I,de,J,anillo}=o;let {m,z}=o

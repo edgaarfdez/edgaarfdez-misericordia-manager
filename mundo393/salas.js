@@ -29,9 +29,35 @@ export function puerta(){
  pieza(hoja,0xecc17a,1,1,.1,.07,.29,.12)
  return {g,hoja}
 }
+// Sólo la parte rígida, compartida por distribución y acabado. El rótulo,
+// la hoja de la puerta, las luces y las personas siguen siendo independientes.
+const muebles=new Map(),acabado=new T.MeshStandardMaterial({vertexColors:true})
 function comercio(g,l){
+ const c=document.createElement('canvas');c.width=1024;c.height=160
+ const ctx=c.getContext('2d');ctx.fillStyle='#ffedcd';ctx.font='bold 76px Georgia';ctx.textAlign='center';ctx.fillText(l.nombre,512,108,990)
+ const cartel=new T.Mesh(new T.PlaneGeometry(5.1,.8),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true}))
+ cartel.position.set(0,2.48,-3.63);g.add(cartel)
+ const ocio=['café','bar','restaurante','estación','cine','colegio','oficina'].includes(l.uso)
+
  const color={cine:0x773444,estación:0x285069,farmacia:0x318479,panadería:0xa46639,restaurante:0x7d4237}[l.uso]||0x255457
- const caja=(...a)=>pieza(g,...a)
+ const clave=color+':'+ocio
+ if(!muebles.has(clave))muebles.set(clave,construirMuebles(color,ocio))
+ g.add(new T.Mesh(muebles.get(clave),acabado))
+ return cartel
+}
+function construirMuebles(color,ocio){
+ const posiciones=[],normales=[],colores=[],indices=[],tinta=new T.Color()
+ const {position,normal}=cubo.attributes
+ function caja(c,x,y,z,w,h,d){
+  const inicio=posiciones.length/3
+  tinta.setHex(c)
+  for(let i=0;i<position.count;i++){
+   posiciones.push(x+w*position.getX(i),y+h*position.getY(i),z+d*position.getZ(i))
+   normales.push(normal.getX(i),normal.getY(i),normal.getZ(i))
+   colores.push(tinta.r,tinta.g,tinta.b)
+  }
+  for(const k of cubo.index.array)indices.push(k+inicio)
+ }
  for(let i=0;i<24;i++)caja(i%2?0xa57755:0xb98b62,0,-.06,-3.82+i*.34,9,.12,.336)
  caja(0xf4e4c9,0,1.85,-3.88,9,3.8,.15);caja(color,0,1.7,-3.75,6,3.4,.15)
  for(const x of [-4.42,4.42]){
@@ -44,11 +70,7 @@ function comercio(g,l){
  for(const x of [-1.6,0,1.6]){
   caja(0x392e24,x,3.3,-.24,.025,1.25,.025);caja(0xe4b577,x,2.69,-.24,.54,.22,.54)
  }
- const c=document.createElement('canvas');c.width=1024;c.height=160
- const ctx=c.getContext('2d');ctx.fillStyle='#ffedcd';ctx.font='bold 76px Georgia';ctx.textAlign='center';ctx.fillText(l.nombre,512,108,990)
- const cartel=new T.Mesh(new T.PlaneGeometry(5.1,.8),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true}))
- cartel.position.set(0,2.48,-3.63);g.add(cartel)
- const ocio=['café','bar','restaurante','estación','cine','colegio','oficina'].includes(l.uso)
+
  for(const x of [-3,3]){
   if(ocio){
    caja(0x694839,x,.75,0,1.28,.11,1.3);caja(0x383538,x,.38,0,.16,.76,.16)
@@ -63,7 +85,10 @@ function comercio(g,l){
    }
   }
  }
- return cartel
+ const geo=new T.BufferGeometry()
+ for(const [k,a] of [['position',posiciones],['normal',normales],['color',colores]])geo.setAttribute(k,new T.Float32BufferAttribute(a,3))
+ geo.setIndex(indices);geo.computeBoundingSphere()
+ return geo
 }
 export function sala(l,capilla,estado){
  const casa=['casa','privado'].includes(l.uso),cap=l.uso==='capilla',lim=limites(l.uso)
