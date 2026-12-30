@@ -27,9 +27,9 @@ export function motor(renderer,scene,{suelo}){
  ruidoBase();cargarMapas();hornearOndas(renderer);instalarFocos()
  const cielo=crearCielo(renderer,scene,cerca,lejos,hemi),post=crearPost(renderer),arbolado=crearArbolado(scene)
  const lote={cerca:{x:1e9,z:0,h:0},lejos:{x:1e9,z:0,h:0}},dirS=new T.Vector3()
- let abierto=0,sucias=true,ultimaS=-1e9,ultimoEquipo=-1e9,hijos=0,ajustes=resolver('high')
+ let abierto=0,sucias=true,llegada=false,ultimaLlegada=-1e9,lejosPendiente=false,vacias=true,ultimaS=-1e9,ultimoEquipo=-1e9,hijos=0,ajustes=resolver('high')
  const b1=new T.Vector3(),b2=new T.Vector3(),arriba=new T.Vector3(0,1,0),centro=new T.Vector3()
- const RANGO=1000,ritmo=crearRitmo();let previo=0
+ const ESPERA=400,RANGO=1000,ritmo=crearRitmo();let previo=0
  function encajar(l,mem,x,y,z,medio,tam){
   // Centro ajustado a la malla de téxeles: la sombra no tiembla al desplazar la cámara
   medio=Math.pow(1.18,Math.ceil(Math.log(medio)/Math.log(1.18)))
@@ -51,12 +51,17 @@ export function motor(renderer,scene,{suelo}){
   const [cx,cz]=persp?[ojo.x+(x-ojo.x)*.62,ojo.z+(z-ojo.z)*.62]:[x,z]
   const sol=giro>.0075&&ahora-ultimaS>(giro>.05?0:160),m=lote.cerca,q=lote.lejos
   const movC=Math.hypot(cx-m.x,cz-m.z)>m.h*.12||rc>m.h||rc<m.h*.55,movL=Math.hypot(x-q.x,z-q.z)>q.h*.2||rl>q.h*1.02||rl<q.h*.5
-  if(!(sucias||sol||movC||movL))return
+  // Caché: las manzanas que van llegando se agrupan y redibujan la sombra como mucho cada ESPERA ms
+  if(llegada&&ahora-ultimaLlegada>=ESPERA){sucias=true;llegada=false;ultimaLlegada=ahora}
+  if(!(sucias||sol||movC||movL||lejosPendiente))return
   if(sol||sucias){dirS.copy(d);ultimaS=ahora}
+  // Las dos cascadas no se redibujan en el mismo fotograma: la lejana espera al siguiente (salvo con los mapas sin estrenar)
+  const haceC=sucias||sol||movC,quiereL=sucias||sol||movL||lejosPendiente,haceL=quiereL&&(vacias||!haceC)
+  lejosPendiente=quiereL&&!haceL
   const tam=calidad.sombras
-  if(sucias||sol||movC)encajar(cerca,m,cx,suelo(cx,cz),cz,rc*1.12,cerca.shadow.mapSize.x)
-  if(sucias||sol||movL)encajar(lejos,q,x,suelo(x,z),z,rl,lejos.shadow.mapSize.x)
-  U.sombra38.value.set(RANGO-1,m.tex,q.tex,1);renderer.shadowMap.needsUpdate=true;sucias=false
+  if(haceC)encajar(cerca,m,cx,suelo(cx,cz),cz,rc*1.12,cerca.shadow.mapSize.x)
+  if(haceL)encajar(lejos,q,x,suelo(x,z),z,rl,lejos.shadow.mapSize.x)
+  U.sombra38.value.set(RANGO-1,m.tex,q.tex,1);renderer.shadowMap.needsUpdate=true;sucias=false;vacias=false
  }
  // Sombra de personas y vehículos: mapa propio, pequeño, que se redibuja en cada fotograma
  const camM=new T.OrthographicCamera(),profundidad=new T.MeshBasicMaterial({colorWrite:false}),sesgo=new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1)
@@ -93,7 +98,7 @@ export function motor(renderer,scene,{suelo}){
   U.penumbra38.value=calidad.sombras>1?1:.6
   hornearTexturas(renderer,calidad.texturas)
   recompilar();recompilarAgua();arbolado.recompilar();scene.traverse(o=>{for(const m of [].concat(o.material??[]))if(m.userData?.g38&&!m.userData.territorio38&&m.defines?.GRAFICO38!=null){m.defines.FAROLES38=Math.min(2,calidadLuz.faroles);m.defines.MUESTRAS38=Math.min(8,calidadLuz.muestras);m.needsUpdate=true}})
-  sucias=true
+  sucias=vacias=true
   return ajustes
  }
  // Se llama una vez por fotograma antes de dibujar
@@ -120,7 +125,7 @@ export function motor(renderer,scene,{suelo}){
  const compilar=renderer.compile,ensayo=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType})
  renderer.compile=function(raiz,...a){equiparEscena(raiz);const d=renderer.getRenderTarget();renderer.setRenderTarget(ensayo);try{return compilar.call(renderer,raiz,...a)}finally{renderer.setRenderTarget(d)}}
  const pintar=(camera,metros)=>post.pintar(scene,camera,{escala:ajustes.adaptable&&!FIJA?ritmo.escala:1,exp:estado.exposicion,night:estado.noche,metros})
- return {cerca,lejos,hemi,estado,ajustar,fotograma,pintar,cielo,post,arbolado,get mapas(){return mapas},ensuciar(){sucias=true},get ajustes(){return ajustes},get escala(){return ritmo.escala},objetivo:ms=>ritmo.objetivo(ms),
+ return {cerca,lejos,hemi,estado,ajustar,fotograma,pintar,cielo,post,arbolado,get mapas(){return mapas},ensuciar(diferida){if(diferida)llegada=true;else sucias=true},get sombraPendiente(){return renderer.shadowMap.enabled&&(llegada||lejosPendiente)},get ajustes(){return ajustes},get escala(){return ritmo.escala},objetivo:ms=>ritmo.objetivo(ms),
   informe(){const t=texturasActuales();return {escala:ritmo.escala,texturas:t&&{lado:t.n,ms:Math.round(t.ms),MB:+(t.bytes/1048576).toFixed(1)},mapasMB:+(mapas.bytes/1048576).toFixed(1),postMB:+(post.bytes/1048576).toFixed(1),
    sombrasMB:+([cerca,lejos].reduce((s,l)=>s+(l.shadow.map?l.shadow.mapSize.x**2*8:0),0)/1048576).toFixed(1),faroles:totalFaroles(),arbolado:arbolado.total,calidad:{...calidad},estado:{...estado,dirLuz:estado.dirLuz?.toArray()}}}}
 }

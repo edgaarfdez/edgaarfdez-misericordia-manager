@@ -600,7 +600,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     if(!menu&&!reduce&&!inside&&(ambiente.lluvia||Math.abs(now.z-314)<256&&now.x>-585&&now.x<420)&&!tideTimer){
       tideTimer=setTimeout(()=>{tideTimer=0;wake()},level>1?80:level?145:240)
     }
-    if(city.update(f.x,f.z,v,level,f.radius*(city.ajustes?.alcance??1)))grafico.ensuciar();
+    if(city.update(f.x,f.z,v,level,f.radius*(city.ajustes?.alcance??1)))grafico.ensuciar(true);
     if(city.pendiente)wake();
     M.marca('sectores')
     if(roofs.update(dt,{a,elev:e})){sombraTejado=true;wake()}
@@ -625,6 +625,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     canvas.dataset.interior=detalle?'modulo':'base'
     scene.updateMatrixWorld()
     grafico.fotograma(t,dt,{j:ambiente.objetivo,min:ambiente.min,menu,interior:inside,reducido:reduce,x:f.x,z:f.z,radio:f.radius,v,rango:range,personas:peaton?.grupo,persp,ojo:activa.position,interiorAbierto:chapelOpen||roofs.activo("santa-maria"),seguido:consecutive&&!menu})
+    if(grafico.sombraPendiente)wake()
     M.marca('luz')
     motionLOD(interactive&&!grafico.ajustes.adaptable); // la resolución adaptable sustituye al recorte fijo durante el movimiento
     if (interactive) {
