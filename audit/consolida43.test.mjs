@@ -21,11 +21,13 @@ test('La flota empaquetada cabe en las medidas declaradas y sus índices son vá
  }
  assert.equal(k,z.length)
 })
-test('El modelo respeta el ancho y largo que usa el tráfico; bomberos, ciclomotor y autobús conservan su dibujo',()=>{
- const via={en:s=>({x:0,y:0,z:s})},usa=(tipo,extra={})=>{const l=[];enlace43.flota={ruedas:cab.ruedas,medidas:cab.medidas,radios:cab.radios};vehiculo35({situar(){},poner:(...a)=>l.push(a),unir(){}},{id:3,tipo,via,s:9,v:5,p:{x:0,y:0,z:9},...extra},{luz:1,lluvia:0},10,0,{});enlace43.flota=null;return l}
+test('El modelo respeta el ancho y largo que usa el tráfico; bomberos y ciclomotor conservan su dibujo',()=>{
+ const via={en:s=>({x:0,y:0,z:s})},usa=(tipo,extra={})=>{const l=[];enlace43.flota={ruedas:cab.ruedas,medidas:cab.medidas,radios:cab.radios,hay:k=>cab.indice.some(q=>q[0]===k)};vehiculo35({situar(){},poner:(...a)=>l.push(a),unir(){}},{id:3,tipo,via,s:9,v:5,p:{x:0,y:0,z:9},...extra},{luz:1,lluvia:0},10,0,{});enlace43.flota=null;return l}
  const t=usa('turismo').find(a=>/_cuerpo/.test(a[0]));assert(Math.abs(t[5]*cab.medidas.T01[0]-1.64)<1e-9&&Math.abs(t[7]*cab.medidas.T01[2]-4.08)<1e-9)
  assert(usa('furgoneta').some(a=>a[0]==='v43F01b_cuerpo')&&usa('moto').some(a=>/M01/.test(a[0])))
- for(const c of ['bomberos','ciclomotor','bicicleta','autobús'])assert(!usa(c).some(a=>/^v43/.test(a[0])),c)
+ for(const c of ['bomberos','ciclomotor','bicicleta'])assert(!usa(c).some(a=>/^v43/.test(a[0])),c)
+ // 0.46: la L1 lleva el B01 corto, dentro del hueco de 2,00 × 5,80 m con el que circula
+ const b=usa('autobús',{puerta:0}).find(a=>/B02._cuerpo/.test(a[0]));assert(b[5]*cab.medidas.B02[0]<=2.001&&b[7]*cab.medidas.B02[2]<=5.8)
  assert(usa('turismo',{freno:true}).some(a=>/trasera/.test(a[0]))&&usa('turismo',{intermitente:1}).some(a=>/inter_I/.test(a[0])))
 })
 import {losa43,cubre43,asiento43} from '../fase2/estribo43.mjs'

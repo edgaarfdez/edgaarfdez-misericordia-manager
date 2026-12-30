@@ -1,5 +1,13 @@
 [
  [
+  "import {iniciar46} from './texturas46/comprime46.js'\n",
+  ""
+ ],
+ [
+  "  iniciar46(renderer)\n",
+  ""
+ ],
+ [
   "import {adaptarCapilla} from './interior33'\nimport {paseo32} from './paseo32'\nimport {motor} from './grafico/motor'\nimport {revestir} from './grafico/revestir'\nimport {crearLente} from './grafico/camara'\nimport {AJUSTES} from './grafico/presets.mjs'\nimport {crearTercera} from './mise41/tercera'\nimport {prepararHumanos} from './mise41/avatar/humanos'\nimport {enlace41} from './mise41/enlace'\nimport {farolas38} from './fachadas35.js'\nimport {enlace43} from './vehiculos43/enlace.js'\nimport {crearFlota} from './vehiculos43/flota43.js'\nimport {crearInfra} from './vehiculos43/infra43.js'\nimport {puntos41,lugar41} from './mise41/puntos'\nimport {ambiente} from './ambiente31'\nimport {lluvia} from './grafico/lluvia'\nimport {recorrido29} from './recorrido29.mjs'\nimport {instalarTramos} from './fluido/sectores'\nimport {M,relojGPU} from './fluido/medidor'\nimport {crearPanel} from './fluido/panel'\nimport {crearPrueba} from './fluido/prueba'\nimport {crearEnsayo} from './fluido/ensayo'\nimport {armar,enMarcha} from './fluido/armar39'\nimport {crearAutomatico} from './fluido/automatico.mjs'\nimport {cuentaNiveles} from './escena35'\nimport {crearCadencia} from './fluido/cadencia39.mjs'\nimport {celda} from './atlas31.mjs'\nimport {peticiones} from './rutas32.mjs'\nimport {setTide} from './landro'\nimport {frame} from './bounds.mjs'\nimport mapData from './city.json' with {type:'json'}\nconst fit=frame(mapData.edge)\nimport { sectorManager } from \"./routes\";\nimport {porPasos,cede} from './pasos39.mjs'\nimport { urbanPorPasos, fits, contains as within, H, places, routePath, anclaTemplo } from \"./urban\";\nimport { suelo, transitable, adaptarEscena, rigidoHuella, prepararTopografia, modoTopografia, aUTM, pendiente, niveles, perfil } from \"./altimetria\";\nimport * as T from \"three\";\n",
   "import {adaptarCapilla} from './interior33'\nimport {paseo32} from './paseo32'\nimport {ambiente34} from \"./ambiente31\"\nimport {ambiente,atmosfera} from './ambiente31'\nimport {recorrido29} from './recorrido29.mjs'\nimport {setTide} from './landro'\nimport {frame} from './bounds.mjs'\nimport mapData from './city.json'\nconst fit=frame(mapData.edge)\nimport { sectorManager } from \"./routes\";\nimport { profiles } from \"./optimize\";\nimport { urban, fits, contains as within, H, places, routePath, anclaTemplo } from \"./urban\";\nimport { suelo, transitable, adaptarEscena, rigidoHuella, prepararTopografia, modoTopografia, aUTM, pendiente, niveles, perfil } from \"./altimetria\";\nimport * as T from \"three\";\n"
  ],

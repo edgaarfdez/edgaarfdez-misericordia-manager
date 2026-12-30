@@ -49,8 +49,9 @@ const ANDARES={
  mayor:['andar_mayor','andar_lento','andar_c','andar_relajado','andar_rodilla_mala','andar'],muymayor:['andar_mayor','andar_anciano','andar_rodilla_mala','andar_lento','andar_c'],
  nino:['andar_nino','andar_alegre','andar','andar_c','andar_euforico'],prisa:['andar_deprisa','andar_con_prisa','trote','correr']}
 const PARADOS={adulto:['espera','espera_b','espera_bolsillos','espera_brazos_cruzados','espera_un_bolsillo','espera_cadera','mirar_reloj'],mayor:['espera','espera_mayor','espera_bolsillos','escuchar_manos_atras','espera_cadera'],nino:['espera','espera_c','espera_impaciente','espera_b']}
+const SENTADO=['sentado_mirando','sentado_relajado','sentado'],SENTADO_HABLA='sentado_hablando',CADERA=.385   // la pelvis de los clips sentados queda 38 cm detrás del origen
 const HABLA=['conversar_a','conversar_b','conversar_d','conversar_e'],OYE=['escuchar_a','escuchar_b','escuchar_c','escuchar_manos_atras']
-const VECINO=[...new Set([...Object.values(ANDARES).flat(),...Object.values(PARADOS).flat(),...HABLA,...OYE,'andar_cansado','andar_conversando','andar_escuchando','andar_frio'])]
+const VECINO=[...new Set([...Object.values(ANDARES).flat(),...Object.values(PARADOS).flat(),...HABLA,...OYE,...SENTADO,SENTADO_HABLA,'andar_cansado','andar_conversando','andar_escuchando','andar_frio'])]
 const TALLAS=['hombre','mujer','robusto','mayor','mayora','nino']
 let listas
 /** Lee los cuerpos, mide las marchas y hornea los movimientos de la multitud, cediendo el turno. Se puede adelantar en los ratos libres. */
@@ -101,12 +102,14 @@ export async function crearVecinos(grupo,max=26){
      e={...antes,i};g.por.set(n,e)
     }
    }
-   const dg=Math.atan2(Math.sin(giro-e.giro),Math.cos(giro-e.giro));e.giro+=transicion(e,v,dt,dg)
+   const dg=Math.atan2(Math.sin(giro-e.giro),Math.cos(giro-e.giro)),sienta=!!(n.sentado||n.banco36);e.giro+=transicion(e,sienta?0:v,dt,dg)
+   if(sienta){e.giro+=dg*Math.min(1,dt*8);e.marcha=false}e.sit=(e.sit??+sienta)+(+sienta-(e.sit??+sienta))*Math.min(1,dt*5)
    // en una charla se turnan: quien habla pasa a escuchar cada pocos segundos
    const ronda=Math.floor(hora/6),habla=n.habla??((n.id+ronda)%2===0)
    const clase=t==='nino'?'nino':t.startsWith('mayor')?'mayor':'adulto'
    let clip
-   if(n.social){const L=(habla?HABLA:OYE).filter(c=>g.m.h.clips[c]);clip=L[(n.id*7+ronda)%L.length]??'espera'}
+   if(sienta){const L=n.social&&habla&&g.m.h.clips[SENTADO_HABLA]?[SENTADO_HABLA]:SENTADO.filter(c=>g.m.h.clips[c]);clip=L[(n.id+Math.floor(hora/23+az(n.id,13)))%L.length]??'espera'}
+   else if(n.social){const L=(habla?HABLA:OYE).filter(c=>g.m.h.clips[c]);clip=L[(n.id*7+ronda)%L.length]??'espera'}
    else if(!e.marcha){const L=PARADOS[clase];clip=L[(Math.floor(az(n.id,11)*L.length)+Math.floor(hora/19+az(n.id,13)))%L.length];if(!g.m.h.clips[clip])clip='espera'}
    else if(e.clipV&&Math.abs(v-e.vEval)<.14&&e.anda)clip=e.clipV
    else{clip=e.clipV=marchaDe(n,t,g,v,e);e.vEval=v}
@@ -114,7 +117,7 @@ export async function crearVecinos(grupo,max=26){
    const vel=g.R.fichas[clip].velocidad_m_s,ritmo=vel?Math.min(1.45,Math.max(.3,v/(vel*e.escala))):1
    e.t-=dt
    if(clip!==g.m.estado[e.i].clip||Math.abs(ritmo-(e.r||1))>.14&&e.t<=0){g.m.cambia(e.i,clip,{ritmo,fundido:.3});e.r=ritmo;e.t=.4}
-   g.m.lleva(e.i,p.x,p.y,p.z,e.giro,e.escala);e.m=marca;g.m.malla.userData.ids35[e.i]=n
+   const ade=CADERA*e.sit*e.escala;g.m.lleva(e.i,p.x+Math.sin(e.giro)*ade,p.y,p.z+Math.cos(e.giro)*ade,e.giro,e.escala);e.m=marca;g.m.malla.userData.ids35[e.i]=n
    return true
   },
   cerrar(dt){

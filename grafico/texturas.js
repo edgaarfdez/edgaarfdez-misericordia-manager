@@ -74,11 +74,13 @@ const MATERIAL=/* glsl */`
    c*=.86+.2*n1;c=mix(c,vec3(.62,.70,.45),.4*smoothstep(.62,.80,fbm(u,10.,35.)));c*=mix(.5,1.,smoothstep(.0,.14,min(fx,1.-fx)));r=.05;
   }else if(capa==5){ // asfalto: árido visto, bacheado y fisuras selladas
    vec3 g=celdas(u,vec2(P*78.),41.,.95);float ar=1.-smoothstep(.18,.62,g.x);
-   h=.32+.42*ar*(.5+.8*g.z)+.18*(n0-.5);
-   c=vec3(.80+.46*g.z*ar)+.16*(n1-.5);c*=1.+.20*(fbm(u,5.,42.)-.5);
+   // 0.46: árido suelto claro y oscuro sobre mástico fino. El relieve ya no sigue las manchas grandes, que de cerca parecían cuero.
+   float a2=vr(u,floor(P*118.),47.),sal=smoothstep(.70,.86,a2),pim=smoothstep(.30,.14,a2);
+   h=.34+.30*ar*(.45+.75*g.z)+.16*(a2-.5)+.05*(n0-.5);
+   c=vec3(.82+.34*g.z*ar)+.09*(n1-.5)+.24*sal*vec3(1.02,1.,.96)-.20*pim+.10*(fino-.5);c*=1.+.14*(fbm(u,5.,42.)-.5);
    vec3 k=celdas(u+.06*vec2(fbm(u,6.,43.),fbm(u,6.,44.)),vec2(2.),45.,1.);
-   float fis=(1.-smoothstep(.0,.012,k.y-k.x))*smoothstep(.55,.66,fbm(u,4.,46.));
-   c*=1.-.45*fis;h-=.22*fis;r=-.10*ar*g.z;
+   float fis=(1.-smoothstep(.0,.007,k.y-k.x))*smoothstep(.57,.68,fbm(u,4.,46.));
+   c*=1.-.42*fis;h-=.20*fis;r=-.10*ar*g.z-.05*sal;
   }else if(capa==6){ // losa de granito 0,90 × 0,60 a junta corrida
    vec4 a=aparejo(m,vec2(P),.6,.9,.55,51.,loc);float bor=a.x+.004*(vr(u,150.,52.)-.5),j=smoothstep(.003,.011,bor);
    vec3 g=granito(u,P*.55,53.);h=.14+j*(.55+.05*smoothstep(0.,.03,bor)+.10*(a.z-.5)+.10*(n1-.5)+.12*(fino-.5));

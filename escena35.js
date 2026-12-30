@@ -137,6 +137,7 @@ export function escena35(grupo,config={},suave=null){
    emitir(forma,c)
   }
  }
+ const dobles46=new WeakMap();let dobles46n=0
  function exponer(a,p){
   let dato=visto.get(a)
   if(!dato){dato={modelo:{root:{position:p}},anim:{}};visto.set(a,dato)}
@@ -159,9 +160,16 @@ export function escena35(grupo,config={},suave=null){
   const h41=enlace41.vecinos;h41?.abrir()   // vista a pie: vecinos próximos con esqueleto
   if(h41)for(const [n,p,giro,v] of enlace41.extra)h41.emitir(n,p,giro,v,dt)
   enlace41.extra.length=0
+  // Viajeros de la línea y conductores a pie: mismo cuerpo que los vecinos. Se dibuja un doble para no apuntar nada en lo que se guarda.
+  const cerca46=(n,p)=>{
+   if(!h41||Math.hypot(p.x-enlace41.x,p.z-enlace41.z)>=enlace41.radio)return false
+   let d=dobles46.get(n);if(!d)dobles46.set(n,d={id:70001+dobles46n++*37,nombre:''});d.edad=n.edad??38
+   if(!h41.emitir(d,{x:p.x,y:p.y-asiento40(n,p.x,p.z),z:p.z},n.giro||0,Math.max(0,n.v||0),dt))return false
+   exponer(n,p);return true
+  }
   const vecino=n=>p=>{
    if(!visible(p,2)){cuentaNiveles[3]++;return}
-   if(h41&&!n.sentado&&!n.banco36&&!n.interior&&Math.hypot(p.x-enlace41.x,p.z-enlace41.z)<enlace41.radio&&h41.emitir(n,{x:p.x,y:p.y-asiento40(n,p.x,p.z),z:p.z},n.giro||0,Math.max(0,n.v||0),dt)){cuentaNiveles[0]++;exponer(n,p);return}
+   if(h41&&!n.interior&&Math.hypot(p.x-enlace41.x,p.z-enlace41.z)<enlace41.radio&&h41.emitir(n,{x:p.x,y:p.y-asiento40(n,p.x,p.z),z:p.z},n.giro||0,Math.max(0,n.v||0),dt)){cuentaNiveles[0]++;exponer(n,p);return}
    const nl=lod(p,detalleP);cuentaNiveles[nl]++
    personaje35(api,n,p,j,dt,reloj,nl,exponer(n,p))
   }
@@ -169,12 +177,12 @@ export function escena35(grupo,config={},suave=null){
   if(gente.bus){
    const {bus,viajeros}=gente.bus
    if(visible(bus.p,5))llevar(bus,b=>vehiculo35(api,b,j,reloj,lod(b.p,detalleV),exponer(b,b.p)))
-   for(const n of viajeros)if(!n.dentro&&visible(n.a.punto,2))personaje35(api,n,n.a.punto,j,dt,reloj,lod(n.a.punto,detalleP),exponer(n,n.a.punto))
+   for(const n of viajeros)if(!n.dentro&&visible(n.a.punto,2)&&!cerca46(n,n.a.punto))personaje35(api,n,n.a.punto,j,dt,reloj,lod(n.a.punto,detalleP),exponer(n,n.a.punto))
   }
   for(const a of gente.estacion||[]){
    if(visible(a.p,3))llevar(a,b=>vehiculo35(api,b,j,reloj,lod(b.p,detalleV),exponer(b,b.p)))
    const n=a.peaton
-   if(a.pie>.18&&visible(n.a.punto,2))andar(n,p=>personaje35(api,n,p,j,dt,reloj,lod(p,detalleP),exponer(n,p)))
+   if(a.pie>.18&&visible(n.a.punto,2))andar(n,p=>{if(!cerca46(n,p))personaje35(api,n,p,j,dt,reloj,lod(p,detalleP),exponer(n,p))})
   }
   for(const a of coches){
    if(!visible(a.p,3))continue

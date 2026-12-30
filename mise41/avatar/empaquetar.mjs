@@ -17,7 +17,9 @@ const VEC=['andar','andar_b','andar_deprisa','correr','andar_mayor','andar_nino'
 const ADULTO=['andar_c','andar_lento','andar_relajado','andar_seguro','andar_timido','andar_cansado','andar_alegre','andar_bolsillos','andar_presumido','andar_con_prisa','trote','andar_conversando','andar_escuchando','andar_frio','mirar_reloj','espera_un_bolsillo','espera_cadera','escuchar_manos_atras']
 const MAYOR=['andar_anciano','andar_lento','andar_c','andar_relajado','andar_rodilla_mala','andar_frio','espera_mayor','escuchar_manos_atras','espera_cadera']
 const NINO=['andar_alegre','andar_c','trote','andar_euforico','espera_impaciente','espera_c']
-const mas=(...l)=>[...new Set([...VEC,...l.flat()])]
+// 0.46: vecinos sentados en bancos y terrazas
+const SENTADO=['sentado','sentado_mirando','sentado_relajado','sentado_hablando']
+const mas=(...l)=>[...new Set([...VEC,...SENTADO,...l.flat()])]
 const PLAN={hombre:{lods:[1],clips:[...new Set([...JUG,...mas(ADULTO)])]},mujer:{lods:[1],clips:mas(ADULTO)},mayor:{lods:[1],clips:mas(MAYOR)},mayora:{lods:[1],clips:mas(MAYOR)},nino:{lods:[1],clips:mas(NINO)},robusto:{lods:[1],clips:mas(ADULTO,'andar_corpulento')}}
 const partes=[],indice=[],clips={}
 const mete=(ruta,b)=>{indice.push([ruta,b.length]);partes.push(b)}
