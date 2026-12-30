@@ -601,7 +601,6 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
       tideTimer=setTimeout(()=>{tideTimer=0;wake()},level>1?80:level?145:240)
     }
     if(city.update(f.x,f.z,v,level,f.radius*(city.ajustes?.alcance??1)))grafico.ensuciar(true);
-    city.encuadre?.(activa)
     if(city.pendiente)wake();
     M.marca('sectores')
     if(roofs.update(dt,{a,elev:e})){sombraTejado=true;wake()}

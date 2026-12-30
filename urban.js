@@ -732,7 +732,7 @@ export function* urbanPorPasos(scene) {
       levantado=true
   }
   api.levantar=levantar
-  api.encuadre=cam=>estacionados.userData.encuadre(cam)   // 0.44: coches estacionados que caen en la vista
+  scene.userData.encuadre=cam=>estacionados.userData.encuadre(cam)   // 0.44: coches estacionados que caen en la vista
   function update(x, z, v, level, radius=v*1.6) {
     const near=Math.hypot(x-138,z-35)<262+radius
     const detail=v<120&&level>0
