@@ -1,6 +1,7 @@
 // Aceras de la villa (0.39). Datos: real/fuente/aceras.py y marcas.py. Cada calle lleva su pavimento y su despiece
 // girado; el bordillo es una pieza de 15 cm con canto achaflanado, juntas cada metro, rigola y vados reales.
 // Fase II (0.42): dentro de su ámbito el suelo lo dibuja fase2/suelo42.js; aquí llega ya recortado
+import {amarillo45} from '../viveiro45/amarillo45.mjs'
 import datos from '../fase2/aceras42.json'
 import marcas from '../fase2/marcas42.json'
 import {point} from '../viarioP0'
@@ -31,9 +32,11 @@ function arriba(b,A,B,C,k){((B[2]-A[2])*(C[0]-A[0])-(B[0]-A[0])*(C[2]-A[2])>0)?b
 // El pavimento sigue el terreno: cada arista se parte por la mitad mientras se separe más de 4 cm de él. La decisión
 // depende solo de la arista, así que los triángulos vecinos parten igual y no se abren grietas.
 const medio=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2,(p[2]+q[2])/2]
+// 0.45: también en los cuartos de la arista (ondulaciones en S)
+const ondula=(f,p,q,y,Y,tol)=>{for(const t of [.5,.25,.75])if(Math.abs(f(...p.map((v,j)=>v+(q[j]-v)*t))[1]-(y+(Y-y)*t))>tol)return true;return false}
 function pega(b,t,k,n=0){
  const C=t.map(p=>cota(...p));let m=-1,L=1
- for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=((p[0]-q[0])**2+(p[1]-q[1])**2)/1e6;if(l<=L)continue;if(Math.abs(cota(...medio(p,q))[1]-(C[i][1]+C[(i+1)%3][1])/2)>.04){L=l;m=i}}
+ for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=((p[0]-q[0])**2+(p[1]-q[1])**2)/1e6;if(l<=L)continue;if(ondula(cota,p,q,C[i][1],C[(i+1)%3][1],.04)){L=l;m=i}}
  if(m<0||n>12)return arriba(b,...C,k)
  const p=t[m],q=t[(m+1)%3],r=t[(m+2)%3],c=medio(p,q);pega(b,[p,c,r],k,n+1);pega(b,[c,q,r],k,n+1)
 }
@@ -63,7 +66,7 @@ export function aceras40(b,bor=b,asiento=()=>0){
    // 0.44: entre calzada y aparcamiento no hay bordillo
    {const x=(v[i*3]+v[i*3+3])/2000,z=(v[i*3+1]+v[i*3+4])/2000,nx=(N[i][0]+N[i+1][0])/2,nz=(N[i][1]+N[i+1][1])/2,S=[-.6,.6].map(d=>superficie(x+nx*d,z+nz*d))
     if(S.includes('parking')&&S.every(q=>q==='parking'||q==='asfalto')){bor.quad(P(i,-.32,61,.004),P(i,.5,61,.004),P(i+1,.5,61,.004),P(i+1,-.32,61,.004),0x898983);continue}}
-   const j=i+1,h=v[i*3+2],g=v[j*3+2],k=BORDILLO[(v[i*3]*7+v[i*3+1]*13>>9)%3+0]??BORDILLO[0]
+   const j=i+1,h=v[i*3+2],g=v[j*3+2],k=amarillo45((v[i*3]+v[j*3])/2000,(v[i*3+1]+v[j*3+1])/2000)??BORDILLO[(v[i*3]*7+v[i*3+1]*13>>9)%3+0]??BORDILLO[0]
    bor.quad(P(i,.02,h),P(i,.152,h),P(j,.152,g),P(j,.02,g),k)
    bor.quad(P(i,0,h-18),P(i,.02,h),P(j,.02,g),P(j,0,g-18),k)
    bor.quad(P(i,0,55),P(i,0,h-18),P(j,0,g-18),P(j,0,55),k)

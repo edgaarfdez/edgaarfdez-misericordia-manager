@@ -29,6 +29,7 @@ M	conducir/coche41.mjs
 A	docs-fluido/HIPERRENDIMIENTO-ASTRA1.md
 A	docs-fluido/astra1-cpu.json
 A	docs-salto-generacional/ANIMACIONES.csv
+A	docs-salto-generacional/ARCHIVOS.txt
 A	docs-salto-generacional/CUADRICULAS.md
 A	docs-salto-generacional/INFORME.md
 A	docs-salto-generacional/MANUAL.md

@@ -1,0 +1,545 @@
+diff --git a/.gitignore b/.gitignore
+index 4c1c9b7..2b2a083 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -23,3 +23,6 @@ MenuMovil.png
+ Movil.png
+ Misericordia-0250.zip
+ resultados.json
++
++# Lienzos de la cúpula de la capilla: proceden de fotografías cuya autoría falta por confirmar. Solo copia privada.
++capilla45/privado/
+diff --git a/build.mjs b/build.mjs
+index 63ce502..e709ddb 100644
+--- a/build.mjs
++++ b/build.mjs
+@@ -44,6 +44,7 @@ fs.writeFileSync(destino,
+     .replace("/*css*/",()=>read("style.css")+read("viva/interfaz.css"))
+     .replace("/*bundle*/",()=>cuerpo(menu).replaceAll("</script","<\\/script"))
+     .replace("<!--bloques-->",()=>bloque('mapas',fs.readFileSync(BLOQUES.mapas))+bloque('terreno',fs.readFileSync(BLOQUES.terreno))+bloque('flota43',fs.readFileSync(BLOQUES.flota43))+bloque('piezas44',fs.readFileSync(BLOQUES.piezas44))+bloque('mundo',Buffer.from(cuerpo(mundo)))+bloque('humanos',humanos)+bloque('personas',fs.readFileSync(BLOQUES.personas))+bloque('capilla',fs.readFileSync(BLOQUES.capilla))
++      +(fs.existsSync('capilla45/privado/cupula45.webp')&&!process.argv.includes('--publico')?bloque('cupula45',fs.readFileSync('capilla45/privado/cupula45.webp')):'')   // lienzos de la cúpula: solo en copia privada
+       +bloque('cuerpoViva',fs.readFileSync('personajes/01-movimiento-humano/modelos/hombre-LOD1.glb'))
+       +bloque('ciclosViva',fs.readFileSync('personajes/01-movimiento-humano/animaciones/hombre/religiosa.glb'))),
+ );
+diff --git a/calles.mjs b/calles.mjs
+index dfb1087..c49448a 100644
+--- a/calles.mjs
++++ b/calles.mjs
+@@ -1,7 +1,10 @@
+ // Rasante continua en el corredor de las calles autorizadas (nodos en calles.json, audit/urbano/calles.mjs).
+ // Suaviza a lo largo del eje los resaltes del MDT; fuera de los bloques afectados la red es exactamente la anterior.
+ import {Hmodelo} from './altimetria_nucleo.mjs'
+-import nodos from './calles.json' with {type:'json'}
++import previos from './calles.json' with {type:'json'}
++import secciones from './viveiro45/secciones45.json' with {type:'json'}
++// 0.45: sección transversal nivelada en calles de ladera (viveiro45/fuente/secciones45.mjs); en su corredor mandan sobre los nodos anteriores
++const nodos=[...previos,...secciones]
+ const X0=-624,Z0=-204,BLOQUE=12
+ export function regularizar(A){
+  const y=new Map(nodos.map(([x,z,h])=>[x+4096*z,h])),zona=new Set()
+diff --git a/cero/muelle44.js b/cero/muelle44.js
+index 41e3748..6bd2245 100644
+--- a/cero/muelle44.js
++++ b/cero/muelle44.js
+@@ -55,4 +55,6 @@ export function verde44(){
+ }
+ import SEN from './senales44.json' with {type:'json'}
+ // Las de senales44.json salen de cero/fuente/marcas.py: deducidas de la marca vial o del paso, certeza C
+-export const SENALES44=[...SEN,[95.6,516.5,'prohibida',Math.atan2(.9,-.45)],[60.6,512.3,'paso',Math.atan2(.6,.8)]]
++export const SENALES44=[...SEN,[95.6,516.5,'prohibida',Math.atan2(.9,-.45)],[60.6,512.3,'paso',Math.atan2(.6,.8)],
++ // 0.45: paso del puente, una a cada lado (Street View, ago 2026, certeza A)
++ [-61.9,288.6,'cebra',3.0],[-52.6,306.2,'cebra',-.14]]
+diff --git a/cero/prueba/puertas.mjs b/cero/prueba/puertas.mjs
+index b2fa8b4..72fc96e 100644
+--- a/cero/prueba/puertas.mjs
++++ b/cero/prueba/puertas.mjs
+@@ -22,6 +22,9 @@ for(const l of L){if(vistos.has(l.uso)||!R.llegar[l.id].ok)continue;vistos.add(l
+   await pinta(20)                                       // fin del fundido: hasta entonces el juego no admite salir
+   if(process.argv[4]){await p.screenshot({path:process.argv[4]+'/'+l.id+'.jpg',quality:80,type:'jpeg'})}
+   await p.keyboard.press('KeyQ');for(let i=0;i<60&&!r.fuera;i++){await p.waitForTimeout(100);await pinta();const e=await estado();r.fuera=/Entrar · /.test(e.boton)&&e}}
++ // 0.45: la capilla no se entra por panel, sino abriendo el portalón y andando (la travesía completa la prueba capilla45/prueba/entrar.mjs)
++ if(/Abrir el portalón/.test(r.delante.boton)){await p.evaluate(()=>document.querySelector('.accion41').click());for(let i=0;i<200&&!r.dentro;i++){await p.waitForTimeout(100);await pinta();const e=await estado();r.dentro=/Cerrar el portalón/.test(e.boton)&&e}
++  await p.evaluate(()=>document.querySelector('.accion41').click());for(let i=0;i<80&&!r.fuera;i++){await pinta();const e=await estado();r.fuera=/Abrir el portalón/.test(e.boton)&&e}}
+  r.cerrada=/Cerrado|Falta|Sin /.test(r.delante.boton);r.ok=!!(r.dentro&&r.fuera);if(!r.ok&&!r.cerrada)mal++;console.log(r.ok?'✓ entra y sale':r.cerrada?'· cerrada por horario o permiso':'✗',l.uso,l.id,JSON.stringify(r))}
+ if(errores.length)console.log('ERRORES',errores.slice(0,4)),mal++
+ fs.writeFileSync(process.argv[3]??'/tmp/puertas44.json',JSON.stringify(R));console.log(mal?mal+' fallos':'Sin fallos');await b.close();process.exit(mal?1:0)
+diff --git a/fachadas_doc.js b/fachadas_doc.js
+index 3fc6200..ad5a20f 100644
+--- a/fachadas_doc.js
++++ b/fachadas_doc.js
+@@ -1,7 +1,10 @@
+ // Fachadas transcritas de fotografías (audit/urbano/documental/fachadas.txt → fachadas_doc.json).
+ // Dibuja, para el lado descrito, el número y tipo de huecos de cada planta, sus balcones, galerías, bajos y colores.
+ // Los lados sin descripción siguen con la tipología anterior del inventario.
+-import datos from './fachadas_doc.json' with {type:'json'}
++import originales from './fachadas_doc.json' with {type:'json'}
++import revisadas from './viveiro45/fachadas45.json' with {type:'json'}
++// 0.45: fachadas corregidas con Street View (ago 2026); la transcripción original del Catastro se conserva en fachadas_doc.json
++const datos={...originales,...revisadas}
+ import {umbral,zocaloCalle} from './asiento'
+ import {detallada,tipologia,ano} from './constructivo'
+ const granito=0xb3a38b,sombra=0x46505a
+diff --git a/fase2/suelo42.js b/fase2/suelo42.js
+index d41c56d..bcaf3a8 100644
+--- a/fase2/suelo42.js
++++ b/fase2/suelo42.js
+@@ -10,9 +10,11 @@ export const COL42={jardin:0x9a9994,laja:0x94938f,gris:0x9c9a96}
+ const V=(x,z,h)=>[x/1000,cota42(x/1000,z/1000,h),z/1000],cal=(x,z,mas=0)=>[x/1000,suelo42(x/1000,z/1000)+rampa42(x/1000,z/1000)+CALZADA42+mas,z/1000]
+ export function arriba(b,A,B,C,k){((B[2]-A[2])*(C[0]-A[0])-(B[0]-A[0])*(C[2]-A[2])>0)?b.tri(A,B,C,k):b.tri(A,C,B,k)}
+ // Sigue el terreno partiendo cada arista mientras se separe de él; la decisión depende solo de la arista, así no se abren grietas.
++// 0.45: también en los cuartos de la arista (ondulaciones en S)
++const ondula=(f,p,q,y,Y,tol)=>{for(const t of [.5,.25,.75])if(Math.abs(f(...p.map((v,j)=>v+(q[j]-v)*t))[1]-(y+(Y-y)*t))>tol)return true;return false}
+ export function pega(b,t,f,k,n=0,tol=.03){
+  const C=t.map(p=>f(...p));let m=-1,L=tol<.02?.35:.7
+- for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=((p[0]-q[0])**2+(p[1]-q[1])**2)/1e6;if(l<=L)continue;const c=p.map((v,j)=>(v+q[j])/2);if(Math.abs(f(...c)[1]-(C[i][1]+C[(i+1)%3][1])/2)>tol){L=l;m=i}}
++ for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=((p[0]-q[0])**2+(p[1]-q[1])**2)/1e6;if(l<=L)continue;if(ondula(f,p,q,C[i][1],C[(i+1)%3][1],tol)){L=l;m=i}}
+  if(m<0||n>11)return arriba(b,...C,k)
+  const p=t[m],q=t[(m+1)%3],r=t[(m+2)%3],c=p.map((v,j)=>(v+q[j])/2);pega(b,[p,c,r],f,k,n+1,tol);pega(b,[c,q,r],f,k,n+1,tol)
+ }
+diff --git a/grafico/global.js b/grafico/global.js
+index 410a9fb..5530bf8 100644
+--- a/grafico/global.js
++++ b/grafico/global.js
+@@ -139,14 +139,20 @@ C.aomap_fragment=C.aomap_fragment+`
+   float rebote=max(0.,solDir38.y)*(.25+.12*(1.-abs(normalM38.y)));
+   #ifdef STANDARD
+    vec3 dif38=material.diffuseColor*RECIPROCAL_PI;
+-   reflectedLight.indirectDiffuse*=mix(.27,1.,vis38f)*ao38;   // 0.44: antes .16; las calles estrechas quedaban casi negras a mediodía
+-   reflectedLight.indirectDiffuse+=dif38*solCol38*vec3(.86,.83,.78)*rebote*(1.-vis38f)*mix(.35,1.,solar38f)*ao38;
++   // 0.45, solo casco histórico y solo de día: en calle estrecha la luz rebota de fachada en fachada (serie de rebotes entre muros
++   // claros, v/(1-r(1-v))). Sin ella las rúas quedaban casi negras a mediodía y viraban a naranja. Fuera del casco no cambia nada.
++   float cas45=smoothstep(508.,524.,mundo38.z)*smoothstep(-345.,-325.,mundo38.x)*(1.-smoothstep(52.,68.,mundo38.x))*(1.-luz38.x)
++    *(1.-smoothstep(14.,34.,cameraPosition.y-mundo38.y));   // solo a la altura de la calle: la vista de gestión conserva su luz
++   float vis45=vis38f/(1.-.78*cas45*(1.-vis38f));
++   // Fuera del casco valen los valores del 0.44 (.27); el rebote base ya subió allí de .20 a .25, y aquí se descuenta para no sumar dos veces
++   reflectedLight.indirectDiffuse*=mix(mix(.27,.34,cas45),1.,vis45)*ao38;
++   reflectedLight.indirectDiffuse+=dif38*solCol38*mix(vec3(.86,.83,.78),vec3(.84,.83,.80),cas45)*rebote*(1.+cas45)*(1.-vis38f)*mix(.35,1.,solar38f)*ao38;
+    float oe38=clamp(vis38f*1.25+.8*max(0.,(vec4(reflect(-geometryViewDir,geometryNormal),0.)*viewMatrix).y)-.15,0.,1.);
+    reflectedLight.indirectSpecular*=oe38*mix(1.,ao38,.8);
+   #else
+    // Materiales sencillos (personas, mobiliario): la misma luz de cielo y rebote, sin mapa de entorno
+    vec3 cie38=mix(horizonte38*.42+solCol38*max(0.,solDir38.y)*.05,mix(horizonte38,cenit38,.45),.5+.5*normalM38.y);
+-   reflectedLight.indirectDiffuse=(reflectedLight.indirectDiffuse+diffuseColor.rgb*cie38*1.45)*mix(.25,1.,vis38f);
++   reflectedLight.indirectDiffuse=(reflectedLight.indirectDiffuse+diffuseColor.rgb*cie38*1.45)*mix(.25,1.,vis38f/(1.-.78*smoothstep(508.,524.,mundo38.z)*smoothstep(-345.,-325.,mundo38.x)*(1.-smoothstep(52.,68.,mundo38.x))*(1.-luz38.x)*(1.-vis38f)));
+   #endif
+  }
+ #endif
+diff --git a/interior33.js b/interior33.js
+index 13b094a..eae78bb 100644
+--- a/interior33.js
++++ b/interior33.js
+@@ -6,14 +6,15 @@
+ // Abrir y cerrar es cambiar visibilidad.
+ import * as T from 'three'
+ import {ANCHOR} from './modules/capilla-interior/src/params.js'
++import {BAJA} from './capilla45/datos45.mjs'
+ const VIEJOS=['inside','nave','ribs','grille','ArcoEntrada','ArcoAltar','EcceHomo','ceiling','Clemencia']
+ // Trabaja en tandas de unos 5 ms y suelta el hilo hasta el siguiente rato libre; con prisa, tandas de 12 ms seguidas
+ const crearTurno=prisa=>{let t=0;return async()=>{const p=prisa();if(performance.now()-t<(p?12:5))return;await(p?new Promise(r=>setTimeout(r)):libre(200));t=performance.now()}}
+ const libre=ms=>new Promise(r=>typeof requestIdleCallback==='function'?requestIdleCallback(()=>r(),{timeout:ms}):setTimeout(r,16))
+ 
+ export function adaptarCapilla(scene,groups,cota,renderer,wake,camera,{armar=()=>[],ensayar=()=>{},cargar=()=>import('./modules/capilla-interior/src/fase4.js').then(m=>m.cargarFase4())}={}){
+- let fase4=null,tarea=null,activo=false,noche,fallo=false
+- const raiz=new T.Group();raiz.name='Capilla_interior';raiz.position.set(0,cota+ANCHOR.y,0);raiz.visible=false;scene.add(raiz)
++ let fase4=null,tarea=null,activo=false,noche,fallo=false,fisica=null,iso
++ const raiz=new T.Group();raiz.name='Capilla_interior';raiz.position.set(0,cota+ANCHOR.y+BAJA,0);raiz.visible=false;scene.add(raiz)
+  const suelo=groups.base.children.filter(m=>m.material?.name==='floor')
+  const marca=globalThis.document?.documentElement?.dataset??{}
+  // El interior dibujado en model.js no se muestra nunca: fuera de la escena y de la gráfica
+@@ -23,7 +24,7 @@ export function adaptarCapilla(scene,groups,cota,renderer,wake,camera,{armar=()=
+   raiz.add(f.fijo)
+   const soporte=groups.shell.children.find(m=>m.isMesh)   // de una malla y no del grupo: world.js espera que todo hijo directo tenga material
+   soporte.add(f.muros);soporte.updateWorldMatrix(true,false)
+-  f.muros.position.set(0,cota+ANCHOR.y,0);soporte.worldToLocal(f.muros.position)
++  f.muros.position.set(0,cota+ANCHOR.y+BAJA,0);soporte.worldToLocal(f.muros.position)
+   for(const g of [f.fijo,f.muros])g.traverse(o=>{o.updateMatrix();o.matrixAutoUpdate=false})
+   f.muros.visible=false;f.encender(!!noche);fase4=f
+  }
+@@ -43,7 +44,7 @@ export function adaptarCapilla(scene,groups,cota,renderer,wake,camera,{armar=()=
+   return tarea??=(async()=>{
+    marca.patrimonio='cargando';const t=performance.now()
+    try{
+-    montar(await cargar());performance.measure('Lectura capilla',{start:t})
++    montar(await cargar());await fisica?.montar(fase4,raiz,fase4.muros);performance.measure('Lectura capilla',{start:t})
+     // Los materiales que se cortan y los de la cubierta (opaca y a medio desvanecer) también se ensayan
+     const t1=performance.now(),tandas=armar()
+     await subir(()=>urgente)
+@@ -54,11 +55,13 @@ export function adaptarCapilla(scene,groups,cota,renderer,wake,camera,{armar=()=
+   })()
+  }
+  function actualizar(abierto,dark){
+-  if(noche!==dark){noche=dark;fase4?.encender(dark)}
++  // 0.45: el interior también se dibuja a pie, con su techo y su propia luz; la emisión nocturna es solo para la vista sin tejado
++  if(noche!==dark||iso!==abierto){noche=dark;iso=abierto;fase4?.encender(dark&&(abierto||!fisica));if(fisica)fisica.luz.uLuz45.value=abierto?0:1}
++  abierto||=!!fisica?.visible
+   if(abierto===activo||!fase4)return activo
+   activo=raiz.visible=fase4.muros.visible=abierto
+   for(const m of suelo)m.visible=!activo
+   return activo
+  }
+- return Object.defineProperties(actualizar,{precargar:{value:precargar},raiz:{value:raiz},listo:{get:()=>marca.patrimonio==='completo'},fallo:{get:()=>fallo},fase4:{get:()=>fase4}})
++ return Object.defineProperties(actualizar,{precargar:{value:precargar},raiz:{value:raiz},listo:{get:()=>marca.patrimonio==='completo'},fallo:{get:()=>fallo},fase4:{get:()=>fase4},fisica:{get:()=>fisica,set:v=>{fisica=v}}})
+ }
+diff --git a/mise41/suelo41.js b/mise41/suelo41.js
+index d8b8d06..b047473 100644
+--- a/mise41/suelo41.js
++++ b/mise41/suelo41.js
+@@ -12,9 +12,11 @@ const V=(x,z,h)=>[x/1000,suelo(x/1000,z/1000)+alto(z/1000,h),z/1000]
+ const cal=(x,z,mas=0)=>[x/1000,suelo(x/1000,z/1000)+calzada41(z/1000)+mas,z/1000]
+ function arriba(b,A,B,C,k){((B[2]-A[2])*(C[0]-A[0])-(B[0]-A[0])*(C[2]-A[2])>0)?b.tri(A,B,C,k):b.tri(A,C,B,k)}
+ // Sigue el terreno: parte cada arista mientras se separe más de 3 cm. La decisión depende solo de la arista.
++// 0.45: se mide en los cuartos además del centro; una ondulación en S dejaba escalones de 4 cm que se veían como grietas en la calzada.
++const ondula=(f,p,q,y,Y,tol)=>{for(const t of [.5,.25,.75])if(Math.abs(f(...p.map((v,j)=>v+(q[j]-v)*t))[1]-(y+(Y-y)*t))>tol)return true;return false}
+ function pega(b,t,f,k,n=0,tol=.03){
+  const C=t.map(p=>f(...p));let m=-1,L=tol<.02?.35:.7
+- for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=((p[0]-q[0])**2+(p[1]-q[1])**2)/1e6;if(l<=L)continue;const c=p.map((v,j)=>(v+q[j])/2);if(Math.abs(f(...c)[1]-(C[i][1]+C[(i+1)%3][1])/2)>tol){L=l;m=i}}
++ for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=((p[0]-q[0])**2+(p[1]-q[1])**2)/1e6;if(l<=L)continue;if(ondula(f,p,q,C[i][1],C[(i+1)%3][1],tol)){L=l;m=i}}
+  if(m<0||n>11)return arriba(b,...C,k)
+  const p=t[m],q=t[(m+1)%3],r=t[(m+2)%3],c=p.map((v,j)=>(v+q[j])/2);pega(b,[p,c,r],f,k,n+1,tol);pega(b,[c,q,r],f,k,n+1,tol)
+ }
+diff --git a/mobiliario35.js b/mobiliario35.js
+index 88983ac..a89684d 100644
+--- a/mobiliario35.js
++++ b/mobiliario35.js
+@@ -1,4 +1,5 @@
+ import {accesos} from './vecinos35.mjs'
++import {portalon} from './capilla45/estado45.mjs'
+ // Posición contrastada contra las caras del propio modelo, usando sus marcos
+ // de fachadas y la cota final muestreada en cada acceso. Los muebles son de
+ // simulación, no un levantamiento de la posición del mobiliario municipal.
+@@ -15,6 +16,7 @@ function abrir({situar,poner},p,valor,detalle){
+  const {x,y,z,puerta35:tipo,marco:[giro,w,h]}=p
+  const f=Math.min(1,Math.max(0,valor||0)),ang=1.38*f*f*(3-2*f)
+  const mercado=tipo==='mercado',cap=tipo==='cap'
++ if(cap){portalon.vecinos[x<0?0:1]=f;return}   // 0.45: la capilla mueve sus postigos reales (capilla45), sin hojas superpuestas
+  // El espesor oscuro representa la transición al interior lógico. En fachada
+  // las hojas reproducen la disposición de cuarterones y tachuelas de model.js.
+  situar(p,x,y,z,giro)
+diff --git a/model.js b/model.js
+index c988689..6459395 100644
+--- a/model.js
++++ b/model.js
+@@ -336,7 +336,7 @@ export function build(scene) {
+   for (let x of [-1.49, 1.49]) {
+     for(let f of [-1,1]){
+       box(x+f*.79,1.74,9.57,.14,3.19,.56,trim)
+-      box(x+f*.715,1.72,9.63,.045,3.12,.32,0x765844)
++      box(x+f*.735,1.74,9.6,.03,3.26,.4,0xa58c72)
+     }
+     for (let i = 0; i < 9; i++) {
+       let a = 0.48 + (i * (pi - 0.96)) / 9;
+@@ -353,7 +353,7 @@ export function build(scene) {
+       );
+     }
+     for (let s of [-1, 1]) {
+-      box(x + s * 0.765, 1.73, 9.87, 0.064, 3.17, 0.094, 0x806248);
++      box(x + s * 0.775, 1.73, 9.87, 0.064, 3.17, 0.094, 0xb19a81);
+       for (let j = 0; j < 3; j++)
+         box(
+           x + s * 0.94,
+@@ -381,19 +381,7 @@ export function build(scene) {
+       ball(x+s*1.04,4.1,9.96,.085,trim)
+     }
+     arc(x, 3.875, 9.89, 0.175, 0.038, 0x8c715c, 0, 2 * pi);
+-    for (let dx of [-0.54, -0.13, 0.13, 0.54])
+-      for (let y of [0.44, 1.01, 1.39, 1.93, 2.29, 2.84])
+-        ball(x + dx, y, 9.605, 0.018, 0xa18356);
+-
+-    box(x, 1.68, 9.31, 1.78, 3.18, 0.19, 0x5d574d);
+-    box(x, 1.63, 9.43, 1.44, 3.02, 0.16, 0x241d1c);
+-    for (let dx of [-0.34, 0.34]) {
+-      for (let y of [0.73, 1.66, 2.56]) {
+-        box(x + dx, y, 9.53, 0.596, 0.805, 0.07, 0x4d4943);
+-        box(x + dx, y, 9.57, 0.48, 0.69, 0.04, 0x38352f);
+-      }
+-      ball(x + dx * 0.38, 1.42, 9.63, 0.052, gold);
+-    }
++    // 0.45: las hojas las pone capilla45/portalon45.js; aquí solo queda la portada de piedra
+     for (let s of [-1, 1]) {
+       box(x + s * 0.93, 1.83, 9.77, 0.23, 3.37, 0.32, trim);
+       for (let y of [0.33, 3.38])
+diff --git a/mundo393/libre.js b/mundo393/libre.js
+index ba08cea..5857def 100644
+--- a/mundo393/libre.js
++++ b/mundo393/libre.js
+@@ -8,10 +8,12 @@ const clientes=j=>[6,12].filter(f=>(j.min+f)%14>.06&&(j.min+f)%14<13.94).length
+ import {destinos,acceso,horarios} from './lugares.mjs'
+ import {sala,puerta} from './salas.js'
+ import {jornada,formato} from '../ciudad34.mjs'
++import {avisoLimite} from '../viveiro45/limites45.mjs'
+ const distancia=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
+ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,gesto,viajar,sentar}){
+  const v=vida(),{estado,gente,red,trafico,persistir,noticia}=v.contexto,u=v.personal.u
+  const m=iniciar(u),lista=destinos(puntos,gente.viviendas,u),porId=id=>lista.find(l=>l.id===id)
++ const limite45=avisoLimite(noticia)
+  const portal=puerta();grupo.add(portal.g);portal.g.visible=false
+  const velo=document.createElement('div');velo.style='position:fixed;inset:0;background:#161c20;pointer-events:none;opacity:0;z-index:45';ui.append(velo)
+  let dentro=null,cerca=null,t=0,cambio=null,abriendo=false,activo=false
+@@ -30,6 +32,9 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
+  async function entrar(l,restaurar=false){
+   if(abriendo||cambio||dentro)return
+   const motivo=acceso(l,reloj(),u)
++  if(l.uso==='capilla'&&capilla.fisica){                 // partida guardada dentro con el sistema anterior: se aparece en la nave
++   m.interior=m.pos=null;return void capilla.precargar(true).then(ok=>{if(ok&&activo)viajar({x:-.45,y:capilla.fisica.suelo,z:6.9})})
++  }
+   if(motivo&&!restaurar)return noticia(motivo)
+   if(l.uso==='capilla'&&!capilla.listo){
+    abriendo=true;noticia('Preparando la capilla…')
+@@ -53,6 +58,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
+  }
+  function buscar(){
+   const j=reloj()
++  const real=capilla.fisica&&portalon45(j);if(real!==undefined&&real!==false)return real
+   if(abriendo)return {titulo:'Preparando la capilla…',fn:()=>{}}
+   if(m.actividad)return {titulo:'Interrumpir · '+tareas[m.actividad.id][0],fn:cancelar}
+   if(dentro){
+@@ -70,6 +76,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
+    if(q&&distancia(q,pos)<1.9)l=elegido
+    else m.parada=null
+   }
++  if(l?.uso==='capilla'&&capilla.fisica)l=null           // 0.45: la capilla no lleva puerta de paso, sino su portalón
+   portal.g.visible=!!l&&distancia(pos,l)<4
+   if(l){
+    const nx=l.nx??0,nz=l.nz??1
+@@ -81,6 +88,25 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
+   }
+   return exterior(j)
+  }
++ // 0.45 · Capilla: el portalón derecho se abre y se cierra a mano y se entra andando. Devuelve la acción, null (dentro y sin nada que hacer) o false (no toca).
++ let dentroCap=false,rotulo=''
++ function portalon45(j){
++  const c=capilla.fisica,adentro=c.dentro(pos),d=Math.hypot(pos.x-1.41,pos.z-9.45)
++  if(m.actividad)return adentro?{titulo:'Interrumpir · '+tareas[m.actividad.id][0],fn:cancelar}:false
++  if(adentro!==dentroCap){if(adentro)rotulo=lugar.textContent;lugar.textContent=adentro?'Capilla de la Misericordia':rotulo;dentroCap=adentro}
++  if(abriendo)return {titulo:'Preparando la capilla…',fn:()=>{}}
++  if(d<(adentro?1.75:2.6)){
++   if(c.estado.jugador)return {titulo:'Cerrar el portalón',fn:()=>{c.estado.jugador=0;m.portalon=0;gesto('cerrar_puerta');persistir()}}
++   return {titulo:'Abrir el portalón',fn:async()=>{
++    if(!capilla.listo){abriendo=true;const ok=await capilla.precargar(true);abriendo=false;if(!ok)return noticia('No se pudo abrir la capilla')}
++    c.estado.jugador=1;m.portalon=1;gesto('abrir_puerta_empujar')
++    if(!adentro){caja(u,porId('capilla-puerta'),reloj()).visitas++;m.parada=null}persistir()}}
++  }
++  if(!adentro)return false
++  const o=objeto({l:{uso:'capilla'},p:pos});return o?{titulo:o.nombre,fn:()=>comenzar(o.id)}:null
++ }
++ // Se cierra solo cuando el presidente ya está lejos del portalón, por dentro o por fuera
++ function vigila45(){const c=capilla.fisica;if(!c?.estado.jugador)return;const d=Math.hypot(pos.x-1.41,pos.z-9.45);if(d>(c.dentro(pos)?12:7)){c.estado.jugador=0;m.portalon=0;persistir()}}
+  const calles=urbano(puntos,bancos,paradas)
+  calles.push({id:'fuente',nombre:'Beber en la fuente',x:-102.18,z:491.14,radio:2})
+  const hud=document.createElement('button'),panel=document.createElement('section'),volver=document.createElement('button')
+@@ -252,7 +278,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
+  }
+  hud.onclick=resumen;volver.onclick=salir
+  function paso(dt){
+-  actualizar()
++  actualizar();vigila45();if(!dentro)limite45(pos.x,pos.z)
+   if(cambio){
+    const previo=t;t+=dt
+    if(previo<.48&&t>=.48)cambio()
+@@ -273,7 +299,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
+   return dt?Math.hypot(a-p.x,b-p.z)/dt:0
+  }
+  return {paso,andar,get pose(){
+-  if(!dentro)return null
++  if(!dentro&&!(capilla.fisica?.dentro(pos)&&m.actividad))return null
+   return ({dormir:'dormir_boca_arriba','sofá':'sentado_relajado',silla:'sentado_mirando',rezar:'rezar_de_pie'})[m.actividad?.id]
+  },get dentro(){return dentro},get factor(){return ritmo(u)},get bloqueado(){return !!cambio||abriendo||!panel.hidden||!!m.actividad},
+   mirar(dx){if(dentro)dentro.p.yaw-=dx},
+@@ -289,7 +315,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
+     return !['Tab','Space','Enter'].includes(k)
+    }
+    if(k==='KeyQ'&&dentro){salir();return true}return false},
+-  activar(){activo=true;const l=porId(m.interior);if(l&&!dentro)entrar(l,true);if(!l)m.interior=m.pos=null},
++  activar(){activo=true;if(capilla.fisica&&m.portalon)capilla.precargar(true).then(ok=>{if(ok)capilla.fisica.estado.jugador=1});const l=porId(m.interior);if(l&&!dentro)entrar(l,true);if(!l)m.interior=m.pos=null},
+   ocultar(){cerrar();activo=false;portal.g.visible=false;cambio=null;t=0;velo.style.opacity=0;dentro?.destruir();dentro=null;cerca=null},
+   pintar(renderer,jugador,dt,aspect){if(dentro&&jugador){const j=reloj();dentro.pintar(renderer,jugador,dt,aspect,j,!acceso(dentro.l,j,u),Math.min(1,t*3,(1-t)*3));return true}return false}
+  }
+diff --git a/mundo393/lugares.mjs b/mundo393/lugares.mjs
+index 97abadb..c065c21 100644
+--- a/mundo393/lugares.mjs
++++ b/mundo393/lugares.mjs
+@@ -16,6 +16,7 @@ export function destinos(puntos,casas,u){
+  return lista.concat(locales)
+ }
+ export function acceso(l,j,u){
++ if(l.uso==='capilla')return ''                         // el presidente tiene llave: abierta para él las 24 horas
+  const [a,b]=horarios[l.uso]
+  if(j.hora<a||j.hora>=b)return 'Cerrado · '+a+'–'+b+' h'
+  if(l.uso==='colegio'&&!u.mundo.permiso)return 'Falta matrícula'
+diff --git a/real/aceras40.js b/real/aceras40.js
+index b7ee58a..690558d 100644
+--- a/real/aceras40.js
++++ b/real/aceras40.js
+@@ -1,6 +1,7 @@
+ // Aceras de la villa (0.39). Datos: real/fuente/aceras.py y marcas.py. Cada calle lleva su pavimento y su despiece
+ // girado; el bordillo es una pieza de 15 cm con canto achaflanado, juntas cada metro, rigola y vados reales.
+ // Fase II (0.42): dentro de su ámbito el suelo lo dibuja fase2/suelo42.js; aquí llega ya recortado
++import {amarillo45} from '../viveiro45/amarillo45.mjs'
+ import datos from '../fase2/aceras42.json'
+ import marcas from '../fase2/marcas42.json'
+ import {point} from '../viarioP0'
+@@ -31,9 +32,11 @@ function arriba(b,A,B,C,k){((B[2]-A[2])*(C[0]-A[0])-(B[0]-A[0])*(C[2]-A[2])>0)?b
+ // El pavimento sigue el terreno: cada arista se parte por la mitad mientras se separe más de 4 cm de él. La decisión
+ // depende solo de la arista, así que los triángulos vecinos parten igual y no se abren grietas.
+ const medio=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2,(p[2]+q[2])/2]
++// 0.45: también en los cuartos de la arista (ondulaciones en S)
++const ondula=(f,p,q,y,Y,tol)=>{for(const t of [.5,.25,.75])if(Math.abs(f(...p.map((v,j)=>v+(q[j]-v)*t))[1]-(y+(Y-y)*t))>tol)return true;return false}
+ function pega(b,t,k,n=0){
+  const C=t.map(p=>cota(...p));let m=-1,L=1
+- for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=((p[0]-q[0])**2+(p[1]-q[1])**2)/1e6;if(l<=L)continue;if(Math.abs(cota(...medio(p,q))[1]-(C[i][1]+C[(i+1)%3][1])/2)>.04){L=l;m=i}}
++ for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=((p[0]-q[0])**2+(p[1]-q[1])**2)/1e6;if(l<=L)continue;if(ondula(cota,p,q,C[i][1],C[(i+1)%3][1],.04)){L=l;m=i}}
+  if(m<0||n>12)return arriba(b,...C,k)
+  const p=t[m],q=t[(m+1)%3],r=t[(m+2)%3],c=medio(p,q);pega(b,[p,c,r],k,n+1);pega(b,[c,q,r],k,n+1)
+ }
+@@ -63,7 +66,7 @@ export function aceras40(b,bor=b,asiento=()=>0){
+    // 0.44: entre calzada y aparcamiento no hay bordillo
+    {const x=(v[i*3]+v[i*3+3])/2000,z=(v[i*3+1]+v[i*3+4])/2000,nx=(N[i][0]+N[i+1][0])/2,nz=(N[i][1]+N[i+1][1])/2,S=[-.6,.6].map(d=>superficie(x+nx*d,z+nz*d))
+     if(S.includes('parking')&&S.every(q=>q==='parking'||q==='asfalto')){bor.quad(P(i,-.32,61,.004),P(i,.5,61,.004),P(i+1,.5,61,.004),P(i+1,-.32,61,.004),0x898983);continue}}
+-   const j=i+1,h=v[i*3+2],g=v[j*3+2],k=BORDILLO[(v[i*3]*7+v[i*3+1]*13>>9)%3+0]??BORDILLO[0]
++   const j=i+1,h=v[i*3+2],g=v[j*3+2],k=amarillo45((v[i*3]+v[j*3])/2000,(v[i*3+1]+v[j*3+1])/2000)??BORDILLO[(v[i*3]*7+v[i*3+1]*13>>9)%3+0]??BORDILLO[0]
+    bor.quad(P(i,.02,h),P(i,.152,h),P(j,.152,g),P(j,.02,g),k)
+    bor.quad(P(i,0,h-18),P(i,.02,h),P(j,.02,g),P(j,0,g-18),k)
+    bor.quad(P(i,0,55),P(i,0,h-18),P(j,0,g-18),P(j,0,55),k)
+diff --git a/rescate44/calle44.js b/rescate44/calle44.js
+index 0eb9c77..c09c9b8 100644
+--- a/rescate44/calle44.js
++++ b/rescate44/calle44.js
+@@ -6,6 +6,7 @@ import datos from './piezas44.bin'
+ import sitios from './calle44.json'
+ import {registrarFarola} from '../fachadas35.js'
+ import {U} from '../grafico/comun.js'
++import {cabe45} from '../viveiro45/kit45.mjs'
+ const LADO=80
+ // Distancia de dibujo a pie: lo pequeño desaparece antes, las cubiertas se ven desde lejos
+ const ALCANCE={CHIMENEA:420,ANTENA_TV:170,SHUNT_VENTILACION:120,FAROL_PARED:150,JARDINERA_BALCON:120,MACETA_GRANDE:90,BARRIL_MESA:90,EXPOSITOR_FRUTA:90,PIZARRA_MENU:80,TAPA_REGISTRO_RED:70,TAPA_REGISTRO_CUAD:70,ARMARIO_CONTADOR:60,PORTERO_AUTOMATICO:42,TAPA_ACOMETIDA:42}
+@@ -32,7 +33,7 @@ export function crearCalle44(){
+  mat.customProgramCacheKey=()=>'calle44'
+  const enSuelo=mat.clone();enSuelo.onBeforeCompile=mat.onBeforeCompile;enSuelo.customProgramCacheKey=mat.customProgramCacheKey;Object.assign(enSuelo,{polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3})   // las tapas nunca se cuelan bajo la losa
+  const grupo=new T.Group();grupo.name='Calle44';const lotes=new Map(),m=new T.Matrix4(),q=new T.Quaternion(),q2=new T.Quaternion(),Y=new T.Vector3(0,1,0),N=new T.Vector3(),V=new T.Vector3(),E=new T.Vector3(1,1,1),c=new T.Color()
+- for(const s of sitios){const id=s[0]+'|'+Math.floor(s[1]/LADO)+'|'+Math.floor(s[3]/LADO);let l=lotes.get(id);if(!l)lotes.set(id,l=[]);l.push(s)}
++ for(const s of sitios){if(!cabe45(s))continue;const id=s[0]+'|'+Math.floor(s[1]/LADO)+'|'+Math.floor(s[3]/LADO);let l=lotes.get(id);if(!l)lotes.set(id,l=[]);l.push(s)}
+  const mallas=[]
+  for(const [id,l] of lotes){
+   const pieza=id.split('|')[0],I=new T.InstancedMesh(formas[pieza],/^TAPA/.test(pieza)?enSuelo:mat,l.length);I.name='Calle44_'+pieza;I.userData.noColision=true;I.castShadow=SOMBRA.test(pieza);I.receiveShadow=true;let cx=0,cz=0
+diff --git a/urban.js b/urban.js
+index 786a051..8f79101 100644
+--- a/urban.js
++++ b/urban.js
+@@ -20,7 +20,8 @@ import {sectorizarPorPasos} from './fluido/sectores'
+ import {viejo41,mar41,tierra41,asiento41} from './mise41/ambito41'
+ import {enFase2} from './fase2/ambito42'
+ import {fase2PorPasos} from './fase2/fase2'
+-import {horizonte42} from './fase2/horizonte42'
++import {horizonte45} from './viveiro45/horizonte45'
++import {viveiro45PorPasos} from './viveiro45/viveiro45'
+ import {ceroPorPasos} from './cero/cero'
+ import {coches44} from './cero/coches44'
+ import {hundirSF} from './cero/sanfrancisco44'
+@@ -595,9 +596,11 @@ export function* urbanPorPasos(scene) {
+   const vila42=yield* fase2PorPasos(batch,porCajas,anclaPuente());scene.add(vila42)
+   yield
+   const cero=yield* ceroPorPasos(batch,porCajas);scene.add(cero)   // 0.44: Punto Cero
++  const v45=yield* viveiro45PorPasos(batch,porCajas);scene.add(v45)   // 0.45: Operación Viveiro Real
++  yield
+   const estacionados=coches44();scene.add(estacionados)
+   yield
+-  const horizonte=horizonte42();scene.add(horizonte)
++  const horizonte=horizonte45();scene.add(horizonte)
+   const tiles = new Map(),
+     fixed = [],
+     active = new Map();
+@@ -738,7 +741,7 @@ export function* urbanPorPasos(scene) {
+     const detail=v<120&&level>0
+     if(near)costaDe(detail)
+     for(const [key,m] of coast)m.visible=near&&key===detail
+-    zona.visible=Math.hypot(x,z)<205+radius;orilla.visible=Math.hypot(x-40,z-90)<330+radius;orilla.userData.nivel?.(v);vila42.visible=Math.hypot(x+110,z-450)<330+radius;vila42.userData.nivel?.(v);cero.userData.nivel?.(v);estacionados.userData.mover(x,z,radius,v)
++    zona.visible=Math.hypot(x,z)<205+radius;orilla.visible=Math.hypot(x-40,z-90)<330+radius;orilla.userData.nivel?.(v);vila42.visible=Math.hypot(x+110,z-450)<330+radius;vila42.userData.nivel?.(v);cero.userData.nivel?.(v);v45.userData.nivel?.(v);estacionados.userData.mover(x,z,radius,v)
+     if(!levantado)agotar(levantar())
+ 
+ 
+diff --git a/vehiculos43/infra43.js b/vehiculos43/infra43.js
+index d5f6807..5cf8d16 100644
+--- a/vehiculos43/infra43.js
++++ b/vehiculos43/infra43.js
+@@ -5,12 +5,13 @@
+ import * as T from 'three'
+ import piezas from './infra43.json'
+ import {registrarFarola} from '../fachadas35.js'
++import {baculo45} from '../viveiro45/baculo45.js'
+ import {crearCalle44} from '../rescate44/calle44.js'
+ const COLOR={ROJO:0xff1c14,AMBAR:0xffa412,VERDE:0x14ffa0}
+ export function crearInfra(flota){
+  const g=new T.Group();g.name='Infra43';const m=new T.Matrix4(),q=new T.Quaternion(),Y=new T.Vector3(0,1,0),U=new T.Vector3(1,1,1),grupos=new Map(),semaforos=[]
+  const matriz=([,,,x,y,z,a])=>m.compose(new T.Vector3(x,y,z),q.setFromAxisAngle(Y,a),U)
+- for(const p of piezas)grupos.set(p[1],[...(grupos.get(p[1])||[]),p])
++ for(const p of piezas)if(p[0]!=='SF01-V2')grupos.set(p[1],[...(grupos.get(p[1])||[]),p])
+  for(const [n,l] of grupos){
+   const I=new T.InstancedMesh(flota.formas['v43K'+n](),flota.material('K'),l.length);I.name='Infra43_'+n;I.castShadow=n!=='REGISTRO';I.receiveShadow=true
+   l.forEach((p,i)=>I.setMatrixAt(i,matriz(p)));I.computeBoundingSphere();g.add(I)
+@@ -21,6 +22,7 @@ export function crearInfra(flota){
+    o.matrixAutoUpdate=false;o.matrix.copy(matriz(p));o.visible=false;o.userData.noColision=true;g.add(o);semaforos.push({o,c,peaton:n==='SEM_PEATON'})
+   }
+  }
++ g.add(baculo45(semaforos))   // 0.45: SF01-V2 es un semáforo de báculo, no de poste
+  const calle44=crearCalle44();g.add(calle44.grupo)   // 0.44: kit urbano rescatado de Nueva Generación
+  let ultima
+  return {grupo:g,calle44,semaforos(fase){   // la fase es la del tráfico simulado; aquí solo se enciende la luz que toca
+diff --git a/world.js b/world.js
+index 14e3cc5..0d109e4 100644
+--- a/world.js
++++ b/world.js
+@@ -41,6 +41,7 @@ import { IN as SMI, SM_FIGURES } from "./santamaria_interior";
+ import { SM } from "./santamaria";
+ import { build } from "./model";
+ import { tejados } from "./tejados";
++import {crearCapilla45} from './capilla45/capilla45'
+ import { PRIMERA_PERSONA } from "./config";
+ /** Levanta el mundo cediendo el turno entre piezas: el menú responde mientras tanto. avisa(0..1) informa del avance. */
+ const MEDIDA39=typeof location!=='undefined'&&/captura/.test(location.hash)
+@@ -139,6 +140,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
+     mostrar: () => [],                           // el interior lo enciende interior33.js
+   });
+   const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY,renderer,wake,camera,{ensayar,armar:()=>armar(roofs,'capilla',{tapas:()=>[groups.cubierta],cortadas:()=>[groups.base,groups.shell]},ensayar,{a:now.a,elev:Math.max(.22,now.elev)})})
++  const capilla45=sincronizarCapilla.fisica=crearCapilla45({scene,groups,cota:capillaY,wake,ensuciar:()=>grafico?.ensuciar()})   // 0.45: portalón, entrada a pie y techo
+   let humanosPedidos=false,capillaPedida=false,sombraTejado=false,ultimaSombraTejado=0
+   let consecutive = false,
+     raf = 0,
+@@ -194,7 +196,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
+     ray = new T.Raycaster();
+   // Consola de captura y diagnóstico: solo con #captura en la dirección
+   enlace43.infra=crearInfra(enlace43.flota);scene.add(enlace43.infra.grupo)
+-  if(/captura|medir/.test(location.hash))window.__cap={T,scene,renderer,camera,get activa(){return activa},modo:m=>{modoCamara=m},goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake,ojo:p=>{ojo41=p;wake()},get tercera(){return tercera},get vida(){return peaton},farolas:farolas38}
++  if(/captura|medir/.test(location.hash))window.__cap={T,scene,renderer,camera,get activa(){return activa},modo:m=>{modoCamara=m},goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake,ojo:p=>{ojo41=p;wake()},get tercera(){return tercera},get vida(){return peaton},get fisica45(){return capilla45},farolas:farolas38}
+   function resize() {
+     width = innerWidth;
+     height = innerHeight;
+@@ -606,6 +608,8 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
+     if(roofs.update(dt,{a,elev:e})){sombraTejado=true;wake()}
+     // La sombra del edificio abierto se rehace unas nueve veces por segundo mientras se mueve y una última al parar, no en cada fotograma
+     if(sombraTejado){if(!enMarcha(roofs)||t-ultimaSombraTejado>110){grafico.ensuciar();sombraTejado=false;ultimaSombraTejado=t}else wake()}
++    capilla45.paso(dt,tercera?.modo==='si'&&!tercera.conduce?tercera.pos:null)
++    if(capilla45.vista(activa.position,null,grafico.estado.noche)!==capilla45.antes){capilla45.antes=!capilla45.antes;grafico.ensuciar()}
+     const detalle=sincronizarCapilla(roofs.activo('capilla'),night)
+     // El interior se prepara al acercarse, cuando ya no falta nada por levantar alrededor
+     if(!menu&&!capillaPedida&&!city.pendiente&&Math.hypot(now.x,now.z)<150){capillaPedida=true;sincronizarCapilla.precargar()}
+@@ -677,9 +681,10 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
+     }else {
+       const mideGPU=cronoGPU.hay&&(M.activo||mode==='auto'&&!menu&&++cuadros%30===0)
+       if(mideGPU)cronoGPU.abrir()
++      capilla45.aislar(activa)
+       espejo(renderer,scene,activa,alturaMar,menu||inside?0:grafico.ajustes.calidad.reflejos||(level?1:0),t,ambiente.reflejos)
+       M.marca('reflejo')
+-      grafico.pintar(activa,v)
++      grafico.pintar(activa,v);capilla45.restaurar()
+       if(mideGPU)cronoGPU.cerrar()
+       const g=cronoGPU.hay?cronoGPU.leer():null;if(g!==null)gpuMs=M.gpu=gpuMs===null?g:gpuMs+(g-gpuMs)*.3
+       M.marca('dibujo')
+@@ -1030,7 +1035,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
+     iniciarPaseo(t,destino){
+       stop();peaton.seleccionar(destino)
+     },
+-    get vida(){return peaton},
++    get vida(){return peaton},get fisica45(){return capilla45},
+     diagnostics() {
+       diag.hidden = !diag.hidden;
+       summary = "";

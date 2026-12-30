@@ -12,9 +12,11 @@ const V=(x,z,h)=>[x/1000,suelo(x/1000,z/1000)+alto(z/1000,h),z/1000]
 const cal=(x,z,mas=0)=>[x/1000,suelo(x/1000,z/1000)+calzada41(z/1000)+mas,z/1000]
 function arriba(b,A,B,C,k){((B[2]-A[2])*(C[0]-A[0])-(B[0]-A[0])*(C[2]-A[2])>0)?b.tri(A,B,C,k):b.tri(A,C,B,k)}
 // Sigue el terreno: parte cada arista mientras se separe más de 3 cm. La decisión depende solo de la arista.
+// 0.45: se mide en los cuartos además del centro; una ondulación en S dejaba escalones de 4 cm que se veían como grietas en la calzada.
+const ondula=(f,p,q,y,Y,tol)=>{for(const t of [.5,.25,.75])if(Math.abs(f(...p.map((v,j)=>v+(q[j]-v)*t))[1]-(y+(Y-y)*t))>tol)return true;return false}
 function pega(b,t,f,k,n=0,tol=.03){
  const C=t.map(p=>f(...p));let m=-1,L=tol<.02?.35:.7
- for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=((p[0]-q[0])**2+(p[1]-q[1])**2)/1e6;if(l<=L)continue;const c=p.map((v,j)=>(v+q[j])/2);if(Math.abs(f(...c)[1]-(C[i][1]+C[(i+1)%3][1])/2)>tol){L=l;m=i}}
+ for(let i=0;i<3;i++){const p=t[i],q=t[(i+1)%3],l=((p[0]-q[0])**2+(p[1]-q[1])**2)/1e6;if(l<=L)continue;if(ondula(f,p,q,C[i][1],C[(i+1)%3][1],tol)){L=l;m=i}}
  if(m<0||n>11)return arriba(b,...C,k)
  const p=t[m],q=t[(m+1)%3],r=t[(m+2)%3],c=p.map((v,j)=>(v+q[j])/2);pega(b,[p,c,r],f,k,n+1,tol);pega(b,[c,q,r],f,k,n+1,tol)
 }

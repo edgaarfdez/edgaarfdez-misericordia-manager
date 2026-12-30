@@ -5,12 +5,13 @@
 import * as T from 'three'
 import piezas from './infra43.json'
 import {registrarFarola} from '../fachadas35.js'
+import {baculo45} from '../viveiro45/baculo45.js'
 import {crearCalle44} from '../rescate44/calle44.js'
 const COLOR={ROJO:0xff1c14,AMBAR:0xffa412,VERDE:0x14ffa0}
 export function crearInfra(flota){
  const g=new T.Group();g.name='Infra43';const m=new T.Matrix4(),q=new T.Quaternion(),Y=new T.Vector3(0,1,0),U=new T.Vector3(1,1,1),grupos=new Map(),semaforos=[]
  const matriz=([,,,x,y,z,a])=>m.compose(new T.Vector3(x,y,z),q.setFromAxisAngle(Y,a),U)
- for(const p of piezas)grupos.set(p[1],[...(grupos.get(p[1])||[]),p])
+ for(const p of piezas)if(p[0]!=='SF01-V2')grupos.set(p[1],[...(grupos.get(p[1])||[]),p])
  for(const [n,l] of grupos){
   const I=new T.InstancedMesh(flota.formas['v43K'+n](),flota.material('K'),l.length);I.name='Infra43_'+n;I.castShadow=n!=='REGISTRO';I.receiveShadow=true
   l.forEach((p,i)=>I.setMatrixAt(i,matriz(p)));I.computeBoundingSphere();g.add(I)
@@ -21,6 +22,7 @@ export function crearInfra(flota){
    o.matrixAutoUpdate=false;o.matrix.copy(matriz(p));o.visible=false;o.userData.noColision=true;g.add(o);semaforos.push({o,c,peaton:n==='SEM_PEATON'})
   }
  }
+ g.add(baculo45(semaforos))   // 0.45: SF01-V2 es un semáforo de báculo, no de poste
  const calle44=crearCalle44();g.add(calle44.grupo)   // 0.44: kit urbano rescatado de Nueva Generación
  let ultima
  return {grupo:g,calle44,semaforos(fase){   // la fase es la del tráfico simulado; aquí solo se enciende la luz que toca

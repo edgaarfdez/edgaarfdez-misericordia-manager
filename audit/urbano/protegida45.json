@@ -1,9 +1,9 @@
 {
- "nota": "Salto Generacional (30-12-2026). El encargo pide entrar y sacar el coche de la vivienda a la izquierda de la capilla: las dos hojas del portón quedan abiertas hacia el patio. Cambian 864 triángulos de 392.365, todos entre x -28,28 y -23,73 y z 8,35 y 11,28. Capilla, puente y resto de la orilla, idénticos.",
+ "nota": "Salto Generacional (30-12-2026). El encargo pide entrar y sacar el coche de la vivienda a la izquierda de la capilla: las dos hojas del portón quedan abiertas hacia el patio. Cambian 864 triángulos de 389.168, todos entre x -28,28 y -23,73 y z 8,35 y 11,28. Capilla, puente y resto de la orilla, idénticos.",
  "objetos": {
   "zona41/Orilla_Misericordia/territorio38#ffffff": {
-   "triangulos": 392365,
-   "firma": "dabd3b543719654abf6be5f252c1b956ee828f1541819a72aafbfca83c4c7b8c"
+   "triangulos": 389168,
+   "firma": "16ed459ab37b827672d2a499cd1c5646775c912a38f55c006cbd6e46e0899309"
   }
  }
 }

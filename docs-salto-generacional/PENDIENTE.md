@@ -28,6 +28,8 @@
 
 ## Pruebas
 
+- La salida de la Panadería Orballo 1 falló una vez entre 9 pasadas. Sin causa conocida.
+- El rendimiento no se ha vuelto a medir tras unir los últimos cambios de `main`.
 - El barrido de las 64 cuadrículas es una muestra por cuadrícula, no una revisión edificio a edificio.
 - No se ha hecho una sesión larga de varias horas.
 - Falta la evaluación independiente de Astra. No se propone puntuación.

@@ -6,14 +6,15 @@
 // Abrir y cerrar es cambiar visibilidad.
 import * as T from 'three'
 import {ANCHOR} from './modules/capilla-interior/src/params.js'
+import {BAJA} from './capilla45/datos45.mjs'
 const VIEJOS=['inside','nave','ribs','grille','ArcoEntrada','ArcoAltar','EcceHomo','ceiling','Clemencia']
 // Trabaja en tandas de unos 5 ms y suelta el hilo hasta el siguiente rato libre; con prisa, tandas de 12 ms seguidas
 const crearTurno=prisa=>{let t=0;return async()=>{const p=prisa();if(performance.now()-t<(p?12:5))return;await(p?new Promise(r=>setTimeout(r)):libre(200));t=performance.now()}}
 const libre=ms=>new Promise(r=>typeof requestIdleCallback==='function'?requestIdleCallback(()=>r(),{timeout:ms}):setTimeout(r,16))
 
 export function adaptarCapilla(scene,groups,cota,renderer,wake,camera,{armar=()=>[],ensayar=()=>{},cargar=()=>import('./modules/capilla-interior/src/fase4.js').then(m=>m.cargarFase4())}={}){
- let fase4=null,tarea=null,activo=false,noche,fallo=false
- const raiz=new T.Group();raiz.name='Capilla_interior';raiz.position.set(0,cota+ANCHOR.y,0);raiz.visible=false;scene.add(raiz)
+ let fase4=null,tarea=null,activo=false,noche,fallo=false,fisica=null,iso
+ const raiz=new T.Group();raiz.name='Capilla_interior';raiz.position.set(0,cota+ANCHOR.y+BAJA,0);raiz.visible=false;scene.add(raiz)
  const suelo=groups.base.children.filter(m=>m.material?.name==='floor')
  const marca=globalThis.document?.documentElement?.dataset??{}
  // El interior dibujado en model.js no se muestra nunca: fuera de la escena y de la gráfica
@@ -23,7 +24,7 @@ export function adaptarCapilla(scene,groups,cota,renderer,wake,camera,{armar=()=
   raiz.add(f.fijo)
   const soporte=groups.shell.children.find(m=>m.isMesh)   // de una malla y no del grupo: world.js espera que todo hijo directo tenga material
   soporte.add(f.muros);soporte.updateWorldMatrix(true,false)
-  f.muros.position.set(0,cota+ANCHOR.y,0);soporte.worldToLocal(f.muros.position)
+  f.muros.position.set(0,cota+ANCHOR.y+BAJA,0);soporte.worldToLocal(f.muros.position)
   for(const g of [f.fijo,f.muros])g.traverse(o=>{o.updateMatrix();o.matrixAutoUpdate=false})
   f.muros.visible=false;f.encender(!!noche);fase4=f
  }
@@ -43,7 +44,7 @@ export function adaptarCapilla(scene,groups,cota,renderer,wake,camera,{armar=()=
   return tarea??=(async()=>{
    marca.patrimonio='cargando';const t=performance.now()
    try{
-    montar(await cargar());performance.measure('Lectura capilla',{start:t})
+    montar(await cargar());await fisica?.montar(fase4,raiz,fase4.muros);performance.measure('Lectura capilla',{start:t})
     // Los materiales que se cortan y los de la cubierta (opaca y a medio desvanecer) también se ensayan
     const t1=performance.now(),tandas=armar()
     await subir(()=>urgente)
@@ -54,11 +55,13 @@ export function adaptarCapilla(scene,groups,cota,renderer,wake,camera,{armar=()=
   })()
  }
  function actualizar(abierto,dark){
-  if(noche!==dark){noche=dark;fase4?.encender(dark)}
+  // 0.45: el interior también se dibuja a pie, con su techo y su propia luz; la emisión nocturna es solo para la vista sin tejado
+  if(noche!==dark||iso!==abierto){noche=dark;iso=abierto;fase4?.encender(dark&&(abierto||!fisica));if(fisica)fisica.luz.uLuz45.value=abierto?0:1}
+  abierto||=!!fisica?.visible
   if(abierto===activo||!fase4)return activo
   activo=raiz.visible=fase4.muros.visible=abierto
   for(const m of suelo)m.visible=!activo
   return activo
  }
- return Object.defineProperties(actualizar,{precargar:{value:precargar},raiz:{value:raiz},listo:{get:()=>marca.patrimonio==='completo'},fallo:{get:()=>fallo},fase4:{get:()=>fase4}})
+ return Object.defineProperties(actualizar,{precargar:{value:precargar},raiz:{value:raiz},listo:{get:()=>marca.patrimonio==='completo'},fallo:{get:()=>fallo},fase4:{get:()=>fase4},fisica:{get:()=>fisica,set:v=>{fisica=v}}})
 }

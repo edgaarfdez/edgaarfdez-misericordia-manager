@@ -1,7 +1,10 @@
 // Rasante continua en el corredor de las calles autorizadas (nodos en calles.json, audit/urbano/calles.mjs).
 // Suaviza a lo largo del eje los resaltes del MDT; fuera de los bloques afectados la red es exactamente la anterior.
 import {Hmodelo} from './altimetria_nucleo.mjs'
-import nodos from './calles.json' with {type:'json'}
+import previos from './calles.json' with {type:'json'}
+import secciones from './viveiro45/secciones45.json' with {type:'json'}
+// 0.45: sección transversal nivelada en calles de ladera (viveiro45/fuente/secciones45.mjs); en su corredor mandan sobre los nodos anteriores
+const nodos=[...previos,...secciones]
 const X0=-624,Z0=-204,BLOQUE=12
 export function regularizar(A){
  const y=new Map(nodos.map(([x,z,h])=>[x+4096*z,h])),zona=new Set()

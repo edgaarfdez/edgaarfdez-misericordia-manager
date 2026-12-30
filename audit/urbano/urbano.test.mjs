@@ -35,7 +35,7 @@ test('Misericordia y puente idénticos a la referencia, salvo la arquitectura au
  execFileSync(process.execPath,['--max-old-space-size=6000','audit/urbano/huella_protegida.mjs',f])
  // 0.42: protegida41_entrega.json es la huella de la fase I entregada (1f5e2c2); protegida42.json, la de la fase II, que se exige íntegra.
  const a=JSON.parse(readFileSync('audit/urbano/protegida41_entrega.json')),b=JSON.parse(readFileSync(f))
- const {autorizado39:si,autorizado40:si40,autorizado41:si41,autorizado42:si42,autorizado44:si44}=JSON.parse(readFileSync('audit/urbano/ambito.json')),libre=k=>k.startsWith('zona40/')||si44.objetos.includes(k)||si42.objetos.includes(k)||si.inmuebles.includes(/^inmueble (\S+)/.exec(k)?.[1])||si.objetos.includes(k.split('/')[0])
+ const {autorizado39:si,autorizado40:si40,autorizado41:si41,autorizado42:si42,autorizado44:si44,autorizado45_viveiro:si45}=JSON.parse(readFileSync('audit/urbano/ambito.json')),libre=k=>k.startsWith('zona40/')||si45.objetos.includes(k)||si44.objetos.includes(k)||si42.objetos.includes(k)||si.inmuebles.includes(/^inmueble (\S+)/.exec(k)?.[1])||si.objetos.includes(k.split('/')[0])
  const quita=(o,f)=>Object.fromEntries(Object.entries(o).filter(([k])=>!f(k)))
  Object.assign(a.objetos,Object.fromEntries(Object.entries(JSON.parse(readFileSync('audit/urbano/protegida45.json')).objetos).filter(([k])=>a.objetos[k])))
  assert.deepEqual(quita(b.objetos,libre),quita(a.objetos,libre))
@@ -43,11 +43,14 @@ test('Misericordia y puente idénticos a la referencia, salvo la arquitectura au
  // Y la acera que faltaba en el estribo este (fase2/estribo43.mjs), 52 triángulos en el lote de la fase II.
  // 0.44: Punto Cero cambia once lotes de esta zona (ambito.json > autorizado44) y su huella exacta queda en protegida44.json; el resto sigue siendo el de la fase II.
  const f2=JSON.parse(readFileSync('audit/urbano/protegida42.json')).objetos,f44=JSON.parse(readFileSync('audit/urbano/protegida44.json')).objetos,cambia=k=>si44.objetos.includes(k)
- // 0.45: solo las hojas del portón de la vivienda del presidente, abiertas hacia el patio (protegida45.json). Su huella exacta sustituye a la anterior en ese lote.
- const f45=JSON.parse(readFileSync('audit/urbano/protegida45.json')).objetos;for(const k in f45){const f=f44[k]?f44:f2;assert.equal(f45[k].triangulos,f[k].triangulos);f[k]=f45[k]}
- assert.deepEqual(quita(b.objetos,cambia),quita(f2,cambia));assert.deepEqual(quita(b.objetos,k=>!cambia(k)),f44)
+  // 0.45: Viveiro Real cambia los objetos nominales de autorizado45_viveiro, cuya huella exacta queda en protegida45_viveiro.json (null: retirado). El resto, como en la fase II o Punto Cero.
+  // La vivienda del presidente solo cambia las hojas del portón, abiertas hacia el patio: su lote, con las dos operaciones unidas, tiene la huella exacta de protegida45.json.
+  const f45=JSON.parse(readFileSync('audit/urbano/protegida45_viveiro.json')).objetos,porton=JSON.parse(readFileSync('audit/urbano/protegida45.json')).objetos,de45=k=>si45.objetos.includes(k)
+  for(const k in porton){assert(de45(k));assert.equal(porton[k].triangulos,f45[k].triangulos);f45[k]=porton[k]}
+  for(const k of si45.objetos)assert.deepEqual(b.objetos[k]??null,f45[k],k)
+ assert.deepEqual(quita(b.objetos,k=>cambia(k)||de45(k)),quita(f2,k=>cambia(k)||de45(k)));assert.deepEqual(quita(b.objetos,k=>!cambia(k)||de45(k)),quita(f44,de45))
  const h=JSON.parse(readFileSync('audit/urbano/protegida.json')).archivos,ref=JSON.parse(readFileSync('audit/grafico38/protegida.json'))
- for(const k in h)if(!ref.archivosConCambioGrafico.includes(k)&&!si.archivos.includes(k)&&!si40.archivos.includes(k)&&!si41.archivos.includes(k)&&!si42.archivos.includes(k)&&!si44.archivos.includes(k))assert.equal(createHash('sha256').update(readFileSync(k)).digest('hex'),h[k],k)
+ for(const k in h)if(!ref.archivosConCambioGrafico.includes(k)&&!si.archivos.includes(k)&&!si40.archivos.includes(k)&&!si41.archivos.includes(k)&&!si42.archivos.includes(k)&&!si44.archivos.includes(k)&&!si45.archivos.includes(k))assert.equal(createHash('sha256').update(readFileSync(k)).digest('hex'),h[k],k)
 })
 
 // ---- Fase 2

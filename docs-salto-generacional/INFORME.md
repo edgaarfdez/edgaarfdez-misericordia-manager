@@ -1,6 +1,8 @@
 # Operación Salto Generacional: informe
 
-Rama `claude/salto-generacional`. Parte de `main` (c0fb7fe) y reúne el trabajo de Astra 1 y Astra 2 del 30 de diciembre. No se ha fusionado en `main`.
+Rama `claude/salto-generacional`. Contiene `main` hasta f6f1083 (capilla con entrada por el portalón, horizonte, ribera y calles en ladera) y el trabajo de Astra 1 y Astra 2 del 30 de diciembre. No se ha fusionado en `main`.
+
+`main` avanzó mientras se hacía esta operación. La unión se resolvió aquí y todas las pruebas de abajo son de la versión unida. Las capturas, los vídeos y las medidas de rendimiento son de justo antes de unirla.
 
 ## Qué hay de nuevo en el juego
 
@@ -26,13 +28,16 @@ Rama `claude/salto-generacional`. Parte de `main` (c0fb7fe) y reúne el trabajo 
 | `npm run test:grafico` | Sin fallos |
 | `salto/prueba/partida.mjs`, partida completa con teclado y ratón | 28 de 28 |
 | `salto/prueba/pies.mjs`, apoyo de los pies en interiores | Sin fallos |
-| `cero/prueba/puertas.mjs` | Sin fallos |
+| `capilla45/prueba/entrar.mjs`, entrada andando a la capilla | Completa, ida y vuelta |
+| `cero/prueba/puertas.mjs` | Sin fallos en 7 de 9 pasadas (ver abajo) |
 | `cero/prueba/recorrido.mjs` | **2 fallos**, solo con la conducción manual, que está oculta |
 | `salto/prueba/cuadriculas.mjs` | 47 cuadrículas a pie, 16 de ría y 1 en el puente. Sin errores en consola |
 
 **Los dos fallos.** El coche manual se detiene en (−20, 514) y (120, 546). Viene de la regla «el coche no pisa la acera» de Astra 2 (commit 990fc65). Su rama, compilada sola, falla en los mismos dos puntos. `main` no tiene esa regla y pasa. No la he quitado: decide Astra.
 
-**La excepción urbana.** El portón de la casa ahora está abierto, y está en la zona protegida de la Misericordia. La prueba habría fallado, así que he anotado ese objeto con su huella exacta en `audit/urbano/protegida45.json`. Cambian 864 de 392.365 triángulos, todos del portón. Cualquier otro cambio sigue haciendo fallar la prueba.
+**Las puertas.** De 9 pasadas sobre la versión unida, una falló al salir de la Panadería Orballo 1 y otra anotó un fallo mientras corrían dos pruebas a la vez. No se ha podido repetir ni conocer la causa.
+
+**La excepción urbana.** El portón de la casa ahora está abierto, y está en la zona protegida de la Misericordia. La prueba habría fallado, así que he anotado ese objeto con su huella exacta en `audit/urbano/protegida45.json`. Cambian 864 de 389.168 triángulos, todos del portón. Sin el portón, la zona es idéntica a la de `main`. Cualquier otro cambio sigue haciendo fallar la prueba.
 
 ## Fallos encontrados al revisar los vídeos y corregidos
 
@@ -60,7 +65,7 @@ Tiempo medio de procesador por fotograma, en ms y sin dibujar:
 
 - Buena parte de la mejora es de la rama de Astra 1.
 - Las llamadas de dibujo suben entre un 3 y un 8 %.
-- El archivo pasa de 40 a 66,5 MB por los interiores y las personas. GitHub avisa a partir de 50 MB; el límite es 100.
+- El archivo pasa de 39,7 a 67,8 MB por los interiores y las personas. GitHub avisa a partir de 50 MB; el límite es 100.
 - **Sin medir:** FPS, memoria gráfica, temperatura y arranque en menos de 2 s. Este entorno no tiene tarjeta gráfica. Hay que medirlos en el Mac.
 
 ## Cómo volver atrás

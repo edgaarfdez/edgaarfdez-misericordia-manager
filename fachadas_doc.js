@@ -1,7 +1,10 @@
 // Fachadas transcritas de fotografías (audit/urbano/documental/fachadas.txt → fachadas_doc.json).
 // Dibuja, para el lado descrito, el número y tipo de huecos de cada planta, sus balcones, galerías, bajos y colores.
 // Los lados sin descripción siguen con la tipología anterior del inventario.
-import datos from './fachadas_doc.json' with {type:'json'}
+import originales from './fachadas_doc.json' with {type:'json'}
+import revisadas from './viveiro45/fachadas45.json' with {type:'json'}
+// 0.45: fachadas corregidas con Street View (ago 2026); la transcripción original del Catastro se conserva en fachadas_doc.json
+const datos={...originales,...revisadas}
 import {umbral,zocaloCalle} from './asiento'
 import {detallada,tipologia,ano} from './constructivo'
 const granito=0xb3a38b,sombra=0x46505a

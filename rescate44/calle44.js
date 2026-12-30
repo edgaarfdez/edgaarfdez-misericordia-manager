@@ -6,6 +6,7 @@ import datos from './piezas44.bin'
 import sitios from './calle44.json'
 import {registrarFarola} from '../fachadas35.js'
 import {U} from '../grafico/comun.js'
+import {cabe45} from '../viveiro45/kit45.mjs'
 const LADO=80
 // Distancia de dibujo a pie: lo pequeño desaparece antes, las cubiertas se ven desde lejos
 const ALCANCE={CHIMENEA:420,ANTENA_TV:170,SHUNT_VENTILACION:120,FAROL_PARED:150,JARDINERA_BALCON:120,MACETA_GRANDE:90,BARRIL_MESA:90,EXPOSITOR_FRUTA:90,PIZARRA_MENU:80,TAPA_REGISTRO_RED:70,TAPA_REGISTRO_CUAD:70,ARMARIO_CONTADOR:60,PORTERO_AUTOMATICO:42,TAPA_ACOMETIDA:42}
@@ -32,7 +33,7 @@ export function crearCalle44(){
  mat.customProgramCacheKey=()=>'calle44'
  const enSuelo=mat.clone();enSuelo.onBeforeCompile=mat.onBeforeCompile;enSuelo.customProgramCacheKey=mat.customProgramCacheKey;Object.assign(enSuelo,{polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3})   // las tapas nunca se cuelan bajo la losa
  const grupo=new T.Group();grupo.name='Calle44';const lotes=new Map(),m=new T.Matrix4(),q=new T.Quaternion(),q2=new T.Quaternion(),Y=new T.Vector3(0,1,0),N=new T.Vector3(),V=new T.Vector3(),E=new T.Vector3(1,1,1),c=new T.Color()
- for(const s of sitios){const id=s[0]+'|'+Math.floor(s[1]/LADO)+'|'+Math.floor(s[3]/LADO);let l=lotes.get(id);if(!l)lotes.set(id,l=[]);l.push(s)}
+ for(const s of sitios){if(!cabe45(s))continue;const id=s[0]+'|'+Math.floor(s[1]/LADO)+'|'+Math.floor(s[3]/LADO);let l=lotes.get(id);if(!l)lotes.set(id,l=[]);l.push(s)}
  const mallas=[]
  for(const [id,l] of lotes){
   const pieza=id.split('|')[0],I=new T.InstancedMesh(formas[pieza],/^TAPA/.test(pieza)?enSuelo:mat,l.length);I.name='Calle44_'+pieza;I.userData.noColision=true;I.castShadow=SOMBRA.test(pieza);I.receiveShadow=true;let cx=0,cz=0
