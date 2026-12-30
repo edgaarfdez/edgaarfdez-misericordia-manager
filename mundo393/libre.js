@@ -6,7 +6,7 @@ import {precios,oferta,caja,comprar,trabajar,euros} from './negocios.mjs'
 import {opciones,tratar} from './social.mjs'
 import {vinculo} from '../relaciones3611.mjs'
 import {guia,umbral} from './guia.mjs'
-import {solicitarVisita} from './permisos.mjs'
+import {solicitarVisita,horarioMuseo} from './permisos.mjs'
 import {ubicacion} from './museo.mjs'
 const clientes=j=>[6,12].filter(f=>(j.min+f)%14>.06&&(j.min+f)%14<13.94).length
 import {destinos,acceso,horarios} from './lugares.mjs'
@@ -92,7 +92,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  function alta45(){const c=gente.viviendas.find(v=>v.id===u.hogar);if(c&&gente.gente.length>=30&&(!u.familia45?.miembros.length||c.capacidad<1+u.familia45.miembros.length||u.familia45.miembros.some(f=>gente.gente[f.n-1]?.hogar!==c.id)))empadronar(gente.gente,u,c,(u.nombre||'').split(' ').slice(1).join(' '))}
  function aspecto(inicial=false){
   if(probador||cambio)return;cerrar();cerrarRueda();suelta();ui.classList.add('probando45')
-  import('../salto/juego/probador45.js').then(({probador45})=>{probador=probador45(u,{inicial:inicial===true,fin(si,d){probador=null;ui.classList.remove('probando45');if(si){u.aspecto45=d.aspecto;if(d.nombre)u.nombre=d.nombre;vestir()}persistir()}})})
+  import('../salto/juego/probador45.js').then(({probador45})=>{probador=probador45(u,{inicial:inicial===true,fin(si,d){probador=null;ui.classList.remove('probando45');if(si){u.aspecto45=d.aspecto;if(d.nombre){u.nombre=d.nombre;estado().presidente.nombre=d.nombre}vestir()}persistir()}})})
  }
  function salir(){
   if(!dentro||cambio||m.actividad)return
@@ -449,6 +449,6 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
    if(k==='KeyQ'&&dentro){salir();return true}return false},
   activar(){activo=true;const l=porId(m.interior);if(l&&!dentro)entrar(l,true);if(!l)m.interior=m.pos=null},
   ocultar(){guiaPie.parar();cerrarRueda();probador?.cierra(false);cerrar();carga++;abriendo=false;activo=false;portal.g.visible=false;cambio=null;t=0;velo.style.opacity=0;dentro?.destruir();dentro=null;mira45=null;cerca=null},
-  pintar(renderer,jugador,dt,aspect){if(probador){probador.pintar(renderer,dt,aspect);return true}if(dentro&&jugador){const j=reloj();dentro.pintar(renderer,jugador,dt,aspect,j,!acceso(dentro.l,j,u),Math.min(1,t*3,(1-t)*3));return true}return false}
+  pintar(renderer,jugador,dt,aspect){if(probador){probador.pintar(renderer,dt,aspect);return true}if(dentro&&jugador){const j=reloj();const publico=dentro.l.uso==='museo'?(([a,b])=>j.hora>=a&&j.hora<b)(horarioMuseo(u)):!acceso(dentro.l,j,u);dentro.pintar(renderer,jugador,dt,aspect,j,publico,Math.min(1,t*3,(1-t)*3));return true}return false}
  }
 }
