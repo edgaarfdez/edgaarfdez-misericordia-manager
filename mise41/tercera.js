@@ -376,7 +376,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   fovExtra+=((conduce?Math.min(9,Math.abs(coche.estado.v)*.7):rapidez>4?6:rapidez>2.8?3.5:0)*(prefs.reduce?0:1)-fovExtra)*suave(3,dt)
   mira.copy(pivote).addScaledVector(dir,-6)
   let fov=lim(aj.fov+(estrecho?10:0),45,96)+fovExtra
-  if(fija45||vz>.001){if(fija45)ult45=fija45;vz+=((fija45?1:0)-vz)*suave(fija45?2.6:5,dt);if(vz<.002&&!fija45)vz=0;const o=ult45.ojo??{x:pos.x-Math.sin(yaw)*.25,z:pos.z-Math.cos(yaw)*.25};v45.set(o.x,yCam+(uso?1.15:1.58),o.z);ojo.lerp(v45,vz);mira.copy(ojo).addScaledVector(dir,-6);fov+=(ult45.fov+(estrecho?14:0)-fov)*vz;if(jugador)jugador.grupo.visible=vz<.45;wake()}
+  if(fija45||vz>.001){if(fija45)ult45=fija45;vz+=((fija45?1:0)-vz)*suave(fija45?2.6:5,dt);if(vz<.002&&!fija45)vz=0;const o=ult45.ojo??{x:pos.x-Math.sin(yaw)*.25,z:pos.z-Math.cos(yaw)*.25};v45.set(o.x,yCam+(uso?1.15:1.58),o.z);ojo.lerp(v45,vz);mira.copy(ojo).addScaledVector(dir,-6);fov+=(ult45.fov+(estrecho?14:0)-fov)*vz;wake()}
   return {fov}
  }
  const A={p:new T.Vector3(),m:new T.Vector3()}
@@ -450,7 +450,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
    else if(sentado){const c=coche.estado,q=coche.punto(...ASIENTO45);j.position.set(q.x,c.y+ASIENTO45.y,q.z);j.rotation.y=c.rumbo;if(!cuerpo45){cuerpo45=true;jugador.prio=0;jugador.olvidaPies();jugador.pon('copiloto',{prioridad:'forzado',fundido:0})}jugador.mira(null);jugador.avanza(dt,false)}
   }else if(jugador){
    if(cuerpo45){cuerpo45=false;if(!maniobra){jugador.prio=0;jugador.pon('espera',{fundido:0})}}
-   const j=jugador.grupo;j.visible=!(libre<.62&&!trans)
+   const j=jugador.grupo;j.visible=!(libre<.62&&!trans)&&!(vz>.02&&Math.hypot(ojo.x-pos.x,ojo.y-yCam-(uso?1.15:1.6),ojo.z-pos.z)<.95)   // al contemplar, la cámara llega a los ojos sin atravesar la cabeza
    j.position.set(pos.x,yCam+alza,pos.z);j.rotation.y=giro
    if(entero&&(rapidez>.25||aire||jugador.acabado)){entero=false;jugador.prio=0}
    const pose=mundo.pose
