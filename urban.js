@@ -267,9 +267,9 @@ function* base() {
   b.omitir((x,z)=>viejo41(x,z)||enFase2(x,z))
   const corrales=batch({omite:viejo41});patios(corrales,data.courts)
   yield
-  espacios(b,H,objetos)
-  espacios27(b,H,objetos)
-  espacios28(b,H,objetos)
+  espacios(b,H,objetos,suelo)
+  espacios27(b,H,objetos,suelo)
+  espacios28(b,H,objetos,suelo)
   arboles26(objetos)
   yield
   const pz=batch();praza(pz,H)

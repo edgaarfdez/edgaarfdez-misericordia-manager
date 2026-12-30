@@ -1,4 +1,5 @@
 import {QUITAR44} from './cero/quitar44'
+import {arbol44} from './cero/verde44.js'
 import {superficie} from './superficies29'
 import {rigido} from './altimetria'
 import {asentar,frente,umbral} from './asiento'
@@ -140,7 +141,7 @@ export function este(b,id,H,fine,part='todo'){
  if(Number.isFinite(previa))b.anchor(previa)
  return true
 }
-export function espacios27(b,H,objetos=b){
+export function espacios27(b,H,objetos=b,suelo){
  for(const [i44,[color,h,vs]] of D.green.entries())if(!QUITAR44.este27.has(i44))superficie(b,H,vs,h,color)
  for(const [x,z] of D.lights){
   objetos.block(x,H(z),z,.105,5.1,.105,iron);objetos.block(x,H(z)+5,z,.62,.17,.27,0xd1d2c8)
@@ -158,6 +159,8 @@ export function espacios27(b,H,objetos=b){
   }
  })
  for(const [x,z,r] of D.trees){
+  if(suelo&&x===439.014)continue   // 0.44: talado; la finca es hoy un prado (Street View, agosto de 2026)
+  if(suelo&&r>3){arbol44(x,z,r,suelo(x,z));continue}   // 0.44: copa con lóbulos; una sola masa quedaba rala
   const y=H(z)
   objetos.anchor(rigido(x,z))
   objetos.block(x,y-.15,z,.2,1.24*r,.2,0x765844)

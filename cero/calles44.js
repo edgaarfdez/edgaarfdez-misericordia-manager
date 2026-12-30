@@ -19,6 +19,8 @@ export function calles44(b){
  // Banco corrido de acero oxidado con asiento de tablón
  {const [A,B]=BANCO,a=Math.atan2(B[1]-A[1],B[0]-A[0]),n=5;for(let i=0;i<n;i++){const t=(i+.5)/n,x=A[0]+(B[0]-A[0])*t,z=A[1]+(B[1]-A[1])*t,y=acera44(x,z);caja(b,x,y-.05,z,.12,.38,.42,0x4c3126,a);}
   const P=([x,z])=>[x,acera44(x,z)+.4,z];for(const d of [-.2,0,.2])viga(b,...[A,B].map(P).map(([x,y,z])=>[x-Math.sin(a)*d,y,z+Math.cos(a)*d]),.17,.09,0x5a3a2a)}
+ // Prolongación de Constanza de Castro: banco bajo de listones junto al muro ciego (Street View, junio de 2016)
+ {const x=-16.02,z=796.6,y=acera44(x,z);for(const d of [-.55,.55])caja(b,x,acera44(x,z+d)-.1,z+d,.5,.36+y-acera44(x,z+d)+.1,.16,0x2a2724);for(let i=-3;i<=3;i++)caja(b,x+i*.092,y+.36,z,.075,.05,1.75,0x4d2f26,0,false)}
  barrotes(b,VERJA,{h:1.02,sep:.13,paso:1.9,k:0x23272a})
 }
 // Praza Maior: tabicas entre el enlosado de la plaza y las calles que la rodean, también donde la calle queda más alta.

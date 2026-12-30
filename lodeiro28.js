@@ -1,4 +1,5 @@
 import {QUITAR44} from './cero/quitar44'
+import {arbol44} from './cero/verde44.js'
 import {superficie} from './superficies29'
 import {rigido} from './altimetria'
 import {asentar,frente,umbral} from './asiento'
@@ -107,7 +108,7 @@ export function lodeiro(b,id,H,fine,part='todo'){
  if(Number.isFinite(previa))b.anchor(previa)
  return true
 }
-export function espacios28(b,H,objetos=b){
+export function espacios28(b,H,objetos=b,suelo){
  if(D.blocks.length===4){
   // Los cuatro apoyos y las vigas comparten el desplazamiento del pórtico.
   objetos.anchor(Math.min(...D.blocks.map(([x,z])=>rigido(x,z))))
@@ -138,6 +139,7 @@ export function espacios28(b,H,objetos=b){
   }
  })
  for(const [x,z,r] of D.trees){
+  if(suelo&&r>3){arbol44(x,z,r,suelo(x,z));continue}   // 0.44: copa con lóbulos; una sola masa quedaba rala
   const y=H(z)
   objetos.anchor(rigido(x,z))
   objetos.block(x,y-.15,z,.2,1.24*r,.2,0x765844)

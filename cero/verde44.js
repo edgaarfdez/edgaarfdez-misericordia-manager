@@ -15,9 +15,9 @@ export function verdear44(malla){
   const p=P.array,c=C.array,k=K.array,s=K.itemSize
   for(let i=0;i<P.count;i+=3){
    const q=i*3;if(Math.abs(c[q]-TIERRA[0])>.002||Math.abs(c[q+1]-TIERRA[1])>.002||Math.abs(c[q+2]-TIERRA[2])>.002)continue
-   const v=[0,1,2].map(j=>verde44(p[q+j*3],p[q+j*3+2])),n=v.filter(Boolean).length;if(!n)continue
+   const v=[0,1,2].map(j=>verde44(p[q+j*3],p[q+j*3+2])),n=v.filter(Boolean).length;if(n<2)continue
    for(let j=0;j<3;j++){const t=TONO[v[j]],f=.94+.12*Math.abs(Math.sin(p[q+j*3]*.37+p[q+j*3+2]*.23));for(let e=0;e<3;e++)c[q+j*3+e]=t[e]*f}
-   if(n>1)for(let j=0;j<3;j++)k[(i+j)*s]=N.cesped
+   for(let j=0;j<3;j++)k[(i+j)*s]=N.cesped
   }
   C.needsUpdate=K.needsUpdate=true
  })
