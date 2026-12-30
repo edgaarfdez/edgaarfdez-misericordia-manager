@@ -161,8 +161,10 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
   Object.assign(goal,{x:x+margen*Math.sin(goal.a),y:y+1,z:z+margen*Math.cos(goal.a)})
  }
  // 0.39 · vista en tercera persona (mise41/tercera.js): posición libre, vecinos próximos y estorbos
- let libre41=false
+ let libre41=false,coche41=null   // coche41: el turismo propio (conducir/coche41.mjs)
  const tercera41={
+  coche41:()=>estado().ciudad.coche41,
+  ponerCoche41(o){coche41=o;estado().ciudad.coche41={x:+o.p.x.toFixed(3),y:+o.p.y.toFixed(3),z:+o.p.z.toFixed(3),rumbo:+o.rumbo.toFixed(3)}},
   origen41(){
    personal.u.enCasa=false
    const g=estado().ciudad.tercera41,p=actor.punto
@@ -172,10 +174,10 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
   ocultar41(si){libre41=si;if(si)salir();principal.root.visible=!si;aro.visible=marca.visible=!si;if(si)via.visible=false},
   cercanos(p,r){const o=[];for(const n of gente.gente){if(n.dentro)continue;const q=n.a.punto,d=Math.hypot(q.x-p.x,q.z-p.z);if(d<r&&Math.abs(q.y-p.y)<1.5)o.push([n,d])}return o.sort((a,b)=>a[1]-b[1])},
   // Empuje para no atravesar vehículos ni vecinos
-  estorbo(x,z,y){
+  estorbo(x,z,y,sinMio){
    let ex=0,ez=0
    for(const [n] of this.cercanos({x,z,y},.5)){const q=n.a.punto,d=Math.hypot(x-q.x,z-q.z)||.01;ex+=(x-q.x)/d*(.5-d);ez+=(z-q.z)/d*(.5-d)}
-   if(config.trafico!==false)for(const a of [...trafico.autos,...(trafico.parking?.lista||[])]){
+   for(const a of [...(config.trafico!==false?[...trafico.autos,...(trafico.parking?.lista||[])]:[]),...(coche41&&!sinMio?[coche41]:[])]){
     const p=a.p;if(!p||Math.abs(p.x-x)+Math.abs(p.z-z)>9||Math.abs(p.y-y)>2)continue
     const e=a.tipo==='autobús'?1.6:1.28,A=a.via?.en(a.s-e),B=a.via?.en(a.s+e),g=A&&B?Math.atan2(B.x-A.x,B.z-A.z):0,s=Math.sin(g),c=Math.cos(g),dx=x-p.x,dz=z-p.z,u=dx*c-dz*s,w=dx*s+dz*c,dos=/bicicleta|moto/.test(a.tipo||''),W=(a.tipo==='autobús'?2.05:dos?.6:1.75)/2+.27,L=(a.tipo==='autobús'?5.9:dos?1.8:4.1)/2+.27
     if(Math.abs(u)<W&&Math.abs(w)<L){const pu=W-Math.abs(u),pw=L-Math.abs(w);if(pu<pw){const k=Math.sign(u)||1;ex+=k*pu*c;ez-=k*pu*s}else{const k=Math.sign(w)||1;ex+=k*pw*s;ez+=k*pw*c}}
@@ -268,6 +270,8 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
    gente.paso(h,j,personal.u.enCasa?null:actor,coches,limite,vial)
    peatonal38.length=0;if(!personal.u.enCasa)peatonal38.push(actor)
    for(const n of gente.gente)if(!n.dentro)peatonal38.push(n.a)
+   // El coche propio también frena a los que circulan: morro, centro y cola
+   if(coche41){const {p,rumbo}=coche41,s=Math.sin(rumbo),k=Math.cos(rumbo);for(const f of [-1.6,0,1.6])peatonal38.push({punto:{x:p.x+s*f,y:p.y,z:p.z+k*f}})}
    trafico.paso(h,j.hora,peatonal38,visible,traficoActivo,vial)
    const q=actor.cola[0],p=actor.punto
    if(!q){velocidad=0;continue}
@@ -338,7 +342,7 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
   encuadrar(visible,ejecutados*.05)
   gente.bus=traficoActivo?trafico.servicioBus:null
   gente.estacion=traficoActivo?trafico.parking.lista:[]
-  visual.dibujar(j,visitasHoy,gente,coches,dt,visible,cam,c.min,level,viva.convocados(s))
+  visual.dibujar(j,visitasHoy,gente,coche41?[...coches,coche41]:coches,dt,visible,cam,c.min,level,viva.convocados(s))
   M.marca('personas')
   visor.actualizar(ahora)
   viva.actualizar(s,Math.min(bruto,.65),j,libre41)
