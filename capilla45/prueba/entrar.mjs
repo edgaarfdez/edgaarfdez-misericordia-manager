@@ -13,7 +13,7 @@ const cuadros=async k=>{for(let i=0;i<k;i++){if(+graba&&i%+graba===0)await foto(
 const est=()=>p.evaluate(()=>{const t=__cap.tercera,c=__cap.fisica45;return {pos:[t.pos.x,t.pos.y,t.pos.z].map(v=>+v.toFixed(2)),ap:+c.apertura.toFixed(2),dentro:c.dentro(t.pos),boton:document.querySelector('.accion41').hidden?'':document.querySelector('.accion41').textContent,lugar:document.querySelector('.lugar41').textContent,cam:c.camaraDentro}})
 // anda hacia un punto girando la cámara poco a poco, con la tecla W
 const ir=async(x,z,tope=400,r=.22)=>{await p.keyboard.down('KeyW');let i=0,d=9
- for(;i<tope;i++){d=await p.evaluate(([x,z])=>{const t=__cap.tercera,dx=x-t.pos.x,dz=z-t.pos.z,q=Math.atan2(dx,dz)+Math.PI,e=Math.atan2(Math.sin(q-t.yaw),Math.cos(q-t.yaw));t.poner({yaw:t.yaw+Math.max(-.075,Math.min(.075,e))});return Math.hypot(dx,dz)},[x,z]);if(d<r)break;await cuadros(1)}
+ let u=[1e9,1e9],q=0;for(;i<tope;i++){if(i%24===0){const [a,c]=await p.evaluate(()=>[__cap.tercera.pos.x,__cap.tercera.pos.z]);if(Math.hypot(a-u[0],c-u[1])<.15&&i){const l=++q%2?'KeyA':'KeyD';await p.keyboard.down(l);await cuadros(14);await p.keyboard.up(l)}u=[a,c]}d=await p.evaluate(([x,z])=>{const t=__cap.tercera,dx=x-t.pos.x,dz=z-t.pos.z,q=Math.atan2(dx,dz)+Math.PI,e=Math.atan2(Math.sin(q-t.yaw),Math.cos(q-t.yaw));t.poner({yaw:t.yaw+Math.max(-.075,Math.min(.075,e))});return Math.hypot(dx,dz)},[x,z]);if(d<r)break;await cuadros(1)}
  await p.keyboard.up('KeyW');await cuadros(4);return {i,d:+d.toFixed(2),...await est()}}
 const di=async(t,r)=>{R.push([t,r]);console.log(t,JSON.stringify(r))}
 export {p,b,ir,cuadros,est,foto,di,R,errores,dir}

@@ -139,14 +139,18 @@ C.aomap_fragment=C.aomap_fragment+`
   float rebote=max(0.,solDir38.y)*(.20+.10*(1.-abs(normalM38.y)));
   #ifdef STANDARD
    vec3 dif38=material.diffuseColor*RECIPROCAL_PI;
-   reflectedLight.indirectDiffuse*=mix(.16,1.,vis38f)*ao38;
-   reflectedLight.indirectDiffuse+=dif38*solCol38*vec3(.86,.80,.70)*rebote*(1.-vis38f)*mix(.35,1.,solar38f)*ao38;
+   // 0.45, solo casco histórico y solo de día: en calle estrecha la luz rebota de fachada en fachada (serie de rebotes entre muros
+   // claros, v/(1-r(1-v))). Sin ella las rúas quedaban casi negras a mediodía y viraban a naranja. Fuera del casco no cambia nada.
+   float cas45=smoothstep(508.,524.,mundo38.z)*smoothstep(-345.,-325.,mundo38.x)*(1.-smoothstep(52.,68.,mundo38.x))*(1.-luz38.x);
+   float vis45=vis38f/(1.-.78*cas45*(1.-vis38f));
+   reflectedLight.indirectDiffuse*=mix(mix(.16,.34,cas45),1.,vis45)*ao38;
+   reflectedLight.indirectDiffuse+=dif38*solCol38*mix(vec3(.86,.80,.70),vec3(.84,.83,.80),cas45)*rebote*(1.+1.5*cas45)*(1.-vis38f)*mix(.35,1.,solar38f)*ao38;
    float oe38=clamp(vis38f*1.25+.8*max(0.,(vec4(reflect(-geometryViewDir,geometryNormal),0.)*viewMatrix).y)-.15,0.,1.);
    reflectedLight.indirectSpecular*=oe38*mix(1.,ao38,.8);
   #else
    // Materiales sencillos (personas, mobiliario): la misma luz de cielo y rebote, sin mapa de entorno
    vec3 cie38=mix(horizonte38*.42+solCol38*max(0.,solDir38.y)*.05,mix(horizonte38,cenit38,.45),.5+.5*normalM38.y);
-   reflectedLight.indirectDiffuse=(reflectedLight.indirectDiffuse+diffuseColor.rgb*cie38*1.45)*mix(.25,1.,vis38f);
+   reflectedLight.indirectDiffuse=(reflectedLight.indirectDiffuse+diffuseColor.rgb*cie38*1.45)*mix(.25,1.,vis38f/(1.-.78*smoothstep(508.,524.,mundo38.z)*smoothstep(-345.,-325.,mundo38.x)*(1.-smoothstep(52.,68.,mundo38.x))*(1.-luz38.x)*(1.-vis38f)));
   #endif
  }
 #endif

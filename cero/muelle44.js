@@ -55,4 +55,6 @@ export function verde44(){
 }
 import SEN from './senales44.json' with {type:'json'}
 // Las de senales44.json salen de cero/fuente/marcas.py: deducidas de la marca vial o del paso, certeza C
-export const SENALES44=[...SEN,[95.6,516.5,'prohibida',Math.atan2(.9,-.45)],[60.6,512.3,'paso',Math.atan2(.6,.8)]]
+export const SENALES44=[...SEN,[95.6,516.5,'prohibida',Math.atan2(.9,-.45)],[60.6,512.3,'paso',Math.atan2(.6,.8)],
+ // 0.45: paso del puente, una a cada lado (Street View, ago 2026, certeza A)
+ [-61.9,288.6,'cebra',3.0],[-52.6,306.2,'cebra',-.14]]
