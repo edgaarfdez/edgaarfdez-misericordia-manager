@@ -67,10 +67,7 @@ function conjunto(b){
  // Banco de piedra al costado de la portada (Street View)
  {const y=terr(3.4,10.4);caja(b,3.45,y-.1,10.15,2,.52,.55,F41.silleria);caja(b,3.45,y+.4,10.15,2.1,.1,.62,F41.granito)}
 }
-function esquina(b){                                    // casa de la cuña: murete de hormigón con barandilla blanca
- const p=[[-86.8,22.2],[-75,21.1],[-68.6,20.2],[-65.6,17.4],[-65.3,12],[-67.2,7.8]],h=murete(b,p,{h:.75,t:.2,k:F41.hormigonC,paso:2.4}),q=pasos(p,2.2)
- q.forEach((c,i)=>{const y=terr(...c)+h;caja(b,c[0],y-.02,c[1],.05,.56,.05,0xe8e8e4);if(i)for(const e of [.27,.52]){const a=q[i-1];viga(b,[a[0],terr(...a)+h+e,a[1]],[c[0],y+e,c[1]],.05,.05,0xe8e8e4)}})
- for(const [x,z,w] of [[-70,18.6,2.6],[-67.6,15.8,2.2],[-67.2,12.4,2.0],[-74.5,19.4,2.2]])seto(b,x,z,w,1.35,1.5)
+function esquina(b){                                    // antepatio de la nave; el cierre de la casa de la cuña pasa a cero/casa44.js en su sitio real
  // Antepatio de la nave: horquillas y bases amarillas con cadena
  for(const [x,z] of [[-61.6,.3],[-64.6,-.5],[-67.5,-2.4]]){const y=terr(x,z);prisma(b,x,z,[[y-.05,.3],[y+.42,.17]],0xb99a4a,4,.8);caja(b,x,y+.4,z,.06,.9,.06,0xd2a233)}
  for(const [x,z] of [[-71.5,-3.6],[-76,-6.4],[-80.5,-9.2],[-84.8,-11.6]]){const y=terr(x,z);prisma(b,x,z,[[y-.05,.06],[y+.85,.06],[y+.92,.03]],0x5d5147,8)}
