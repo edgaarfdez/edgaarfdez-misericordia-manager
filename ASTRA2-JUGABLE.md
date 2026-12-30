@@ -57,10 +57,11 @@ El inventario histórico tiene 373 clips. El binario inicial, el catálogo ampli
 ```sh
 node --test --test-concurrency=1 audit/astra2.test.mjs audit/jugableAstra2.test.mjs mundo393/*.test.mjs conducir/*.test.mjs ia394/mente.test.mjs vida391/pruebas.test.mjs viva/*.test.mjs audit/movilidad35.test.mjs audit/cruce3611.test.mjs audit/guardado3611.test.mjs
 node --test audit/red32.test.mjs
+node --test audit/gestion37.test.mjs
 node audit/jornadaAstra2.mjs 98765 --muestreo
 ```
 
-Se completaron 80 pruebas de juego y 9 de red. A* y Dijkstra dieron la misma distancia de ida y vuelta en las rutas de prueba. También se ensayaron el cierre del arco, la separación del tablero y el túnel, el cambio de destino y las pendientes. Se observaron dos sesiones con carga lenta del interior antes de la última corrección.
+Se completaron 95 pruebas en tres ejecuciones, 80 de juego y guardado, 9 de red y 6 de gestión. El escenario institucional cerró el año con 52 recargas, 13 actos finalizados, 121 movimientos de libro y 624 socios. Se probaron reuniones intermedias al avanzar días y protección de recibos frente a doble cobro. A* y Dijkstra dieron la misma distancia de ida y vuelta en las rutas de prueba. También se ensayaron el cierre del arco, la separación del tablero y el túnel, el cambio de destino y las pendientes. Se observaron dos sesiones con carga lenta del interior antes de la última corrección.
 
 Para repetir la sesión instrumentada con Python, Playwright y Chromium instalado, ejecutar `python audit/recorridoAstra2.py Viveiro-Jugable-Astra2.html`. La variable CHROMIUM permite indicar el ejecutable. El guion deriva del recorrido utilizado, con aserciones añadidas para vivienda, estación, coche y puente. Se ejecuta en una sesión aislada y guarda las capturas en capturas-astra2. La sesión usa el perfil Muy bajo, WebGL por software a 800 × 600, la interfaz de captura del propio juego, avance controlado de fotogramas y selección de la hora para comprobar la madrugada. Los viajes a domicilio y estación usan el menú y el reloj acelerado. Para aislar la prueba del coche, del puente, del banco y de la conversación se preparan posiciones de partida. Esas pruebas no demuestran una ruta continua entre todos los barrios. En el arranque de referencia también aparecieron avisos de incompatibilidad entre textura y muestreador en SwiftShader. No hay medición de fluidez en Mac ni prueba de Safari.
 
