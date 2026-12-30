@@ -1,6 +1,8 @@
 // El turismo propio en el paseo: dónde está aparcado, cuándo se puede subir, por dónde se baja y contra qué choca.
 // El movimiento está en fisica.mjs; aquí se cruza con la geometría dibujada (col) y con la ciudad viva (vida).
 import {crearCoche,conducir,huella,COCHE} from './fisica.mjs'
+import {superficie} from '../suelo3612.mjs'
+const acera=(x,z)=>{const s=superficie(x,z);return s==='acera'||s==='borde'}
 const COLOR=1,MARGEN=.2,ALTURAS=[.45,.8,1.2],ORILLA=-3.45
 const libreDe=(col,x,z,y,r,alturas)=>{const q=col.apartar(x,z,y,r,alturas);return Math.hypot(q.x-x,q.z-z)<.03}
 
@@ -13,7 +15,7 @@ export function crearCoche41({col,vida,vias}){
   let n=0;const y=c?.y??0
   for(const [px,pz] of huella(x,z,rumbo,MARGEN)){
    const g=suelo(px,pz,y)
-   if(g===null||g<y-.55||g<=ORILLA||!libreDe(col,px,pz,y,MARGEN,ALTURAS)||vida()?.estorbo?.(px,pz,y,true))n++
+   if(g===null||g<y-.55||acera(px,pz)||g<=ORILLA||!libreDe(col,px,pz,y,MARGEN,ALTURAS)||vida()?.estorbo?.(px,pz,y,true))n++
   }
   return n
  }
@@ -76,6 +78,9 @@ export function crearCoche41({col,vida,vias}){
  function salida(){
   for(const [d,f] of [[-1.35,.25],[1.35,.25],[-1.35,-1.1],[1.35,-1.1],[0,-2.75],[0,2.75]]){
    const q=punto(d,f),y=suelo(q.x,q.z,c.y)
+   // No desembarcar al otro lado de una valla aunque el destino esté libre.
+   const dx=q.x-c.x,dz=q.z-c.z,l=Math.hypot(dx,dz)
+   if(col.rayo?.(c.x,c.y+.65,c.z,dx/l,0,dz/l,l,true)<l)continue
    if(y!==null&&y>c.y-.55&&y>ORILLA&&libreDe(col,q.x,q.z,y,.27)&&!vida()?.estorbo?.(q.x,q.z,y,true))return {...q,y}
   }
   return null

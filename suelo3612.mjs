@@ -24,7 +24,11 @@ export function superficie(x,z){
   const dx=x-t.x,dz=z-t.z,s=t.A*dx+t.B*dz
   if(s<0||s>1)continue
   const r=t.C*dx+t.D*dz
-  if(r>=0&&s+r<=1)return t.tipo
+  if(r>=0&&s+r<=1){
+   // Vado de la plaza P2 compartido por la entrada y la marcha atrás.
+   if(t.tipo==='borde'&&Math.abs(x-32.36)<.25&&Math.abs(z+16.8)<1.15)return 'parking'
+   return t.tipo
+  }
  }
 }
 export function invade(a,b){
@@ -58,6 +62,7 @@ export function peatonal(base){
   nodos.set(id,{...q,grupo:undefined,salidas})
  }
  const red=conectar(nodos,[],new Map(),baja)
+ base.vincularCierres?.(red)
  red.perfilSF=base.perfilSF
  cache.set(base,red)
  return red
