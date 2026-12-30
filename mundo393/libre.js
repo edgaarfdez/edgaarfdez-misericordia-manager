@@ -1,12 +1,12 @@
-import {guia} from './guia.mjs'
-import {solicitarVisita} from './permisos.mjs'
-import {ubicacion} from './museo.mjs'
 import {objeto,urbano} from './objetos.mjs'
 import {paradas} from '../linea3612.mjs'
 import {iniciar,empezar,tareas,usar,efecto,ritmo} from './vida.mjs'
 import {precios,oferta,caja,comprar,trabajar,euros} from './negocios.mjs'
 import {opciones,tratar} from './social.mjs'
 import {vinculo} from '../relaciones3611.mjs'
+import {guia,umbral} from './guia.mjs'
+import {solicitarVisita} from './permisos.mjs'
+import {ubicacion} from './museo.mjs'
 const clientes=j=>[6,12].filter(f=>(j.min+f)%14>.06&&(j.min+f)%14<13.94).length
 import {destinos,acceso,horarios} from './lugares.mjs'
 import {sala,puerta} from './salas.js'
@@ -15,11 +15,11 @@ const distancia=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,gesto,viajar,sentar}){
  const v=vida(),{estado,gente,red,trafico,persistir,noticia}=v.contexto,u=v.personal.u
  const m=iniciar(u),lista=destinos(puntos,gente.viviendas,u),porId=id=>lista.find(l=>l.id===id)
- const guiaPie=guia(red,pos,noticia,l=>{m.parada=l.id;noticia('Llegada · '+l.nombre+' · E para interactuar')})
  const portal=puerta();grupo.add(portal.g);portal.g.visible=false
  const velo=document.createElement('div');velo.style='position:fixed;inset:0;background:#161c20;pointer-events:none;opacity:0;z-index:45';ui.append(velo)
  let carga=0,dentro=null,cerca=null,t=0,cambio=null,abriendo=false,activo=false
  const fechaCorta=new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',timeZone:'UTC'})
+ const guiaPie=guia(red,pos,noticia,l=>{m.parada=l.id;noticia('Llegada · '+l.nombre+' · E para interactuar')})
  let actual,fechaAnterior,fechaTexto
  function reloj(){
   const s=estado()
@@ -84,7 +84,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   const elegido=porId(m.parada)
   if(elegido){
    const q=destino(elegido)
-   if(q&&distancia(q,pos)<1.9&&distancia(pos,elegido)<elegido.radio)l=elegido
+   if(q&&distancia(pos,elegido)<elegido.radio)l=elegido
    else m.parada=null
   }
   portal.g.visible=!!l&&distancia(pos,l)<4
@@ -324,7 +324,11 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
    const l=porId(id)||(parada&&{x:parada[0],z:parada[1]})
    if(!l)return noticia('El destino ha cambiado')
    const q=destino(l)
-   if(q){viajar(q);m.parada=porId(id)?id:null;noticia('Llegada · '+(l.nombre||'L1'))}
+   if(q){
+    viajar(q,umbral(l,q))
+    m.parada=porId(id)?id:null
+    noticia((l.radio&&distancia(l,pos)>=l.radio?'Acércate a la puerta · ':'Llegada · ')+(l.nombre||'L1'))
+   }
    persistir()
   }
   const i=m.planes.findIndex(e=>e.fin<=gente.reloj)

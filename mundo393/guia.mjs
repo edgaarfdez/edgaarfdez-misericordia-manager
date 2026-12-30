@@ -1,6 +1,14 @@
 import {sentido} from '../cruce3611.mjs'
 import {peatonal} from '../suelo3612.mjs'
 const distancia=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
+// El portal puede estar a varios metros del último nodo de acera.
+// portales36 ya ha comprobado el segmento. Se recorre con la cápsula.
+export function umbral(l,q){
+ const d=distancia(l,q)
+ if(!l.q||d<l.radio-.35)return q
+ const t=1-Math.min(1.05,l.radio*.65)/d
+ return {x:q.x+(l.x-q.x)*t,z:q.z+(l.z-q.z)*t,y:q.y}
+}
 // Solo genera intención de marcha. La cápsula de tercera persona sigue
 // resolviendo suelo, escalones, vecinos, vehículos, giro y velocidad.
 export function guia(base,pos,avisar,llegar){
@@ -13,8 +21,8 @@ export function guia(base,pos,avisar,llegar){
   red??=peatonal(base)
   const a=red.cerca(pos.x,pos.z,6,pos.y),b=red.nodos.get(q?.id)
   const ruta=a&&b&&red.ruta(a.id,b.id)
-  if(!ruta||distancia(b,l)>=l.radio)return 'No hay ruta hasta la puerta desde aquí'
-  plan={l,camino:ruta.camino,i:0,mejor:Infinity,quieto:0,desvios:0}
+  if(!ruta||distancia(umbral(l,b),l)>=l.radio)return 'No hay ruta hasta la puerta desde aquí'
+  plan={l,fin:umbral(l,b),camino:ruta.camino,i:0,mejor:Infinity,quieto:0,desvios:0}
   return ''
  }
  function avanzar(dt,j){
@@ -29,7 +37,14 @@ export function guia(base,pos,avisar,llegar){
     Object.assign(p,{camino:ruta.camino,i:0,mejor:Infinity,quieto:0,desvios:p.desvios+1})
     continue
    }
-   if(d<.38&&Math.abs(q.y-pos.y)<.65){p.i++;p.mejor=Infinity;p.quieto=0;continue}
+   // El vecino parado en un nodo ocupa un radio de 0,50 m. No exigir
+   // coincidir con su centro ni adelantar el inicio de un cruce.
+   if(distancia(pos,p.l)<p.l.radio-.25&&Math.abs(p.fin.y-pos.y)<.65&&p.camino.length-p.i<=3&&!p.camino.slice(p.i).some((n,k)=>sentido(p.camino[p.i+k-1],n))){
+    parar();llegar(p.l);return
+   }
+   const siguiente=p.camino[p.i+1]
+   const margen=siguiente&&!sentido(id,siguiente)&&!sentido(p.camino[p.i-1],id)? .58 : .38
+   if(d<margen&&Math.abs(q.y-pos.y)<.65){p.i++;p.mejor=Infinity;p.quieto=0;continue}
    if(sentido(p.camino[p.i-1],id)&&j.luzVial!=='peatones'){
     if(!p.rojo)avisar('Esperando en el paso de peatones')
     p.rojo=true;return
@@ -38,6 +53,11 @@ export function guia(base,pos,avisar,llegar){
    if(d<p.mejor-.08){p.mejor=d;p.quieto=0}else p.quieto+=dt
    if(d<.01)return
    return {x:(q.x-pos.x)/d,z:(q.z-pos.z)/d}
+  }
+  if(distancia(p.l,pos)>=p.l.radio-.2&&p.l.q){
+   const d=distancia(pos,p.fin)
+   if(d<p.mejor-.08){p.mejor=d;p.quieto=0}else p.quieto+=dt
+   if(d>.15&&p.quieto<3)return {x:(p.fin.x-pos.x)/d,z:(p.fin.z-pos.z)/d}
   }
   parar()
   if(distancia(p.l,pos)<p.l.radio)llegar(p.l)

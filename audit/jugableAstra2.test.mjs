@@ -80,3 +80,37 @@ test('Guía a pie, espera, cierre compartido, cancelación y llegada sin alterar
  for(let i=0;i<70;i++)pos.x+=(g.avanzar(.1,verde)?.x||0)*.1
  assert.equal(avisos.at(-1),'casa')
 })
+import {enlace,conversar} from '../ia394/mente.mjs'
+import {tratar} from '../mundo393/social.mjs'
+test('Recuperar diálogo dañado y no detener a un peatón en un cruce',()=>{
+ const a={id:1},b={id:2}
+ enlace(a,b,13,9)
+ delete b.finCharla
+ assert(!conversar(a,b,14))
+ assert(!a.social&&!b.social)
+ enlace(a,b,14,1000)
+ assert(!conversar(a,b,45))
+ assert(!a.interlocutor&&!b.interlocutor)
+ const u={id:0,relaciones:{}}
+ iniciar(u)
+ Object.assign(a,{nodo:oeste,estado:'Cruzando',fase:'viaje',v:1.2})
+ assert.match(tratar(u,a,'saludar',50),/ocupado/)
+ assert.equal(a.v,1.2)
+ assert.equal(a.estado,'Cruzando')
+})
+test('Caminar desde una acera ocupada hasta el umbral real de la vivienda de C1',()=>{
+ const a={id:'a',x:-82,y:-.981,z:17.22,nivel:'calle',salidas:[['b',1.35,'footway']]}
+ const b={id:'b',x:-80.65,y:-.981,z:17.22,nivel:'calle',salidas:[['a',1.35,'footway']]}
+ const red=conectar(new Map([[a.id,a],[b.id,b]]))
+ const pos={x:a.x-.5,z:a.z,y:a.y},l={q:b,id:'c204520319',x:-79.4766667,z:14.02,radio:3}
+ let llegado=false
+ const g=guia(red,pos,assert.fail,()=>{llegado=true})
+ assert.equal(g.iniciar(l,b),'')
+ for(let i=0;i<100&&!llegado;i++){
+  const via=g.avanzar(.05,{})
+  if(via){pos.x+=via.x*.05;pos.z+=via.z*.05}
+ }
+ assert(llegado)
+ assert(Math.hypot(pos.x-l.x,pos.z-l.z)<l.radio)
+ assert(pos.z>l.z)
+})

@@ -188,13 +188,25 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
  const mundo=crearLibre({bancos:datos41.bancos,vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,
   sentar(q){if(jugador)sentarse({x:q.x,z:q.z,g:q.giro})},
   gesto(c){if(jugador?.tiene(c))jugador.gesto(c,{veces:1});wake()},
-  viajar(q){
+  viajar(q,fin=q){
    if(conduce&&!bajar(true))return
    col.preparar(q.x,q.z,true)
    const z0=q.y??transitable(q.x,q.z).y
    const y=col.suelo(q.x,q.z,z0+.8)??z0
    const libre=col.apartar(q.x,q.z,y,RADIO)
    pie=col.suelo(libre.x,libre.z,y+ESCALON)??y
+   // Extender solo el tramo libre al portal, sin atravesar vallas ni desniveles.
+   const n=Math.ceil(Math.hypot(fin.x-libre.x,fin.z-libre.z)/.1)
+   const {x,z}=libre
+   for(let i=1;fin!==q&&i<=n;i++){
+    const a=x+(fin.x-x)*i/n,b=z+(fin.z-z)*i/n
+    const h=col.suelo(a,b,pie+ESCALON)
+    if(h===null||h<=ORILLA||h<pie-CAIDA)break
+    const p=col.apartar(a,b,h,RADIO)
+    if(Math.hypot(p.x-a,p.z-b)>.01||vida()?.estorbo?.(a,b,h))break
+    libre.x=a;libre.z=b;pie=h
+    if(Math.hypot(fin.x-a,fin.z-b)<.05)break
+   }
    pos.set(libre.x,pie,libre.z);vel.set(0,0);rapidez=0;iniciado=false
    vida().situar41(pos,giro,0);wake()
   }})

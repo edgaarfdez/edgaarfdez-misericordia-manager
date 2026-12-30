@@ -24,7 +24,7 @@ function entorno(capilla={}){
  const grupo=new T.Group(),pos=new T.Vector3(0,0,11.6),ui=new Nodo(),accion=new Nodo(),jugador={grupo:new T.Group()}
  grupo.add(jugador.grupo)
  const casa={id:1,capacidad:2,x:500,z:500,a:0,signo:1,q:{x:500,y:0,z:501}}
- const gente={reloj:0,viviendas:[casa],asientos:[]},noop=()=>{},red={cerca:(x,z)=>({x,y:0,z})}
+ const gente={gente:[],reloj:0,viviendas:[casa],asientos:[]},noop=()=>{},red={cerca:(x,z)=>({x,y:0,z})}
  const v={personal:{u},contexto:{estado:()=>s,gente,red,trafico:{},persistir:noop,noticia:noop},situar41:noop,cercanos:()=>[]}
  const libreta=libre({vida:()=>v,grupo,puntos:[{id:'capilla-puerta',z:11.6,radio:3}],capilla,ui,suelta:noop,accion,lugar:new Nodo(),pos,gesto:noop,viajar:q=>pos.copy(q)})
  const tick=()=>{for(let i=0;i<30;i++)libreta.paso(.04)}
@@ -35,7 +35,7 @@ function entorno(capilla={}){
   assert.equal(jugador.grupo.parent,grupo);assert.ok(escena.children.length>=4)
  }
  libreta.activar();tick()
- return {u,s,accion,pos,pintar,tick,pulsar,l:libreta,tecla:c=>libreta.tecla('Key'+c,false),usar:()=>{assert.ok(libreta.actuar());tick()}}
+ return {gente,u,s,accion,pos,pintar,tick,pulsar,l:libreta,tecla:c=>libreta.tecla('Key'+c,false),usar:()=>{assert.ok(libreta.actuar());tick()}}
 }
 test('Calle, viaje, compra en una cafetería, inventario, turno y vivienda con cambio de cámara',()=>{
  const {u,accion,pos,pintar,tick,pulsar,l,tecla,usar}=entorno()
@@ -56,4 +56,19 @@ test('Interior fase 4, acción en el banco, altar y salida',async()=>{
  usar();pintar();usar();assert.equal(u.mundo.actividad.id,'banco')
  pasoVida(u,4,4);l.andar(0,-1,4);tick();assert.match(accion.textContent,/altar/);usar()
  assert.equal(l.pose,'rezar_de_pie');pasoVida(u,5,9);tecla('Q');tick();assert.ok(!l.dentro)
+})
+test('Presidente, visita en el censo, cierre de las 21 h, regreso de madrugada y agenda',()=>{
+ const capilla={listo:true,fase4:{fijo:new T.Group(),muros:new T.Group()}}
+ const {gente,u,s,l,tecla,pulsar,tick,pintar,usar}=entorno(capilla)
+ u.id=0;s.ciudad.min=1259
+ gente.gente.push({id:9,dentro:'cap',sitio36:0},{id:4,dentro:'casa'})
+ tick();usar();pintar()
+ assert.deepEqual(l.dentro.presentes().map(n=>n.id),[9])
+ s.ciudad.min=1260;gente.gente[0].dentro=null;tick();pintar()
+ assert.equal(l.dentro.presentes().length,0)
+ assert.equal(u.mundo.interior,'capilla-puerta')
+ tecla('Q');tick();s.ciudad.min=1560;tick();usar();pintar()
+ assert.equal(l.dentro.l.uso,'capilla')
+ tecla('J');pulsar('Consultar patrimonio');pulsar('Agenda');l.tecla('Escape',false)
+ tecla('Q');tick();assert(!l.dentro)
 })
