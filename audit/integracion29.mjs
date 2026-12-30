@@ -70,7 +70,7 @@ test('Cada cubierta desmontable recupera su cota sin mover los claustros',()=>{
 
 // Mismo muestreo de caras que en audit/altimetria/validar.py, semilla 280 y coordenadas previas al redondeo del CSV.
 // 0.39: pavimentos rehechos (real/). La calzada de la villa queda 13,7 cm bajo la acera; antes, 3,8 cm.
-const NUEVAS=['aceras40','explanada40','praza40','enlosado40','fase2'] // 0.42: suelo de la fase II (calzada, aceras, jardín y explanadas)
+const NUEVAS=['aceras40','explanada40','praza40','enlosado40','fase2','cero44'] // 0.44: suelo de Punto Cero, contrastado con el MDT igual que los demás // 0.42: suelo de la fase II (calzada, aceras, jardín y explanadas)
 test('Control de la superficie integrada en 367 puntos del archivo altimétrico',()=>{
  const __T=T,__scene=scene,__suelo=suelo
  const medir=(pts)=>{
@@ -128,7 +128,7 @@ test('Control de la superficie integrada en 367 puntos del archivo altimétrico'
    if(m[i][1]==='mise41'){orilla++;assert(m[i][0]-suelo(x,z)>-.09&&m[i][0]-suelo(x,z)<.17,[id,m[i][0]-suelo(x,z)].join());continue}
    // 0.39: aceras, calzada, explanada y plaza de la villa. Se exige acuerdo con el MDT independiente, no con el espesor antiguo.
    // Z445, Z447 y Z450 caen sobre un banco y dos parasoles de la plaza; M273 ya difería 6,8 m del MDT archivado.
-   if((d>=.001||id==='Z473'||id==='Z474')&&(z>474||m[i][1]==='fase2')&&(NUEVAS.includes(m[i][1])||m[i][1]==='base')&&Math.abs(m[i][0]-suelo(x,z))<.205){
+   if((d>=.001||id==='Z473'||id==='Z474')&&(z>474||['fase2','cero44'].includes(m[i][1]))&&(NUEVAS.includes(m[i][1])||m[i][1]==='base')&&Math.abs(m[i][0]-suelo(x,z))<.205){
     rehechos++
     if(id!=='M273')assert(Math.abs(m[i][0]+4.37-Number(f[12]))<.2,id)
     continue

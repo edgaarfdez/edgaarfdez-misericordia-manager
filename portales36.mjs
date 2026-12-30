@@ -1,4 +1,4 @@
-import {perfilSF,medianaSF,mundoSF,eje,huella} from './accesoSF.mjs'
+import {perfilSF,medianaSF,mundoSF,caminoSF} from './accesoSF.mjs'
 import data from './city.json' with {type:'json'}
 import extra from './volumes.json' with {type:'json'}
 import {celda} from './atlas31.mjs'
@@ -54,12 +54,7 @@ export function escalinata(red,suelo){
  function paso(x,z,y){
   unir({x,z,y,id:'atrio36:'+k++,grupo:a.grupo,celda:celda(x,z),nivel:'acceso',salidas:[]})
  }
- for(const [x,z] of [[45,589.6],[50,589.6],[54,590],[55,593],[55,597],[55,601],[55,605],mundoSF(p.pie-1.6,eje-2.8),mundoSF(p.pie-1.6,eje)])
-  paso(x,z,suelo(x,z)+.078)
- for(let i=0;i<=p.n;i++){
-  const u=p.pie+i*huella
-  paso(...mundoSF(u,eje),p.calle+p.rise*i)
- }
+ for(const [x,z,y] of caminoSF(p))paso(x,z,y??suelo(x,z)+.078)   // 0.44: tres tramos
  unir(atrio)
  for(let i=0;i<=6;i++){
   const v=-2.6+i*.4,[x,z]=mundoSF(0,v)

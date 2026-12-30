@@ -7,6 +7,15 @@ const caja=p=>[Math.min(...p.map(a=>a[0])),Math.max(...p.map(a=>a[0])),Math.min(
 const en=p=>{const [a,b,c,d]=caja(p);return (x,z)=>x>a&&x<b&&z>c&&z<d&&dentroPoligono(p,x,z)}
 // Explanada del muelle viejo, de la Casa do Guardamuelles a la estación
 export const enMuelle44=en([[-26,478],[74.2,428.5],[93,463.5],[95.2,466.3],[91.4,472.6],[96.4,472.5],[115.4,510.4],[108.2,524.6],[99.5,530.5],[80.6,523],[59.3,513.4],[38,510.5],[-15.5,508.2],[-21,494]])
+// Avenida de Cervantes ante San Francisco: sin tiras de acera ni bordillos (los sustituye cero/pavimentos44.js)
+export const enCervantes44=en([[58.3,596],[84,596],[84,622.8],[60.4,622.8],[59.5,612]])
+const plataforma=en([[49,586],[60.5,586],[63,622],[66,650],[60,650],[53.5,620]])
+export const sinBordillo44=(x,z)=>enCervantes44(x,z)||plataforma(x,z)   // Avenida de Cervantes: plataforma única, sin escalón
+/** Recorte de un polígono simple contra una celda alineada con los ejes */
+export function recorta44(P,x0,x1,z0,z1){
+ const c=(p,f)=>{const o=[];for(let i=0;i<p.length;i++){const a=p[i],d=p[(i+1)%p.length],u=f(a),v=f(d);if(u<=0)o.push(a);if(u*v<0){const t=u/(u-v);o.push([a[0]+(d[0]-a[0])*t,a[1]+(d[1]-a[1])*t])}}return o}
+ let p=P;for(const f of [([x])=>x0-x,([x])=>x-x1,([,z])=>z0-z,([,z])=>z-z1]){p=c(p,f);if(p.length<3)return []}return p
+}
 const PASO8=en([[98.5,532.5],[103.2,524.2],[111,528.5],[106,536]])
 // Marcas de plaza de la versión anterior: se retiran todas menos las del paso de peatones de la salida
 export const marcaVieja44=(x,z)=>enMuelle44(x,z)&&!PASO8(x,z)

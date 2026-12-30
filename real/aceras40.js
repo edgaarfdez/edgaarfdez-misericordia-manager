@@ -5,7 +5,7 @@ import datos from '../fase2/aceras42.json'
 import marcas from '../fase2/marcas42.json'
 import {point} from '../viarioP0'
 import {CAIDA} from './ambito40'
-import {marcaVieja44} from '../cero/ambito44'
+import {marcaVieja44,sinBordillo44} from '../cero/ambito44'
 const COLOR={losa_gris:0x9c9a96,bicolor:0xa19c97,losa_vial:0x94938f,hidraulica:0x8d8c89,losa_casco:0xb4b0a7,adoquin:0x85837f}
 const RIGOLA=0x898983,BORDILLO=[0x8f8d88,0x868480,0x99968f],MARCA=[0xf3efe0,0xc99a2e,0x3f6da8]
 // Cota de un punto con altura h en milímetros (198 = acera, 61 = calzada). Los vados toman valores intermedios.
@@ -52,6 +52,7 @@ export function aceras40(b,bor=b,asiento=()=>0){
   }
   const P=(i,d,h,mas=0)=>{const p=cota(v[i*3]+N[i][0]*d*1000,v[i*3+1]+N[i][1]*d*1000,h,mas);p[1]+=asiento(p[0],p[2]);return p}
   for(let i=0;i<n-1;i++){
+   if(sinBordillo44((v[i*3]+v[i*3+3])/2000,(v[i*3+1]+v[i*3+4])/2000))continue   // 0.44: pavimento enrasado
    const j=i+1,h=v[i*3+2],g=v[j*3+2],k=BORDILLO[(v[i*3]*7+v[i*3+1]*13>>9)%3+0]??BORDILLO[0]
    bor.quad(P(i,.02,h),P(i,.152,h),P(j,.152,g),P(j,.02,g),k)
    bor.quad(P(i,0,h-18),P(i,.02,h),P(j,.02,g),P(j,0,g-18),k)

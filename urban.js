@@ -23,6 +23,7 @@ import {fase2PorPasos} from './fase2/fase2'
 import {horizonte42} from './fase2/horizonte42'
 import {ceroPorPasos} from './cero/cero'
 import {coches44} from './cero/coches44'
+import {hundirSF} from './cero/sanfrancisco44'
 import {orilla41PorPasos} from './mise41/orilla41'
 import {aceras40,giro40} from './real/aceras40'
 import {explanada40} from './real/explanada40'
@@ -276,13 +277,13 @@ function* base() {
   yield
   paseo(b,H,data,objetos)
   yield
-  let surface = yield* b.meshPorPasos();
+  let surface = hundirSF(yield* b.meshPorPasos());   // 0.44: el MDT no asoma sobre la escalinata de San Francisco
   yield
   // 0.39: aceras, bordillos, vados y marcas viales de la villa
   const pav=batch({contexto:'real',giro:giro40});const bor=batch({modelo:true,contexto:'real'});aceras40(pav,bor,rigido)
-  const bord=yield* bor.meshPorPasos();bord.name='Bordillos_reales';bord.userData.suelo='aceras40';bord.castShadow=false;surface.add(yield* porCajas(bord,30))
+  const bord=hundirSF(yield* bor.meshPorPasos());bord.name='Bordillos_reales';bord.userData.suelo='aceras40';bord.castShadow=false;surface.add(yield* porCajas(bord,30))
   yield
-  const calles40=yield* pav.meshPorPasos();calles40.name='Aceras_reales';calles40.userData.suelo='aceras40';calles40.castShadow=false;surface.add(yield* porCajas(calles40,30))
+  const calles40=hundirSF(yield* pav.meshPorPasos());calles40.name='Aceras_reales';calles40.userData.suelo='aceras40';calles40.castShadow=false;surface.add(yield* porCajas(calles40,30))
   yield
   {const e=batch({contexto:'real'});explanadas41(e);const m=yield* e.meshPorPasos();m.name='Explanadas_supermercado_estacion';m.userData.suelo='aceras40';m.castShadow=false;surface.add(yield* porCajas(m,24))}
   yield
@@ -704,7 +705,7 @@ export function* urbanPorPasos(scene) {
         yield
         if(sm){const floor=dress(santaMaria(()=>batch({contexto:'pavimento'}),row,H,'pavimento'),9);floor.castShadow=false;floor.userData.suelo='atrio';fixed.push(floor,santaMaria(()=>batch({contexto:'verde'}),row,H,'arbolado'))}
         if(sf){
-          const floor=dress(sanFrancisco(()=>batch({contexto:'pavimento'}),row,H,'pavimento'),9);floor.castShadow=false;floor.userData.suelo='atrio';fixed.push(floor)
+          const floor=hundirSF(dress(sanFrancisco(()=>batch({contexto:'pavimento'}),row,H,'pavimento'),9));floor.castShadow=false;floor.userData.suelo='atrio';fixed.push(floor)
           // Convento de San Francisco (0.24.0): sustituye al bloque genérico del patio r3394133.
           const cota=cotaConvento(suelo), lote=()=>batch({ancla:0,contexto:'piedra'})
           const pieza=part=>convento(lote,row,H,part,cota,suelo)

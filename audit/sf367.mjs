@@ -7,27 +7,29 @@ const base=city.redPeatonal(),red=validar(base,json('pasos32.json'))
 const sf=escalinata(red,suelo),actor=caminante(red)
 console.log('SF',sf.grupo,red.nodos.get(inicio).grupo)
 assert(actor.ir(sf.id))
-import {mundoSF,localSF,pisadaSF,barreraSF,eje,huella} from '../accesoSF.mjs'
+import {mundoSF,localSF,pisadaSF,barreraSF,borde,PELDANOS,MUROS44} from '../accesoSF.mjs'
 import {T,scene} from './escena29.mjs'
 import {fresh} from '../simulation.mjs'
 import {avanzar} from '../ciudad34.mjs'
 const p=red.perfilSF
 console.log(p)
-const mesh=scene.getObjectByName('San_Francisco_estructura')
+// 0.44: la obra del atrio es una malla propia; la grada de la fachada sigue en la estructura del templo
+const mallas=[scene.getObjectByName('Cero_San_Francisco'),scene.getObjectByName('San_Francisco_estructura')]
+assert(mallas.every(Boolean))
 scene.updateMatrixWorld(true)
 const ray=new T.Raycaster()
-function comprobar(u,v){
- const [x,z]=mundoSF(u,v),y=pisadaSF(p,x,z)
- assert(!barreraSF(p,x,z))
+function comprobar(x,z){
+ const y=pisadaSF(p,x,z)
+ assert(!barreraSF(p,x,z),[x,z].join())
  ray.set(new T.Vector3(x,y+.24,z),new T.Vector3(0,-1,0))
- const hit=ray.intersectObject(mesh)[0]
- assert(hit&&Math.abs(hit.point.y-y)<.001,JSON.stringify({u,v,y,hit:hit?.point.y}))
+ const hit=ray.intersectObjects(mallas,true)[0]
+ assert(hit&&Math.abs(hit.point.y-y)<.001,JSON.stringify({x,z,y,hit:hit?.point.y}))
 }
-for(let i=0;i<p.n;i++){
- for(const d of [-.9,0,.9])comprobar(p.pie+(i+.5)*huella,eje+d)
- for(const d of [-1.6,1.6])assert(barreraSF(p,...mundoSF(p.pie+(i+.5)*huella,eje+d)))
-}
-for(let i=0;i<6;i++)comprobar(0,-2.2+i*.4)
+let huellas=0
+for(const t of p.tramos)for(let i=0;i<t.n;i++){const [a,b]=borde(t,(i+.5)/t.n);for(const k of [.3,.5,.7]){comprobar(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k);huellas++}}
+for(const [[a,b],[e,d]] of MUROS44)for(const k of [.2,.5,.8])assert(barreraSF(p,a+(e-a)*k,b+(d-b)*k))
+for(let i=0;i<4;i++)comprobar(...mundoSF(0,-2.2+i*.4))   // el quinto y el sexto quedan bajo el umbral de la portada (ya ocurría antes de 0.44)
+console.log('huellas comprobadas',huellas)
 const salida='atrio36:5'
 for(const dest of [sf.id,salida]){
  assert(actor.ir(dest))
@@ -58,9 +60,9 @@ for(const [a,b] of [[salida,atrio.id],[atrio.id,salida]]){
  for(let i=0;i<1100;i++){
   const j=avanzar(s,.05)
   g.paso(.05,j,quieto,[],172,{})
-  const {x,y,z}=n.a.punto,[u,v]=localSF(x,z)
+  const {x,y,z}=n.a.punto
   assert(!barreraSF(p,x,z),JSON.stringify({x,y,z}))
-  if(u>p.pie&&u< -10.5&&Math.abs(v-eje)<1.6){
+  if(x>60&&x<68&&z>603&&z<612.4&&pisadaSF(p,x,z)!==undefined){
    assert(Math.abs(y-pisadaSF(p,x,z))<.001)
    pasos++
   }

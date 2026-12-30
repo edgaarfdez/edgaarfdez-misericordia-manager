@@ -5,7 +5,7 @@
 import * as T3 from 'three'
 import { frame } from './santamaria'
 const pi = Math.PI
-import {marcoSF,plazaSF,perfilSF,huella,eje,losa} from './accesoSF.mjs'
+import {marcoSF,plazaSF,losa,PELDANOS} from './accesoSF.mjs'
 export const SF = {...marcoSF}
 // Entrada preparada para una futura fase interior (no hay interior modelado).
 export const SF_ENTRY = { u: 0, v: -.8, dirU: 0, dirV: 1 }
@@ -21,7 +21,6 @@ const APSE = [[8, CROSS], [8, 51.8], [6.3, 55.4], [3.2, 57.3], [-1.8, 57.7], [-3
 const AC = { u: .55, v: 50.6, eave: 17.0, top: 20.0 }
 // Atrio occidental elevado sobre la calle (fotos Patacona 2026): 6 peldaños hasta la portada.
 export const ATRIO = plazaSF
-const rubble = 0x8f8572, balus = 0xc9bb9c
 
 function pointed(f, s, y0, w, hgt, o, k) {      // vano apuntado (arco de tercio-punto aproximado)
   const r = w * .9, yc = y0 + hgt - Math.sqrt(r * r - (r - w / 2) ** 2)
@@ -105,8 +104,8 @@ function structure(b, F) {
   for (const sg of [-1, 1]) { Q([0, 11.6, 0], [sg * 1.42, 10.7, 0], [sg * 1.42, 10.7, -.4], [0, 11.6, -.4], light); Q([0, 11.75, -.4], [sg * 1.42, 10.85, -.4], [sg * 1.42, 10.7, -.4], [0, 11.6, -.4], light) }
   for (const [s, y, h] of [[-.95, 11.05, .7], [.95, 11.05, .7], [0, 11.7, .65]]) ff.box(s, y, .06, .16, h, .16, light)
   // Seis peldaños corridos del atrio a la portada (foto Patacona 2026).
-  for (let i = 0; i < 6; i++) B(0, ATRIO.y - .25, -.2 - i * .4, 12.6, .25 + (6 - i) / 6, .4, i % 2 ? plinth : 0x998d78)
-  atrio(F)
+  for (let i = 0; i < 6; i++) B((PELDANOS.u0 + PELDANOS.u1) / 2, ATRIO.y - .25, -.2 - i * .4, PELDANOS.u1 - PELDANOS.u0, .25 + (6 - i) / 6, .4, i % 2 ? plinth : 0x998d78)
+  
   // Torre-campanario al sur de la fachada (huella; remate aproximado).
   { const { u0, u1, v0, v1, shaft, bell } = TOWER, cu = (u0 + u1) / 2, cv = (v0 + v1) / 2, w = u1 - u0, d = v1 - v0
     prism([[u0, v0], [u1, v0], [u1, v1], [u0, v1]], null, shaft, 0xd9d3c4, true, light)          // revoco encalado con esquinales de granito
@@ -162,35 +161,7 @@ function ball(F, u, y, v, r, k) { const n = 6; for (let i = 0; i < n; i++) for (
 function piedraCruz(F, u, y, v) { F.B(u, y, v, .2, .7, .2, 0x8f8a7c); F.B(u, y + .25, v, .75, .22, .2, 0x8f8a7c) }
 function cross(F, u, y, v) { F.B(u, y, v, .1, 1.2, .1, iron); F.B(u, y + .75, v, .1, .1, .6, iron) }
 
-// Atrio: plaza enlosada ante la fachada a la cota del convento (fotos Patacona 2026: seis peldaños
-// hasta la portada y la plaza al mismo nivel que la puerta del convento). Por el sur se asoma a la
-// Avenida de Cervantes con muro de mampostería y balaustrada, y una escalinata con balaustres baja
-// hasta la avenida. Trazado de muros y escalinata aproximado; la rasante general no se modifica.
-function atrio(F) {
-  const { B, Q, G } = F, { y, u0, u1, v0 } = ATRIO, v1 = -.3
-  const grid = (a, c, e, d) => { const ni = Math.ceil((c - a) / 4), nj = Math.ceil((d - e) / 4); for (let i = 0; i < ni; i++) for (let j = 0; j < nj; j++) { const p = (I, J) => [a + (c - a) * I / ni, y, e + (d - e) * J / nj]; Q(p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1), (i + j) % 2 ? 0xa7a196 : 0xa29d92) } }
-  grid(u0, u1, v0, v1); grid(u0, -6.0, v1, 3.5)      // y franja entre la torre y el atrio
-  const wall = (a, e, c, d) => { const n = Math.ceil(Math.hypot(c - a, d - e) / 2); for (let i = 0; i < n; i++) { const p = t => [a + (c - a) * t, e + (d - e) * t], [pa, pe] = p(i / n), [qa, qe] = p((i + 1) / n); Q([pa, Math.min(y, G(pa, pe)) - .3, pe], [qa, Math.min(y, G(qa, qe)) - .3, qe], [qa, y, qe], [pa, y, pe], rubble) } }
-  wall(u0, v0, u1, v0); wall(u0, 3.5, u0, v0); wall(u1, v0, u1, v1); wall(-9.8, 3.5, u0, 3.5)
-  const STAIR = [eje-1.6,eje+1.6]                         // tramo de la escalinata en el frente sur (v)
-  const rail = (a, e, c, d) => {
-    const L = Math.hypot(c - a, d - e), du = (c - a) / L, dv = (d - e) / L, alongU = Math.abs(du) > .5
-    B((a + c) / 2, y + .78, (e + d) / 2, alongU ? L : .32, .14, alongU ? .32 : L, balus)
-    B((a + c) / 2, y, (e + d) / 2, alongU ? L : .3, .16, alongU ? .3 : L, balus)
-    for (let t = .25; t < L; t += .32) B(a + du * t, y + .16, e + dv * t, .13, .62, .13, balus)
-  }
-  const par = (a, e, c, d) => { const L = Math.hypot(c - a, d - e), alongU = Math.abs(c - a) > Math.abs(d - e); B((a + c) / 2, y, (e + d) / 2, alongU ? L : .45, .55, alongU ? .45 : L, balus) }
-  rail(u0 + .2, v0 + .2, u0 + .2, STAIR[0]); rail(u0 + .2, STAIR[1], u0 + .2, 3.3)          // balaustrada a la avenida
-  par(u0 + .2, v0 + .2, u1 - .2, v0 + .2); par(u1 - .2, v0 + .2, u1 - .2, v1 - .3)           // pretil al oeste y al norte
-  // escalinata hacia la Avenida de Cervantes (baja hacia el sur), balaustres a ambos lados
-  const {calle:g,n,rise}=perfilSF(y,G), run=n*huella
-  for (let i = 0; i < n; i++) B(u0 - (i+.5)*huella, g - .3, eje, huella, y - rise * i - g + .3, STAIR[1] - STAIR[0], i % 2 ? plinth : 0x998d78)
-  for (const v of STAIR) {
-    for (let t = .2; t < run; t += .34) { const yy = y - (t / run) * (y - g); B(u0 - t, yy - .1, v, .13, .7, .13, balus) }
-    Q([u0, y + .92, v - .16], [u0, y + .92, v + .16], [u0 - run, g + .92, v + .16], [u0 - run, g + .92, v - .16], balus)
-    B(u0 - run, Math.min(g, G(u0 - run, v)) - .3, v, .45, g - Math.min(g, G(u0 - run, v)) + 1.3, .45, balus)
-  }
-}
+// 0.44: el atrio, sus muros, balaustradas y escalinatas están en cero/sanfrancisco44.js, en cotas absolutas.
 
 function roofs(b, F) {
   const { Q, T } = F, ov = .4
