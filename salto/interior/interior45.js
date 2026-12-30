@@ -97,6 +97,14 @@ export function interior45(l,M,estado,{censo=[],post,u,hablaCon,patrimonio,parti
  }
  // La exposición mira la estancia, no el punto exacto: media de las sondas a 1,2 m dentro de la misma sala
  const zona=nueva();function ambiente(x,z,pl){const s=donde(x,z,pl);let m=0,n=0;for(const [a,b] of [[0,0],[1.2,0],[-1.2,0],[0,1.2],[0,-1.2]]){const X=x+a,Z=z+b;if((a||b)&&s&&(X<s.x0+.3||X>s.x1-.3||-Z<s.y0+.3||-Z>s.y1-.3))continue;sondea(M,lim(X,.4,P.ancho-.4),lim(Z,-P.fondo+.4,-.4),pl,zona);const v=(zona.ad.dot(LUM)+zona.bd.dot(LUM))*.5*C.dia.value.y+(zona.an.dot(LUM)+zona.bn.dot(LUM))*.5*C.noche.value.y;m+=Math.log(v+.004);n++}return Math.exp(m/n)}
+ // Primer dibujo: los sombreadores se compilan de pocos en pocos, a oscuras, mientras la puerta funde a negro. Antes caían todos en un fotograma
+ let frio=casa?null:{fase:0,cola:[...M.plantas[0].children],vistos:new Set()}
+ function templa(renderer){
+  if(frio.fase===1&&!piezas){frio=null;return}
+  if(frio.fase===1&&!frio.cola.length){if(!piezas.listas)return;scene.traverse(o=>{if(o.isMesh&&o.parent!==M.plantas[0]&&!frio.vistos.has(o.material)){frio.vistos.add(o.material);frio.cola.push(o)}});frio.fase=2}
+  const lote=new Set(frio.cola.splice(0,frio.fase?5:3)),guarda=[];scene.traverse(o=>{if(o.isMesh&&!lote.has(o)){guarda.push([o,o.visible]);o.visible=false}});for(const o of lote){guarda.push([o,o.visible]);o.visible=true;o.__c=o.frustumCulled;o.frustumCulled=false;for(let q=o.parent;q&&q!==scene;q=q.parent){guarda.push([q,q.visible]);q.visible=true}}
+  return ()=>{for(const [o,v] of guarda.reverse())o.visible=v;for(const o of lote)o.frustumCulled=o.__c;if(!frio.cola.length){if(frio.fase===2)frio=null;else frio.fase=1}}
+ }
  function pintar(renderer,jugador,dt,aspect,j,abierto,apertura){
   t+=dt;C.tiempo.value=t
   const act=estado.actividad;dormido+=((act?.id==='dormir'?1:0)-dormido)*suave(1.4,dt);const momento=luzHora(j)
@@ -117,14 +125,15 @@ export function interior45(l,M,estado,{censo=[],post,u,hablaCon,patrimonio,parti
   ojo.set(px+dx*libre,py+dy*libre,pz+dz*libre);cam.position.copy(ojo);cam.lookAt(px-dx*4,py-dy*4,pz-dz*4);cam.aspect=aspect;cam.fov=aspect<1?78:66;cam.updateProjectionMatrix();cam.updateMatrixWorld()
   J.visible=libre>.62;piezas?.avanza(cam,q,C.dia.value,C.noche.value)
   sondea(M,lim(q.x,.4,P.ancho-.4),lim(q.z,-P.fondo+.4,-.4),pl,luzJ);personas.iluminaJugador(jugador,luzJ,C.dia.value,C.noche.value)
-  const s=donde(q.x,q.z,pl)??donde(ojo.x,ojo.z,pl)??salaA??salas[0];reflejar(renderer,s,momento)
+  const s=donde(q.x,q.z,pl)??donde(ojo.x,ojo.z,pl)??salaA??salas[0];if(!frio||frio.fase)reflejar(renderer,s,momento)
   const m=ambiente(q.x,q.z,pl);C.medio.value+=(m-C.medio.value)*suave(3,dt)
   const meta=lim((casa?.50:.62)/(C.medio.value+.055),.7,casa?4.6:5.2)*(1-.55*dormido);exp+=(meta-exp)*suave(1.8,dt)
   M.plantas.forEach((g,i)=>g.visible=!casa||i===pl||P.enEsc(p.x,p.z)||i===1-pl&&q.x>4.5&&q.x<7.6)
   const vj=J.visible
-  try{if(post)post.pintar(scene,cam,{exp,night:.12*(1-j.luz),metros:12});else renderer.render(scene,cam)}finally{(prev??scene).add(J);J.position.copy(antes);J.rotation.y=giro;J.visible=vis;void vj}
+  const dib=()=>{if(post)post.pintar(scene,cam,{exp,night:.12*(1-j.luz),metros:12});else renderer.render(scene,cam)},t1=performance.now()
+  try{if(!frio)dib();else do{const fin=templa(renderer);if(!fin)break;dib();fin()}while(frio&&performance.now()-t1<22)   // presupuesto por fotograma: un equipo rápido acaba en unos pocos}finally{(prev??scene).add(J);J.position.copy(antes);J.rotation.y=giro;J.visible=vis;void vj}
  }
- return {p,l,plano:P,M,pintar,personas,piezas,get pose(){return pose},get luz(){return {exp,medio:C.medio.value}},cam,
+ return {p,l,plano:P,M,pintar,personas,piezas,get frio(){return !!frio},get pose(){return pose},get luz(){return {exp,medio:C.medio.value}},cam,
   get abiertas(){return hojas.filter(h=>Math.abs(h.a)>.12).length},piso(){if(!casa)return p.x>19.2?'baldosa':p.x>6.4?'museo':'madera';if(P.enEsc(p.x,p.z))return 'madera';const s=donde(p.x,p.z,p.planta)?.id;return ['cocina','recibidor','aseo','bano','bano2','lavadero'].includes(s)?'baldosa':(s==='salon'&&p.x>1.4&&p.x<3.4&&-p.z>2.2&&-p.z<4)||(s==='comedor'&&-p.z>6.3&&-p.z<8.6&&p.x>1&&p.x<3.8)?'alfombra':'madera'},
   presentes:()=>personas.presentes(),
   mirar(dx,dy){p.yaw=corto(p.yaw-dx);pitch=lim(pitch+dy,-.45,.95)},acercar(k){dist=lim(dist*k,1.2,4.2)},

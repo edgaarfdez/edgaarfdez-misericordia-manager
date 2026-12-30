@@ -141,7 +141,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   return exterior(j)
  }
  // 0.45 · Capilla: el portalón derecho se abre y se cierra a mano y se entra andando. Devuelve la acción, null (dentro y sin nada que hacer) o false (no toca).
- let relevo=0,dentroCap=false,rotulo=''
+ let espera45=0,relevo=0,dentroCap=false,rotulo=''
  function portalon45(j){
   const c=capilla.fisica,adentro=c.dentro(pos),d=Math.hypot(pos.x-1.41,pos.z-9.45)
   if(m.actividad)return adentro?{titulo:'Interrumpir · '+tareas[m.actividad.id][0],fn:cancelar}:false
@@ -428,6 +428,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
      cambio=null;t=0;noticia('No se pudo completar la transición')
     }
    }
+   if(dentro?.frio&&t>.5){t=.5;if((espera45+=dt)>6)t=.95}else espera45=0            // a oscuras hasta que el interior está listo para dibujarse de una vez
    velo.style.opacity=String(Math.max(0,1-Math.abs(t-.48)/.25))
    if(t>.94){cambio=null;t=0}
   }

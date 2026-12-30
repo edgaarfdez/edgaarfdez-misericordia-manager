@@ -1,0 +1,8 @@
+// node patrimonio45/prueba/coste.mjs juego.html · coste de CPU del museo y contadores de dibujo. No mide FPS: aquí no hay tarjeta gráfica
+import {abrir,medir} from '../../audit/fluido/arnes.mjs'
+const {b,p}=await abrir(process.argv[2],{ancho:1600,alto:900,q:'high'}),js=(f,a)=>p.evaluate(f,a),corre=n=>js(n=>{for(let i=0;i<n;i++){__cap.wake();pintar(1)}},n),D="__cap.tercera.mundo.dentro"
+await p.pose({x:-33,z:14,a:0,elev:.8,v:60},{min:1080});await p.aPie();await js("__estado().week=1;__cap.tercera.poner({x:-70,z:30,yaw:-.34})");await corre(60);const m0=await js("performance.memory.usedJSHeapSize/1048576|0")
+await js("__cap.tercera.poner({x:-33.3,z:10,yaw:-.34,giro:-.34+Math.PI})");await js("window.__t=[];window.__f=setInterval(()=>{__cap.wake();const a=performance.now();pintar(1);__t.push(performance.now()-a)},16)");await p.waitForTimeout(3500);await p.keyboard.press('KeyE');const t0=Date.now();while(!await js("!!"+D)&&Date.now()-t0<60000)await p.waitForTimeout(50);const espera=Date.now()-t0;await p.waitForTimeout(6000);await js("clearInterval(__f)")
+const peor=await js("[...__t].sort((a,b)=>b-a).slice(0,3).map(v=>+v.toFixed(0))");console.log('espera tras E',espera+' ms','· peores fotogramas al acercarse y entrar',peor.join(', ')+' ms','· memoria JS',m0,'→',await js("performance.memory.usedJSHeapSize/1048576|0"),'MB')
+for(const [n,x,y,yaw] of [['recepción',25.8,2,.6],['sala de tronos',18.3,2.2,.55],['altares',5.2,4.6,1.55],['hábitos',4.3,16.2,.55],['enseres',4.6,18.2,.35]]){await js(([x,y,yaw])=>__cap.tercera.mundo.dentro.poner({x,z:-y,planta:0,yaw,giro:yaw+Math.PI,dist:2.5,pitch:.08}),[x,y,yaw]);await corre(30);const r=await medir(p,150);console.log(n,JSON.stringify(r).slice(0,420))}
+await b.close()

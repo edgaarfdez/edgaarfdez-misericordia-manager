@@ -19,7 +19,7 @@ export async function prepararPiezas(){
 const rotulo=(w,h,pinta)=>{const c=document.createElement('canvas');c.width=w;c.height=h;pinta(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=6;return t}
 function parrafo(x,t,cx,y,an,alto){let l='',n=y;for(const p of t.split(' ')){if(x.measureText(l+p).width>an&&l){x.fillText(l.trim(),cx,n);n+=alto;l=''}l+=p+' '}x.fillText(l.trim(),cx,n);return n+alto}
 export function piezas45({scene,M,estado,mundo,sondea,nueva}){
- const grupo=new T.Group();grupo.name='Patrimonio45';scene.add(grupo);const L=[],sueltos=[],v=new T.Vector3(),frus=new T.Frustum(),mat=new T.Matrix4();let clave='',pmrem=null,vivo=true
+ const grupo=new T.Group();grupo.name='Patrimonio45';scene.add(grupo);const L=[],sueltos=[],v=new T.Vector3(),frus=new T.Frustum(),mat=new T.Matrix4();const tareas=[];let ultimo=null,clave='',pmrem=null,vivo=true
  const env=M.entornos45??=new Map()
  function pon(k,a,id){
   const base=modelos.get(k);if(!base)return;const g=new T.Group(),m=base.clone(true),luz=luzPersona();g.position.set(a.x,a.z,-a.y);g.rotation.y=a.g*Math.PI/180
@@ -35,8 +35,10 @@ export function piezas45({scene,M,estado,mundo,sondea,nueva}){
  }
  function coloca(){                                          // solo se rehace si algo ha cambiado de sitio
   const s=estado(),lug=PIEZAS.map(p=>[p,lugarDe(s,mundo,p.id)]),r=reserva(mundo),c=JSON.stringify([lug.map(q=>q[1]),r]);if(c===clave)return;clave=c
-  for(const q of L){q.luz.libera();q.g.removeFromParent()}L.length=0;for(const f of FIJOS)pon(f.m,f)
-  for(const [p,l] of lug){const k=p.modelo??p.id;if(!modelos.has(k))continue;if(l==='museo'&&ANCLAS[p.ancla])pon(k,ANCLAS[p.ancla],p.id);else if(l==='almacen'&&ALMACEN[p.id])pon(k,ALMACEN[p.id],p.id)}
+  // Solo se quita y se pone lo que ha cambiado: al mover una pieza, las demás no parpadean
+  const quiero=[];for(const [p,l] of lug){const k=p.modelo??p.id;if(!modelos.has(k))continue;if(l==='museo'&&ANCLAS[p.ancla])quiero.push([k,ANCLAS[p.ancla],p.id]);else if(l==='almacen'&&ALMACEN[p.id])quiero.push([k,ALMACEN[p.id],p.id])}for(const f of FIJOS)if(modelos.has(f.m))quiero.push([f.m,f])
+  for(let i=L.length;i--;){const q=L[i];if(!quiero.some(w=>w[1]===q.a)){q.luz.libera();q.g.removeFromParent();L.splice(i,1)}}
+  tareas.length=0;for(const w of quiero)if(!L.some(q=>q.a===w[1]))tareas.push(w)
   marco(r)
  }
  // Reserva del trono antiguo: contorno de latón en el suelo y su medida. Vacía a propósito
@@ -51,11 +53,12 @@ export function piezas45({scene,M,estado,mundo,sondea,nueva}){
  /** Reflejos: el cubo de cada estancia se filtra una sola vez y se reutiliza. */
  function reflejo(renderer,s,cubo,momento){
   const k=s.id+momento;if(!env.has(k)){pmrem??=new T.PMREMGenerator(renderer);env.set(k,pmrem.fromCubemap(cubo.texture));if(env.size>10){const [a]=env.keys();env.get(a).dispose();env.delete(a)}}
-  const t=env.get(k).texture;for(const q of L){const suya=SALA_DE(q.a.x,q.a.y)===SALA_DE((s.x0+s.x1)/2,(s.y0+s.y1)/2);if(suya||!q.env){q.env=t;for(const m of q.luz.copia.values()){m.envMap=t;m.needsUpdate=!m.userData.env45;m.userData.env45=true}}}
+  const t=env.get(k).texture;ultimo=t;for(const q of L){const suya=SALA_DE(q.a.x,q.a.y)===SALA_DE((s.x0+s.x1)/2,(s.y0+s.y1)/2);if(suya||!q.env){q.env=t;for(const m of q.luz.copia.values()){m.envMap=t;m.needsUpdate=!m.userData.env45;m.userData.env45=true}}}
  }
  const A=new T.Vector3(),B=new T.Vector3(),foco=new T.Vector3()
  function avanza(cam,p,dia,noche){
-  coloca();const yo=SALA_DE(p.x,-p.z),ve=VE[yo];mat.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);frus.setFromProjectionMatrix(mat);let n=0
+  coloca();for(let i=0;i<2&&tareas.length;i++){const k=L.length;pon(...tareas.shift());if(L.length>k&&ultimo){L[k].env=ultimo;for(const m of L[k].luz.copia.values()){m.envMap=ultimo;m.userData.env45=true}}}
+  const yo=SALA_DE(p.x,-p.z),ve=VE[yo];mat.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);frus.setFromProjectionMatrix(mat);let n=0
   for(const q of L){
    const r=q.sala===yo||ve.includes(q.sala);q.g.visible=r&&frus.intersectsSphere(q.e);if(!q.g.visible)continue;n++
    A.copy(q.s.ad).multiply(dia).add(v.copy(q.s.an).multiply(noche));B.copy(q.s.bd).multiply(dia).add(v.copy(q.s.bn).multiply(noche));const U=q.luz.U;U.i45A.value.copy(A).multiplyScalar(.80).add(v.copy(B).multiplyScalar(.3));U.i45B.value.copy(B).multiplyScalar(.9).add(v.copy(A).multiplyScalar(.12))
@@ -64,7 +67,7 @@ export function piezas45({scene,M,estado,mundo,sondea,nueva}){
   return n
  }
  prepararPiezas().then(()=>{if(vivo)clave=''},e=>console.warn('Piezas del museo:',e));coloca()
- return {grupo,lista:L,avanza,reflejo,refresca(){clave=''},get listas(){return modelos.size>=16},
+ return {grupo,lista:L,avanza,reflejo,refresca(){clave=''},get listas(){return !tareas.length&&modelos.size>=16},
   /** Pieza única que hay a mano, para la acción de la tecla E. */
   cerca(p,max=2.6){let m=null,d=max;for(const q of L)if(q.id){const x=Math.max(0,Math.hypot(q.a.x-p.x,-q.a.y-p.z)-(q.sala==='tronos'?1.9:.2));if(x<d&&q.sala===SALA_DE(p.x,-p.z)){d=x;m=q}}return m?.id??null},
   destruir(){vivo=false;for(const q of L)q.luz.libera();grupo.removeFromParent();cerco?.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});cerco?.removeFromParent();for(const m of sueltos){m.material.map.dispose();m.material.dispose();m.geometry.dispose();m.removeFromParent()}pmrem?.dispose()}}

@@ -60,7 +60,9 @@ export function dentro45({u,m,sala,gesto,comenzar,mochila,noticia,persistir,sali
  /** {titulo,fn} para la acción de la tecla E, o null. */
  return ()=>{
   const o=personas.objeto(),cerca=D.piezas?.cerca(p,1.5)
-  if(cerca&&(!o||o.tipo==='asiento')){const q=pieza(cerca);return {titulo:q.nombre,fn:()=>abrirRueda({titulo:q.nombre,detalle:nombreSala(D.M.nom,p.x,p.z,p.planta),opciones:[{texto:'Contemplar',icono:'ojo',fn(){const c=D.piezas.lista.find(x=>x.id===cerca);if(c)mirarA(c.a.x,c.a.y);gesto('mirar_arriba')}},{texto:'Santiguarse',icono:'mano',fn:()=>gesto('santiguarse')},{texto:'Ficha de la pieza',icono:'editar',fn:()=>verPieza(cerca)}]})}}
+  // Con un visitante al lado manda lo que se mira: si es la pieza, la pieza
+  const mirada=cerca&&(q=>q&&Math.sin(p.giro)*(q.a.x-p.x)+Math.cos(p.giro)*(-q.a.y-p.z)>.72*Math.hypot(q.a.x-p.x,-q.a.y-p.z))(D.piezas.lista.find(q=>q.id===cerca))
+  if(cerca&&(!o||o.tipo==='asiento'||o.tipo==='persona'&&mirada)){const q=pieza(cerca);return {titulo:q.nombre,fn:()=>abrirRueda({titulo:q.nombre,detalle:nombreSala(D.M.nom,p.x,p.z,p.planta),opciones:[{texto:'Contemplar',icono:'ojo',fn(){const c=D.piezas.lista.find(x=>x.id===cerca);if(c)mirarA(c.a.x,c.a.y);gesto('mirar_arriba')}},{texto:'Santiguarse',icono:'mano',fn:()=>gesto('santiguarse')},{texto:'Ficha de la pieza',icono:'editar',fn:()=>verPieza(cerca)}]})}}
   if(!o)return null
   if(o.tipo==='persona')return {titulo:nombre(o.h)+(o.h.act?.n?' · '+o.h.act.n:''),fn:()=>persona(o.h)}
   if(o.tipo==='punto'){const q=o.q;if(q.id==='salir')return {titulo:q.n,fn:salir};return {titulo:q.op.length===1?q.op[0][0]:q.n,fn(){if(q.m)mirarA(...q.m);if(q.op.length===1)return haz(q.op[0][1])
