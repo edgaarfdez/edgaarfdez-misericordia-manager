@@ -1,3 +1,4 @@
+import {economico} from './economico.mjs'
 // Material físico único del territorio: 16 superficies en una sola matriz de texturas, vidrio con interior,
 // desgaste, humedad y charcos. Un solo programa evita cambios de estado entre edificios, calles y puente.
 import * as T from 'three'
@@ -176,6 +177,11 @@ let comun
 // Los lotes de edificios comparten una única instancia: cero cambios de material entre manzanas.
 export function compartido38(){if(!comun){comun=material38();comun.userData.compartido=true}return comun}
 export function material38(opciones={}){
+ if(economico){
+  const m=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,...opciones})
+  m.name='territorioCPU';m.userData.g38=true
+  return m
+ }
  const m=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:1,metalness:0,...opciones})
  m.name='territorio38'
  m.userData.g38=true;m.userData.territorio38=true

@@ -1,3 +1,4 @@
+import {economico} from './economico.mjs'
 // Ría: agua con absorción por profundidad, oleaje de viento con rachas, reflejo real de la orilla y del cielo,
 // brillo solar y de faroles por el mismo modelo físico que el resto, y fango y arena al bajar la marea.
 import * as T from 'three'
@@ -7,7 +8,7 @@ import {reflejo} from '../espejo3610.js'
 U.mar38={value:-3.8};U.ondas38={value:null}
 export function hornearOndas(renderer){
  if(U.ondas38.value)return
- const n=512,t=new T.WebGLRenderTarget(n,n,{depthBuffer:false,type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping,anisotropy:8})
+ const n=economico?96:512,t=new T.WebGLRenderTarget(n,n,{depthBuffer:false,type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping,anisotropy:8})
  const m=new T.ShaderMaterial({depthTest:false,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`varying vec2 v;
   float h(float n){return fract(sin(n*91.3458)*47453.5453);}
   void main(){vec2 a=vec2(0.),b=vec2(0.);

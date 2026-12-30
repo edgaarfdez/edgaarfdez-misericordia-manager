@@ -1,3 +1,4 @@
+import {economico} from './economico.mjs'
 // Motor gráfico 0.38: une cielo, sombras, texturas, mapas, clima y postproceso, y aplica los perfiles de calidad.
 import * as T from 'three'
 import {U,calidad} from './comun.js'
@@ -96,7 +97,8 @@ export function motor(renderer,scene,{suelo}){
    U[l===cerca?'cascada1_38':'cascada2_38'].value=z
   }
   U.penumbra38.value=calidad.sombras>1?1:.6
-  hornearTexturas(renderer,calidad.texturas)
+  // El agua mantiene los mapas neutros de comun.js. El resto usa el color de cada vértice.
+  if(!economico)hornearTexturas(renderer,calidad.texturas)
   recompilar();recompilarAgua();arbolado.recompilar();scene.traverse(o=>{for(const m of [].concat(o.material??[]))if(m.userData?.g38&&!m.userData.territorio38&&m.defines?.GRAFICO38!=null){m.defines.FAROLES38=Math.min(2,calidadLuz.faroles);m.defines.MUESTRAS38=Math.min(8,calidadLuz.muestras);m.needsUpdate=true}})
   sucias=vacias=true
   return ajustes
@@ -107,9 +109,10 @@ export function motor(renderer,scene,{suelo}){
   cielo.actualizar(menu||!j?MENU:j,menu?0:min??0,dt,reducido)
   // Lo recién llegado se prepara antes de dibujarse por primera vez: si no, cada persona compilaba dos juegos de programas (sin y con la luz de la villa)
   let censo=scene.children.length;for(const g of scene.children){censo+=g.children.length;if(g.name==='Exploracion41')for(const h of g.children)censo+=h.children.length}
-  if(ahora-ultimoEquipo>600||censo!==hijos){equiparEscena(scene);ordenar(scene);ultimoEquipo=ahora;hijos=censo}
+  if(ahora-ultimoEquipo>600||censo!==hijos){if(!economico)equiparEscena(scene);ordenar(scene);ultimoEquipo=ahora;hijos=censo}
   if(actualizarFaroles(ahora))sucias=sucias||false
-  const cambio=cielo.entorno(ahora),est=menu||!j?1:j.estacion??1
+  if(economico)hemi.intensity=.23+1.65*(1-estado.noche)
+  const cambio=!economico&&cielo.entorno(ahora),est=menu||!j?1:j.estacion??1
   U.estacion38.value.fromArray(TINTE[est]);U.vista38.value.z=reducido?0:1;arbolado.actualizar({estacion:est,v})
   // Con el tejado retirado manda la luz de la capilla: exposición de interior, sin lluvia dentro
   abierto+=((interiorAbierto?1:0)-abierto)*(reducido?1:Math.min(1,dt*4));estado.exposicion+=(.98-estado.exposicion)*abierto*.86

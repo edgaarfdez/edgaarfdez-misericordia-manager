@@ -1,7 +1,15 @@
 [
  [
-  "  const gpuName = String(\n    gl.getParameter(gpu ? gpu.UNMASKED_RENDERER_WEBGL : gl.RENDERER),\n  );\n  const software=/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(gpuName)\n  const path = recorrido29(T,routePath,transitable);\n  const car = new T.Mesh(\n    new T.BoxGeometry(1.2, 1.35, 2.4),\n",
-  "  const gpuName = String(\n    gl.getParameter(gpu ? gpu.UNMASKED_RENDERER_WEBGL : gl.RENDERER),\n  );\n  const path = recorrido29(T,routePath,transitable);\n  const car = new T.Mesh(\n    new T.BoxGeometry(1.2, 1.35, 2.4),\n"
+  "import {seleccionarCPU} from './grafico/economico.mjs'\nimport {pintarPasos} from './luz37'\nimport {espejo} from './espejo3610'\nimport {adaptarCapilla} from './interior33'\n",
+  "import {pintarPasos} from './luz37'\nimport {espejo} from './espejo3610'\nimport {adaptarCapilla} from './interior33'\n"
+ ],
+ [
+  "    alpha: false,\n    powerPreference: \"high-performance\",\n  });\n  const gl = renderer.getContext(),\n    gpu = gl.getExtension(\"WEBGL_debug_renderer_info\");\n  const gpuName = String(\n    gl.getParameter(gpu ? gpu.UNMASKED_RENDERER_WEBGL : gl.RENDERER),\n  );\n  const software=seleccionarCPU(gpuName,prefs.q)\n  instalarTramos(renderer);\n  renderer.debug.checkShaderErrors = MEDIDA39;   // la comprobación obliga a esperar a cada programa: solo en pruebas\n  const scene = new T.Scene(),\n",
+  "    alpha: false,\n    powerPreference: \"high-performance\",\n  });\n  instalarTramos(renderer);\n  renderer.debug.checkShaderErrors = MEDIDA39;   // la comprobación obliga a esperar a cada programa: solo en pruebas\n  const scene = new T.Scene(),\n"
+ ],
+ [
+  "    summary = \"\",\n    travel = null,\n    epoch = 0;\n  const path = recorrido29(T,routePath,transitable);\n  const car = new T.Mesh(\n    new T.BoxGeometry(1.2, 1.35, 2.4),\n",
+  "    summary = \"\",\n    travel = null,\n    epoch = 0;\n  const gl = renderer.getContext(),\n    gpu = gl.getExtension(\"WEBGL_debug_renderer_info\");\n  const gpuName = String(\n    gl.getParameter(gpu ? gpu.UNMASKED_RENDERER_WEBGL : gl.RENDERER),\n  );\n  const path = recorrido29(T,routePath,transitable);\n  const car = new T.Mesh(\n    new T.BoxGeometry(1.2, 1.35, 2.4),\n"
  ],
  [
   "    cortar: () => [groups.base, groups.shell],   // los muros del interior cuelgan de la envolvente\n    mostrar: () => [],                           // el interior lo enciende interior33.js\n  });\n  const sincronizarCapilla=adaptarCapilla(scene,groups,capillaY,software?null:renderer,wake,camera,{ensayar,armar:()=>software?[]:armar(roofs,'capilla',{tapas:()=>[groups.cubierta],cortadas:()=>[groups.base,groups.shell]},ensayar,{a:now.a,elev:Math.max(.22,now.elev)})})\n  let humanosPedidos=false,capillaPedida=false,sombraTejado=false,ultimaSombraTejado=0\n  let consecutive = false,\n    raf = 0,\n",

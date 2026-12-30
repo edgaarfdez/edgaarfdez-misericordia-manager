@@ -1,3 +1,4 @@
+import {seleccionarCPU} from './grafico/economico.mjs'
 import {pintarPasos} from './luz37'
 import {espejo} from './espejo3610'
 import {adaptarCapilla} from './interior33'
@@ -52,6 +53,12 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     alpha: false,
     powerPreference: "high-performance",
   });
+  const gl = renderer.getContext(),
+    gpu = gl.getExtension("WEBGL_debug_renderer_info");
+  const gpuName = String(
+    gl.getParameter(gpu ? gpu.UNMASKED_RENDERER_WEBGL : gl.RENDERER),
+  );
+  const software=seleccionarCPU(gpuName,prefs.q)
   instalarTramos(renderer);
   renderer.debug.checkShaderErrors = MEDIDA39;   // la comprobación obliga a esperar a cada programa: solo en pruebas
   const scene = new T.Scene(),
@@ -74,12 +81,6 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     summary = "",
     travel = null,
     epoch = 0;
-  const gl = renderer.getContext(),
-    gpu = gl.getExtension("WEBGL_debug_renderer_info");
-  const gpuName = String(
-    gl.getParameter(gpu ? gpu.UNMASKED_RENDERER_WEBGL : gl.RENDERER),
-  );
-  const software=/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(gpuName)
   const path = recorrido29(T,routePath,transitable);
   const car = new T.Mesh(
     new T.BoxGeometry(1.2, 1.35, 2.4),

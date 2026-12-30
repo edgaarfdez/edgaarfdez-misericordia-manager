@@ -1,3 +1,4 @@
+import {economico} from './economico.mjs'
 // Asigna a cada triángulo del territorio su material físico, sin cambiar posición, normal ni color.
 // El color documentado de cada fachada sigue mandando: aquí solo se decide de qué está hecha la superficie.
 import * as T from 'three'
@@ -93,6 +94,14 @@ const azar=n=>{n=Math.imul(n^n>>>15,2246822519);n=Math.imul(n^n>>>13,3266489917)
 const huella=id=>{let h=2166136261;for(const c of String(id??''))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 // Genera acabado35 (turnos y esquinas de vano, ya existente), capa38 y uv38 en metros sobre la propia superficie.
 export function vestir(g,{contexto='edificio',id,giro}={}){
+ if(economico){
+  // Conservar el contrato de los lotes y los sectores, sin clasificar materiales que no se van a muestrear.
+  const n=g.attributes.position.count
+  g.setAttribute('acabado35',new T.BufferAttribute(new Uint8Array(2*n),2))
+  g.setAttribute('capa38',new T.BufferAttribute(new Uint8Array(4*n),4))
+  g.setAttribute('uv38',new T.BufferAttribute(new Float32Array(2*n),2))
+  return g
+ }
  superficieLote(g)
  const p=g.attributes.position.array,n=g.attributes.normal.array,c=g.attributes.color.array,q=g.attributes.acabado35.array
  const total=g.attributes.position.count,capa=new Uint8Array(total*4),uv=new Float32Array(total*2)

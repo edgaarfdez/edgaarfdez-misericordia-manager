@@ -20,6 +20,9 @@ export function libre({reducido=()=>false,bancos=[],vida,grupo,puntos,capilla,ui
  instalar(estado())
  const portal=puerta();grupo.add(portal.g);portal.g.visible=false
  const velo=document.createElement('div');velo.style='position:fixed;inset:0;background:#161c20;pointer-events:none;opacity:0;z-index:45';ui.append(velo)
+ // Marcas locales del documento. Nunca se escriben en la partida.
+ let primeraAccion,peticionCapilla,entradaCapilla
+ const segundos=ms=>(ms/1000).toFixed(1).replace('.',',')+' s'
  let carga=0,dentro=null,cerca=null,t=0,cambio=null,abriendo=false,activo=false
  const fechaCorta=new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',timeZone:'UTC'})
  const guiaPie=guia(red,pos,noticia,l=>{m.parada=l.id;noticia('Llegada · '+l.nombre+' · E para interactuar')},()=>trafico.autos)
@@ -42,6 +45,7 @@ export function libre({reducido=()=>false,bancos=[],vida,grupo,puntos,capilla,ui
    else if(l.uso==='privado')gesto('llamar_puerta')
    return noticia(motivo)
   }
+  if(l.uso==='capilla'&&!restaurar)peticionCapilla=performance.now()
   if(l.uso==='capilla'&&!capilla.listo){
    abriendo=true;noticia('Preparando la capilla…')
    const id=++carga
@@ -71,7 +75,7 @@ export function libre({reducido=()=>false,bancos=[],vida,grupo,puntos,capilla,ui
   transicion(()=>{dentro.destruir();dentro=null;m.interior=m.pos=null;persistir()})
  }
  function cancelarEntrada(){
-  carga++;abriendo=false
+  peticionCapilla=undefined;carga++;abriendo=false
   if(m.interior){m.interior=m.pos=null;persistir()}
   noticia('Entrada cancelada')
  }
@@ -182,6 +186,8 @@ export function libre({reducido=()=>false,bancos=[],vida,grupo,puntos,capilla,ui
    }
   })
   boton('Guardar partida',()=>{cerrar();persistir()})
+  if(primeraAccion!=null)texto('Desde la apertura hasta la primera acción · '+segundos(primeraAccion))
+  if(entradaCapilla!=null)texto('Capilla · de pulsar E al primer dibujo · '+segundos(entradaCapilla))
   boton('Reloj ×'+estado().ciudad.vel+' · cambiar',()=>{const c=estado().ciudad;c.vel=({0:1,1:4,4:12,12:1})[c.vel];resumen()})
   texto('WASD · caminar   /   Mayús · correr   /   E · interactuar   /   Q · salir   /   V · gestión')
   for(const [,s] of u.historial.slice(-3).reverse())texto(s)
@@ -361,6 +367,7 @@ export function libre({reducido=()=>false,bancos=[],vida,grupo,puntos,capilla,ui
   }
   portal.hoja.rotation.y=-1.42*Math.min(1,t*3,(1-t)*3)
   cerca=buscar()
+  if(cerca)primeraAccion??=performance.now()
   if(cerca){accion.hidden=false;const texto='E · '+cerca.titulo;if(accion.textContent!==texto)accion.textContent=texto}
   return !!cerca
  }
@@ -399,6 +406,14 @@ export function libre({reducido=()=>false,bancos=[],vida,grupo,puntos,capilla,ui
    if(k==='KeyQ'&&dentro){salir();return true}return false},
   activar(){activo=true;const l=porId(m.interior);if(l&&!dentro)entrar(l,true);if(!l)m.interior=m.pos=null},
   ocultar(){guiaPie.parar();cerrar();carga++;abriendo=false;activo=false;portal.g.visible=false;cambio=null;t=0;velo.style.opacity=0;dentro?.destruir();dentro=null;cerca=null},
-  pintar(renderer,jugador,dt,aspect){if(dentro&&jugador){const j=reloj();dentro.pintar(renderer,jugador,dt,aspect,j,!acceso(dentro.l,j,u),Math.min(1,t*3,(1-t)*3));return true}return false}
+  pintar(renderer,jugador,dt,aspect){
+   if(!dentro||!jugador)return false
+   const j=reloj()
+   dentro.pintar(renderer,jugador,dt,aspect,j,!acceso(dentro.l,j,u),Math.min(1,t*3,(1-t)*3))
+   if(dentro.l.uso==='capilla'&&peticionCapilla!=null){
+    entradaCapilla=performance.now()-peticionCapilla;peticionCapilla=undefined
+   }
+   return true
+  }
  }
 }
