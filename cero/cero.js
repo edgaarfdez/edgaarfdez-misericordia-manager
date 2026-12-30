@@ -3,7 +3,8 @@ import * as T from 'three'
 import {suelo44,terraza44,bordillos44,muelle44,verde44} from './muelle44.js'
 import {enrasado44} from './pavimentos44.js'
 import {marcas44} from './marcas44.js'
-import {calles44,verdeCalles44} from './calles44.js'
+import {cierres44} from './cierres44.js'
+import {calles44,tabicas44,verdeCalles44} from './calles44.js'
 import {giro40} from '../real/aceras40.js'
 import {sanFrancisco44,verdeSF44} from './sanfrancisco44.js'
 export function* ceroPorPasos(batch,porCajas){
@@ -14,6 +15,8 @@ export function* ceroPorPasos(batch,porCajas){
  yield* lote('Cero_bordillos',bordillos44,30,{sombra:false,contexto:'real'})
  yield* lote('Cero_muelle_mobiliario',muelle44,26)
  yield* lote('Cero_suelo_calles',enrasado44,30,{sombra:false,contexto:'real',giro:giro40})
+ yield* lote('Cero_cierres',cierres44,30)
+ yield* lote('Cero_tabicas',tabicas44,60,{sombra:false,contexto:'real'})
  yield* lote('Cero_suelo_marcas',marcas44,40,{sombra:false,contexto:'real'})
  yield* lote('Cero_San_Francisco',sanFrancisco44,24)
  yield* lote('Cero_calles_mobiliario',calles44,26)

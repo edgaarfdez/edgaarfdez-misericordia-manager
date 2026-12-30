@@ -1,7 +1,7 @@
 // Mobiliario de las calles rehechas (0.44). Avenida de Cervantes: posiciones trianguladas en Street View (ago 2026, solo consulta) y
 // ortofoto PNOA. Certeza A en su existencia y tipo; B en la posición (±0,5 m).
 import {caja,prisma} from '../real/kit40.js'
-import {parasol40,mesa40} from '../real/praza40.js'
+import {parasol40,mesa40,cota40,PLAZA,X1} from '../real/praza40.js'
 import {barrotes,viga} from '../mise41/taller41.js'
 import {anotarCopa} from '../grafico/copas.mjs'
 import ciudad from '../city.json'
@@ -20,5 +20,14 @@ export function calles44(b){
  {const [A,B]=BANCO,a=Math.atan2(B[1]-A[1],B[0]-A[0]),n=5;for(let i=0;i<n;i++){const t=(i+.5)/n,x=A[0]+(B[0]-A[0])*t,z=A[1]+(B[1]-A[1])*t,y=acera44(x,z);caja(b,x,y-.05,z,.12,.38,.42,0x4c3126,a);}
   const P=([x,z])=>[x,acera44(x,z)+.4,z];for(const d of [-.2,0,.2])viga(b,...[A,B].map(P).map(([x,y,z])=>[x-Math.sin(a)*d,y,z+Math.cos(a)*d]),.17,.09,0x5a3a2a)}
  barrotes(b,VERJA,{h:1.02,sep:.13,paso:1.9,k:0x23272a})
+}
+// Praza Maior: tabicas entre el enlosado de la plaza y las calles que la rodean, también donde la calle queda más alta.
+// Había rendijas por las que se veía el cielo.
+export function tabicas44(b){
+ const [x0,x1,z0,z1]=PLAZA,B=[[[x1,z0],[x1,z1],[-.06,0]],[[x0,z1],[x0,z0],[.06,0]],[[x1,z1],[x0,z1],[0,-.06]],[[x0,z0],[x1,z0],[0,.06]],[[X1,559.2],[X1,586.9],[-.06,0],1]]
+ for(const [a,c,d,dentro] of B){const L=Math.hypot(c[0]-a[0],c[1]-a[1]),n=Math.ceil(L/.8),g=dentro?2.4:.3,q=i=>{const x=a[0]+(c[0]-a[0])*i/n,z=a[1]+(c[1]-a[1])*i/n,p=cota40(x+d[0],z+d[1]),s=dentro?cota40(x-d[0],z-d[1]):acera44(x-d[0],z-d[1]);return [x,z,Math.max(p,s)-.004,Math.min(p,s)-.35]}
+  for(let i=0;i<n;i++){const u=q(i),v=q(i+1);if(!(Math.abs(u[2]-u[3])<1.6))continue
+   for(const e of [-1,1]){const P=(p,h)=>[p[0]+d[0]*g*e,p[h],p[1]+d[1]*g*e];e<0?b.quad(P(u,3),P(v,3),P(v,2),P(u,2),0xa9a59c):b.quad(P(v,3),P(u,3),P(u,2),P(v,2),0xa9a59c)}
+   b.quad([u[0]+d[0]*g,u[2],u[1]+d[1]*g],[v[0]+d[0]*g,v[2],v[1]+d[1]*g],[v[0]-d[0]*g,v[2],v[1]-d[1]*g],[u[0]-d[0]*g,u[2],u[1]-d[1]*g],0xb4b0a7)}}
 }
 export function verdeCalles44(){for(const [x,z,w] of MACETEROS){const y=acera44(x,z);for(const t of [-.3,.3])anotarCopa(x+t*w,y+.86,z,.42,.36,.42,0x4d7040,0)}}

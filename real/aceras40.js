@@ -61,7 +61,8 @@ export function aceras40(b,bor=b,asiento=()=>0){
   for(let i=0;i<n-1;i++){
    if(sinBordillo44((v[i*3]+v[i*3+3])/2000,(v[i*3+1]+v[i*3+4])/2000))continue   // 0.44: pavimento enrasado
    // 0.44: entre calzada y aparcamiento no hay bordillo
-   {const x=(v[i*3]+v[i*3+3])/2000+(N[i][0]+N[i+1][0])*.3,z=(v[i*3+1]+v[i*3+4])/2000+(N[i][1]+N[i+1][1])*.3;if(superficie(x,z)==='parking'&&superficie(x+N[i][0]*.8,z+N[i][1]*.8)==='parking'){bor.quad(P(i,-.32,61,.004),P(i,.5,61,.004),P(i+1,.5,61,.004),P(i+1,-.32,61,.004),0x898983);continue}}
+   {const x=(v[i*3]+v[i*3+3])/2000,z=(v[i*3+1]+v[i*3+4])/2000,nx=(N[i][0]+N[i+1][0])/2,nz=(N[i][1]+N[i+1][1])/2,S=[-.6,.6].map(d=>superficie(x+nx*d,z+nz*d))
+    if(S.includes('parking')&&S.every(q=>q==='parking'||q==='asfalto')){bor.quad(P(i,-.32,61,.004),P(i,.5,61,.004),P(i+1,.5,61,.004),P(i+1,-.32,61,.004),0x898983);continue}}
    const j=i+1,h=v[i*3+2],g=v[j*3+2],k=BORDILLO[(v[i*3]*7+v[i*3+1]*13>>9)%3+0]??BORDILLO[0]
    bor.quad(P(i,.02,h),P(i,.152,h),P(j,.152,g),P(j,.02,g),k)
    bor.quad(P(i,0,h-18),P(i,.02,h),P(j,.02,g),P(j,0,g-18),k)

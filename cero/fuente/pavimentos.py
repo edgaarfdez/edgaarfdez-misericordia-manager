@@ -44,7 +44,7 @@ Z.append(dict(id='isleta-pintada',m='asfalto',h=0,c=1,t=tri(isl)))
 # --- Parque infantil tras San Francisco: suelo de caucho en tres tonos (ortofoto PNOA)
 par=Polygon([(154.9,637.6),(156.6,635.3),(163.8,633.6),(166.9,635.6),(173.0,650.2),(170.8,654.6),(163.0,656.2),(159.0,655.4)])
 a=Polygon([(150,630),(170,630),(168,640),(161,645.5),(155,646)]);c=Point(163.4,646.8).buffer(2.9)
-zona('parque-azul',par.intersection(a).difference(c),'caucho_azul',.03);zona('parque-gris',par.intersection(c),'caucho_gris',.03);zona('parque-rojo',par.difference(a).difference(c),'caucho_rojo',.03)
+zona('parque-azul',par.intersection(a).difference(c),'caucho_azul',.05);zona('parque-gris',par.intersection(c),'caucho_gris',.05);zona('parque-rojo',par.difference(a).difference(c),'caucho_rojo',.05)
 # --- Arranque norte del Puente de la Misericordia: la acera oeste adoquinada se estrecha hasta el pretil en vez de cortarse a escuadra
 borde=[(-60.95,299.1),(-61.35,300.6),(-62.0,302.6),(-62.75,304.6),(-63.1,305.6)]
 zona('puente-norte',Polygon([(-62.7,299.1),*borde,(-63.5,305.6),(-62.62,302.0)]),'adoquin_ribera',.006);cantos.append([list(p) for p in borde])
