@@ -7,6 +7,8 @@ import catastro from './catastro39.json'
 const claro=0xe6e3da,forja=0x32363c,zinc=0x8b9194,granito=0xb3a38b,pizarra=0x5b5f62,aluminio=0x9aa0a2
 // Pizarra gris neutra contrastada con la ortofoto PNOA: la villa no tiene cubiertas azuladas.
 export const PIZARRAS=[0x64686b,0x6b6f72,0x5e6265,0x707476]
+const PERFIL_V=[0x5a3d28,0x2f4a3a,0x5d2326,0x23282c,0xd5d1c4,0x6e4a2c],PERFIL_N=[0x23282c,0xb9bdbf,0xe0ded6,0x4a4d50,0x5a3d28,0x8f9496]
+const BANDA=[0x36485a,0x5d2326,0x2e4b3c,0x7a6a4a,0xd9d3c3,0x3d3a36,0x8a8272],TOLDO=[[0xe9e4d6,0xe9e4d6],[0x2f4f3f,0xe9e4d6],[0x7a2f2b,0xe6dfcf],[0x7a2f2b,0x7a2f2b],[0x34465a,0x34465a],[0xc9b78f,0xe9e4d6]]
 const VIDRIO=[0x344651,0x556b77,0x45535d,0x40515f],GALERIA=0x526879,TIENDA=0x344954
 export const ano=id=>catastro[id]?.[1]??1930
 export const tradicional=id=>ano(id)<1950
@@ -209,20 +211,32 @@ export function detallada(b,id,n,j,g,q,filas,base){
   if(viejo)for(const z of [.25,ht-.35])C(l-w/2,l+w/2,e+z,e+z+.13,p,p+.03,tono(col,.9),'ab')
  }
  function escaparate(l,w,e,ht,entra,modulo,r){
-  const p=-.24,x0=l-w/2,x1=l+w/2,perfil=viejo&&!q.pb?madera:q.k===0xf1efe8?aluminio:madera,z=.36
+  // 0.44: cada local lleva su carpintería, dintel, zócalo y, algunos, toldo o persiana bajada. Reparto fijo por local; provisional
+  // donde no hay foto (la composición de la fachada no cambia).
+  const s0=Number(id)%9973||7,az=n=>azar(s0+n*3.7,l+n,w,n),propio=az(1)<.5
+  const base0=viejo&&!q.pb?madera:q.k===0xf1efe8?aluminio:madera,perfil=propio?(viejo?PERFIL_V:PERFIL_N)[az(2)*6|0]:base0
+  const p=-.24,x0=l-w/2,x1=l+w/2,z=[.2,.36,.36,.5][az(3)*4|0],zk=[0x55585a,0x8f877a,0x46382c,0x6d6a64,perfil][az(4)*5|0],dintel=az(5)
   vanoLibre(l,w,e,ht);J(x0,x1,e,e+ht,0,p-.02,cerco?marco:tono(color(e+1),.95),granito)
   if(cerco)recerco(l,w,e,ht,.15,0,false)
   const d=entra?Math.min(1.05,w*.45):0,a=x0+d
-  C(a,x1,e,e+z,p,p+.09,cerco?marco:0x55585a,'ai')
+  C(a,x1,e,e+z,p,p+.09,cerco&&az(6)<.4?marco:zk,'ai')
   const m=Math.max(1,Math.round((x1-a)/1.25)),yt=e+ht-.44
   for(let i=0;i<m;i++)R(a+(x1-a)*i/m,a+(x1-a)*(i+1)/m,e+z,yt,p,TIENDA)
-  R(x0,x1,yt,e+ht,p,0x2b3135)
+  if(dintel<.36)for(let i=0;i<m;i++)R(a+(x1-a)*i/m,a+(x1-a)*(i+1)/m,yt,e+ht,p,TIENDA)
+  if(dintel>=.36||d)R(x0,dintel<.36?a:x1,yt,e+ht,p,dintel<.36||dintel>.8?0x2b3135:BANDA[az(7)*BANDA.length|0])
   for(let i=0;i<=m;i++){const x=a+(x1-a-.05)*i/m;C(x,x+.05,e+z,e+ht,p,p+.06,perfil,'id')}
   C(x0,x1,yt-.03,yt+.03,p,p+.07,perfil,'ab');C(x0,x1,e+ht-.05,e+ht,p,p+.06,perfil,'b')
   if(entra){
    R(x0,a,e,yt,p-.01,0x303a3e);C(x0,x0+.07,e,yt,p,p+.05,perfil,'d');C(a-.07,a,e,yt,p,p+.05,perfil,'i');C(x0,a,e,e+.12,p,p+.04,perfil,'a')
    C(a-.17,a-.14,e+.85,e+1.3,p+.05,p+.09,0xb9bdbf)
    umbral(b,(l,y,d,w,hh,D,col)=>C(l-w/2,l+w/2,y,y+hh,d-D/2,d+D/2,col,'ida'),pt,F,(x0+a)/2,d,e,id,granito)
+  }
+  if(!entra&&az(8)<.13){                                   // persiana metálica bajada
+   R(x0+.03,x1-.03,e+.02,yt,p+.075,0xa6a9a8);for(let i=1;i<9;i++)C(x0+.03,x1-.03,e+(yt-e)*i/9-.012,e+(yt-e)*i/9+.012,p+.075,p+.095,0x8d9090,'b')
+  }else if(az(9)<.2&&ht>2.25&&w>1.7){                      // toldo de lona con faldón
+   const [k0,k1]=TOLDO[az(10)*TOLDO.length|0],n=Math.max(3,Math.round((w+.2)/.42)),Y=e+ht-.02,O=.82
+   for(let i=0;i<n;i++){const u=x0-.1+(w+.2)*i/n,v=x0-.1+(w+.2)*(i+1)/n,k=i%2?k1:k0;b.quad(pt(u,Y-.34,O),pt(v,Y-.34,O),pt(v,Y,.02),pt(u,Y,.02),k);b.quad(pt(v,Y-.35,O),pt(u,Y-.35,O),pt(u,Y-.01,.02),pt(v,Y-.01,.02),tono(k,.75));R(u,v,Y-.5,Y-.34,O,k)}
+   for(const u of [x0-.1,x1+.1])b.tri(pt(u,Y,.02),pt(u,Y-.34,O),pt(u,Y-.34,.02),k0)
   }
   if(!escaparates.has(id))escaparates.set(id,[])
   const c=pt(l,e+ht+.02,.05),o=pt(l,e+ht+.02,1.05),lista=escaparates.get(id),k=Number.isFinite(b.cota)?b.cota:0

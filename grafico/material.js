@@ -142,6 +142,12 @@ const FRAG=/* glsl */`
    if(com)dentro=mix(dentro,vec3(dot(dentro,vec3(.34))),.55*(1.-noche)); // 0.42: de día la luz del local no compite con la calle
    if(com){ // escaparate: zócalo de exposición iluminado
     float vit=smoothstep(.42,.36,v.y);dentro=mix(dentro,vec3(.62,.55,.46)*(luz*.55+.04*(1.-noche)),vit*.6);
+    // 0.44: género expuesto, distinto en cada local, y tono propio de la estancia
+    float ux=v.x*dim.x/.36,cel=floor(ux),hh=(.10+.34*az38(cel*1.7+sem))*min(1.,2.4/dim.y);
+    float obj=step(v.y,hh)*step(abs(fract(ux)-.5),.2+.22*az38(cel+sem*2.3))*smoothstep(.07,.02,pxv);
+    vec3 prod=mix(vec3(.60,.22,.16),vec3(.20,.34,.46),az38(cel*3.1+sem));prod=mix(prod,vec3(.74,.68,.56),step(.5,az38(cel*5.3+sem)));
+    dentro*=mix(vec3(.80,.94,1.08),vec3(1.10,.97,.80),az38(sem+27.));
+    dentro=mix(dentro,prod*(.11*(1.-noche)+luz*.42),obj*.85);
    }else{ // visillo recogido o corrido, con pliegues
     float tipo=az38(sem+21.),abre=tipo<.34?.0:tipo<.7?.26:.52;
     float tela=smoothstep(abre-.02,abre+.02,abs(v.x-.5)*-1.+.5<abre?1.:0.);
