@@ -1,0 +1,128 @@
+id,tipo,rama y commit,ruta,formato,licencia,triángulos,estado en partida,decisión
+MM-PRO-01,protagonista,claude/assets-nueva-generacion @3cea4fb / claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,15694,Ya estaba en el juego,Se conserva sin cambios
+MM-ROP-01,conjunto de ropa,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/personas/glb/conjuntos,GLB,Propio + MakeHuman CC0,5508,ACTIVO en 0.44,Recuperado
+MM-ROP-02,conjunto de ropa,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/personas/glb/conjuntos,GLB,Propio + MakeHuman CC0,5477,ACTIVO en 0.44,Recuperado
+MM-ROP-03,conjunto de ropa,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/personas/glb/conjuntos,GLB,Propio + MakeHuman CC0,5444,ACTIVO en 0.44,Recuperado
+MM-ROP-04,conjunto de ropa,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/personas/glb/conjuntos,GLB,Propio + MakeHuman CC0,5491,ACTIVO en 0.44,Recuperado
+MM-ROP-05,conjunto de ropa,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/personas/glb/conjuntos,GLB,Propio + MakeHuman CC0,5523,ACTIVO en 0.44,Recuperado
+MM-ROP-06,conjunto de ropa,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/personas/glb/conjuntos,GLB,Propio + MakeHuman CC0,5400,ACTIVO en 0.44,Recuperado
+MM-ROP-07,conjunto de ropa,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/personas/glb/conjuntos,GLB,Propio + MakeHuman CC0,5365,ACTIVO en 0.44,Recuperado
+MM-ROP-08,conjunto de ropa,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/personas/glb/conjuntos,GLB,Propio + MakeHuman CC0,5424,ACTIVO en 0.44,Recuperado
+MM-ROP-09,conjunto de ropa,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/personas/glb/conjuntos,GLB,Propio + MakeHuman CC0,5516,ACTIVO en 0.44,Recuperado
+MM-ROP-10,conjunto de ropa,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/personas/glb/conjuntos,GLB,Propio + MakeHuman CC0,5362,ACTIVO en 0.44,Recuperado
+MM-ROP-11,conjunto de ropa,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/personas/glb/conjuntos,GLB,Propio + MakeHuman CC0,5403,No integrado,Aplazado: el juego no tiene cuerpo adolescente
+MM-ROP-12,conjunto de ropa,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/personas/glb/conjuntos,GLB,Propio + MakeHuman CC0,5402,ACTIVO en 0.44,Recuperado
+MM-CAR-01,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,8814,ACTIVO en 0.44,Recuperado
+MM-CAR-02,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,8392,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-03,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,7013,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-04,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,9354,ACTIVO en 0.44,Recuperado
+MM-CAR-05,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,7013,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-06,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,6953,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-07,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,9352,ACTIVO en 0.44,Recuperado
+MM-CAR-08,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,4313,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-09,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,8814,ACTIVO en 0.44,Recuperado
+MM-CAR-10,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,8815,ACTIVO en 0.44,Recuperado
+MM-CAR-11,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,6955,ACTIVO en 0.44,Recuperado
+MM-CAR-12,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,7015,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-13,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,11374,ACTIVO en 0.44,Recuperado
+MM-CAR-14,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,10595,ACTIVO en 0.44,Recuperado
+MM-CAR-15,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,13714,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-16,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,14495,ACTIVO en 0.44,Recuperado
+MM-CAR-17,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,12515,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-18,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,12874,ACTIVO en 0.44,Recuperado
+MM-CAR-19,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,9394,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-20,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,12516,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-21,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,10594,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-22,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,12514,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-23,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,11375,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-24,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,12874,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-25,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,6950,ACTIVO en 0.44,Recuperado
+MM-CAR-26,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,8810,ACTIVO en 0.44,Recuperado
+MM-CAR-27,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,4310,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-28,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,9351,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-29,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,6950,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-30,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,9757,ACTIVO en 0.44,Recuperado
+MM-CAR-31,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,10597,ACTIVO en 0.44,Recuperado
+MM-CAR-32,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,12516,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-33,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,9757,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-34,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,9397,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-35,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,8420,No integrado,Aplazado: el juego no tiene cuerpo adolescente
+MM-CAR-36,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,9380,No integrado,Aplazado: el juego no tiene cuerpo adolescente
+MM-CAR-37,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,12860,No integrado,Aplazado: el juego no tiene cuerpo adolescente
+MM-CAR-38,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,9352,ACTIVO en 0.44,Recuperado
+MM-CAR-39,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,8391,No integrado,Reserva: válido; se limita a 16 caras por memoria
+MM-CAR-40,rostro,claude/assets/viveiro-humano @18fb2cc,personajes/02-viveiro-humano/modelos,GLB,Propio + MakeHuman CC0,11332,ACTIVO en 0.44,Recuperado
+MM-URB-TAPA_REGISTRO_RED,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,1720,ACTIVO en 0.44: 136 colocadas,Recuperado (certeza C)
+MM-URB-TAPA_REGISTRO_CUAD,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,1028,ACTIVO en 0.44: 94 colocadas,Recuperado (certeza C)
+MM-URB-TAPA_ACOMETIDA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,104,ACTIVO en 0.44: 544 colocadas,Recuperado (certeza C)
+MM-URB-SUMIDERO_REJA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,300,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-SUMIDERO_BUZON,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,380,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-CANALETA_1M,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,444,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-BORDILLO_1M,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,20,No integrado,Descartado: los bordillos medidos son mejores
+MM-URB-BORDILLO_CURVO,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,144,No integrado,Descartado: los bordillos medidos son mejores
+MM-URB-BORDILLO_REBAJE,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,12,No integrado,Descartado: los bordillos medidos son mejores
+MM-URB-RIGOLA_1M,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,16,No integrado,Descartado: sin referencia
+MM-URB-ALCORQUE,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,620,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-APARCABICIS,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,664,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-CANALON_1M,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,364,No integrado,Descartado: ya dibujado
+MM-URB-CANALON_ESQUINA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,104,No integrado,Descartado: ya dibujado
+MM-URB-BAJANTE_1M,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,252,No integrado,Descartado: ya dibujada
+MM-URB-BAJANTE_CODO,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,320,No integrado,Descartado: ya dibujada
+MM-URB-BAJANTE_PIE,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,568,No integrado,Descartado: ya dibujada
+MM-URB-CHIMENEA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,672,ACTIVO en 0.44: 395 colocadas,Recuperado (certeza C)
+MM-URB-SHUNT_VENTILACION,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,952,ACTIVO en 0.44: 120 colocadas,Recuperado (certeza C)
+MM-URB-CLARABOYA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,76,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-ANTENA_TV,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,1018,ACTIVO en 0.44: 344 colocadas,Recuperado (certeza C)
+MM-URB-ANTENA_PARABOLICA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,1476,No integrado,"Aplazado: cambia la fachada, necesita foto"
+MM-URB-VENTANA_2H,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,480,No integrado,Descartado: duplicaría la carpintería documentada
+MM-URB-VENTANA_GUILLOTINA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,192,No integrado,Descartado: duplicaría la carpintería documentada
+MM-URB-CONTRAVENTANA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,712,No integrado,Descartado: alteraría fachadas documentadas
+MM-URB-PERSIANA_ENROLLABLE,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,824,No integrado,Descartado: duplicaría la carpintería documentada
+MM-URB-GALERIA_MODULO,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,644,No integrado,Descartado: constructivo.js ya levanta la galería documentada de cada casa
+MM-URB-GALERIA_LATERAL,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,144,No integrado,Descartado: constructivo.js ya levanta la galería documentada de cada casa
+MM-URB-BALCON_FORJA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,3388,No integrado,Descartado: constructivo.js ya dibuja el balcón documentado
+MM-URB-BALCON_CORRIDO_1M,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,1836,No integrado,Descartado: constructivo.js ya dibuja el balcón documentado
+MM-URB-BALCON_VIDRIO,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,444,No integrado,Descartado: constructivo.js ya dibuja el balcón documentado
+MM-URB-PORTAL_MADERA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,2732,No integrado,Descartado: el portal documentado ya existe
+MM-URB-PORTAL_ALUMINIO,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,188,No integrado,Descartado: el portal documentado ya existe
+MM-URB-PUERTA_GARAJE,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,1576,No integrado,Descartado: la puerta documentada ya existe
+MM-URB-ESCAPARATE_MODULO,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,506,No integrado,Descartado: el escaparate documentado ya existe; se mejora su interior
+MM-URB-PUERTA_COMERCIO,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,180,No integrado,Descartado: la puerta documentada ya existe
+MM-URB-CIERRE_METALICO,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,884,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-TOLDO_RECTO,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,642,No integrado,"Aplazado: cambia la fachada, necesita foto"
+MM-URB-TOLDO_CAPOTA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,388,No integrado,"Aplazado: cambia la fachada, necesita foto"
+MM-URB-BANDEROLA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,496,No integrado,"Aplazado: cambia la fachada, necesita foto"
+MM-URB-ROTULO_FRONTAL,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,566,No integrado,Descartado: ya hay rótulos
+MM-URB-FAROL_PARED,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,420,ACTIVO en 0.44: 319 colocadas,Recuperado (certeza C)
+MM-URB-BUZONES,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,2844,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-PORTERO_AUTOMATICO,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,672,ACTIVO en 0.44: 667 colocadas,Recuperado (certeza C)
+MM-URB-ARMARIO_CONTADOR,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,642,ACTIVO en 0.44: 108 colocadas,Recuperado (certeza C)
+MM-URB-CAJA_CABLES,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,444,No integrado,"Aplazado: cambia la fachada, necesita foto"
+MM-URB-AIRE_ACONDICIONADO,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,1498,No integrado,"Aplazado: cambia la fachada, necesita foto"
+MM-URB-REJILLA_VENTILACION,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,128,No integrado,Aplazado: poco visible
+MM-URB-TENDEDERO,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,232,No integrado,"Aplazado: cambia la fachada, necesita foto"
+MM-URB-JARDINERA_BALCON,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,1106,ACTIVO en 0.44: 435 colocadas,Recuperado (certeza C)
+MM-URB-MACETA_GRANDE,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,1704,ACTIVO en 0.44: 31 colocadas,Recuperado (certeza C)
+MM-URB-JARDINERA_GRANITO,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,1829,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-MESA_TERRAZA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,504,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-SILLA_TERRAZA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,904,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-SOMBRILLA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,508,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-PIZARRA_MENU,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,88,ACTIVO en 0.44: 30 colocadas,Recuperado (certeza C)
+MM-URB-BARRIL_MESA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,1380,ACTIVO en 0.44: 14 colocadas,Recuperado (certeza C)
+MM-URB-MAMPARA_TERRAZA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,948,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-CARRO_COMPRA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,2144,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-CESTA_COMPRA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,1340,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-EXPOSITOR_FRUTA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,7980,ACTIVO en 0.44: 5 colocadas,Recuperado (certeza C)
+MM-URB-ESTANTERIA_SUPER,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,144,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-CAJA_COBRO,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,1256,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-PUERTA_AUTOMATICA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,512,No integrado,Descartado: la puerta documentada ya existe
+MM-URB-BANCADA_ESTACION,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,1548,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-PANEL_HORARIOS,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,348,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-POSTE_DARSENA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,426,No integrado,Aplazado: falta ubicación contrastada
+MM-URB-TOPE_DARSENA,pieza urbana,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/urbano/glb,GLB,Propio,72,No integrado,Aplazado: falta ubicación contrastada
+MM-VEH-T01/F01/M01,vehículo,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/vehiculos/glb,GLB,Propio,,Ya estaban en el juego (vehiculos43),Se conservan
+MM-VEH-B01 autobús,vehículo,claude/assets-nueva-generacion @3cea4fb,assets/nueva-generacion/vehiculos/glb,GLB,Propio,,No integrado,"Aplazado: 10,5 m frente a los 5,8 m del autobús simulado; decide Astra"
+Biblioteca de animaciones,373 clips,claude/assets/animaciones-humanas @c517291 / claude/assets/viveiro-humano @18fb2cc,personajes/*/animaciones,GLB,Propio + CMU,,71 clips en el paquete base del juego,El resto necesita lógica u objetos en mano: Astra 2
+San Juan y Magdalena v1,imagen,archivo/claude/assets/san-juan-magdalena,patrimonio/03-san-juan-magdalena,GLB,—,,No recuperado,Rechazado por Edgar
+Interior de capilla 01 (tag archivo/interiores/01-capilla-misericordia),interior,archivo/interiores/01-capilla-misericordia,interiores/capilla-misericordia,GLB/BLEND,Fotos sin licencia acreditada,,No recuperado,Superado por la fase 4 y con fotografías retiradas del repositorio público
+Túnicas (texturas y modelos retirados),vestimenta,archivo,patrimonio/03-tunicas-cofradia,GLB,Fotos sin licencia acreditada,,No recuperado,La versión sin fotografías sigue en main

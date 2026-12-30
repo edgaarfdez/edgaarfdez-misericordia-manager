@@ -124,7 +124,7 @@ const FRAG=/* glsl */`
    float mv=(r1.r-.5)*.13+(r2.b-.5)*.09;
    base*=rel*(1.+mv);
    float gris=1.-smoothstep(.0,.22,max(max(base.r,base.g),base.b)-min(min(base.r,base.g),base.b));
-   if(capa==1||capa==2||capa==12)base=mix(base,vec3(dot(base,vec3(.30,.52,.18)))*vec3(1.03,1.,.95),.38);   // 0.44: el granito de la villa es gris con un punto cálido, no ocre
+   if((capa==1||capa==2||capa==12)&&P.z>505.)base=mix(base,vec3(dot(base,vec3(.30,.52,.18)))*vec3(1.03,1.,.95),.38);   // 0.44: el granito de la villa es gris con un punto cálido, no ocre. La orilla de la Misericordia conserva su tono
    if(pared>.01&&capa!=11&&capa!=13){
     // Humedad que sube del suelo, salpicadura y churretes de lluvia
     float pie=smoothstep(1.35,.05,sobre+(r2.g-.5)*1.3)*smoothstep(-1.5,-.1,sobre+1.4);
