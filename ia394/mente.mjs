@@ -69,7 +69,9 @@ export function enlace(a,b,t,duracion){
 }
 export function conversar(n,b,t,interrumpir=false){
  const juntos=b&&b.interlocutor===n.id
- if(!juntos||interrumpir||t>=n.finCharla||t>=b.finCharla){
+ const valido=u=>Number.isFinite(u.inicioCharla)&&Number.isFinite(u.finCharla)&&
+  u.inicioCharla<=t&&t<u.finCharla&&t-u.inicioCharla<30
+ if(!juntos||interrumpir||!valido(n)||!valido(b)){
   for(const u of juntos?[n,b]:[n]){
    u.social=false;u.habla=null;u.interlocutor=null
    u.finCharla=null;u.inicioCharla=null

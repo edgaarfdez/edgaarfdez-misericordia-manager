@@ -5,7 +5,7 @@ const u={hogar:'a',relaciones:{},mundo:{}}
 test('Horario, propiedad, permiso y amistad',()=>{
  const [mi,otro]=destinos([],[{id:'a',capacidad:1},{id:'b',capacidad:2,residentes:[3]}],u)
  const j={hora:12},a=l=>acceso(l,j,u)
- assert.equal(a(mi),'');assert.ok(a(otro));u.relaciones[3]={valor:33};assert.equal(a(otro),'')
+ assert.equal(a(mi),'');assert.ok(a(otro));u.relaciones[3]={valor:33};assert.equal(a(otro),'Sin invitación')
  assert.ok(a({uso:'colegio'}));u.mundo.permiso=true;assert.equal(a({uso:'colegio'}),'')
  assert.ok(locales.length>50);for(const l of locales){assert.equal(a(l),''); assert.ok(acceso(l,{hora:2},u))}
 })

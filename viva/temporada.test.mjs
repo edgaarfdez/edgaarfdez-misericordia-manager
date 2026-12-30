@@ -63,12 +63,24 @@ test('Asistencia, entrenamiento y tareas de preparación',()=>{
 test('Desvío antes de formar, liberación y censo de vehículos',()=>{
  const trafico=circulacion35(null,60)
  const tramo=limites('completo',vias35)
- for(let i=0;i<100;i++)trafico.paso(.05,12,[],()=>true,true,{corte:true,rutaViva:'completo'})
- assert.ok(trafico.diagnostico.desviados>0)
- for(const a of trafico.autos.filter(a=>a.i<2&&!a.plaza)){
-  const z=tramo[a.i]
-  assert.ok(a.s<=z.inicio||a.s>z.fin)
+ // Desde 990fc65 el corte impide nuevas entradas y deja evacuar el
+ // interior del tramo. No borrar vehículos para vaciarlo en cinco segundos.
+ const dentro=a=>a.i<2&&a.s>tramo[a.i].inicio&&a.s<=tramo[a.i].fin
+ const iniciales=new Set(trafico.autos.filter(dentro).map(a=>a.id))
+ assert(iniciales.size>0)
+ const censo=trafico.autos.length
+ let detenidos=false
+ for(let i=0;i<7200;i++){
+  trafico.paso(.05,12,[],()=>true,true,{corte:true,rutaViva:'completo'})
+  assert.equal(trafico.autos.length+trafico.salidas,censo)
+  for(const a of trafico.autos){
+   if(dentro(a))assert(iniciales.has(a.id),'Entró en el corte V'+a.id)
+   if(a.motivo==='desvío por procesión'&&a.v<.1)detenidos=true
+  }
+  if(detenidos&&!trafico.autos.some(dentro))break
  }
+ assert(detenidos)
+ assert(!trafico.autos.some(dentro))
  const prev=trafico.diagnostico.entradas
  for(let i=0;i<600;i++)trafico.paso(.05,12,[],()=>true,true,{})
  assert.ok(trafico.diagnostico.entradas>prev);assert.equal(trafico.diagnostico.perdidos,0)
