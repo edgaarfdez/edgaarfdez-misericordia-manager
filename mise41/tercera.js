@@ -152,7 +152,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   return true
  }
  // ---- Coche ----------------------------------------------------------------------------------
- const PUERTA=[-1.25,.25],DURA=1.65,ASIENTO45=Object.assign([-.36,-.12],{y:-.02})
+ const PUERTA=[-1.25,.25],DURA=1.65,ASIENTO45=Object.assign([-.952,-.01],{y:-.02})   // asiento del conductor: los clips llevan la pelvis 0,62 m a la derecha del origen
  function subir(){
   if(A46.activa)return
   if(!coche.junto(pos)||maniobra)return
@@ -438,14 +438,14 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   dt=Math.min(.09,Math.max(0,dt))
   const pausa=document.body.classList.contains('home')
   if(modo==='si'&&!pausa){rodar45(dt*(vida()?.contexto.estado().ciudad.vel??1));mover(trans?0:dt)}
-  A46.cuadro(dt)
+  A46.cuadro(dt,conduce)
   col.preparar(pos.x,pos.z,false,vel.x*.6,vel.y*.6)
   let {fov}=colocar(dt,aspect)
   if(jugador&&conduce){
    // Mientras abre la puerta está de pie junto a ella; después va sentado y se le ve por las ventanillas
    const antes=maniobra?.sube&&maniobra.t<DURA*.88,j=jugador.grupo,sentado=!antes&&!maniobra&&jugador.tiene('copiloto');j.visible=!!antes||sentado
    if(antes){j.position.set(maniobra.x,pos.y,maniobra.z);j.rotation.y=maniobra.g;jugador.avanza(dt,false);cuerpo45=false}
-   else if(sentado){const c=coche.estado,q=coche.punto(...ASIENTO45);j.rotation.y=c.rumbo;if(!cuerpo45){cuerpo45=true;jugador.prio=0;jugador.olvidaPies();jugador.pon('copiloto',{prioridad:'forzado',fundido:0})}const P=piloto(),d=A46.enCoche(dt,jugador,{v:c.v,modo:P?.g.modo,intermitente:c.intermitente},coche),s=Math.sin(c.rumbo),k=Math.cos(c.rumbo);j.position.set(q.x+d[0]*k+d[1]*s,c.y+ASIENTO45.y,q.z-d[0]*s+d[1]*k);jugador.mira(null);jugador.avanza(dt,false)}
+   else if(sentado){const c=coche.estado,q=coche.punto(...ASIENTO45);j.rotation.y=c.rumbo;if(!cuerpo45){cuerpo45=true;jugador.prio=0;jugador.olvidaPies();jugador.pon('copiloto',{prioridad:'forzado',fundido:0})}A46.enCoche(dt,jugador,{v:c.v,modo:piloto()?.g.modo,intermitente:c.intermitente},coche);j.position.set(q.x,c.y+ASIENTO45.y,q.z);jugador.mira(null);jugador.avanza(dt,false)}
   }else if(jugador){
    if(cuerpo45){cuerpo45=false;if(!maniobra){jugador.prio=0;jugador.pon('espera',{fundido:0})}}
    const j=jugador.grupo;j.visible=!(libre<.62&&!trans)

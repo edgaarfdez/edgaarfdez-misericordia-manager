@@ -11,8 +11,9 @@ import {tareas} from '../mundo393/vida.mjs'
 import {guion,FIJAS,PORTES,BALON,VIAJE_FIN,bancoCerca} from './guion46.mjs'
 import {suma46} from './clips46.js'
 import {crearJinetes} from './jinetes46.js'
+import {crearCabina} from './coche46.js'
 import {enlace46} from './enlace46.js'
-const lim=(v,a,b)=>Math.min(b,Math.max(a,v)),suave=(k,dt)=>1-Math.exp(-k*dt),corto=a=>Math.atan2(Math.sin(a),Math.cos(a)),liso=x=>x*x*x*(x*(6*x-15)+10)
+const lim=(v,a,b)=>Math.min(b,Math.max(a,v)),suave=(k,dt)=>1-Math.exp(-k*dt),corto=a=>Math.atan2(Math.sin(a),Math.cos(a))
 const BANCOS=CAJAS.filter(c=>c[1]===0&&c[4]===.97&&(c[0]===-2.8||c[0]===.16)),PASILLO=-.45
 const v=new T.Vector3()
 export function crearAcciones({grupo,pos,vida,mundo,jugador,aviso,col,alto}){
@@ -109,14 +110,12 @@ export function crearAcciones({grupo,pos,vida,mundo,jugador,aviso,col,alto}){
   return o})()
  const atras={p:null,quien:null,async sube(m){if(atras.p||atras.trae)return;atras.trae=true;try{const p=await crea(m);atras.p=p;atras.quien=m;enlace46.ausentes.add(m.n);grupo.add(p.grupo);p.pon('pasajero_nino',{prioridad:'forzado',fundido:0});aviso(m.nombre.split(' ')[0]+' viaja detrás')}catch(e){console.warn('Pasajero:',e)}finally{atras.trae=false}},baja(){if(!atras.p)return;enlace46.ausentes.delete(atras.quien.n);atras.p.destruye();atras.p=null;atras.quien=null}}
  // ---- Dentro del coche ---------------------------------------------------------------------------
- // Cada clip de conducción se capturó desde un punto distinto: se compara la pelvis para que el cuerpo no se mueva del asiento.
- const S={de:0,a:0,t:1,clip:null,mira:0,modo:null};const pelvis=(j,c)=>{const q=j.R.clips[c]?.tracks.find(q=>q.name==='pelvis.position');return q?[q.values[0],q.values[2]]:[0,0]}
- function enCoche(dt,j,{v,modo,intermitente,aviso:ced},coche){
+ const S={clip:null,mira:0,modo:null,int:false}
+ function enCoche(dt,j,{v,modo,intermitente},coche){
   let c='copiloto';if(j.tiene('marcha_atras')){if(v<-.05)c='marcha_atras';else{if((modo!==S.modo&&['sale','carril','entra'].includes(modo))||intermitente&&!S.int)S.mira=j.R.fichas.mirar_retrovisor.duracion_s;S.int=!!intermitente;if((S.mira-=dt)>0)c='mirar_retrovisor'}}else if(!cargado)listo();S.modo=modo
-  if(S.clip!==c||j.nombre!==c){const P=pelvis(j,c),B=pelvis(j,'copiloto');S.de0=S.clip&&j.nombre===S.clip?S.v??[0,0]:null;S.a=[B[0]-P[0],B[1]-P[1]];S.t=S.de0?0:1;S.clip=c;j.pon(c,{prioridad:'forzado',fundido:S.de0?.5:0})}
-  S.t=Math.min(1,S.t+dt/.5);const k=liso(S.t),d=S.de0??S.a;S.v=[d[0]+(S.a[0]-d[0])*k,d[1]+(S.a[1]-d[1])*k]
-  if(atras.p){const q=coche.punto(.36,-.72),e=coche.estado;atras.p.grupo.position.set(q.x,e.y+.10,q.z);atras.p.grupo.rotation.y=e.rumbo;atras.p.avanza(dt,false);atras.p.grupo.visible=true}
-  return S.v}
+  if(j.nombre!==c)j.pon(c,{prioridad:'forzado',fundido:.5})
+  if(atras.p){const q=coche.punto(.37,-.545),e=coche.estado;atras.p.grupo.position.set(q.x,e.y+.10,q.z);atras.p.grupo.rotation.y=e.rumbo;atras.p.avanza(dt,false)}}
+ const cabina=crearCabina(grupo)
  const jin=crearJinetes(grupo,e=>console.warn('Jinete:',e))
  return {
   get activa(){return !!M},get tipo(){return M?.tipo??null},get estado(){return M&&{tipo:M.tipo,id:M.id??M.k??null,clip:J()?.nombre,fase:M.g?.fase??null,cola:M.cola?.length??0}},
@@ -137,7 +136,7 @@ export function crearAcciones({grupo,pos,vida,mundo,jugador,aviso,col,alto}){
    return r},
   despues(dt){const j=J();if(M?.tipo==='balon'&&j)pasoBola(dt,j)},
   get viaje(){return M?.viaje??null},
-  cuadro(dt){columpio.paso(dt);jin.cuadro();if(M&&!J())M=null},
+  cuadro(dt,dentro){cabina.cuadro(dentro);columpio.paso(dt);jin.cuadro();if(M&&!J())M=null},
   corta(){if(M){const o=M.origen;suelta();if(o)pos.copy(o)}},
-  ocultar(){this.corta();jin.ocultar();columpio.fin();atras.baja()},destruir(){this.ocultar();jin.destruir()}}
+  ocultar(){this.corta();jin.ocultar();cabina.cuadro(false);columpio.fin();atras.baja()},destruir(){this.ocultar();jin.destruir();cabina.destruir()}}
 }

@@ -122,6 +122,7 @@ export function escena35(grupo,config={},suave=null){
    api.cota=y
    base.compose(t.set(x,y,z),q,w===1&&h===1&&d===1?unidad:s.set(w,h,d))
   },
+  base,
   poner(k,c,x,y,z,w,h,d,rx=0,ry=0,rz=0){
    if(rx||ry||rz)local.compose(t.set(x,y,z),q.setFromEuler(e.set(rx,ry,rz,'YXZ')),s.set(w,h,d))
    else local.set(w,0,0,x,0,h,0,y,0,0,d,z,0,0,0,1)

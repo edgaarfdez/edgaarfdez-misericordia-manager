@@ -260,11 +260,11 @@ export function vehiculo35(api,a,j,reloj,lod,anim){
 function modeloDe45(tipo,id){if(tipo==='suv')return 'T04';if(tipo==='familiar')return 'T03';if(tipo==='utilitario')return 'T01';if(tipo==='taxi')return id%2?'T02':'T03';if(tipo==='policía')return 'T04';return typeof id!=='number'||id%3===1?'T02':id%3===0?'T01':'T03'}
 // Coche o furgoneta del paquete Nueva Generación, ajustado a las medidas que ya usa la simulación.
 function nivel43(a,lod){return lod?'c':Math.hypot(a.p.x-enlace43.x,a.p.z-enlace43.z)<enlace43.cerca?'a':'b'}
-function modelo43(flota,{poner},a,m,[ancho,alto,largo],c,tipo,lod,noche,reloj){
+function modelo43(flota,{poner,base},a,m,[ancho,alto,largo],c,tipo,lod,noche,reloj){
  const k='v43'+m+nivel43(a,lod)+'_',M=flota.medidas[m],x=ancho/M[0],y=alto/M[1],z=largo/M[2],w=ancho/2,caja=m==='F01'
  const frena=a.freno||a.atras
  poner('sombra',0,0,.022,0,ancho*1.27,1,largo*1.14)
- poner(k+'cuerpo',c,0,0,0,x,y,z)
+ if(!(a.id==='coche41'&&!lod&&enlace46.coche?.(base,x,y,z,c)))poner(k+'cuerpo',c,0,0,0,x,y,z)   // con el presidente dentro, carrocería con habitáculo
  const e=(y+z)/2,r=flota.radios[m]*e,giro=a.volante||0
  for(const n in flota.ruedas[m]){
   const p=flota.ruedas[m][n],l=p[0]>0?1:-1

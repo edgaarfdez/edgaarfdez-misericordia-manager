@@ -17,6 +17,15 @@ for(const t in CLIPS46){
 }
 const escribe=(f)=>{const j=Buffer.from(JSON.stringify({ind,fichas})),l=(4-j.length%4)%4,c=Buffer.concat([j,Buffer.alloc(l,32)]),n=Buffer.alloc(4);n.writeUInt32LE(c.length);fs.writeFileSync(f,Buffer.concat([n,c,...partes]));console.log(f,(fs.statSync(f).size/1048576).toFixed(2)+' MB')}
 escribe('acciones46/clips46.bin')
+// Coche del presidente con habitáculo: la misma berlina T02 de la flota (T01 deformada), con asientos, volante y cristal translúcido
+{const {VARIANTE}=await import('../vehiculos43/variantes.mjs'),f=VARIANTE.T02.f,c=await io.read('assets/nueva-generacion/vehiculos/glb/MM-VEH-T01_LOD1.glb');for(const n of c.getRoot().listNodes())if(/^(ANCLA_|RUEDA_|PATA)/.test(n.getName()))n.dispose()
+ await c.transform(flatten(),dedup(),join({keepNamed:false}));const {clearNodeTransform}=r('@gltf-transform/functions');for(const n of c.getRoot().listNodes())if(n.getMesh())clearNodeTransform(n)
+ const listo=new Set();for(const m of c.getRoot().listMeshes())for(const p of m.listPrimitives()){const P=p.getAttribute('POSITION'),N=p.getAttribute('NORMAL');if(listo.has(P))continue;listo.add(P);const a=[],n=[],e=2e-3;for(let i=0;i<P.getCount();i++){P.getElement(i,a);const o=f(...a),J=[0,1,2].map(k=>{const w=a.slice();w[k]+=e;return f(...w).map((v,j)=>(v-o[j])/e)});P.setElement(i,o)
+   // normal con la inversa traspuesta: cofactores del jacobiano
+   if(N&&!listo.has(N)){N.getElement(i,n);const [A,B,C]=J,x=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],q=[x(B,C),x(C,A),x(A,B)],g=[0,1,2].map(k=>q[0][k]*n[0]+q[1][k]*n[1]+q[2][k]*n[2]),h=Math.hypot(...g)||1;N.setElement(i,g.map(v=>v/h))}}
+  if(N)listo.add(N)}
+ await c.transform(join(),weld(),prune(),reorder({encoder:MeshoptEncoder}),quantize({quantizePosition:14,quantizeNormal:8}));c.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.QUANTIZE})
+ fs.writeFileSync('acciones46/coche46.bin',await io.writeBinary(c));console.log('coche46',(fs.statSync('acciones46/coche46.bin').size/1024|0)+' KB',c.getRoot().listNodes().filter(n=>n.getMesh()).length,'nodos',c.getRoot().listMaterials().map(m=>m.getName()).join(' '))}
 const d=await io.read('assets/nueva-generacion/vehiculos/glb/MM-VEH-B01_LOD1.glb');for(const n of d.getRoot().listNodes())if(/^(LUZ_|ANCLA_)/.test(n.getName()))n.dispose()
 await d.transform(flatten(),dedup(),join(),weld(),prune(),reorder({encoder:MeshoptEncoder}),quantize({quantizePosition:14,quantizeNormal:8}));d.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.QUANTIZE})
 fs.writeFileSync('acciones46/bus46.bin',await io.writeBinary(d));console.log('bus46',(fs.statSync('acciones46/bus46.bin').size/1024|0)+' KB',d.getRoot().listMeshes().length,'mallas',d.getRoot().listMaterials().map(m=>m.getName()+(m.getAlphaMode()!=='OPAQUE'?'*':'')).join(' '))
