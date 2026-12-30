@@ -38,19 +38,19 @@ const anda=(puntos,tope)=>p.evaluate(({R,tope})=>{const t=__cap.tercera;t.poner(
   o.push({a:[x,z],llega:Math.hypot(x-t.pos.x,z-t.pos.z)<.95,en:[t.pos.x,t.pos.y,t.pos.z].map(v=>+v.toFixed(2)),m:+L.toFixed(1),choques:quieto,salto:+salto.toFixed(2)})
   if(!o.at(-1).llega)break}
  return o},{R:puntos,tope})
-for(const [n,r] of Object.entries(RUTAS)){const o=R.rutas[n]=await anda(r),ok=o.length===r.length-1&&o.every(q=>q.llega);if(!ok)mal++
+for(const [n,r] of process.argv.includes("--coche")?[]:Object.entries(RUTAS)){const o=R.rutas[n]=await anda(r),ok=o.length===r.length-1&&o.every(q=>q.llega);if(!ok)mal++
  console.log(ok?'✓':'✗',n.padEnd(38),Math.round(o.reduce((s,q)=>s+q.m,0))+' m','choques',o.reduce((s,q)=>s+q.choques,0),'mayor escalón',Math.max(...o.map(q=>q.salto)),ok?'':JSON.stringify(o.at(-1)))}
-for(const [n,r] of Object.entries(MUROS)){const o=R.muros[n]=(await anda(r,160))[0],ok=!o.llega;if(!ok)mal++;console.log(ok?'✓ no se atraviesa':'✗ SE ATRAVIESA',n,JSON.stringify(o.en))}
+for(const [n,r] of process.argv.includes("--coche")?[]:Object.entries(MUROS)){const o=R.muros[n]=(await anda(r,160))[0],ok=!o.llega;if(!ok)mal++;console.log(ok?'✓ no se atraviesa':'✗ SE ATRAVIESA',n,JSON.stringify(o.en))}
 // Coche propio: sigue el eje de las vías del tráfico con dirección proporcional, 8 m/s; se anota si golpea algo que no sea otro coche
 const vias=vias35.map(v=>Array.from({length:Math.floor(v.largo/2)},(_,i)=>{const q=v.en(i*2);return [q.x,q.z]}))
-for(const [n,x,z,metros] of [['avenida del muelle → este',-20,512,260],['puente',-64,470,240],['glorieta y supermercado',120,530,220],['orilla de la Misericordia',-52,240,260]]){
+for(const [n,x,z,metros] of [['avenida → puente',-20,512,260],['puente',-64,470,240],['glorieta y supermercado',120,530,220],['orilla de la Misericordia',-52,240,260]]){
  let v=null,k=0,D=1e9;vias.forEach(w=>w.forEach(([a,b],i)=>{const d=Math.hypot(a-x,b-z);if(d<D&&i+metros/2<w.length)D=d,v=w,k=i}))
  const via=v.slice(k,k+metros/2)
  const o=R.coche[n]=await p.evaluate(({via})=>{const t=__cap.tercera,c=t.coche;t.poner({x:via[1][0]+1.5,z:via[1][1]+1.5});let i=0;do{__cap.wake();pintar(1);i++}while((__cap.city.pendiente||i<25)&&i<600)
   if(!c.aparcar({x:via[2][0],y:t.pos.y,z:via[2][1]}))return {aparca:false};const e=c.estado,V=__cap.vida;const antes=V.estorbo;V.estorbo=()=>false;/* sin tráfico: aquí solo cuenta el mapa */let golpes=0,L=0,vm=0,k=0,ux=e.x,uz=e.z,desvio=0,n=0,quieto=0;const donde=[]
-  for(;n<20*90&&k<via.length-3;n++){while(k<via.length-2&&Math.hypot(via[k][0]-e.x,via[k][1]-e.z)<6)k++
+  for(;n<20*90&&k<via.length-3;n++){if(n%10===0)t.col.preparar(e.x,e.z,true);while(k<via.length-2&&Math.hypot(via[k][0]-e.x,via[k][1]-e.z)<6)k++
    let a=Math.atan2(via[k][0]-e.x,via[k][1]-e.z)-e.rumbo;a=Math.atan2(Math.sin(a),Math.cos(a));const r=c.conducir({avance:Math.abs(e.v)<(Math.abs(a)>.35?4:8)?.8:-.1,giro:Math.max(-1,Math.min(1,-a*2)),mano:false},.05)
-   if(r?.golpe||r?.choque){golpes++;if(donde.length<4)donde.push([+e.x.toFixed(1),+e.z.toFixed(1)])}
+   if(r?.golpe||r?.choque){golpes++;if(donde.length<3){const s=Math.sin(e.rumbo),q=Math.cos(e.rumbo);donde.push({en:[+e.x.toFixed(1),+e.y.toFixed(2),+e.z.toFixed(1)],rumbo:+e.rumbo.toFixed(2),via:via[k].map(v=>+v.toFixed(1)),frente:[1.6,2.2,2.8].map(d=>[-.9,0,.9].map(l=>{const g=t.col.suelo(e.x+s*d+q*l,e.z+q*d-s*l,e.y+.4);return g===null?null:+(g-e.y).toFixed(2)})),muro:[1.6,2.2,2.8].map(d=>[-.9,0,.9].map(l=>{const X=e.x+s*d+q*l,Z=e.z+q*d-s*l,r=t.col.apartar(X,Z,e.y,.2,[.45,.8,1.2]);return +Math.hypot(r.x-X,r.z-Z).toFixed(2)}))})}}
    const d=Math.hypot(e.x-ux,e.z-uz);L+=d;quieto=d<.01?quieto+1:0;ux=e.x;uz=e.z;vm=Math.max(vm,Math.abs(e.v));let m=1e9;for(let j=Math.max(0,k-6);j<Math.min(via.length,k+4);j++)m=Math.min(m,Math.hypot(via[j][0]-e.x,via[j][1]-e.z));desvio=Math.max(desvio,m);if(quieto>60)break}
   V.estorbo=antes;return {aparca:true,llega:k>=via.length-3,m:Math.round(L),golpes,donde,vmax:+vm.toFixed(1),desvio:+desvio.toFixed(1),fin:[+e.x.toFixed(1),+e.z.toFixed(1)]}},{via})
  if(!o.llega)mal++;console.log(o.llega?'✓':'✗','coche',n,JSON.stringify(o))}
