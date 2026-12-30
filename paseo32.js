@@ -169,7 +169,8 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
   coche41:()=>estado().ciudad.coche41,
   ponerCoche41(o){coche41=o;estado().ciudad.coche41={x:+o.p.x.toFixed(3),y:+o.p.y.toFixed(3),z:+o.p.z.toFixed(3),rumbo:+o.rumbo.toFixed(3)}},
   origen41(){
-   personal.u.enCasa=false
+   const u=personal.u
+   if(u.enCasa){u.mundo.interior='c'+u.hogar;u.fraccion=0;u.enCasa=false}
    const g=estado().ciudad.tercera41,p=actor.punto
    return g&&['x','y','z','giro'].every(k=>Number.isFinite(g[k]))&&Math.hypot(g.x-p.x,g.z-p.z)<9?{...g}:{x:p.x,y:p.y,z:p.z,giro}
   },
@@ -200,6 +201,13 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
    caja?.registrar('sin ruta jugador',0,n?.id,actor.punto)
    aviso(t('Destino sin conexión segura','Destino sen conexión segura'),'bloqueado')
    return
+  }
+  if(actor.cola.length){
+   // La ruta de gestión parte del umbral. No restaurar la sala al
+   // volver a tercera persona después de desplazarse por el mapa.
+   const c=estado().ciudad
+   c.tercera41=null;c.alVolante=false
+   personal.u.mundo.interior=personal.u.mundo.pos=null
   }
   traza();espera=0
   aviso(actor.cola.length?t('En camino','En camiño'):t('Destino alcanzado','Destino acadado'),actor.cola.length?'andando':'fin')
@@ -270,8 +278,9 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
    vial.evento=event?.activa?event:null
    vial.corte=corte.cierre||vial.evento?.corte;vial.cortejo=corte.puntos;vial.rutaViva=propia?.ruta;vial.luz=j.luzVial;vial.lluvia=j.lluvia;vial.festivo=j.festivo;vial.verano=j.verano
    personal.paso(h,j,velocidad,carrera)
-   gente.paso(h,j,personal.u.enCasa?null:actor,coches,limite,vial)
-   peatonal38.length=0;if(!personal.u.enCasa)peatonal38.push(actor)
+   const enExterior=!personal.u.enCasa&&!personal.u.mundo?.interior&&!c.alVolante
+   gente.paso(h,j,enExterior?actor:null,coches,limite,vial)
+   peatonal38.length=0;if(enExterior)peatonal38.push(actor)
    for(const n of gente.gente)if(!n.dentro)peatonal38.push(n.a)
    // El coche propio también frena a los que circulan: morro, centro y cola
    if(coche41){const {p,rumbo}=coche41,s=Math.sin(rumbo),k=Math.cos(rumbo);for(const f of [-1.6,0,1.6])peatonal38.push({punto:{x:p.x+s*f,y:p.y,z:p.z+k*f}})}
@@ -299,7 +308,7 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
     continue
    }
    espera=0
-   const meta=(carrera?2.85:1.42)*(personal.u.animo==='Cansado'?.77:1)
+   const meta=carrera?2.85:1.42
    velocidad=Math.min(meta,velocidad+h*4.8)
    actor.avanzar(h*velocidad*marcha);avanzo=true
   }

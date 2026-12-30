@@ -65,7 +65,7 @@ function comercio(g,l){
  }
  return cartel
 }
-export function sala(l,capilla,estado){
+export function sala(l,capilla,estado,censo=[]){
  const casa=['casa','privado'].includes(l.uso),cap=l.uso==='capilla',lim=limites(l.uso)
  const scene=casa?estancia(null,null,s=>s):new T.Scene()
  const cam=new T.PerspectiveCamera(65,1,.045,65),p=estado.pos??={x:lim.x||0,z:lim.inicio,yaw:0,giro:Math.PI}
@@ -85,6 +85,25 @@ export function sala(l,capilla,estado){
   const a=persona(i);a.root.position.set(x,0,z);scene.add(a.root);gente.push(a)
  }
  if(!cap&&!casa){poner(3,.45,-1.23);poner(7,-1.65,1.15);poner(9,1.68,1.2)}
+ // La ocupación de capilla y vivienda procede del censo persistente.
+ // Reutilizar los modelos de interior por identidad mientras dure la visita.
+ const visitas=new Map()
+ const presentes=()=>censo.filter(n=>cap?n.dentro==='cap':casa&&(
+  n.dentro==='casa'&&'c'+n.hogar===l.id||n.dentro==='visita'&&'c'+n.acceso===l.id))
+ function actualizarVisitas(dt){
+  const lista=presentes()
+  for(const [id,a] of visitas)if(!lista.some(n=>n.id===id)){
+   scene.remove(a.root);visitas.delete(id)
+  }
+  for(const [i,n] of lista.entries()){
+   let a=visitas.get(n.id)
+   if(!a){a=persona(n.id);visitas.set(n.id,a);scene.add(a.root)}
+   const k=n.sitio36??i
+   if(cap)a.root.position.set(k%2?.79:-.79,0,1.3+Math.floor(k/2)*.94)
+   else a.root.position.set(-1.5+(i%4)*.85,0,.65-Math.floor(i/4)*2.12)
+   a.animar(dt,0,cap?Math.PI:Math.atan2(p.x-a.root.position.x,p.z-a.root.position.z),paso,false,!cap&&paso%9<1)
+  }
+ }
  let paso=0
  function pintar(renderer,jugador,dt,aspect,j,abierto,apertura){
   const a=jugador.grupo,prev=a.parent,vis=a.visible,accion=estado.actividad?.id
@@ -97,6 +116,7 @@ export function sala(l,capilla,estado){
   luz.intensity=(casa?.3:1.55)+j.luz*.8+(abierto?.45:0)
   sol.intensity=.45+j.luz*1.1
   paso+=dt
+  if(cap||casa)actualizarVisitas(dt)
   for(const [i,n] of gente.entries()){
    const t=(j.min+i*6)%14,f=Math.max(0,Math.min(1,t/3,(14-t)/3))
    n.root.visible=abierto&&(!i||f>.02)
@@ -115,8 +135,9 @@ export function sala(l,capilla,estado){
   if(d<.58)a.visible=false
   try{renderer.render(scene,cam)}finally{prev.add(a);a.position.copy(antes);a.rotation.y=giro;a.visible=vis}
  }
- return {p,l,pintar,lim,mueve:(x,z)=>mover(p,lim,x,z),destruir(){
+ return {p,l,pintar,lim,presentes,mueve:(x,z)=>mover(p,lim,x,z),destruir(){
   if(cartel){cartel.material.map.dispose();cartel.material.dispose();cartel.geometry.dispose()}
+  for(const a of visitas.values())scene.remove(a.root)
   if(casa)scene.traverse(o=>{if(o.isMesh&&!gente.length&&o.geometry!==cubo){o.geometry.dispose();o.material.dispose()}})
  }}
 }
