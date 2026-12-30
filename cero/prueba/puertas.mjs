@@ -22,6 +22,9 @@ for(const l of L){if(vistos.has(l.uso)||!R.llegar[l.id].ok)continue;vistos.add(l
   await pinta(20)                                       // fin del fundido: hasta entonces el juego no admite salir
   if(process.argv[4]){await p.screenshot({path:process.argv[4]+'/'+l.id+'.jpg',quality:80,type:'jpeg'})}
   await p.keyboard.press('KeyQ');for(let i=0;i<60&&!r.fuera;i++){await p.waitForTimeout(100);await pinta();const e=await estado();r.fuera=/Entrar · /.test(e.boton)&&e}}
+ // 0.45: la capilla no se entra por panel, sino abriendo el portalón y andando (la travesía completa la prueba capilla45/prueba/entrar.mjs)
+ if(/Abrir el portalón/.test(r.delante.boton)){await p.evaluate(()=>document.querySelector('.accion41').click());for(let i=0;i<200&&!r.dentro;i++){await p.waitForTimeout(100);await pinta();const e=await estado();r.dentro=/Cerrar el portalón/.test(e.boton)&&e}
+  await p.evaluate(()=>document.querySelector('.accion41').click());for(let i=0;i<80&&!r.fuera;i++){await pinta();const e=await estado();r.fuera=/Abrir el portalón/.test(e.boton)&&e}}
  r.cerrada=/Cerrado|Falta|Sin /.test(r.delante.boton);r.ok=!!(r.dentro&&r.fuera);if(!r.ok&&!r.cerrada)mal++;console.log(r.ok?'✓ entra y sale':r.cerrada?'· cerrada por horario o permiso':'✗',l.uso,l.id,JSON.stringify(r))}
 if(errores.length)console.log('ERRORES',errores.slice(0,4)),mal++
 fs.writeFileSync(process.argv[3]??'/tmp/puertas44.json',JSON.stringify(R));console.log(mal?mal+' fallos':'Sin fallos');await b.close();process.exit(mal?1:0)
