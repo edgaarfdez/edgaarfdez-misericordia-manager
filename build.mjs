@@ -1,3 +1,4 @@
+import {interfaz} from './interfaz/empaquetar.mjs'
 import {compactar} from './compactar.mjs'
 import { build } from "esbuild";
 import fs from "node:fs";
@@ -39,7 +40,7 @@ for(const f of Object.keys(menu.metafile.inputs))if(/node_modules\/three|\.bin$|
 const read=p=>fs.readFileSync(p,'utf8'),cuerpo=r=>r.outputFiles[0].text
 const bloque=(id,b)=>{const z=gzipSync(b,{level:9}),gz=z.length<b.length*.97;return `<script type="text/plain" id="b39-${id}"${gz?' data-gz="1"':''}>${(gz?z:b).toString('base64')}</script>\n`}
 fs.writeFileSync(destino,
-  read("template.html")
+  interfaz(read("template.html"))
     .replace("</body>",()=>"<!--\n"+['three','lucide','fflate'].map(n=>read(`node_modules/${n}/LICENSE`)).join("\n")+"\n--></body>")
     .replace("/*css*/",()=>read("style.css")+read("viva/interfaz.css"))
     .replace("/*bundle*/",()=>cuerpo(menu).replaceAll("</script","<\\/script"))

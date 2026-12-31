@@ -1,4 +1,8 @@
 import {cajaNegra,escuchar,exportar} from './ia394/caja.mjs'
+import {portada,cabecera,enfocar,devolver,teclado,ajustes} from './interfaz/pantallas.js'
+import {mercado,ilustrar} from './interfaz/tienda.js'
+import {fondos} from './viva/temporada.mjs'
+teclado()
 const caja394=cajaNegra()
 escuchar(caja394,window)
 if(location.hash.includes('debug38'))window.exportarViveiro=()=>exportar({eventos:caja394.leer()})
@@ -153,6 +157,7 @@ document.addEventListener('cofradia37',e=>{
 })
 function notify(text) {
   clearTimeout(timer);
+  $("#status").dataset.tipo=/insuficiente|no se|cerrado|error|agotado|pendientes|completo|revisa|comprueba/i.test(text)?'error':/guardad|gardad|recibid|−|reservad/i.test(text)?'ok':'info'
   $("#status").textContent = text;
   timer = setTimeout(() => ($("#status").textContent = ""), 3200);
 }
@@ -310,10 +315,11 @@ function recoverCopia(){
 function enter(m,luego) {
  if(!m&&!listo){entrada={luego};carga.classList.add('entra39');progreso(avance);return}   // se entra en cuanto el mundo esté listo
  if(m&&!home)persistir()
+  if(m)document.querySelector('#vida11:not([hidden]) [data-id=vida-cerrar]')?.click()
   home = m;
   active = "";
   step = -1;
-  panel.hidden = true;
+  panel.hidden = true;panel.replaceChildren();
   menu.hidden = !m;
   $("#play").hidden = m;
   document.body.classList.toggle("home", m);
@@ -336,7 +342,20 @@ function offset() {
 }
 addEventListener("resize", offset);
 const mostrarMando=mando({estado:()=>state,command,game:()=>game,prefs,contenedor:$('#play')})
+let ultimoHUD
+function cambiarArea(){
+  // Un cambio de panel conserva el DOM del HUD si sus datos no han cambiado.
+  if(home||active==="layers"||ultimoHUD!==state||state.hermandad.salida||document.body.classList.contains('enVivo'))return draw()
+  for(const b of document.querySelectorAll('nav button,#acciones33 button')){
+    const on=b.dataset.id.replace(/^hud-/,'')===active
+    b.classList.toggle('active',on)
+    b.setAttribute('aria-pressed',String(on))
+  }
+  mark()
+}
 function draw() {
+  ultimoHUD=state
+  document.body.classList.toggle('sin-movimiento',!!prefs.reduce)
   mostrarMando()
   offset();
   document.documentElement.style.setProperty("--escala37",String(prefs.escala37||1));
@@ -349,7 +368,7 @@ function draw() {
     menu.replaceChildren();
     let brand = el(menu, "div", null, "brand");
     el(brand,'i',null,'escudo34');
-    el(brand, "span", "Viveiro    /    Galicia    ·    0.39.4 α");
+    el(brand, "span", "Viveiro   /   Galicia");
     let logo = el(menu, "h1", "Misericordia");
     el(logo, "span", "Manager");
     const options = {
@@ -387,6 +406,7 @@ function draw() {
       );
       b.disabled = (k==="libre"&&blocked) || (k === "continue" && !state) || (k === "new" && blocked);
     }
+    portada(menu,state,t)
     if (blocked)
       el(
         menu,
@@ -472,7 +492,7 @@ function draw() {
       const b=button(quick,label,icon,()=>elegir(k),'hud-'+k,k===active?'active':'')
       if(k==='junta'&&state.junta.pendiente)b.classList.add('pendiente')
     }
-    mark();
+    cabecera(nav);mark();
     window.__ciudad35=()=>game.vida.datos35()
     window.__viveiro=()=>({...game.vida.ui.datos(),min:state.ciudad.min,vel:state.ciudad.vel})
   }
@@ -571,6 +591,8 @@ function command(c) {
     active='actas';message=t('Acta guardada','Acta gardada')+' · '+value(delta)
   }
   if(c.type==='convocar')message=t('Reunión convocada','Reunión convocada')
+  if(c.type==='buy')message=txt(CATALOG.find(b=>b.id===c.id).name)+' · '+t('En almacén','No almacén')+' · '+value(delta)
+  if(c.type==='gestion'&&c.op==='cita'&&CATALOG.some(b=>b.id===c.tipo))message=t('Encargo reservado','Encarga reservada')+' · '+txt(CATALOG.find(b=>b.id===c.tipo).name)
   if(c.type!=='votar')notify(message)
   let y = panel.scrollTop;
   if (active) open(active);
@@ -581,13 +603,13 @@ function close() {
   active = "";
   panel.hidden = true;
   step = -1;
-  draw();
+  panel.replaceChildren();cambiarArea();offset();devolver();
 }
 function open(id) {
-  active = id;
-  draw();
+  enfocar(panel,id);active = id;
+  cambiarArea();
   panel.hidden = false;
-  offset();
+  queueMicrotask(offset);
   panel.replaceChildren();
   panel.scrollTop = 0;
   panel.dataset.area=id;
@@ -782,7 +804,7 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.38.3 α");
+      h("Misericordia Manager · 0.46 · Interfaz");
       p(
         "Relieve / Relevo · MDT50cm-cob3 y MDT02-cob2 · IGN/CNIG · CC BY 4.0 scne.es",
       );
@@ -854,6 +876,7 @@ function open(id) {
           settings();
         };
       });
+      ajustes(panel,t)
       break;
     }
     case "place":
@@ -1105,7 +1128,7 @@ function open(id) {
         "Ingresos",
         value(sum((m) => m.amount > 0 && m.category !== "opening")),
       );
-      row("Gastos", value(-sum((m) => m.amount < 0)));
+      row("Gastos", value(-sum((m) => m.amount < 0)||0));
       row("Atrasos", value(s.arrears));
       h(t("Presupuesto anual", "Orzamento anual"));
       let cat = field(
@@ -1119,7 +1142,10 @@ function open(id) {
         open(id);
       };
       let spent = -sum((m) => m.category === category);
-      row(t("Gastado", "Gastado"), value(spent));
+      row(t("Gastado", "Gastado"), value(spent||0));
+      const uso=el(panel,'progress',null,'gasto')
+      uso.max=Math.max(1,s.budget[category]);uso.value=spent
+      uso.setAttribute('aria-label',names()[category])
       row(
         t("Disponible en el plan", "Dispoñible no plan"),
         value(s.budget[category] - spent),
@@ -1214,7 +1240,11 @@ function open(id) {
       );
       for (let a of s.inventory) {
         h(a.protected ? t("Protegido", "Protexido") : t("Almacén", "Almacén"));
-        row(asset(a), a.condition + " %");
+        const estadoBien=row(asset(a), a.condition + " %")
+        const ref=CATALOG.find(v=>v.name===a.name)
+        if(ref)ilustrar(estadoBien.parentNode,ref.id)
+        const indicador=el(panel,'meter',null,'conservacion')
+        indicador.max=100;indicador.value=a.condition;indicador.setAttribute('aria-label',asset(a))
         if (a.id === "trono-ecce")
           p(
             t(
@@ -1239,24 +1269,8 @@ function open(id) {
       go("shop");
       break;
     case "shop":
-      go("pedidos");
-      row(t("Plazas libres", "Prazas libres"), 24 - s.inventory.length);
-      p(
-        t(
-          "Compra al contado. Precios simulados.",
-          "Compra ao contado. Prezos simulados.",
-        ),
-      );
-      for (let item of CATALOG) {
-        row(txt(item.name), value(item.price));
-        action(
-          "Comprar · " + txt(item.name),
-          () => command({ type: "buy", id: item.id }),
-          "buy-" + item.id,
-        ).disabled =
-          s.inventory.length >= 24 || !!s.arrears || balance(s) < item.price;
-      }
-      go("assets");
+      mercado(panel,s,CATALOG,fondos(s),value,id=>command({type:'buy',id}))
+      go("pedidos");go("assets")
       break;
     case "agenda":
       go("citas");
@@ -1281,7 +1295,9 @@ function open(id) {
         "S4 · " + (s.week > 4 ? "✓" : value(s.members * s.fee)),
       );
       for (let e of events(s.year)) {
-        h("S" + e.week + " · " + date(e.date));
+        const fechaActo=h("S" + e.week + " · " + date(e.date));
+        fechaActo.className="fechaActo"
+        fechaActo.dataset.estado=s.prepared.includes(e.id)?'preparado':s.week>e.week?'pasado':'pendiente'
         row(
           txt(e.name),
           s.prepared.includes(e.id)

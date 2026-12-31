@@ -10,6 +10,17 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {readFile} from 'node:fs/promises'
 class Nodo{
  children=[]
+ dataset={}
+ textContent=''
+ value=''
+ selectedIndex=0
+ isConnected=true
+ focus(){}
+ addEventListener(){}
+ showModal(){this.open=true}
+ close(){this.open=false;this.onclose?.()}
+ remove(){this.isConnected=false}
+ buscar(fn){if(fn(this))return this;for(const c of this.children){const n=c.buscar?.(fn);if(n)return n}}
  set style(cssText){this.css={cssText}}
  get style(){return this.css}
  append(...e){this.children.push(...e)}
@@ -18,7 +29,7 @@ class Nodo{
  getContext(){return {fillText(){}}}
 }
 function entorno(capilla={}){
- globalThis.document={createElement:()=>new Nodo()}
+ globalThis.document={body:new Nodo(),createElement:()=>new Nodo(),getElementById:()=>null,querySelector:()=>null}
  const s=fresh(),u={hogar:1,nombre:'Alex',historial:[],necesidades:iniciales(),habilidades:{Organización:0},provisiones:3}
  s.ciudad.min=720
  const grupo=new T.Group(),pos=new T.Vector3(0,0,11.6),ui=new Nodo(),accion=new Nodo(),jugador={grupo:new T.Group()}
@@ -35,14 +46,19 @@ function entorno(capilla={}){
   assert.equal(jugador.grupo.parent,grupo);assert.ok(escena.children.length>=4)
  }
  libreta.activar();tick()
- return {gente,u,s,accion,pos,pintar,tick,pulsar,l:libreta,tecla:c=>libreta.tecla('Key'+c,false),usar:()=>{assert.ok(libreta.actuar());tick()}}
+ return {ui,gente,u,s,accion,pos,pintar,tick,pulsar,l:libreta,tecla:c=>libreta.tecla('Key'+c,false),usar:()=>{assert.ok(libreta.actuar());tick()}}
 }
 test('Calle, viaje, compra en una cafetería, inventario, turno y vivienda con cambio de cámara',()=>{
- const {u,accion,pos,pintar,tick,pulsar,l,tecla,usar}=entorno()
+ const {ui,u,accion,pos,pintar,tick,pulsar,l,tecla,usar}=entorno()
  const m=u.mundo
  tecla('M');pulsar('Café ');pasoVida(u,5,5);tick()
  assert.match(accion.textContent,/Entrar · Café/);usar();pintar()
- assert.equal(l.dentro.l.uso,'café');assert.match(accion.textContent,/mostrador/);usar();pulsar('Café ·')
+ assert.equal(l.dentro.l.uso,'café');assert.match(accion.textContent,/mostrador/);usar()
+ const ficha=ui.children[2]
+ ficha.buscar(e=>e.dataset.producto==='cafe').onclick()
+ ficha.buscar(e=>e.dataset.id==='local-Café').onclick()
+ assert.equal(m.dinero,8300,'No cobrar antes de confirmar')
+ document.body.buscar(e=>e.dataset.id==='confirmar-compra').onclick();tick()
  assert.equal(m.bolsa.Café,1);assert.equal(m.dinero,8120);tecla('I');pulsar('Usar Café')
  assert.equal(m.bolsa.Envase,1);usar();pulsar('Trabajar');pasoVida(u,30,35);tick()
  assert.equal(m.dinero,9570);tecla('Q');tick();assert.ok(!l.dentro)

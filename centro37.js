@@ -4,6 +4,7 @@ import {dias} from './ciudad34.mjs'
 import {ahora,reserva,actos,areas,puestos,proximaCuota} from './hermandad37.mjs'
 import {balance,CATALOG} from './engine.mjs'
 export const etiquetas=t=>({centro:t('Cofradía','Confraría'),taller:'Taller y fondos',registro:t('Registro','Rexistro'),cuentas:t('Informe económico','Informe económico'),pedidos:t('Encargos','Encargas'),citas:t('Actividades','Actividades'),asamblea:t('Asamblea','Asemblea'),plan:t('Procesiones','Procesións'),turnos:'Turnos',avisos:t('Notificaciones','Avisos')})
+import {mercado,confirmar,ilustrar} from './interfaz/tienda.js'
 let elegido=1
 export function centro(id,{s,t,p,h,el,panel,field,row,action,command,value,open,go,txt,title}){
  const m=s.hermandad,pendientes=m.citas.filter(a=>!a.fin).sort((a,b)=>a.fecha-b.fecha)
@@ -98,7 +99,10 @@ export function centro(id,{s,t,p,h,el,panel,field,row,action,command,value,open,
   const area=field('Área','Cultos','select',areas.map(a=>[a,a]))
   action('Nombrar responsable',()=>enviar('cargo',{area:area.value,id:elegido}),'cargo37')
   action('Alta · perfil ficticio',()=>{elegido=m.serie+1;enviar('alta')},'alta37',true)
-  action('Baja del registro',()=>{if(elegido&&confirm('¿Confirmar baja de #'+elegido+'?'))enviar('baja',{id:elegido})},'baja37')
+  action('Baja del registro',()=>{
+   const id=elegido
+   if(id)confirmar({nombre:'Baja de #'+id,cuenta:'Registro de la cofradía',accion:'baja',despues:'Se retirará del registro a esta persona.',aceptar:()=>enviar('baja',{id})})
+  },'baja37')
   go('people');break
  }
  case 'taller':{
@@ -117,7 +121,10 @@ export function centro(id,{s,t,p,h,el,panel,field,row,action,command,value,open,
   else p('Cobertura activa para el desgaste adicional por lluvia y avería.')
   h('Conservación y suministros')
   row('Túnicas disponibles',tunicas(s))
-  action('Adquirir 8 túnicas · 340 €',()=>temporada('comprar'),'ropaViva')
+  const lote=action('Adquirir 8 túnicas · 340 €',()=>confirmar({clave:'comprar',nombre:'Lote de ocho túnicas',precio:value(34000),accion:'compra',cuenta:'Caja libre · Concepto 2D',despues:'Saldo libre tras la compra · '+value(libre-34000),aceptar:()=>temporada('comprar')}),'ropaViva')
+  ilustrar(lote,'comprar')
+  lote.disabled=(m.compras??0)>=8||libre<34000
+  if(lote.disabled)p((m.compras??0)>=8?'Almacén completo':'Caja libre insuficiente')
   p('Proveedores ficticios. Índice de precios '+indicePrecio(s)+' %. El contrato anual cuesta 30 € y rebaja un 13 % las intervenciones del proveedor.')
   const taller=field('Proveedor',m.pacto?.k??0,'select',talleres.map(([n,,pts],i)=>[i,n+' · +'+pts]))
   if(m.pacto?.year!==s.year)action('Negociar contrato anual',()=>temporada('negociar',{k:+taller.value}),'negociarViva')
@@ -159,9 +166,7 @@ export function centro(id,{s,t,p,h,el,panel,field,row,action,command,value,open,
   break
  }
  case 'pedidos':
-  row('Disponible',value(libre))
-  p('Talleres ficticios · entrega en sacristía. Se reserva el importe hasta la recepción.')
-  for(const b of CATALOG)action(txt(b.name)+' · '+value(b.price)+' · '+(b.id==='robe'?7:2)+' días',()=>enviar('cita',{tipo:b.id}),'encargo-'+b.id)
+  mercado(panel,s,CATALOG,libre,value,tipo=>enviar('cita',{tipo}),true)
   go('assets');m.citas.filter(a=>a.pedido).reverse().forEach(mostrar);break
  case 'citas':{
   const tipo=field('Actividad','culto','select',Object.entries(actos).map(([k,a])=>[k,a[0]+' · '+a[1]+' · '+value(a[2])]))

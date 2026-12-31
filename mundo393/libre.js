@@ -2,6 +2,7 @@ import {indice,puertaCercana} from './proximidad.mjs'
 import {objeto,urbano} from './objetos.mjs'
 import {paradas} from '../linea3612.mjs'
 import {iniciar,empezar,tareas,usar,efecto,ritmo} from './vida.mjs'
+import {tienda,ilustrar} from '../interfaz/tienda.js'
 import {precios,oferta,caja,comprar,trabajar,euros} from './negocios.mjs'
 import {opciones,tratar} from './social.mjs'
 import {vinculo} from '../relaciones3611.mjs'
@@ -174,7 +175,8 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  function abrir(nombre){
   guiaPie.parar()
   document.exitPointerLock?.();suelta();panel.replaceChildren();panel.hidden=false
-  boton('Cerrar ×',cerrar).className='cerrar393';crear('h2',nombre)
+  boton('Cerrar ×',cerrar).className='cerrar393';const titulo=crear('h2',nombre)
+  panel.setAttribute('aria-label',nombre);titulo.tabIndex=-1;titulo.focus({preventScroll:true});panel.scrollTop=0
  }
  function comenzar(id){
   const error=empezar(u,id)
@@ -186,10 +188,11 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  }
  function mochila(){
   abrir('Inventario')
-  texto('Despensa · '+u.provisiones+' provisiones')
+  ilustrar(texto('Despensa · '+u.provisiones+' provisiones'),'bolsa')
+  if(!Object.values(m.bolsa).some(Boolean)&&!u.bolsa)texto('La mochila está vacía.')
   for(const [id,n] of Object.entries(m.bolsa))if(n){
    if(id==='Envase')texto(n+' envases para reciclar')
-   else boton('Usar '+id+' × '+n,()=>consumir(id))
+   else ilustrar(boton('Usar '+id+' × '+n,()=>consumir(id)),id)
   }
   if(u.bolsa)boton('Comer una ración × '+u.bolsa,()=>{u.bolsa--;efecto(u,{Saciedad:36});gesto('comer_de_pie');cerrar()})
   boton('Mi vida',resumen)
@@ -312,15 +315,20 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   const j=reloj(),a=caja(u,l,j)
   abrir(l.nombre)
   if(acceso(l,j,u)){texto('Cerrado. Puedes salir con Q.');return}
-  texto('1 trabajador · '+clientes(j)+' clientes · '+euros(m.dinero))
-  for(const id of oferta[l.uso]){
-   const n=a.stock[id]??6
-   boton(id+' · '+euros(precios[id])+' · '+n+' disponibles',()=>{
+  tienda(panel,{tipo:l.uso,cuenta:'Saldo personal',saldo:m.dinero,dinero:euros,
+   subtitulo:'1 trabajador · '+clientes(j)+(clientes(j)===1?' cliente':' clientes'),
+   articulos:oferta[l.uso].map(id=>{
+    const n=a.stock[id]??6
+    return {clave:id,precio:precios[id],plazo:n+' disponibles',
+     propiedad:id==='Provisiones'?'Despensa · '+u.provisiones:['Entrada','Taller'].includes(id)?'Inicio inmediato':'En mochila · '+(m.bolsa[id]||0),
+     error:!n?'Agotado por hoy':m.dinero<precios[id]?'Saldo insuficiente':m.actividad?'Termina tu actividad':''}
+   }),
+   comprar(id){
     const error=comprar(u,l,reloj(),id)
-    if(error)return noticia(error)
-    gesto('pagar');cerrar();noticia(id+' · −'+euros(precios[id]))
-   }).disabled=!n||m.dinero<precios[id]
-  }
+    if(error){noticia(error);negocio(l);return}
+    gesto('pagar');cerrar();noticia(id+' · −'+euros(precios[id])+' · Saldo '+euros(m.dinero));persistir()
+   }
+  })
   if(l.uso==='estación')boton('Billetes de autobús',()=>bus(0))
   boton('Trabajar 30 min · +14,50 €',()=>{const error=trabajar(u,l,reloj());if(error)return noticia(error);gesto('teclear');cerrar()})
  }
