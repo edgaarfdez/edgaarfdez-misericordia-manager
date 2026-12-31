@@ -61,4 +61,6 @@ m=fbm(512,14,121);f=ruido(512,1.6,123);guarda('lana',np.clip(np.array([.82,.79,.
 m=fbm(512,26,131);f=ruido(512,.9,133);guarda('terciopelo',np.clip(np.array([.80,.80,.80])*(1+.07*m+.03*f)[...,None],0,1),.0001*f,.82,1,.5)
 m=fbm(512,9,141);f=ruido(512,2.6,143);guarda('cuero',np.clip(np.array([.80,.78,.75])*(1+.04*m)[...,None],0,1),.00035*np.abs(f),.46+.05*m,1,.3)
 m=fbm(512,30,151);guarda('cemento',np.clip(np.array([.55,.545,.53])+(.028*m+.012*ruido(512,1.1,153))[...,None],0,1),.0002*m,.55+.08*m,1,2)
+# Losa grande de museo (1,2 × 0,6 m): piedra apomazada de grano fino, juntas de 2 mm. 0.47
+n=1024;q=ruido(n,1.1,161);m=fbm(n,90,163);u=fbm(n,34,167);y,x=np.mgrid[0:n,0:n]/n;fila=np.floor(y*4).astype(int);fx=(x*2+.5*(fila%2))%2;ix=np.floor(fx).astype(int);d=np.minimum(np.minimum(fx%1,1-fx%1)*1.2,np.minimum(y*4%1,1-y*4%1)*.6);j=np.clip(1-d/.0024,0,1);ton=np.random.default_rng(3).normal(0,.022,(4,2))[fila,ix];c=np.array([.50,.485,.465])*(1+ton+.030*m+.018*u+.016*q)[...,None];guarda('losa',mez(np.clip(c,0,1),(.27,.265,.26),j*.8),-.0007*j+.000015*q,.33+.03*u+.02*m+.35*j,1,2.4)
 print(len(os.listdir(OUT)),'archivos')
