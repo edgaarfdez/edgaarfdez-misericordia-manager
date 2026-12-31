@@ -1,3 +1,13 @@
+# 0.47 · Santa María Real
+
+31 de diciembre de 2026. Informe en `docs-santa-maria-real/INFORME.md`.
+
+- El montículo junto a Santa María desaparece: ahora hay un muro de contención de sillería con pretil y la cuesta de Teodoro de Quirós a su lado, según el MDT del IGN, la ortofoto y fotos de calle.
+- Escalinata completa de Felipe Prieto, atrio con sus peldaños, pretil del suroeste, enlosado, farolas, cruceiro, bancos y árboles.
+- La iglesia no cambia de sitio ni de forma.
+
+---
+
 # 0.46 · Consolidación
 
 31 de diciembre de 2026. En `main`. Informe en `docs-consolidacion-046/INFORME.md`.
