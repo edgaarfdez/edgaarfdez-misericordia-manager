@@ -6,6 +6,8 @@ import PON from './poniente41.json'
 import {suelo} from '../altimetria'
 import {S41} from './materiales41'
 import {calzada41,ACERA41} from './ambito41'
+import {PARCELA47,fuera47,GIRO47} from './plano47.mjs'
+import {suelo47,enParcela47} from './casa47'
 const MARCA=[0xe9e6da,0xc99a2e,0x3f6da8,0xa5402f],BORDILLO=[0x9b9891,0x918e87,0xa5a29a],RIGOLA=0x85827c
 const alto=(z,h)=>h>=78?ACERA41:h/1000+(calzada41(z)+.059)*Math.max(0,Math.min(1,(78-h)/137))
 const V=(x,z,h)=>[x/1000,suelo(x/1000,z/1000)+alto(z/1000,h),z/1000]
@@ -25,13 +27,22 @@ const seg=(x,z,u,v)=>Math.atan2(v-z,u-x)
 const rumbos=[];for(const c of D.bordillos)for(let i=1;i+5<c.length;i+=9){const j=Math.min(c.length-3,i+9);rumbos.push([(c[i]+c[j])/2000,(c[i+1]+c[j+1])/2000,seg(c[i],c[i+1],c[j],c[j+1])])}
 const casillas=new Map();for(const r of rumbos){const k=Math.floor(r[0]/12)+4096*Math.floor(r[1]/12);if(!casillas.has(k))casillas.set(k,[]);casillas.get(k).push(r)}
 export function giro41(x,z){
+ if(enParcela47(x,z))return GIRO47   // el patio de la casa va despiezado a escuadra con su fachada
  x=Math.floor(x/8)*8+4;z=Math.floor(z/8)*8+4   // un solo giro por losa de 8 m: el despiece no se rompe entre triángulos
  let m=1e9,g=0;const i=Math.floor(x/12),j=Math.floor(z/12)
  for(let a=i-1;a<=i+1;a++)for(let c=j-1;c<=j+1;c++)for(const r of casillas.get(a+4096*c)??[]){const d=(r[0]-x)**2+(r[1]-z)**2;if(d<m){m=d;g=r[2]}}
  return g
 }
+// 0.47: dentro de la parcela de la casa del presidente el suelo es el de casa47.js; el triángulo que cruza la tapia se recorta por ella
+const MM47=PARCELA47.map(q=>q.map(v=>v*1000)),X47=MM47.map(q=>q[0]),Z47=MM47.map(q=>q[1]),B47=[Math.min(...X47),Math.max(...X47),Math.min(...Z47),Math.max(...Z47)]
+function sinCasa(t){
+ if(Math.max(t[0][0],t[1][0],t[2][0])<B47[0]||Math.min(t[0][0],t[1][0],t[2][0])>B47[1]||Math.max(t[0][1],t[1][1],t[2][1])<B47[2]||Math.min(t[0][1],t[1][1],t[2][1])>B47[3])return [t]
+ const {fuera,dentro}=fuera47(t,MM47);if(!dentro)return [t]
+ return fuera.flatMap(p=>p.slice(2).map((q,i)=>[p[0],p[i+1],q]))
+}
 export function pavimento41(b){
- for(const L of [D,PON]){for(const [m,v] of Object.entries(L.suelos))for(let i=0;i<v.length;i+=9)pega(b,[[v[i],v[i+1],v[i+2]],[v[i+3],v[i+4],v[i+5]],[v[i+6],v[i+7],v[i+8]]],V,S41[m])
+ suelo47(b,pega,V)
+ for(const L of [D,PON]){for(const [m,v] of Object.entries(L.suelos))for(let i=0;i<v.length;i+=9)for(const t of sinCasa([[v[i],v[i+1],v[i+2]],[v[i+3],v[i+4],v[i+5]],[v[i+6],v[i+7],v[i+8]]]))pega(b,t,V,S41[m])
  const c=L.calzada;for(let i=0;i<c.length;i+=6)pega(b,[[c[i],c[i+1]],[c[i+2],c[i+3]],[c[i+4],c[i+5]]],(x,z)=>cal(x,z),S41.asfalto,0,.014)}
 }
 export function bordillos41(b){

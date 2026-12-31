@@ -35,6 +35,8 @@ test('Misericordia y puente idénticos a la referencia, salvo la arquitectura au
  execFileSync(process.execPath,['--max-old-space-size=6000','audit/urbano/huella_protegida.mjs',f])
  // 0.42: protegida41_entrega.json es la huella de la fase I entregada (1f5e2c2); protegida42.json, la de la fase II, que se exige íntegra.
  const a=JSON.parse(readFileSync('audit/urbano/protegida41_entrega.json')),b=JSON.parse(readFileSync(f))
+ // 0.47: el exterior de la casa del presidente (ambito.json > autorizado47). Igual que abajo: se exige su huella exacta y el resto se compara con la anterior.
+ {const p47=JSON.parse(readFileSync('audit/urbano/protegida47.json')).objetos,p45=JSON.parse(readFileSync('audit/urbano/protegida45.json')).objetos;assert.deepEqual(Object.keys(p47),JSON.parse(readFileSync('audit/urbano/ambito.json')).autorizado47.objetos);for(const k in p47){assert.deepEqual(b.objetos[k],p47[k],k);b.objetos[k]=p45[k]}}
  // 0.46: un asiento del columpio pasa a moverse (ambito.json > autorizado46). Se exige su huella exacta y se devuelve la anterior para el resto de la comparación.
  for(const [k,v] of Object.entries(JSON.parse(readFileSync('audit/urbano/protegida46.json')).objetos)){assert.deepEqual(b.objetos[k],v,k);b.objetos[k]=(JSON.parse(readFileSync('audit/urbano/protegida44.json')).objetos[k]??JSON.parse(readFileSync('audit/urbano/protegida42.json')).objetos[k])}
  const {autorizado39:si,autorizado40:si40,autorizado41:si41,autorizado42:si42,autorizado44:si44,autorizado45_viveiro:si45}=JSON.parse(readFileSync('audit/urbano/ambito.json')),libre=k=>k.startsWith('zona40/')||si45.objetos.includes(k)||si44.objetos.includes(k)||si42.objetos.includes(k)||si.inmuebles.includes(/^inmueble (\S+)/.exec(k)?.[1])||si.objetos.includes(k.split('/')[0])

@@ -323,5 +323,11 @@
   "objetos": [
    "zona41/Parque_infantil_Misericordia/territorio38#ffffff"
   ]
+ },
+ "autorizado47": {
+  "motivo": "Exterior de la vivienda del presidente (encargo «Misericordia al Detalle», 31-12-2026): suelo de la parcela, escalones y remates de fachada. Huella exacta en protegida47.json.",
+  "objetos": [
+   "zona41/Orilla_Misericordia/territorio38#ffffff"
+  ]
  }
 }
