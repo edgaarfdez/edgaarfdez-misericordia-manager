@@ -124,6 +124,7 @@ function ball(F, u, y, v, r, k) {
   }
 }
 
+const enJuego = () => !!SM.suelo                                  // dentro del juego hay terreno real; el maestro de Blender conserva la escalinata antigua
 function structure(b, F) {
   const { B, Q, T, prism, face, G } = F
   // Cuerpo de tres naves bajo una sola cubierta a dos aguas.
@@ -317,6 +318,8 @@ function structure(b, F) {
   face(S, 0, 0, 1, -1, 0).arched(4.8, 5.4, .3, 1.3, .0, dark, 1, .12, .08)
   for (const v of [11.8, 17.1]) face(S, 0, 0, 1, -1, 0).arched(v, 7.3, .3, 1.2, .0, dark, 1, .12, .08)   // vanos altos sobre el anexo
 
+  // 0.47: la escalinata corrida de esta fachada se retira; el encuentro real con el atrio está en santamaria47/entorno47.js
+  if (enJuego()) return
   // Escalinata de la fachada: peldaños corridos hasta el terreno de Felipe Prieto.
   const g = Math.min(G(0, -4.6), G(8, -4.6), G(-8, -4.6))
   const steps = Math.max(2, Math.round(-g / .19))

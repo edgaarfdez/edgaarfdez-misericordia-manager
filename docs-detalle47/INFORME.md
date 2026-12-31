@@ -1,6 +1,6 @@
 # Misericordia al Detalle · 0.47
 
-31 de diciembre de 2026. Rama `claude/misericordia-al-detalle`, sobre `main` (f9cc0c4). Sin fusionar.
+31 de diciembre de 2026. Rama `claude/misericordia-al-detalle`, con `main` al día (b221adc, Santa María Real incluida). Sin fusionar en `main`.
 
 ## 1. Museo
 
@@ -53,7 +53,7 @@ La búsqueda de caminos dentro de los interiores podía no terminar nunca en rec
 | Museo: 23 paradas a pie, a las 3:20 de la madrugada | — | Sin atascos |
 | Partes del cuerpo por encima de la manta (4 familiares, camas a la vista) | — | 0 % |
 
-`npm test`: 249 de 249. `test:urbano`: 10 de 10. Regresión gráfica: sin fallos en capilla y plaza; los otros diez lugares no se repitieron.
+`npm test`: 253 de 253. `test:urbano`: 10 de 10. Regresión gráfica: sin fallos en capilla y plaza; los otros diez lugares no se repitieron.
 
 ### Coste, mismas escenas y mismo equipo
 

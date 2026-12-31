@@ -25,6 +25,7 @@ import {viveiro45PorPasos} from './viveiro45/viveiro45'
 import {ceroPorPasos} from './cero/cero'
 import {coches44} from './cero/coches44'
 import {hundirSF} from './cero/sanfrancisco44'
+import {entorno47PorPasos,recortar47,vaciar47,cota47} from './santamaria47/entorno47'
 import {arboles44} from './cero/arboles44.mjs'
 import {verdear44,arbol44,NUEVAS44} from './cero/verde44.js'
 import {orilla41PorPasos} from './mise41/orilla41'
@@ -280,13 +281,13 @@ function* base() {
   yield
   paseo(b,H,data,objetos)
   yield
-  let surface = verdear44(hundirSF(yield* b.meshPorPasos()));for(const [x,z,r] of NUEVAS44)arbol44(x,z,r,suelo(x,z),.42);   // 0.44: el MDT no asoma sobre la escalinata de San Francisco
+  let surface = recortar47(verdear44(hundirSF(yield* b.meshPorPasos())));for(const [x,z,r] of NUEVAS44)arbol44(x,z,r,suelo(x,z),.42);   // 0.44: el MDT no asoma sobre la escalinata de San Francisco
   yield
   // 0.39: aceras, bordillos, vados y marcas viales de la villa
   const pav=batch({contexto:'real',giro:giro40});const bor=batch({modelo:true,contexto:'real'});aceras40(pav,bor,rigido)
-  const bord=hundirSF(yield* bor.meshPorPasos());bord.name='Bordillos_reales';bord.userData.suelo='aceras40';bord.castShadow=false;surface.add(yield* porCajas(bord,30))
+  const bord=recortar47(hundirSF(yield* bor.meshPorPasos()));bord.name='Bordillos_reales';bord.userData.suelo='aceras40';bord.castShadow=false;surface.add(yield* porCajas(bord,30))
   yield
-  const calles40=hundirSF(yield* pav.meshPorPasos());calles40.name='Aceras_reales';calles40.userData.suelo='aceras40';calles40.castShadow=false;surface.add(yield* porCajas(calles40,30))
+  const calles40=recortar47(hundirSF(yield* pav.meshPorPasos()));calles40.name='Aceras_reales';calles40.userData.suelo='aceras40';calles40.castShadow=false;surface.add(yield* porCajas(calles40,30))
   yield
   {const e=batch({contexto:'real'});explanadas41(e);const m=yield* e.meshPorPasos();m.name='Explanadas_supermercado_estacion';m.userData.suelo='aceras40';m.castShadow=false;surface.add(yield* porCajas(m,24))}
   yield
@@ -595,7 +596,7 @@ export function* urbanPorPasos(scene) {
   yield
   const vila42=yield* fase2PorPasos(batch,porCajas,anclaPuente());scene.add(vila42)
   yield
-  const cero=yield* ceroPorPasos(batch,porCajas);scene.add(cero)   // 0.44: Punto Cero
+  const cero=vaciar47(yield* ceroPorPasos(batch,porCajas));scene.add(cero)   // 0.44: Punto Cero
   const v45=yield* viveiro45PorPasos(batch,porCajas);scene.add(v45)   // 0.45: Operación Viveiro Real
   yield
   const estacionados=coches44();scene.add(estacionados)
@@ -702,13 +703,13 @@ export function* urbanPorPasos(scene) {
         const ancla=anclaTemplo(row),fijo=()=>batch({ancla,contexto:'piedra'});ANCLAS.set(row[0],ancla)
         // Los generadores calculan escalinatas y zócalos "hasta el terreno": se les da el terreno real
         // expresado en coordenadas de modelo del cuerpo rígido.
-        if(sm)SM.suelo=(x,z)=>suelo(x,z)-ancla
+        if(sm)SM.suelo=(x,z)=>(cota47(x,z)??suelo(x,z))-ancla   // 0.47: el zócalo baja hasta el atrio dibujado
         if(sf)SF.suelo=(x,z)=>suelo(x,z)-ancla
         const roof=build(fijo,row,H,'cubierta'),body=dress(build(fijo,row,H,'estructura'))
         shells.set(row[0],roof);parts.set(row[0]+':cubierta',roof);parts.set(row[0]+':estructura',body)
         fixed.push(body,roof)
         yield
-        if(sm){const floor=dress(santaMaria(()=>batch({contexto:'pavimento'}),row,H,'pavimento'),9);floor.castShadow=false;floor.userData.suelo='atrio';fixed.push(floor,santaMaria(()=>batch({contexto:'verde'}),row,H,'arbolado'))}
+        if(sm)scene.add(yield* entorno47PorPasos(batch,porCajas,H(row[3])+ancla))   // 0.47: atrio, muro, escalinatas y arbolado (sustituye a 'pavimento' y 'arbolado')
         if(sf){
           const floor=hundirSF(dress(sanFrancisco(()=>batch({contexto:'pavimento'}),row,H,'pavimento'),9));floor.castShadow=false;floor.userData.suelo='atrio';fixed.push(floor)
           // Convento de San Francisco (0.24.0): sustituye al bloque genérico del patio r3394133.
