@@ -373,10 +373,20 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   trans={t:0,de:1,a:0,dur:1.1,iso};modo='saliendo';wake()
  }
  function fin(){modo='no';trans=null;uso=null;conduce=false;maniobra=null;velo.hidden=true;aire=agacha=entero=false;alza=0;abreGestos(false);if(jugador)jugador.grupo.visible=false;vecinos?.ocultar();vida()?.ocultar41(false)}
+ let ultimoAvance=null
  function fotograma(dt,aspect){
   dt=Math.min(.09,Math.max(0,dt))
   const pausa=document.body.classList.contains('home')
-  if(modo==='si'&&!pausa)mover(trans?0:dt)
+  // A baja frecuencia, conservar el paso corto de la cápsula y recuperar hasta 720 ms
+  // de marcha guiada. El teclado siempre puede cancelar antes del siguiente subpaso.
+  const reloj=performance.now()
+  const guiado=modo==='si'&&!pausa&&!trans&&!document.hidden&&mundo.destino&&!mundo.bloqueado&&!conduce
+  const pendiente=guiado&&ultimoAvance!=null?Math.min(.72,(reloj-ultimoAvance)/1000):dt
+  ultimoAvance=guiado?reloj:null
+  if(modo==='si'&&!pausa){
+   mover(trans?0:dt)
+   if(guiado&&dt>=.089)for(let resto=pendiente-dt;resto>.001&&mundo.destino&&!mundo.bloqueado;resto-=.09)mover(Math.min(.09,resto))
+  }
   col.preparar(pos.x,pos.z,false,vel.x*.6,vel.y*.6)
   const {fov}=colocar(dt,aspect)
   if(jugador&&conduce){

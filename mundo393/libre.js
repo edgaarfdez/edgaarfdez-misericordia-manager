@@ -124,7 +124,7 @@ export function libre({reducido=()=>false,bancos=[],vida,grupo,puntos,capilla,ui
  function cerrar(){panel.hidden=true;panel.replaceChildren()}
  function abrir(nombre){
   guiaPie.parar()
-  document.exitPointerLock?.();suelta();panel.replaceChildren();panel.hidden=false
+  document.exitPointerLock?.();suelta();panel.replaceChildren();panel.hidden=false;panel.scrollTop=0
   boton('Cerrar ×',cerrar).className='cerrar393';crear('h2',nombre)
  }
  function comenzar(id){
