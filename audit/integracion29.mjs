@@ -1,4 +1,5 @@
 import {readFileSync as read} from 'node:fs'
+import {enHuella47,enTemplo47,peldano47,DATOS47} from '../santamaria47/cota47.mjs'
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {singular40,scene,city,T,suelo,district,mapData,extra,groups,roofs,cells,modelos,json,batch,H,rigidoEdificio,niveles,transitable,este,lodeiro} from './escena29.mjs'
@@ -106,6 +107,12 @@ test('Control de la superficie integrada en 367 puntos del archivo altimétrico'
  for(const [i,d] of dif.entries()){
    const f=filas[i],id=f[0],[x,z]=puntos[id]
    if(m[i][0]===null)continue
+   // 0.47: el entorno de Santa María se levanta con el MDT50cm sin pasar por la rejilla de 3 m. La red a pie y la cara vista deben coincidir y quedar junto al MDT.
+   if(enHuella47(x,z)&&!enTemplo47(x,z)){
+    assert.equal(m[i][1],'atrio',id);assert(Math.abs(m[i][0]-transitable(x,z).y-DATOS47.capa)<.02,[id,m[i][0],transitable(x,z).y].join())
+    if(id!=='Z465')assert(Math.abs(transitable(x,z).y+4.37-Number(f[12]))<(peldano47(x,z)?.25:.15),id)
+    continue
+   }
    assert(Math.abs(transitable(x,z).y+4.37-Number(f[15]))<.001,id)
    // San Francisco 0.36.7. Comprobar la capa expuesta y su espesor
    // respecto al MDT sin cambiar la medición histórica ni la red de control.

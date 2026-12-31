@@ -1,9 +1,11 @@
 // Escalinatas y muros de contención documentados. Datos: escaleras.json (audit/urbano/escaleras.mjs) y muros_doc.json (audit/urbano/muros.mjs).
 // Cotas en coordenadas de mundo: cada peldaño arranca y llega a la rasante real de sus dos calles.
-import tramos from './escaleras.json'
+import todos from './escaleras.json'
+import {SUSTITUYE47} from './santamaria47/cota47.mjs'
 import muros from './muros_doc.json'
 import {suelo,registrarPlataforma} from './altimetria'
 const huella=[0xbdb3a2,0xb4a998,0xc5bbab],frente=0x9a8f7e,hierro=0x3a3f44
+const tramos=todos.filter(t=>!SUSTITUYE47.has(t.id))   // 0.47: las del entorno de Santa María, en santamaria47/
 const segmentos=tramos.map(t=>{
  const g=[];let L=0
  for(let i=1;i<t.eje.length;i++){const [a,b]=t.eje[i-1],[c,d]=t.eje[i],l=Math.hypot(c-a,d-b);g.push({a,b,u:(c-a)/l,v:(d-b)/l,l,s:L});L+=l}
