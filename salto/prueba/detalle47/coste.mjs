@@ -1,0 +1,15 @@
+// coste.mjs juego.html · mismas escenas y mismo equipo: llamadas de dibujo, triángulos, memoria y tiempo de JavaScript por fotograma (con el dibujo callado). No mide FPS de GPU real.
+import {abrir} from '../../../audit/fluido/arnes.mjs'
+const html=process.argv[2],{b,p}=await abrir(html,{dibujo:true,ancho:640,alto:360,q:'high',hash:'captura'}),js=(f,a)=>p.evaluate(f,a)
+await js("__gl.mudo=true;__gl.mip=true");await p.pose({x:-20,z:8,a:0,elev:.8,v:60},{min:780});await js("__estado().week=1");await p.aPie()
+const mide=async n=>{const r=await js(()=>{const R=__cap.renderer,I=R.info;I.autoReset=false;__gl.mudo=false;for(let i=0;i<3;i++){__cap.wake();pintar(1,16)}const D=[],Q=[];for(let i=0;i<5;i++){I.reset();__cap.wake();pintar(1,16);D.push(I.render.calls);Q.push(I.render.triangles)}D.sort((a,b)=>a-b);Q.sort((a,b)=>a-b);const d=D[2],t=Q[2];__gl.mudo=true;for(let i=0;i<20;i++){__cap.wake();pintar(1,16)}const T=[];for(let i=0;i<150;i++){const a=performance.now();__cap.wake();pintar(1,16);T.push(performance.now()-a)}T.sort((a,b)=>a-b);I.autoReset=true;return {llamadas:d,triangulos:t,js_p50:+T[75].toFixed(2),js_p95:+T[142].toFixed(2),texturas:I.memory.textures,geometrias:I.memory.geometries}});console.log(n,JSON.stringify(r))}
+const calma=async n=>{for(let i=0;i<n;i++){await js("__cap.wake();pintar(4,33)");await p.waitForTimeout(40)}}
+const min=m=>js(m=>{__estado().ciudad.min=m;__estado().ciudad.vel=1},m)
+await js("__cap.tercera.poner({x:-19.4,z:6.2,yaw:0,dist:4,pitch:.05})");await calma(20);await mide('casa_exterior')
+await js("__cap.tercera.poner({x:1.42,z:11.6,yaw:0,giro:Math.PI,dist:2.8})");for(let i=0;i<200&&await js("document.documentElement.dataset.patrimonio")!=='completo';i++){await p.waitForTimeout(80);await js('pintar(1,33)')}await calma(12);await mide('capilla_puerta')
+await js("__cap.tercera.poner({x:-.45,z:6.3,y:-1.872,yaw:0,giro:Math.PI,dist:2.4})");await calma(12);await mide('capilla_dentro')
+const entra=async(x,z,yaw,nom)=>{await js(([x,z,yaw])=>__cap.tercera.poner({x,z,yaw}),[x,z,yaw]);await js("for(let i=0;i<20;i++){__cap.wake();pintar(1,33)}");await p.keyboard.press('KeyE');for(let i=0;i<300&&!await js(`__cap.tercera.mundo.dentro?.M?.nom==='${nom}'`);i++){await js("__cap.wake();pintar(2,33)");await p.waitForTimeout(40)}}
+await min(720);await entra(-33.3,10,-.34,'museo')
+for(const [n,x,y,a,c] of [['museo_tronos',17.4,5.9,11.6,12.4],['museo_acogida',25.6,2.2,21.4,8],['museo_galeria',4.6,5.3,1,4.4]]){await js(([x,y,a,c])=>__cap.tercera.mundo.dentro.poner({x,z:-y,yaw:Math.atan2(x-a,-(y-c)),planta:0,dist:2.6,pitch:.1}),[x,y,a,c]);await calma(10);await js("__cap.tercera.mundo.dentro.piezas.todas()");await calma(6);await mide(n)}
+await p.keyboard.press('KeyQ');await calma(14);await min(130);await entra(-20.2,3.2,.4,'casa');for(let i=0;i<60&&!await js("[...__cap.tercera.mundo.dentro.personas.hab.values()].filter(h=>h.listo).length>=4");i++)await calma(2)
+await js("__cap.tercera.mundo.dentro.poner({x:3.9,z:-1.7,planta:1,yaw:.9,pitch:.4,dist:2.4})");await calma(20);await mide('dormitorio_noche');await b.close()

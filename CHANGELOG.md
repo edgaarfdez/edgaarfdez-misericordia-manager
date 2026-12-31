@@ -1,3 +1,15 @@
+# 0.47 · Misericordia al Detalle
+
+31 de diciembre de 2026. Rama `claude/misericordia-al-detalle`, sin fusionar. Informe en `docs-detalle47/INFORME.md`.
+
+- Museo: interior nuevo, recorrido numerado, atriles, muro cronológico, cruz de guía y faroles.
+- Portón de la capilla: la cámara ya no pierde al protagonista, la hoja no atrapa y los vecinos entran hasta un banco.
+- Exterior de la casa: patio, césped, escalones y puerta. Escalones provisionales.
+- Dormir: secuencia completa, manta con la forma del cuerpo y una plaza por persona.
+- Corregido: la búsqueda de caminos en interiores podía congelar el juego.
+
+---
+
 # 0.46 · Consolidación
 
 31 de diciembre de 2026. En `main`. Informe en `docs-consolidacion-046/INFORME.md`.
