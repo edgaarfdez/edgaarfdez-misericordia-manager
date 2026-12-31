@@ -189,6 +189,8 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
   // Empuje para no atravesar vehículos ni vecinos
   estorbo(x,z,y,sinMio){
    let ex=0,ez=0
+   // En la capilla los vecinos comparten sitio con el presidente: tampoco se atraviesan
+   if(z<9.8&&Math.abs(x)<4)for(const n of gente.gente){if(n.dentro!=='cap'||!n.interior)continue;const q=n.a.punto,d=Math.hypot(x-q.x,z-q.z)||.01;if(d<.46&&Math.abs(q.y-y)<1.2){ex+=(x-q.x)/d*(.46-d);ez+=(z-q.z)/d*(.46-d)}}
    for(const [n] of this.cercanos({x,z,y},.5)){const q=n.a.punto,d=Math.hypot(x-q.x,z-q.z)||.01;ex+=(x-q.x)/d*(.5-d);ez+=(z-q.z)/d*(.5-d)}
    for(const a of [...(config.trafico!==false?[...trafico.autos.filter(a=>!a.propio),...(trafico.parking?.lista||[])]:[]),...(coche41&&!sinMio?[coche41]:[])]){
     const p=a.p;if(!p||Math.abs(p.x-x)+Math.abs(p.z-z)>9||Math.abs(p.y-y)>2)continue

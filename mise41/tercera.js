@@ -239,6 +239,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   sentar(q){if(jugador)sentarse({x:q.x,z:q.z,g:q.giro})},
   vestir(){jugador?.grupo.removeFromParent();jugador?.destruye();jugador=null;cargar()},
   gesto(c){if(jugador?.tiene(c))jugador.gesto(c,{veces:1});wake()},
+  encara(g){giro=g;vida()?.situar41(pos,giro,0);wake()},
   viajar(q,fin=q){
    if(conduce&&!bajar(true))return
    col.preparar(q.x,q.z,true)
@@ -293,7 +294,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
     if(!ux&&!uz)continue
     const q=col.apartar(pos.x+ux,pos.z+uz,pos.y,RADIO),g=ok(q.x,q.z)
     if(g===null)continue
-    const c=vida()?.estorbo?.(q.x,q.z,pos.y)
+    let c=vida()?.estorbo?.(q.x,q.z,pos.y);const h47=capilla?.fisica?.empuje?.(q.x,q.z,pos.y,ux,uz);if(h47)c=c?{x:c.x+h47.x,z:c.z+h47.z}:h47   // la hoja del portón de la capilla también es sólida
     if(c){q.x+=c.x;q.z+=c.z;const r=col.apartar(q.x,q.z,pos.y,RADIO);if(ok(r.x,r.z)===null)continue;q.x=r.x;q.z=r.z}
     pos.x=q.x;pos.z=q.z;pie=cota(pos.x,pos.z,pos.y)??g;pos.y=Math.max(pos.y,pie-ESCALON);hecho=true;break
    }
@@ -340,6 +341,8 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   if(el>amax){vel.x+=ex/el*amax;vel.y+=ez/el*amax}else{vel.x=mx;vel.y=mz}
   const ax=pos.x,az=pos.z,ay=pos.y
   if(vel.lengthSq()>1e-6)paso(dt,vel.x*dt,vel.y*dt)
+  // Quieto junto al portón mientras se abre: la hoja lo aparta con suavidad en vez de cruzarlo
+  else{const e=capilla?.fisica?.empuje?.(pos.x,pos.z,pos.y);if(e){const l=Math.hypot(e.x,e.z)||1,m=Math.min(l,dt*1.1);paso(dt,e.x/l*m,e.z/l*m)}}
   // bajada: cae hasta el suelo
   const g=cota(pos.x,pos.z,pos.y+.05);if(g!==null){pie=g;if(pos.y>g+.002){vy-=9.8*dt;pos.y=Math.max(g,pos.y+vy*dt)}else{if(vy<-2.2)jugador?.aterriza(vy);pos.y=g;vy=0}}
   const real=dt?Math.hypot(pos.x-ax,pos.z-az)/dt:0,ido=vel.length();rapidez+=(Math.min(real,ESPRINT*1.1)-rapidez)*suave(24,dt)
@@ -356,17 +359,25 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
  }
  // ---- Cámara ---------------------------------------------------------------------------------
  const miraA=new T.Vector3(),dir=new T.Vector3(),der=new T.Vector3(),ojo=new T.Vector3(),mira=new T.Vector3(),SOND=[[0,0],[.2,.12],[-.2,.12],[.2,-.12],[-.2,-.12]]
- let yCam=0,iniciado=false
+ let yCam=0,iniciado=false,umbral47=0,rodeo47=0
  function colocar(dt,aspect){
   yCam=iniciado?yCam+(pos.y-yCam)*suave(Math.abs(pos.y-yCam)>.6?30:11,dt):pos.y;iniciado=true
   const estrecho=aspect<1,e=lim(pitch,...PITCH)
   dir.set(Math.sin(yaw)*Math.cos(e),Math.sin(e),Math.cos(yaw)*Math.cos(e));der.set(Math.cos(yaw),0,-Math.sin(yaw))
   // pivote sobre el hombro; si hay un muro pegado al costado, se recoge hacia la cabeza
-  const h=conduce?0:estrecho?aj.hombro*.4:aj.hombro,alto=conduce?1.5:aj.altura,hl=Math.max(0,col.rayo(pos.x,yCam+alto,pos.z,Math.sign(h)*der.x,0,Math.sign(h)*der.z,Math.abs(h)+.24)-.24)
+  const k47=conduce||mundo.dentro?0:capilla?.fisica?.umbral?.(pos)??0;umbral47+=(k47-umbral47)*suave(k47>umbral47?14:5,dt)
+  const h=(conduce?0:estrecho?aj.hombro*.4:aj.hombro)*(1-umbral47),alto=conduce?1.5:aj.altura,hl=Math.max(0,col.rayo(pos.x,yCam+alto,pos.z,Math.sign(h)*der.x,0,Math.sign(h)*der.z,Math.abs(h)+.24)-.24)
   const px=pos.x+der.x*Math.sign(h)*Math.min(Math.abs(h),hl),pz=pos.z+der.z*Math.sign(h)*Math.min(Math.abs(h),hl)
   pivote.set(px,yCam+alto,pz)
-  const pedida=lim(dist*(estrecho?1.18:1),...LIMITES41.distancia)+(conduce?3:0);let r=pedida
-  for(const [a,b] of SOND){const q=col.rayo(pivote.x+der.x*a*.5,pivote.y+b*.5,pivote.z+der.z*a*.5,dir.x+der.x*a/pedida,dir.y+b/pedida,dir.z+der.z*a/pedida,pedida+.25);r=Math.min(r,q-.22)}
+  const pedida=lim(dist*(estrecho?1.18:1),...LIMITES41.distancia)+(conduce?3:0),abre47=1-.62*umbral47
+  const mide=()=>{let r=pedida;for(let [a,b] of SOND){a*=abre47;b*=abre47;const q=col.rayo(pivote.x+der.x*a*.5,pivote.y+b*.5,pivote.z+der.z*a*.5,dir.x+der.x*a/pedida,dir.y+b/pedida,dir.z+der.z*a/pedida,pedida+.25);r=Math.min(r,q-.22)}return r}
+  let r=mide()
+  // En el portón de la capilla el muro queda pegado a la espalda: la cámara rodea lo justo para no perder al presidente. El mando no cambia
+  if(umbral47>.3||Math.abs(rodeo47)>.01){
+   const apunta=a=>{dir.set(Math.sin(yaw+a)*Math.cos(e),Math.sin(e),Math.cos(yaw+a)*Math.cos(e));der.set(Math.cos(yaw+a),0,-Math.sin(yaw+a))}
+   let meta=0,mejor=r;if(r<1.25&&umbral47>.3)for(const a of [.22,-.22,.45,-.45,.7,-.7,.95,-.95,1.2,-1.2]){apunta(a);const q=mide()-Math.abs(a)*.25-(Math.sign(a)!==Math.sign(rodeo47)&&Math.abs(rodeo47)>.05?.25:0);if(q>mejor+.12){mejor=q;meta=a;if(q>1.25)break}}
+   rodeo47+=(meta-rodeo47)*suave(meta?9:3.5,dt);apunta(rodeo47);r=mide()
+  }
   r=Math.max(.32,r)
   if(r<libre){libre=r;sinTecho=.28}else if((sinTecho-=dt)<=0)libre+=Math.min(4*dt,(r-libre)*suave(4.2,dt))   // entra de golpe, sale con calma
   ojo.copy(pivote).addScaledVector(dir,libre)

@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict'
+import {camino47,cota47,PLAZAS47,SUELO47} from './paso47.mjs';import {CAJAS,PRISMAS} from './datos45.mjs'
+const choca=(x,z,y,r)=>CAJAS.filter(([x0,y0,z0,x1,y1,z1])=>y1>y+.45&&y0<y+1.4&&x>x0-r&&x<x1+r&&z>z0-r&&z<z1+r)
+test('El recorrido de los vecinos en la capilla no cruza muros ni pilares',()=>{for(const p of [0,1])for(let s=0;s<PLAZAS47;s++){const R=camino47(p,s);for(let i=1;i<R.length-1;i++)for(let k=0;k<=20;k++){const t=k/20,a=R[i-1],b=R[i],x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;if(z>9.05)continue;const c=choca(x,z,cota47(z)-SUELO47,.12).filter(c=>c[2]!==9.15);assert.equal(c.length,0,`puerta ${p} sitio ${s} (${x.toFixed(2)},${z.toFixed(2)}) ${JSON.stringify(c[0])}`)}}})
+test('Pisan el suelo: cada punto está a la cota del peldaño',()=>{for(let z=9.7;z>1;z-=.05){const y=cota47(z)-SUELO47,k=Math.floor((z-8.33)/.27),real=z>9.07?.735:k>=0?.1725*Math.min(4,k+1):0;assert(Math.abs(y-real)<.18,z+' '+y+' '+real)}})
+test('Cada uno en su sitio',()=>{const v=new Set();for(let s=0;s<PLAZAS47;s++){const q=camino47(1,s).at(-1);const k=q.x+','+q.z;assert(!v.has(k));v.add(k);for(const w of v){const [x,z]=w.split(',').map(Number);if(w!==k)assert(Math.hypot(x-q.x,z-q.z)>.5)}}})
