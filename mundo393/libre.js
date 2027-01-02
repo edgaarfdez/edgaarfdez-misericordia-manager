@@ -25,7 +25,7 @@ import {nombreSala} from '../salto/interior/puntos45.mjs'
 const corto45=a=>Math.atan2(Math.sin(a),Math.cos(a))
 import {avisoLimite} from '../viveiro45/limites45.mjs'
 const distancia=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
-export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,gesto,viajar,sentar,vestir,acciones=()=>null}){
+export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,lugar,pos,gesto,viajar,sentar,vestir,encara,acciones=()=>null}){
  const v=vida(),{estado,gente,red,trafico,persistir,noticia}=v.contexto,u=v.personal.u
  const m=iniciar(u),lista=destinos(puntos,gente.viviendas,u),puertas=indice(lista)
  const ids=new Map()
@@ -100,9 +100,9 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   import('../salto/juego/probador45.js').then(({probador45})=>{probador=probador45(u,{inicial:inicial===true,fin(si,d){probador=null;ui.classList.remove('probando45');if(si){u.aspecto45=d.aspecto;if(d.nombre){u.nombre=d.nombre;estado().presidente.nombre=d.nombre}vestir()}persistir()}})})
  }
  function salir(){
-  if(!dentro||cambio||m.actividad)return
+  if(!dentro||cambio||m.actividad||dentro.personas?.enCama)return
   cerrar()
-  transicion(()=>{dentro.destruir();dentro=null;mira45=null;rapido=0;m.interior=m.pos=null;persistir()})
+  transicion(()=>{const l=dentro.l;dentro.destruir();dentro=null;mira45=null;if(l.uso==='casa'||l.uso==='museo'){if(l.uso==='casa')viajar({x:l.x+l.nx,y:pos.y,z:l.z+l.nz});encara?.(Math.atan2(l.nx,l.nz))}rapido=0;m.interior=m.pos=null;persistir()})
  }
  function cancelarEntrada(){
   carga++;abriendo=false
@@ -445,7 +445,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  }
  // En casa y en el museo el cuerpo acelera, gira y frena como en la calle
  function andar45(x,z,dt,corre){
-  const p=dentro.p,s=Math.sin(p.yaw),c=Math.cos(p.yaw),a=p.x,b=p.z,l=Math.min(1,Math.hypot(x,z)),puede=!cambio&&panel.hidden&&!m.actividad&&!probador&&!ruedaAbierta()&&l>.05
+  const p=dentro.p,s=Math.sin(p.yaw),c=Math.cos(p.yaw),a=p.x,b=p.z,l=Math.min(1,Math.hypot(x,z)),puede=!cambio&&panel.hidden&&!m.actividad&&!dentro.personas.enCama&&!probador&&!ruedaAbierta()&&l>.05
   const m0=puede?(corre?2.35:1.28)*Math.max(.55,l)*(dentro.plano.enEsc(p.x,p.z)?.66:1):0,meta=m0&&acciones()?.activa?acciones().tope(m0,corre):m0;let dif=0
   if(puede){dif=corto45(Math.atan2(x*c+z*s,z*c-x*s)-p.giro);p.giro=corto45(p.giro+Math.sign(dif)*Math.min(Math.abs(dif),(corre?8:10)*dt))}
   const f=meta*Math.max(.08,Math.cos(Math.min(1.5,Math.abs(dif))));rapido+=Math.max(-7*dt,Math.min(5.5*dt,f-rapido));if(rapido>.01)dentro.mueve(Math.sin(p.giro)*rapido*dt,Math.cos(p.giro)*rapido*dt)
@@ -461,9 +461,9 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   return guiaPie.avanzar(dt,reloj())
  },parar:guiaPie.parar,get destino(){return guiaPie.destino?.id},get pose(){
   if(!dentro&&!(capilla.fisica?.dentro(pos)&&m.actividad))return null
-  if(mira45)return pose45(m.actividad)
+  if(mira45)return dentro.personas?.enCama?'cama47':pose45(m.actividad)   // la cama lleva su propia secuencia
   return ({dormir:'dormir_boca_arriba','sofá':'sentado_relajado',silla:'sentado_mirando',rezar:'rezar_de_pie'})[m.actividad?.id]
- },get dentro(){return dentro},get factor(){return ritmo(u)},get bloqueado(){return !!cambio||abriendo||!panel.hidden||!!m.actividad||!!probador||ruedaAbierta()||!!dentro?.obs?.activo},
+ },get dentro(){return dentro},get factor(){return ritmo(u)},get bloqueado(){return !!cambio||abriendo||!panel.hidden||!!m.actividad||!!probador||ruedaAbierta()||!!dentro?.obs?.activo||!!dentro?.personas?.enCama},
   mirar(dx,dy=0){if(!dentro)return;if(mira45)dentro.mirar(dx,dy);else dentro.p.yaw-=dx},acercar(k){if(mira45)dentro.acercar(k)},
   actuar(){if(dentro?.obs?.activo){dentro.obs.cerrar();return true}if(probador||ruedaAbierta())return true;guiaPie.parar();if(abriendo){cancelarEntrada();return true}if(!panel.hidden)return true;if(!cerca)return false;if(!cambio&&!abriendo)cerca.fn();return true},
   tecla(k,repeat){

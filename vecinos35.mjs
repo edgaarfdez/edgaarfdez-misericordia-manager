@@ -8,6 +8,8 @@ import {iniciales,rutina} from './necesidades3611.mjs'
 import {personalidad,anotar,encuentro,vinculo} from './relaciones3611.mjs'
 import {preparar,ocupar,domicilio} from './propiedades3611.mjs'
 import {enCasa45} from './salto/interior/familia45.mjs'
+import {camino47,ANTE47,enCancel47} from './capilla45/paso47.mjs'
+import {portalon as portalon47} from './capilla45/estado45.mjs'
 // Un segundo de marcha equivale a un minuto de calendario, como en la procesión.
 // Los domicilios y empleos son destinos de simulación asociados a nodos transitables.
 // Ningún plan ni identificador depende de la posición de cámara.
@@ -16,8 +18,8 @@ import {pisadaSF,barreraSF,mundoSF} from './accesoSF.mjs'
 import {entradas} from './portales36.mjs'
 import {inicio} from './rutas32.mjs'
 export const accesos=[
- ['cap',-1.49,13.55,9.72,[-1.15,-1.16,-1.18,-1.18,-1.18,-1.18,-1.18,-1.18,-.98]],
- ['cap',1.49,12.25,9.72,[-1.13,-1.13,-1.12,-1.12,-1.12,-.98]],
+ ['cap',-1.49,13.55,9.72,[-1.15,-1.16,-1.18,-1.18,-1.18,-1.18,-1.18,-1.18,-1.137],-1.576],
+ ['cap',1.49,12.25,9.72,[-1.13,-1.13,-1.12,-1.12,-1.12,-1.137],1.47],
  ['sm',-87.75,673.18,680.35,[13.51,13.69,13.85,13.94,14.13,14.51,14.7,14.89,15.08,15.46,15.65,15.65],-87.88],
  ['sf',74.1,605.55,616.72,[5.6,5.6,5.6,5.6,5.6,5.6,5.68,6,6.3,6.51,6.6],74.2],
  ['mercado',63.544,540.165,541.833,[-.38,-.37,-.36,-.32,-.31,-.3,-.28],66.858],
@@ -451,7 +453,8 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
      const u=i%2?1.48:-1.18,v=5.2+.98*Math.floor(i/2)
      n.interior=p.tipo==='sm'?{x:-87.86+u*Math.cos(.15)+v*Math.sin(.15),z:680.5-u*Math.sin(.15)+v*Math.cos(.15),y:15.65}:
       p.tipo==='sf'?{x:74.22+u+.23*v,z:616.82+v-.23*u,y:p.dest.y}:
-      {x:p.x+(i%2?.34:-.34),z:8.95-.73*Math.floor(i/2),y:-.98}
+      camino47(p.i,i).at(-1)
+     n.tramo47=p.tipo==='cap'?1:undefined
     }
     n.estado=p.tipo==='mercado'?'Compras':n.rol==='cofrade'?'Preparativos':'Visita'
     n.espera=32+azar()*52+(n.rol==='cofrade'?24:0)
@@ -846,6 +849,24 @@ export function vecinos(red,guardado,limite=150,bloqueo,seed=351993,caja=cajaNeg
      n.fase='desdeP2';registrar(n)
     }
     continue
+   }
+   if(n.interior&&p?.tipo==='cap'){
+    // Capilla: se entra andando por el zaguán y el cancel hasta un banco, y se vuelve por el mismo camino
+    const R=camino47(p.i,n.sitio36??0),q=n.a.punto,fin=R.length-1
+    if(!Number.isInteger(n.tramo47))n.tramo47=fin
+    if(enCancel47(q)||n.tramo47>0&&n.tramo47<fin&&enCancel47(R[n.tramo47]))portalon47.cancel=tiempo
+    const topa=i=>{const m=R[i],a=actor?.punto;if(!a||Math.abs(a.y-q.y)>1.2)return false;const d=dist(q,a);return d<.75&&(m.x-q.x)*(a.x-q.x)+(m.z-q.z)*(a.z-q.z)>.2*d*dist(q,m)&&(n.cede47=(n.cede47||0)+dt)<4}
+    if(n.espera>0){
+     if(n.tramo47<=fin){n.banco36=false;if(topa(Math.min(fin,n.tramo47))){n.v=0;continue}if(direccion(n,R[n.tramo47],dt)){n.tramo47++;n.cede47=0}continue}
+     n.v=0;n.giro=Math.PI;n.banco36=true;n.espera-=dt;if(n.espera<=0)n.tramo47=fin-1;continue
+    }
+    n.banco36=false;if(n.tramo47>=fin)n.tramo47=fin-1
+    // Pide la puerta al llegar al pie de los peldaños, no desde el banco
+    if(n.tramo47<ANTE47(p.i)){if(p.usuario!==null&&p.usuario!==n.id){n.v=0;continue}p.usuario=n.id;if(p.apertura<.88&&n.tramo47<2){n.v=0;continue}}
+    if(topa(n.tramo47)){n.v=0;continue}
+    if(!direccion(n,R[n.tramo47],dt))continue
+    n.cede47=0;if(n.tramo47-->0)continue
+    p.usuario=null;n.interior=null;n.tramo47=undefined
    }
    if(n.interior&&p){
     if(n.espera>0){

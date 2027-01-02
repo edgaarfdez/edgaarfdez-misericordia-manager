@@ -8,22 +8,25 @@ import {portalon,EJE,CARA} from './portalon45.js'
 import {portalon as estado,pedida,PASA} from './estado45.mjs'
 import {BAJA,CX,PUERTA_CANCEL as PC,BANCO,CORRE_BANCO,CAJAS,PRISMAS,dentro} from './datos45.mjs'
 import {ANCHOR} from '../modules/capilla-interior/src/params.js'
-const UL={uLuz45:{value:0},uNoche45:{value:0},uCota45:{value:0}}
+const UL={uPuerta47:{value:0},uLuz45:{value:0},uNoche45:{value:0},uCota45:{value:0}}
+// La hoja interior de la portada izquierda estaba siempre echada: deja de dibujarse mientras pasa un vecino por esa puerta
+const IZQ47={value:0},CERO47={value:0}
 // Luz propia del interior: la del sol la tapan la cubierta y los muros. Ventanas del Evangelio, apliques, rebote del suelo y foco del altar.
 function iluminar(mat){
  if(mat.userData.luz45||!mat.isMeshStandardMaterial)return;mat.userData.luz45=true
  const previo=mat.onBeforeCompile,clave=mat.customProgramCacheKey?.bind(mat)
  mat.onBeforeCompile=(sh,r)=>{
-  previo?.call(mat,sh,r);Object.assign(sh.uniforms,UL)
+  previo?.call(mat,sh,r);Object.assign(sh.uniforms,UL,{uIzq47:mat.name==='F4_puerta'?IZQ47:CERO47})
   sh.vertexShader='varying vec3 vP45;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vP45=(modelMatrix*vec4(transformed,1.)).xyz;')
-  sh.fragmentShader='varying vec3 vP45;uniform float uLuz45,uNoche45,uCota45;\n'+sh.fragmentShader.replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+  sh.fragmentShader='varying vec3 vP45;uniform float uLuz45,uNoche45,uCota45,uPuerta47,uIzq47;\n'+sh.fragmentShader.replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
   if(uLuz45>.001){
-   vec3 p45=vP45-vec3(0.,uCota45,0.),n45=normalize((vec4(normal,0.)*viewMatrix).xyz);float dia=1.-uNoche45;
+   vec3 p45=vP45-vec3(0.,uCota45,0.);if(uIzq47>.5&&p45.x>-2.72&&p45.x<-.78&&p45.y>.55&&p45.y<3.55&&p45.z>8.98&&p45.z<9.42)discard;vec3 n45=normalize((vec4(normal,0.)*viewMatrix).xyz);float dia=1.-uNoche45;
    vec3 l45=mix(vec3(.30,.27,.235),vec3(.20,.155,.105),uNoche45)*(.72+.28*n45.y+.12*smoothstep(0.,6.,p45.y));
    for(int i=0;i<3;i++){vec3 w=vec3(-3.3,5.5,i==0?2.1:i==1?6.5:-4.3)-p45;float d=length(w);l45+=vec3(.78,.86,.95)*dia*max(0.,dot(n45,w/d)*.75+.25)*4.2/(6.+d*d);}
    for(int i=0;i<2;i++){vec3 w=vec3(i==0?-2.95:2.75,2.75,4.38)-p45;float d=length(w);l45+=vec3(1.,.70,.40)*max(0.,dot(n45,w/d)*.7+.3)*(1.9+1.3*uNoche45)/(1.6+d*d);}
    {vec3 w=vec3(0.,5.9,-2.4)-p45;float d=length(w);l45+=vec3(1.,.83,.60)*max(0.,dot(n45,w/d)*.8+.2)*(9.+3.*uNoche45)*smoothstep(-.6,-1.6,p45.z)/(5.+d*d);}
    {vec3 w=vec3(0.,1.2,-4.6)-p45;float d=length(w);l45+=vec3(1.,.88,.70)*smoothstep(4.6,7.,p45.y)*smoothstep(-.4,-1.4,p45.z)*max(0.,dot(n45,w/d)*.7+.3)*15./(12.+d*d);}
+   {vec3 w=vec3(1.47,1.95,9.55)-p45;float d=length(w);l45+=vec3(.86,.92,1.)*uPuerta47*dia*max(0.,dot(n45,w/d)*.75+.25)*3.4/(1.1+d*d);}   // claridad que entra por el portón abierto
    l45*=mix(1.75,1.35,uNoche45);
    reflectedLight.directDiffuse=mix(reflectedLight.directDiffuse,vec3(0.),uLuz45);reflectedLight.directSpecular*=1.-uLuz45;reflectedLight.indirectSpecular*=mix(1.,1.2,uLuz45);
    reflectedLight.indirectDiffuse=mix(reflectedLight.indirectDiffuse,diffuseColor.rgb*l45*(1.-metalnessFactor*.6),uLuz45);
@@ -39,6 +42,7 @@ function solido(cajas,prismas=[],nombre){
  for(const q of prismas)q.forEach(([x,z],i)=>{const [u,w]=q[(i+1)%q.length];cara([x,0,z],[x,4,z],[u,4,w],[u,0,w])})
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));const m=new T.Mesh(g,sinColor());m.name=nombre;m.userData.colision45=true;return m
 }
+const PANO47=c=>c[2]===7.97   // el paño del cancel frena el cuerpo, no la cámara
 export function crearCapilla45({scene,groups,cota,wake=()=>{},ensuciar=()=>{},aviso=()=>{}}){
  const suelo=cota+ANCHOR.y+BAJA                                     // cota absoluta de la nave
  UL.uCota45.value=suelo
@@ -50,15 +54,15 @@ export function crearCapilla45({scene,groups,cota,wake=()=>{},ensuciar=()=>{},av
  for(const p of puertas)groups.shell.add(p.fija,p.hoja)
  // --- Colisión: el interior no frena con sus 500.000 triángulos, sino con este juego de cajas ---
  const cuerpo=new T.Group();cuerpo.name='Colision45';scene.add(cuerpo)
- const int=solido(CAJAS,PRISMAS,'Colision45_interior');int.position.y=suelo
+ const int=solido(CAJAS.filter(c=>!PANO47(c)),PRISMAS,'Colision45_interior');int.position.y=suelo;const pano=solido(CAJAS.filter(PANO47),[],'Colision45_pano');pano.position.y=suelo;pano.userData.sinCamara=true
  const y0=cota,hoja=(i,x0,x1)=>{const m=solido([[(i?EJE:-EJE)+x0,0,CARA-.09,(i?EJE:-EJE)+x1,2.4,CARA+.03]],[],'Colision45_postigo'+i);m.position.y=y0;return m}
  const marcos=solido([[EJE-.74,0,CARA-.09,EJE-.5,3,CARA+.03],[EJE+.33,0,CARA-.09,EJE+.74,3,CARA+.03],[-EJE-.74,0,CARA-.09,-EJE+.74,3,CARA+.03]],[],'Colision45_marcos');marcos.position.y=y0
- const cierre=hoja(1,-.5,.33),cancelCerrado=solido([[PC.x0-.02,0,7.97,PC.x1,2.4,8.08]],[],'Colision45_cancel');cancelCerrado.position.y=suelo
- cuerpo.add(int,marcos,cierre,cancelCerrado);cuerpo.updateMatrixWorld(true)
+ const cierre=hoja(1,-.5,.33),cancelCerrado=solido([[PC.x0-.02,0,7.97,PC.x1,2.4,8.08]],[],'Colision45_cancel');cancelCerrado.position.y=suelo;cancelCerrado.userData.sinCamara=true
+ cuerpo.add(pano,int,marcos,cierre,cancelCerrado);cuerpo.updateMatrixWorld(true)
  // El terreno que quedaba por encima del suelo real de la nave
  let hoyo=null
  const abreHoyo=()=>hoyo??=abrirSuelo(scene,[-4.02,-9.1,4.02,9.32],suelo+.02,cota+5.8,o=>{for(let p=o;p;p=p.parent)if(p===groups.shell||p===groups.cubierta||p===raiz||p===cuerpo||p===groups.base)return true;return /cielo|lluvia/i.test(o.name)})
- let velo=[],hojaCerca=1
+ let velo=[],tCancel=0,vistoCancel=-9
  let raiz=null,muros=null,techo=null,cancel=null,listo=false
  const mats=new Set()
  /** Prepara el interior recién cargado: cota, cancel practicable, derrame derecho por simetría y techo. */
@@ -104,14 +108,32 @@ export function crearCapilla45({scene,groups,cota,wake=()=>{},ensuciar=()=>{},av
   if(quien)pos.copy(quien);else pos.y=-99
   let mueve=false
   for(const i of [0,1]){const m=pedida(i)>.02?Math.max(i&&estado.jugador?1:0,Math.min(1,estado.vecinos[i]||0)):0,a=giro[i];giro[i]=suave(a,m,1-Math.exp(-3.4*dt))
+   // La hoja nunca pasa por encima del presidente: si está en su recorrido, espera
+   if(i===1&&giro[1]!==a&&quien&&(enBarrido(giro[1])<R47&&enBarrido(giro[1])<=enBarrido(a)||giro[1]<a&&enVano()))giro[1]=a
    if(giro[i]!==a){mueve=true;const f=giro[i];puertas[i].hoja.rotation.y=-1.52*f*f*(3-2*f)}estado.abierto[i]=giro[i]}
   // El cancel se empuja al pasar: se abre con alguien cerca y vuelve solo
-  const cerca=quien&&Math.hypot(pos.x-.45,pos.z-8.05)<1.35&&pos.y<suelo+.9&&pos.z<9.4&&pos.y>suelo-.6;const c0=giroCancel;giroCancel=suave(c0,cerca?1:0,1-Math.exp(-(cerca?6:2.2)*dt))
+  if(estado.cancel!==vistoCancel){vistoCancel=estado.cancel;tCancel=.45}else tCancel-=dt
+  const cerca=tCancel>0||quien&&pos.y<suelo+.95&&pos.y>suelo-.6&&(Math.hypot(pos.x-.45,pos.z-8.05)<1.35||giro[1]>.5&&pos.z>8.05&&pos.z<10.5&&Math.abs(pos.x-1.45)<1.1);UL.uPuerta47.value=giro[1]+.35*giro[0];IZQ47.value=giro[0]>.02?1:0
+  const c0=giroCancel;giroCancel=suave(c0,cerca?1:0,1-Math.exp(-(cerca?6:2.2)*dt))
   if(cancel&&giroCancel!==c0){mueve=true;cancel.rotation.y=1.5*giroCancel}
   const libreP=giro[1]>PASA,libreC=giroCancel>.45;if(cierre.visible===libreP)cierre.visible=!libreP;if(cancelCerrado.visible===libreC)cancelCerrado.visible=!libreC
   if(mueve){wake();const t=performance.now();if(t-previo>120){ensuciar();previo=t}}
   return mueve
  }
+ // --- Hoja del portón como cuerpo: gira en (GX,GZ) y mide LH. Con ella no se cruza nadie, ni abierta ni moviéndose ---
+ const GX=EJE+.33,GZ=CARA-.03,LH=.70,R47=.255
+ const barrido=(x,z,f)=>{const g=1.52*f*f*(3-2*f),ux=-Math.cos(g),uz=-Math.sin(g),dx=x-GX,dz=z-GZ,t=Math.max(0,Math.min(LH,dx*ux+dz*uz)),ex=dx-ux*t,ez=dz-uz*t;return [Math.hypot(ex,ez),ex,ez]}
+ const enBarrido=f=>pos.y>-90&&pos.y<cota+1.2&&pos.y>suelo-.5?barrido(pos.x,pos.z,f)[0]:9
+ const enVano=()=>pos.y>-90&&Math.abs(pos.x-1.47)<.62&&Math.abs(pos.z-9.46)<.40
+ /** Empuje para el que anda junto al portón: aparta de la hoja abierta y, al cruzar, centra en el hueco. (vx,vz): avance pedido. */
+ function empuje(x,z,y,vx=0,vz=0){
+  if(Math.abs(x-1.47)>1.3||z<8.5||z>10.4||y>cota+1.2||y<suelo-.5)return null;let ex=0,ez=0
+  if(giro[1]>.05){const [d,a,b]=barrido(x,z,giro[1]);if(d<R47&&d>1e-4){ex+=a/d*(R47-d);ez+=b/d*(R47-d)}}
+  if(giro[1]>PASA&&Math.abs(x-1.47)<.72&&Math.abs(vz)>Math.abs(vx)*.7&&(vz<0?z<10.25&&z>9.1:z>8.75&&z<9.8)){const m=1.405-x,l=Math.min(Math.abs(m),Math.abs(vz)*.55);ex+=Math.sign(m)*l}
+  return ex||ez?{x:ex,z:ez}:null
+ }
+ /** Cuánto manda el portón sobre la cámara: 0 lejos, 1 en el hueco. */
+ const umbral=p=>{if(giro[1]<.3||p.y>cota+1.3||p.y<suelo-.5)return 0;const d=Math.hypot((p.x-1.45)*.8,p.z-9.35);return d>1.9?0:d<1.0?1:(1.9-d)/.9}
  const guardadas=[];let nave=null,vida=null;const copias=[]
  function vista(ojo,mira,noche){
   // Deshace lo ocultado en el fotograma anterior antes de decidir de nuevo
@@ -119,14 +141,20 @@ export function crearCapilla45({scene,groups,cota,wake=()=>{},ensuciar=()=>{},av
   UL.uNoche45.value=noche
   if(techo)techo.visible=d
   // En el zaguán el cancel queda pegado a la cámara: se desvanece para no cortar la vista (sigue siendo sólido)
-  const enZaguan=d&&ojo.z>8.2,o=enZaguan?Math.max(0,Math.min(1,(ojo.z-10.2)/.5)):1
+  const cruza=pos.y>-90&&(ojo.z-8.02)*(pos.z-8.02)<0&&pos.z<10.6&&ojo.z<9.5||ojo.z>7.7&&ojo.z<8.4&&ojo.x>-.6&&ojo.x<3.4,o=d&&cruza?0:1
   for(const q of velo){const k=q.material,t=o<1;if(k.transparent!==t){k.transparent=t;k.needsUpdate=true}k.opacity=o;q.visible=o>.01}
+  // Dentro del grueso de la fachada no hay nada que ver: si la cámara cruza por el hueco, el portalón no la tapa
+  {const g=ojo.z>9.1&&ojo.z<9.95&&Math.abs(ojo.x-EJE)<.85&&ojo.y<cota+3.4;puertas[1].fija.visible=!g}
+  // La hoja abierta del cancel queda en el zaguán, entre la cámara y quien entra: si corta la vista, no se dibuja
+  if(cancel){const g=cancel.rotation.y,w=PC.x1-PC.x0,hx=PC.x1,hz=PC.z,ex=-w*Math.cos(g),ez=w*Math.sin(g);let tapa=false
+   if(pos.y>-90&&pos.y<suelo+1.2&&giroCancel>.05&&Math.hypot(pos.x-hx,pos.z-hz)<3.2&&ojo.distanceTo(pos)<5)for(const o of [-.24,0,.24]){const l=Math.hypot(pos.x-ojo.x,pos.z-ojo.z)||1,px=pos.x-(pos.z-ojo.z)/l*o,pz=pos.z+(pos.x-ojo.x)/l*o,dx=px-ojo.x,dz=pz-ojo.z,D=dx*ez-dz*ex;if(Math.abs(D)<1e-6)continue;const t=((hx-ojo.x)*ez-(hz-ojo.z)*ex)/D,u=((hx-ojo.x)*dz-(hz-ojo.z)*dx)/D;if(t>0&&t<1&&u>-.12&&u<1.12){tapa=true;break}}
+   if(tapa)cancel.visible=false}
   if(cancel&&d&&pos.y>-90&&pos.z>8.05&&ojo.z<8.3)cancel.visible=false   // al salir, la hoja del cancel queda entre la cámara y el presidente
   const h=puertas[1].hoja,dh=giro[1]>.5?Math.hypot(ojo.x-h.position.x,Math.max(0,8.8-ojo.z,ojo.z-9.6)):9;h.visible=dh>(d?2.2:1.25)||!d&&ojo.z>10.3   // dentro, la hoja abierta queda entre la cámara y el presidente al salir
   camDentro=d;return d
  }
  return {
-  antes:false,montar,paso,vista,abreHoyo,suelo,estado,puertas,dentro:(p)=>dentro(p.x,p.z)&&p.y<suelo+1.6,luz:UL,
+  empuje,umbral,antes:false,montar,paso,vista,abreHoyo,suelo,estado,puertas,dentro:(p)=>dentro(p.x,p.z)&&p.y<suelo+1.6,luz:UL,
   get listo(){return listo},get camaraDentro(){return camDentro},get techo(){return techo},get cancel(){return cancel},get apertura(){return giro[1]},
   /** El interior se dibuja si se puede ver: puerta abierta o alguien dentro. */
   get visible(){return listo&&(giro[1]>.01||giro[0]>.01||camDentro||pos.y>-90&&dentro(pos.x,pos.z))},
@@ -141,7 +169,8 @@ export function crearCapilla45({scene,groups,cota,wake=()=>{},ensuciar=()=>{},av
      else if(Math.hypot(o.position.x-cx,o.position.z-cz)<1.5){o.visible=false;guardadas.push(o)}}}
    if(!camDentro){
     // Desde la calle, con el cancel cerrado, solo se ve el zaguán: la nave, el altar y las imágenes no se dibujan (unos 500 000 triángulos)
-    if(!listo||giroCancel>.01||!(giro[1]>.01||giro[0]>.01))return 0
+    const enfrente=cz>9.3&&cz<34&&Math.abs(cx)<3.2+(cz-9.3)*1.2   // desde el patio de la casa o de lado no se ve por la puerta, aunque un vecino tenga abierto el cancel
+    if(!listo||giroCancel>.01&&enfrente||!(giro[1]>.01||giro[0]>.01))return 0
     if(!nave){const B=new T.Box3();nave=[];scene.traverse(o=>{if(!o.isMesh)return;let r=o,c=false;while(r){if(r.name==='Capilla_interior'||r.name==='C4_Muros')c=true;r=r.parent}if(c&&!velo.includes(o)&&B.setFromObject(o).max.z<6.4)nave.push(o)})}
     for(const o of nave)if(o.visible){o.visible=false;guardadas.push(o)}
     return guardadas.length}

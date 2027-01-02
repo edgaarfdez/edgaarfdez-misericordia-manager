@@ -4,6 +4,9 @@ import * as T from 'three'
 import {personaje35,vehiculo35} from './figuras35.js'
 import {equipamiento35} from './mobiliario35.js'
 import {asiento40} from './real/calzada40.js'
+import {uv47,grada47,COTA_PUERTA47} from './mise41/plano47.mjs'
+// 0.47: quien entra o sale de la casa del presidente sube sus escalones (solo dibujo)
+const cota47=(n,p)=>{const y=p.y-asiento40(n,p.x,p.z);if(p.x<-26||p.x>-13||p.z<-1||p.z>7||p.y>2){n.__y47=undefined;return y}const [u,v]=uv47(p.x,p.z);if(u<3.4||u>8.2||v<-.3||v>2.7){n.__y47=undefined;return y}const m=grada47(p.x,p.z,COTA_PUERTA47,y),a=n.__y47??m;return n.__y47=a+(m-a)*.28}
 import {enlace41} from './mise41/enlace.js'
 import {enlace43} from './vehiculos43/enlace.js'
 import {enlace46} from './acciones46/enlace46.js'
@@ -172,7 +175,7 @@ export function escena35(grupo,config={},suave=null){
   }
   const vecino=n=>p=>{
    if(!visible(p,2)){cuentaNiveles[3]++;return}
-   if(h41&&!n.interior&&h41.emitir(n,{x:p.x,y:p.y-asiento40(n,p.x,p.z),z:p.z},n.giro||0,Math.max(0,n.v||0),dt)){cuentaNiveles[0]++;exponer(n,p);return}
+   if(h41&&(!n.interior||n.dentro==='cap')&&h41.emitir(n,{x:p.x,y:cota47(n,p),z:p.z},n.giro||0,Math.max(0,n.v||0),dt)){cuentaNiveles[0]++;exponer(n,p);return}
    const nl=lod(p,detalleP);cuentaNiveles[nl]++
    personaje35(api,n,p,j,dt,reloj,nl,exponer(n,p))
   }

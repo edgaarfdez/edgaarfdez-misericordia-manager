@@ -7,6 +7,7 @@ from malla import P as Pieza
 MAT['sonda']=None
 for p in sorted({k[0] for k in o.G}):
     o.planta=p;q=np.array([(x+a*.01,y+b*.01,1.25) for y in GY for x in GX for a,b in((-1,-1),(1,-1),(1,1),(-1,1))]);n=len(q)//4;f=np.array([(4*i,4*i+1,4*i+2) for i in range(n)]+[(4*i,4*i+2,4*i+3) for i in range(n)]);o.pon('sonda',Pieza(q,np.tile([0,0,1.],(len(q),1)),f),lm=False,desvio=False);o.pon('sonda',Pieza(q-[0,0,.004],np.tile([0,0,-1.],(len(q),1)),f[:,::-1]),lm=False,desvio=False)
+for k,X,F,col in getattr(mod,'piezas',list)():estorba(k,X,F,col)
 OB=monta(o,alto);plantas=sorted({p for p,l in OB});t0=time.time()
 def solo(ob):
     bpy.ops.object.select_all(action='DESELECT');ob.select_set(True);bpy.context.view_layer.objects.active=ob

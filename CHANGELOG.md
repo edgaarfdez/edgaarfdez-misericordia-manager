@@ -22,6 +22,19 @@
 
 ---
 
+# 0.47 · Misericordia al Detalle
+
+31 de diciembre de 2026. Rama `claude/misericordia-al-detalle`, fusionada en `main` el 2 de enero de 2027. Informe en `docs-detalle47/INFORME.md`.
+
+- Museo: interior nuevo, recorrido numerado, atriles, muro cronológico, cruz de guía y faroles.
+- Portón de la capilla: la cámara ya no pierde al protagonista, la hoja no atrapa y los vecinos entran hasta un banco.
+- Exterior de la casa: patio, césped, escalones y puerta. Escalones provisionales.
+- Dormir: secuencia completa, manta con la forma del cuerpo y una plaza por persona.
+- Corregido: la búsqueda de caminos en interiores podía congelar el juego.
+
+---
+
+
 # 0.47 · Santa María Real
 
 31 de diciembre de 2026. Informe en `docs-santa-maria-real/INFORME.md`.

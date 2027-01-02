@@ -7,6 +7,7 @@ import {caja,prisma,mata,albardilla,balaustrada} from '../real/kit40'
 import {datos41 as D} from './suelo41'
 import PON from './poniente41.json'
 import {calzada41} from './ambito41'
+import {exterior47} from './casa47'
 import {F41} from './materiales41'
 import {murete,malla,barrotes,pilar,hojaVerja,marco41,pasos,tramoDe,longitud,viga,interp,terr,GALV,FORJA} from './taller41'
 const ROJO=0x9c3a30,CREMA=0xd8cda6,VERDE=0x2f6a4c
@@ -42,7 +43,7 @@ export function cierres41(b,red){
   hojaVerja(b,q(.62),q(1.88),{h:2,k:CREMA,sep:.13});hojaVerja(b,q(2.82),q(4.5),{h:2,k:CREMA,sep:.14,diag:true});{const d=M.n[0]*(150-168)+M.n[1]*(65-95)>0?1:-1;hojaVerja(b,q(6.18),M.P(6.0,0,.05+d*1.66).filter((_,i)=>i!==1),{h:2,k:CREMA,sep:.14,diag:true})}}
  // Cierre del polideportivo y linderos interiores del colegio
  for(const p of [[[30.5,161.5],[44.9,134.5]],[[203.8,79.1],[196,40]],[[131.5,110.5],[117.5,79.5],[92,66],[85.5,51]]]){malla(b,red,p,{y:A,h:1.7,paso:3})}
- villa(b);conjunto(b);esquina(b)
+ villa(b);exterior47(b);conjunto(b);esquina(b)
 }
 function seto(b,x,z,w,h,d,k=0x4b6a38){const y=terr(x,z),n=Math.max(1,Math.round(w/.95)),m=Math.max(1,Math.round(d/1.1));for(let i=0;i<n;i++)for(let j=0;j<m;j++)anotarCopa(x+((i+.5)/n-.5)*w,y+h*.52+.06*Math.sin(i*3+j),z+((j+.5)/m-.5)*d,.72,h*.52,.72,k)}
 // Cierre de la villa: paños blancos con balaustrada, postes de granito con bola y portón negro

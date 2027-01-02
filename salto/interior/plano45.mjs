@@ -36,6 +36,7 @@ export function plano({muros,topes,ancho,fondo,alto,techo=2.72},{escalera=null}=
   const lim=(o,d,a,b)=>{if(d>1e-7)m=Math.min(m,(b-o)/d);else if(d<-1e-7)m=Math.min(m,(a-o)/d)};lim(x,dx,.32,ancho-.32);lim(z,dz,-fondo+.32,-.32)
   return Math.max(0,m)
  }
+ // 0.47: el margen de mejora es 1e-3. Con 1e-6 el redondeo de Float32 daba por mejor el mismo camino una y otra vez, y en rutas largas la búsqueda no acababa nunca
  // --- Rutas: A* sobre rejilla de 20 cm por planta, con la escalera como enlace ---
  const G=.2,nx=Math.ceil(ancho/G),nz=Math.ceil(fondo/G),rej=[null,null]
  const rejilla=pl=>rej[pl]??=(()=>{const a=new Uint8Array(nx*nz);for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const x=(i+.5)*G,z=-(j+.5)*G;a[j*nx+i]=!enEsc(x,z)&&libre(x,z,pl,.23)?1:0}return a})()
@@ -46,7 +47,7 @@ export function plano({muros,topes,ancho,fondo,alto,techo=2.72},{escalera=null}=
   const saca=()=>{const r=cola[0],u=cola.pop();if(cola.length){cola[0]=u;let i=0;for(;;){let k=2*i+1;if(k>=cola.length)break;if(k+1<cola.length&&cola[k+1][0]<cola[k][0])k++;if(cola[k][0]>=cola[i][0])break;[cola[k],cola[i]]=[cola[i],cola[k]];i=k}}return r}
   const pon=e=>{cola.push(e);let i=cola.length-1;while(i){const k=i-1>>1;if(cola[k][0]<=cola[i][0])break;[cola[k],cola[i]]=[cola[i],cola[k]];i=k}}
   while(cola.length){const [,c]=saca();if(c===f)break;const i=c%nx,j=Math.floor(c/nx)
-   for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dz)continue;const u=i+dx,v=j+dz;if(u<0||v<0||u>=nx||v>=nz)continue;const n=v*nx+u;if(!a[n]||dx&&dz&&(!a[j*nx+u]||!a[v*nx+i]))continue;const w=g[c]+Math.hypot(dx,dz);if(w<g[n]-1e-6){g[n]=w;de[n]=c;pon([w+Math.hypot(u-fx,v-fz),n])}}}
+   for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dz)continue;const u=i+dx,v=j+dz;if(u<0||v<0||u>=nx||v>=nz)continue;const n=v*nx+u;if(!a[n]||dx&&dz&&(!a[j*nx+u]||!a[v*nx+i]))continue;const w=g[c]+Math.hypot(dx,dz);if(w<g[n]-1e-3){g[n]=w;de[n]=c;pon([w+Math.hypot(u-fx,v-fz),n])}}}
   if(g[f]>1e8)return null
   const r=[];for(let c=f;c>=0;c=de[c])r.push([(c%nx+.5)*G,-(Math.floor(c/nx)+.5)*G]);r.reverse()
   // endereza: quita puntos si el tramo directo está libre

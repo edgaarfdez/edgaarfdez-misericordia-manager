@@ -1,0 +1,9 @@
+{
+ "nota": "Misericordia al Detalle (31-12-2026). Edgar pide arreglar el exterior de su casa: pavimento, césped, escalones de la puerta y detalles de la fachada. Salen 943 triángulos y entran 2.249, todos en la parcela (x -30,5 a -8,2; z -15,6 a 14,2), salvo los del pavimento que cruzaban su tapia: fuera de ella solo cambia por dónde se parten, no la cota ni el material. Capilla, puente y resto de la orilla, idénticos.",
+ "objetos": {
+  "zona41/Orilla_Misericordia/territorio38#ffffff": {
+   "triangulos": 390474,
+   "firma": "d4fd2965388a07c1cde1434444a76d8adda323fec912ca96d2052f9bdda019ad"
+  }
+ }
+}

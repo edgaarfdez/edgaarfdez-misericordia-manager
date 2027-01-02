@@ -41,9 +41,9 @@ export function crearColision(scene,{fuera=()=>[]}={}){
  // Temporal común. Cada bloque conserva únicamente una copia del tramo usado.
  let tris=new Float32Array(9216)
  function construir(i,j,l){
-  const x0=i*BLOQUE,z0=j*BLOQUE,x1=x0+BLOQUE,z1=z0+BLOQUE;let usados=0
+  const x0=i*BLOQUE,z0=j*BLOQUE,x1=x0+BLOQUE,z1=z0+BLOQUE,sin=[];let usados=0
   for(const [o] of l){
-   const p=o.geometry.attributes.position,A=p.array,simple=p.isBufferAttribute&&A instanceof Float32Array&&p.itemSize===3,M=o.matrixWorld,id=esIdentidad(M),sect=o.userData.sectores
+   const desde=usados,p=o.geometry.attributes.position,A=p.array,simple=p.isBufferAttribute&&A instanceof Float32Array&&p.itemSize===3,M=o.matrixWorld,id=esIdentidad(M),sect=o.userData.sectores
    const ind=o.geometry.index
    const toma=(a,b,c)=>{
     let ax,ay,az,bx,by,bz,cx,cy,cz
@@ -62,6 +62,7 @@ export function crearColision(scene,{fuera=()=>[]}={}){
    if(sect){const I=ind.array;for(const s of sect)if(id?s.bounds.max.x>=x0&&s.bounds.min.x<=x1&&s.bounds.max.z>=z0&&s.bounds.min.z<=z1:true)for(let k=s.inicio,f=k+s.cuenta;k<f;k+=3)toma(I[k],I[k+1],I[k+2])}
    else if(ind)for(let k=0;k+2<ind.count;k+=3)toma(ind.getX(k),ind.getX(k+1),ind.getX(k+2))
    else for(let k=0;k+2<p.count;k+=3)toma(k,k+1,k+2)
+   if(o.userData.sinCamara&&usados>desde)sin.push([desde/9,usados/9])   // frena el cuerpo pero no la cámara
   }
   const t=tris.slice(0,usados),n=t.length/9,ny=new Float32Array(n),fino=new Uint8Array(n),celdas=Array.from({length:N*N},()=>[])
   if(tris.length>36864)tris=new Float32Array(9216)
@@ -73,6 +74,7 @@ export function crearColision(scene,{fuera=()=>[]}={}){
    const a0=Math.max(0,Math.floor((Math.min(t[q],t[q+3],t[q+6])-x0-.02)/CELDA)),a1=Math.min(N-1,Math.floor((Math.max(t[q],t[q+3],t[q+6])-x0+.02)/CELDA)),b0=Math.max(0,Math.floor((Math.min(t[q+2],t[q+5],t[q+8])-z0-.02)/CELDA)),b1=Math.min(N-1,Math.floor((Math.max(t[q+2],t[q+5],t[q+8])-z0+.02)/CELDA))
    for(let b=b0;b<=b1;b++)for(let a=a0;a<=a1;a++)celdas[b*N+a].push(k)
   }
+  for(const [a,b] of sin)fino.fill(1,a,b)
   const Indice=n<=65536?Uint16Array:Uint32Array
   return {t,ny,fino,celdas:celdas.map(c=>Indice.from(c)),n}
  }

@@ -2,7 +2,7 @@
 // propia estancia con corrección de caja y relieve por píxel. Una sola textura de luz por planta: sin luces dinámicas ni sombras en tiempo real.
 import * as T from 'three'
 export const CLASES={ // textura, metros, color, rugosidad, metal, clase
- enlucido:['enlucido',1.5],roble_suelo:['roble_suelo',1.6],roble:['roble',1],nogal:['nogal',1],piedra:['piedra',1.7],granito:['granito',.8],marmol:['marmol',1.6],porcelanico:['porcelanico',1.6],azulejo:['azulejo',1],lino:['lino',.25],algodon:['algodon',.3],lana:['lana',.5],terciopelo:['terciopelo',.5],cuero:['cuero',.3],cemento:['cemento',2],
+ enlucido:['enlucido',1.5],roble_suelo:['roble_suelo',1.6],losa:['losa',2.4],roble:['roble',1],nogal:['nogal',1],piedra:['piedra',1.7],granito:['granito',.8],marmol:['marmol',1.6],porcelanico:['porcelanico',1.6],azulejo:['azulejo',1],lino:['lino',.25],algodon:['algodon',.3],lana:['lana',.5],terciopelo:['terciopelo',.5],cuero:['cuero',.3],cemento:['cemento',2],
  blanco:[null,1,[1,1,1],.42,0],metal:[null,1,[1,1,1],.34,.55],laton:[null,1,[.78,.58,.30],.27,1],ceramica:[null,1,[1,1,1],.16,0],papel:[null,1,[1,1,1],.8,0],negro:[null,1,[1,1,1],.10,0],hoja:[null,1,[1,1,1],.5,0],lamina:['laminas',0,[1,1,1],.42,0],
  cristal:[null,1,[.9,.96,.95],.03,0,'cristal'],vidrio:[null,1,[1,1,1],.03,0,'vidrio'],visillo:[null,1,[.96,.95,.92],.9,0,'visillo'],espejo:[null,1,[.94,.95,.95],0,1],pantalla:[null,1,[1,.93,.80],.8,0,'pantalla'],bombilla:[null,1,[1,.86,.66],.5,0,'bombilla'],pantallaPC:[null,1,[.02,.02,.03],.1,0,'pc'],pantallaTV:[null,1,[.012,.012,.014],.08,0],fuego:[null,1,[0,0,0],.2,0,'fuego']}
 const V=/* glsl */`
