@@ -1,6 +1,6 @@
 # Operación Humanidad Realista · 0.49
 
-Base: `main` b221adc, integrada después con «Viveiro al milímetro» (c221949). Rama: `claude/humanidad-realista`. Copia de `main` anterior: `backup/main-antes-humanidad-048`.
+Base: `main` b221adc, integrada después con «Viveiro al milímetro» (c221949). Rama: `claude/humanidad-realista`. Copia de `main` anterior: `backup/main-antes-humanidad-049`.
 
 ## Hecho
 

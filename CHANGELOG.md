@@ -6,7 +6,7 @@
 - Cada vecino conserva su identidad y su agenda; su ropa es siempre la suya y cambia con la estación.
 - Probador: peinados, conjuntos nuevos y colores también para el personaje propio.
 - La gente proyecta sombra y pisa el pavimento. Brazos y manos ya no se hunden en la ropa.
-- El HTML baja unos 11 MB. Sin medir con gráfica real.
+- El HTML baja de 93,6 a 86,7 MB. Sin medir con gráfica real.
 
 ---
 
