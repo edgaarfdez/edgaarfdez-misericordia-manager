@@ -6,7 +6,7 @@
 import {ambiente} from './ambiente_estado.mjs'
 import * as medidor from './fluido/medidor.js'
 import {gunzipSync} from 'fflate'
-export const INMEDIATOS=['mapas','terreno','flota43','piezas44']
+export const INMEDIATOS=['mapas','terreno','flota43','piezas44','piezas48','verde48']
 const raiz=typeof document==='undefined'?null:document.documentElement
 export const marcas={inicio:typeof performance==='undefined'?0:performance.now()}
 medidor.M.carga=marcas

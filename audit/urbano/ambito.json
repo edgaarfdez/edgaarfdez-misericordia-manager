@@ -323,5 +323,11 @@
   "objetos": [
    "zona41/Parque_infantil_Misericordia/territorio38#ffffff"
   ]
+ },
+ "autorizado48": {
+  "nota": "Orden «Viveiro al milímetro» (2-1-2027), punto 5: señalización horizontal. Solo color de las rayas de aparcamiento de la Travesía da Marina, según Street View de agosto de 2026. Sin cambios de geometría.",
+  "objetos": [
+   "zona41/Punto_cero/territorio38#ffffff"
+  ]
  }
 }

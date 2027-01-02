@@ -4,6 +4,7 @@
 import {amarillo45} from '../viveiro45/amarillo45.mjs'
 import datos from '../fase2/aceras42.json'
 import marcas from '../fase2/marcas42.json'
+import {azul48} from '../cero/marcas44.js'
 import {point} from '../viarioP0'
 import {CAIDA} from './ambito40'
 import {superficie} from '../suelo3612.mjs'
@@ -73,5 +74,5 @@ export function aceras40(b,bor=b,asiento=()=>0){
    if(rigola)bor.quad(P(i,-.3,61,.006),P(i,0,61,.012),P(j,0,61,.012),P(j,-.3,61,.006),RIGOLA)
   }
  }
- marcas.t.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)if(!(c===0&&QUITAR44.villa.has(i/6))&&!marcaVieja44((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))arriba(b,cota(v[i],v[i+1],61,.014),cota(v[i+2],v[i+3],61,.014),cota(v[i+4],v[i+5],61,.014),MARCA[c])})
+ marcas.t.forEach((v,c)=>{for(let i=0;i<v.length;i+=6)if(!(c===0&&QUITAR44.villa.has(i/6))&&!marcaVieja44((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000))arriba(b,cota(v[i],v[i+1],61,.014),cota(v[i+2],v[i+3],61,.014),cota(v[i+4],v[i+5],61,.014),MARCA[c===0&&azul48((v[i]+v[i+2]+v[i+4])/3000,(v[i+1]+v[i+3]+v[i+5])/3000)?2:c])})
 }

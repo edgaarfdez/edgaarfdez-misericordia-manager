@@ -1,4 +1,4 @@
-# 0.48 · Humanidad Realista
+# 0.49 · Humanidad Realista
 
 2 de enero de 2027. Informe en `docs-humanidad48/INFORME.md`.
 
@@ -6,7 +6,19 @@
 - Cada vecino conserva su identidad y su agenda; su ropa es siempre la suya y cambia con la estación.
 - Probador: peinados, conjuntos nuevos y colores también para el personaje propio.
 - La gente proyecta sombra y pisa el pavimento. Brazos y manos ya no se hunden en la ropa.
-- El HTML baja de 92,4 a 81,6 MB. Sin medir con gráfica real.
+- El HTML baja unos 11 MB. Sin medir con gráfica real.
+
+---
+
+# 0.48 · Viveiro al milímetro
+
+2 de enero de 2027. Informe en `docs-milimetro48/INFORME.md`.
+
+- Microdetalle a pie de calle: bajantes de fundición, herrajes, cableado, placas de calle, sumideros, hierba, hojas y suciedad en los muros.
+- Mobiliario documentado en la Marina, Avenida de Galicia, Cervantes y la praza dos Abastos. Rayas azules de aparcamiento.
+- Pavimento, calzada y piedra con uso. Escaparates con género y prendas creíbles.
+- Roca en la escollera y hierba con viento en las praderas.
+- Sin cambios en colisión, navegación ni tráfico.
 
 ---
 
