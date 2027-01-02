@@ -15,7 +15,7 @@ import {validar,caminante,destinos,inicio} from './rutas32.mjs'
 import datos from './pasos32.json'
 import {suelo} from './altimetria'
 import {enlazarAccesos} from './accesosAstra2.mjs'
-import {puntos41} from './mise41/puntos.js'
+import {puntos41,lugar41} from './mise41/puntos.js'
 import {escalinata} from './portales36.mjs'
 import {vecinos} from './vecinos35.mjs'
 import {circulacion35} from './trafico35.mjs'
@@ -209,7 +209,7 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
   via.geometry=new T.BufferGeometry().setFromPoints([actor.punto,...actor.cola].map(q=>new T.Vector3(q.x,q.y+.075,q.z)))
  }
  function ir(n){
-  if(!personal.libre){personal.abrir();return}
+  if(!personal.libre){noticia(t('Termina primero lo que estás haciendo','Remata primeiro o que estás a facer'));return}
   caja?.registrar('ruta jugador',0,n?.id??'sin destino',actor.punto)
   if(!n||!actor.ir(n.id)){
    caja?.registrar('sin ruta jugador',0,n?.id,actor.punto)
@@ -242,7 +242,12 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
  speed.onclick=()=>{marcha=marcha===1?10:marcha===10?40:1;speed.textContent='×'+marcha}
  cancel.onclick=()=>{actor.cancelar();traza();guardarPos();aviso(t('Recorrido cancelado','Percorrido cancelado'),'parado');wake()}
  close.onclick=salir
- const personal=vidaPersonal({estado,actor,gente,red,ir,seleccionar,persistir,wake,noticia})
+ const personal=vidaPersonal({estado,actor,persistir,wake,noticia,gente,red})
+ // Mandos de la interfaz (interfaz50/): caminar sin abrir la barra antigua, correr y seguir al protagonista con la cámara
+ const mando50={actor,ir,
+  parar(){if(!actor.cola.length)return;actor.cancelar();traza();guardarPos();aviso(t('Recorrido cancelado','Percorrido cancelado'),'parado');wake()},
+  seguir(si){if(si){visor.parar();ui.soltar();previaSF=null;Object.assign(goal,{v:Math.min(goal.v,17)});centrar()}siguiendo=si;fijar();wake()},get siguiendo(){return siguiendo},
+  correr(si){if(si!==carrera)correr.click()},get carrera(){return carrera}}
  if(personal.libre&&personal.u.destino&&red.nodos.has(personal.u.destino))ir(red.nodos.get(personal.u.destino))
  const activos=visual.activos,proy=new T.Vector3()
  const depurar=location.hash.includes('debug38')?panel38(red,gente,trafico,datos35,()=>{
@@ -348,7 +353,7 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
   suave.alfa=c.vel?acumulado/.05:1
   M.marca('simulacion')
   const visitasHoy=gente.visitas()
-  personal.actualizar(ahora);cuerpo.visible=!personal.u.enCasa
+  cuerpo.visible=!personal.u.enCasa
   const pos=personal.posicion
   vestir(personal.u)
   cuerpo.position.copy(pos);cuerpo.position.y=pisadaSF(red.perfilSF,pos.x,pos.z)??pos.y;principal.animar(dt,personal.u.puerta?1:avanzo?velocidad:0,personal.u.puerta?personal.orientacion:giro,c.min,false,personal.u.tarea?.id==='charla')
@@ -382,14 +387,20 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
   // Con gente a la vista se dibuja al ritmo de la pantalla (el límite de imágenes lo pone world.js); de muy lejos basta con ocho veces por segundo
   if(!libre41){if(cam.v>240){if(!timer)timer=setTimeout(()=>{timer=0;wake()},120)}else wake()}
  }
+ let toque50=null   // último punto del mundo tocado sin entidad: lo usa el menú contextual
  function elegir(ray){
+  toque50=null
   const visibles=[]
   scene.traverseVisible(o=>{if(o.isMesh&&o.name!=='Contacto'&&(!o.material.transparent||o.material.opacity>.45&&o.material.userData.base!=null))visibles.push(o)})
   let hit=ray.intersectObjects(visibles,false)[0];const q48=visual.toca(ray.ray);if(q48&&(!hit||q48.distance<hit.distance))hit={...q48,object:{userData:{}},gente48:q48.e.n}
   if(!hit)return false
   const entidad=visual.entidad(hit)
   if(entidad?.puerta35==='cap'){contacto('place');return true}
-  if(entidad&&!entidad.puerta35){visor.mostrar(entidad);return true}
+  if(entidad?.id===990000){contacto('presidente');return true}
+  if(entidad&&!entidad.puerta35){
+   if(!entidad.a&&!entidad.tipo){toque50={x:hit.point.x,y:suelo(hit.point.x,hit.point.z),z:hit.point.z};contacto('figurante',entidad);return true}   // figurantes de un acto: sin ficha propia
+   visor.mostrar(entidad);return true
+  }
   let root=hit.object
   while(root&&root!==scene){
    if(root.userData.visita){contacto('persona',root.userData.visita);return true}
@@ -400,6 +411,7 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
    for(const [n,{modelo}] of activos)if(root===modelo.root&&n.rol){contacto('persona',n);return true}
    root=root.parent
   }
+  toque50={x:hit.point.x,y:hit.point.y,z:hit.point.z,objeto:hit.object.name||''}
   if(bar.hidden)return false
   const {x,y,z}=hit.point
   ir(hit.object.name==='Landro'?null:red.cerca(x,z,1.6,y,actor.nodo.grupo))
@@ -434,7 +446,7 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
    camara:{...goal}}
  }
  const datosFluido=()=>({renderizados:gente.gente.reduce((s,n)=>s+activos.has(n),0),vecinos:gente.gente.length,fuera:gente.gente.reduce((s,n)=>s+!n.dentro,0),vehiculosActivos:trafico.autos.length,vehiculos:trafico.autos.length+(trafico.parking?.lista?.length||0),cochesVistos:[...activos.keys()].filter(a=>a.via||a.tipo&&!a.rol).length})
- return {contexto:{estado,gente,red,trafico,persistir,noticia,adelantar45},grupo,personal,ui,datosFluido,...tercera41,visor,datos35,instantanea,restaurar,actualizar,elegir,destruir,soltar,seleccionar,salir,guardarPos,localizar,inspeccion,
+ return {contexto:{estado,gente,red,trafico,persistir,noticia,adelantar45},grupo,personal,mando50,get toque50(){return toque50},suelo50:suelo,lugar50:lugar41,ui,datosFluido,...tercera41,visor,datos35,instantanea,restaurar,actualizar,elegir,destruir,soltar,seleccionar,salir,guardarPos,localizar,inspeccion,
   get enRuta(){return !!actor.cola.length},get id(){return perfil.id},
   get sitio(){return actor.nodo.id===inicio?'inicio':actor.nodo.celda},
   nombre(v){nombre.textContent=v||'Presidente'}}

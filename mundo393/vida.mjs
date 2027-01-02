@@ -49,12 +49,13 @@ export function pasoVida(u,h,t){
  anotar(u,t,fin);m.aviso=fin
 }
 export function ritmo(){return 1} // Necesidades voluntarias
+/** Lo que aporta cada artículo: [efectos, hidratación] */
+export const consumo={Agua:[{},55],Bocadillo:[{Saciedad:46},0],Pan:[{Saciedad:26},0],Café:[{Energía:22},15],Menú:[{Saciedad:68,Diversión:10},22],Jabón:[{Higiene:34},0],Revista:[{Diversión:26},0]}
 export function usar(u,id){
  const m=u.mundo,b=m.bolsa
  if(!(b[id]>0))return false
- const tipos={Agua:[{},55],Bocadillo:[{Saciedad:46},0],Pan:[{Saciedad:26},0],Café:[{Energía:22},15],Menú:[{Saciedad:68,Diversión:10},22],Jabón:[{Higiene:34},0],Revista:[{Diversión:26},0]}
- if(!tipos[id])return false
- efecto(u,...tipos[id]);b[id]--
+ if(!consumo[id])return false
+ efecto(u,...consumo[id]);b[id]--
  if(['Agua','Café','Bocadillo','Menú'].includes(id))b.Envase=(b.Envase||0)+1
  return true
 }

@@ -23,6 +23,7 @@ import {superficie} from '../suelo3612.mjs'
 import {jornada} from '../ciudad34.mjs'
 import {abrirRueda,ruedaAbierta} from '../salto/juego/rueda45.js'
 import {crearAcciones} from '../acciones46/acciones46.js'
+import {ui50} from '../interfaz50/enlace50.js'
 import {abrirMapa,mapaAbierto,cerrarMapa} from '../salto/juego/mapa45.js'
 const PASEO=.95,ANDAR=1.55,CORRER=3.5,ESPRINT=4.6,RADIO=.27,CAIDA=.65,ORILLA=-3.45,PITCH=[-.62,1.18]
 // Gestos del jugador: rótulo, clip, si se hace solo con el cuerpo de arriba y cuántas veces
@@ -52,7 +53,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
  GESTOS41.forEach(([es,gl,c,arriba,n],i)=>{const b=document.createElement('button');b.setAttribute('role','menuitem');b.textContent=`${i+1} · ${t(es,gl)}`;b.onclick=()=>gesticula(i);rueda.append(b)})
  bCorrer.textContent=t('Correr','Correr');bCorrer.onclick=()=>{siempre=!siempre;bCorrer.setAttribute('aria-pressed',String(siempre))}
  accion.onclick=()=>actuar()
- const textoAyuda=()=>{ayuda.textContent=tactil?t('Arrastra a la izquierda para andar y a la derecha para mirar','Arrastra á esquerda para andar e á dereita para mirar'):t('WASD · andar   /   E · interactuar   /   M · destinos   /   T · traer mi coche   /   B · mi vida   /   I · inventario   /   J · agenda   /   V · gestión','WASD ou frechas: andar · Maiús: correr (manter: esprint) · Z: pasear · Espazo: saltar · X: agacharse · T: traer o meu coche · G: xestos · rato: mirar · roda: distancia · V: vista de xestión')}
+ const textoAyuda=()=>{ayuda.textContent=tactil?t('Arrastra a la izquierda para andar y a la derecha para mirar','Arrastra á esquerda para andar e á dereita para mirar'):t('WASD · andar   /   E · interactuar   /   M · destinos   /   Tab · menú de vida   /   T · traer mi coche   /   V · gestión   /   H · ayuda','WASD ou frechas: andar · Maiús: correr (manter: esprint) · Z: pasear · Espazo: saltar · X: agacharse · T: traer o meu coche · G: xestos · rato: mirar · roda: distancia · V: vista de xestión')}
  let borraAyuda=0
  function mostrarAyuda(){textoAyuda();ayuda.classList.add('visible');clearTimeout(borraAyuda);borraAyuda=setTimeout(()=>ayuda.classList.remove('visible'),9000)}
  // ---- Entrada --------------------------------------------------------------------------------
@@ -67,7 +68,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
    if(e.code==='Space'){if(!e.repeat)salta45();e.preventDefault();e.stopImmediatePropagation();return}
   }
   if(ruedaAbierta()&&mundo.tecla(e.code,e.repeat)){e.preventDefault();e.stopImmediatePropagation();return}
-  if((conduce||maniobra||uso||aire||A46.activa)&&['KeyI','KeyJ','KeyB','KeyM'].includes(e.code)){
+  if(!ui50.abrir&&(conduce||maniobra||uso||aire||A46.activa)&&['KeyI','KeyJ','KeyB','KeyM'].includes(e.code)){
    e.stopImmediatePropagation();mostrarAviso(conduce?'Baja del coche para usar el menú':'Termina el movimiento antes de abrir el menú');return
   }
   if(mundo.tecla(e.code,e.repeat)){e.preventDefault();e.stopImmediatePropagation();return}
@@ -492,13 +493,12 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   }else aplicar(ojo,mira,fov,aspect,libre<1?.045:.08)
   if(modo==='si'){
    if(!mundo.dentro){if(calle===null)calle=' ';rotular()}else calle=null
-   if(conduce)mundo.rotulo()   // la hora sigue corriendo durante el viaje
-   else if(!uso&&!aire&&!maniobra&&!mundo.bloqueado&&!mundo.dentro&&coche.junto(pos,.9)&&(!piloto()||['aparcado','detenido'].includes(piloto().g.modo))){mundo.paso(dt)
+   if(!conduce){if(!uso&&!aire&&!maniobra&&!mundo.bloqueado&&!mundo.dentro&&coche.junto(pos,.9)&&(!piloto()||['aparcado','detenido'].includes(piloto().g.modo))){mundo.paso(dt)
     cerca={tipo:'coche'};accion.hidden=ruedaAbierta();const texto=(tactil?'':'E · ')+(piloto()?'Tu coche':t('Conducir','Conducir'));if(accion.textContent!==texto)accion.textContent=texto}
    else{if(cerca?.tipo==='coche'){cerca=null;accion.hidden=true}
     if(!uso&&mundo.paso(dt))cerca=null
     else if(mundo.dentro){cerca=null;accion.hidden=true}
-    else{if(!cerca)accion.hidden=true;buscar()}}
+    else{if(!cerca)accion.hidden=true;buscar()}}}
    const r46=A46.rotulo;if(r46!==null){accion.hidden=!r46||ruedaAbierta();const x=(tactil?'':'E · ')+r46;if(accion.textContent!==x)accion.textContent=x}
   }
   if(modo==='si'){oir45(dt,pausa);ojo45(dt)}
@@ -518,6 +518,8 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
  }
  return {mundo,acciones:A46,interior393:(r,d,a)=>mundo.pintar(r,jugador,d,a),fotograma,entrar,salir,puntero,col,ajustes:aj,limites:LIMITES41,cam,
   ajustar(k,v){aj[k]=v;if(k==='distancia')dist=v;guardarAjuste(k,v);wake()},
+  // 0.50 · subir al coche desde la cola de acciones: el último paso hasta la puerta lo da solo
+  subir50(){const c=coche.estado;if(!c||conduce)return;const q=coche.punto(...PUERTA);if(Math.hypot(q.x-pos.x,q.z-pos.z)<6)this.poner({x:q.x,z:q.z});subir()},puerta50:()=>coche.estado?coche.punto(...PUERTA):null,get ocupado(){return !!(maniobra||uso||aire||trans||A46.activa)},
   subir,bajar,traerCoche,coche,elige45,salta45,get piloto(){return piloto()},get mapa(){return mapaAbierto()},get destino(){return mundo.destino},get conduce(){return conduce},get maniobra(){return !!maniobra},
   get modo(){return modo},get activa(){return modo!=='no'},get pos(){return pos},get yaw(){return yaw},get pitch(){return pitch},get giro(){return giro},get transicion(){return !!trans},
   get vecinos(){return modo==='si'||modo==='saliendo'?vecinos:null},get listo(){return !!jugador},get distancia(){return libre},get cerca(){return cerca},get jugador(){return jugador},get cuerpo(){return {rapidez,rampa,escalon,aliento,esprinta,w:jugador?.w,fase:jugador?.fase,clip:jugador?.nombre,capas:jugador?.capas.map(c=>c.nombre),alza,agacha,uso:uso?.fase??null}},saltar,gesticula,actuar,agacharse(v=!agacha){agacha=v},

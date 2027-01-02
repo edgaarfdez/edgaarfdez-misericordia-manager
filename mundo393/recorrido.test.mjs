@@ -28,7 +28,7 @@ function entorno(capilla={}){
  const v={personal:{u},contexto:{estado:()=>s,gente,red,trafico:{},persistir:noop,noticia:noop},situar41:noop,cercanos:()=>[]}
  const libreta=libre({vida:()=>v,grupo,puntos:[{id:'capilla-puerta',z:11.6,radio:3}],capilla,ui,suelta:noop,accion,lugar:new Nodo(),pos,gesto:noop,viajar:q=>pos.copy(q)})
  const tick=()=>{for(let i=0;i<30;i++)libreta.paso(.04)}
- const pulsar=txt=>{const e=ui.children[2].children.find(x=>x.textContent.startsWith(txt));assert.ok(e&&!e.disabled,txt);e.onclick();tick()}
+ const pulsar=txt=>{const e=ui.children.find(c=>c.className==='ficha393').children.find(x=>x.textContent.startsWith(txt));assert.ok(e&&!e.disabled,txt);e.onclick();tick()}
  function pintar(){
   let escena
   assert.ok(libreta.pintar({render:(scene,cam)=>{scene.updateMatrixWorld();escena=scene;assert.ok(scene.children.includes(jugador.grupo));assert.ok(cam.position.toArray().every(Number.isFinite))}},jugador,.04,1.6))

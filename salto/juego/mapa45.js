@@ -10,14 +10,15 @@ let abierto=null
 export const mapaAbierto=()=>!!abierto
 export const cerrarMapa=()=>abierto?.cierra()
 /** lugares: [{id,nombre,x,z}] · yo, coche: {x,z} · modo: 'coche' | 'pie' · elegir(lugar). */
-export function abrirMapa({lugares,yo,coche,plan,elegir,alCerrar,titulo='¿A dónde vamos?',boton='Ir en coche'}){
+export function abrirMapa({lugares,yo,coche,plan,elegir,alCerrar,extra,titulo='¿A dónde vamos?',boton='Ir en coche'}){
  cerrarMapa();if(!document.getElementById('css-mapa45')){const s=document.createElement('style');s.id='css-mapa45';s.textContent=CSS;document.head.append(s)}
  document.exitPointerLock?.();const raiz=document.createElement('section');raiz.id='mapa45';raiz.setAttribute('role','dialog');raiz.setAttribute('aria-label',titulo);const cv=document.createElement('canvas'),lado=document.createElement('div');lado.className='lado45';raiz.append(cv,lado);document.body.append(raiz)
  const mk=(p,g,x,c)=>{const e=document.createElement(g);if(x!=null)e.textContent=x;if(c)e.className=c;p.append(e);return e}
  let sel=null,k=1,cx=20,cz=290,arr=null,sucio=true,vivo=true;const c=cv.getContext('2d'),L=lugares.map(l=>({...l,d:Math.hypot(l.x-yo.x,l.z-yo.z)})).sort((a,b)=>a.d-b.d)
  mk(lado,'h2',titulo);const p=mk(lado,'p','Elige un lugar de la lista o toca cualquier punto del plano.'),lista=mk(lado,'div',null,'lista'),bot=L.map(l=>{const b=mk(lista,'button');b.type='button';mk(b,'span',l.nombre);mk(b,'small',l.d<1000?Math.round(l.d/10)*10+' m':(l.d/1000).toFixed(1).replace('.',',')+' km');b.onclick=()=>pon(l);b.ondblclick=()=>va();return b})
  const fin=mk(lado,'div',null,'fin'),si=mk(fin,'button',boton,'si'),no=mk(fin,'button','Volver');si.dataset.id='mapa45-ir';si.disabled=true;si.onclick=()=>va();no.onclick=()=>cierra()
- function pon(l){sel=l;bot.forEach((b,i)=>b.setAttribute('aria-pressed',String(L[i]===l)));si.disabled=false;const q=plan?.(l);p.textContent=l.nombre+(q?' · '+q:'');const X=(l.x-cx)*k,Z=(l.z-cz)*k;if(Math.abs(X)>cv.clientWidth*.42||Math.abs(Z)>cv.clientHeight*.42){cx=l.x;cz=l.z}sucio=true}
+ const otro=extra&&mk(fin,'button',extra.texto,'otro');if(otro){otro.dataset.id='mapa45-extra';otro.disabled=true;otro.onclick=()=>{const l=sel;if(!l)return;cierra();extra.fn(l)};fin.insertBefore(otro,no)}
+ function pon(l){sel=l;bot.forEach((b,i)=>b.setAttribute('aria-pressed',String(L[i]===l)));si.disabled=!!l.no;if(otro)otro.disabled=!extra.vale(l);const q=l.no||plan?.(l);p.textContent=l.nombre+(q?' · '+q:'');const X=(l.x-cx)*k,Z=(l.z-cz)*k;if(Math.abs(X)>cv.clientWidth*.42||Math.abs(Z)>cv.clientHeight*.42){cx=l.x;cz=l.z}sucio=true}
  function va(){if(!sel)return;const l=sel;cierra();elegir(l)}
  function cierra(){if(!vivo)return;vivo=false;abierto=null;removeEventListener('keydown',tecla,true);raiz.remove();alCerrar?.()}
  const pt=(x,z)=>[cv.clientWidth/2+(x-cx)*k,cv.clientHeight/2+(z-cz)*k],anchos={primary:8.3,primary_link:6.9,tertiary:7,tertiary_link:5,residential:5.4,unclassified:5,living_street:4.6,service:3.8,pedestrian:3.6,footway:1.5,steps:1.8,path:1.3}

@@ -38,10 +38,12 @@ for(const id in BLOQUES)if(!usados.has(id))throw Error('Bloque declarado y no us
 for(const f of Object.keys(menu.metafile.inputs))if(/node_modules\/three|\.bin$|urban\.js$/.test(f))throw Error('El menú arrastra '+f)
 const read=p=>fs.readFileSync(p,'utf8'),cuerpo=r=>r.outputFiles[0].text
 const bloque=(id,b)=>{const z=gzipSync(b,{level:9}),gz=z.length<b.length*.97;return `<script type="text/plain" id="b39-${id}"${gz?' data-gz="1"':''}>${(gz?z:b).toString('base64')}</script>\n`}
+// Cartel de la portada: fotograma del propio motor (interfaz50/prueba/cartel.mjs). Se ve mientras se levanta la villa
+const cartel=()=>fs.existsSync('interfaz50/cartel.webp')?'#cartel50{background-image:url(data:image/webp;base64,'+fs.readFileSync('interfaz50/cartel.webp').toString('base64')+')}':''
 fs.writeFileSync(destino,
   read("template.html")
     .replace("</body>",()=>"<!--\n"+['three','lucide','fflate'].map(n=>read(`node_modules/${n}/LICENSE`)).join("\n")+"\n--></body>")
-    .replace("/*css*/",()=>read("style.css")+read("viva/interfaz.css"))
+    .replace("/*css*/",()=>read("interfaz50/fuentes.css")+read("style.css")+read("interfaz50/estilo.css").replace(/\/\*[^]*?\*\//g,"").replace(/\n\s*/g,"")+cartel())
     .replace("/*bundle*/",()=>cuerpo(menu).replaceAll("</script","<\\/script"))
     .replace("<!--bloques-->",()=>bloque('mapas',fs.readFileSync(BLOQUES.mapas))+bloque('terreno',fs.readFileSync(BLOQUES.terreno))+bloque('flota43',fs.readFileSync(BLOQUES.flota43))+bloque('piezas44',fs.readFileSync(BLOQUES.piezas44))+bloque('piezas48',fs.readFileSync(BLOQUES.piezas48))+bloque('verde48',fs.readFileSync(BLOQUES.verde48))+bloque('mundo',Buffer.from(cuerpo(mundo)))+bloque('humanos',humanos)+bloque('gente48',fs.readFileSync(BLOQUES.gente48))+bloque('capilla',fs.readFileSync(BLOQUES.capilla))
       +['texturas45','casa45','museo45','gente45','patrimonio46','clips46','bus46','coche46'].map(k=>bloque(k,fs.readFileSync(BLOQUES[k]))).join('')

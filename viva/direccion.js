@@ -50,7 +50,7 @@ export function organizar({s,panel,command,go,value,h,p,field,row,action}){
   p(u.asistentes.length+' asistentes · '+u.relevos+' relevos · satisfacción '+(u.puntos>0?'+':'')+u.puntos+' · conservación −'+u.desgaste)
  }
  const card=crear(panel,'section',null,'vivaCard')
- crear(card,'small','SEMANA SANTA VIVA   /   SIMULACIÓN')
+ crear(card,'small','Semana Santa viva, simulación')
  crear(card,'strong','Capilla de la Misericordia')
  crear(card,'span','Salida y regreso por el trazado de Viveiro. Andas provisionales sin imágenes.')
  const ruta=field('Recorrido','breve','select',['breve','puente','completo'].map(k=>[k,itinerarios[k][0]+' · '+Math.round(rutas[k].largo)+' m']))

@@ -38,7 +38,8 @@ export async function abrir(html,{q='high',dibujo=false,ancho=1600,alto=900,hash
  if(await p.evaluate(()=>document.documentElement.dataset.mundo==='error')){
   await b.close();throw Error('Falló la carga de Viveiro: '+errores.join(' | '))
  }
- await p.evaluate("pintar(1,50);pulsar('new');pulsar('skip')")
+ // Desde la 0.50 «Nueva partida» pregunta nombre y vista: se empieza desde la de gestión, como antes
+ await p.evaluate("pintar(1,50);pulsar('new');document.querySelector('[data-id=modo-iso]')?.click();document.querySelector('[data-id=empezar]')?.click();pulsar('skip')")
  // Nombra cada pasada según el destino para saber de dónde salen las llamadas
  await p.evaluate(()=>{const r=__cap.renderer,o=r.render.bind(r),sh=r.shadowMap.render
   let n=0;r.render=(s,c)=>{const d=r.getRenderTarget(),antes=__gl.pase;__gl.pases++

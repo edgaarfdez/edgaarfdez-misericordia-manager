@@ -28,6 +28,9 @@ import {crearAutomatico} from './fluido/automatico.mjs'
 import {cuentaNiveles} from './escena35'
 import {crearCadencia} from './fluido/cadencia39.mjs'
 import {celda} from './atlas31.mjs'
+import {crearCine} from './interfaz50/cine50.js'
+import {crearRetratos} from './interfaz50/retrato50.js'
+import {crearInterfaz} from './interfaz50/interfaz50.js'
 import {peticiones} from './rutas32.mjs'
 import {setTide} from './landro'
 import {frame} from './bounds.mjs'
@@ -75,8 +78,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
   let run = null,
     prev = 0,
     summary = "",
-    travel = null,
-    epoch = 0;
+    travel = null;
   const gl = renderer.getContext(),
     gpu = gl.getExtension("WEBGL_debug_renderer_info");
   const gpuName = String(
@@ -191,6 +193,8 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     height;
   let modoCamara = 'iso', activa = camera;
   const lente = crearLente({ suelo });
+  // 0.50 · planos de la portada y retratos hechos con el propio motor
+  const cine50=crearCine({velo:v=>document.body.style.setProperty('--velo50',v.toFixed(3)),rotulo:n=>{const e=document.getElementById('plano50');if(e)e.textContent=n},abre:()=>{document.body.dataset.vivo50=''}}),retratos50=crearRetratos({wake:()=>wake()});let toma50=null,serie50
   // 0.39 · exploración en tercera persona. Se crea al entrar por primera vez.
   let tercera = null, opc41 = {}, libreta41 = null, ojo41 = null;
   const goal = { x: 0, z: 0, a: -0.6, v: 24, elev: 0.52, y: 3.1 },
@@ -198,7 +202,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     ray = new T.Raycaster();
   // Consola de captura y diagnóstico: solo con #captura en la dirección
   enlace43.infra=crearInfra(enlace43.flota);scene.add(enlace43.infra.grupo)
-  if(/captura|medir/.test(location.hash))window.__cap={T,scene,renderer,camera,get activa(){return activa},modo:m=>{modoCamara=m},goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake,ojo:p=>{ojo41=p;wake()},get tercera(){return tercera},get vida(){return peaton},get fisica45(){return capilla45},farolas:farolas38}
+  if(/captura|medir/.test(location.hash))window.__cap={cine50,T,scene,renderer,camera,get activa(){return activa},modo:m=>{modoCamara=m},goal,now,groups,city,ambiente,grafico,suelo:(x,z)=>transitable(x,z).y,pose:p=>{Object.assign(goal,p);Object.assign(now,p);wake()},wake,ojo:p=>{ojo41=p;wake()},get tercera(){return tercera},get vida(){return peaton},get fisica45(){return capilla45},farolas:farolas38}
   function resize() {
     width = innerWidth;
     height = innerHeight;
@@ -478,26 +482,12 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     cadencia.latido(t)
     const limite=MEDIDA||M.prueba?0:cadencia.limite({foco:document.hasFocus(),pie:!!tercera?.activa})
     if(!menu&&!cadencia.toca(t,limite)){raf=requestAnimationFrame(frame);return}
-    if (menu && !reduce && t - last < 60) return wake();
+    if (menu && !reduce && t - last < 32) return wake();   // portada: unos 30 fotogramas por segundo bastan para un movimiento lento
     let dt = Math.min(0.09, (t - last) / 1000);
     last = t;
     if(tercera?.activa&&!menu)dirty=true;
-    if (menu && !reduce) {
-      if (!epoch) epoch = t;
-      let f = (t - epoch) / 1000,
-        phase = f % 90;
-      goal.a = -0.54 + 0.29 * Math.sin(f * 0.14);
-      if (phase > 8) {
-        let u = Math.sin(((phase - 8) * Math.PI) / 82) ** 2;
-        goal.z = u * 590;
-        goal.x = -Math.min(62, goal.z * 0.18);
-        goal.y = transitable(goal.x, goal.z).y + 4;
-        goal.v = 25 + Math.min(85, goal.z * 0.45);
-        goal.elev = 0.72;
-        goal.a = -0.54 - u * 1.35;
-      } else Object.assign(goal, { x: 0, z: 0, v: 24, elev: 0.52, y: 3 });
-      wake();
-    }
+    toma50=menu?cine50.toma(t,{pendiente:!!city.pendiente,reducido:reduce}):null
+    if(toma50){Object.assign(goal,toma50.foco);Object.assign(now,toma50.foco);ambiente.hora50=toma50.hora;if(!reduce||city.pendiente)wake()}
     if (!dirty) return;
     // Perfil automático: la resolución adaptable va primero; el perfil solo cambia si no basta, con histéresis (fluido/automatico.mjs)
     if(mode==='auto'&&!menu&&!M.prueba){
@@ -557,11 +547,11 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     const a = now.a,
       s = Math.sin(a),
       c = Math.cos(a),
-      persp = modoCamara !== 'iso' && !menu && !inside,
+      persp = (modoCamara !== 'iso' && !menu || !!toma50) && !inside,
       e = persp ? now.elev : Math.max(.22, now.elev),
       requested = now.v * (height < 500 ? 1.11 : 1) * Math.max(1, 1.03 / aspect);
     city.horizonte.visible=persp   // relieve del IGN alrededor del mapa: solo a pie de calle
-    const shift = menu && aspect > 1 ? -0.115 * aspect : 0;
+    const shift = 0;
     bias += reduce
       ? targetBias - bias
       : (targetBias - bias) * (1 - Math.exp(-dt * 12));
@@ -585,7 +575,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     camera.updateProjectionMatrix();camera.updateMatrixWorld();
     activa=camera
     if(persp&&a41&&!a41.acabada)activa=a41.camara
-    else if(persp&&ojo41){const c=lente.camara,o=ojo41;c.position.set(o.x,o.y,o.z);c.fov=o.fov||60;c.aspect=aspect;c.near=.08;c.far=14000;c.lookAt(o.u,o.k,o.w);c.updateProjectionMatrix();c.updateMatrixWorld();activa=c}
+    else if(persp&&(toma50||ojo41)){const c=lente.camara,o=toma50?.ojo??ojo41;c.position.set(o.x,o.y,o.z);c.fov=o.fov||60;c.aspect=aspect;c.near=.08;c.far=14000;c.lookAt(o.u,o.k,o.w);c.updateProjectionMatrix();c.updateMatrixWorld();activa=c}
     else if(persp){lente.colocar(modoCamara==='tercera'?'calle':modoCamara,{x:f.x,y:now.y,z:f.z,v:now.v,a,e,aspect,dt});activa=lente.camara}
     const chapelOpen=roofs.activo("capilla")
     for(const [key,depth] of [["ArcoEntrada",2.65],["ArcoAltar",-3.6]]){
@@ -657,6 +647,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     consecutive = dirty;
     fill.intensity=walk?(night?9:24):0;fill.distance=14
     alumbrar(lamparas[0],glow);alumbrar(lamparas[1],walk?fill:altarLight)
+    if(retratos50.pendiente)retratos50.dibuja(renderer)
     if(tercera?.modo==="si"&&tercera.interior393(renderer,dt,aspect)){
       M.marca("dibujo")
     }else if(walk){
@@ -897,7 +888,9 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
           groups.ribs,
         ].includes(hit.object.parent)
       )
-        onSelect();
+        {onSelect();start=null;return}
+      // 0.50 · nada con nombre debajo: el punto del suelo o de la fachada abre el menú contextual
+      if(!inside&&peaton?.toque50)opc41.suelo?.(peaton.toque50)
     }
     start = null;
   };
@@ -1026,7 +1019,8 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     },
     carrera(opciones){
       opc41=opciones
-      if(peaton?.id!==opciones.perfil.id){
+      if(peaton?.id!==opciones.perfil.id||serie50!==opciones.serie){
+        serie50=opciones.serie
         peaton?.destruir()
         if(tercera){tercera.destruir();tercera=null;modoCamara='iso';if(libreta41){scene.remove(libreta41);libreta41=null}}
         peaton=paseo32({city,scene,goal,wake,groups,...opciones})
@@ -1038,6 +1032,8 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     iniciarPaseo(t,destino){
       stop();peaton.seleccionar(destino)
     },
+    retratos50,cine50,ui50:null,
+    interfaz(ctx){if(api41.ui50?.vida!==peaton||api41.ui50.gl!==!!ctx.prefs.gl){api41.ui50?.destruir();api41.ui50=crearInterfaz({...ctx,game:api41,canvas,wake});api41.ui50.gl=!!ctx.prefs.gl}return api41.ui50},
     get vida(){return peaton},get fisica45(){return capilla45},
     diagnostics() {
       diag.hidden = !diag.hidden;
@@ -1137,8 +1133,9 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     },
     menu(m) {
       if(m&&modoCamara==='tercera'){menu=true;salir41()}
-      epoch = 0;
       menu = m;
+      if(peaton)peaton.grupo.visible=!m;   // en la portada la gente no se mueve: mejor la villa sola
+      if(m){delete document.body.dataset.vivo50;cine50.reinicia()}else document.body.style.setProperty('--velo50','0');
       view(false);
       if (!m && !reduce) {
         now.v = 32;

@@ -1,0 +1,26 @@
+// node interfaz50/prueba/medidas.mjs juego.html carpeta · la interfaz en seis tamaños: nada se solapa, se sale de la pantalla ni recorta texto. Deja una captura por estado
+import {abrir} from '../../audit/fluido/arnes.mjs';import fs from 'node:fs';import assert from 'node:assert/strict'
+const [html='Misericordia.html',dir='/tmp/medidas',solo]=process.argv.slice(2),errores=[],malas=[];fs.mkdirSync(dir,{recursive:true})
+const {b,p}=await abrir(html,{ancho:1440,alto:810,q:'low',errores,prefs:{reduce:true}}),js=(f,a)=>p.evaluate(f,a),corre=async(n=10)=>{await js(n=>{for(let i=0;i<n;i++){__cap.wake();pintar(1,33)}},n);await p.waitForTimeout(260)}
+await p.addStyleTag({content:'body:not(.home) canvas:not(aside canvas,#mapa45 canvas,.mini34 canvas){visibility:hidden}html{background:linear-gradient(#9fb6bd,#8c978c 45%,#77807a)!important}body{background:none!important}'})
+await js("__estado().week=1;__estado().ciudad.min=780;window.U=()=>__juego.ui50;const u=__estado().ciudad.personal;u.nombre=__estado().presidente.nombre='Maximiliano Vilaboa Castiñeira'");await corre(30)
+for(const a of ['descanso','comer','plaza'])await js(a=>U().cola.poner({t:'tarea',a,r:{descanso:'Descansar',comer:'Comer',plaza:'Contemplar la plaza'}[a]}),a)
+const PIEZAS=['.arriba50','.campana50','.yo50','.cola50','.tiempo50','.galeria50','.vida50','.lugar41','.accion41','.salir393']
+const mira=nombre=>js(({PIEZAS,nombre})=>{const ve=e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&e.textContent!==undefined&&e.getBoundingClientRect().width>2,R=[],mal=[]
+ for(const s of PIEZAS){const e=document.querySelector(s);if(ve(e)&&(s!=='.lugar41'||e.textContent))R.push([s,e.getBoundingClientRect()])}
+ for(const [s,r] of R)if(r.left<-1||r.top<-1||r.right>innerWidth+1||r.bottom>innerHeight+1)mal.push(s+' se sale')
+ for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++){const [a,x]=R[i],[b,y]=R[j];if(a==='.yo50'&&b==='.cola50')continue;const w=Math.min(x.right,y.right)-Math.max(x.left,y.left),h=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);if(w>2&&h>2)mal.push(a+' con '+b+' '+Math.round(w)+'×'+Math.round(h))}
+ const P=[...document.querySelectorAll('.panel50,#ventana50>aside,#despacho50,.contexto50,#menu')].filter(ve);for(const e of P){const r=e.getBoundingClientRect();if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1)mal.push((e.className||e.id||e.tagName)+' se sale '+[r.left,r.top,r.right,r.bottom].map(Math.round));if(e.scrollWidth>e.clientWidth+2)mal.push((e.className||e.id||e.tagName)+' desborda en horizontal '+(e.scrollWidth-e.clientWidth))}
+ for(const e of document.querySelectorAll('button,.fila50,.row,h2')){if(!ve(e)||getComputedStyle(e).textOverflow==='ellipsis'||e.closest('.paso50,.persona50,#probador45,.yo50-cara'))continue;if(e.scrollWidth>e.clientWidth+3&&e.tagName!=='H2')mal.push('texto cortado: '+(e.textContent||e.title).slice(0,30)+' '+(e.scrollWidth-e.clientWidth))}
+ return mal},{PIEZAS,nombre})
+const T=[[1920,1080],[1440,810],[1280,720],[1024,768],[844,390],[390,844]].filter(([w])=>!solo||+solo===w)
+const foto=async(n)=>{const mal=await mira(n);if(mal.length)malas.push(n+': '+[...new Set(mal)].join('; '));await p.screenshot({path:`${dir}/${n}.jpg`,type:'jpeg',quality:86})}
+for(const [w,h] of T){await p.setViewportSize({width:w,height:h});await js("dispatchEvent(new Event('resize'))");await js("__juego.camara()!=='iso'&&U().vista('iso')");await corre(50);const k=w+'x'+h+'-'
+ await foto(k+'hud');for(const id of ['perfil','relaciones','inventario','vivienda','economia','agenda','actividades','familia']){await js(id=>U().abrir(id),id);await corre(2);await foto(k+id)}await js('U().cierra()')
+ await js("U().menu.abrir({x:innerWidth-40,y:innerHeight-60,...U().ops.casa()})");await foto(k+'contexto');await js('U().menu.cerrar()')
+ for(const id of ['centro','people','agenda','plan','assets']){await js(id=>document.querySelector('[data-id="centro"]')&&(U().alterna?.('centro'),document.querySelector('[data-id="desp-'+id+'"]')?.click()),id);await corre(2);if(await js("document.querySelector('#despacho50').hidden"))await js(id=>{U().alterna('centro');document.querySelector('[data-id="desp-'+id+'"]').click()},id);await foto(k+'despacho-'+id)}await p.keyboard.press('Escape')
+ await js("U().vista('tercera')");for(let i=0;i<60&&!await js("__cap.tercera?.listo");i++){await corre(4)}await js("__cap.tercera.poner({x:3,z:28,yaw:.2,dist:3.6});");await corre(50);await js("const a=document.querySelector('.accion41');a.hidden=false;a.textContent='E · Hablar con Iago Casal Pazos'");await foto(k+'pie')
+ await js("U().hud.despliega(true);U().abrir('agenda')");await corre(2);await foto(k+'pie-panel');await js("U().cierra();U().hud.despliega(false)")
+ await js("document.querySelector('[data-id=home]').click()");await corre(4);await foto(k+'menu');for(const id of ['new','saves','prefs','controles']){await js(i=>document.querySelector('#menu [data-id="'+i+'"]').click(),id);await p.waitForTimeout(150);await foto(k+'menu-'+id)}await p.keyboard.press('Escape');await js("document.querySelector('#menu [data-id=continue]').click()");await corre(20)
+}
+console.log(malas.join('\n')||'Sin solapes, desbordes ni textos cortados');console.log(errores.slice(0,4));await b.close();assert(!malas.length&&!errores.length)

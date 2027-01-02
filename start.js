@@ -5,6 +5,8 @@ if(location.hash.includes('debug38'))window.exportarViveiro=()=>exportar({evento
 import {mando,organizar} from './viva/direccion.js'
 import {centro,etiquetas} from './centro37'
 import {opciones35} from './opciones35.js'
+import {pintarMenu,pintarNueva,pintarCargar,pintarControles,pintarSalir} from './interfaz50/portada50.js'
+import {crearDespacho,esCofradia} from './interfaz50/despacho50.js'
 import {opciones38} from './opciones38.js'
 import {M} from './fluido/medidor.js'
 import {gestionar,textos} from './gestion33'
@@ -17,32 +19,20 @@ import {
   Church,
   Landmark,
   Users,
-  Heart,
   CalendarDays,
-  Award,
   ShoppingBag,
   ScrollText,
-  Coins,
-  Menu,
   Play,
   Plus,
   Save,
-  BookOpen,
   Settings,
-  Info,
-  ArrowLeft,
-  ArrowRight,
+  Gamepad2,
+  LogOut,
   X,
   LocateFixed,
-  RotateCw,
-  Layers,
-  GraduationCap,
-  Trophy,
   House,
   DoorOpen,
   Eye,
-  PersonStanding,
-  Map as MapIcon,
 } from "lucide";
 import { balance, CATALOG, CATEGORIES } from "./engine.mjs";
 import { fresh, events, play, verify } from "./simulation.mjs";
@@ -103,7 +93,7 @@ const value = (n) =>
     currency: "EUR",
     minimumFractionDigits: n % 100 ? 2 : 0,
   })
-    .format(n / 100)
+    .format(n / 100 || 0)
     .replace(/^(\d)(\d{3})(?=\D|$)/, "$1.$2");
 const mesesGL = "xan feb mar abr maio xuño xul ago set out nov dec".split(" ");
 const date = (d) => prefs.gl
@@ -151,9 +141,17 @@ document.addEventListener('cofradia37',e=>{
  if(['centro','cuentas','avisos','assets','plan','pedidos'].includes(active)&&!panel.querySelector(':focus'))open(active)
  else draw()
 })
-function notify(text) {
+// Avisos: una tarjeta por mensaje, tres como mucho. «tipo»: '', error, habla o llegada. El texto también va a #status para lectores de pantalla.
+const registro=[]
+function notify(text,tipo='') {
   clearTimeout(timer);
   $("#status").textContent = text;
+  const caja=$('#avisos50'),ultimo=caja.lastElementChild
+  if(!home){registro.push({texto:text,tipo});if(registro.length>40)registro.shift()}
+  if(ultimo?.dataset.texto===text)ultimo.remove()
+  const a=el(caja,'p',text,'nota50 '+tipo);a.dataset.texto=text
+  while(caja.children.length>3)caja.firstChild.remove()
+  setTimeout(()=>{a.classList.add('fuera');setTimeout(()=>a.remove(),260)},Math.min(9000,3200+text.length*45));
   timer = setTimeout(() => ($("#status").textContent = ""), 3200);
 }
 const h = (str) => el(panel, "h3", str),
@@ -196,26 +194,25 @@ function title(id) {
   return {
     ...textos(t),...etiquetas(t),
     vehiculo:t('Vehículo','Vehículo'),cofradias:t('Otras cofradías','Outras confrarías'),ciudad:t('Viveiro vivo','Viveiro vivo'),ficha34:t('Actividad','Actividade'),
-    continue: "Continuar",
     new: t("Nueva partida", "Nova partida"),
-    saves: "Partidas guardadas",
+    saves: t("Cargar partida", "Cargar partida"),
+    controles: t("Controles", "Controis"),
+    salir: t("Salir", "Saír"),
     tutorial: "Tutorial",
     records: t("Logros y récords", "Logros e récords"),
     book: "Enciclopedia cofrade",
     prefs: t("Configuración", "Configuración"),
     info: t("Información y créditos", "Información e créditos"),
-    back: t("Volver a la app oficial", "Volver á app oficial"),
     money: "Economía",
-    people: t("Hermandad", "Irmandade"),
+    people: "Cofrades",
     assets: "Patrimonio",
     agenda: "Calendario",
     shop: "Mercado",
     place: t("Capilla de la Misericordia", "Capela da Misericordia"),
-    layers: "Capas",
+    layers: t("Vista y capas","Vista e capas"),
     site: places[landmark][0],
     intro: t("Bienvenido, presidente", "Benvido, presidente"),
     guide: t("Primeros pasos", "Primeiros pasos"),
-    reset: t("Nueva carrera", "Nova carreira"),
     next: "Avanzar semana",
   }[id];
 }
@@ -307,6 +304,11 @@ function persistir(){
 function recoverCopia(){
  return copiaGuardada()
 }
+// Lo que la interfaz de la partida (interfaz50/, en el paquete del mundo) necesita del menú
+const ctx50={t,prefs,settings,estado:()=>state,value,date,txt,command,persistir,editar,noticia:notify,historial:()=>registro,menu:()=>enter(true),activo:()=>active,esCofradia,
+  gestion:id=>open(id),cerrarGestion(){if(active)close()},ficha(n){personaActual=n;open(n.a?'persona':'vehiculo')},sitio(i){landmark=i;open('site')},
+  vista(m){close();game.ui50?.cierra();game.camara(m);prefs.camara38=m;settings();draw()}}
+let serie=0,ajuste='general'
 function enter(m,luego) {
  if(!m&&!listo){entrada={luego};carga.classList.add('entra39');progreso(avance);return}   // se entra en cuanto el mundo esté listo
  if(m&&!home)persistir()
@@ -319,9 +321,16 @@ function enter(m,luego) {
   document.body.classList.toggle("home", m);
   if(m&&game.vida?.id===state?.presidente.id)game.vida?.guardarPos()
   game.menu(m);
-  if(!m)game.carrera({caja:caja394,t,perfil:state.presidente,config:prefs,estado:()=>state,abrir:open,cambio(m){prefs.camara38=m;settings();if(!home)draw()},iluminar:game.illuminate,noticia:notify,persistir,guardar:guardarPosicion,contacto(id,n){
-    personaActual=n;open(id)
-  }})
+  if(!m)game.carrera({caja:caja394,t,perfil:state.presidente,config:prefs,estado:()=>state,abrir:open,cambio(m){prefs.camara38=m;settings();if(!home)draw()},iluminar:game.illuminate,noticia:notify,persistir,guardar:guardarPosicion,serie,contacto(id,n){
+    const M50=game.ui50?.mundo;personaActual=n
+    if(!M50||game.camara()==='tercera'&&id==='persona'&&!n?.a)return open(id)
+    if(id==='persona')return M50.persona(n)
+    if(id==='vehiculo'||id==='figurante')return M50[id](n)
+    if(id==='presidente')return M50.presidente()
+    if(id==='place')return M50.capilla()
+    if(id==='sacristia'||id==='casa')return M50[id]()
+    open(id)
+  },suelo:p=>game.ui50?.mundo.suelo(p)});if(!m)game.interfaz(ctx50)
   prefs.__guardar41=settings;
   if(!m&&(prefs.camara38==='tercera'||prefs.camara38==='calle')){prefs.camara38='tercera';game.camara('tercera')}
   draw();
@@ -329,7 +338,7 @@ function enter(m,luego) {
 }
 function offset() {
   game.panel(
-    !home && active && innerWidth > 680
+    !home && active && !esCofradia(active) && innerWidth > 980
       ? (panel.offsetWidth + 14) / (innerWidth * 2)
       : 0,
   );
@@ -341,157 +350,56 @@ function draw() {
   offset();
   document.documentElement.style.setProperty("--escala37",String(prefs.escala37||1));
   document.documentElement.lang = t("es", "gl");
+  document.body.classList.toggle('quieto50',!!prefs.reduce);
   $("#label").textContent = t(
     "Reconstrucción parcial",
     "Reconstrución parcial",
   );
   if (home) {
-    menu.replaceChildren();
-    let brand = el(menu, "div", null, "brand");
-    el(brand,'i',null,'escudo34');
-    el(brand, "span", "Viveiro    /    Galicia    ·    0.39.4 α");
-    let logo = el(menu, "h1", "Misericordia");
-    el(logo, "span", "Manager");
-    const options = {
-      libre: PersonStanding,
-      continue: Play,
-      new: Plus,
-      saves: Save,
-      tutorial: GraduationCap,
-      records: Trophy,
-      book: BookOpen,
-      prefs: Settings,
-      info: Info,
-      back: ArrowLeft,
-    };
-    for (let [k, icon] of Object.entries(options)) {
-      const b = button(
-        menu,
-        k==="libre"?t("Vida libre","Vida libre"):title(k),
-        icon,
-        () => {
-          if(k==="libre"){
-            prefs.camara38="tercera";settings()
-            if(!state)start(true);else enter(false)
-          }
-          else if (k === "continue") enter(false);
-          else if (k === "new") state ? open("reset") : start();
-          else if (k === "back")
-            location.assign(
-              "https://misericordia-viveiro-app-edgar.spunky-clove-1511.chatgpt.site/",
-            );
-          else open(k);
-        },
-        k,
-        k === (state ? "continue" : "new") ? "cta" : "",
-      );
-      b.disabled = (k==="libre"&&blocked) || (k === "continue" && !state) || (k === "new" && blocked);
-    }
-    if (blocked)
-      el(
-        menu,
-        "p",
-        t(
-          "Guardado inaccesible. No se ha sobrescrito.",
-          "Gardado inaccesible. Non se sobrescribiu.",
-        ),
-      );
+    pintarMenu(menu,{t,el,button,estado:()=>state,bloqueado:blocked,abrir:open,entrar:()=>enter(false),iconos:{Play,Plus,Save,Settings,Gamepad2,LogOut},formatos:{date,value}});
   } else {
-    let head = $("header"),
-      nav = $("nav"),
-      cam = $("#camera");
-    for (let a of [head, nav, cam]) a.replaceChildren();
-    button(head, "Menú", Menu, () => enter(true), "home", "", true);
-    for (let [icon, v, label] of [
-      [Coins, value(balance(state)), t("Caja", "Caixa")],
-      [Users, state.members, "Cofrades"],
-      [Heart, state.satisfaction + " %", "Satisfacción"],
-      [CalendarDays, stamp(state), "Semana " + state.week + " / 52"],
-      [Award, state.level, "Nivel"],
-    ]) {
-      let r = el(head, "div");
-      ico(r, icon);
-      el(r, "span", v);
-      el(r, "small", label);
-    }
-    const n=state.hermandad.avisos.filter(a=>!a.leido).length
-    if(n)button(head,'● '+n,undefined,()=>open('avisos'),'buzon37')
-    for (let [k, i] of Object.entries(dept))
-      button(
-        nav,
-        title(k),
-        i,
-        () => (active === k ? close() : open(k)),
-        k,
-        k === active ? "active" : "",
-      );
-    button(
-      nav,
-      title("next"),
-      ArrowRight,
-      () => command({ type: "advance" }),
-      "next",
-      "cta",
-    );
-    button(
-      cam,
-      t("Centrar", "Centrar"),
-      LocateFixed,
-      () => game.view(game.inside),
-      "focus",
-      "",
-      true,
-    );
-    const a_pie=game.camara()==='tercera'
-    button(cam,a_pie?t('Vista de gestión (V)','Vista de xestión (V)'):t('Explorar a pie (V)','Explorar a pé (V)'),a_pie?MapIcon:PersonStanding,()=>{const m=game.camara()==='tercera'?'iso':'tercera';close();game.camara(m);prefs.camara38=m;settings();draw()},'explorar41',a_pie?'active':'',true);
-    button(cam, "Girar", RotateCw, () => game.rotate(), "rotate", "", true);
-    button(
-      cam,
-      title("layers"),
-      Layers,
-      () => open("layers"),
-      "layers",
-      "",
-      true,
-    );
-    // Entrada a interiores en primera persona: solo si la modalidad está activa (config.js).
-    if (game.primeraPersona)
-      button(
-        cam,
-        game.inside ? "Exterior" : "Interior",
-        game.inside ? House : DoorOpen,
-        toggle,
-        "inside",
-        "",
-        true,
-      );
-    const quick=$('#acciones33')
-    quick.replaceChildren()
-    const elegir=k=>active===k?close():open(k)
-    for(const [k,icon,label] of [['presidente',LocateFixed,title('presidente')],['instalaciones',House,title('instalaciones')],['junta',ScrollText,t('Junta','Xunta')],['cofradias',Church,t('Cofradías','Confrarías')]]){
-      const b=button(quick,label,icon,()=>elegir(k),'hud-'+k,k===active?'active':'')
-      if(k==='junta'&&state.junta.pendiente)b.classList.add('pendiente')
-    }
     mark();
+    game.ui50?.pinta();
     window.__ciudad35=()=>game.vida.datos35()
     window.__viveiro=()=>({...game.vida.ui.datos(),min:state.ciudad.min,vel:state.ciudad.vel})
   }
+  despacho.pinta(home?'':active,state)
 }
+const despacho=crearDespacho({nav:$('#despacho50'),t,el,button,title,abrir:id=>open(id),estado:()=>state,avanzar:()=>command({type:'advance'}),stamp,value});
 function toggle() {
   game.view(!game.inside);
   close();
   if (game.inside) ring();
 }
-function start(libre=false) {
+function start({nombre='',modo='iso'}={}) {
   let s = fresh();
+  if(nombre)s.presidente.nombre=nombre.slice(0,32);
+  prefs.camara38=modo;settings();
   try {
     commit(s, state, true);
   } catch {
     return saveError();
   }
-  state = s;
+  state = s;serie++;blocked=false;
   ring();
-  enter(false,libre===true?undefined:()=>open("intro"));
+  enter(false,modo==='tercera'?undefined:()=>open("intro"));
+}
+// Cambiar de partida desde el menú: la que estaba pasa a «carrera anterior» y el mundo se rehace con los datos de la nueva
+function cargar(copia){
+  try{commit(copia,state,true)}catch{return saveError()}
+  state=copia;serie++;blocked=false;draw();open('saves');notify(t('Partida cargada','Partida cargada'))
+}
+async function importar(archivo){
+  try{
+    if(archivo.size>8000000)throw Error()
+    const copy=verify(JSON.parse(await archivo.text()))
+    if(copy.inventory.some(a=>!/^([a-z0-9-]+)$/.test(a.id))||copy.members<1)throw Error()
+    cargar(copy)
+  }catch{notify(t('Ese archivo no es una partida válida','Ese ficheiro non é unha partida válida'),'error')}
+}
+function descargar(){
+  const a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:"application/json"}))
+  a.href=url;a.download="Misericordia-"+state.year+"-S"+state.week+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 function saveError() {
   notify(
@@ -507,8 +415,8 @@ function command(c) {
   try {
     game.vida?.instantanea();next = play(state, c);
   } catch (e) {
-    if(['salida','temporada'].includes(c.type)||state.hermandad.salida)return notify(e.message)
-    if(c.type==='gestion')return notify(t('Comprueba fecha, disponibilidad, aforo y fondos libres.','Comproba data, dispoñibilidade, capacidade e fondos libres.'))
+    if(['salida','temporada'].includes(c.type)||state.hermandad.salida)return notify(e.message,'error')
+    if(c.type==='gestion')return notify(t('Comprueba fecha, disponibilidad, aforo y fondos libres.','Comproba data, dispoñibilidade, capacidade e fondos libres.'),'error')
     return notify(
       e.message === "capacity"
         ? t("Almacén completo", "Almacén cheo")
@@ -541,7 +449,7 @@ function command(c) {
   }
   let delta = balance(state) - balance(prev);
   let message =
-    t("Guardado", "Gardado") + " · " + (delta > 0 ? "+" : "") + value(delta);
+    delta ? (delta > 0 ? t("Ingreso de ", "Ingreso de ") + value(delta) : t("Pago de ", "Pagamento de ") + value(-delta)) : t("Guardado", "Gardado");
   if (c.type === "advance") {
     message = stamp(state) + " · " + (delta > 0 ? "+" : "") + value(delta);
     if (prev.week === 4)
@@ -584,6 +492,8 @@ function close() {
   draw();
 }
 function open(id) {
+  if(!home&&id==='presidente'&&game.ui50)return game.ui50.abrir('perfil');
+  game.ui50?.cierra();
   active = id;
   draw();
   panel.hidden = false;
@@ -593,9 +503,11 @@ function open(id) {
   panel.dataset.area=id;
   let top = el(panel, "h2", title(id));
   button(top, t("Cerrar", "Pechar"), X, close, "close", "", true);
+  // Las secciones hermanas ya están en las pestañas del despacho: no se repiten como botón
   const go = (k, label = title(k)) =>
-    action(label, () => open(k), "go-" + k, false, dept[k]);
+    despacho.hermanas(id, k) || action(label, () => open(k), "go-" + k, false, dept[k]);
   const s = state;
+  despacho.pestanas(panel,id);
   if(id==='plan')return organizar({s,panel,command,go,value,h,p,field,row,action})
   if(Object.hasOwn(etiquetas(t),id))return centro(id,{s,t,p,h,el,panel,field,row,action,command,value,open,go,txt,title})
   switch (id) {
@@ -606,21 +518,12 @@ function open(id) {
     case 'presidente':case 'instalaciones':case 'persona':case 'junta':case 'actas':case 'sacristia':case 'casa':case 'ensayo':
       gestionar(id,{s,t,txt,title,el,panel,h,p,row,action,go,field,value,game,open,persona:personaActual,command,close,editar})
       break
-    case "reset":
-      p(
-        t(
-          "La carrera actual pasará a una copia de reserva. Solo tendrás una partida activa.",
-          "A carreira actual pasará a unha copia de reserva. Só terás unha partida activa.",
-        ),
-      );
-      action(
-        t("Confirmar nueva partida", "Confirmar nova partida"),
-        start,
-        "confirm",
-        true,
-      );
-      action("Cancelar", close, "cancel");
-      break;
+    case "new":
+      pintarNueva({t,el,panel,p,field,action,estado:()=>state,empezar:start,cerrar:close,prefs});break;
+    case "controles":
+      pintarControles({t,el,panel,h,p});break;
+    case "salir":
+      pintarSalir({t,p,action,panel,el,estado:()=>state,cerrar:close,guardar(){try{commit(state,recoverCopia());return true}catch{saveError();return false}}});break;
     case "intro":
       h("Viveiro · 2027");
       action("Organizar procesión",()=>open('plan'),'primeraSalida',true);
@@ -674,74 +577,7 @@ function open(id) {
         );
       break;
     case "saves":
-      if (s) {
-        row(stamp(s), "S" + s.week);
-        row("Cofrades", s.members);
-        row(t("Saldo", "Saldo"), value(balance(s)));
-        action("Continuar", () => enter(false), "resume", true);
-      } else
-        p(
-          t(
-            "Todavía no hay una carrera activa.",
-            "Aínda non hai unha carreira activa.",
-          ),
-        );
-      if (!s && !blocked) {
-        const file = field(
-          t(
-            "Recuperar copia JSON de esta versión",
-            "Recuperar copia JSON desta versión",
-          ),
-          "",
-          "file",
-        );
-        file.accept = ".json";
-        file.onchange = async () => {
-          if (!file.files[0]) return;
-          try {
-            if (file.files[0].size > 8000000) throw Error();
-            const copy = verify(JSON.parse(await file.files[0].text()));
-            if (
-              state ||
-              copy.inventory.some((a) => !/^([a-z0-9-]+)$/.test(a.id)) ||
-              copy.members < 1
-            )
-              throw Error();
-            commit(copy, null, true);
-            state = copy;
-            open("saves");
-          } catch {
-            notify(
-              t(
-                "No se pudo recuperar esa copia",
-                "Non se puido recuperar esa copia",
-              ),
-            );
-          }
-        };
-      }
-      if (s)
-        action(
-          t("Descargar copia de seguridad", "Descargar copia de seguridade"),
-          () => {
-            const a = document.createElement("a"),
-              url = URL.createObjectURL(
-                new Blob([JSON.stringify(s)], { type: "application/json" }),
-              );
-            a.href = url;
-            a.download = "Misericordia-" + s.year + "-S" + s.week + ".json";
-            a.click();
-            setTimeout(() => URL.revokeObjectURL(url), 2000);
-          },
-          "export",
-        );
-      p(
-        t(
-          "Autoguardado local en este navegador. Conserva el archivo en la misma ruta.",
-          "Autogardado local neste navegador. Conserva o ficheiro na mesma ruta.",
-        ),
-      );
-      break;
+      pintarCargar({t,el,panel,h,p,action,field,estado:()=>state,cargar,continuar:()=>enter(false),descargar,importar,formatos:{date,value},notify});break;
     case "records":
       if (!s) {
         p(
@@ -782,7 +618,7 @@ function open(id) {
       );
       break;
     case "info":
-      h("Misericordia Manager · 0.38.3 α");
+      h("Misericordia Manager · 0.50 α");
       p(
         "Relieve / Relevo · MDT50cm-cob3 y MDT02-cob2 · IGN/CNIG · CC BY 4.0 scne.es",
       );
@@ -818,42 +654,27 @@ function open(id) {
       }
       break;
     case "prefs": {
-      const tam=field(t("Tamaño del texto","Tamaño do texto"),prefs.escala37||1,"select",[[1,"100 %"],[1.12,"112 %"],[1.25,"125 %"]])
-      tam.onchange=()=>{prefs.escala37=Number(tam.value);settings();draw()}
-      let lang = field("Idioma", prefs.gl ? "gl" : "es", "select", [
-        ["es", "Castellano"],
-        ["gl", "Galego"],
-      ]);
-      lang.onchange = () => {
-        prefs.gl = lang.value === "gl";
-        settings();
-        open(id);
-      };
-      opciones38({prefs,field,game,settings,open,id,t});
-      action(
-        (prefs.reduce ? "✓ " : "") +
-          t("Reducir movimiento", "Reducir movemento"),
-        () => {
-          prefs.reduce = !prefs.reduce;
-          game.reduce(prefs.reduce);
-          settings();
-          open(id);
-        },
-        "reduce",
-      );
-      h(t("Sonido", "Son"));
-      [
-        "Música",
-        t("Ambiente y campanas", "Ambiente e campás"),
-        t("Interfaz", "Interface"),
-      ].forEach((a, i) => {
-        let slider = field(a, volumes[i] * 100, "range");
-        slider.oninput = () => {
-          adjust(i, slider.value / 100);
-          prefs.vol[i] = volumes[i];
-          settings();
-        };
-      });
+      const T=[['general',t('General','Xeral')],['imagen',t('Imagen','Imaxe')],['camara',t('Cámara','Cámara')],['sonido',t('Sonido','Son')]]
+      const d=el(panel,'div',null,'pestanas50');d.setAttribute('role','tablist')
+      for(const [k,n] of T){const b=el(d,'button',n);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(k===ajuste));b.dataset.id='pes-'+k;b.onclick=()=>{ajuste=k;open(id)}}
+      if(ajuste==='general'){
+        const lang=field(t('Idioma','Idioma'),prefs.gl?'gl':'es','select',[['es','Castellano'],['gl','Galego']])
+        lang.onchange=()=>{prefs.gl=lang.value==='gl';settings();if(!home)game.interfaz(ctx50);open(id)}
+        const tam=field(t("Tamaño del texto","Tamaño do texto"),prefs.escala37||1,"select",[[1,"100 %"],[1.12,"112 %"],[1.25,"125 %"]])
+        tam.onchange=()=>{prefs.escala37=Number(tam.value);settings();draw()}
+        const tema=field(t('Aspecto de los paneles','Aspecto dos paneis'),prefs.tema50||'auto','select',[['auto',t('Según la hora','Segundo a hora')],['dia',t('Siempre claros','Sempre claros')],['noche',t('Siempre oscuros','Sempre escuros')]])
+        tema.onchange=()=>{prefs.tema50=tema.value;settings();draw()}
+        const mov=field(t('Movimiento','Movemento'),prefs.reduce?1:0,'select',[[0,t('Completo','Completo')],[1,t('Reducido','Reducido')]])
+        mov.dataset.id='reduce';mov.onchange=()=>{prefs.reduce=mov.value==='1';game.reduce(prefs.reduce);settings();draw()}
+      }else if(ajuste==='sonido')["Música",t("Ambiente y campanas","Ambiente e campás"),t("Interfaz y pasos","Interface e pasos")].forEach((a,i)=>{
+        const slider=field(a,volumes[i]*100,"range");slider.max=100;slider.step=1
+        slider.oninput=()=>{adjust(i,slider.value/100);prefs.vol[i]=volumes[i];settings()}
+      })
+      else{
+        opciones38({prefs,field,game,settings,open,id,t})
+        // opciones38 dibuja imagen y cámara seguidas: cada pestaña enseña lo suyo
+        panel.querySelectorAll('label').forEach(l=>{const k=l.querySelector('[data-id]')?.dataset.id??'',cam=k==='camara38'||k.startsWith('t41-');if(cam!==(ajuste==='camara'))l.remove()})
+      }
       break;
     }
     case "place":
@@ -949,24 +770,39 @@ function open(id) {
         ],
       );
       nav.id = "town";
-      action(t("Caminar con el presidente","Camiñar co presidente"),()=>{
-        close()
-        game.iniciarPaseo(t)
-      },"paseo32",true,LocateFixed)
-      go('ciudad')
-      action(t('Retablo e imágenes','Retablo e imaxes'),()=>{game.pose('altar');close()},'altar35')
-      action('Ecce-Homo',()=>{game.pose('titular-ecce');close()},'ecce35')
-      action(t('Nuestra Señora de la Clemencia','Nosa Señora da Clemencia'),()=>{game.pose('titular-clemencia');close()},'clemencia35')
-      opciones38({prefs,field,game,settings,open,id,t})
-      opciones35({prefs,field,game,settings,open,t})
-      const marea=field(t("Marea simulada","Marea simulada"),ambiente.marea??"auto","select",[["auto","Ciclo semidiurno"],["alta","Pleamar"],["media","Media"],["baja","Bajamar"]])
-      marea.dataset.id="marea3610";marea.onchange=()=>{ambiente.marea=marea.value;game.illuminate(game.night)}
-      const hora=field(t("Actividad de la calle","Actividade da rúa"),prefs.hora,"select",[[0,"00:00"],[3,"03:00"],[8,"08:00"],[12,"12:00"],[18,"18:00"],[22,"22:00"]])
-      hora.dataset.id="hora35";hora.onchange=()=>{prefs.hora=Number(hora.value);s.ciudad.min=Math.floor(s.ciudad.min/1440)*1440+prefs.hora*60;game.illuminate(prefs.hora<7||prefs.hora>=21);settings();persistir()}
-      action((prefs.trafico?t("Desactivar","Desactivar"):"Activar")+" tráfico",()=>{prefs.trafico=!prefs.trafico;settings();open("layers")},"trafico33")
-      action(t("Ver aparcamiento","Ver aparcadoiro"),()=>{close();game.vida.localizar(34,-16,16)},"parking33")
-      action(t("L1 · Estación – Muelle · horario simulado 7–21 h","L1 · Estación – Peirao · horario simulado 7–21 h"),()=>{close();game.vida.localizar(128,537,27)},"linea3612")
-      action(t("Aparcamiento de la estación","Aparcadoiro da estación"),()=>{close();game.vida.localizar(43,476,52)},"estacion36")
+      nav.onchange = () => {
+        if (nav.value !== "") {
+          game.fly(+nav.value);
+          close();
+        }
+      };
+      const preset = field(
+        t("Punto de vista", "Punto de vista"),
+        "",
+        "select",
+        [
+          ["", t("Elegir vista", "Escoller vista")],
+          ["standard", "Capela"],
+          ["panorama", "Panorámica"],
+          ["front", "Fachada"],
+          ["side", "Lateral"],
+          ["rear", t("Posterior", "Posterior")],
+          ["above", "Aérea"],
+          ...(game.primeraPersona
+            ? [["entrada","Interior · Entrada"],["retablo","Retablo"],["cupula","Cúpula"],["ecce","Ecce-Homo"],["clemencia",t("Clemencia · estudio aislado","Clemencia · estudo illado")],["regreso",t("Desde el altar","Desde o altar")],
+               ["sm-entrada","Santa María · Nave"],["sm-altar","Santa María · Desde el altar"],["sm-calvario","Santa María · Capilla del Calvario"]]
+            : []),
+          ["interior", t("Capilla · sin tejado", "Capela · sen tellado")],
+          ["altar", t("Altar · sin tejado", "Altar · sen tellado")],
+          ["sm-planta", t("Santa María · sin tejado", "Santa María · sen tellado")],
+        ],
+      );
+      preset.onchange = () => {
+        if (preset.value) {
+          game.pose(preset.value);
+          close();
+        }
+      };
       for (const r of game.tejados)
         action(
           (r.abierto ? t("Mostrar tejado · ", "Amosar tellado · ") : t("Quitar tejado · ", "Quitar tellado · ")) + r.nombre,
@@ -978,12 +814,60 @@ function open(id) {
           false,
           r.abierto ? House : Eye,
         );
-      nav.onchange = () => {
-        if (nav.value !== "") {
-          game.fly(+nav.value);
-          close();
-        }
+      const plano=field(t('Plano en miniatura','Plano en miniatura'),prefs.plano50?1:0,'select',[[0,t('Oculto','Agochado')],[1,t('Visible','Visible')]]);plano.dataset.id='plano50';plano.onchange=()=>{prefs.plano50=plano.value==='1';settings();draw()}
+      let layer = field(
+        t("Marcadores", "Marcadores"),
+        prefs.markers,
+        "select",
+        [
+          ["auto", "Auto"],
+          ["place", t("Instalaciones", "Instalacións")],
+          ["assets", "Patrimonio"],
+          ["off", t("Ocultar", "Agochar")],
+        ],
+      );
+      layer.onchange = () => {
+        prefs.markers = layer.value;
+        settings();
+        mark();
       };
+      h(t('Luz y tiempo','Luz e tempo'))
+      const hora=field(t("Actividad de la calle","Actividade da rúa"),prefs.hora,"select",[[0,"00:00"],[3,"03:00"],[8,"08:00"],[12,"12:00"],[18,"18:00"],[22,"22:00"]])
+      hora.dataset.id="hora35";hora.onchange=()=>{prefs.hora=Number(hora.value);s.ciudad.min=Math.floor(s.ciudad.min/1440)*1440+prefs.hora*60;game.illuminate(prefs.hora<7||prefs.hora>=21);settings();persistir()}
+      const marea=field(t("Marea simulada","Marea simulada"),ambiente.marea??"auto","select",[["auto","Ciclo semidiurno"],["alta","Pleamar"],["media","Media"],["baja","Bajamar"]])
+      marea.dataset.id="marea3610";marea.onchange=()=>{ambiente.marea=marea.value;game.illuminate(game.night)}
+      action(
+        game.night
+          ? t("Luz de día", "Luz de día")
+          : t("Iluminación nocturna", "Iluminación nocturna"),
+        () => {
+          s.ciudad.min=Math.floor(s.ciudad.min/1440)*1440+(game.night?720:1320)
+          game.illuminate(!game.night);persistir()
+          close();
+        },
+        "night",
+        true,
+      );
+      action(ambiente.lluvia?t("Cesar lluvia","Deter choiva"):t("Probar lluvia","Probar choiva"),()=>{
+        s.ciudad.clima=ambiente.lluvia?0:5;persistir()
+        game.illuminate(game.night);close()
+      },"rain31")
+      h(t('Gente y tráfico','Xente e tráfico'))
+      go('ciudad')
+      opciones35({prefs,field,game,settings,open,t})
+      action((prefs.trafico?t("Desactivar","Desactivar"):"Activar")+" tráfico",()=>{prefs.trafico=!prefs.trafico;settings();open("layers")},"trafico33")
+      action(t("Ver aparcamiento","Ver aparcadoiro"),()=>{close();game.vida.localizar(34,-16,16)},"parking33")
+      action(t("L1 · Estación – Muelle · horario simulado 7–21 h","L1 · Estación – Peirao · horario simulado 7–21 h"),()=>{close();game.vida.localizar(128,537,27)},"linea3612")
+      action(t("Aparcamiento de la estación","Aparcadoiro da estación"),()=>{close();game.vida.localizar(43,476,52)},"estacion36")
+      h(t('Patrimonio de la capilla','Patrimonio da capela'))
+      action(t('Retablo e imágenes','Retablo e imaxes'),()=>{game.pose('altar');close()},'altar35')
+      action('Ecce-Homo',()=>{game.pose('titular-ecce');close()},'ecce35')
+      action(t('Nuestra Señora de la Clemencia','Nosa Señora da Clemencia'),()=>{game.pose('titular-clemencia');close()},'clemencia35')
+      h(t('Recorridos','Percorridos'))
+      action(t("Caminar con el presidente","Camiñar co presidente"),()=>{
+        close()
+        game.iniciarPaseo(t)
+      },"paseo32",true,LocateFixed)
       action(
         game.touring
           ? t("Cerrar recorrido", "Pechar percorrido")
@@ -994,6 +878,7 @@ function open(id) {
         },
         "drive",
       );
+      h(t('Diagnóstico','Diagnóstico'))
       action(
         t("Mostrar / ocultar diagnóstico", "Amosar / agochar diagnóstico"),
         () => {
@@ -1028,73 +913,6 @@ function open(id) {
         "probe",
       );
 
-      action(
-        game.night
-          ? t("Luz de día", "Luz de día")
-          : t("Iluminación nocturna", "Iluminación nocturna"),
-        () => {
-          s.ciudad.min=Math.floor(s.ciudad.min/1440)*1440+(game.night?720:1320)
-          game.illuminate(!game.night);persistir()
-          close();
-        },
-        "night",
-        true,
-      );
-      action(ambiente.lluvia?t("Cesar lluvia","Deter choiva"):t("Probar lluvia","Probar choiva"),()=>{
-        s.ciudad.clima=ambiente.lluvia?0:5;persistir()
-        game.illuminate(game.night);close()
-      },"rain31")
-      const preset = field(
-        t("Punto de vista", "Punto de vista"),
-        "",
-        "select",
-        [
-          ["", t("Elegir vista", "Escoller vista")],
-          ["standard", "Capela"],
-          ["panorama", "Panorámica"],
-          ["front", "Fachada"],
-          ["side", "Lateral"],
-          ["rear", t("Posterior", "Posterior")],
-          ["above", "Aérea"],
-          ...(game.primeraPersona
-            ? [["entrada","Interior · Entrada"],["retablo","Retablo"],["cupula","Cúpula"],["ecce","Ecce-Homo"],["clemencia",t("Clemencia · estudio aislado","Clemencia · estudo illado")],["regreso",t("Desde el altar","Desde o altar")],
-               ["sm-entrada","Santa María · Nave"],["sm-altar","Santa María · Desde el altar"],["sm-calvario","Santa María · Capilla del Calvario"]]
-            : []),
-          ["interior", t("Capilla · sin tejado", "Capela · sen tellado")],
-          ["altar", t("Altar · sin tejado", "Altar · sen tellado")],
-          ["sm-planta", t("Santa María · sin tejado", "Santa María · sen tellado")],
-        ],
-      );
-      preset.onchange = () => {
-        if (preset.value) {
-          game.pose(preset.value);
-          close();
-        }
-      };
-      let layer = field(
-        t("Marcadores", "Marcadores"),
-        prefs.markers,
-        "select",
-        [
-          ["auto", "Auto"],
-          ["place", t("Instalaciones", "Instalacións")],
-          ["assets", "Patrimonio"],
-          ["off", t("Ocultar", "Agochar")],
-        ],
-      );
-      layer.onchange = () => {
-        prefs.markers = layer.value;
-        settings();
-        mark();
-    window.__ciudad35=()=>game.vida.datos35()
-    window.__viveiro=()=>({...game.vida.ui.datos(),min:state.ciudad.min,vel:state.ciudad.vel})
-      };
-      p(
-        t(
-          "Las demás capas requieren otras zonas verificadas.",
-          "As demais capas requiren outras zonas verificadas.",
-        ),
-      );
       break;
     }
     case "money": {
@@ -1332,7 +1150,7 @@ marcas.menu=performance.now();progreso(.02)
     // El menú se pinta antes de empezar a leer el mundo
     await new Promise(r=>setTimeout(r,30))
     const world=await cargarMundo(f=>progreso(.02+f*.28))
-    const real=await world($("canvas"),(i)=>{landmark=i||0;open(i?"site":"place")},pin,{prefs,avisa:f=>progreso(.3+f*.7)})
+    const real=await world($("canvas"),(i)=>{landmark=i||0;const M50=game.camara()!=="tercera"&&game.ui50?.mundo;if(!M50)open(i?"site":"place");else i?M50.hito(i,places[i][0]):M50.capilla()},pin,{prefs,avisa:f=>progreso(.3+f*.7)})
     marcas.mundo=performance.now()
     game=real;listo=true
     game.quality(prefs.q,prefs)

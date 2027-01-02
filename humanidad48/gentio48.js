@@ -154,7 +154,7 @@ export async function crearGentio(grupo,{H,fichas,tallas,max=448,cede=async()=>{
    if(cuenta.personas)gente.needsUpdate=true
   },
   /** Persona bajo un rayo, para elegirla con el ratón: cilindro de su tamaño. */
-  toca(rayo){let m=null,d=1e9;const a=new T.Vector3(),b=new T.Vector3(),p=new T.Vector3();for(const e of vivos.values()){if(!e.ver)continue;const o=e.i*CAMPOS*4;a.set(G[o],G[o+1]+.1,G[o+2]);b.set(G[o],G[o+1]+1.72*e.s.escala,G[o+2]);const q=rayo.distanceSqToSegment(a,b,p);if(q<.28**2){const k=p.distanceTo(rayo.origin);if(k<d){d=k;m=e}}}return m&&{e:m,distance:d,point:p.clone()}},
+  toca(rayo){let m=null,d=1e9;const a=new T.Vector3(),b=new T.Vector3(),p=new T.Vector3(),cerca=new T.Vector3();for(const e of vivos.values()){if(!e.ver)continue;const o=e.i*CAMPOS*4;a.set(G[o],G[o+1]+.1,G[o+2]);b.set(G[o],G[o+1]+1.72*e.s.escala,G[o+2]);const q=rayo.distanceSqToSegment(a,b,p);if(q<.28**2){const k=p.distanceTo(rayo.origin);if(k<d){d=k;m=e;cerca.copy(p)}}}return m&&{e:m,distance:d,point:cerca}},
   destruye(){for(const p of piezas.values()){for(let k=1;k<5;k++){const L=p.niveles[k];L.m.removeFromParent();L.g.dispose();L.m.material.dispose()}p.forma?.dispose()}mancha.removeFromParent();mancha.geometry.dispose();mancha.material.dispose();tex.dispose();gente.dispose()}
  }
 }

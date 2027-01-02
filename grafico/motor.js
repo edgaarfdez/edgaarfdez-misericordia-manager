@@ -14,6 +14,7 @@ import {resolver} from './presets.mjs'
 import {instalarFocos} from './focos.js'
 import {ordenar} from '../fluido/orden.js'
 import {crearRitmo} from './ritmo.mjs'
+import {ambiente as ambiente50} from '../ambiente_estado.mjs'
 // Invierno, primavera, verano y otoño: tinte moderado sobre el color de cada copa y pradera
 const TINTE=[[.98,.86,.74],[1.02,1.08,.86],[.98,1.02,.90],[1.34,.92,.58]]
 const FIJA=typeof location!=='undefined'&&location.hash.includes('captura') // capturas y pruebas: resolución constante
@@ -106,6 +107,7 @@ export function motor(renderer,scene,{suelo}){
  // Se llama una vez por fotograma antes de dibujar
  function fotograma(ahora,dt,{j,min,menu,interior,reducido,x,z,radio,v,persp,ojo,rango,personas,interiorAbierto,seguido}){
   if(ajustes.adaptable&&!FIJA){ritmo.medir(ahora,ahora-previo,seguido);const e=String(ritmo.escala);if(renderer.domElement.dataset.escala!==e)renderer.domElement.dataset.escala=e}previo=ahora
+  if(menu&&ambiente50.hora50&&MENU.hora!==ambiente50.hora50){MENU.hora=ambiente50.hora50;sucias=true}   // cada plano de la portada tiene su hora
   cielo.actualizar(menu||!j?MENU:j,menu?0:min??0,dt,reducido)
   // Lo recién llegado se prepara antes de dibujarse por primera vez: si no, cada persona compilaba dos juegos de programas (sin y con la luz de la villa)
   let censo=scene.children.length;for(const g of scene.children){censo+=g.children.length;if(g.name==='Exploracion41')for(const h of g.children)censo+=h.children.length}

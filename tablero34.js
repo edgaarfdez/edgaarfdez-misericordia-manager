@@ -26,13 +26,7 @@ export function tablero({visor,t,estado,abrir,config,trafico,noticia,localizar,g
  function boton(p,id,label,fn){
   const b=el(p,'button',id);b.dataset.id=id;b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b
  }
- const reloj=el(root,'section','reloj34')
- const clima=boton(reloj,'ciudad34',t('Tiempo y actividad','Tempo e actividade'),()=>abrir('ciudad'))
- const icono=el(clima,'i'),hora=el(clima,'strong'),fecha=el(clima,'span'),cielo=el(clima,'small')
- const pausa=boton(reloj,'pausa34','Pausa',()=>{const c=estado().ciudad;c.vel=c.vel?0:1;persistir();wake()})
- const velocidad=boton(reloj,'vel34',t('Acelerar','Acelerar'),()=>{const c=estado().ciudad;c.vel=c.vel===1?4:c.vel===4?12:1;persistir();wake()})
- const encuentro=boton(root,'evento34','Rosario',()=>abrir('cofradias'))
- const aviso=el(encuentro,'small'),texto=el(encuentro,'strong'),barra=el(encuentro,'i')
+ // 0.50: el reloj, el tiempo y los avisos del ensayo los dibuja la interfaz (interfaz50/hud50.js). Aquí quedan plano, rótulos y diagnóstico.
  const mini=boton(root,'mini34',t('Mapa de Viveiro','Mapa de Viveiro'),null)
  const dibujo=el(mini,'canvas');dibujo.width=374;dibujo.height=224
  const xy=(x,z)=>[23+z*.407,107-x*.41]
@@ -53,7 +47,7 @@ export function tablero({visor,t,estado,abrir,config,trafico,noticia,localizar,g
  }
  const dep=el(root,'canvas','debug34');dep.hidden=true
  const marcas=sedes.map(([id,es,gl])=>boton(root,'marca34',t(es,gl),()=>{seleccion=id;abrir('ficha34')}))
- let seleccion='cap',seguir=false,evento,visita,proximo=0,ultimaFecha='',etiqueta='',sc=0
+ let seleccion='cap',seguir=false,evento,visita
  const vector=new T.Vector3()
  function proyectar(x,y,z,camera){
   vector.set(x,y,z).project(camera)
@@ -89,38 +83,24 @@ export function tablero({visor,t,estado,abrir,config,trafico,noticia,localizar,g
  let ultimoPlano=-1e9
  function actualizar(j,e,v,camera,cam,gente,actor){
   evento=e;visita=v
-  const s=estado(),c=s.ciudad
+  const s=estado()
+  mini.hidden=!config.plano50
   if(seguir&&e?.activa){
    const {x,y,z}=e.foco
    Object.assign(goal,{x,y:y+1,z,v:24,elev:1.32-.33*Math.max(0,1-Math.abs(e.metros-9-e.plaza)/16),a:-.59})
   }else seguir=false
-  const k=[s.year,s.week,j.d,Math.floor(j.min),j.clima,c.vel,config.gl,e?.etapa].join('/')
-  if(ultimaFecha!==k){
-   ultimaFecha=k
-   fecha.textContent=j.fecha.toLocaleDateString(t('es-ES','gl-ES'),{timeZone:'UTC',weekday:'short',day:'numeric',month:'short',year:'numeric'})
-   icono.textContent=climas[j.clima][2];hora.textContent=formato(j.min)
-   cielo.textContent=t(...climas[j.clima])+' · '+j.temp+'° · '+t(...estaciones[j.estacion])
-   pausa.textContent=c.vel?'Ⅱ':'▶';pausa.setAttribute('aria-label',c.vel?'Pausa':t('Continuar','Continuar'))
-   velocidad.textContent='×'+(c.vel||1)
-   aviso.textContent=j.fin?t('FIN DE SEMANA','FIN DE SEMANA'):e?.activa?t('ROSARIO  /  ENSAYO 3D','ROSARIO  /  ENSAIO 3D'):'XUNTA DE COFRADÍAS'
-   const proxima=j.agenda.filter(a=>a.inicio>=j.min).sort((a,b)=>a.inicio-b.inicio)[0]
-   texto.textContent=j.fin?'Avanzar semana':e?.activa?t(...etapas[e.etapa])+(e.corte?t(' · corte vial',' · corte viario'):''):j.cita!==null&&!e?formato(j.cita)+' · '+t('Ensayo del Rosario','Ensaio do Rosario'):proxima?formato(proxima.inicio)+' · '+t(...tareas[proxima.tarea]):t('Ver cofradías','Ver confrarías')
-   encuentro.onclick=()=>abrir(j.fin?'agenda':'cofradias')
-   encuentro.setAttribute('aria-label',texto.textContent)
-  }
-  barra.style.width=(e?.activa?e.fraccion*100:0)+'%'
   const ocupados=[]
   for(const [i,[id,es,gl,x,z,y]] of sedes.entries()){
    const m=marcas[i],[u,w]=proyectar(x,y,z,camera),st=estadoLugar(id,j,s,e,t)
    const cerca=ocupados.find(a=>Math.abs(a.u-u)<148&&Math.abs(a.w-w)<62)
-   m.hidden=config.filtro34==='off'||config.markers==='off'||!st||u<65||u>innerWidth-65||w<(innerWidth<880?160:95)||w>innerHeight-100||!!cerca||config.filtro34==='actos'&&['Abierto','Aberto','Cerrado','Pechado','Paseo'].includes(st)
+   m.hidden=config.filtro34==='off'||config.markers==='off'||!st||u<65||u>innerWidth-65||w<(innerWidth<880?160:95)||w>innerHeight-100||!!cerca||(config.filtro34??'actos')==='actos'&&['Abierto','Aberto','Cerrado','Pechado','Paseo'].includes(st)
    if(cerca&&st)cerca.n++
    if(m.hidden)continue
    ocupados.push({u,w,m,n:1,st,id,es,gl})
    m.style.left=u+'px';m.style.top=w+'px'
   }
   for(const a of ocupados){
-   const l=(a.id==='cap'?'✠  ':a.id==='casa'?'⌂  ':'◇  ')+a.st+(a.n>1?'  +'+(a.n-1):'')
+   const l=t(a.es,a.gl)+': '+a.st.toLowerCase()+(a.n>1?'  +'+(a.n-1):'')
    if(a.m.textContent!==l)a.m.textContent=l
    a.m.onclick=()=>{seleccion=a.id;abrir(a.n>1?'ciudad':'ficha34')}
   }
@@ -166,7 +146,7 @@ export function tablero({visor,t,estado,abrir,config,trafico,noticia,localizar,g
    h(t('Tiempo de juego','Tempo de xogo')+' · '+formato(j.min))
    const clima=field(t('Cielo','Ceo'),c.clima,'select',[[-1,'Auto'],...climas.map((a,i)=>[i,t(...a)])])
    clima.dataset.id='clima34';clima.onchange=()=>{c.clima=+clima.value;persistir();wake()}
-   const f=field(t('Indicadores','Indicadores'),config.filtro34||'todo','select',[['todo','Todos'],['actos','Actos'],['off',t('Ocultar','Agochar')]])
+   const f=field(t('Indicadores','Indicadores'),config.filtro34||'actos','select',[['todo','Todos'],['actos','Actos'],['off',t('Ocultar','Agochar')]])
    f.onchange=()=>{config.filtro34=f.value;wake()}
    action(t('Diagnóstico vial','Diagnóstico viario')+' · '+(dep.hidden?'OFF':'ON'),()=>{dep.hidden=!dep.hidden;close();wake()},'debug34')
    action(t('Ver semáforo','Ver semáforo'),()=>{close();localizar(-57,297,26)},'semaforo34')

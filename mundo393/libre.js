@@ -1,3 +1,4 @@
+import {ui50} from '../interfaz50/enlace50.js'
 import {indice,puertaCercana} from './proximidad.mjs'
 import {objeto,urbano} from './objetos.mjs'
 import {paradas} from '../linea3612.mjs'
@@ -35,9 +36,8 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  const portal=puerta();grupo.add(portal.g);portal.g.visible=false
  const velo=document.createElement('div');velo.style='position:fixed;inset:0;background:#161c20;pointer-events:none;opacity:0;z-index:45';ui.append(velo)
  let carga=0,dentro=null,cerca=null,t=0,cambio=null,abriendo=false,activo=false,mira45=null,rapido=0,probador=null,adelanto=0
- const fechaCorta=new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',timeZone:'UTC'})
  const guiaPie=guia(red,pos,noticia,l=>{m.parada=l.id;noticia('Llegada · '+l.nombre+' · E para interactuar')})
- let actual,fechaAnterior,fechaTexto
+ let actual
  function reloj(){
   const s=estado()
   if(!actual||actual.min!==s.ciudad.min||actual.week!==s.week||actual.year!==s.year)
@@ -96,8 +96,8 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  // La familia se empadrona una vez, cuando el censo ya tiene vecinos suficientes
  function alta45(){const c=gente.viviendas.find(v=>v.id===u.hogar);if(c&&gente.gente.length>=30&&(!u.familia45?.miembros.length||c.capacidad<1+u.familia45.miembros.length||u.familia45.miembros.some(f=>gente.gente[f.n-1]?.hogar!==c.id)))empadronar(gente.gente,u,c,(u.nombre||'').split(' ').slice(1).join(' '))}
  function aspecto(inicial=false){
-  if(probador||cambio)return;cerrar();cerrarRueda();suelta();ui.classList.add('probando45')
-  import('../salto/juego/probador45.js').then(({probador45})=>{probador=probador45(u,{inicial:inicial===true,fin(si,d){probador=null;ui.classList.remove('probando45');if(si){u.aspecto45=d.aspecto;if(d.nombre){u.nombre=d.nombre;estado().presidente.nombre=d.nombre}vestir()}persistir()}})})
+  if(probador||cambio)return;cerrar();cerrarRueda();suelta();ui.classList.add('probando45');document.body?.classList?.add('probando50')
+  import('../salto/juego/probador45.js').then(({probador45})=>{probador=probador45(u,{inicial:inicial===true,fin(si,d){probador=null;ui.classList.remove('probando45');document.body?.classList?.remove('probando50');if(si){u.aspecto45=d.aspecto;if(d.nombre){u.nombre=d.nombre;estado().presidente.nombre=d.nombre}vestir()}persistir()}})})
  }
  function salir(){
   if(!dentro||cambio||m.actividad||dentro.personas?.enCama)return
@@ -160,10 +160,10 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
  const calles=urbano(puntos,bancos,paradas)
  calles.push({id:'fuente',nombre:'Beber en la fuente',x:-102.18,z:491.14,radio:2})
  const objetosCerca=indice(calles)
- const hud=document.createElement('button'),panel=document.createElement('section'),volver=document.createElement('button')
- hud.className='reloj393';panel.className='ficha393';volver.className='salir393'
+ const panel=document.createElement('section'),volver=document.createElement('button')
+ panel.className='ficha393';volver.className='salir393'
  panel.hidden=volver.hidden=true;volver.textContent='Q · Salir'
- panel.setAttribute('aria-label','Vida libre');ui.append(hud,panel,volver)
+ panel.setAttribute('aria-label','Vida libre');ui.append(panel,volver)
  const crear=(tag,txt,fn)=>{
   const e=document.createElement(tag);e.textContent=txt;panel.append(e)
   if(fn)e.onclick=()=>{fn();persistir()}
@@ -185,6 +185,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   if(usar(u,id)){gesto(['Agua','Café'].includes(id)?'beber_de_pie':id==='Jabón'?'abrir_llave':id==='Revista'?'coger_estante':'comer_de_pie');noticia(id+' · usado');cerrar();persistir()}
  }
  function mochila(){
+  if(ui50.abrir)return ui50.abrir('inventario')
   abrir('Inventario')
   texto('Despensa · '+u.provisiones+' provisiones')
   for(const [id,n] of Object.entries(m.bolsa))if(n){
@@ -195,6 +196,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   boton('Mi vida',resumen)
  }
  function planes(){
+  if(ui50.abrir)return ui50.abrir('agenda')
   abrir('Agenda')
   if(m.actividad)texto(tareas[m.actividad.id][0]+' · '+Math.ceil(m.actividad.resto)+' min')
   for(const [i,p] of m.planes.entries())boton(p.nombre+' · '+Math.max(0,Math.ceil(p.fin-gente.reloj))+' min · quitar',()=>{m.planes.splice(i,1);planes()})
@@ -215,6 +217,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   if(!m.permiso)boton('Matricularme en el aula abierta',()=>{m.permiso=true;noticia('Matrícula lista · acceso al centro');planes()})
  }
  function resumen(){
+  if(ui50.abrir)return ui50.abrir('perfil')
   abrir('Vida libre');texto(u.nombre+' · '+u.animo+' · '+euros(m.dinero))
   for(const [k,v] of Object.entries({...u.necesidades,Hidratación:m.agua})){
    const r=crear('label',k),b=document.createElement('meter');b.max=100;b.low=24;b.high=55;b.optimum=100;b.value=v;r.append(b,' '+Math.round(v))
@@ -382,18 +385,12 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
    }
   }}
  }
- function rotulo45(j=reloj(),a=m.actividad){
-  if(fechaAnterior!==+j.fecha){fechaAnterior=+j.fecha;fechaTexto=fechaCorta.format(j.fecha)}
-  const txt=fechaTexto+'  '+formato(j.min)+'   ·   '+euros(m.dinero)+'   ·   '+(a?tareas[a.id][0]+' '+Math.ceil(a.resto)+' min':u.animo)+(guiaPie.destino?' · A pie · '+guiaPie.destino.nombre:'   /   Mi vida')
-  if(hud.textContent!==txt)hud.textContent=txt
- }
  function actualizar(){
   const j=reloj(),a=m.actividad
   if(u.invitado){
    const n=gente.gente?.[u.invitado-1]
    if(!n||n.actividad!=='visita'||n.anfitrion!==u.hogar||(!n.dentro&&n.invitacion<=gente.reloj))u.invitado=null
   }
-  rotulo45(j,a)
   volver.hidden=!dentro||!!a
   if(m.aviso){noticia(m.aviso);delete m.aviso;if(!m.llegada)persistir()}
   if(m.llegada){
@@ -412,7 +409,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   const i=m.planes.findIndex(e=>e.fin<=gente.reloj)
   if(i>=0)noticia('Agenda · '+m.planes.splice(i,1)[0].nombre)
  }
- hud.onclick=resumen;volver.onclick=salir
+ volver.onclick=salir
  function paso(dt){
   actualizar();vigila45();if(!dentro)limite45(pos.x,pos.z)
   // Al acercarse a casa o al museo se leen sus datos, para que la puerta se abra sin espera
@@ -456,7 +453,21 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   for(const uso in usos){const l=lista.filter(l=>l.uso===uso).sort((a,b)=>Math.abs(a.x+40)+Math.abs(a.z-520)-Math.abs(b.x+40)-Math.abs(b.z-520))[0];if(l&&!r.some(q=>q.nombre===usos[uso]))r.push({id:l.id,uso,nombre:l.uso==='casa'||l.uso==='capilla'||l.uso==='museo'?usos[uso]:l.nombre,x:l.x,z:l.z})}
   for(const [id,nombre,x,z] of [['carlos-v','Porta de Carlos V',-70.8,516],['praza-maior','Praza Maior',-51,575],['muelle','Aparcamiento del muelle',44,475],['jardines','Jardines Noriega Varela',-179,499],['santa-maria','Santa María do Campo',-87.7,673],['san-francisco','San Francisco',74.1,605.5],['mercado','Mercado',87.8,528],['teatro','Teatro Pastor Díaz',-1,650]])r.push({id,nombre,x,z})
   return r}
- return {lugares45,porte46:()=>acciones()?.menu('porte'),comenzar46:comenzar,cancelar46:cancelar,familia46(){if(!u.familia45?.miembros.length)alta45();return u.familia45},efecto46(e,texto){efecto(u,e);if(texto)noticia(texto);persistir()},rotulo:()=>rotulo45(),get en45(){return mira45&&dentro},get probando(){return !!probador},get probador(){return probador},aspecto,paso,andar,guiar(dt,manual){
+ // 0.50 · mandos para la cola de acciones y el plano. «l»: un lugar de la lista o un punto {nombre,x,z}
+ const sitio50=q=>typeof q==='string'?porId(q):{radio:2.6,...q}
+ const api50={sitio:sitio50,cerca:q=>{const l=sitio50(q);return !!l&&distancia(pos,l)<l.radio-.15},
+  ir(q){
+   const l=sitio50(q);if(!l)return 'No se encuentra el sitio'
+   if(m.actividad||u.tarea||u.puerta||cambio||abriendo)return 'Termina primero la actividad'
+   const n=destino(l);if(!n)return 'Sin acceso a pie'
+   if(l.nodo||!l.uso){l.x=n.x;l.z=n.z}
+   cerrar();return guiaPie.iniciar(l,n)
+  },
+  entrar(id){const l=porId(id);if(l){guiaPie.parar();void entrar(l)}},get abriendo(){return abriendo||!!cambio},salir,consumir,
+  viajar(id){const l=porId(id);return l?trayecto(l,200):noticia('Solo hay viaje a lugares con puerta')},
+  negocio(luego,a){const l=dentro?.l;if(!l)return 'No estás dentro';const e=luego==='trabajar'?trabajar(u,l,reloj()):comprar(u,l,reloj(),a);if(!e){gesto(luego==='trabajar'?'teclear':'pagar');if(luego!=='trabajar')noticia(a+' comprado por '+euros(precios[a]))}persistir();return e},
+  get ficha(){return !panel.hidden},cerrar}
+ return {api50,lugares45,porte46:()=>acciones()?.menu('porte'),comenzar46:comenzar,cancelar46:cancelar,familia46(){if(!u.familia45?.miembros.length)alta45();return u.familia45},efecto46(e,texto){efecto(u,e);if(texto)noticia(texto);persistir()},get en45(){return mira45&&dentro},get probando(){return !!probador},get probador(){return probador},aspecto,paso,andar,guiar(dt,manual){
   if(manual)guiaPie.parar()
   return guiaPie.avanzar(dt,reloj())
  },parar:guiaPie.parar,get destino(){return guiaPie.destino?.id},get pose(){
@@ -476,7 +487,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
    }
    if(k==='Escape'&&guiaPie.destino){guiaPie.parar('Recorrido cancelado');return true}
    if(['KeyI','KeyJ','KeyM','KeyB'].includes(k)){
-    if(!repeat){if(k==='KeyI')mochila();if(k==='KeyJ')planes();if(k==='KeyM'&&!dentro)mapa();if(k==='KeyB')panel.hidden?resumen():cerrar()}
+    if(!repeat){if(ui50.abrir){cerrar();ui50.abrir({KeyI:'inventario',KeyJ:'agenda',KeyM:'mapa',KeyB:'perfil'}[k]);return true}if(k==='KeyI')mochila();if(k==='KeyJ')planes();if(k==='KeyM'&&!dentro)mapa();if(k==='KeyB')panel.hidden?resumen():cerrar()}
     return true
    }
    if(!panel.hidden){

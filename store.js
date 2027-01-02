@@ -46,3 +46,12 @@ export function commit(next, prior, restart = false) {
   if (localStorage.getItem(key) !== raw) throw Error("store");
   source = raw;
 }
+
+/** Partidas que hay en este navegador: la actual, la copia automática y la carrera anterior. Una copia dañada se cuenta, pero no se abre. */
+export function copias() {
+  return ["", ".backup", ".previous"].flatMap((clave) => {
+    const raw = localStorage.getItem(key + clave);
+    if (!raw) return [];
+    try { return [{ clave, s: leer(raw) }]; } catch { return [{ clave, s: null }]; }
+  });
+}
