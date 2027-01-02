@@ -88,7 +88,7 @@ C.lights_fragment_begin=C.lights_fragment_begin.slice(0,ini)+`
     vec3 q=(matMovil38*vec4(mundo38+normalM38*.02,1.)).xyz;
     if(all(lessThan(abs(q.xy-.5),vec2(.49)))){
      float g=6.2831853*ign38(gl_FragCoord.xy+7.),s=0.;vec2 px=1./vec2(textureSize(sombraMovil38,0));
-     for(int i=0;i<5;i++)s+=step(q.z-.0016,textureLod(sombraMovil38,q.xy+vogel38(i,5.,g)*1.5*px,0.).r);
+     for(int i=0;i<5;i++)s+=step(q.z-.0003,textureLod(sombraMovil38,q.xy+vogel38(i,5.,g)*1.5*px,0.).r);
      solar38f=min(solar38f,mix(1.,s*.2,pesoMovil38));
     }
    }

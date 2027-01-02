@@ -11,7 +11,9 @@ import {vias35} from '../trafico35.mjs'
 import * as T from 'three'
 import {crearColision,ESCALON} from './colision.js'
 import {AJUSTES41,LIMITES41} from './ajustes.js'
-import {crearJugador,crearVecinos} from './avatar/humanos.js'
+import {crearJugador} from './avatar/humanos.js'
+import {enlace41} from './enlace.js'
+import {mancha48} from '../humanidad48/gentio48.js'
 import {persona45,datosDe} from '../salto/gente/persona45.js'
 import {asientos41} from './entorno41.js'
 import {enlace45} from '../salto/enlace45.js'
@@ -397,10 +399,10 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   if(jugador||cargando)return;cargando=true
   try{
    const yo=vida()?.personal?.u,d=datosDe(yo)
-   try{if(d)jugador=d.propio&&!d.cara?await crearJugador({}):await persona45(d)}catch(e){console.warn('Aspecto del protagonista:',e)}
-   if(jugador&&d?.propio)jugador.grupo.scale.set(d.altura*d.complexion||1,d.altura||1,d.altura*d.complexion||1)
-   jugador??=await crearJugador(yo);util393=consumibles(jugador);jugador.grupo.name='Jugador41';jugador.grupo.visible=false;grupo.add(jugador.grupo);wake()
-   vecinos=prefs.t41_vecinos!==0?await crearVecinos(grupo):null
+   try{if(d)jugador=await persona45(d)}catch(e){console.warn('Aspecto del protagonista:',e)}
+   jugador??=await crearJugador(yo);util393=consumibles(jugador);jugador.grupo.name='Jugador41';jugador.mancha48=mancha48();jugador.grupo.add(jugador.mancha48);jugador.grupo.visible=false;grupo.add(jugador.grupo);wake()
+   enlace41.pie=(x,z,y)=>col.suelo(x,z,y+.34)   // 0.48: los vecinos de cerca pisan el pavimento que se ve
+   enlace41.adelante=true   // los vecinos los dibuja escena35 para las dos vistas
   }catch(e){console.error('Personaje en tercera persona:',e)}finally{cargando=false;wake()}
  }
  function entrar(iso,{reducido=false,donde}={}){
@@ -465,6 +467,7 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
    if(tieso>0&&(tieso-=dt)<=0)jugador.siente('neutra')
    jugador.avanza(dt,false);jugador.vigila();util393?.();if(mio)A46.despues(dt)
    const e45=mundo.en45;if(e45){const q=e45.p;if(Math.hypot(q.x-pie45.x,q.z-pie45.z)>.5||q.planta!==pie45.p)jugador.olvidaPies();pie45.x=q.x;pie45.z=q.z;pie45.p=q.planta}else pie45.x=1e9
+   if(jugador.mancha48)jugador.mancha48.visible=!conduce&&!uso&&!entero&&!aire&&!maniobra
    if(A46.activa)jugador.olvidaPies()
    else if(e45&&!pose&&!entero){   // los pies se apoyan donde está el cuerpo dentro de la vivienda, no en la calle
     const q=e45.p;j.position.set(q.x,q.y,q.z);j.rotation.y=q.giro;jugador.apoya((x,z)=>e45.suelo(x,z),dt);j.position.set(pos.x,yCam+alza,pos.z);j.rotation.y=giro
@@ -511,5 +514,5 @@ export function crearTercera({capilla,canvas,scene,wake,transitable,grupo,t=(a)=
   poner(p){if(p.x!=null){pos.x=p.x;pos.z=p.z;col.preparar(pos.x,pos.z,true);pos.y=p.y??(col.suelo(p.x,p.z,(transitable(p.x,p.z).y)+1.2)??transitable(p.x,p.z).y);pie=pos.y;iniciado=false;vida()?.situar41(pos,giro,0)}
    if(p.yaw!=null)yaw=p.yaw;if(p.pitch!=null)pitch=p.pitch;if(p.giro!=null)giro=p.giro;if(p.dist!=null)dist=libre=p.dist;trans=null;if(p.x!=null){vel.set(0,0);rapidez=giroV=0;jugador?.olvidaPies()}wake()},
   andar(dx,dz,h=.05){const a=pos.x,b=pos.z;vel.set(dx,dz);col.preparar(pos.x,pos.z,true);paso(h,dx*h,dz*h);const g=cota(pos.x,pos.z,pos.y+.05);if(g!==null)pos.y=g;return Math.hypot(pos.x-a,pos.z-b)},
-  destruir(){removeEventListener('keydown',baja,true);removeEventListener('keyup',sube,true);removeEventListener('blur',suelta);document.removeEventListener('mousemove',raton);ui.remove()}}
+  destruir(){enlace41.pie=null;removeEventListener('keydown',baja,true);removeEventListener('keyup',sube,true);removeEventListener('blur',suelta);document.removeEventListener('mousemove',raton);ui.remove()}}
 }

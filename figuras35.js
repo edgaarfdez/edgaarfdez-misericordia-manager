@@ -1,5 +1,7 @@
 import {enlace43} from './vehiculos43/enlace.js'
 import {enlace46} from './acciones46/enlace46.js'
+import {enlace41} from './mise41/enlace.js'
+const jinete48=(id,bici)=>{const n={id:70500+id,nombre:'Conductor',edad:22+id*7%40,ocupacion:'',__t41:'hombre'};Object.defineProperty(n,'dentro',{value:null});return n}
 // Posturas orientadas a +Z. Un paso integra velocidad, longitud de pierna y
 // cadencia. La posición, el destino y el contacto social proceden de la IA.
 const pi=Math.PI,sin=Math.sin,cos=Math.cos
@@ -168,7 +170,10 @@ export function vehiculo35(api,a,j,reloj,lod,anim){
  if(dosRuedas){
   const lleva=lod<2&&a.motivo!=='aparcado'&&a.estado!=='aparcado'&&enlace46.jinete?.(a,a.p.x,api.cota??a.p.y,a.p.z,giro,pendiente,anim.inclinar,tipo,base,reloj)
   if(lleva===2){poner('sombra',0,0,.014,0,.628,1,1.92);return}
-  moto(api,a,id,noche,bici,base,lod,tipo==='moto'&&flota,lleva===1);return}
+  // Más lejos, el conductor también es una persona del gentío
+  let sobre=lleva===1
+  if(!sobre&&a.motivo!=='aparcado'&&a.estado!=='aparcado'&&enlace41.gente){const n=a.n48??=jinete48(id,bici),v=Math.abs(a.v||0),y=(api.cota??a.p.y)+(bici?0:.10),e=bici?.0:-.08;n.clip48=bici?['bici_pedalear','bici_parado',1]:['moto_conducir','moto_parado',1];sobre=enlace41.gente.emitir(n,{x:a.p.x+Math.sin(giro)*e,y,z:a.p.z+Math.cos(giro)*e},giro,v>.3?1:0,Math.min(.1,Math.max(0,dt||0)))}
+  moto(api,a,id,noche,bici,base,lod,tipo==='moto'&&flota,sobre);return}
  const [ancho,largo,alto,c=base]=cotas[tipo]||cotas.turismo
  // Bomberos conserva su carrozado con persianas: el furgón modelado no lo tiene.
  if(flota&&tipo!=='bomberos'){modelo43(flota,api,a,alto>1.8?'F01':modeloDe45(tipo,a.id),[ancho,alto,largo],c,tipo,lod,noche,reloj);return}

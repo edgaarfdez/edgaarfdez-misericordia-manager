@@ -1,7 +1,7 @@
 // Elección y aspecto del protagonista. Se dibuja con el mismo motor, piel, pelo y telas que en la partida: lo que se ve es lo que se juega.
 import * as T from 'three'
 import {persona45,PROTAGONISTAS,ROSTROS,ROPAS,datosDe} from '../gente/persona45.js'
-import {crearJugador} from '../../mise41/avatar/humanos.js'
+import {PEINADOS45} from '../gente/reparto45.mjs'
 import {luzPersona,ilumina,sombra} from '../interior/gente45.js'
 import {enlace45} from '../enlace45.js'
 import {minis45} from './minis45.js'
@@ -22,7 +22,7 @@ export function probador45(u,{inicial=false,fin}){
  const fondo=new T.Mesh(new T.SphereGeometry(9,40,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 v;void main(){vec3 n=normalize(v);float a=smoothstep(-.35,.5,n.y);vec3 c=mix(vec3(.105,.098,.088),vec3(.052,.062,.070),a);c+=vec3(.085,.074,.055)*exp(-dot(n.xy-vec2(-.05,.06),n.xy-vec2(-.05,.06))*7.);gl_FragColor=vec4(c,1.);}'}))
  const disco=new T.Mesh(new T.CircleGeometry(1.5,64).rotateX(-Math.PI/2),new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:'varying vec2 v;void main(){v=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;void main(){float r=length(v)*2.;gl_FragColor=vec4(vec3(.135,.125,.108),(1.-smoothstep(.35,1.,r))*.9);}'}))
  scene.add(fondo,disco,pie);L.U.i45K.value.set(-.55,.62,.75).normalize()
- async function pon(){const k=++pide,d=datosDe({aspecto45:a});try{const q=d.propio&&!a.cara?await crearJugador({}):await persona45(d);if(!vivo||k!==pide){q.destruye();return}if(persona){persona.grupo.removeFromParent();persona.destruye()}persona=q;L.poner(q.malla);scene.add(q.grupo);viste()}catch(e){console.warn('Probador:',e)}}
+ async function pon(){const k=++pide,d=datosDe({aspecto45:a});try{const q=await persona45(d);if(!vivo||k!==pide){q.destruye();return}if(persona){persona.grupo.removeFromParent();persona.destruye()}persona=q;L.poner(q.malla);scene.add(q.grupo);viste()}catch(e){console.warn('Probador:',e)}}
  const viste=()=>{if(persona)persona.grupo.scale.set(a.altura*a.complexion,a.altura,a.altura*a.complexion)}
  const ui=document.createElement('section');ui.id='probador45';ui.setAttribute('aria-label','Protagonista');document.body.append(ui);document.exitPointerLock?.()
  const mk=(p,g,x,c)=>{const e=document.createElement(g);if(x!=null)e.textContent=x;if(c)e.className=c;p.append(e);return e}
@@ -31,9 +31,11 @@ export function probador45(u,{inicial=false,fin}){
   const nom=(rot,v,f,mx)=>{const l=mk(ui,'label',rot),i=mk(l,'input');i.type='text';i.value=v;i.maxLength=mx;i.autocomplete='off';i.oninput=()=>f(i.value)};nom('Nombre',nombre,v=>nombre=v,20);nom('Apellidos',apellidos,v=>apellidos=v,32)
   const g=mk(ui,'div',null,'gente');for(const p of PROTAGONISTAS){const b=mk(g,'button');b.type='button';b.setAttribute('aria-pressed',String(a.base===p.id));b.title=p.nombre;if(minis45[p.id]){const i=mk(b,'img');i.alt='';i.src=minis45[p.id]}mk(b,'span',p.nombre);b.onclick=()=>{a={base:p.id,altura:a.altura,complexion:a.complexion};pinta();pon()}}
   const d=datosDe({aspecto45:a}),fila=(rot,L,act,f,c='fila')=>{mk(ui,'h3',rot);const q=mk(ui,'div',null,c);L.forEach(([v,n,col])=>{const b=mk(q,'button',n);b.type='button';b.setAttribute('aria-pressed',String(v===act));if(col){b.style.background=col;b.setAttribute('aria-label',rot+' '+col)}b.onclick=()=>{f(v);pinta();pon()}})}
-  if(!d.propio||a.cara){fila('Rostro y peinado',ROSTROS[d.talla].map((v,i)=>[v,String(i+1)]),d.cara,v=>{a.cara=v;cerca=1});fila('Conjunto',ROPAS[d.talla].map((v,i)=>[v,String(i+1)]),d.ropa,v=>{a.ropa=v;cerca=0})
-   fila('Color de arriba',ROPA.map(c=>[c,'',c]),d.arriba,v=>a.arriba=v,'fila color');fila('Color de abajo',PANT.map(c=>[c,'',c]),d.abajo,v=>a.abajo=v,'fila color');fila('Color del pelo',PELO.map(c=>[c,'',c]),d.pelo,v=>{a.pelo=v;cerca=1},'fila color')
-   fila('Gafas',[['no','Sin gafas'],['vista','De vista'],['sol','De sol']],d.gafas??'no',v=>{a.gafas=v;cerca=1})}
+  // El personaje propio conserva su rostro; ropa, peinado y colores se eligen igual que en los demás
+  if(!d.propio||a.cara)fila('Rostro',ROSTROS[d.talla].map((v,i)=>[v,String(i+1)]),d.cara,v=>{a.cara=v;delete a.peinado;cerca=1})
+  fila('Peinado',PEINADOS45[d.talla],d.peinado,v=>{a.peinado=v;cerca=1});fila('Conjunto',ROPAS[d.talla].map((v,i)=>[v,String(i+1)]),d.ropa??(d.propio?'01':null),v=>{a.ropa=v;cerca=0})
+  fila('Color de arriba',ROPA.map(c=>[c,'',c]),d.arriba,v=>a.arriba=v,'fila color');fila('Color de abajo',PANT.map(c=>[c,'',c]),d.abajo,v=>a.abajo=v,'fila color');fila('Color del pelo',PELO.map(c=>[c,'',c]),d.pelo,v=>{a.pelo=v;cerca=1},'fila color')
+  fila('Gafas',[['no','Sin gafas'],['vista','De vista'],['sol','De sol']],d.gafas??'no',v=>{a.gafas=v;cerca=1})
   for(const [k,rot,min,max] of [['altura','Altura',.92,1.08],['complexion','Complexión',.9,1.14]]){mk(ui,'h3',rot);const i=mk(ui,'input');i.type='range';i.min=min;i.max=max;i.step=.01;i.value=a[k];i.setAttribute('aria-label',rot);i.oninput=()=>{a[k]=+i.value;cerca=0;viste()}}
   const f=mk(ui,'div',null,'fin');if(!inicial){const b=mk(f,'button','Cancelar');b.onclick=()=>cierra(false)}const ok=mk(f,'button',inicial?'Empezar':'Guardar','si');ok.dataset.id='probador-ok';ok.onclick=()=>cierra(true);ui.scrollTop=y
  }

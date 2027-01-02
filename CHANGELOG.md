@@ -1,3 +1,15 @@
+# 0.48 · Humanidad Realista
+
+2 de enero de 2027. Informe en `docs-humanidad48/INFORME.md`.
+
+- Cuerpos, rostros, pelo y ropa nuevos para el protagonista, los vecinos, la familia, el público y los conductores, a pie y en la vista de gestión.
+- Cada vecino conserva su identidad y su agenda; su ropa es siempre la suya y cambia con la estación.
+- Probador: peinados, conjuntos nuevos y colores también para el personaje propio.
+- La gente proyecta sombra y pisa el pavimento. Brazos y manos ya no se hunden en la ropa.
+- El HTML baja de 92,4 a 81,6 MB. Sin medir con gráfica real.
+
+---
+
 # 0.47 · Santa María Real
 
 31 de diciembre de 2026. Informe en `docs-santa-maria-real/INFORME.md`.

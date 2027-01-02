@@ -24,6 +24,9 @@ import {escena35} from './escena35.js'
 import {observatorio} from './observatorio35.js'
 import {sirena35} from './sound.js'
 import {persona} from './figuras33.mjs'
+import {enlace41} from './mise41/enlace.js'
+import {datosDe,PROTAGONISTAS} from './salto/gente/persona45.js'
+import {aspecto48} from './humanidad48/persona48.js'
 let red
 export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,config,groups,estado,noticia,persistir,abrir,iluminar}){
  red??=validar(city.redPeatonal(),datos)
@@ -103,7 +106,7 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
  const ruta=recorrido(red),vida=calle(grupo,ruta),viva=escenaViva(grupo,vida.modelo,goal,config)
  const ui=tablero({visor,t,estado,abrir,config,trafico,noticia,localizar,goal,wake,persistir})
  let velocidad=0,proximo=0,anteriorEtapa=-1
- let principal=persona(),modelo=''
+ let principal=persona(),modelo='',yo48=null,sello48=''
  const cuerpo=new T.Group()
  cuerpo.add(principal.root)
  function vestir(u){
@@ -347,6 +350,10 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
   const pos=personal.posicion
   vestir(personal.u)
   cuerpo.position.copy(pos);cuerpo.position.y=pisadaSF(red.perfilSF,pos.x,pos.z)??pos.y;principal.animar(dt,personal.u.puerta?1:avanzo?velocidad:0,personal.u.puerta?personal.orientacion:giro,c.min,false,personal.u.tarea?.id==='charla')
+  if(!libre41){   // 0.48: en la vista de gestión, el presidente es la misma persona que se maneja a pie
+   const g48=enlace41.gente;if(g48){const u=personal.u,k=JSON.stringify(u.aspecto45??0);if(k!==sello48){sello48=k;yo48={id:990000,nombre:'',edad:45,ropa48:aspecto48(datosDe(u)??PROTAGONISTAS[0],g48.G.A.cara)}}yo48.social=u.tarea?.id==='charla';enlace41.extra.push([yo48,{x:pos.x,y:cuerpo.position.y,z:pos.z},u.puerta?personal.orientacion:giro,u.puerta?1:avanzo?velocidad:0])}
+   principal.root.visible=!g48
+  }
   bar.dataset.nodo=actor.nodo.id
   if(acceso){
    if(actor.cola.length){
@@ -376,7 +383,7 @@ export function paseo32({caja,city,scene,goal,wake,t,perfil,guardar,contacto,con
  function elegir(ray){
   const visibles=[]
   scene.traverseVisible(o=>{if(o.isMesh&&o.name!=='Contacto'&&(!o.material.transparent||o.material.opacity>.45&&o.material.userData.base!=null))visibles.push(o)})
-  const hit=ray.intersectObjects(visibles,false)[0]
+  let hit=ray.intersectObjects(visibles,false)[0];const q48=visual.toca(ray.ray);if(q48&&(!hit||q48.distance<hit.distance))hit={...q48,object:{userData:{}},gente48:q48.e.n}
   if(!hit)return false
   const entidad=visual.entidad(hit)
   if(entidad?.puerta35==='cap'){contacto('place');return true}

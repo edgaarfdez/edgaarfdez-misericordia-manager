@@ -507,6 +507,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
     medido=t;grafico.objetivo(cadencia.objetivo(limite))
     M.inicio(t,consecutive)
     dirty = false;
+    enlace41.camara={camara:activa,alto:renderer.domElement.height}
     if(!menu)peaton?.actualizar(t,now,night,level,activa)
     M.marca('resto')
     if (travel !== null) {
@@ -627,7 +628,7 @@ export async function world(canvas, onSelect, marker, {prefs={},avisa=()=>{}}={}
       break
     }
     // Los cuerpos con esqueleto se preparan en segundo plano: al bajar a la calle el protagonista ya está
-    if(!menu&&!humanosPedidos&&!city.pendiente&&(!capillaPedida||sincronizarCapilla.listo||sincronizarCapilla.fallo)){humanosPedidos=true;setTimeout(()=>prepararHumanos().catch(e=>console.warn('Cuerpos:',e)),600)}
+    if(!menu&&!humanosPedidos&&!city.pendiente&&(!capillaPedida||sincronizarCapilla.listo||sincronizarCapilla.fallo)){humanosPedidos=true;setTimeout(()=>prepararHumanos().then(()=>{enlace41.adelante=true;wake()}).catch(e=>console.warn('Cuerpos:',e)),600)}
     canvas.dataset.interior=detalle?'modulo':'base'
     scene.updateMatrixWorld()
     grafico.fotograma(t,dt,{j:ambiente.objetivo,min:ambiente.min,menu,interior:inside,reducido:reduce,x:f.x,z:f.z,radio:f.radius,v,rango:range,personas:peaton?.grupo,persp,ojo:activa.position,interiorAbierto:chapelOpen||roofs.activo("santa-maria"),seguido:consecutive&&!menu})

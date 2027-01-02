@@ -137,6 +137,7 @@ export function escena35(grupo,config={},suave=null){
    emitir(forma,c)
   }
  }
+ let gente48=null,muerta=false
  const dobles46=new WeakMap();let dobles46n=0
  function exponer(a,p){
   let dato=visto.get(a)
@@ -157,19 +158,21 @@ export function escena35(grupo,config={},suave=null){
   cuentaNiveles.fill(0)
   const lod=(p,d)=>lejos?2:cam.v<d*calidad&&Math.abs(p.x-cam.x)+Math.abs(p.z-cam.z)<2.6*d?0:1
   enlace43.x=cam.x;enlace43.z=cam.z;enlace43.cerca=cam.v<20?18:0   // mallas completas solo a pie y muy cerca
-  const h41=enlace41.vecinos;h41?.abrir()   // vista a pie: vecinos próximos con esqueleto
+  if(enlace41.adelante&&!gente48){gente48='pide';import('./mise41/avatar/humanos.js').then(m=>m.crearGente(grupo,{temperatura:()=>enlace41.temperatura})).then(g=>{if(muerta){g.destruye();return}gente48=enlace41.gente=g},e=>console.warn('Gente:',e))}
+  enlace41.temperatura=j.temp??17
+  const h41=enlace41.gente,cm=enlace41.camara;h41?.abrir()   // 0.48: todos con cuerpo, a pie y en la vista de gestión; el dibujo ligero solo cubre la carga
   if(h41)for(const [n,p,giro,v] of enlace41.extra)h41.emitir(n,p,giro,v,dt)
   enlace41.extra.length=0
   // Viajeros de la línea y conductores a pie: mismo cuerpo que los vecinos. Se dibuja un doble para no apuntar nada en lo que se guarda.
   const cerca46=(n,p)=>{
-   if(!h41||Math.hypot(p.x-enlace41.x,p.z-enlace41.z)>=enlace41.radio)return false
+   if(!h41)return false
    let d=dobles46.get(n);if(!d)dobles46.set(n,d={id:70001+dobles46n++*37,nombre:''});d.edad=n.edad??38
    if(!h41.emitir(d,{x:p.x,y:p.y-asiento40(n,p.x,p.z),z:p.z},n.giro||0,Math.max(0,n.v||0),dt))return false
    exponer(n,p);return true
   }
   const vecino=n=>p=>{
    if(!visible(p,2)){cuentaNiveles[3]++;return}
-   if(h41&&!n.interior&&Math.hypot(p.x-enlace41.x,p.z-enlace41.z)<enlace41.radio&&h41.emitir(n,{x:p.x,y:p.y-asiento40(n,p.x,p.z),z:p.z},n.giro||0,Math.max(0,n.v||0),dt)){cuentaNiveles[0]++;exponer(n,p);return}
+   if(h41&&!n.interior&&h41.emitir(n,{x:p.x,y:p.y-asiento40(n,p.x,p.z),z:p.z},n.giro||0,Math.max(0,n.v||0),dt)){cuentaNiveles[0]++;exponer(n,p);return}
    const nl=lod(p,detalleP);cuentaNiveles[nl]++
    personaje35(api,n,p,j,dt,reloj,nl,exponer(n,p))
   }
@@ -188,7 +191,11 @@ export function escena35(grupo,config={},suave=null){
    if(!visible(a.p,3))continue
    llevar(a,b=>vehiculo35(api,b,j,reloj,lod(b.p,detalleV),exponer(b,b.p)))
   }
-  h41?.cerrar(dt)
+  if(h41){   // alto en píxeles de una persona: decide el nivel de detalle igual en las dos cámaras
+   const ca=cm?.camara,alto=(cm?.alto||900)*1.7;let t
+   if(ca?.isOrthographicCamera){const k=alto/((ca.top-ca.bottom)/ca.zoom);t=()=>k}else if(ca){const o=ca.matrixWorld.elements,k=alto/(2*Math.tan(ca.fov*Math.PI/360));t=(x,y,z)=>k/Math.max(.5,Math.hypot(x-o[12],y+1-o[13],z-o[14]))}
+   h41.cerrar(dt,t,[1.7,1.3,1,.85][calidadGlobal.nivel??2]||1)
+  }
   if(!lejos)equipamiento35(api,gente.asientos,visitas.puertas,visible,cam.v<detalleV)
   for(const m of lotes.values()){
    const acabadoCerca=acabado[m.name.slice('Cidade · '.length)]
@@ -207,11 +214,12 @@ export function escena35(grupo,config={},suave=null){
   }
  }
  function destruir(){
+  muerta=true;if(gente48?.destruye){gente48.destruye();if(enlace41.gente===gente48)enlace41.gente=null}
   for(const m of lotes.values()){
    grupo.remove(m);m.dispose();m.geometry.dispose()
   }
   vidrio.dispose();tejido.dispose();chapa.dispose();opaco.dispose();luz.dispose();contacto.dispose()
   lotes.clear();activos.clear()
  }
- return {dibujar,activos,destruir,entidad:hit=>hit.object.userData.ids35?.[hit.instanceId]}
+ return {dibujar,activos,destruir,entidad:hit=>hit.gente48??hit.object.userData.ids35?.[hit.instanceId],toca:rayo=>gente48?.toca?.(rayo)}
 }

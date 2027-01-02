@@ -77,12 +77,13 @@ export function motor(renderer,scene,{suelo}){
   const r=Math.min(radio*1.05,75),y=suelo(x,z)
   Object.assign(camM,{left:-r,right:r,top:r,bottom:-r,near:1,far:RANGO});camM.position.set(x,y,z).addScaledVector(dirS,RANGO*.5);camM.lookAt(x,y,z);camM.updateProjectionMatrix();camM.updateMatrixWorld()
   U.matMovil38.value.copy(sesgo).multiply(camM.projectionMatrix).multiply(camM.matrixWorldInverse)
-  grupo.traverse(o=>{if(o.isMesh&&!o.layers.isEnabled(CAPA)&&o.name!=='Contacto'&&!o.material.transparent)o.layers.enable(CAPA)})
+  const propias=[];grupo.traverse(o=>{if(o.userData.sombra48){if(o.visible){o.layers.enable(CAPA);propias.push([o,o.material]);o.material=o.userData.sombra48}return}if(o.isMesh&&!o.layers.isEnabled(CAPA)&&o.name!=='Contacto'&&!o.material.transparent)o.layers.enable(CAPA)})
   camM.layers.set(CAPA)
   const p=scene.overrideMaterial,bg=scene.background,env=scene.environment,su=renderer.shadowMap.needsUpdate,dest=renderer.getRenderTarget()
   scene.overrideMaterial=profundidad;scene.background=null;scene.environment=null;renderer.shadowMap.needsUpdate=false
   const w=U.sombraMovil38.value;U.sombraMovil38.value=null
   renderer.setRenderTarget(mapaM);renderer.clear();renderer.render(scene,camM)
+  for(const [o,q] of propias)o.material=q
   U.sombraMovil38.value=w;renderer.setRenderTarget(dest);scene.overrideMaterial=p;scene.background=bg;scene.environment=env;renderer.shadowMap.needsUpdate=su
  }
  function ajustar(q,op={}){

@@ -16,8 +16,8 @@ async function modelo(f,l,cara){
  await d.transform(dedup(),prune({keepLeaves:true}),reorder({encoder:MeshoptEncoder}),quantize({quantizePosition:14,quantizeNormal:9,quantizeTexcoord:13,quantizeWeight:8,pattern:/^(POSITION|NORMAL|TEXCOORD|COLOR|WEIGHTS)/,patternTargets:/^POSITION$/}))
  d.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.QUANTIZE});return d
 }
-const L=[];for(const t in ROSTROS)for(const c of ROSTROS[t])L.push(['cara/'+c,await modelo(`${CAR}MM-CAR-${c}_LOD1.glb`,512,true)])
-const ropas=new Set(Object.values(ROPAS).flat());for(const c of ropas)L.push(['ropa/'+c,await modelo(`${ROP}MM-ROP-${c}_LOD1.glb`,512)])
+// 0.48: rostros y ropa salen de humanidad48/gente48.bin; aquí solo quedan las animaciones del protagonista y su familia.
+void ROSTROS;void ROPAS;void modelo;const L=[]
 const punto=await sharp({create:{width:1,height:1,channels:3,background:'#fff'}}).webp().toBuffer()
 for(const [h,c] of comunes)if(c.n>3)mete('comun/h'+h,c.b)
 for(const [k,d] of L){for(const t of d.getRoot().listTextures())if(comunes.get(t.getName().slice(1)).n>3)t.setImage(punto);mete(k,await io.writeBinary(d))}

@@ -4,6 +4,7 @@ import {abierto} from './ciudad34.mjs'
 import * as T from 'three'
 import {persona} from './figuras33.mjs'
 import anchos from './anchos34.json' with {type:'json'}
+const CLIP48={portador:l=>l>0?['trono_izq_andar','trono_izq_parado']:['trono_der_andar','trono_der_parado'],banda:()=>['tambor_andar','tambor_parado'],'guía':()=>['cruz_andar','cruz_parado']}
 const acotar=x=>Math.max(0,Math.min(1,x))
 // Tramos finales y peldaños muestreados en audit/apoyos34.mjs.
 const puertas=[
@@ -83,7 +84,7 @@ export function calle(grupo,ruta){
  const filas=[]
  function miembro(tipo,s,lado,i){
   const fig=persona(i)
-  cortejo.add(fig.root)
+  cortejo.add(fig.root);fig.cuerpo=[...fig.root.children]   // lo que se añade después son útiles: se quedan a la vista con el cuerpo nuevo
   if(tipo==='banda'){
    const bombo=pieza(fig.root,new T.CylinderGeometry(.195,.195,.28,10),0x8e3233,0,.97,.32)
    pieza(fig.root,new T.CylinderGeometry(.202,.202,.028,10),0xe2d6c3,0,1.112,.32)
@@ -149,8 +150,9 @@ export function calle(grupo,ruta){
     b.x=c.x+(b.x-c.x)*u;b.y=c.y+(b.y-c.y)*u;b.z=c.z+(b.z-c.z)*u
    }
    const mira=b.giro-(publico?Math.sign(lado)*Math.PI/2:0)
-   if((publico||tipo==='fila')&&cuerpo44(fig.n44??={id:9300+Math.round(s*7)+(lado>0?500:0),nombre:'',edad:publico?8+Math.round(s*17)%72:30+Math.round(s*11)%35},b,mira,publico||parada||formando?0:.94)){fig.root.visible=false;continue}
-   fig.root.position.copy(b)
+   const con48=cuerpo44(fig.n44??={id:9300+Math.round(s*7)+(lado>0?500:0),nombre:publico?'':'Ensayo',edad:publico?8+Math.round(s*17)%72:30+Math.round(s*11)%35,...(CLIP48[tipo]?{__t41:'hombre',clip48:CLIP48[tipo](lado)}:{})},b,mira,publico||parada||formando?0:.94)
+   for(const o of fig.root.children)if(fig.cuerpo.includes(o)||o.name==='Silueta')o.visible=!con48
+   fig.root.position.copy(b);if(con48){fig.root.rotation.set(0,mira,0);if(publico||tipo==='fila'||tipo==='portador')fig.root.visible=false;continue}
    fig.animar(dt,publico||parada||formando?0:.94,mira,tiempo,true)
   }
  }

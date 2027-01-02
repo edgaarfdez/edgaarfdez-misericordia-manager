@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';import fs from 'node:fs';import path f
 const r=createRequire(path.resolve(process.env.GT||'.','x.js')),{NodeIO}=r('@gltf-transform/core'),{prune,resample,dedup}=r('@gltf-transform/functions'),{ALL_EXTENSIONS}=r('@gltf-transform/extensions')
 const base=process.argv[2],raiz=base+'/01-movimiento-humano',dos=base+'/02-viveiro-humano',io=new NodeIO().registerExtensions(ALL_EXTENSIONS)
 const cat=JSON.parse(fs.readFileSync(dos+'/animaciones/catalogo.json')),colores=JSON.parse(fs.readFileSync(raiz+'/modelos/colores.json'))
-const FAM=['desplazamiento','vida','social','religiosa','movimiento','posturas','gestos','cotidiano','deporte']
+const FAM=['desplazamiento','vida','social','religiosa','movimiento','posturas','gestos','cotidiano','deporte','transporte']
 // Lo que sabe hacer el jugador
 const JUG=['andar_c','andar','andar_deprisa','trote','correr','esprint','cuesta_arriba','cuesta_abajo','cuesta_arriba_fuerte','cuesta_abajo_fuerte','subir_escaleras','bajar_escaleras','subir_escaleras_rapido','bajar_escaleras_rapido','andar_agachado','agacharse','agachado','incorporarse_agachado','salto_aire','salto_aterriza','espera','espera_b','espera_c','espera_un_bolsillo','espera_brazos_cruzados','espera_cadera','sentarse','sentado_mirando','sentado_relajado','levantarse',
  'saludar_mano','senalar','aplaudir','asentir','encogerse_hombros','hacer_foto','rezar_de_pie','santiguarse','celebrar']
@@ -20,7 +20,9 @@ const NINO=['andar_alegre','andar_c','trote','andar_euforico','espera_impaciente
 // 0.46: vecinos sentados en bancos y terrazas
 const SENTADO=['sentado','sentado_mirando','sentado_relajado','sentado_hablando']
 const mas=(...l)=>[...new Set([...VEC,...SENTADO,...l.flat()])]
-const PLAN={hombre:{lods:[1],clips:[...new Set([...JUG,...mas(ADULTO)])]},mujer:{lods:[1],clips:mas(ADULTO)},mayor:{lods:[1],clips:mas(MAYOR)},mayora:{lods:[1],clips:mas(MAYOR)},nino:{lods:[1],clips:mas(NINO)},robusto:{lods:[1],clips:mas(ADULTO,'andar_corpulento')}}
+const OFICIO=['cruz_andar','cruz_parado','tambor_andar','tambor_parado','trono_izq_andar','trono_izq_parado','trono_der_andar','trono_der_parado','moto_conducir','moto_parado','bici_pedalear','bici_parado']   // 0.48: cortejo de ensayo y conductores lejanos
+const PLAN={hombre:{lods:[1],clips:[...new Set([...JUG,...mas(ADULTO),...OFICIO])]},mujer:{lods:[1],clips:mas(ADULTO)},mayor:{lods:[1],clips:mas(MAYOR)},mayora:{lods:[1],clips:mas(MAYOR)},nino:{lods:[1],clips:mas(NINO)},robusto:{lods:[1],clips:mas(ADULTO,'andar_corpulento')},
+ adolescente:{lods:[1],clips:mas(ADULTO,'andar_alegre','espera_c')}}   // 0.48: de 13 a 17 años, con su propio cuerpo
 const partes=[],indice=[],clips={}
 const mete=(ruta,b)=>{indice.push([ruta,b.length]);partes.push(b)}
 for(const [t,{lods,clips:C}] of Object.entries(PLAN)){
@@ -34,7 +36,6 @@ for(const [t,{lods,clips:C}] of Object.entries(PLAN)){
   for(const c of quiero){clips[c]??={familia:cat.clips[c].familia,ciclo:cat.clips[c].ciclo,raiz:cat.clips[c].raiz,tallas:{}};clips[c].tallas[t]=cat.clips[c].tallas[t]}
  }
 }
-mete('modelos/MM-PRO-01.glb',fs.readFileSync(dos+'/modelos/MM-PRO-01_LOD1.glb'))
 // El motor y la cara se copian de la biblioteca: aquí no se editan
 fs.writeFileSync(new URL('mm-humano.js',import.meta.url),fs.readFileSync(dos+'/juego/mm-humano.js','utf8').replaceAll('../../01-movimiento-humano/juego/mm-animacion.js','./mm-animacion.js'))
 fs.copyFileSync(dos+'/juego/cara.js',new URL('cara.js',import.meta.url))

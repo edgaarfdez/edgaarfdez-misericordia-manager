@@ -1,6 +1,7 @@
 import {cargarCuadrilla} from './portadores.js'
 import * as T from 'three'
 import {persona} from '../figuras33.mjs'
+import {cuerpo44,enlace41} from '../mise41/enlace.js'
 import {transitable} from '../altimetria'
 import {rutas} from './ruta.mjs'
 import {inscritos,largoCola,simular,talla} from './marcha.mjs'
@@ -19,14 +20,14 @@ function punto(r,d,lado=0){
  return a
 }
 export function escenaViva(grupo,modelo,goal,config){
- const raiz=new T.Group(),actores=[],andas=[modelo.clone(),modelo.clone()]
+ const varal=new Map(),raiz=new T.Group(),actores=[],andas=[modelo.clone(),modelo.clone()]
  raiz.name='Semana Santa Viva · andas provisionales';grupo.add(raiz);raiz.add(...andas)
  let n=0,apertura=0,ultimo=0,cuadrilla,cargando,fin=false
  function figura(id,rol,pos,dt,marcha,tiempo,alto=1){
   let f=actores[n]
   if(!f||f.rol!==rol){
    if(f)raiz.remove(f.root)
-   f=persona(rol==='público'?1+n%11:rol==='auxiliar'?5:0)
+   f=persona(rol==='público'?1+n%11:rol==='auxiliar'?5:0);f.cuerpo=[...f.root.children]
    f.rol=rol;actores[n]=f;raiz.add(f.root)
    const caja=(x,y,z,w,h,d,c)=>pieza(f.root,'caja',c,x,y,z).scale.set(w,h,d)
    if(rol==='guía'){
@@ -45,6 +46,11 @@ export function escenaViva(grupo,modelo,goal,config){
   }
   n++;f.root.visible=true;f.root.userData.cofrade=id;f.root.position.copy(pos)
   f.root.scale.y=alto
+  // Público, auxiliares y banda con cuerpo completo. Quien va de hábito conserva el volumen provisional hasta que la túnica esté aprobada.
+  if(rol==='público'||rol==='auxiliar'||rol==='banda'){
+   const q=f.n48??={id:9800+n,nombre:rol==='público'?'':'Cofrade',edad:rol==='público'?9+n*17%70:28+n*11%34,...(rol==='banda'?{__t41:'hombre',clip48:['tambor_andar','tambor_parado'],viste48:{s:{arriba:'traje',abajo:'pantalon',pies:'vestir'},col:{a:'#1f2b44',b:'#1f2b44',s:'#e9e7e1',p:'#1d1a18'}}}:{})},si=cuerpo44(q,pos,pos.a,marcha?1.12:0);for(const o of f.root.children)if(f.cuerpo.includes(o)||o.name==='Silueta')o.visible=!si
+   if(si){f.root.rotation.set(0,pos.a,0);return}
+  }
   f.animar(dt,marcha?1.12:0,pos.a,tiempo,rol!=='carga',false,rol==='carga')
   f.root.rotation.y=pos.a
  }
@@ -53,7 +59,7 @@ export function escenaViva(grupo,modelo,goal,config){
   n=0;cuadrilla?.abrir(dt)
   for(const a of andas)a.visible=false
   if(p){
-   cargando??=cargarCuadrilla(raiz).then(c=>{if(fin)c.destruir();else cuadrilla=c}).catch(e=>console.warn('Se mantiene el portador de reserva',e))
+   if(!enlace41.gente)cargando??=cargarCuadrilla(raiz).then(c=>{if(fin)c.destruir();else cuadrilla=c}).catch(e=>console.warn('Se mantiene el portador de reserva',e))
    simular(p,dt,j.lluvia)
    apertura=1
    const r=rutas[p.ruta],cola=largoCola(p),frente=cola+p.metros*(1-cola/r.largo)
@@ -83,6 +89,9 @@ export function escenaViva(grupo,modelo,goal,config){
       const pos={x:a.x+x*Math.cos(giro)+z*Math.sin(giro),z:a.z-x*Math.sin(giro)+z*Math.cos(giro),a:giro}
       pos.y=transitable(pos.x,pos.z).y+sube
       const escala=.975+(talla(socios.get(id))-165)*.0018
+      // 0.48: los portadores son personas del gentío, con los mismos clips de varal y los mismos colores provisionales
+      const q=varal.get(id)??varal.set(id,{id:9900+varal.size,nombre:'Portador',edad:24+varal.size*7%30,__t41:'hombre',viste48:{s:{arriba:'jersey',abajo:'pantalon',pies:'vestir'},col:{a:'#65182c',b:'#261e28',p:'#211920'}}}).get(id),l=lado>0?'izq':'der';q.clip48=['trono_'+l+'_andar','trono_'+l+'_parado']
+      if(cuerpo44(q,pos,pos.a,marcha||!!u||!!formando?1.12:0))continue
       if(cuadrilla)cuadrilla.colocar(id,pos,lado,marcha||!!u||!!formando,escala)
       else figura(id,'carga',pos,dt,marcha||!!u||!!formando,p.tiempo,escala)
      }
