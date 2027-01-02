@@ -1,0 +1,9 @@
+{
+ "nota": "0.48, Viveiro al milímetro: en el corredor del puente solo cambia el color de las rayas de aparcamiento de la Travesía da Marina (azules, Street View ago 2026). Mismos 2.477 triángulos. Huella exacta exigida.",
+ "objetos": {
+  "zona41/Punto_cero/territorio38#ffffff": {
+   "triangulos": 2477,
+   "firma": "2531332207921587c11594e1e274fcea4f8e64730f4a0c8c228274a8376ece36"
+  }
+ }
+}

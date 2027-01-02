@@ -13,7 +13,7 @@ const BANCO=[[51.25,576.7],[50.85,582.6]],VERJA=[[47.6,553.75],[51.35,554.15],[5
 export function calles44(b){
  // Alcorques cuadrados de los magnolios, con marco de losa y albero
  for(const [x,z] of ALCORQUES44(ciudad.trees)){const c=(r,k,e)=>{const q=[[-r,-r],[r,-r],[r,r],[-r,r]].map(([u,v])=>[x+u*.949+v*.314,z-u*.314+v*.949]),P=q.map(([a,d])=>[a,acera44(a,d)+e,d]);b.quad(P[3],P[2],P[1],P[0],k)};c(.68,0x8f8d88,.02);c(.56,0xa07c4c,.028)}
- for(const [i,[x,z,l]] of PARASOLES.entries()){const y=acera44(x,z)+.012;parasol40(b,x,y,z,l);for(const [u,v] of [[-.72,-.6],[.74,.6]])mesa40(b,x+u,acera44(x+u,z+v)+.012,z+v,.4+i*.8,0xa9adad,false)}
+ for(const [i,[x,z,l]] of PARASOLES.entries()){const y=acera44(x,z)+.012;parasol40(b,x,y,z,l);for(const [u,v] of [[-.72,-.6],[.74,.6]])mesa40(b,x+u,acera44(x+u,z+v)+.012,z+v,.4+i*.8,0x6f7476,true)}
  for(const [x,z] of TONELES){const y=acera44(x,z)+.012;prisma(b,x,z,[[y,.25],[y+.3,.32],[y+.55,.32],[y+.86,.26],[y+.87,.38],[y+.91,.38]],[0x3a2c22,0x4a3829,0x4a3829,0x3a2c22,0x2c2f31,0x2c2f31],12)}
  for(const [x,z,w,d,a] of MACETEROS){const y=acera44(x,z);caja(b,x,y-.05,z,w,.62,d,0x4b4540,a,false);caja(b,x,y+.57,z,w-.1,.03,d-.1,0x4f3d2c,a,false)}
  // Banco corrido de acero oxidado con asiento de tablón

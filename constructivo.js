@@ -4,7 +4,7 @@
 // Coordenadas de fachada: l a lo largo del lado, y en vertical, d hacia la calle (negativo = hacia dentro).
 import {umbral} from './asiento'
 import catastro from './catastro39.json'
-const claro=0xe6e3da,forja=0x32363c,zinc=0x8b9194,granito=0xb3a38b,pizarra=0x5b5f62,aluminio=0x9aa0a2
+const claro=0xe6e3da,forja=0x32363c,zinc=0x8b9194,granito=0xb3a38b,peldano=0xa9a59c,pizarra=0x5b5f62,aluminio=0x9aa0a2
 // Pizarra gris neutra contrastada con la ortofoto PNOA: la villa no tiene cubiertas azuladas.
 export const PIZARRAS=[0x64686b,0x6b6f72,0x5e6265,0x707476]
 const PERFIL_V=[0x5a3d28,0x2f4a3a,0x5d2326,0x23282c,0xd5d1c4,0x6e4a2c],PERFIL_N=[0x23282c,0xb9bdbf,0xe0ded6,0x4a4d50,0x5a3d28,0x8f9496]
@@ -104,7 +104,7 @@ export function detallada(b,id,n,j,g,q,filas,base){
     if(cerco)recerco(l,aw,e,ht,.17,0,false)
     if(c==='K'){porton(l,aw,e,ht,-p);return}
     puerta(l,aw,e,ht-hr,-p,medio,hr)
-    umbral(b,(l,y,d,w,hh,D,col)=>C(l-w/2,l+w/2,y,y+hh,d-D/2,d+D/2,col,'ida'),pt,F,l,aw,e,id,granito);entrada++
+    umbral(b,(l,y,d,w,hh,D,col)=>C(l-w/2,l+w/2,y,y+hh,d-D/2,d+D/2,col,'ida'),pt,F,l,aw,e,id,peldano);entrada++
     return
    }
    if(c==='g'&&f>F.max){const gw=Math.min(w-.12,3.1);galeria(l,gw,y,techo,Math.max(2,Math.round(gw/.72)),r);return}
@@ -229,7 +229,7 @@ export function detallada(b,id,n,j,g,q,filas,base){
   if(entra){
    R(x0,a,e,yt,p-.01,0x303a3e);C(x0,x0+.07,e,yt,p,p+.05,perfil,'d');C(a-.07,a,e,yt,p,p+.05,perfil,'i');C(x0,a,e,e+.12,p,p+.04,perfil,'a')
    C(a-.17,a-.14,e+.85,e+1.3,p+.05,p+.09,0xb9bdbf)
-   umbral(b,(l,y,d,w,hh,D,col)=>C(l-w/2,l+w/2,y,y+hh,d-D/2,d+D/2,col,'ida'),pt,F,(x0+a)/2,d,e,id,granito)
+   umbral(b,(l,y,d,w,hh,D,col)=>C(l-w/2,l+w/2,y,y+hh,d-D/2,d+D/2,col,'ida'),pt,F,(x0+a)/2,d,e,id,peldano)
   }
   if(!entra&&az(8)<.13){                                   // persiana metálica bajada
    R(x0+.03,x1-.03,e+.02,yt,p+.075,0xa6a9a8);for(let i=1;i<9;i++)C(x0+.03,x1-.03,e+(yt-e)*i/9-.012,e+(yt-e)*i/9+.012,p+.075,p+.095,0x8d9090,'b')

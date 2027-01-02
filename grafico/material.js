@@ -42,7 +42,10 @@ const FRAG_P=/* glsl */`
 // enseñan la misma tienda. Género y mobiliario son genéricos: no representan el interior real de ningún comercio.
 const TIENDA44=/* glsl */`
  float h44(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
- vec3 genero44(float n){vec3 a=.5+.5*cos(6.2832*(n+vec3(0.,.33,.67)));return mix(vec3(.60,.56,.50),a,.27)*(.45+.5*fract(n*7.3));}
+ // 0.48: paletas de verdad en vez del arcoíris: cartón, blanco roto, granate, marino, verde botella y mostaza en los estantes; prendas sobrias en la ropa
+ vec3 paleta48(float n,vec3 a,vec3 b,vec3 c,vec3 d,vec3 e,vec3 f){float k=fract(n)*6.;return k<1.?a:k<2.?b:k<3.?c:k<4.?d:k<5.?e:f;}
+ vec3 genero44(float n){return paleta48(n*5.17,vec3(.42,.31,.20),vec3(.58,.55,.49),vec3(.30,.08,.08),vec3(.08,.12,.22),vec3(.09,.19,.13),vec3(.46,.33,.10))*(.62+.55*fract(n*7.3));}
+ vec3 prenda48(float n){return paleta48(n*4.31,vec3(.055,.075,.14),vec3(.25,.25,.25),vec3(.44,.37,.28),vec3(.24,.055,.075),vec3(.17,.19,.11),vec3(.56,.54,.50))*(.75+.45*fract(n*6.7));}
  float caja44(vec2 p,vec2 r,float s){vec2 d=abs(p)-r;return 1.-smoothstep(-s,s,max(d.x,d.y));}
  vec3 tienda44(vec2 m,vec3 rd,float sem,float luz,float noche,float px){
   const float W=6.4,A=3.05;float cel=floor(m.x/W),s=h44(vec2(cel,sem)),tipo=h44(vec2(cel+7.,sem));
@@ -61,7 +64,7 @@ const TIENDA44=/* glsl */`
      c=mix(c,vec3(.52,.42,.31),step(fy,.07)+step(.985,fract(u/1.2)));}
    }else if(tipo<.72){                             // ropa colgada en dos barras y espejo
     float fi=step(1.32,p.y),y=p.y-fi*1.12-.20,w=.075,iu=floor(u/w);float larg=.72+.22*h44(vec2(floor(iu/6.),fi+sem));
-    if(p.y<2.4&&mod(floor(u/2.1),3.)<1.9){c*=.62;if(y>1.0-larg&&y<1.0)c=genero44(h44(vec2(floor(iu/5.),fi+cel+sem)))*(.62+.5*abs(sin(u/w*3.1416)));if(abs(y-1.03)<.018)c=vec3(.22);}
+    if(p.y<2.4&&mod(floor(u/2.1),3.)<1.9){c*=.62;if(y>1.0-larg&&y<1.0)c=prenda48(h44(vec2(floor(iu/3.),fi+cel+sem)))*(.55+.6*abs(sin(u/w*3.1416)));if(abs(y-1.03)<.018)c=vec3(.22);}
    }else{                                          // barra, botellero y cuadros
     if(p.y<1.12)c=mix(vec3(.27,.17,.10),vec3(.36,.24,.15),step(.06,fract(u/.42)))*(p.y>1.04?1.7:1.);
     else if(p.y<2.15&&mod(floor(u/2.4),2.)<.9){float fy=fract(p.y/.34),iu=floor(u/.085);c=vec3(.13,.095,.07);vec2 b=vec2((fract(u/.085)-.5)*.085,fy*.34);
@@ -77,7 +80,11 @@ const TIENDA44=/* glsl */`
   float t1=.55/-d.z;if(t1<t&&tipo<.72){bool rop=tipo>=.42;vec3 q=o+d*t1;float w=rop?.95:.36,iu=floor(q.x/w),x=(fract(q.x/w)-.5)*w,k=h44(vec2(iu,sem+cel*5.)),sa=max(.004,px*1.2),a=0.;vec3 col=genero44(k*3.7);
    float y=q.y-.42;
    if(k>.24){
-    if(rop){float tor=1.-smoothstep(-sa,sa,length(vec2(x/(.17+.05*smoothstep(.35,.75,y)),(y-.62)/.42))*.2-.2),pie=caja44(vec2(x,y-.12),vec2(.018,.14),sa);a=max(tor,pie);col=mix(vec3(.2),col*(.8+.12*sin(x*46.)),tor);}
+    if(rop){ // maniquí de busto sobre pie: cuello, hombros, talle y vuelo de la prenda
+     float f=clamp((y-.20)/.92,0.,1.),largo=.20+.26*fract(k*6.1),ax=abs(x),an=mix(.140,.106,smoothstep(.05,.46,f));an=mix(an,.158,smoothstep(.46,.72,f));an=mix(an,.198,smoothstep(.72,.80,f));an=mix(an,.052,smoothstep(.80,.885,f));
+     float man=step(.3,fract(k*3.9))*step(.34+.2*fract(k*8.3),y)*step(y,.93)*(1.-smoothstep(.030-sa,.030+sa,abs(ax-.205-.045*(1.-smoothstep(.45,.95,y)))));
+     float tor=max((1.-smoothstep(an-sa,an+sa,ax))*step(largo,y)*step(y,1.10),man),pie=max(caja44(vec2(x,y-.14),vec2(.012,.16),sa),caja44(vec2(x,y-.012),vec2(.13,.012),sa));a=max(tor,pie);
+     col=prenda48(k*3.7);float pl=.80+.20*sin(x*70.+k*9.)*smoothstep(.55,.1,f);col*=pl*(1.-.45*ax/.21)*(1.-.45*man*step(ax,.19));col=mix(col,col*.45,(1.-smoothstep(.003,.008,ax))*step(.35,fract(k*2.3))*step(f,.86));col=mix(col,vec3(.50,.45,.39),step(.882,f));col=mix(vec3(.16),col,tor);}
     else{ // cajas y botes pequeños, algunos apilados, con su etiqueta
      float al=.05+.075*h44(vec2(iu,sem+2.)),an=.05+.075*fract(k*9.1),pila=step(.6,fract(k*5.3)),y2=y-2.*al;
      float a1=caja44(vec2(x,y-al),vec2(an,al),sa),a2=pila*caja44(vec2(x-.02,y2-al*.8),vec2(an*.72,al*.8),sa);a=max(a1,a2);
@@ -146,6 +153,32 @@ const FRAG=/* glsl */`
    if(capa==5){ // roderas claras y parches viejos en calzada
     base*=1.+(r1.a-.5)*.16+.10*smoothstep(.60,.72,r1.b);
    }
+   #if NIVEL38 > 0
+   // 0.48: desgaste que se aprecia andando. Solo cerca: de lejos son menos de un píxel
+   if(arriba>.5&&pxv<.03&&(capa==5||capa==6||capa==7||capa==16||capa==17||capa==18)){
+    float lim48=smoothstep(.03,.008,pxv);vec4 r3=textureLod(ruido38,P.xz*.083+.31,0.),r4=textureLod(ruido38,P.xz*.47,0.);
+    if(capa==5){ // grietas finas con su reparación de betún y corros gastados
+     vec2 h48=textureLod(ruido38,P.xz*.021+.17,0.).rg;float g48=min(abs(h48.x+(r4.r-.5)*.045-.5),abs(h48.y+(r4.g-.5)*.045-.47)),zona=smoothstep(.47,.60,r1.g*.5+r2.b*.5);
+     base*=1.-lim48*zona*(.46*(1.-smoothstep(.0,.0032,g48))+.12*(1.-smoothstep(.0032,.016,g48)));
+     base*=1.-.16*smoothstep(.55,.8,r3.b);
+    }else{ // junta sucia, corros de uso y chicles pisados
+     float junta=smoothstep(.40,.16,A.a),sucia=smoothstep(.44,.74,r3.g*.6+r4.b*.4);
+     base*=mix(vec3(1.),vec3(.60,.60,.56),sucia*.72);
+     base=mix(base,base*vec3(.50,.58,.38),junta*smoothstep(.38,.66,r3.b)*.9);
+     vec2 q48=P.xz*2.6,c48=floor(q48);float s48=az38(dot(c48,vec2(3.17,11.3)));
+     vec2 o48=fract(q48)-.5-.34*(vec2(az38(s48*91.),az38(s48*53.))*2.-1.);
+     base*=1.-lim48*.46*step(.50,s48)*(1.-smoothstep(.055,.085,length(o48)*(1.+.5*fract(s48*17.))));
+    }
+   }
+   // Piedra a la intemperie: liquen y musgo en lo que mira al cielo (pretiles, balaustradas, peldaños) y pátina a manchas en los paños
+   if(sobre>.12&&(capa==1||capa==2||capa==12)){
+    float m48=textureLod(ruido38,P.xz*.19+P.y*.13,0.).g*.55+r2.b*.45;
+    if(arriba>.4)base=mix(base,mix(vec3(.17,.18,.095),vec3(.34,.33,.25),r2.r),smoothstep(.50,.72,m48)*.62);
+    else if(pared>.3)base*=mix(vec3(1.),vec3(.70,.70,.63),smoothstep(.54,.80,textureLod(ruido38,vec2(vUv38.x*.11+sem*.03,vUv38.y*.045),0.).b*.6+r2.g*.4)*(capa==2?.30:.52));
+   }
+   // Vientres de balcón y cornisa: la humedad los oscurece y los enverdece (rúa Pastor Díaz)
+   if(N.y<-.6&&P.z>505.&&(capa==0||capa==2||capa==1||capa==10))base*=mix(vec3(.80,.79,.75),vec3(.50,.54,.38),smoothstep(.42,.70,r2.g*.5+r1.b*.5));
+   #endif
    if(capa==8){base*=mix(vec3(1.),estacion38,.55)*(.90+.26*r1.b);base=mix(base,vec3(.19,.165,.105),.40*smoothstep(.68,.88,r2.r));}
    #if NIVEL38 > 0
    vec2 q=(B.xy-.5)*2.*vista38.z;q.y=-q.y*sign(.5-arriba);
