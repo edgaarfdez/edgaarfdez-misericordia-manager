@@ -1,3 +1,15 @@
+# 0.48 · Viveiro al milímetro
+
+2 de enero de 2027. Informe en `docs-milimetro48/INFORME.md`.
+
+- Microdetalle a pie de calle: bajantes de fundición, herrajes, cableado, placas de calle, sumideros, hierba, hojas y suciedad en los muros.
+- Mobiliario documentado en la Marina, Avenida de Galicia, Cervantes y la praza dos Abastos. Rayas azules de aparcamiento.
+- Pavimento, calzada y piedra con uso. Escaparates con género y prendas creíbles.
+- Roca en la escollera y hierba con viento en las praderas.
+- Sin cambios en colisión, navegación ni tráfico.
+
+---
+
 # 0.47 · Santa María Real
 
 31 de diciembre de 2026. Informe en `docs-santa-maria-real/INFORME.md`.
