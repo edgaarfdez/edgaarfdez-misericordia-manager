@@ -20,7 +20,11 @@ export async function abrir(html,{q='high',dibujo=false,ancho=1600,alto=900,hash
   let s=351993;Math.random=()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)   // misma ciudad en cada ejecución
   window.cola=[];window.requestAnimationFrame=f=>cola.push(f);window.__r=1000
   window.pintar=(n,ms=16.667)=>{for(let i=0;i<n;i++){__r+=ms;cola.splice(0).forEach(f=>f(__r))}}
-  window.pulsar=k=>document.querySelector('[data-id="'+k+'"]').click()
+  window.pulsar=k=>{   // 0.50: los asuntos de la Cofradía están dentro del despacho
+   const d=q=>document.querySelector('[data-id="'+q+'"]')
+   if(!d(k)&&d('centro')){if(document.querySelector('#despacho50')?.hidden)d('centro').click();if(d('desp-'+k))return d('desp-'+k).click()}
+   d(k).click()
+  }
   const G=WebGL2RenderingContext.prototype,C=window.__gl={llamadas:0,tri:0,programas:0,subidas:0,bytes:0,pases:0,porPase:new Map(),pase:'-',estados:0,mudo:!dibujo}   // mudo se puede cambiar en marcha: carga y espera sin dibujar
   const cuenta=(modo,n,i=1)=>{C.llamadas++;const t=(modo===4?n/3:modo===5||modo===6?n-2:0)*i;C.tri+=t;const v=C.porPase.get(C.pase)??[0,0];v[0]++;v[1]+=t;C.porPase.set(C.pase,v)}
   const envuelve=(k,f,ejecuta=true)=>{const o=G[k];G[k]=function(...a){f(...a);if(ejecuta||!C.mudo)return o.apply(this,a)}}

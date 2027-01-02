@@ -1,3 +1,9 @@
+# 0.50 · Interfaz de simulación de vida en `main` · 2 de enero de 2027
+
+Versión vigente. Empezar por `docs-interfaz50/INFORME.md`; Astra, por `docs-interfaz50/PARA-ASTRA.md`. Restauración: `backup/main-antes-interfaz-050` (08ea3cd). Lo que sigue es el estado anterior.
+
+---
+
 # 0.46 · Consolidación en `main` · 31 de diciembre de 2026
 
 Versión vigente. Empezar por `docs-consolidacion-046/INFORME.md`; Astra, por `docs-consolidacion-046/PARA-ASTRA.md`. Restauración: `backup/main-antes-consolidacion-046` (6707a0f). Lo que sigue es el estado anterior.

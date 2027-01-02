@@ -36,7 +36,7 @@ try{
   if(i===0)await p.goto('about:blank')
  }
  const click=id=>p.locator('[data-id="'+id+'"]').first().click({timeout:60000})
- await click('new');await click('skip');await click('explorar41')
+ await click('new');await click('modo-iso');await click('empezar');await click('skip');await click('explorar41')
  await p.waitForFunction(()=>__cap.tercera?.listo&&__cap.tercera.modo==='si')
  await p.keyboard.down('w');await p.waitForTimeout(1500);await p.keyboard.up('w')
  await p.evaluate(()=>{

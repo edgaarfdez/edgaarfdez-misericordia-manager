@@ -8,7 +8,7 @@ import {enlace45} from '../salto/enlace45.js'
 import {enlace41} from '../mise41/enlace.js'
 const LADO=224
 export function crearRetratos({wake}){
- const hechos=new Map(),pedidos=new Map(),listos=[]
+ const hechos=new Map(),pedidos=new Map(),listos=[],antes=[]
  let S=null
  function escena(){
   if(S)return S
@@ -19,7 +19,7 @@ export function crearRetratos({wake}){
  /** Devuelve la imagen si ya existe; si no, la encarga y avisa con «luego». */
  function pide(datos,luego){
   const k=JSON.stringify(datos);if(hechos.has(k))return hechos.get(k)
-  if(!enlace41.adelante)return null   // los cuerpos aún no están preparados: se volverá a pedir
+  if(!enlace41.adelante){if(luego)antes.push([datos,luego]);return null}   // los cuerpos aún no están preparados: se pide en cuanto lo estén
   if(pedidos.has(k)){luego&&pedidos.get(k).push(luego);return null}
   pedidos.set(k,luego?[luego]:[])
   persona45(datos).then(p=>{listos.push({k,p});wake()}).catch(e=>{console.warn('Retrato:',e);pedidos.delete(k)})
@@ -27,6 +27,7 @@ export function crearRetratos({wake}){
  }
  /** Lo llama el motor antes de dibujar el fotograma. El fotograma normal tapa después este dibujo. */
  function dibuja(renderer){
+  if(antes.length&&enlace41.adelante)for(const [d,f] of antes.splice(0)){const ya=pide(d,f);if(ya)f(ya)}
   const q=listos.shift();if(!q)return
   const {scene,cam,L,s,uno,cero,fondo}=escena(),{p,k}=q,g=p.grupo
   try{
@@ -47,5 +48,5 @@ export function crearRetratos({wake}){
   if(!propio)return mini
   return pide(datosDe(u),luego)??mini
  }
- return {pide,dibuja,protagonista,familiar:(m,luego)=>pide({talla:m.talla,cara:m.cara,ropa:m.ropa},luego),get pendiente(){return listos.length>0}}
+ return {pide,dibuja,protagonista,familiar:(m,luego)=>pide({talla:m.talla,cara:m.cara,ropa:m.ropa},luego),get pendiente(){return listos.length>0||antes.length>0&&!!enlace41.adelante}}
 }

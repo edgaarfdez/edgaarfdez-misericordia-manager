@@ -1,3 +1,15 @@
+# 0.50 · Interfaz de simulación de vida
+
+2 de enero de 2027. Informe en `docs-interfaz50/INFORME.md`.
+
+- Interfaz nueva y común para gestión y a pie: retrato, estado, dinero, hora, velocidad, acción en curso y cola de acciones.
+- Menús contextuales de personas, vehículos, comercios, vivienda y Cofradía, con el motivo cuando algo no se puede hacer.
+- Paneles de perfil, familia, relaciones, inventario, vivienda, economía, agenda y actividades. Despacho de la Cofradía.
+- Portada con cinco planos reales de Viveiro. Cargar partida, Controles y Salir.
+- Sin cambios en reglas, guardado, colisión, sectores ni interiores. Sin medir con gráfica real.
+
+---
+
 # 0.49 · Humanidad Realista
 
 2 de enero de 2027. Informe en `docs-humanidad48/INFORME.md`.
