@@ -5,7 +5,7 @@ import {ahora,reserva,actos,areas,puestos,proximaCuota} from './hermandad37.mjs'
 import {balance,CATALOG} from './engine.mjs'
 export const etiquetas=t=>({centro:t('Cofradía','Confraría'),taller:'Taller y fondos',registro:t('Registro','Rexistro'),cuentas:t('Informe económico','Informe económico'),pedidos:t('Encargos','Encargas'),citas:t('Actividades','Actividades'),asamblea:t('Asamblea','Asemblea'),plan:t('Procesiones','Procesións'),turnos:'Turnos',avisos:t('Notificaciones','Avisos')})
 let elegido=1
-export function centro(id,{s,t,p,h,el,panel,field,row,action,command,value,open,go,txt,title}){
+export function centro(id,{s,t,p,h,el,panel,field,row,action,command,value,open,go,txt,title,close}){
  const m=s.hermandad,pendientes=m.citas.filter(a=>!a.fin).sort((a,b)=>a.fecha-b.fecha)
  const dia=n=>new Date(n*60000).toLocaleString(t('es-ES','gl-ES'),{timeZone:'UTC',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
  const enviar=(op,datos={})=>command({type:'gestion',op,...datos})
@@ -117,7 +117,7 @@ export function centro(id,{s,t,p,h,el,panel,field,row,action,command,value,open,
   else p('Cobertura activa para el desgaste adicional por lluvia y avería.')
   h('Conservación y suministros')
   row('Túnicas disponibles',tunicas(s))
-  action('Adquirir 8 túnicas · 340 €',()=>temporada('comprar'),'ropaViva')
+  globalThis.__nucleo.tienda.patrimonio(panel,s,t,value,id,()=>temporada('comprar'))
   p('Proveedores ficticios. Índice de precios '+indicePrecio(s)+' %. El contrato anual cuesta 30 € y rebaja un 13 % las intervenciones del proveedor.')
   const taller=field('Proveedor',m.pacto?.k??0,'select',talleres.map(([n,,pts],i)=>[i,n+' · +'+pts]))
   if(m.pacto?.year!==s.year)action('Negociar contrato anual',()=>temporada('negociar',{k:+taller.value}),'negociarViva')
@@ -159,9 +159,7 @@ export function centro(id,{s,t,p,h,el,panel,field,row,action,command,value,open,
   break
  }
  case 'pedidos':
-  row('Disponible',value(libre))
-  p('Talleres ficticios · entrega en sacristía. Se reserva el importe hasta la recepción.')
-  for(const b of CATALOG)action(txt(b.name)+' · '+value(b.price)+' · '+(b.id==='robe'?7:2)+' días',()=>enviar('cita',{tipo:b.id}),'encargo-'+b.id)
+  globalThis.__nucleo.tienda.patrimonio(panel,s,t,value,id,tipo=>enviar('cita',{tipo}),close)
   go('assets');m.citas.filter(a=>a.pedido).reverse().forEach(mostrar);break
  case 'citas':{
   const tipo=field('Actividad','culto','select',Object.entries(actos).map(([k,a])=>[k,a[0]+' · '+a[1]+' · '+value(a[2])]))

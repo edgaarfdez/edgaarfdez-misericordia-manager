@@ -40,12 +40,14 @@ const read=p=>fs.readFileSync(p,'utf8'),cuerpo=r=>r.outputFiles[0].text
 const bloque=(id,b)=>{const z=gzipSync(b,{level:9}),gz=z.length<b.length*.97;return `<script type="text/plain" id="b39-${id}"${gz?' data-gz="1"':''}>${(gz?z:b).toString('base64')}</script>\n`}
 // Cartel de la portada: fotograma del propio motor (interfaz50/prueba/cartel.mjs). Se ve mientras se levanta la villa
 const cartel=()=>fs.existsSync('interfaz50/cartel.webp')?'#cartel50{background-image:url(data:image/webp;base64,'+fs.readFileSync('interfaz50/cartel.webp').toString('base64')+')}':''
+const escaparate=fs.readdirSync('tienda50/arte').filter(f=>f.endsWith('.webp')).sort().map(f=>
+  '<script type="text/plain" id="objeto-'+f.slice(0,-5)+'">data:image/webp;base64,'+fs.readFileSync('tienda50/arte/'+f).toString('base64')+'</script>').join('')
 fs.writeFileSync(destino,
   read("template.html")
     .replace("</body>",()=>"<!--\n"+['three','lucide','fflate'].map(n=>read(`node_modules/${n}/LICENSE`)).join("\n")+"\n--></body>")
-    .replace("/*css*/",()=>read("interfaz50/fuentes.css")+read("style.css")+read("interfaz50/estilo.css").replace(/\/\*[^]*?\*\//g,"").replace(/\n\s*/g,"")+cartel())
+    .replace("/*css*/",()=>read("interfaz50/fuentes.css")+read("style.css")+read("interfaz50/estilo.css").replace(/\/\*[^]*?\*\//g,"").replace(/\n\s*/g,"")+read('tienda50/tienda.css')+cartel())
     .replace("/*bundle*/",()=>cuerpo(menu).replaceAll("</script","<\\/script"))
-    .replace("<!--bloques-->",()=>bloque('mapas',fs.readFileSync(BLOQUES.mapas))+bloque('terreno',fs.readFileSync(BLOQUES.terreno))+bloque('flota43',fs.readFileSync(BLOQUES.flota43))+bloque('piezas44',fs.readFileSync(BLOQUES.piezas44))+bloque('piezas48',fs.readFileSync(BLOQUES.piezas48))+bloque('verde48',fs.readFileSync(BLOQUES.verde48))+bloque('mundo',Buffer.from(cuerpo(mundo)))+bloque('humanos',humanos)+bloque('gente48',fs.readFileSync(BLOQUES.gente48))+bloque('capilla',fs.readFileSync(BLOQUES.capilla))
+    .replace("<!--bloques-->",()=>escaparate+bloque('mapas',fs.readFileSync(BLOQUES.mapas))+bloque('terreno',fs.readFileSync(BLOQUES.terreno))+bloque('flota43',fs.readFileSync(BLOQUES.flota43))+bloque('piezas44',fs.readFileSync(BLOQUES.piezas44))+bloque('piezas48',fs.readFileSync(BLOQUES.piezas48))+bloque('verde48',fs.readFileSync(BLOQUES.verde48))+bloque('mundo',Buffer.from(cuerpo(mundo)))+bloque('humanos',humanos)+bloque('gente48',fs.readFileSync(BLOQUES.gente48))+bloque('capilla',fs.readFileSync(BLOQUES.capilla))
       +['texturas45','casa45','museo45','gente45','patrimonio46','clips46','bus46','coche46'].map(k=>bloque(k,fs.readFileSync(BLOQUES[k]))).join('')
       +(fs.existsSync('capilla45/privado/cupula45.webp')&&!process.argv.includes('--publico')?bloque('cupula45',fs.readFileSync('capilla45/privado/cupula45.webp')):'')   // lienzos de la cúpula: solo en copia privada
       +(fs.existsSync('museo46/privado/privado46.bin')&&!process.argv.includes('--publico')?bloque('privado46',fs.readFileSync('museo46/privado/privado46.bin')):'')   // San Juan y Magdalena: texturas de fotos sin licencia de publicación

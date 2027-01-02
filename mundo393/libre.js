@@ -1,9 +1,10 @@
+import {comercio} from '../tienda50/catalogo.js'
 import {ui50} from '../interfaz50/enlace50.js'
 import {indice,puertaCercana} from './proximidad.mjs'
 import {objeto,urbano} from './objetos.mjs'
 import {paradas} from '../linea3612.mjs'
 import {iniciar,empezar,tareas,usar,efecto,ritmo} from './vida.mjs'
-import {precios,oferta,caja,comprar,trabajar,euros} from './negocios.mjs'
+import {precios,caja,comprar,trabajar,euros} from './negocios.mjs'
 import {opciones,tratar} from './social.mjs'
 import {vinculo} from '../relaciones3611.mjs'
 import {guia,umbral} from './guia.mjs'
@@ -311,19 +312,27 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   const [x,z]=paradas[1-i]
   boton('Viajar a '+(i?'Estación':'Muelle')+' · 1,20 €',()=>trayecto({id:i?'bus0':'bus1',x,z},120))
  }
- function negocio(l){
-  const j=reloj(),a=caja(u,l,j)
-  abrir(l.nombre)
-  if(acceso(l,j,u)){texto('Cerrado. Puedes salir con Q.');return}
-  texto('1 trabajador · '+clientes(j)+' clientes · '+euros(m.dinero))
-  for(const id of oferta[l.uso]){
-   const n=a.stock[id]??6
-   boton(id+' · '+euros(precios[id])+' · '+n+' disponibles',()=>{
-    const error=comprar(u,l,reloj(),id)
-    if(error)return noticia(error)
-    gesto('pagar');cerrar();noticia(id+' · −'+euros(precios[id]))
-   }).disabled=!n||m.dinero<precios[id]
+ function pagar(l,id){
+  const dinero=m.dinero,bolsa={...m.bolsa},provisiones=u.provisiones,actividad=m.actividad
+  const j=reloj(),a=caja(u,l,j),stock={...a.stock},ventas=a.ventas
+  const error=comprar(u,l,j,id)
+  if(error)return error
+  if(persistir()===false){
+   Object.assign(m,{dinero,bolsa,actividad});u.provisiones=provisiones
+   Object.assign(a,{stock,ventas})
+   return 'Compra cancelada. No se pudo guardar.'
   }
+  gesto('pagar');noticia(id+' · −'+euros(precios[id]));return ''
+ }
+ function negocio(l){
+  const j=reloj()
+  abrir(l.nombre)
+  comercio(panel,u,l,j,acceso(l,j,u)?'Cerrado':'',v.contexto.t??(x=>x),false,id=>{
+    const error=pagar(l,id)
+    if(error){noticia(error);negocio(l);return}
+    cerrar()
+  },cerrar)
+  if(acceso(l,j,u))return
   if(l.uso==='estación')boton('Billetes de autobús',()=>bus(0))
   boton('Trabajar 30 min · +14,50 €',()=>{const error=trabajar(u,l,reloj());if(error)return noticia(error);gesto('teclear');cerrar()})
  }
@@ -465,7 +474,7 @@ export function libre({bancos=[],vida,grupo,puntos,capilla,ui,suelta,accion,luga
   },
   entrar(id){const l=porId(id);if(l){guiaPie.parar();void entrar(l)}},get abriendo(){return abriendo||!!cambio},salir,consumir,
   viajar(id){const l=porId(id);return l?trayecto(l,200):noticia('Solo hay viaje a lugares con puerta')},
-  negocio(luego,a){const l=dentro?.l;if(!l)return 'No estás dentro';const e=luego==='trabajar'?trabajar(u,l,reloj()):comprar(u,l,reloj(),a);if(!e){gesto(luego==='trabajar'?'teclear':'pagar');if(luego!=='trabajar')noticia(a+' comprado por '+euros(precios[a]))}persistir();return e},
+  negocio(luego,a){const l=dentro?.l;if(!l)return 'No estás dentro';if(luego!=='trabajar')return pagar(l,a);const e=trabajar(u,l,reloj());if(!e)gesto('teclear');persistir();return e},
   get ficha(){return !panel.hidden},cerrar}
  return {api50,lugares45,porte46:()=>acciones()?.menu('porte'),comenzar46:comenzar,cancelar46:cancelar,familia46(){if(!u.familia45?.miembros.length)alta45();return u.familia45},efecto46(e,texto){efecto(u,e);if(texto)noticia(texto);persistir()},get en45(){return mira45&&dentro},get probando(){return !!probador},get probador(){return probador},aspecto,paso,andar,guiar(dt,manual){
   if(manual)guiaPie.parar()

@@ -1,0 +1,35 @@
+.tienda50,.compra50{--tinta:#602039;--papel:#fffdf8;--bronce:#845524;--sombra:#62442532;font:500 15px/1.35 Figtree,sans-serif}
+.tienda50{container-type:inline-size;margin:10px 0}
+.saldo50,.acciones50{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.saldo50{background:linear-gradient(112deg,#45182c,#842843);color:#fff3dd;border-radius:12px;padding:8px 16px}
+.saldo50 strong{font:600 24px/1.18 Grenze,Georgia,serif}
+.info50{margin:8px 2px;color:var(--suave);font-size:14px}
+.bienes50{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body .tienda50 button.articulo50{display:grid;grid-template-columns:41% minmax(0,1fr);align-items:center;text-align:left;width:100%;margin:0;padding:10px 9px;min-height:130px;gap:10px;white-space:normal;border:1px solid #d6cdbd;border-radius:14px;background:radial-gradient(ellipse at 18% 80%,#e6d9c6,transparent 54%),var(--papel);color:#292127;box-shadow:0 2px 3px #24141a09;transition:transform .15s,box-shadow .15s}
+body .tienda50 button.articulo50:is(:hover,:focus-visible){background-color:#fff8e9;box-shadow:0 3px 12px var(--sombra);border-color:#ae7747;transform:translateY(-2px)}
+.tienda50 .datos50{display:grid;gap:3px;overflow-wrap:anywhere;line-height:1.16}
+.datos50 b{font:600 21px/1.03 Grenze,Georgia,serif}
+.datos50 strong{font:750 17px Figtree,sans-serif;color:var(--tinta)}
+.tipo50{color:var(--bronce);text-transform:uppercase;letter-spacing:.1em;font:750 10px Figtree,sans-serif}
+.estado50{font:550 12px/1.25 Figtree,sans-serif;color:#326358}
+.bloqueado50 .estado50,.motivo50{color:#982333}
+.producto50{object-fit:contain;display:block;width:40px;height:40px}
+.articulo50 .producto50{width:100%;height:112px;filter:drop-shadow(0 5px 4px #4328182b)}
+body .tienda50 .salirTienda50{display:block;margin:10px auto 0;color:var(--texto);background:var(--cristal);padding:10px 18px;font-size:14px;border-radius:24px}
+@container(max-width:514px){.bienes50{grid-template-columns:1fr}body .tienda50 button.articulo50{min-height:108px;grid-template-columns:34% 1fr}.articulo50 .producto50{height:92px}}
+dialog.compra50{width:min(580px,94vw);max-height:90dvh;overflow:auto;padding:0;border:0;border-radius:20px;background:var(--papel);color:#312832;box-shadow:0 16px 72px #120f1699}
+.compra50[open]{display:grid;grid-template-columns:43% 1fr;align-items:center}
+.compra50::backdrop{background:#121b27af}
+.compra50 .producto50{width:100%;height:100%;max-height:345px;padding:20px;background:radial-gradient(#fff9ee,#e2d4bb)}
+.ficha50{padding:24px 18px;overflow-wrap:anywhere}
+.ficha50 h2{margin:6px 0;color:var(--tinta);font:600 32px/1.03 Grenze,Georgia,serif}
+.ficha50 p{margin:14px 0}.ficha50 small:not(.tipo50){color:#705e4d}
+.acciones50{grid-column:1/-1;padding:14px;border-top:1px solid #eadfd0}
+.acciones50 button{margin:0;min-height:44px;padding:10px 16px;border-radius:12px;background:#eee7dd;color:#462738;font:700 15px Figtree,sans-serif}
+.acciones50 .pagar50{background:#741e3a;color:white}
+.acciones50 button:disabled{background:#e5ded4;color:#695a59}
+@media(max-width:520px){.compra50[open]{grid-template-columns:100%}.compra50 .producto50{height:28dvh}.ficha50{padding:14px 18px}.ficha50 p{margin:8px 0}}
+@keyframes mostrarTienda50{from{opacity:.5;transform:translateY(4px)}}
+@media(prefers-reduced-motion:no-preference){body:not(.quieto50) :is(.tienda50,.compra50[open]){animation:mostrarTienda50 .16s ease-out}}
+@media(prefers-reduced-motion:reduce){body .tienda50 button.articulo50{transition:none}}
+.precioFicha50{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.precioFicha50 .fila50{flex:1;flex-wrap:wrap}.quieto50 .tienda50 button.articulo50{transition:none}

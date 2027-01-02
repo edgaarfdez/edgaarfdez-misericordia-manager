@@ -479,6 +479,9 @@ function command(c) {
     active='actas';message=t('Acta guardada','Acta gardada')+' · '+value(delta)
   }
   if(c.type==='convocar')message=t('Reunión convocada','Reunión convocada')
+  if(c.type==='buy')message=txt(CATALOG.find(b=>b.id===c.id).name)+t(' en almacén · ',' no almacén · ')+value(-delta)
+  if(c.type==='gestion'&&c.op==='cita'&&CATALOG.some(b=>b.id===c.tipo))message=t('Encargo reservado','Encarga reservada')
+  if(c.type==='temporada'&&c.op==='comprar')message=t('Ocho túnicas recibidas','Oito túnicas recibidas')
   if(c.type!=='votar')notify(message)
   let y = panel.scrollTop;
   if (active) open(active);
@@ -509,7 +512,7 @@ function open(id) {
   const s = state;
   despacho.pestanas(panel,id);
   if(id==='plan')return organizar({s,panel,command,go,value,h,p,field,row,action})
-  if(Object.hasOwn(etiquetas(t),id))return centro(id,{s,t,p,h,el,panel,field,row,action,command,value,open,go,txt,title})
+  if(Object.hasOwn(etiquetas(t),id))return centro(id,{s,t,p,h,el,panel,field,row,action,command,value,open,go,txt,title,close})
   switch (id) {
     case 'vehiculo':
       game.vida.visor.ficha(personaActual,{h,row,action,close});break
@@ -1033,6 +1036,8 @@ function open(id) {
       for (let a of s.inventory) {
         h(a.protected ? t("Protegido", "Protexido") : t("Almacén", "Almacén"));
         row(asset(a), a.condition + " %");
+        const ref=CATALOG.find(p=>p.name===a.name)
+        if(ref)panel.lastElementChild.prepend(globalThis.__nucleo.tienda.foto(ref.id))
         if (a.id === "trono-ecce")
           p(
             t(
@@ -1057,24 +1062,7 @@ function open(id) {
       go("shop");
       break;
     case "shop":
-      go("pedidos");
-      row(t("Plazas libres", "Prazas libres"), 24 - s.inventory.length);
-      p(
-        t(
-          "Compra al contado. Precios simulados.",
-          "Compra ao contado. Prezos simulados.",
-        ),
-      );
-      for (let item of CATALOG) {
-        row(txt(item.name), value(item.price));
-        action(
-          "Comprar · " + txt(item.name),
-          () => command({ type: "buy", id: item.id }),
-          "buy-" + item.id,
-        ).disabled =
-          s.inventory.length >= 24 || !!s.arrears || balance(s) < item.price;
-      }
-      go("assets");
+      globalThis.__nucleo.tienda.patrimonio(panel,s,t,value,id,item=>command({type:'buy',id:item}),close)
       break;
     case "agenda":
       go("citas");

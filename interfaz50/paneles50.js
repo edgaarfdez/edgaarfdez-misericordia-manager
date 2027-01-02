@@ -1,10 +1,11 @@
+import {precios,oferta} from '../mundo393/negocios.mjs'
 // Paneles de la vida del protagonista. Todos leen los datos de la partida; ninguno guarda estado propio aparte de la pestaña abierta.
 import {h,pon,boton,cara,barra,euros} from './dom50.js'
 import {ico,ICONO_COSA,ICONO_LUGAR} from './iconos50.js'
 import {SITIOS,tareas} from './tareas50.mjs'
 import {claves} from '../necesidades3611.mjs'
 import {consumo} from '../mundo393/vida.mjs'
-import {precios,oferta,caja} from '../mundo393/negocios.mjs'
+import {comercio,foto} from '../tienda50/catalogo.js'
 import {empadronar,editar as editarFamiliar,rutina,PARENTESCOS,CUARTOS} from '../salto/interior/familia45.mjs'
 import {formato,etapas,tareas as actosPublicos} from '../ciudad34.mjs'
 import {ahora as minutoReal,reserva,actos} from '../hermandad37.mjs'
@@ -93,7 +94,7 @@ export function crearPaneles({raiz,t,A,ops,ctx,game,encola,cola,menu,aspecto,alC
     const det=h('div',{class:'detalle50'}),reja=h('div',{class:'reja50'})
     const efecto=id=>id==='Ración'?'+37 '+t('Saciedad','Saciedade').toLowerCase():consumo[id]?[...Object.entries(consumo[id][0]).map(([k,v])=>'+'+v+' '+t(k,GLN[k]).toLowerCase()),consumo[id][1]&&'+'+consumo[id][1]+' '+t('hidratación','hidratación')].filter(Boolean).join(', '):t('Para reciclar: déjalos en una papelera de la calle.','Para reciclar: déixaos nunha papeleira da rúa.')
     const elige=(b,id,n)=>{reja.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const usa=id==='Ración'||!!consumo[id];det.replaceChildren(h('div',{},h('b',{},id),h('small',{},efecto(id))),usa&&boton(['Agua','Café'].includes(id)?t('Beber','Beber'):['Jabón','Revista'].includes(id)?t('Usar','Usar'):t('Comer','Comer'),ICONO_COSA[id],()=>{id==='Ración'?encola({t:'tarea',a:'merienda',r:t('Comer una ración','Comer unha ración')}):ctx.usar(id);renueva()},{clase:'cta',id:'usar50'})||'')}
-    for(const [id,n] of L){const b=h('button',{type:'button',class:'hueco50','aria-pressed':'false'},ico(ICONO_COSA[id]??'paquete'),h('span',{},id),h('b',{},n));b.onclick=()=>elige(b,id,n);reja.append(b)}
+    for(const [id,n] of L){const b=h('button',{type:'button',class:'hueco50','aria-pressed':'false'},consumo[id]?foto(id):ico(ICONO_COSA[id]??'paquete'),h('span',{},id),h('b',{},n));b.onclick=()=>elige(b,id,n);reja.append(b)}
     for(let i=L.length;i<8;i++)reja.append(h('span',{class:'hueco50 vacio','aria-hidden':'true'}))
     c.append(h('h3',{},t('Mochila','Mochila')),reja,det);if(L.length)reja.querySelector('button').click();else det.append(h('p',{class:'suave50'},t('La mochila está vacía. En los comercios puedes comprar comida y bebida.','A mochila está baleira. Nos comercios podes mercar comida e bebida.')))
     const casa=A.mundo.enCasa()&&w.enCasa
@@ -116,7 +117,7 @@ export function crearPaneles({raiz,t,A,ops,ctx,game,encola,cola,menu,aspecto,alC
      c.append(h('div',{class:'cifra50'},h('small',{},t('Disponible','Dispoñible')),vivo(h('strong'),()=>euros(m().dinero))))
      const L=Object.entries(m().locales).filter(([,a])=>a.ventas>0).sort((a,b)=>b[1].ventas-a[1].ventas).slice(0,6)
      c.append(seccion(t('Lo que has gastado','O que gastaches'),L.length?L.map(([id,a])=>fila(A.lugar(id)?.nombre??t('Comercio','Comercio'),euros(a.ventas))):h('p',{class:'suave50'},t('Todavía no has comprado nada en los comercios.','Aínda non mercaches nada nos comercios.'))),
-      seccion(t('Precios de referencia','Prezos de referencia'),h('div',{class:'dos50'},Object.entries(precios).map(([k,v])=>fila(k,euros(v))))),
+      seccion(t('Precios de referencia','Prezos de referencia'),h('div',{class:'dos50'},Object.entries(precios).map(([k,v])=>h('div',{class:'precioFicha50'},foto(k),fila(k,euros(v)))))),
       h('p',{class:'suave50'},t('Tu dinero y la tesorería de la Cofradía son cuentas separadas.','O teu diñeiro e a tesouraría da Confraría son contas separadas.')))
     }else if(p==='empleo'){
      c.append(h('p',{},t('Un turno dura 30 minutos y paga 14,50 €. Irás andando hasta el local y trabajarás en el mostrador.','Unha quenda dura 30 minutos e paga 14,50 €. Irás andando ata o local e traballarás no mostrador.')))
@@ -163,11 +164,14 @@ export function crearPaneles({raiz,t,A,ops,ctx,game,encola,cola,menu,aspecto,alC
      !A.pie()&&h('p',{class:'suave50'},t('En la vista a pie hay más: montar en bicicleta, coger el autobús o usar los muebles de casa con la tecla E.','Na vista a pé hai máis: montar en bicicleta, coller o autobús ou usar os mobles da casa coa tecla E.')))
    }},
   comercio:{icono:'tienda',titulo:()=>dato.nombre,pinta(c){
-    const l=dato,x=A.cerrado(l),k=caja(u(),l,A.reloj()),aqui=m().interior===l.id
-    c.append(h('p',{class:x?'mal':'bien'},ops.abre(l,x)),h('div',{class:'cifra50 corta'},h('small',{},t('Llevas encima','Levas enriba')),h('strong',{},euros(m().dinero))))
-    for(const id of oferta[l.uso]){const n=k.stock[id]??6,no=x||(n<1?t('Agotado por hoy','Esgotado por hoxe'):m().dinero<precios[id]?t('No te llega el dinero','Non che chega o diñeiro'):null)
-     c.append(h('div',{class:'oferta50'+(no?' no':'')},ico(ICONO_COSA[id]??'paquete'),h('span',{class:'quien50'},h('b',{},id),h('small',{},no||n+' '+t('disponibles','dispoñibles'))),h('b',{class:'precio50'},euros(precios[id])),boton(t('Comprar','Mercar'),null,()=>{if(aqui&&A.pie()){const e=game.tercera.mundo.api50.negocio('comprar',id);if(e)ctx.noticia(e,'error');renueva()}else encola({t:'entrar',l:l.id,luego:'comprar',a:id,r:t('Comprar ','Mercar ')+id.toLowerCase()+' en '+l.nombre})},{no:no?' ':null})))}
-    if(!aqui)c.append(h('p',{class:'suave50'},t('Para comprar, irás andando hasta el local y lo recogerás en el mostrador.','Para mercar, irás andando ata o local e recollerálo no mostrador.')))
+    const l=dato,aqui=m().interior===l.id&&A.pie()
+    comercio(c,u(),l,A.reloj(),A.cerrado(l),t,!aqui,id=>{
+      if(aqui){
+        const e=game.tercera.mundo.api50.negocio('comprar',id)
+        if(e)ctx.noticia(e,'error')
+        renueva()
+      }else encola({t:'entrar',l:l.id,luego:'comprar',a:id,r:t('Comprar ','Mercar ')+id.toLowerCase()+' en '+l.nombre})
+    },cerrar)
    }},
   avisos:{icono:'campana',titulo:()=>t('Notificaciones','Notificacións'),pestanas:()=>[['cofradia',t('Cofradía','Confraría')],['vida',t('Últimos mensajes','Últimas mensaxes')]],pinta(c,p){
     const s=estado()
@@ -191,7 +195,7 @@ export function crearPaneles({raiz,t,A,ops,ctx,game,encola,cola,menu,aspecto,alC
  }
  function cerrar(){if(!activo)return;limpia();activo='';caja50.hidden=true;caja50.replaceChildren();alCambiar('')}
  // Lo que obliga a rehacer el panel abierto (además de las cifras, que se actualizan solas)
- function huella(){const w=u(),s=estado();return [w.enCasa,m().interior,w.bolsa,w.provisiones,JSON.stringify(m().bolsa),Object.keys(w.relaciones).length,w.historial.length,w.historial.at(-1)?.[0],m().planes.length,s.revision,s.hermandad.avisos.length,activo==='relaciones'||activo==='agenda'||activo==='actividades'||activo==='economia'?Math.floor(s.ciudad.min/10):0].join('|')}
+ function huella(){const w=u(),s=estado();return [activo==='comercio'?[m().dinero,!!m().actividad,A.cerrado(dato),A.reloj().fecha.toISOString().slice(0,10)]:null,w.enCasa,m().interior,w.bolsa,w.provisiones,JSON.stringify(m().bolsa),Object.keys(w.relaciones).length,w.historial.length,w.historial.at(-1)?.[0],m().planes.length,s.revision,s.hermandad.avisos.length,activo==='relaciones'||activo==='agenda'||activo==='actividades'||activo==='economia'?Math.floor(s.ciudad.min/10):0].join('|')}
  function refresca(){
   if(!activo)return
   for(const [e,f] of vivos)pon(e,f())

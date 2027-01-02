@@ -9,6 +9,13 @@ import {cargarFase4} from '../modules/capilla-interior/src/fase4.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {readFile} from 'node:fs/promises'
 class Nodo{
+ dataset={}
+ textContent=''
+ isConnected=true
+ showModal(){this.open=true}
+ close(){this.open=false}
+ remove(){}
+ focus(){}
  children=[]
  set style(cssText){this.css={cssText}}
  get style(){return this.css}
@@ -17,15 +24,15 @@ class Nodo{
  replaceChildren(){this.children=[]}
  getContext(){return {fillText(){}}}
 }
-function entorno(capilla={}){
- globalThis.document={createElement:()=>new Nodo()}
+function entorno(capilla={},persistir=()=>true){
+ globalThis.document={body:new Nodo(),getElementById:()=>new Nodo(),querySelector:()=>null,createElement:()=>new Nodo()}
  const s=fresh(),u={hogar:1,nombre:'Alex',historial:[],necesidades:iniciales(),habilidades:{Organización:0},provisiones:3}
  s.ciudad.min=720
  const grupo=new T.Group(),pos=new T.Vector3(0,0,11.6),ui=new Nodo(),accion=new Nodo(),jugador={grupo:new T.Group()}
  grupo.add(jugador.grupo)
  const casa={id:1,capacidad:2,x:500,z:500,a:0,signo:1,q:{x:500,y:0,z:501}}
  const gente={gente:[],reloj:0,viviendas:[casa],asientos:[]},noop=()=>{},red={cerca:(x,z)=>({x,y:0,z})}
- const v={personal:{u},contexto:{estado:()=>s,gente,red,trafico:{},persistir:noop,noticia:noop},situar41:noop,cercanos:()=>[]}
+ const v={personal:{u},contexto:{estado:()=>s,gente,red,trafico:{},persistir,noticia:noop},situar41:noop,cercanos:()=>[]}
  const libreta=libre({vida:()=>v,grupo,puntos:[{id:'capilla-puerta',z:11.6,radio:3}],capilla,ui,suelta:noop,accion,lugar:new Nodo(),pos,gesto:noop,viajar:q=>pos.copy(q)})
  const tick=()=>{for(let i=0;i<30;i++)libreta.paso(.04)}
  const pulsar=txt=>{const e=ui.children.find(c=>c.className==='ficha393').children.find(x=>x.textContent.startsWith(txt));assert.ok(e&&!e.disabled,txt);e.onclick();tick()}
@@ -35,14 +42,30 @@ function entorno(capilla={}){
   assert.equal(jugador.grupo.parent,grupo);assert.ok(escena.children.length>=4)
  }
  libreta.activar();tick()
- return {gente,u,s,accion,pos,pintar,tick,pulsar,l:libreta,tecla:c=>libreta.tecla('Key'+c,false),usar:()=>{assert.ok(libreta.actuar());tick()}}
+ return {ui,gente,u,s,accion,pos,pintar,tick,pulsar,l:libreta,tecla:c=>libreta.tecla('Key'+c,false),usar:()=>{assert.ok(libreta.actuar());tick()}}
 }
+test('Fallo de guardado revierte mochila, dinero y existencias del comercio',()=>{
+ const {u,tecla,pulsar,tick,usar,l}=entorno({},()=>false)
+ tecla('M');pulsar('Café ');pasoVida(u,5,5);tick();usar()
+ const m=u.mundo,dinero=m.dinero,bolsa={...m.bolsa}
+ assert.match(l.api50.negocio('comprar','Café'),/cancelada/)
+ assert.equal(m.dinero,dinero);assert.deepEqual(m.bolsa,bolsa)
+ const local=m.locales[l.dentro.l.id]
+ assert.equal(local.ventas,0);assert.equal(local.stock.Café,undefined)
+})
 test('Calle, viaje, compra en una cafetería, inventario, turno y vivienda con cambio de cámara',()=>{
- const {u,accion,pos,pintar,tick,pulsar,l,tecla,usar}=entorno()
+ const {ui,u,accion,pos,pintar,tick,pulsar,l,tecla,usar}=entorno()
  const m=u.mundo
  tecla('M');pulsar('Café ');pasoVida(u,5,5);tick()
  assert.match(accion.textContent,/Entrar · Café/);usar();pintar()
- assert.equal(l.dentro.l.uso,'café');assert.match(accion.textContent,/mostrador/);usar();pulsar('Café ·')
+ assert.equal(l.dentro.l.uso,'café');assert.match(accion.textContent,/mostrador/);usar()
+ const buscar=(n,f)=>f(n)?n:n.children.map(h=>buscar(h,f)).find(Boolean)
+ 
+ const comprar=()=>{
+  buscar(ui,n=>n.dataset.id==='ver-Café').onclick()
+  buscar(document.body.children.at(-1),n=>n.className==='pagar50').onclick()
+ }
+ comprar()
  assert.equal(m.bolsa.Café,1);assert.equal(m.dinero,8120);tecla('I');pulsar('Usar Café')
  assert.equal(m.bolsa.Envase,1);usar();pulsar('Trabajar');pasoVida(u,30,35);tick()
  assert.equal(m.dinero,9570);tecla('Q');tick();assert.ok(!l.dentro)
